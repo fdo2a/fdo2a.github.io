@@ -30,7 +30,10 @@ from us import facts as F
 _INERT = re.compile(r'<!--.*?-->|<(script|style|template|textarea)\b[^>]*>.*?</\1\s*>', re.S | re.I)
 # 칸 표식 — 안에 태그가 없을 때만 채운다(태그가 있으면 표식 오류로 되돌린다)
 _REF = re.compile(r'<span\b(?P<attrs>[^>]*\bdata-ref="(?P<ref>[^"]*)"[^>]*)>(?P<inner>.*?)</span>', re.S)
-_ASOF = re.compile(r'\A<span data-asof="(\d{4}-\d{2}-\d{2})">[^<]*</span>')
+_ASOF = re.compile(r'\A<span data-asof="(\d{4}-\d{2}(?:-\d{2})?)">[^<]*</span>')
+# 표지(KR 「당일 잠정」, 2026-11-27) — 코드가 찍은 span, 또는 작성자가 손으로 쓴 같은 글자(코드가 맡는다)
+_NOTE = re.compile(r'\A(?:<span data-note="[^"]*">[^<]*</span>|\((?:당일 잠정)\))')
+_PARA_OPEN = re.compile(r'<(?:p|li|h[1-6]|div|td|th|blockquote|figcaption|caption|summary)\b', re.I)
 _CELL_OPEN = re.compile(r'<t[dh]\b', re.I)
 _CELL_CLOSE = re.compile(r'</t[dh]\s*>', re.I)
 MINUS = '-−–'
@@ -46,11 +49,29 @@ class Shape(Exception):
 
 
 def asof_text(date):
+    if len(date) == 7:                      # 월값(KR 기준금리 「2026-10」) → 「(10월 기준)」
+        return f'({int(date[5:7])}월 기준)'
     return f'({int(date[5:7])}월 {int(date[8:10])}일 기준)'
 
 
 def asof_span(date):
     return f'<span data-asof="{date}">{asof_text(date)}</span>'
+
+
+def note_text(note):
+    return f'({note})'
+
+
+def note_span(note):
+    return f'<span data-note="{note}">{note_text(note)}</span>'
+
+
+def _para_at(masked, pos):
+    """표지를 한 번만 찍을 문단 — 앞쪽 가장 가까운 블록 여는 태그 자리."""
+    last = None
+    for m in _PARA_OPEN.finditer(masked, 0, pos):
+        last = m.start()
+    return last
 
 
 def value_quantities(text, terms, before=None):
@@ -95,28 +116,35 @@ def render(q, text, f, flags):
         if written != int(exp):
             raise Shape('자료와 다름', f'쓴 값 {written} ≠ 칸 값 {int(exp)}', text[:q.start] + new + text[q.end:])
         return text[:q.start] + new + text[q.end:]
-    if len(q.runs) != 1:
-        raise Shape('모양', '배율 사슬(「265억 3천만」)은 채우지 않는다 — 한 숫자열로 쓴다')
-    a, b = q.runs[0]
-    run = text[a:b]
-    lead = run.startswith('.')
-    written_abs = Decimal(('0' + run) if lead else run.replace(',', ''))
-    decimals = len(run.split('.')[1]) if '.' in run else 0
-    scale = q.scale if q.scale else 1.0
-    mag = Decimal(repr(abs(exp) / scale)) if scale != 1.0 else Decimal(repr(abs(exp)))
-    if 'lvl' in flags:
-        if q.sig == 0 or q.sig > 2 or mag == 0:
-            raise Shape('모양', '어림선은 유효숫자 1-2자리(「7,300선」)')
-        step = Decimal(10) ** (math.floor(math.log10(float(mag))) - q.sig + 1)
-        rounded = (mag / step).to_integral_value(rounding=ROUND_FLOOR) * step
-        rounded = rounded.quantize(Decimal(1)) if decimals == 0 else rounded
+    chain = jo_eok(q, text)
+    if chain is not None:
+        if 'lvl' in flags:
+            raise Shape('모양', '어림선(|lvl)은 조·억 사슬에 달지 않는다')
+        a, b, new_run, written_abs, rounded, mag = _render_jo_eok(chain, exp)
+        lead = False
     else:
-        rounded = mag.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
-        if rounded == 0 and mag != 0:
-            raise Shape('모양', f'0 이 아닌 값({abs(exp):g})이 쓴 자리에서 0 이 된다 — 자리를 늘린다')
-    new_run = _fmt(rounded, decimals, ',' in run)
-    if lead and new_run.startswith('0.'):
-        new_run = new_run[1:]
+        if len(q.runs) != 1:
+            raise Shape('모양', '배율 사슬(「265억 3천만」)은 채우지 않는다 — 한 숫자열로 쓴다')
+        a, b = q.runs[0]
+        run = text[a:b]
+        lead = run.startswith('.')
+        written_abs = Decimal(('0' + run) if lead else run.replace(',', ''))
+        decimals = len(run.split('.')[1]) if '.' in run else 0
+        scale = q.scale if q.scale else 1.0
+        mag = Decimal(repr(abs(exp) / scale)) if scale != 1.0 else Decimal(repr(abs(exp)))
+        if 'lvl' in flags:
+            if q.sig == 0 or q.sig > 2 or mag == 0:
+                raise Shape('모양', '어림선은 유효숫자 1-2자리(「7,300선」)')
+            step = Decimal(10) ** (math.floor(math.log10(float(mag))) - q.sig + 1)
+            rounded = (mag / step).to_integral_value(rounding=ROUND_FLOOR) * step
+            rounded = rounded.quantize(Decimal(1)) if decimals == 0 else rounded
+        else:
+            rounded = mag.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
+        new_run = _fmt(rounded, decimals, ',' in run)
+        if lead and new_run.startswith('0.'):
+            new_run = new_run[1:]
+    if 'lvl' not in flags and rounded == 0 and mag != 0:
+        raise Shape('모양', f'0 이 아닌 값({abs(exp):g})이 쓴 자리에서 0 이 된다 — 자리를 늘린다')
     out = text[:a] + new_run + text[b:]
     neg = exp < 0
     if q.sign:
@@ -131,8 +159,40 @@ def render(q, text, f, flags):
         if written_neg != neg and rounded != 0:
             raise Shape('자료와 다름', f'쓴 부호 {text[si]} ≠ 칸 값 부호', out)
     if written_abs != rounded:
-        raise Shape('자료와 다름', f'쓴 값 {run} ≠ 칸 값을 그 자리로 찍은 {new_run}(칸 값 {exp:g})', out)
+        shown = text[a:b]
+        raise Shape('자료와 다름', f'쓴 값 {shown} ≠ 칸 값을 그 자리로 찍은 {new_run}(칸 값 {exp:g})', out)
     return out
+
+
+# 원화 조·억 사슬(KR 설계 §11.1) — 「1조645억원」「1조8,193억원」. 억 부분의 쉼표는 쓴 그대로 따른다. 대조는 억원 단위.
+_JO_EOK = re.compile(r'(\d{1,3}(?:,\d{3})*)조(\d{1,3}(?:,\d{3})?|\d{1,4})억\s?원')
+
+
+def jo_eok(q, text):
+    """쓴 수량이 `<정수>조<정수>억원` 이면 (조 숫자열, 억 숫자열, 쉼표 씀) 자리, 아니면 None. 「N조원」은 지금 규칙(배율 하나)."""
+    if len(q.runs) != 2 or q.unit != '원':
+        return None
+    (a1, b1), (a2, b2) = q.runs
+    m = _JO_EOK.fullmatch(text, a1, q.end)
+    if not m or m.end(1) != b1 or m.start(2) != a2 or m.end(2) != b2:
+        return None
+    return a1, b2 + 1, text[a1:b1], text[a2:b2]          # 끝 = 「억」 뒤
+
+
+def jo_eok_parts(total):
+    return divmod(int(total), 10000)
+
+
+def _render_jo_eok(chain, exp):
+    a1, b2, jo_s, eok_s = chain
+    written = Decimal(int(jo_s.replace(',', '')) * 10000 + int(eok_s.replace(',', '')))
+    mag = Decimal(repr(abs(exp) / 1e8))
+    rounded = mag.quantize(Decimal(1), rounding=ROUND_HALF_UP)
+    jo, rem = jo_eok_parts(rounded)
+    eok = (f'{rem:,}' if ',' in eok_s else str(rem))
+    joo = (f'{jo:,}' if ',' in jo_s else str(jo))
+    new = (f'{joo}조' if jo else '') + (f'{eok}억' if rem or not jo else '')
+    return a1, b2, new, written, rounded, mag
 
 
 def _word_len(text, q):
@@ -173,13 +233,18 @@ def blocking(kind, mode):
     return kind in ALWAYS or (kind == '칸 없음' and mode == 'block')
 
 
-def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=None):
+def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=None, market='us'):
     """→ (새 html, 보고서 사전). 문제(되돌릴 것)는 보고서 `problems`."""
     from us import number_sources as U
     from us import zones as Z
     terms = U.fixed_terms() if terms is None else terms
-    zones = Z.load() if zones is None else zones
-    book = F.Book(datadir, date, ledger if ledger is not None else F.load_ledger(repo), _cycle(html))
+    zones = Z.load(market=market) if zones is None else zones
+    if market == 'kr':
+        from kr import facts as KF
+        book = KF.Book(datadir, date, ledger if ledger is not None else KF.load_ledger(repo), _cycle(html))
+    else:
+        book = F.Book(datadir, date, ledger if ledger is not None else F.load_ledger(repo), _cycle(html))
+    noted = set()
     slots, problems = [], []
     masked = _masked(html)
     sections = P.top_sections(html)
@@ -202,12 +267,14 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
                 'written': _html.unescape(inner)}
         out.append(html[pos:s])
         pos = e
-        new_inner, asof = inner, None
+        new_inner, asof, note = inner, None, ''
         try:
             new_inner, fact = _fill_one(ref, inner, book, terms, before=_html.unescape(masked[max(0, s - 8):s]))
             slot.update(_fact_row(fact))
             if fact.status == 'stale' and fact.date[:10] != date and not _in_cell(masked, s):
                 asof = fact.date[:10]
+            if fact.note and not _in_cell(masked, s):
+                note = fact.note
             slot['filled'] = _html.unescape(new_inner)
         except Shape as x:
             slot.update(problem=x.kind, why=x.msg, blocking=blocking(x.kind, mode))
@@ -222,6 +289,17 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
         if asof:
             out.append(asof_span(asof))
             slot['asof'] = asof
+        # 표지(「당일 잠정」) — 코드가 찍은 옛 표지는 늘 지우고(멱등), 손으로 쓴 같은 글자는 그 표지 칸 뒤에서만 맡는다.
+        # 한 문단에 한 번(첫 칸 뒤) — 그 문단의 오늘 행은 모두 같은 상태다
+        old = _NOTE.match(html[pos:])
+        if old and (old.group(0).startswith('<span') or (note and old.group(0) == note_text(note))):
+            pos += old.end()
+        if note:
+            key = (_para_at(masked, s), note)
+            if key not in noted:
+                noted.add(key)
+                out.append(note_span(note))
+                slot['note'] = note
         slots.append(slot)
     out.append(html[pos:])
     new = ''.join(out)
@@ -237,7 +315,8 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
            'counts': {'slots': len(slots), 'filled': sum(1 for x in slots if not x.get('problem')),
                       'changed': sum(1 for x in slots if not x.get('problem') and x.get('filled') != x.get('written')),
                       'stale_stamped': sum(1 for x in slots if x.get('asof')), 'problems': len(problems),
-                      'blocking': sum(1 for x in problems if x.get('blocking'))},
+                      'blocking': sum(1 for x in problems if x.get('blocking')),
+                      **({'note_stamped': sum(1 for x in slots if x.get('note'))} if market == 'kr' else {})},
            'problems': problems, 'slots': slots}
     return new, rep
 
@@ -337,7 +416,7 @@ def fill_text(text, refs, book, terms):
 
 
 def _strip_asof(text):
-    return re.sub(r'\(\d{1,2}월 \d{1,2}일 기준\)', '', text)
+    return re.sub(r'\(\d{1,2}월(?: \d{1,2}일)? 기준\)|\(당일 잠정\)', '', text)
 
 
 def _fill_head(html, meta, book, terms, date):
@@ -384,7 +463,7 @@ def _fill_head(html, meta, book, terms, date):
     d = _DESC.search(html)
     if h1 and d:
         # post_shell.plain 과 같은 규칙(그 모듈은 레포 뿌리 경로로만 불러진다)
-        frag = re.sub(r'<span data-asof="[^"]*">[^<]*</span>', '', h1.group(1))
+        frag = re.sub(r'<span data-(?:asof|note)="[^"]*">[^<]*</span>', '', h1.group(1))
         plain = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', '', frag))).strip()
         tail = _html.unescape(d.group('text'))
         k = tail.rfind(f'. {date} ')

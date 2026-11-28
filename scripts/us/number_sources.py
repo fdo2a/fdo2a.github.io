@@ -55,8 +55,10 @@ class Inputs:
 
     def __init__(self, market, date, datadir, repo, tg=None, cycle=None, ledger=None, fill_effective=None):
         self.market, self.date, self.datadir, self.repo = market, date, datadir, repo
-        # 막는 판(설계 「숫자는 코드가 채운다」 1차) — US 일간·적용일 이후 글만. us-news 와 그 전 글은 지금 판정 그대로
-        self.blocking = market == 'us' and date >= (fill_effective or S.FILL_EFFECTIVE)
+        # 막는 판(설계 「숫자는 코드가 채운다」 1차) — US 일간·KR 마감브리프, 각 시장 스위치(`numsrc.fill_effective`) 이후
+        # 글만. us-news 는 스위치가 없어 늘 지금 판정 그대로
+        sw = S.fill_effective(market)
+        self.blocking = sw is not None and date >= (fill_effective or sw)
         self.terms = fixed_terms()
         self.news = _try(os.path.join(datadir, 'news', f'{date}.json'))
         nums = _try(AN.numbers_path(datadir, 'news', date))
@@ -69,7 +71,13 @@ class Inputs:
         tsum = {str(it.get('id')): it.get('summary_ko') or '' for it in (tgd or {}).get('items') or []
                 if isinstance(it, dict)}
         self.telegram = AN.lists_for(_try(AN.numbers_path(datadir, 'telegram', date)), tsum)
-        self.ledger = ledger if ledger is not None else F.load_ledger(repo)
+        if ledger is not None:
+            self.ledger = ledger
+        elif market == 'kr':
+            from kr import facts as KF
+            self.ledger = KF.load_ledger(repo)
+        else:
+            self.ledger = F.load_ledger(repo)
         self.cycle_arg = cycle
         self.data = {}
         if market == 'us':
@@ -86,10 +94,28 @@ class Inputs:
             lq = _try(os.path.join(datadir, 'liquidity', 'liquidity.json'))
             if lq is not None:
                 self.data['liquidity'] = lq
+        elif market == 'kr':
+            # 표 네 개 대조(`kr.number_audit`)와 같은 입력 — check_numbers --market kr 이 읽는 그 판
+            from kr import number_audit as K
+            md = _try(os.path.join(datadir, 'kr_market_data.json'))
+            if not isinstance(md, dict):
+                raise S.InputError('kr_market_data.json 이 없거나 읽지 못했다')
+            if md.get('report_date') != date:
+                raise S.InputError(f'kr_market_data report_date {md.get("report_date")} 가 글 날짜 {date} 와 다르다')
+            try:
+                self.data = K.load_inputs(datadir)
+            except K.InputError as e:
+                raise S.InputError(str(e))
+            # 붙여 넣는 섹터 막대(kr_sector.html) — 그날 파일 그대로 실렸을 때만 「생성 블록」으로 본다
+            try:
+                with open(os.path.join(datadir, 'kr_sector.html'), encoding='utf-8') as fh:
+                    self.kr_sector_html = fh.read()
+            except OSError:
+                self.kr_sector_html = None
 
     def cycle_of(self, html):
         """(cycle id | None, 못 쓰는 이유). 일간은 글 속성, 뉴스 글은 같은 날 커밋된 일간의 그 속성."""
-        if self.market == 'us':
+        if self.market in ('us', 'kr'):
             m = re.search(r'data-research-cycle="([^"]+)"', html)
             cyc = m.group(1) if m else None
         else:
@@ -111,12 +137,13 @@ class Inputs:
         if not cycle or self.ledger is None:
             return out
         rec = next((r for r in self.ledger if isinstance(r, dict) and r.get('id') == cycle), None)
-        if rec is None or rec.get('market') != 'us' or rec.get('report_date') != self.date:
+        mk = 'kr' if self.market == 'kr' else 'us'
+        if rec is None or rec.get('market') != mk or rec.get('report_date') != self.date:
             return out
         for src in rec.get('sources') or []:
             sid, snap, sha = src.get('id'), src.get('snapshot'), src.get('sha256')
             try:
-                with open(os.path.join(self.repo, 'research', 'us', snap), 'rb') as fh:
+                with open(os.path.join(self.repo, 'research', mk, snap), 'rb') as fh:
                     raw = fh.read()
             except (OSError, TypeError):
                 out[sid] = None
@@ -142,7 +169,11 @@ def _anc(stack, pred):
 class Classifier:
     def __init__(self, inp, html):
         self.inp, self.html = inp, html
-        self.book = F.Book(inp.datadir, inp.date, inp.ledger, None)
+        if inp.market == 'kr':
+            from kr import facts as KF
+            self.book = KF.Book(inp.datadir, inp.date, inp.ledger, None)
+        else:
+            self.book = F.Book(inp.datadir, inp.date, inp.ledger, None)
         self.detail = {k: 0 for k in ('dv', 'lvl', 'abs_refs', 'stale_refs', 'invalid_refs', 'article_common',
                                       'excluded_code', 'excluded_enum', 'zone_contested', 'zone_note', 'marker_empty')}
         self.web_by = {}
@@ -156,7 +187,7 @@ class Classifier:
         if self.blocking:
             from us import zones as Z
             try:
-                self.zones = Z.load()
+                self.zones = Z.load(market=inp.market)
             except Z.ConfigError as e:
                 raise S.InputError(str(e))
 
@@ -230,6 +261,7 @@ class Classifier:
                     self._take_fact(it)
                     if it.detail.get('stale') and not text[q.end:].startswith(_asof_text(it.detail['stale'])):
                         it.detail['no_asof'] = True
+                    it.detail.pop('note', None)       # 제목·설명에는 표지를 찍지 않는다(채우기와 같다)
                 items.append(it)
         return items
 
@@ -241,6 +273,9 @@ class Classifier:
         sec = next((n for n in stack if n.tag == 'section'), None)
         from us import zones as Z
         name, mode = Z.zone_of(self.zones, titles.get(id(sec), '') if sec is not None else '')
+        if self.inp.market == 'kr' and mode == 'block' and any(
+                n.tag == 'details' and 'data-provenance' in n.attrs for n in stack):
+            mode = 'warn'          # 계산 근거 덩어리는 어느 구역에 있든 1차 warn(설계 KR §3) — US 는 지금 그대로
         it.detail.update(zone=(name, mode))
         it.detail['ref'] = any('data-ref' in n.attrs for st in S.markers_over(b, q) for n in st)
         self._take_fact(it)
@@ -251,6 +286,22 @@ class Classifier:
                 b.text[q.end:].startswith(_asof_text(it.detail['stale']))
             if not ok:
                 it.detail['no_asof'] = True
+        note = it.detail.get('note')
+        if note and not any(n.tag in ('td', 'th') for n in stack) and not self._note_in_block(b, note):
+            # KR 「당일 잠정」 — 채우기가 그 문단의 첫 칸 뒤에 한 번 찍는다. 문단 안에 코드가 찍은 표지가 있어야 한다
+            it.detail['no_note'] = True
+
+    @staticmethod
+    def _note_in_block(b, note):
+        from us import fill as FL
+        want = FL.note_text(note)
+        k = b.text.find(want)
+        while k >= 0:
+            seg = b.segs_in(k, k + 1)
+            if seg and any(n.attrs.get('data-note') == note for n in seg[0].stack):
+                return True
+            k = b.text.find(want, k + 1)
+        return False
 
     def _take_fact(self, it):
         f = getattr(self, '_fact', None)
@@ -263,6 +314,8 @@ class Classifier:
         # 기준일은 관측일이 글 날짜와 다를 때만 — 계산값(dv)은 첫 칸의 날짜를 지니므로 그 날짜가 글 날짜면 찍지 않는다
         if f.status == 'stale' and isinstance(f.date, str) and f.date[:10] != self.inp.date:
             it.detail['stale'] = f.date[:10]
+        if getattr(f, 'note', ''):
+            it.detail['note'] = f.note
 
     def _head_zone(self):
         from us import zones as Z
@@ -299,6 +352,17 @@ class Classifier:
             except N.InputError as e:
                 raise S.InputError(str(e))
             return trace['doc'], trace['kinds']
+        if self.inp.market == 'kr':
+            # KR 표 네 개 — `kr.number_audit` 가 같은 파서로 칸을 가른다(위반 없는 표의 칸·위임된 펀드 블록이 T)
+            from kr import number_audit as K
+            trace = {}
+            try:
+                K.audit(self.html, self.inp.data, self.inp.date, trace=trace)
+            except N.InputError as e:
+                raise S.InputError(str(e))
+            if 'doc' in trace:
+                return trace['doc'], trace['kinds']
+            return K._KrStream(self.html), {}      # 표 대조 적용일 전 글 — 표 칸도 대조하지 않은 숫자다
         return N._Stream(self.html), {}
 
     def _one(self, b, q, kinds, marker_q):
@@ -333,6 +397,8 @@ class Classifier:
             return 'table', ''
         if in_table:
             return 'table', ''
+        if self._kr_sector_ok(allnodes):
+            return 'table', ''
         if q.code:
             self.detail['excluded_code'] += 1
             return 'excluded', 'code'
@@ -362,6 +428,15 @@ class Classifier:
         if _code_node(st):
             return 'unknown', '코드 블록(표식 없음)'
         return 'unknown', '표식 없음'
+
+    def _kr_sector_ok(self, nodes):
+        """KR 섹터 막대(`div.spf-grid`)가 그날 `kr_sector.html` 을 글자 그대로 실었으면 그 안 숫자는 생성 블록이다(대조 끝).
+        한 글자라도 다르면 칸 없는 숫자다 — block 구역이면 위반(설계 KR §3, 막대 숫자 칸은 2차)."""
+        if self.inp.market != 'kr' or not any(n.tag == 'div' and 'spf-grid' in n.attrs.get('class', '').split()
+                                               for n in nodes):
+            return False
+        frag = getattr(self.inp, 'kr_sector_html', None)
+        return bool(frag) and frag in self.html
 
     def _summary_prefix(self, b, guid):
         want = ' '.join(S.norm(self.inp.news_summary.get(guid) or '').split())
@@ -442,9 +517,13 @@ class Classifier:
         return 'excluded', 'enum'
 
     def _set(self, q, stack):
-        """작성자가 정한 문턱(「30년물이 5.05%를 밑돌면」) — 조건 문단(`data-falsifier`·`data-macro-group`) 안에서만.
+        """작성자가 정한 문턱(「30년물이 5.05%를 밑돌면」) — 조건 문단(US `data-falsifier`·`data-macro-group`,
+        KR `data-lede="invalidation"`·`data-hypothesis` 행) 안에서만.
         대조하지 않는다(자료 값이 아니다) — 목록을 기록에 싣는다."""
         cond = any('data-falsifier' in n.attrs or 'data-macro-group' in n.attrs for n in stack)
+        if self.inp.market == 'kr':
+            # KR 의 조건 자리(설계 KR §3) — 무효화 문단(`data-lede="invalidation"`)·열린 가설 표의 행(`data-hypothesis`)
+            cond = any(n.attrs.get('data-lede') == 'invalidation' or 'data-hypothesis' in n.attrs for n in stack)
         if not cond or q.value is None or q.code:
             return 'unknown', '선언 무효'
         self.detail['excluded_set'] = self.detail.get('excluded_set', 0) + 1
@@ -540,6 +619,8 @@ def violations(items, c, f_items=None, removed=()):
             out.append(line(it.why, it))
         if it.detail.get('no_asof'):
             out.append(line('기준일 없음', it))
+        if it.detail.get('no_note'):
+            out.append(line(f'{it.detail["note"]} 표지 없음', it))
     for r in getattr(c, 'head_ref_names', []):
         if r.split('|')[0].strip() not in c.body_refs:
             out.append(f'본문에 없는 이름표 [제목·설명] {r} — 제목·설명의 칸은 본문에도 칸으로 있어야 한다')
@@ -592,8 +673,10 @@ def result(inp, html, first_html=None, removed=(), correction=False):
     first_items = None
     if first_html is not None:
         path_kind, d = S.canonical_of(first_html)
-        want = 'posts' if inp.market == 'us' else 'news'
-        if (path_kind, d) != (want, inp.date):
+        want = 'news' if inp.market == 'us-news' else 'posts'
+        # canonical 경로의 시장 — KR 은 /kr/posts/, US 일간은 /posts/ (같은 날 다른 시장 글을 첫 판으로 받지 않는다)
+        kr_path = bool(re.search(r'<link\s+rel="canonical"\s+href="[^"]*/kr/posts/', first_html))
+        if (path_kind, d) != (want, inp.date) or kr_path != (inp.market == 'kr'):
             why_hist = '첫 판이 이 글의 날짜·시장이 아니다'
         else:
             try:
@@ -643,7 +726,8 @@ def _zone_counts(items):
     return out
 
 
-_ASOF_RX = re.compile(r'\(\d{1,2}월 \d{1,2}일 기준\)')
+# 코드가 찍는 표지 — 기준일 「(M월 D일 기준)」·월값 「(M월 기준)」·KR 잠정 수급 「(당일 잠정)」(us/fill.py)
+_ASOF_RX = re.compile(r'\(\d{1,2}월(?: \d{1,2}일)? 기준\)|\(당일 잠정\)')
 
 
 def _sent_key(text, a, e, in_sent, q, blocking):
@@ -660,7 +744,8 @@ def _sent_key(text, a, e, in_sent, q, blocking):
 
 
 def _asof_text(date):
-    return f'({int(date[5:7])}월 {int(date[8:10])}일 기준)'
+    from us import fill as FL
+    return FL.asof_text(date)          # 월값(「2026-10」)은 「(10월 기준)」
 
 
 def _strict_ok(q, f, flags):
@@ -679,6 +764,16 @@ def _strict_ok(q, f, flags):
         return False
     if q.korean:
         return float(q.value) == exp
+    if len(q.runs) == 2 and q.unit == '원' and 'lvl' not in flags:
+        # 원화 조·억 사슬(KR 설계 §11.1, 채우기 `us/fill.jo_eok` 와 같은 꼴) — 억원 단위로 반올림해 대조
+        from us import fill as FL
+        m = FL._JO_EOK.fullmatch(q.raw.lstrip('+' + FL.MINUS))
+        if m:
+            written = int(m.group(1).replace(',', '')) * 10000 + int(m.group(2).replace(',', ''))
+            want = Decimal(repr(abs(exp) / 1e8)).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+            if want == 0 or (q.sign and (q.sign == '-') != (exp < 0)):
+                return False
+            return Decimal(written) == want
     if len(q.runs) != 1:
         return False
     a, b = q.runs[0]

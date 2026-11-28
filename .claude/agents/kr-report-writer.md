@@ -79,6 +79,31 @@ model: opus
 - provisional=true → 수급 문장에 **"당일 잠정"** 명시. "외국인이 X억 순매수(당일 잠정)"처럼.
 - stale(전 거래일) → **"전 거래일(YYYY-MM-DD) 기준"** 명시, 당일 수급인 양 쓰지 않는다.
 - 절대 금지: 당일 수급 수치를 확정인 양 창작·반올림·추정. 없으면 라벨대로 쓰거나 축소한다.
+- **`common.numsrc.KR_FILL_EFFECTIVE` 이후 글**: 칸(`data-ref`)을 단 수급 숫자의 「(당일 잠정)」·「(M월 D일 기준)」은 **코드가 찍는다** — 직접 쓰지 않는다(아래 「숫자 칸」). 칸 없이 쓴 수급 문장의 라벨 규칙은 위 그대로다.
+
+## 숫자 칸 — 코드가 채운다 (2026-11-28, `common.numsrc.KR_FILL_EFFECTIVE` 이후 글 — 지금 스위치는 꺼져 있다)
+
+스위치 전 글은 이 절의 표식을 **달아도 된다**(달면 숫자 출처 기록에 「자료로 확인」으로 세어지고, 달지 않아도 막히지 않는다 — 켜기 전에 다는 비율을 잰다). 스위치 뒤 글은 아래를 지켜야 발행된다. 조립 뒤 `fill_numbers.py --market kr` 가 칸 안 숫자를 칸 값으로 다시 쓰고, 최종 검사(`check_number_sources --market kr`)가 다시 본다.
+
+- **자료 값은 칸으로**: 표 밖 문장의 kr/data 숫자는 `<span data-ref="별칭:경로">…</span>` 로 감싼다. 값은 지금처럼 **쓴다** — 쓴 글자가 자릿수·부호·단위·배율·쉼표(조·억)를 정하고 칸 값과 대조된다(반올림 half-up 한 번, 다르면 덮지 않고 되돌아온다). 예: 외국인은 코스피를 <span data-ref="kf:KOSPI[2026-11-26].foreign|abs">973억원</span> 순매도했다 → 코드가 「(당일 잠정)」을 그 뒤에 찍는다.
+- **별칭**: `km` kr_market_data · `ki` kr_intraday · `kf` kr_flows · `kt` kr_top_value · `kx` kr_index_etf · `ks` kr_session · `ke` kr_econ · `kv` kr_stance_eval · `kmv` kr_movers · `kn` kr_industry · `kq` kr_stock_moves · `kte` kr_technical · `ksec` kr_sector.json · `rl` 연구 원장 · `dv` 계산값. **아래 표에 없는 경로는 칸이 아니다**(「칸 없음」). `kb`(아시아 세션 유닛 블록)는 칸이 없다 — 블록은 `check_fund` 가 다시 그려 비교한다.
+
+| 묶음 | 칸(11/26 자료로 풀리는 예) |
+|---|---|
+| 지수 | <span data-ref="km:indices.KOSPI.close">4,711.21</span> · <span data-ref="km:indices.KOSPI.change_pct">0.29%</span> · 장중 <span data-ref="ki:KOSPI_ohlc.high">4,817.77</span>(`open·high·low·prevClose`), 30분봉 `ki:KOSPI[13:30].close` |
+| 수급(억원, 행 날짜 = 관측일) | <span data-ref="kf:KOSPI[2026-11-26].institution">7,542억원</span> · 전일 <span data-ref="kf:KOSPI[2026-11-25].institution">39억원</span>(코드가 「(11월 25일 기준)」) · 5거래일 합 <span data-ref="dv:sum(kf:KOSPI.institution,5)">8,743억원</span> |
+| 거래대금(백만원 → 조원) | <span data-ref="kt:[SK하이닉스].value">3.59조원</span> — 묶은 종목 수는 표의 「N종 합산」 |
+| 이웃·환율 | <span data-ref="ks:asia_peers.rows.닛케이">0.86%</span> · 평균 대비 <span data-ref="ks:asia_peers.relative_pp">-0.85%p</span> · 원/달러 <span data-ref="ks:usdkrw_intraday.close">1,342.88원</span> · 전일 미국 `ks:us_prev.rows.<지수>`(늘 한 세션 전 — 기준일이 찍힌다) · 장중 선물 `ks:us_futures_during_kr.ES.pct`(`collect.missing` 에 오른 행은 「칸 무효」 — 11/26 ES·NQ) |
+| 금리(`ke:series[이름]`) | <span data-ref="ke:series[국고채 3년].value">3.622%</span> · <span data-ref="ke:series[국고채 3년].bp">3.9bp</span> · 기준금리 <span data-ref="ke:series[한국은행 기준금리].value">3.00%</span>(월값 — 코드가 「(10월 기준)」) · 기대 스프레드 <span data-ref="ke:expectations.policy.bp">62.2bp</span>(기준금리가 든 스프레드도 월 기준) |
+| 판정 | 무효화 레벨 <span data-ref="kv:level">5,046</span>(어제 적은 값 — 기준일이 찍힌다) · `kv:observed` |
+| 업종·종목·기술(수집 도장이 있는 날부터) | <span data-ref="kn:[반도체와반도체장비].change_pct">1.57%</span> · <span data-ref="kq:[SK하이닉스].change_pct">2.23%</span>(KRX 종가 기준) · <span data-ref="kte:코스피.ichimoku.tenkan">4,957.4</span>(`ma.ma20`·`bollinger.upper`·`swing.low_20` 등) · 섹터 <span data-ref="ksec:sectors.반도체.1D">0.95%</span> |
+| 센 값·계산 | <span data-ref="dv:count(ksec:sectors)">12개</span> 섹터 가운데 <span data-ref="dv:count(ksec:1D,>0)">4개</span>(짧은 꼴 `dv:count(별칭:필드,조건)` — `ksec`·`kn`·`kq`·`kt`, 긴 꼴 `dv:count(ksec:sectors,1D,>0)`, 조건 `>`·`>=`·`<`·`<=`) · 장중 고가와 전일 종가 차 <span data-ref="dv:diff(ki:KOSPI_ohlc.high,ki:KOSPI_ohlc.prevClose)">120.26</span>(`dv:diff`·`dv:pctchg` 는 같은 묶음 두 칸) |
+
+- **쓴 글자는 모양만 정한다**: 「(M월 D일 기준)」(관측일 ≠ 글 날짜)·「(M월 기준)」(월값)·「(당일 잠정)」(그날 잠정 수급 — 문단마다 첫 칸 뒤 한 번)은 **코드가 찍는다**. 직접 쓰지 않는다 — 표지를 지우거나 빼면 막힌다. 조·억은 「1조645억원」「1조8,193억원」처럼 쓴 꼴(억 부분의 쉼표)을 따른다. 음수 칸을 부호 없이(「973억원 순매도」) 쓰면 `|abs` — 양수 칸에 달면 막힌다: 전일 외국인 <span data-ref="kf:KOSPI[2026-11-25].foreign|abs">1조8,193억원</span> 순매도, 5거래일 <span data-ref="dv:sum(kf:KOSPI.foreign,5)|abs">2조4,552억원</span> 순매도, 아시아 평균보다 <span data-ref="ks:asia_peers.relative_pp|abs">0.85%p</span> 낮았다. 단위는 칸 안에, `%p`·`bp` 로(「%포인트」는 칸 단위가 아니다).
+- **표 네 개(지수 & 장중·수급 ×2·거래대금 상위·환율·금리) 안에는 칸을 달지 않는다** — 표는 `check_numbers` 가 칸째 대조하고, 그 표 안 span 은 속성 `class` 만 허용된다. 그 밖의 표(기술적 레벨 표 등)는 block 구역이면 칸을 단다.
+- **칸이 없는 숫자**: 손으로 고른 묶음의 개수(「반도체 연관 3종」)는 `<span data-nx="enum">3종</span>`, 기사·발췌 숫자는 `data-src="web:<source_id>"`(이번 cycle 기록의 출처 id)·`data-src="news:<guid>"`, 텔레그램은 `data-tg="<id>"`. 조건 자리(`data-lede="invalidation"` 문단·열린 가설 표의 `data-hypothesis` 행)의 작성자 문턱은 `data-nx="set"` — 그 밖(기술 시나리오 문단 등)에 달면 「선언 무효」다. 기술 시나리오의 레벨은 `kte:` 칸으로 단다.
+- **block 구역**(`config/number_fill.json` `markets.kr` — 오늘의 장·지수 & 장중·수급·거래대금 상위 종목·환율·금리·일봉 차트·업종·섹터 멀티기간 수익률·특징주·대장주·기술적 분석)에서는 칸도 출처 표식도 없는 숫자를 쓰지 못한다 — 빼고 작업 공간 `removed.json` 에 `[{"number": "…", "sentence": "<첫 판 문장 그대로>", "reason": "출처 없음|칸 없음|문장 고쳐 씀"}]` 로 적는다(검사 결과 JSON 의 `removal.wanted` 항목을 그대로). 자료 값과 기사 값이 섞인 차(「37bp」)는 두 값을 따로 쓰고 차는 `<details data-provenance>` 안에만 둔다(그 덩어리는 어느 구역이든 warn). 붙여 넣는 섹터 막대(`kr_sector.html`)는 글자 그대로 두면 생성 블록으로 대조가 끝난다.
+- **제목·메타 설명의 숫자**는 `meta.json` 에 `"title_refs": [칸 이름표…]`·`"summary_refs": [...]` 를 숫자 순서대로 — 그 이름표는 본문에도 칸으로 있어야 한다.
 
 ## 보고서 구조 (한국 특화, 순서 고정 — 2026-10-20 배치)
 
@@ -282,7 +307,7 @@ spec §4.4. 한국 증시는 정책·정치 변수가 밸류에이션을 직접 
 브리프 완성 후 아래를 모두 확인한다(입력에 없는 값은 새로 웹서치하지 않는다 — 없으면 그 행·주장을 빼고 재구성한다, 삭제 > 창작):
 - [확인필요]·빈 셀 0건(grep 확인).
 - **수급 신선도 라벨 일치**: 본문 수급 서술의 기준일이 `flows_date`와 일치하는지, provisional/stale이 라벨링됐는지 대조.
-- 표 수치 5개+ 를 kr/data/* 원본과 대조. **프로그램 순매수(차익·비차익·전체)와 기술적 레벨(MA·볼린저·구름·시나리오 트리거/목표/손절)은 각각 kr_program.json·kr_technical.json 값과 일치**해야 한다(시나리오에 원본에 없는 레벨 창작 금지).
+- 표 수치 5개+ 를 kr/data/* 원본과 대조(`KR_FILL_EFFECTIVE` 이후 글은 문장 수치를 손으로 대조하지 않는다 — 칸을 단 숫자는 `fill_numbers`·`check_number_sources` 가 맞춘다. 표 네 개는 늘 `check_numbers`). **프로그램 순매수(차익·비차익·전체)와 기술적 레벨(MA·볼린저·구름·시나리오 트리거/목표/손절)은 각각 kr_program.json·kr_technical.json 값과 일치**해야 한다(시나리오에 원본에 없는 레벨 창작 금지).
 - **장중 수급 대조**: 앵커 표의 모든 값이 `kr_flows_intraday.json`의 `points`와 1:1 일치. 서술에 등장하는 **모든 시각**이 `points`·`extremes`·`turns`에 실재. 장중값과 확정값이 섞이지 않았는지 확인 — 일별 표는 `kr_flows.json`, 서브블록은 `kr_flows_intraday.json`이며 두 수치가 다른 게 정상이다.
 - **선행 요약 대조 (§2가 맨 앞으로 온 뒤 필수)**: §2 전략 코멘트에 등장하는 모든 수치를 아래 해당 섹션의 표·문단 값과 1:1 대조한다. 전략 코멘트가 표보다 먼저 나오므로 불일치가 독자에게 가장 먼저 보인다 — 하나라도 어긋나면 발행 중단.
 - **테마 잔존 확인**: 테마 섹션이 다시 들어가지 않았는지 확인(`grep -n '테마' 산출물`로 표·`<h2>` 형태의 테마 블록이 없는지). 본문 산문에서 산업을 가리키는 일반적 표현은 허용.

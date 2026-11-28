@@ -842,6 +842,13 @@
      "covered_by": null
     },
     {
+     "path": "<datadir>/kr_sector.json",
+     "class": "writer",
+     "name": "업종 멀티기간 숫자 칸",
+     "risk": "kr_sector.html 막대와 같은 값(2026-11-28) — 문장 숫자 칸(ksec:)의 출처. KR 스위치(KR_FILL_EFFECTIVE) 전에는 대조되지 않는다",
+     "covered_by": "check_number_sources(KR 스위치 뒤 — 칸을 단 문장 숫자)"
+    },
+    {
      "path": "<datadir>/kr_fund_view.html",
      "class": "writer",
      "name": "아시아 세션 유닛 블록",

@@ -135,17 +135,25 @@ def _violation_lines(output, name=None):
 
 
 def _number_sources_gate(item, post, data, clone):
-    """US 일간 글이 「숫자는 코드가 채운다」 막는 판(글 날짜 >= `numsrc.FILL_EFFECTIVE`)이면 숫자 출처 재검사 — 정정이 칸 숫자를
-    칸 값과 다르게 바꾸거나 block 구역에 칸 없는 숫자를 새로 쓰면 막는다. 정정에는 첫 판이 없다(`--correction`).
-    그 전 글은 게이트 목록이 그대로다(KR 설계 §11.3, US 에도)."""
-    m = re.fullmatch(r'posts/(\d{4}-\d{2}-\d{2})\.html', str(item.path))
-    if item.section != 'us' or not m:
-        return None
+    """US 일간·KR 마감브리프 글이 「숫자는 코드가 채운다」 막는 판(글 날짜 >= 그 시장 스위치 — US `numsrc.FILL_EFFECTIVE`,
+    KR `numsrc.KR_FILL_EFFECTIVE`)이면 숫자 출처 재검사 — 정정이 칸 숫자를 칸 값과 다르게 바꾸거나 block 구역에 칸 없는
+    숫자를 새로 쓰면 막는다. 자료는 발행 커밋 판(`data` — 정정기가 이미 쓰는 근거 폴더), 정정에는 첫 판이 없다
+    (`--correction`). 그 전 글은 게이트 목록이 그대로다(KR 설계 §11.3)."""
     from common import numsrc
-    if m.group(1) < numsrc.FILL_EFFECTIVE:
+    if item.section == 'us':
+        m = re.fullmatch(r'posts/(\d{4}-\d{2}-\d{2})\.html', str(item.path))
+        market = 'us'
+    elif item.section == 'kr':
+        m = re.fullmatch(r'kr/posts/(\d{4}-\d{2}-\d{2})\.html', str(item.path))
+        market = 'kr'
+    else:
         return None
-    return ('check_number_sources.py', ['--market', 'us', '--date', m.group(1), '--html', post,
+    if not m or m.group(1) < numsrc.fill_effective(market):
+        return None
+    return ('check_number_sources.py', ['--market', market, '--date', m.group(1), '--html', post,
                                         '--datadir', str(data), '--repo', str(clone), '--correction'])
+
+
 _ALL_GATES = frozenset(['check_macro.py', 'check_readability.py', 'check_style.py', 'check_contested.py',
                         'check_sources.py', 'check_number_sources.py',
                         'verify_post.py', *(f'check_{n}.py' for n in
@@ -223,6 +231,9 @@ def _gates(root, clone, item, evidence, timeout, allowed=(), record=None, baseli
             gates.append((f'check_{name}.py', _kr_datadir_args(name, post, data, item.path)))
         gates.append((f'check_{KR_STANCE_GATE}.py', ['--html', post, '--datadir', str(data),
                                                     '--next', str(data / 'kr_stance.json')]))
+        ns = _number_sources_gate(item, post, data, clone)
+        if ns:
+            gates.append(ns)
     contested = _contested_gate(clone, item, post)
     if contested:
         gates.append(contested)

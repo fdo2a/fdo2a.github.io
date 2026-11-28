@@ -57,6 +57,7 @@ class Fact:
     fld: str = ''
     scale: float = 1.0               # 값 × scale = 인쇄 절대값(배율 포함)
     conv: dict = field(default_factory=dict)   # 다른 인쇄 단위 → 곱(예: %p 칸을 bp 로 ×100)
+    note: str = ''                   # 관측일 말고 코드가 찍을 표지 글자(KR 「당일 잠정」, 2026-11-27) — US 칸에는 없다
 
 
 class Miss(Exception):
@@ -78,8 +79,12 @@ def _num(x):
 _SEG = re.compile(r'([^.\[\]]+)|\[([^\]]+)\]')
 
 
-def _walk(obj, path):
-    """경로 → (실제 열쇠들, 잎, 잎의 부모 사전, 지나온 사전들). 키는 공백·& 를 빼고 대소문자 없이. 둘 이상 맞으면 Miss."""
+SEL_FIELDS = ('id', 'key', 'name', 'label_ko', 'fred_id', 'term')
+
+
+def _walk(obj, path, fields=SEL_FIELDS):
+    """경로 → (실제 열쇠들, 잎, 잎의 부모 사전, 지나온 사전들). 키는 공백·& 를 빼고 대소문자 없이. 둘 이상 맞으면 Miss.
+    `fields` = 목록 항목 [sel] 을 맞춰 볼 이름 칸(KR 은 `kr.facts.SEL_FIELDS` — 날짜·시각·라벨)."""
     keys, parents, cur = [], [], obj
     for m in _SEG.finditer(path):
         name, sel = m.group(1), m.group(2)
@@ -96,8 +101,7 @@ def _walk(obj, path):
             if not isinstance(cur, list):
                 raise Miss('칸 없음', f'[{sel}] 앞이 목록이 아니다')
             hit = [it for it in cur if isinstance(it, dict) and any(
-                _key(it.get(f)) == _key(sel) for f in ('id', 'key', 'name', 'label_ko', 'fred_id', 'term')
-                if isinstance(it.get(f), str))]
+                _key(it.get(f)) == _key(sel) for f in fields if isinstance(it.get(f), str))]
             if not hit and sel.isdigit() and int(sel) < len(cur) and isinstance(cur[int(sel)], dict):
                 hit = [cur[int(sel)]]           # 이름 없는 목록 항목(원장 expectations·reactions)은 자리 번호로
             if len(hit) != 1:

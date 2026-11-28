@@ -287,6 +287,32 @@ def index_etf_collect(report_date, index_etf, error):
                    empty="has_data" if index_etf else "confirmed_none", checked=len(index_etf))
 
 
+def list_collect(report_date, source, rows, error):
+    """목록형 비-코어 파일(`kr_industry.json`·`kr_stock_moves.json`)의 도장(2026-11-28, 숫자는 코드가 채운다 KR) —
+    예외면 failed, 빈 목록도 failed(이 둘은 「대상 없음」인 날이 없다 — 업종·거래대금 상위는 장이 열리면 늘 있다)."""
+    from common import collect_status as C
+    if error:
+        return C.failed(report_date, source, error)
+    if not rows:
+        return C.failed(report_date, source, "목록이 비었다")
+    return C.build("ok", report_date, source, empty="has_data", checked=len(rows))
+
+
+def technical_collect(report_date, technical_out):
+    """`kr_technical.json` 의 도장 — 종목마다 일봉 계산. 계산이 죽은 종목은 결측, 마지막 봉이 그날이 아닌 종목은
+    `stale:<이름>:<날짜>`(econ_collect 와 같은 꼴) — 하나라도 있으면 partial 이라 그날 기술 레벨 칸은 풀리지 않는다."""
+    from common import collect_status as C
+    missing = []
+    for name, _ in TECH_SPECS:
+        row = technical_out.get(name)
+        if not isinstance(row, dict) or "error" in row:
+            missing.append(name)
+        elif row.get("as_of") != report_date:
+            missing.append(f"stale:{name}:{row.get('as_of') or 'unknown'}")
+    return C.by_counts(report_date, "yfinance 일봉(기술 지표)", missing, len(TECH_SPECS),
+                       checked=len(TECH_SPECS) - sum(1 for m in missing if not m.startswith("stale:")))
+
+
 def main(outdir: str, assetdir: str = "kr/assets"):
     from kr.history import resolve_report_date
     os.makedirs(outdir, exist_ok=True)
@@ -420,7 +446,7 @@ def main(outdir: str, assetdir: str = "kr/assets"):
         top_error = str(e)[:200]
 
     # 개별주 등락 — KRX 종가 기준(yfinance). 네이버 등락은 넥스트레이드 통합가라 쓰지 않는다. 비-코어.
-    moves = []
+    moves, moves_error = [], None
     try:
         if candidates:
             tickers = [f'{c["code"]}.KS' for c in candidates]
@@ -434,10 +460,10 @@ def main(outdir: str, assetdir: str = "kr/assets"):
             moves = krx_changes(candidates, closes, report_date)
     except Exception as e:
         print(f"stock_moves failed: {e}", file=sys.stderr)
-        moves = []
+        moves, moves_error = [], f"{type(e).__name__}: {e}"
 
     # 섹터 멀티기간 수익률 (대표 ETF, yfinance) — 바 차트용
-    sector_rows = []
+    sector_rows, sector_error = [], None
     try:
         pairs = list(sectors.SECTOR_ETFS.items())
         batch = yf.download([tk for _, tk in pairs], period="2y",
@@ -446,18 +472,18 @@ def main(outdir: str, assetdir: str = "kr/assets"):
             if tk not in getattr(batch, "columns", []):
                 continue
             sector_rows.append({"name": name, "ret": sectors.multi_horizon_returns(batch[tk])})
-    except Exception:
-        sector_rows = []
+    except Exception as e:  # noqa: BLE001 — 비-코어. 막대와 숫자 칸(kr_sector.json)이 함께 빠진다
+        sector_rows, sector_error = [], f"{type(e).__name__}: {e}"
     sector_html = sectors.render_sector_html(sector_rows) if sector_rows else ""
 
     # 업종 1D 주도 크로스체크 (등락률 ∧ breadth) — Naver 업종 유니버스
-    industry = []
+    industry, industry_error = [], None
     try:
         industry = flag_leadership(sources.fetch_industry(),
                                    ret_key="change_pct", value_key="breadth",
                                    strong_note="폭넓은 상승 주도", weak_note="좁은 상승·개별종목")
-    except Exception:
-        industry = []
+    except Exception as e:  # noqa: BLE001 — 비-코어
+        industry, industry_error = [], f"{type(e).__name__}: {e}"
 
     # 움직인 종목 — 지수 기여 상·하위 2 + |등락| ≥ 5% 를 업종·방향으로 묶어 최대 5묶음.
     # 리서치가 묶음마다 「왜」를 찾는다(2026-09-24). 업종은 후보만 조회한다. 비-코어.
@@ -562,6 +588,13 @@ def main(outdir: str, assetdir: str = "kr/assets"):
     _write(outdir, "kr_stock_moves.json", moves)
     _write(outdir, "kr_movers.json", kr_movers)
     _write(outdir, "kr_industry.json", industry)
+    # 문장 숫자 칸(숫자는 코드가 채운다 KR, 2026-11-27) — 업종·개별주·기술 레벨에 수집 도장, 섹터 막대의 숫자 칸.
+    # 파일 꼴은 그대로 두고(목록·이름 사전) 도장은 곁 기록에 적는다
+    C.record_sidecar(outdir, "kr_industry.json", list_collect(report_date, "Naver 업종 등락·폭", industry, industry_error))
+    C.record_sidecar(outdir, "kr_stock_moves.json",
+                     list_collect(report_date, "Naver 거래대금 상위 + yfinance KRX 일봉", moves, moves_error))
+    C.record_sidecar(outdir, "kr_technical.json", technical_collect(report_date, technical_out))
+    _write(outdir, "kr_sector.json", sectors.sector_json(report_date, sector_rows, sector_error))
     _write(outdir, "kr_theme.json", theme_rows)
     _write(outdir, "kr_intraday.json", {**intraday,
                                         "collect": intraday_collect(report_date, intraday, intraday_dates)})

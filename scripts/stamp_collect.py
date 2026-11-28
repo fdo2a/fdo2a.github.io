@@ -70,6 +70,7 @@ REGISTRY = {
         'news/{D}.json': None, 'kr_program.json': None, 'kr_technical.json': None,
         'kr_stock_moves.json': None, 'kr_industry.json': None, 'kr_theme.json': None,
         'kr_flows_intraday.json': None, 'kr_charts_manifest.json': None,
+        'kr_sector.json': None,          # 섹터 막대의 숫자 칸(2026-11-28, 숫자는 코드가 채운다 KR)
         'kr_sector.html': 'kr_market_data.json', 'kr_fund_view.html': 'kr_fund_view.json',
     },
 }
@@ -90,7 +91,10 @@ STEP_OF = {
     'kr': {'kr_market_data.json': 'collect', 'kr_session.json': 'collect', 'kr_movers.json': 'collect',
            'kr_fund_view.json': 'collect', 'kr_stance_eval.json': 'collect', 'kr_flows.json': 'collect',
            'kr_intraday.json': 'collect', 'kr_econ.json': 'collect', 'kr_top_value.json': 'collect',
-           'kr_index_etf.json': 'collect', 'telegram/{D}.json': 'telegram'},
+           'kr_index_etf.json': 'collect', 'telegram/{D}.json': 'telegram',
+           # 문장 숫자 칸의 도장(2026-11-28, 숫자는 코드가 채운다 KR) — 목록형 셋은 곁 기록, kr_sector.json 은 칸
+           'kr_industry.json': 'collect', 'kr_stock_moves.json': 'collect', 'kr_technical.json': 'collect',
+           'kr_sector.json': 'collect'},
 }
 # 단계가 성공하고도 일부러 다시 쓰지 않는 파일 — 요약이 있는 날의 텔레그램 파일은 동결된다(fetch_telegram.frozen).
 # 뉴스도 요약이 끝난 날은 동결된다(fetch_news.frozen — 단 collect 가 ok 가 아닌 판은 동결하지 않는다).

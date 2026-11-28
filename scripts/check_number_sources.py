@@ -6,6 +6,9 @@
           [--tg <W>/telegram.json] [--cycle <CYCLE_ID>] [--first <W>/numsrc_first.html] [--json]
   python3 scripts/check_number_sources.py --market us-news --date D --html news_industry_D.html --datadir <W> --repo . \\
           [--tg <W>/telegram_news.json] [--first <W>/numsrc_first_news.html] [--json]
+  python3 scripts/check_number_sources.py --market kr --date D --html <W>/kr_brief_D.html --datadir kr/data --repo . \
+          [--tg <W>/telegram.json] [--cycle <CYCLE_ID>] [--first <W>/numsrc_first.html] \
+          [--removed <W>/removed.json] [--json]
 
 처음 2주는 **아무것도 막지 않는다**(config/prepub_gates.json `required: false`). 확인 불가 숫자는 실패가 아니라 기록에
 싣는 집계다 — 그래서 위반 줄을 내지 않고 `sources` 로만 낸다. 「확인 불가 0」은 「오류 0」이 아니다.
@@ -15,8 +18,14 @@ Exit 0 = 분류 끝(칸 합 == 총수) / 2 = 입력을 읽지 못함·칸 합이
 풀어 위반을 낸다 — 어느 구역이든 칸을 단 숫자의 자료와 다름·표식 오류·칸 무효·기준일 없음, block 구역
 (config/number_fill.json)의 표식 없음·코드 블록(표식 없음)·칸 없음·선언 무효, 첫 판에서 사라졌는데 `removed` 목록
 (`--removed`, 기본 `<datadir>/removed.json`)에 없는 숫자, 본문에 없는 제목 이름표. 위반이 있으면 exit 1.
-`--first` 가 없거나 이 글의 첫 판이 아니면 수정 이력은 `unverifiable`(「수정 이력 확인 불가」, 0 으로 적지 않는다).
-로직 `scripts/us/number_sources.py`·`scripts/common/numsrc.py`·`scripts/us/facts.py`.
+`--first` 가 없거나 이 글의 첫 판이 아니면 수정 이력은 `unverifiable`(「수정 이력 확인 불가」, 0 으로 적지 않는다) —
+막는 판에서는 그것도 위반(「첫 판 확인 불가」, 무인 정정 `--correction` 은 빼고).
+
+**KR 마감브리프(`--market kr`, 2026-11-28)**: 같은 규칙에 KR 칸 풀이기(`scripts/kr/facts.py`)·KR 구역
+(config/number_fill.json `markets.kr`)·표 네 개 대조(`kr.number_audit` 의 칸이 T)를 쓴다. 막는 판은 `numsrc.KR_FILL_EFFECTIVE`
+이후 글(지금은 꺼져 있다 — 세기만 한다). KR 의 `--datadir` 는 레포 `kr/data` 라 첫 판·`removed.json` 은 작업 공간에서 받는다.
+「당일 잠정」 수급 칸은 그 문단에 코드가 찍은 표지가 없으면 「당일 잠정 표지 없음」 위반(기준일 없음과 같은 갈래).
+로직 `scripts/us/number_sources.py`·`scripts/common/numsrc.py`·`scripts/us/facts.py`·`scripts/kr/facts.py`.
 """
 import argparse
 import json
@@ -32,7 +41,7 @@ from common import numsrc as S  # noqa: E402
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--market', choices=('us', 'us-news'), required=True)
+    ap.add_argument('--market', choices=('us', 'us-news', 'kr'), required=True)
     ap.add_argument('--date', required=True)
     ap.add_argument('--html', required=True)
     ap.add_argument('--datadir', required=True)
@@ -40,7 +49,7 @@ def main(argv=None):
     ap.add_argument('--tg')
     ap.add_argument('--cycle')
     ap.add_argument('--first')
-    ap.add_argument('--removed', help='작성자가 뺀 숫자 목록(기본 <datadir>/removed.json, 없으면 빈 목록)')
+    ap.add_argument('--removed', help='작성자가 뺀 숫자 목록(기본 <datadir>/removed.json, 없으면 빈 목록 — KR 은 작업 공간 경로를 준다)')
     ap.add_argument('--correction', action='store_true',
                     help='무인 정정 재검사 — 첫 판·removed 를 보지 않는다(정정에는 첫 판이 없다)')
     ap.add_argument('--json', action='store_true')

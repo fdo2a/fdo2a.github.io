@@ -571,6 +571,50 @@
      ]
     },
     {
+     "name": "check_number_sources",
+     "argv": [
+      "scripts/check_number_sources.py",
+      "--market",
+      "kr",
+      "--date",
+      "{date}",
+      "--html",
+      "{html}",
+      "--datadir",
+      "{datadir}",
+      "--repo",
+      "{repo}"
+     ],
+     "optional_argv": [
+      [
+       "--tg",
+       "{tg}"
+      ],
+      [
+       "--cycle",
+       "{cycle}"
+      ],
+      [
+       "--first",
+       "{first_html}"
+      ],
+      [
+       "--removed",
+       "{workspace}/removed.json"
+      ]
+     ],
+     "kind": "numbers",
+     "required": true,
+     "json": true,
+     "result": "sources",
+     "effective": {
+      "module": "common.numsrc",
+      "attr": "EFFECTIVE"
+     },
+     "_why": "필수(2026-11-28 「숫자는 코드가 채운다」 KR 1차) — 모든 숫자를 출처 칸 하나에. 막는 판 스위치 common.numsrc.KR_FILL_EFFECTIVE 는 꺼져 있다(2099-12-31) — 그 전 글은 위반을 내지 않고 집계만 기록한다(끈 채 재는 기간). 켠 뒤에는 US 와 같은 위반 + 「당일 잠정 표지 없음」으로 exit 1. KR 의 datadir 는 레포 kr/data 라 첫 판(--first-html)·removed.json(--workspace)은 작업 공간에서 받는다. 설계 docs/superpowers/specs/2026-11-20-number-sources.md §16",
+     "inputs": []
+    },
+    {
      "name": "check_research",
      "argv": [
       "scripts/check_research.py",

@@ -107,9 +107,9 @@ _TEST_BLOCK = ('오늘의 장', '주식', '섹터 기간별 수익률', '채권'
 _LIVE_LOAD = Z.load
 
 
-def _test_zones(path=Z.CONFIG):
-    d = _LIVE_LOAD(path)
-    if path == Z.CONFIG:
+def _test_zones(path=Z.CONFIG, market='us'):
+    d = _LIVE_LOAD(path, market)
+    if path == Z.CONFIG and market == 'us':
         d = dict(d, zones=[dict(z, mode='block' if z['title'] in _TEST_BLOCK else z['mode']) for z in d['zones']])
     return d
 

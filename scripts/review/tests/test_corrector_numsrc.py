@@ -40,3 +40,41 @@ def test_violation_key_drops_sentence_and_summary_lines():
     assert k == corrector._violation_lines(after, 'check_number_sources.py')
     # 다른 게이트는 지금 그대로
     assert corrector._violation_lines('경고(문장): x\n[채권] 2Y — 데이터 4.477\n') == ['[채권] 2Y — 데이터 4.477']
+
+
+def test_kr_gate_only_on_or_after_the_kr_switch(monkeypatch):
+    """KR 마감브리프(2026-11-28) — KR 스위치(`numsrc.KR_FILL_EFFECTIVE`, US 와 따로) 이후 글만, 자료는 발행 커밋 판."""
+    from common import numsrc
+    monkeypatch.setattr(numsrc, 'KR_FILL_EFFECTIVE', '2026-12-01')
+    args = ('/c/kr/posts/x.html', Path('/e/kr/data'), Path('/c'))
+    assert corrector._number_sources_gate(_item('kr/posts/2026-11-30.html', 'kr'), *args) is None
+    assert corrector._number_sources_gate(_item('kr/news/2026-12-02.html', 'kr'), *args) is None
+    assert corrector._number_sources_gate(_item('kr/weekly/2026-W49.html', 'kr'), *args) is None
+    assert corrector._number_sources_gate(_item('posts/2026-11-27.html'), *args) is None        # US 는 US 스위치(11/30) 그대로
+    name, argv = corrector._number_sources_gate(_item('kr/posts/2026-12-01.html', 'kr'), *args)
+    assert name == 'check_number_sources.py'
+    assert argv == ['--market', 'kr', '--date', '2026-12-01', '--html', '/c/kr/posts/x.html', '--datadir',
+                    '/e/kr/data', '--repo', '/c', '--correction']
+
+
+def test_kr_default_switch_off_adds_no_gate():
+    assert corrector._number_sources_gate(_item('kr/posts/2026-11-27.html', 'kr'), 'p', Path('d'), Path('c')) is None
+
+
+def test_kr_gate_list_carries_the_number_source_recheck(monkeypatch, tmp_path):
+    """KR 정정의 게이트 목록에 실제로 들어간다 — 다른 게이트 스크립트만 두면 이 검사기가 「없다」로 멈춘다(목록을 짠 뒤,
+    돌리기 전에 스크립트를 찾는 자리)."""
+    import pytest
+    from common import numsrc
+    monkeypatch.setattr(numsrc, 'KR_FILL_EFFECTIVE', '2026-12-01')
+    root = tmp_path / 'root'
+    (root / 'scripts').mkdir(parents=True)
+    for name in ('check_session.py', 'check_weight.py', 'check_movers.py', 'check_fund.py', 'check_numbers.py',
+                 f'check_{corrector.KR_STANCE_GATE}.py', 'check_readability.py', 'check_style.py', 'verify_post.py'):
+        (root / 'scripts' / name).write_text('', encoding='utf-8')
+    with pytest.raises(RuntimeError, match='required gate missing: check_number_sources.py'):
+        corrector._gates(root, tmp_path / 'clone', _item('kr/posts/2026-12-01.html', 'kr'), tmp_path / 'ev', 10)
+    monkeypatch.setattr(numsrc, 'KR_FILL_EFFECTIVE', '2099-12-31')
+    with pytest.raises(Exception) as e:        # 스위치 전 — 이 검사기를 찾지 않는다(다음 단계에서 다른 이유로 멈춘다)
+        corrector._gates(root, tmp_path / 'clone', _item('kr/posts/2026-12-01.html', 'kr'), tmp_path / 'ev', 10)
+    assert 'check_number_sources' not in str(e.value)

@@ -7,6 +7,7 @@
   # 최종(실제로 올릴 파일, 노트 붙인 뒤) — 같은 목록을 돌리고 결과를 기록한다
   python3 scripts/run_gates.py record --market us --date D --html posts/D.html --datadir <W> --repo . \\
           [같은 선택 인자] [--first-html <W>/numsrc_first.html] --out verification/us/D.json
+  # KR(2026-11-28): --datadir kr/data --first-html <W>/numsrc_first.html --workspace <W> (check·record 둘 다 — removed.json 자리)
   # US 뉴스·산업 글(2026-11-20): --market us-news --html news/D.html --tg <W>/telegram_news.json --contested <W>/contested.json
   # 커밋 직전(index) / push 직전(HEAD) — 기록과 그 판의 글·검사 코드·입력이 짝인지
   python3 scripts/run_gates.py verify --market us --date D --repo . (--index | --rev HEAD) [--datadir <W>]
@@ -57,6 +58,7 @@ def _ctx(a):
             'repo': repo, 'date': a.date, 'tg': os.path.abspath(a.tg) if a.tg else None,
             'stance_next': os.path.abspath(a.stance_next) if a.stance_next else None, 'cycle': a.cycle,
             'first_html': os.path.abspath(a.first_html) if a.first_html else None,
+            'workspace': os.path.abspath(a.workspace) if getattr(a, 'workspace', None) else None,
             'contested': os.path.abspath(a.contested) if a.contested else None}
 
 
@@ -94,6 +96,8 @@ def _main1(argv=None):
         p.add_argument('--cycle')
         # 숫자 출처 검사의 첫 판(2026-11-20) — 게이트를 처음 돌리기 전 초안 사본. 없으면 수정 이력이 「확인 불가」로 기록된다
         p.add_argument('--first-html')
+        # 작업 공간(2026-11-28, KR) — KR 의 --datadir 는 레포 kr/data 라 숫자 출처 검사의 removed.json 을 여기서 받는다
+        p.add_argument('--workspace')
         p.add_argument('--contested', help='us-news: 쟁점 분석 결과(<workspace>/contested.json)')
         p.add_argument('--config', default=DEFAULT_CONFIG)
         if name == 'record':
@@ -218,6 +222,7 @@ def _main2(argv=None):
         p.add_argument('--stance-next')
         p.add_argument('--cycle')
         p.add_argument('--first-html')          # 숫자 출처 검사의 첫 판(1판과 같다)
+        p.add_argument('--workspace')           # KR removed.json 의 자리(1판과 같다)
         p.add_argument('--contested', help='us-news: 쟁점 분석 결과(<workspace>/contested.json)')
         p.add_argument('--config', default=DEFAULT_CONFIG)
         if name == 'record':

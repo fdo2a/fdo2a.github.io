@@ -734,7 +734,10 @@ def _fund_delegated(html, doc, by_title, data, date):
 
 # ── 본체 ────────────────────────────────────────────────────────────────
 
-def audit(html, data, date, effective=None):
+def audit(html, data, date, effective=None, trace=None):
+    """`trace`(사전)를 주면 판정과 무관한 부산물을 채운다(2026-11-28, 숫자는 코드가 채운다 KR) — 숫자 출처 검사가 같은
+    파서·같은 노드로 「표 대조」 칸을 가른다: `trace['doc']`, `trace['kinds'][흐름 번호]` = 'T'(위반 없는 표의 소유 칸·
+    위임된 펀드 블록) | 'owned_bad'(위반이 난 표의 소유 칸 — 표 단위로 가른다) | 그 밖의 갈래."""
     eff = effective or EFFECTIVE
     if not isinstance(date, str) or not _ISO.fullmatch(date):
         raise InputError(f'글 날짜가 YYYY-MM-DD 가 아니다({date!r})')
@@ -822,6 +825,13 @@ def audit(html, data, date, effective=None):
             res.violations.append(f'[KR {TABLE_NAME[kind]}] — 지도 표가 다른 섹션({title or "섹션 밖"})에 있다')
 
     owned = set()
+    owned_bad = set()          # 위반이 난 표의 소유 칸(trace 용 — 판정에는 쓰지 않는다)
+
+    def table_audit(fn, *args):
+        before, nv = set(owned), len(res.violations)
+        fn(*args)
+        if len(res.violations) > nv:
+            owned_bad.update(owned - before)
     want_n = {'index': 1, 'flows': 2, 'top': 1, 'rates': 1 if series else 0}
     for kind in ('index', 'top', 'rates'):
         if kind not in sec_of:
@@ -831,10 +841,10 @@ def audit(html, data, date, effective=None):
             res.violations.append(f'[KR {TABLE_NAME[kind]}] — 표가 {len(found[kind])}개다(정확히 {want_n[kind]}개){why}')
             continue
         if want_n[kind]:
-            {'index': _audit_index, 'top': _audit_top, 'rates': _audit_rates}[kind](
-                res, found[kind][0], doc, kids, data, owned)
+            table_audit({'index': _audit_index, 'top': _audit_top, 'rates': _audit_rates}[kind],
+                        res, found[kind][0], doc, kids, data, owned)
     if 'flows' in sec_of:
-        _audit_flows(res, found['flows'], sec_of['flows'], doc, kids, flows, owned)
+        table_audit(_audit_flows, res, found['flows'], sec_of['flows'], doc, kids, flows, owned)
 
     fund_node = _fund_delegated(html, doc, by_title, data, date)
     fund_blocks = [n for n in doc.nodes if 'data-fund-kr' in n.attrs]
@@ -862,7 +872,9 @@ def audit(html, data, date, effective=None):
             _unverified(res, kind, n)
         block, ctx = [], None
 
-    for item in doc.stream:
+    if trace is not None:
+        trace['doc'], trace['kinds'] = doc, {}
+    for idx, item in enumerate(doc.stream):
         if item is None:
             flush()
             continue
@@ -880,6 +892,12 @@ def audit(html, data, date, effective=None):
                 kind = KIND_TABLE
             else:
                 kind = KIND_PROSE
+        if trace is not None:
+            if kind == 'owned':
+                cell = next((n for n in stack if id(n) in owned), None)
+                trace['kinds'][idx] = 'T' if cell is not None and id(cell) not in owned_bad else 'owned_bad'
+            else:
+                trace['kinds'][idx] = 'T' if kind == 'deleg' else kind
         if ctx is not None and ctx != kind:
             flush()
         ctx = kind

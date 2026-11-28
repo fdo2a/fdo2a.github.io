@@ -82,13 +82,25 @@ Agent 도구로 `kr-report-writer` 동기 실행. 프롬프트: report_date, kr/
 **위임한 것은 다시 읽지 않는다.** 서브에이전트는 **동기**(`run_in_background: false`)로 부르고, 기다리는 동안 아무것도 열지 않는다. 에이전트 정의 파일(`.claude/agents/*.md`), 그 에이전트가 읽을 데이터 파일, 직전 발행본은 오케스트레이터가 읽지 않는다 — **경로만 넘기고**, 돌아온 산출물과 게이트 출력만 본다. (2026-09-22 KR 실행이 에이전트를 백그라운드로 띄워 두고 지시문 35 KB·데이터 12개·직전 발행본을 다시 읽다가 5시간 한도로 죽었다.)
 
 **발행 게이트** — (a) `grep -c '확인필요'` = 0; (b) 수급 **문장**의 기준일이 `flows_date` 와 일치하고 provisional/stale 라벨이 있는지(표 제목 라벨은 (c) 의 게이트가 본다); (c) 표 네 종(지수 & 장중·수급·거래대금 상위·환율·금리)의 숫자는 아래 실행 목록의 `check_numbers`(KR, 2026-11-16 부터)가 칸마다 kr/data/* 와 대조한다 — 수기 대조는 **문장 수치** 5개 이상만 원본과 맞춘다. 실패 시 재작성. **완성본만 발행 — 코어 표에 구멍이 있으면 발행 중단, PushNotification 으로 누락 보고.**
+**`common.numsrc.KR_FILL_EFFECTIVE` 이후 글은 (b) 와 (c) 의 「문장 수치 5개 이상 수기 대조」를 하지 않는다** — 칸을 단 문장 숫자는 코드가 채우고 「(당일 잠정)」·기준일 표지를 찍으며, 최종 검사(`check_number_sources`)가 값·표지를 다시 본다. 그 전 글(지금 — 스위치는 꺼져 있다)은 (b)·(c) 를 그대로 한다. (a) 와 표 네 종은 늘 그대로다.
 
 아래 게이트는 실패하면 **출력에 찍힌 위반을 그대로** writer 에게 넘겨 다시 돌린다(게이트 소스를 읽지 않는다).
 
+**조립 순서(2026-11-28 「숫자는 코드가 채운다」 KR)**: 작성(`render_post --market kr`) → 첫 판 복사(한 번만) → `fill_numbers.py` → `apply_readability.py` → 게이트(`run_gates` check) → 위반이면 작성자 수리 → **처음부터**(수리 뒤 다시 render 했으면 fill 부터). 검사 목록에 `check_readability`·`check_style` 이 있으므로 조판을 검사 앞에 둔다. KR 의 `--datadir` 는 레포 `kr/data` 라(`git add -A` 에 딸려 간다) 첫 판·`fill_report.json`·`removed.json` 은 **워크스페이스에** 둔다.
+
 ```bash
+# 처음 돌리기 전에 한 번만: cp <워크스페이스 루트>/kr_brief_[DATE].html <워크스페이스 루트>/numsrc_first.html  (다시 덮지 않는다 — 채우기 전 초안)
+python3 scripts/fill_numbers.py --market kr --date <DATE> --html <kr_brief 절대경로> --datadir kr/data --repo . \
+        --meta <워크스페이스 루트>/kr_brief_[DATE].meta.json --report <워크스페이스 루트>/fill_report.json
+python3 scripts/apply_readability.py <kr_brief 절대경로>
 python3 scripts/run_gates.py check --market kr --date <DATE> --html <kr_brief 절대경로> --datadir kr/data --repo . \
-        --tg <워크스페이스 루트>/kr_telegram.json --stance-next <워크스페이스 루트>/kr_stance_next.json --cycle <CYCLE_ID>
+        --tg <워크스페이스 루트>/kr_telegram.json --stance-next <워크스페이스 루트>/kr_stance_next.json --cycle <CYCLE_ID> \
+        --first-html <워크스페이스 루트>/numsrc_first.html --workspace <워크스페이스 루트>
 ```
+
+**채우기(`fill_numbers.py --market kr`)**: `data-ref` 칸 안 숫자를 코드가 칸 값으로 다시 쓰고, 관측일이 글 날짜와 다른 칸 옆에 「(M월 D일 기준)」(월값 기준금리는 「(M월 기준)」)을, 그날 잠정 수급 칸이 있는 문단에는 첫 칸 뒤에 「(당일 잠정)」을 한 번 찍는다. exit 1 = 쓴 값 ≠ 칸 값·모양 규칙 위반·풀 수 없는·무효인 칸 — 찍힌 줄을 그대로 작성자에게 넘긴다. exit 2 = 입력 오류(중단·보고). 스위치(`common.numsrc.KR_FILL_EFFECTIVE`) 전 글은 아무것도 바꾸지 않고 0 이다.
+
+**숫자 출처 검사(`check_number_sources --market kr`, 필수)**: 스위치 전 글은 위반을 내지 않고 집계만 기록에 싣는다(끈 채 작성자가 block 구역에 칸을 다는 비율을 잰다). 스위치 뒤 글의 위반은 칸 숫자의 자료와 다름·표식 오류·칸 무효·기준일 없음·당일 잠정 표지 없음, block 구역(`config/number_fill.json` `markets.kr`)의 칸 없는 자료 숫자, 첫 판 없음, 첫 판에서 사라졌는데 `<워크스페이스 루트>/removed.json` 에 적히지 않은 숫자다. 작성자 수리 2회 뒤에도 남으면 발행하지 않는다. **첫 판 뒤에 문장을 고쳐 숫자를 뺀 사람은 누구든** `removed.json` 에 덧붙인다 — 검사 결과 JSON 의 `removal.wanted` 항목(`number`·`sentence` — `run_gates.py` 가 찍는 그 검사기 출력 안)을 그대로 옮기고 이유(출처 없음·칸 없음·문장 고쳐 씀)를 단다.
 
 **실행 목록은 `config/prepub_gates.json` 하나다**(2026-11-08) — 위 한 줄이 목록의 검사기를 전부 돌리고 검사기마다 `== 이름 [필수|참고] 상태` 와 출력 원문을 찍는다. exit 1 = 필수 검사가 실패했거나 **판정 불가**(통과가 아니다). `check_news`·`check_contested` 는 2026-11-06 부터 목록의 `disabled` 에 있다 — 따로 돌리지 않는다. 표 숫자는 `check_numbers` 결과로 기록되고, 문장 수치 수기 대조((c))는 자동 기록 대상이 아니다.
 
@@ -99,7 +111,7 @@ python3 scripts/run_gates.py check --market kr --date <DATE> --html <kr_brief �
 
 **가독성·문체 = 초안 수리 루프 (실패로 루틴을 끝내지 않는다)**
 
-1. `python3 scripts/apply_readability.py <html>` → `python3 scripts/check_readability.py --strict --no-inline-images <html>` 과 `python3 scripts/check_style.py <html>` 의 전체 출력을 저장한다. 문체 검사는 항상 돈다.
+1. (위 조립 순서의 `apply_readability` 와 같은 자리 — 고쳐 쓴 뒤에는 fill 부터) `python3 scripts/apply_readability.py <html>` → `python3 scripts/check_readability.py --strict --no-inline-images <html>` 과 `python3 scripts/check_style.py <html>` 의 전체 출력을 저장한다. 문체 검사는 항상 돈다.
 2. 실패하면 검사 원문을 writer 에게 넘겨 **전체 보고서를 유지한 채 위반 문단만 수정**하게 하고 apply → check 를 반복한다.
 3. 같은 위반이 두 번 연속 남으면 오케스트레이터가 그 문단을 직접 고치고(장중 시각이 셋 이상인 문장은 시간대별로 나누기 → 정확한 레벨은 표에 두고 산문엔 가장 가까운 지지·저항만 → 산문 반올림 → 반복 수치 제거), 수치 정본·표·수급 신선도·정책 블록 수를 다시 확인한다. **통과할 때까지 계속한다.**
 
@@ -133,7 +145,7 @@ cp <워크스페이스 루트>/kr_stance_next.json <repo>/kr/data/kr_stance.json
 **STEP 2.6 이 돌았으면**(`close: on`) 아래 커밋 명령을 한 줄로 돌리지 말고 `.claude/STYLE_CLOSE.md` B 의 순서(add → verify → staged-scan → commit → push 전 verify → push → push 뒤 verify)로 나눠 돈다 — 검사가 exit 0 이 아니면 커밋·push 하지 않는다.
 4. **커밋 직전에 가드를 한 번 더** — 작업 중인 변경이 있으니 `pull` 하지 않고 `git fetch -q origin main` 을 먼저 하고 — **실패하면 확인할 수 없으니 커밋하지 않고 끝낸다** — 성공했을 때만 `git cat-file -e origin/main:kr/posts/[YYYY-MM-DD].html` 로 본다. 있으면(그 사이 다른 런이 발행) 아무것도 커밋하지 않고 끝낸다. 아니면 5 로 간다.
 5. **최종 검증 기록 (2026-11-08)** — 4 의 가드를 통과한 뒤, 커밋 전에 **실제로 올릴 파일**로:
-   `python3 scripts/run_gates.py record --market kr --date [YYYY-MM-DD] --html kr/posts/[YYYY-MM-DD].html --datadir kr/data --repo . --tg <워크스페이스 루트>/kr_telegram.json --stance-next <워크스페이스 루트>/kr_stance_next.json --cycle <CYCLE_ID> --out verification/kr/[YYYY-MM-DD].json`
+   `python3 scripts/run_gates.py record --market kr --date [YYYY-MM-DD] --html kr/posts/[YYYY-MM-DD].html --datadir kr/data --repo . --tg <워크스페이스 루트>/kr_telegram.json --stance-next <워크스페이스 루트>/kr_stance_next.json --cycle <CYCLE_ID> --first-html <워크스페이스 루트>/numsrc_first.html --workspace <워크스페이스 루트> --out verification/kr/[YYYY-MM-DD].json`
    - exit 0 → 6. **기록한 뒤에는 글을 고치지 않는다** — 고쳤으면 record 를 다시 돈다.
    - exit 1(필수 검사 실패·판정 불가) → 찍힌 위반을 writer 에게 넘겨 고치고 STEP 2 게이트 → STEP 3 1-3 → record, 최대 2회. 그래도 1이면 **커밋하지 않고** 잠금 해제, 알림에 막은 검사기를 적고 중단. `close: on` 이면 고쳐 쓰지 않고 STYLE_CLOSE 의 pre 판(이 발행 건에서 게이트를 지난 판)으로 다시 하고 record — 그 판도 1이면 중단.
    - exit 4(검사는 다 돌았고 발행 가능, **레포 안 기록 저장만** 실패) → 찍힌 `fallback_record=<경로>`(레포 밖 같은 기록)를 적어 두고 발행한다. 아래 verify 에 `--record-file <그 경로>` 를 붙인다 — 기록이 레포에 없어도 글·검사 코드·원장·입력이 바뀌면 막는다. 알림에 「검증 기록 없음 — 저장 실패」(2026-11-22 까지 시험 운영).

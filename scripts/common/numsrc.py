@@ -22,6 +22,18 @@ EFFECTIVE = '2026-11-23'          # 첫 검사 발행일(US 11/23 거래일 글)
 # 숫자 출처 검사가 위반을 내며(막는다), 한글 개수를 수량으로 센다. 2026-11-28 사용자 「그 셋을 켜」 — US 11/30 거래일
 # 글부터, block 구역은 config/number_fill.json(섹터 기간별 수익률·FX·원자재). 그 전 글은 지금 판정 그대로(정정기 재검사 포함).
 FILL_EFFECTIVE = '2026-11-30'
+# KR 마감브리프의 같은 스위치(2026-11-27 KR 1차) — US 와 따로 켠다. 끈 채 main 에 올리고, 작성자가 block 구역에 칸을 다는
+# 비율을 실제 기록으로 잰 뒤 켠다(켜기 전 사용자에게 알린다). 그 전 KR 글은 숫자 출처 검사가 세기만 한다(막지 않는다).
+KR_FILL_EFFECTIVE = '2099-12-31'
+FILL_SWITCH = {'us': 'FILL_EFFECTIVE', 'kr': 'KR_FILL_EFFECTIVE'}
+
+
+def fill_effective(market):
+    """그 시장의 막는 판 적용일 — 스위치가 없는 시장(us-news)은 None(막는 판 없음)."""
+    name = FILL_SWITCH.get(market)
+    return globals()[name] if name else None
+
+
 FORMAT = 'numsrc/1'
 
 CLASSES = ('table', 'data', 'level', 'article', 'telegram', 'web', 'excluded', 'unknown')

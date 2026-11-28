@@ -64,3 +64,27 @@ def render_sector_html(sectors: list) -> str:
            ".spf-col h4{margin:0 0 6px;font-size:13px}"
            "@media(max-width:560px){.spf-grid{grid-template-columns:1fr}}</style>")
     return f'{css}<div class="spf-grid">{"".join(blocks)}</div>'
+
+
+SECTOR_JSON_SOURCE = "yfinance 섹터 대표 ETF 일봉"
+
+
+def sector_json(report_date, sectors: list, error=None) -> dict:
+    """`kr_sector.json` — `kr_sector.html` 막대와 같은 값(반올림 전)을 숫자 칸으로(2026-11-27, 숫자는 코드가 채운다 KR).
+    그 값은 HTML 에만 있어 센 값(「12개 섹터 가운데 8개가 올랐고」 — 22d906e2)을 맞춰 볼 수 없었다.
+    `sectors`: [{"name","ret":{1D…1Y: pct|None}}]. None(못 잰 기간)은 칸에 싣지 않는다 — 0 으로 바꾸지 않는다."""
+    from common import collect_status as C
+    rows = {}
+    for s in sectors or []:
+        ret = {h: round(float(v), 4) for h, v in (s.get("ret") or {}).items()
+               if v is not None and v == v and abs(v) != float("inf")}
+        rows[s["name"]] = ret
+    if error:
+        collect = C.failed(report_date, SECTOR_JSON_SOURCE, error)
+    elif not rows:
+        collect = C.failed(report_date, SECTOR_JSON_SOURCE, "섹터 0개 — 막대 결측")
+    else:
+        # 대표 ETF 를 못 받은 섹터도 결측이다 — 「12개 가운데」를 11개로 세지 않게
+        miss = [n for n in SECTOR_ETFS if n not in rows] + [f"{n}:1D" for n, r in rows.items() if "1D" not in r]
+        collect = C.by_counts(report_date, SECTOR_JSON_SOURCE, miss, max(len(SECTOR_ETFS), len(rows)))
+    return {"report_date": report_date, "sectors": rows, "collect": collect}
