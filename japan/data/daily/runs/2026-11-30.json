@@ -1,0 +1,36 @@
+{
+ "run_id": "jpd-2026-11-30-1796031210-486",
+ "session": "2026-11-30",
+ "input_commit": "df31b9619a10388109753b026bd4f7f572329068",
+ "html_sha256": "069791ee6722b7d705108237dc8d4916dacf18774f243a23ee3d45675507816a",
+ "snapshot_sha256": "214c23d5a463655ec56351a36619d59978cdf78595b95abe251702f9b3c97b05",
+ "news_sha256": "97d42d73fc665da5dc2e7f46d285d165cbf3cdd7bccf57d513d9a3c51dae8f0b",
+ "telegram_sha256": "fad795fb49eef58ef552510509aec08040a2d1b6ca1880ddc9c1004b7e332a72",
+ "title": "일본 증시 마감 — AI·반도체주 급반등, 금리는 단기물 중심으로 상승",
+ "summary": "AI·반도체 대형주가 닛케이 급반등을 이끌었고, 우에다 총재의 매회 판단 발언으로 12월 인상 경계가 커지며 2년물 금리가 더 올랐다.",
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "finished_at": "2026-11-30T09:42:16.554684+00:00",
+ "published_at": "2026-11-30T09:42:22.096492+00:00"
+}
