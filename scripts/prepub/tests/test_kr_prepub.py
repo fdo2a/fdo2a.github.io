@@ -113,3 +113,44 @@ def test_check_fixes_works_on_a_kr_news_post(tmp_path, capsys):
     code, out = _check(tmp_path, capsys, NEWS_HTML.replace(old, fixed), old)      # 요약에 옛 글자가 남았다
     assert code == cli.FALLBACK and 'summary' in out
 
+
+# ── 지시문의 순서(PREPUB_REVIEW §7·KR_ORCHESTRATOR) ─────────────────────────────────────────
+
+def _docs():
+    prepub = (ROOT / '.claude' / 'PREPUB_REVIEW.md').read_text(encoding='utf-8')
+    kr = (ROOT / '.claude' / 'KR_ORCHESTRATOR.md').read_text(encoding='utf-8')
+    return prepub.split('## 7. KR', 1)[1], kr
+
+
+def test_the_kr_daily_procedure_keeps_its_order():
+    sec, kr = _docs()
+    daily = sec.split('### 7-2', 1)[0]
+    assert '--section kr ' in daily and '--stance-next "$W/kr_stance_next.json"' in daily
+    step = kr.split('## STEP 2.7', 1)[1].split('## STEP 2.9', 1)[0]
+    head = step.split('\n\n', 2)[1]
+    assert 'recovery_needed --push' in head and '[KR 글 막힘]' in head and 'run_lock.sh hold' in head   # 표시 뒤 중단은 §5
+    # 판정 → facts-done 이 2.9(원장 승계) 앞, STEP 3 의 record 가 커밋 앞, push 뒤 clear
+    assert kr.index('## STEP 2.7') < kr.index('## STEP 2.9') < kr.index('## STEP 3 ')
+    s3 = kr.split('## STEP 3 ', 1)[1].split('## STEP 3.5', 1)[0]
+    assert s3.index('prepub_review.py record --dir "$PREPUB_DIR" --html kr/posts/[YYYY-MM-DD].html --section kr') \
+        < s3.index('run_gates.py record --market kr')
+    assert 'renew "$(cat /tmp/kr-lock-key)" clear' in s3
+    # 숫자 채우기 조립 순서 문단(ee2269cf)은 건드리지 않는다 — STEP 2.7 은 그 순서를 처음부터 다시 돈다고만 한다
+    assert '조립 순서' in step
+
+
+def test_the_kr_news_procedure_keeps_its_order():
+    sec, kr = _docs()
+    news = sec.split('### 7-2', 1)[1]
+    assert '--section kr-news' in news and '--data-commit "$P" --datadir "$NEWSDATA"' in news
+    assert news.index('prepub_review.py check-fixes') < news.index('facts-done --dir "$KR_NEWS_PREPUB_DIR"')
+    step35 = kr.split('## STEP 3.5', 1)[1].split('## STEP 4', 1)[0]
+    assert step35.index('prepub_review.py record --dir "$KR_NEWS_PREPUB_DIR" --html kr/news/[YYYY-MM-DD].html') \
+        < step35.index('git add kr/news/')
+    assert 'reviews/prepublish/kr-news/' in step35
+
+
+def test_the_kr_step0_reads_exit_6():
+    _sec, kr = _docs()
+    s0 = kr.split('## STEP 0', 1)[1].split('## STEP 1', 1)[0]
+    assert 'exit 6' in s0 and 'died while judging or fixing' in s0 and '120 brief-out' in s0

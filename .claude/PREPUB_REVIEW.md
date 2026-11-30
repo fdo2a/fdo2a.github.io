@@ -170,3 +170,65 @@ STYLE_CLOSE A 가 끝나 `$H` 가 정해지면(approved 든 Z 든) `python3 scri
   `[US 뉴스 막힘] [DATE] · <기록의 reason> · 다음: …`, 그리고 STEP 3.5 의 나머지만 하지 않고 STEP 4 로 간다(브리프 알림에 뉴스 글을
   내지 않은 사유로 적는다). 사람이 풀 때 지우는 기록은 `reviews/prepublish/us-news/<D>.json`.
 - **보고**: 최종 보고·알림에 `발행 전 검토(뉴스) — <reviewed|fallback 이유> · 정확성 지적 n(반영 n·기각 n) · 요약 정정 n`.
+
+## 7. KR 마감브리프·KR 뉴스 (KR_ORCHESTRATOR STEP 2.7·3.5, 2026-11-30)
+
+KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`kr-news`(뉴스)로 그대로 하되 아래만 다르다. 잠금 키는
+`/tmp/kr-lock-key`, `W` = 워크스페이스 루트. 설계: `../plans/attachments/2026-11-17-prepub-all/kr_prepub_design_v1.md` v1.2(로컬).
+
+### 7-1. KR 일간 (`kr`, STEP 2.7)
+
+- **자리**: STEP 2 게이트·2.5 뒤, STEP 2.6·**2.9 앞** — 묶음은 `kr/data` 가 HEAD 와 다르면 묶지 않고, 2.9 가 `kr_stance.json` 을
+  덮는다. `H` = `$W/kr_brief_[DATE].html`.
+  `python3 scripts/prepub_review.py submit --section kr --date "$D" --html "$H" --notes "$W/research_notes.md" --out "$PREPUB_DIR" --stance-next "$W/kr_stance_next.json"`
+  — 근거 커밋 = HEAD(기본). `--stance-next` 는 오늘 글의 새 판단을 프롬프트 끝에 붙인다(HEAD 의 `kr_stance.json` 은 어제
+  판단이다). 그 파일을 못 읽으면 exit 10 → §5.
+- **판정**(2): `split --section kr` → `renew "$(cat /tmp/kr-lock-key)" judging` → 2 의 표 그대로. 근거는 레포 `kr/data/*`,
+  `$W/kr_stance_next.json`, `$W/kr_telegram.json`, `research_notes.md` 다. 고칠 것이 있으면 `renew … fixing` 뒤 작성자
+  (`kr-report-writer`, `model: "opus"`)가 그 문단만 고치고 **KR_ORCHESTRATOR STEP 2 의 조립 순서를 처음부터** 돈다(첫 판은
+  다시 복사하지 않는다. 고치다 숫자가 빠지면 `removed.json` 에 적는다). 그 뒤 `facts-done`.
+- **문체(3)는 고치지 않는다** — `split` 이 내는 번역투·용어 후보도 기록만 한다(4 의 `record` 가 수와 분류를 싣는다).
+  STYLE_CLOSE·`seal --why style`·`style_abort` 는 이 경로에 없다. 단 STEP 2.6 이 켜져(`close: on`) 글을 바꾸면 KR STEP 2.6 의
+  `seal` 을 한다.
+- **기록**: KR STEP 3-5 에서 `python3 scripts/prepub_review.py record --dir "$PREPUB_DIR" --html kr/posts/[DATE].html --section kr --date "$D"`
+  — exit 10 → §5. 발행 커밋(KR STEP 3-6 의 add)이 `reviews/prepublish/kr/` 를 싣는다. 브리프 push 가 성공하면 바로 `renew … clear`.
+- **세우기**: §5 그대로 `--section kr`. 판정 표시를 단 뒤의 **모든 중단**(KR STEP 3 의 「커밋하지 않고 끝낸다」·release 자리)은
+  `--state recovery_needed --push` 로 세운다. PushNotification 은 `[KR 글 막힘] [DATE] · <reason> · 다음: …`.
+  세우면 STEP 2.9·3·3.5·4 를 하지 않는다(KR 뉴스도 내지 않는다). 사람이 풀 때 지우는 기록은 `reviews/prepublish/kr/<D>.json`.
+- **보고**: `발행 전 검토 — <reviewed|fallback 이유> · 정확성 지적 n(반영 n·기각 n) · 문체 후보 n(기록만) · 기록만 n`.
+
+### 7-2. KR 뉴스 (`kr-news`, STEP 3.5 2-2)
+
+§6(US 뉴스)과 같은 모양이다. 다른 곳만 적는다.
+
+- **자리**: STEP 3.5 의 2-1(다시 읽기) 뒤, 3(발행) 앞. `H` = `kr_news_[DATE].html`, `NEWSDATA` = `$W/kr_news_data`,
+  `export KR_NEWS_PREPUB_DIR=$(mktemp -d /tmp/prepub-krnews.XXXXXX)`.
+- **근거 커밋**: `P=$(git log -1 --diff-filter=A --format=%H -- "kr/posts/$D.html")`(같은 런·뉴스만 이어 쓰기 둘 다).
+  `python3 scripts/prepub_review.py submit --section kr-news --date "$D" --html "$H" --out "$KR_NEWS_PREPUB_DIR" --data-commit "$P" --datadir "$NEWSDATA"`
+  (`--notes "$W/research_notes.md"` 는 그 파일이 있을 때만). `$NEWSDATA/news/[DATE].json` 이 P 의 판과 **내용**이 다르면 묶지
+  않는다 — exit 10 → §5(아래 세우기).
+- **판정 표시를 달지 않는다** — 기다리는 동안과 고치는 동안 9분마다 표시 없는 `renew` 만(브리프 push 뒤 `clear` 했다).
+  `split --section kr-news` 는 늘 `style candidates 0` 이다.
+- **판정**은 근거 파일(`$NEWSDATA/news/[DATE].json` 의 제목·게시 시각·`summary_ko`, `$W/kr_telegram_news.json`,
+  `kr/data/kr_market_data.json`)을 직접 열어 가른다:
+
+| 블록 | 받아들인 지적 |
+|---|---|
+| 작성자가 다시 쓴 제목·잇는 말·머리 산문·헤드라인 카드·시세 문장 | 작성자가 그 문장만 고친다 |
+| 기사 블록의 요약 문단 — `summary_ko` 에서 온 오류 | `$NEWSDATA/news/[DATE].json` 의 그 기사 `summary_ko` 를 같은 글자로 고치고, 작성자가 그 문장만 고친다. `$W/news_fixes.json` 에 한 줄 `{"guid": …, "wrong": …, "right": …}`(틀린 글자는 그 기사 안에서 그 자리만 가리키게 앞뒤 낱말을 붙인다). 근거가 갈려 정할 수 없으면 그 블록을 뺀다 |
+| 「증권사 견해·시장 의견」 | 고쳐 쓰지 않고 지운다(STEP 3.5 2-1 의 다시 읽기 규칙) |
+
+  고친 뒤 STEP 3.5-2 의 게이트 전부 → 2-1 다시 읽기. 작성자가 실패하거나 게이트가 끝내 통과하지 못하면 → 세우기 `--state recovery_needed`.
+- **정정 대조**: `python3 scripts/prepub_review.py check-fixes --fixes "$W/news_fixes.json" --news "$NEWSDATA/news/$D.json" --html "$H"`
+  — exit 10 이면 §5(아래 세우기) `--state recovery_needed`. exit 0 이면 `facts-done --dir "$KR_NEWS_PREPUB_DIR" --html "$H" --applied <n> --rejected <n>`.
+  판정 뒤 글이 또 바뀌면(다시 읽기의 지우기, `render_contested --omit`, `tg_news strip`) `check-fixes` 와 `facts-done` 을 다시 한다.
+- **기록·발행**(STEP 3.5-3): 복사·`update_archives` 뒤
+  `python3 scripts/prepub_review.py record --dir "$KR_NEWS_PREPUB_DIR" --html kr/news/[DATE].html --section kr-news --date "$D"`
+  — exit 10 → §5(아래 세우기). 요약을 고쳤으면(`news_fixes.json` 에 줄이 있다) 그다음 `cp "$NEWSDATA/news/$D.json" kr/data/news/$D.json`,
+  고치지 않았으면 레포 파일을 건드리지 않는다. `git add` 에 `reviews/prepublish/kr-news/` 와 (고쳤으면) `kr/data/news/[DATE].json`.
+  add 뒤 `cmp "$NEWSDATA/news/$D.json" kr/data/news/$D.json` 이 다르면(고친 날) 커밋하지 않고 → 세우기 `--state recovery_needed`.
+  (발행판 동결이 그날 밤 main 끝의 요약을 P 의 값으로 되돌린다 — 발행 커밋의 스냅샷에는 남는다. 받은 한계다.)
+- **세우기**: §5 그대로 `--dir "$KR_NEWS_PREPUB_DIR" --section kr-news --html "$H"` — 기록은 `reviews/prepublish/kr-news/[DATE].json`
+  하나만 밀린다(일간 기록은 건드리지 않는다). 잠금도 §5-3 그대로. PushNotification 은 `[KR 뉴스 막힘] [DATE] · <reason> · 다음: …`,
+  그리고 STEP 3.5 의 나머지만 하지 않고 STEP 4 로 간다(알림에 내지 않은 사유로 적는다). 사람이 지우는 기록은 `reviews/prepublish/kr-news/<D>.json`.
+- **보고**: `발행 전 검토(뉴스) — <reviewed|fallback 이유> · 정확성 지적 n(반영 n·기각 n) · 요약 정정 n`.
