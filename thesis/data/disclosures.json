@@ -1,14 +1,98 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "window": {
-    "bgn": "20261127",
-    "end": "20261130"
+    "bgn": "20261130",
+    "end": "20261201"
   },
   "note": "DART 는 18:00 까지 접수한다 — 17:40 수집 이후 공시는 다음 창에 잡힌다",
   "tickers": {
     "005930.KS": {
       "corp_code": "00126380",
       "events": [
+        {
+          "rcept_no": "20261130001730",
+          "date": "2026-11-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "이현수",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001730",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261130001662",
+          "date": "2026-11-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "김효중",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001662",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261130001648",
+          "date": "2026-11-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "장채명",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001648",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261130001644",
+          "date": "2026-11-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "한상호",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001644",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261130001637",
+          "date": "2026-11-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "최제민",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001637",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261130001554",
+          "date": "2026-11-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "임미정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001554",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261130001537",
+          "date": "2026-11-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "최준헌",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001537",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
         {
           "rcept_no": "20261130001458",
           "date": "2026-11-30",
@@ -248,258 +332,6 @@
           "kind": null,
           "correction": false,
           "confirmed": false
-        },
-        {
-          "rcept_no": "20261127800973",
-          "date": "2026-11-27",
-          "title": "기타경영사항(자율공시)",
-          "corp": "삼성전자",
-          "filer": "삼성전자",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800973",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127800969",
-          "date": "2026-11-27",
-          "title": "기타경영사항(자율공시)",
-          "corp": "삼성전자",
-          "filer": "삼성전자",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800969",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127002010",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "조용선",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127002010",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001958",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "정창규",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001958",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001928",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "양효순",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001928",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001860",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "조태훈",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001860",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001858",
-          "date": "2026-11-27",
-          "title": "특수관계인과의보험거래",
-          "corp": "삼성전자",
-          "filer": "삼성전자",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001858",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001851",
-          "date": "2026-11-27",
-          "title": "특수관계인과의보험거래",
-          "corp": "삼성전자",
-          "filer": "삼성전자",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001851",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001842",
-          "date": "2026-11-27",
-          "title": "[기재정정]특수관계인과의보험거래",
-          "corp": "삼성전자",
-          "filer": "삼성전자",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001842",
-          "axis": null,
-          "kind": null,
-          "correction": true,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001820",
-          "date": "2026-11-27",
-          "title": "[기재정정]특수관계인과의보험거래",
-          "corp": "삼성전자",
-          "filer": "삼성전자",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001820",
-          "axis": null,
-          "kind": null,
-          "correction": true,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001789",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "박승현",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001789",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001771",
-          "date": "2026-11-27",
-          "title": "동일인등출자계열회사와의상품ㆍ용역거래",
-          "corp": "삼성전자",
-          "filer": "삼성전자",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001771",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001284",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "하찬효",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001284",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127001233",
-          "date": "2026-11-27",
-          "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "이응규",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001233",
-          "axis": null,
-          "kind": null,
-          "correction": true,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000959",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "김현진",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000959",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000388",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "문창성",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000388",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000031",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "이응규",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000031",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000021",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "김봉수",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000021",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000008",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "김지훈",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000008",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000007",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "이윤수",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000007",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000004",
-          "date": "2026-11-27",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "삼성전자",
-          "filer": "정민용",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000004",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
         }
       ],
       "axes": [],
@@ -507,44 +339,7 @@
     },
     "000660.KS": {
       "corp_code": "00164779",
-      "events": [
-        {
-          "rcept_no": "20261127801094",
-          "date": "2026-11-27",
-          "title": "풍문또는보도에대한해명(미확정)",
-          "corp": "SK하이닉스",
-          "filer": "SK하이닉스",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127801094",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000377",
-          "date": "2026-11-27",
-          "title": "특수관계인에대한증여",
-          "corp": "SK하이닉스",
-          "filer": "SK하이닉스",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000377",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261127000257",
-          "date": "2026-11-27",
-          "title": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-          "corp": "SK하이닉스",
-          "filer": "SK하이닉스",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000257",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        }
-      ],
+      "events": [],
       "axes": [],
       "confirmed_count": 0
     },
@@ -559,8 +354,8 @@
   "missing": [],
   "sec": {
     "window": {
-      "first": "2026-11-26",
-      "last": "2026-11-30"
+      "first": "2026-11-29",
+      "last": "2026-12-01"
     },
     "note": "SEC filingDate(미 동부 영업일) 기준, 직전 수집 전날부터 — DART 와 같이 하루 겹친다"
   }

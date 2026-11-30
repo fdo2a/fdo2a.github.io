@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-30",
-  "collected_at": "2026-11-30T16:06:02+09:00",
+  "collected_at": "2026-12-01T06:39:13+09:00",
   "sessions": {
     "kr": "2026-11-30",
     "us": "2026-11-27"
@@ -18,8 +18,8 @@
       "chg_20d_pct": -16.29,
       "pct_from_52w_high": -46.14,
       "market_cap": 1248336405331968.0,
-      "eps_fy0": 47565.812,
-      "eps_fy1": 77490.04,
+      "eps_fy0": 47566.152,
+      "eps_fy1": 77362.21,
       "eps_fy1_low": 59021.707,
       "eps_fy1_high": 102815.0,
       "eps_fy1_analysts": 34.0,
@@ -27,22 +27,22 @@
       "bvps_as_of": "2026-Q2",
       "bvps_source": "dart",
       "pb": 1.96,
-      "pe_fy1": 2.47,
+      "pe_fy1": 2.48,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
-        "bull": 701646,
-        "base": 352083,
-        "bear": 150835,
-        "weighted": 406640,
-        "band1": 325312,
-        "band2": 276515
+        "bull": 701083,
+        "base": 351807,
+        "bear": 150723,
+        "weighted": 406319,
+        "band1": 325055,
+        "band2": 276297
       },
       "position": {
-        "vs_weighted_pct": -52.9,
-        "vs_base_pct": -45.6,
-        "upside_bull_pct": 266.0,
-        "downside_bear_pct": -21.3,
+        "vs_weighted_pct": -52.8,
+        "vs_base_pct": -45.5,
+        "upside_bull_pct": 265.7,
+        "downside_bear_pct": -21.4,
         "in_band1": true,
         "in_band2": true
       }
@@ -56,8 +56,8 @@
       "chg_20d_pct": -14.34,
       "pct_from_52w_high": -56.79,
       "market_cap": 872299402100736.0,
-      "eps_fy0": 359607.75,
-      "eps_fy1": 537622.25,
+      "eps_fy0": 359079.9,
+      "eps_fy1": 538484.25,
       "eps_fy1_low": 387400.8,
       "eps_fy1_high": 877791.0,
       "eps_fy1_analysts": 36.0,
@@ -69,18 +69,18 @@
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
-        "bull": 4450032,
-        "base": 2114361,
-        "bear": 830508,
-        "weighted": 2494099,
-        "band1": 1995279,
-        "band2": 1695987
+        "bull": 4453825,
+        "base": 2116223,
+        "bear": 831208,
+        "weighted": 2496250,
+        "band1": 1997000,
+        "band2": 1697450
       },
       "position": {
         "vs_weighted_pct": -50.4,
         "vs_base_pct": -41.5,
-        "upside_bull_pct": 259.7,
-        "downside_bear_pct": -32.9,
+        "upside_bull_pct": 260.1,
+        "downside_bear_pct": -32.8,
         "in_band1": true,
         "in_band2": true
       }
@@ -90,12 +90,12 @@
       "currency": "USD",
       "price": 646.95,
       "price_date": "2026-11-27",
-      "observed_at": "2026-11-30T16:06:02+09:00",
+      "observed_at": "2026-12-01T06:39:13+09:00",
       "chg_20d_pct": -30.75,
       "pct_from_52w_high": -46.67,
-      "market_cap": 734245748736.0,
-      "eps_fy0": 175.08318,
-      "eps_fy1": 204.98972,
+      "market_cap": 783626731520.0,
+      "eps_fy0": 174.83574,
+      "eps_fy1": 203.99416,
       "eps_fy1_low": 128.49,
       "eps_fy1_high": 335.5,
       "eps_fy1_analysts": 36.0,
@@ -103,22 +103,22 @@
       "bvps_as_of": "2026-08-31",
       "bvps_source": "yfinance",
       "pb": 5.29,
-      "pe_fy1": 3.16,
+      "pe_fy1": 3.17,
       "next_earnings_date": "2026-12-17",
       "fair_value": {
         "method": "blended",
-        "bull": 2088,
-        "base": 965,
-        "bear": 358,
-        "weighted": 1150,
-        "band1": 920,
-        "band2": 782
+        "bull": 2082,
+        "base": 962,
+        "bear": 357,
+        "weighted": 1147,
+        "band1": 918,
+        "band2": 780
       },
       "position": {
-        "vs_weighted_pct": -43.7,
-        "vs_base_pct": -33.0,
-        "upside_bull_pct": 222.7,
-        "downside_bear_pct": -44.7,
+        "vs_weighted_pct": -43.6,
+        "vs_base_pct": -32.7,
+        "upside_bull_pct": 221.8,
+        "downside_bear_pct": -44.8,
         "in_band1": true,
         "in_band2": true
       }
