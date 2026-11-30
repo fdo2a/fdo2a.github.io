@@ -236,13 +236,17 @@ def kr_news_expected(collected):
                for it in items or [])
 
 
-def decide_kr(now, files, lock_age, holidays=(), news_expected=lambda d: False):
+def kr_want(d, news_expected=lambda d: False):
+    news = (f'kr/news/{d}.html',) if d >= KR_NEWS_FROM and news_expected(d) else ()
+    return (f'kr/posts/{d}.html',) + news
+
+
+def decide_kr(now, files, lock_age, holidays=(), news_expected=lambda d: False, flag=None):
     """마감브리프, 그리고 2026-11-06 부터 뉴스 글(실을 기사가 있는 날만). US 처럼 두 글이 다 나와야 DONE —
-    브리프 뒤 한도로 죽어 뉴스 글이 빠진 날을 재시도가 잇는다(Fable 설계 검토 M2)."""
-    def want(d):
-        news = (f'kr/news/{d}.html',) if d >= KR_NEWS_FROM and news_expected(d) else ()
-        return (f'kr/posts/{d}.html',) + news
-    return _daily(kr_session(now, holidays), files, lock_age, STALE_MIN['kr'], want)
+    브리프 뒤 한도로 죽어 뉴스 글이 빠진 날을 재시도가 잇는다(Fable 설계 검토 M2).
+    `flag` = 잠금 표시(held·judging·fixing) — 2026-11-30 KR 발행 전 검토부터 US 와 같이 HOLD 를 낸다(KR 설계 §2.7-1)."""
+    return _daily(kr_session(now, holidays), files, lock_age, STALE_MIN['kr'],
+                  lambda d: kr_want(d, news_expected), flag)
 
 
 WEEKLY = {'us': ('weekly/{}.html', 'data/weekly/{}.json', us_session),
@@ -561,9 +565,8 @@ def main(argv=None):
             verdict = decide_us_late(now, files, verdict, locks, hol, _us_collected)
     elif kind == 'kr':
         hol = _holidays('kr')
-        verdict = decide_kr(now, _files('kr/posts', 'kr/news'),
-                            _lock_age(lock_name('kr', now, holidays=hol), now), hol,
-                            _kr_news_expected_at)
+        age, flag = _lock_state(lock_name('kr', now, holidays=hol), now)
+        verdict = decide_kr(now, _files('kr/posts', 'kr/news'), age, hol, _kr_news_expected_at, flag)
     elif kind == 'jp_daily':
         hol = _holidays('jp')
         verdict = decide_jp_daily(now, _files('japan/daily'),

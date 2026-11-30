@@ -493,3 +493,30 @@ def test_brief_news_input_reads_the_brief_publish_commit(tmp_path, monkeypatch):
         rd.brief_news_input('2026-11-06', ref='no-such-ref')
     monkeypatch.setattr(rd, 'brief_news_input', lambda d: (_ for _ in ()).throw(rd.GitLookupError('x')))
     assert rd._kr_news_expected_at('2026-11-06') is True
+
+
+# KR 발행 전 검토(2026-11-30, KR 설계 v1.2 §2.7-1) — 잠금 표시를 US 와 같이 읽는다
+def test_kr_held_session_is_hold_not_due():
+    """세운 KR 글을 120분 뒤 재시도가 처음부터 다시 쓰지 않는다 — 받아들인 수정이 사라진다."""
+    got = rd.decide_kr(NOV6, set(), 200, KR_HOL, lambda d: True, 'held')
+    assert got[0] == 'HOLD'
+    assert rd.decide_kr(NOV6, {'kr/posts/2026-11-06.html'}, 200, KR_HOL, lambda d: True, 'held')[0] == 'HOLD'  # 뉴스만 세움
+
+
+def test_kr_dead_judging_holds_only_before_the_brief_is_out():
+    assert rd.decide_kr(NOV6, set(), 200, KR_HOL, lambda d: True, 'judging')[0] == 'HOLD'
+    assert rd.decide_kr(NOV6, set(), 10, KR_HOL, lambda d: True, 'fixing')[0] == 'BUSY'       # 아직 살아 있다
+    # 브리프가 나간 뒤 남은 표시는 뉴스 이어 쓰기를 막지 않는다(STEP 3 의 clear 전에 죽은 흔적)
+    assert rd.decide_kr(NOV6, {'kr/posts/2026-11-06.html'}, 200, KR_HOL, lambda d: True, 'judging')[0] == 'DUE'
+
+
+def test_main_kr_passes_the_lock_flag(monkeypatch, capsys):
+    monkeypatch.setattr(rd, '_git', lambda *a: type('R', (), {'returncode': 0, 'stdout': '', 'stderr': ''})())
+    monkeypatch.setattr(rd, '_holidays', lambda m, ref='origin/main': KR_HOL)
+    monkeypatch.setattr(rd, '_files', lambda *a, **k: set())
+    monkeypatch.setattr(rd, '_kr_news_expected_at', lambda d: True)
+    seen = []
+    monkeypatch.setattr(rd, '_lock_state', lambda name, now: seen.append(name) or (300, 'held'))
+    monkeypatch.setattr(rd, 'datetime', type('D', (), {'now': staticmethod(lambda tz=None: NOV6)}))
+    assert rd.main(['kr']) == 0
+    assert capsys.readouterr().out.startswith('HOLD 2026-11-06 발행 전 검사로 세움') and seen == ['kr-2026-11-06']

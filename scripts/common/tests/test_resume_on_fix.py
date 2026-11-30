@@ -78,8 +78,8 @@ def _lock(cwd, *args):
     return subprocess.run(['bash', str(CI / 'run_lock.sh'), *args], cwd=cwd, capture_output=True, text=True)
 
 
-def _resume(cwd, sha, pushed_at):
-    return subprocess.run(['python3', str(CI / 'resume_on_fix.py'), '--sha', sha,
+def _resume(cwd, sha, pushed_at, *extra):
+    return subprocess.run(['python3', str(CI / 'resume_on_fix.py'), *extra, '--sha', sha,
                            '--pushed-at', str(int(pushed_at.timestamp()))],
                           cwd=cwd, capture_output=True, text=True)
 
@@ -89,9 +89,9 @@ def _subject(cwd, name):
     return _git(cwd, 'log', '-1', '--format=%s', 'FETCH_HEAD')
 
 
-def _resume_refs(cwd, day):
+def _resume_refs(cwd, day, market='us'):
     return sorted(line.split('/')[-1] for line in
-                  _git(cwd, 'ls-remote', 'origin', f'refs/heads/resume/us-{day}/*').split('\n') if line)
+                  _git(cwd, 'ls-remote', 'origin', f'refs/heads/resume/{market}-{day}/*').split('\n') if line)
 
 
 def test_a_fix_push_unholds_the_session_and_counts_it(tmp_path):
@@ -143,3 +143,31 @@ def test_unreadable_push_time_unholds_nothing(tmp_path):
     r = subprocess.run(['python3', str(CI / 'resume_on_fix.py'), '--sha', 'a' * 40, '--pushed-at', ''],
                        cwd=run, capture_output=True, text=True)
     assert r.returncode == 1 and '::error::' in r.stdout
+
+
+# ── KR(2026-11-30, KR 설계 v1.2 §2.7-4) — 현재 세션만, ref resume/kr-<D>/… ─────────────────────────
+
+def test_the_kr_window_is_the_current_session_only():
+    fri = datetime(2026, 11, 27, 12, 0, tzinfo=timezone.utc)          # 21:00 KST 금 → 세션 11/27
+    assert rf.sessions(fri, (), 'kr') == ['2026-11-27']
+    assert rf.sessions(datetime(2026, 11, 28, 3, 0, tzinfo=timezone.utc), (), 'kr') == ['2026-11-27']   # 토 12시 KST
+
+
+def test_a_fix_push_unholds_the_kr_session_and_leaves_us_alone(tmp_path):
+    seed, run = _setup(tmp_path)
+    rd = rf.rd
+    later = datetime.now(timezone.utc) + timedelta(minutes=5)
+    day = rd.kr_session(later, rd._holidays('kr'))
+    us_day = rd.us_late_sessions(later, rd._holidays('us'))[-1]
+    assert _lock(seed, 'acquire', f'kr-{day}', '120').returncode == 0
+    assert _lock(seed, 'hold', f'kr-{day}', 'recovery_needed').returncode == 0
+    assert _lock(seed, 'acquire', f'us-{us_day}', '120').returncode == 0
+    assert _lock(seed, 'hold', f'us-{us_day}', 'recovery_needed').returncode == 0
+
+    r = _resume(run, 'a' * 40, later, '--market', 'kr')
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert f'kr-{day}: 풀었다' in r.stdout and 'us-' not in r.stdout
+    assert _subject(run, f'kr-{day}').startswith('released ')
+    assert _resume_refs(run, day, 'kr') == ['a' * 12]
+    assert _subject(run, f'us-{us_day}').startswith('held ')          # US 세움은 US 실행의 몫이다
+    assert _resume_refs(run, us_day) == []

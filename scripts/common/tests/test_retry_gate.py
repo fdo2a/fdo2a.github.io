@@ -623,15 +623,18 @@ def test_a_held_session_is_never_fired():
 
 
 def test_a_fix_push_unholds_then_judges_us_once():
-    """고친 코드 push(2026-11-27) — resume 잡만 쓰기 권한이고 발화 토큰을 갖지 않는다. 판정 잡은 그 뒤 US 를 gate 로."""
+    """고친 코드 push(2026-11-27) — resume 잡만 쓰기 권한이고 발화 토큰을 갖지 않는다. 판정 잡은 그 뒤 US·KR 을 gate 로
+    (KR 은 2026-11-30 — KR 설계 v1.2 §2.7-4)."""
     text, doc, on = _wf()
     assert on['push'] == {'branches': ['main'], 'paths': ['scripts/**', 'config/**', '.claude/**']}
     resume, gate = doc['jobs']['resume'], doc['jobs']['gate']
     assert resume['if'] == "github.event_name == 'push'" and resume['permissions'] == {'contents': 'write'}
     assert 'permissions' not in gate
     assert not any(k.startswith(rg.TOKEN_PREFIX) for st in resume['steps'] for k in (st.get('env') or {}))
-    assert 'resume_on_fix.py' in resume['steps'][-1]['run']
+    run = resume['steps'][-1]['run']
+    assert 'resume_on_fix.py --market "$m"' in run and 'for m in us kr; do' in run
+    assert '|| rc=1' in run and 'exit $rc' in run           # 앞 시장이 실패해도 뒤 시장을 돈다(Actions bash 는 -e)
     assert gate['needs'] == 'resume' and 'cancelled()' in gate['if']
     env = gate['steps'][-1]['env']
-    assert "'us'" in env['KINDS'] and "'gate'" in env['MODE']
+    assert "'us,kr'" in env['KINDS'] and "'gate'" in env['MODE']
     assert "github.event.schedule || 'manual'" not in text      # push 가 손 실행 줄에 끼지 않는다
