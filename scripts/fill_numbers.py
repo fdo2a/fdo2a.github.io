@@ -13,7 +13,8 @@
 첫 수급 칸 뒤에 「(당일 잠정)」을 코드가 찍는다(표 칸 안은 찍지 않는다). KR 은 `--datadir` 가 레포 `kr/data` 라
 `--report` 를 작업 공간으로 준다(기본값은 글 옆).
 Exit 0 = 되돌릴 것 없음 / 1 = 되돌릴 것 있음(목록을 찍는다, 글은 맞는 칸만 채운 채 저장) / 2 = 입력 오류.
-적용일(US `common.numsrc.FILL_EFFECTIVE`, KR `KR_FILL_EFFECTIVE` — 따로 켠다) 전 글은 아무것도 바꾸지 않고 0.
+적용일(US `common.numsrc.FILL_EFFECTIVE`, KR `KR_FILL_EFFECTIVE`, US 뉴스 `NEWS_FILL_EFFECTIVE` — 따로 켠다) 전 글은
+아무것도 바꾸지 않고 0.
 로직 scripts/us/fill.py, 구역 config/number_fill.json.
 """
 import argparse
@@ -30,7 +31,7 @@ from common import numsrc as S  # noqa: E402
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--market', choices=('us', 'kr'), required=True)
+    ap.add_argument('--market', choices=('us', 'kr', 'us-news'), required=True)
     ap.add_argument('--date', required=True)
     ap.add_argument('--html', required=True)
     ap.add_argument('--datadir', required=True)

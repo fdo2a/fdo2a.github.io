@@ -55,8 +55,8 @@ class Inputs:
 
     def __init__(self, market, date, datadir, repo, tg=None, cycle=None, ledger=None, fill_effective=None):
         self.market, self.date, self.datadir, self.repo = market, date, datadir, repo
-        # 막는 판(설계 「숫자는 코드가 채운다」 1차) — US 일간·KR 마감브리프, 각 시장 스위치(`numsrc.fill_effective`) 이후
-        # 글만. us-news 는 스위치가 없어 늘 지금 판정 그대로
+        # 막는 판(설계 「숫자는 코드가 채운다」) — US 일간·KR 마감브리프·US 뉴스 글, 각 시장 스위치(`numsrc.fill_effective`)
+        # 이후 글만. 그 전 글은 지금 판정 그대로
         sw = S.fill_effective(market)
         self.blocking = sw is not None and date >= (fill_effective or sw)
         self.terms = fixed_terms()
@@ -184,6 +184,10 @@ class Classifier:
         self.blocking = getattr(inp, 'blocking', False)
         self.declared_set = []           # data-nx="set" — 작성자가 정한 문턱(조건 문단 안), 대조하지 않고 목록만
         self.zones = None
+        # US 뉴스 글의 막는 판 — 팩터 분해 칸과 산업 시세 표 대조(2026-11-29). 끈 판에서는 둘 다 없다(지금 판정 그대로)
+        self.news_slots = self.blocking and inp.market == 'us-news'
+        self.book.news_slots = self.news_slots
+        self._titles, self._rows = {}, {}
         if self.blocking:
             from us import zones as Z
             try:
@@ -213,6 +217,8 @@ class Classifier:
         if self.blocking:
             from us import number_audit as N
             titles = {id(n): (t or '') for n, t, _ in N._sections(doc)}
+        if self.news_slots:
+            self._titles, self._rows = titles, _table_rows(blocks)
         for b, qs in per_block:
             sents = S.sentences(b.text)
             for q in qs:
@@ -426,8 +432,26 @@ class Classifier:
         if news is not None and head is not None and not _anc(st, lambda n: 'sub' in n.attrs.get('class', '').split()):
             return self._match_list(self.inp.article.get(_attr(news, 'data-news')), q, 'article')
         if _code_node(st):
+            if self.news_slots:
+                got = self._industry_cell(st, q)
+                if got is not None:
+                    return got
             return 'unknown', '코드 블록(표식 없음)'
         return 'unknown', '표식 없음'
+
+    def _industry_cell(self, st, q):
+        """US 뉴스 산업 섹션 시세 표의 등락률 칸 — 그 행의 종목을 같은 날 market_data 의 그 종목 `pct` 칸으로 보고 대조한다
+        (작성 지시문: 표는 `memory`·`ai_infra`·`mlcc` 의 등락률 그대로). 섹션·열·종목 이름이 표에 없으면 None(지금처럼 코드 블록)."""
+        sec = next((n for n in st if n.tag == 'section'), None)
+        group = industry_group(self._titles.get(id(sec), '') if sec is not None else '')
+        td = _anc(st, lambda n: n.tag == 'td')
+        tr = _anc(st, lambda n: n.tag == 'tr')
+        if group is None or td is None or tr is None or _attr(td, 'data-label') != '등락률':
+            return None
+        asset = INDUSTRY_NAMES[group].get(_name_key(self._rows.get(id(tr), {}).get('종목', '')))
+        if asset is None:
+            return None
+        return self._ref(f'md:{group}.{asset}.pct', q)
 
     def _kr_sector_ok(self, nodes):
         """KR 섹터 막대(`div.spf-grid`)가 그날 `kr_sector.html` 을 글자 그대로 실었으면 그 안 숫자는 생성 블록이다(대조 끝).
@@ -800,6 +824,40 @@ def _quantities(text, inp):
     if getattr(inp, 'blocking', False):
         return S.quantities(text, inp.terms, periods=True)
     return S.quantities(text, inp.terms)
+
+
+# US 뉴스 산업 섹션(제목 앞부분) → market_data 묶음, 표의 한국어 종목 이름 → 그 묶음의 자산 열쇠(11/23-27·10월 글의 표 실측).
+INDUSTRY_SECTIONS = (('메모리', 'memory'), ('AI 인프라', 'ai_infra'), ('MLCC', 'mlcc'))
+INDUSTRY_NAMES = {
+    'memory': {'마이크론': 'Micron', '웨스턴디지털': 'Western Digital', '시게이트': 'Seagate', '씨게이트': 'Seagate',
+               '엔비디아': 'Nvidia', '삼성전자': 'Samsung Elec', 'SK하이닉스': 'SK hynix'},
+    'ai_infra': {'마벨': 'Marvell', '코히런트': 'Coherent', '루멘텀': 'Lumentum', 'GE버노바': 'GE Vernova',
+                 '버티브': 'Vertiv'},
+    'mlcc': {'무라타': 'Murata', '삼성전기': 'Samsung E-M', '다이요유덴': 'Taiyo Yuden', '야게오': 'Yageo', '월신': 'Walsin',
+             '홀리스톤': 'Holy Stone', '싼환': 'Sanhuan', '펑화': 'Fenghua'},
+}
+INDUSTRY_NAMES = {g: {re.sub(r'\s+', '', k): v for k, v in m.items()} for g, m in INDUSTRY_NAMES.items()}
+
+
+def industry_group(title):
+    title = (title or '').strip()
+    return next((g for pre, g in INDUSTRY_SECTIONS if title.startswith(pre)), None)
+
+
+def _name_key(s):
+    return re.sub(r'\s+', '', s or '')
+
+
+def _table_rows(blocks):
+    """표 행(tr) → {열 이름(data-label): 칸 글자}. 칸(td)은 블록 하나다."""
+    rows = {}
+    for b in blocks:
+        st = b.segs[0].stack if b.segs else []
+        tr = _anc(st, lambda n: n.tag == 'tr')
+        td = _anc(st, lambda n: n.tag == 'td')
+        if tr is not None and td is not None and _attr(td, 'data-label'):
+            rows.setdefault(id(tr), {})[_attr(td, 'data-label')] = b.text.strip()
+    return rows
 
 
 def _code_node(stack):

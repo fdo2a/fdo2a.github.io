@@ -421,6 +421,30 @@ def _attempt(client, model, item, body, system, tries):
         return None, describe(e), False
 
 
+def recheck_scale(client, model, item, body, summary, suspects, system=None):
+    """요약 숫자의 자릿수가 의심될 때(수집 단계, `article_numbers.scale_suspects`) 한 번 다시 쓰게 한다.
+
+    suspects = [(요약 표기, [목록 값의 한국어 표기…])]. → 새 요약 | None. 쓸 수 있는 요약(`usable_summary`)이고 분량 띠
+    안(`in_band`)일 때만 돌려준다 — 아니면 앞 요약을 그대로 둔다. 어떤 실패도 예외로 내보내지 않는다(수집을 세우지 않는다)."""
+    pairs = '; '.join(f'요약의 「{raw}」 — 본문 숫자 목록에는 {"·".join(vals)}' for raw, vals in suspects)
+    ask = (f'요약의 숫자 가운데 본문과 자릿수(만·억·조, million·billion)만 다른 것이 있습니다: {pairs}. '
+           '본문에서 이 수량의 단위와 배율을 다시 확인해, 틀렸으면 고치고 본문이 요약과 같으면 그 숫자는 그대로 둡니다. '
+           f'다른 내용은 바꾸지 말고 공백 제외 {TARGET_MIN}~{TARGET_MAX}자로 요약 문단만 다시 출력합니다.')
+    messages = [{'role': 'user', 'content': _prompt(item, body)},
+                {'role': 'assistant', 'content': summary},
+                {'role': 'user', 'content': ask}]
+    extra = {'output_config': {'effort': EFFORT_MODELS[model]}} if model in EFFORT_MODELS else {}
+    try:
+        response = client.messages.create(model=model, max_tokens=MAX_TOKENS, system=system or SYSTEM,
+                                          messages=messages, **extra)
+    except Exception:                       # noqa: BLE001 — 인증 실패도 여기서 멈춘다(요약은 이미 끝났다)
+        return None
+    if response.stop_reason in ('refusal', 'max_tokens'):
+        return None
+    text = _text(response)
+    return text if usable_summary(text) and in_band(text) else None
+
+
 def summarize_items(items, bodydir, model=None, client=None, log=print, system=None):
     """본문 파일이 있는 기사마다 `summary_ko` 를 채운다. 제자리 수정, 성공 건수 반환.
 

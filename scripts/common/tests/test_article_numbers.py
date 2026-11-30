@@ -104,3 +104,86 @@ def test_fetch_news_hook_writes_numbers_subdir(tmp_path):
     d = json.loads(p.read_text())
     assert d['items'][0]['summary_check']['status'] == 'ok'
     assert not os.path.exists(tmp_path / 'news' / '2026-11-20.numbers.json')
+
+
+# ── 시각 문자열·주소 빼기(2026-11-29, 「숫자는 코드가 채운다」 US 뉴스 ③) ───────────────────────
+
+def test_timestamps_and_urls_do_not_become_numbers_but_their_neighbours_stay():
+    body = ('Shares rose 5% on 2026-11-27T17:30:00Z after the report (https://www.cnbc.com/2026/11/27/abc-123456.html) '
+            'to $7 billion, updated 2026-11-27T09:05+00:00 when 12 analysts www.example.com/p/98765 cut 3.5%.')
+    it = AN.build_item('g', '주가가 5% 올랐다.', 'Title 2026-11-27T17:30Z', body)
+    vals = {tuple(e) for e in it['body_numbers']}
+    assert (5.0, 'pct', None) in vals and (7e9, 'money', 'USD') in vals
+    assert (12.0, 'num', None) in vals and (3.5, 'pct', None) in vals
+    assert not any(e[0] == 27e12 for e in vals) and not any(e[0] == 123456.0 for e in vals)
+    assert it['title_numbers'] == []
+
+
+def test_plain_dates_and_times_outside_timestamps_are_kept_as_before():
+    body = 'On Nov. 27, 2026 at 4:30 p.m. the index fell 1.2%.'
+    assert AN.build_item('g', 'x', '', body)['body_numbers'] == \
+        AN._norm_list(AN.english_numbers(body) + AN.korean_numbers(body))
+
+
+# ── 요약 자릿수 의심(2026-11-29, 사고 2de0b94a) ───────────────────────────────────────────────
+
+IPO_BODY = ('The company sold 980 million shares at $83 each, raising $81.3 billion in the largest listing on record. '
+            'Trading opens on Thursday.')
+
+
+def test_the_11_19_shape_is_a_suspect():
+    sus = AN.scale_suspects('회사는 주당 83달러에 980만 주를 팔아 813억 달러를 모았다.', 'IPO', IPO_BODY)
+    assert [raw for raw, _ in sus] == ['980만 주']
+    assert [980000000.0, 'num', None] in sus[0][1]
+    assert '9.8억' in [AN.ko_amount(e) for e in sus[0][1]]
+
+
+def test_the_right_notation_is_not_a_suspect():
+    assert AN.scale_suspects('회사는 주당 83달러에 9억 8천만 주를 팔아 813억 달러를 모았다.', 'IPO', IPO_BODY) == []
+
+
+def test_one_significant_digit_and_other_kinds_or_currencies_are_not_suspects():
+    body = 'Revenue was $5 billion, up 30% from 3 years ago; it holds 7,500 yen.'
+    assert AN.scale_suspects('매출은 50억 달러였다. 5천만 달러 규모다.', '', body) == []    # 5 = 유효숫자 하나
+    assert AN.scale_suspects('3%가 올랐다.', '', body) == []                               # 갈래 다름(num 3 ↔ pct)
+    assert AN.scale_suspects('75만 달러를 들고 있다.', '', body) == []                     # 통화 다름(JPY ↔ USD)
+    assert AN.scale_suspects('요약', '', None) == []                                     # 본문 없음
+
+
+def test_the_mufg_false_hit_is_flagged_as_designed():
+    # 11/23 MUFG(실제 목록) — 요약은 맞다(대출 잔액 30조8000억 엔). 목록에 같은 유효숫자의 다른 수량 308억 엔이 있다.
+    # 목록만으로는 사고와 가를 수 없어 다시 요약하고 알리기만 한다(기사를 빼지 않는다).
+    import json, os
+    site = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    npath = os.path.join(site, 'data', 'news', 'numbers', '2026-11-23.json')
+    spath = os.path.join(site, 'data', 'news', '2026-11-23.json')
+    if not (os.path.exists(npath) and os.path.exists(spath)):
+        import pytest
+        pytest.skip('11/23 수집 파일 없음')
+    nums = {it['guid']: it for it in json.load(open(npath, encoding='utf-8'))['items']}
+    flagged = []
+    for it in json.load(open(spath, encoding='utf-8'))['items']:
+        row = nums.get(it.get('guid'))
+        if row and it.get('summary_ko') and row['summary_check']['status'] != 'no_body':
+            for raw, hits in AN.suspects_in(it['summary_ko'], row['body_numbers'] + row['title_numbers']):
+                flagged.append((raw, [AN.ko_amount(e) for e in hits]))
+    assert flagged == [('30조8000억 엔', ['308억 엔'])]
+
+
+def test_scale_note_is_one_fixed_shape_line():
+    c = {'status': 'kept', 'before': '980만 주', 'after': '980만 주', 'list': '9.8억'}
+    assert AN.scale_note('The Guardian', c) == \
+        '요약 숫자 자릿수 확인: The Guardian 기사 — 요약 980만 주, 본문 목록 9.8억 (다시 요약해도 그대로 — 원문 확인 필요)'
+    c2 = dict(c, status='changed', after='9억 8천만 주')
+    assert AN.scale_note('CBS', c2, day='2026-11-19') == \
+        ('요약 숫자 자릿수 확인: US 뉴스 11/19 CBS 기사 — 요약 980만 주 → 9억 8천만 주, 본문 목록 9.8억 '
+         '(다시 요약해 바뀜 — 바뀐 숫자가 맞는지 확인)')
+    assert AN.scale_note('/Users/x <b>', c).startswith('요약 숫자 자릿수 확인: Usersx b 기사')
+    assert AN.scale_check_ok(c) and not AN.scale_check_ok({'status': 'other'})
+
+
+def test_a_url_glued_to_japanese_text_does_not_swallow_the_following_numbers():
+    body = '詳細はhttps://www3.nhk.or.jp/news/html/20261127/k1001.html売上高は1兆6308億円、前年比26.1%増だった。'
+    vals = {tuple(e) for e in AN.build_item('g', 'x', '', body)['body_numbers']}
+    assert (26.1, 'pct', None) in vals
+    assert not any(e[0] in (20261127.0, 1001.0) for e in vals)

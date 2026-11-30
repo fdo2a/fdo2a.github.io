@@ -88,8 +88,10 @@ def main():
         from japan import daily_news_gate
         violations = daily_news_gate.check(html, collected, args.date)
     else:
+        from us.news_expand import link_quantities_on
         violations = check(html, collected, report_date=args.date,
-                           categories=CATEGORIES[args.market], floor=FLOOR.get(args.market))
+                           categories=CATEGORIES[args.market], floor=FLOOR.get(args.market),
+                           link_quantities=link_quantities_on(args.market, args.date))
     if violations:
         print(f'뉴스 게이트 위반 {len(violations)}건 ({path}):', file=sys.stderr)
         for v in violations:

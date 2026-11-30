@@ -244,6 +244,7 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
         book = KF.Book(datadir, date, ledger if ledger is not None else KF.load_ledger(repo), _cycle(html))
     else:
         book = F.Book(datadir, date, ledger if ledger is not None else F.load_ledger(repo), _cycle(html))
+        book.news_slots = market == 'us-news'      # 팩터 분해 칸(2026-11-29) — 채우기는 스위치 뒤 글에만 돈다
     noted = set()
     slots, problems = [], []
     masked = _masked(html)

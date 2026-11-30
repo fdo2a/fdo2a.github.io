@@ -5,7 +5,7 @@
 글을 사람 손으로 다시 쓸 이유가 없다. 작성자는 기사마다 한 줄만 쓴다:
 
     <!--NEWS:<guid>|<한국어 제목>-->
-    <!--NEWS:<guid>|<한국어 제목>|<그날 시세와 잇는 한 문장>-->
+    <!--NEWS:<guid>|<한국어 제목>|<숫자 없이 잇는 한 문장>-->
 
 이 모듈이 캡션·요약을 채운 표준 블록으로 바꾼다. 요약 문단에는 `data-summary` 를 달아
 문체 게이트의 어미 반복 검사에서 뺀다(문장을 쓴 것은 수집 단계의 요약기다). 그 대신 뉴스
@@ -98,8 +98,28 @@ def _ws(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
-def summary_violations(html, news):
+# 연결 문장 숫자 규칙을 켜는 첫 글 날짜(US 뉴스 글만 — check_news.py 가 켠다). 2026-11-17 사고(fa1d090f): 월요일 기사
+# 문단 뒤 연결 문장에 화요일 WTI 시세. 11/20 지시문이 「시세는 산업 섹션 문장으로」로 바꾼 뒤 11/23 글부터 위반 0 —
+# 그 전 글(25문단)·KR 뉴스(지시문이 아직 수치 연결을 허용)는 다시 검사돼도 판정이 그대로여야 한다.
+LINK_QTY_EFFECTIVE = '2026-11-23'
+
+
+def link_quantities_on(market, date):
+    return market == 'us' and bool(date) and date >= LINK_QTY_EFFECTIVE
+
+
+def _link_quantities(tail):
+    """연결 문장의 값 수량(날짜·시각·식별자·고정 이름은 X-코드라 빠진다)."""
+    from common import numsrc
+    from us.number_sources import fixed_terms
+    return [q.raw for q in numsrc.quantities(tail, fixed_terms()) if not q.code]
+
+
+def summary_violations(html, news, link_quantities=False):
     """`data-summary` 문단이 요약 원문(+ 연결 한 문장)인지. 문체 검사 면제를 산문 은신처로 쓰지 못하게.
+
+    `link_quantities` 를 켜면 요약 뒤에 붙은 부분에 값 수량이 하나라도 있으면 위반이다 — 연결 문장은 표식을 받지 않아
+    숫자 출처를 댈 수 없다. 확장기가 붙였든 손으로 고쳤든 여기 한 곳에서 본다.
 
     원문 요약은 **해제하지 않는다** — 확장기는 원문을 한 번 이스케이프해 넣으므로, 생성 문단만
     한 번 해제하면 화면 글자끼리 같아진다. 둘 다 해제하면 원문에 글자 그대로 있던 `&amp;` 가
@@ -117,5 +137,10 @@ def summary_violations(html, news):
                      'expand_news_items.py 가 채운 문단에만 붙는다. 직접 쓴 문단에서는 뺀다')
         elif len(got) - len(want) > LINK_MAX + 1:
             v.append(f'`data-summary="{guid}"` 문단에 요약 밖 문장이 {len(got) - len(want)}자 붙었다 '
-                     f'({LINK_MAX}자까지 — 시세 연결 한 문장)')
+                     f'({LINK_MAX}자까지 — 숫자 없이 잇는 한 문장)')
+        elif link_quantities:
+            qs = _link_quantities(got[len(want):].strip())
+            if qs:
+                v.append(f'`data-summary="{guid}"` 문단의 요약 뒤 문장에 숫자({", ".join(qs)})가 있다 — '
+                         '시세는 산업 섹션 문장으로 옮기고 연결 문장에서는 뺀다')
     return v

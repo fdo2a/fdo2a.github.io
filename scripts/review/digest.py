@@ -447,6 +447,46 @@ def cb_files(root, rev='origin/main'):
     return out
 
 
+# US 뉴스 요약 숫자 자릿수 확인(2026-11-29) — 수집기가 기사에 남긴 `scale_check` 를 최근 SCALE_DAYS 일 수집 파일에서 읽는다.
+# 수집(05:50-07:30 KST)이 2-5시간 밀리면 9시 알림보다 늦게 올라온다 — 「어제」 하나만 보면 그날 줄을 놓친다. 그래서 며칠을 보고
+# 접수된 줄의 키(「scale|날짜|guid|status」)를 KR 검사 키와 같은 자리(kr_checks_seen, 14일)에 기억해 되풀이하지 않는다.
+SCALE_UNREAD = 'US 뉴스 수집 파일을 읽지 못해 요약 숫자 자릿수 확인을 못 했어요'
+SCALE_DAYS = 4
+
+
+def scale_check_notes(doc, day, seen=None):
+    """→ (줄 목록, [(키, 줄)]). seen 에 있는 키는 내지 않는다."""
+    from common import article_numbers as AN
+    if not isinstance(doc, dict):
+        return [], []
+    seen = seen if isinstance(seen, dict) else {}
+    lines, keys = [], []
+    for it in doc.get('items') or []:
+        if not (isinstance(it, dict) and AN.scale_check_ok(it.get('scale_check'))):
+            continue
+        key = f"scale|{day}|{it.get('guid')}|{it['scale_check']['status']}"
+        line = AN.scale_note(it.get('wire') or it.get('source'), it['scale_check'], day=day)
+        if key in seen or line in lines:
+            continue
+        lines.append(line)
+        keys.append((key, line))
+    return lines, keys
+
+
+def news_file(root, day, rev='origin/main'):
+    return _show_json(root, rev, f'data/news/{day}.json')
+
+
+def news_exists(root, day, rev='origin/main'):
+    """없는 날(주말·휴장)은 False. git 자체가 실패하면 「없음」으로 삼키지 않고 올린다 — 호출부가 SCALE_UNREAD 로 알린다.
+    (`cat-file -e` 는 없는 경로와 읽기 실패가 같은 종료 코드라 ls-tree 로 가른다.)"""
+    path = f'data/news/{day}.json'
+    r = _git_bytes(root, 'ls-tree', '--name-only', rev, '--', path)
+    if r.returncode != 0:
+        raise RuntimeError(f'git ls-tree {rev} 실패: {r.stderr.decode(errors="replace").strip()[:200]}')
+    return r.stdout.decode().strip() == path
+
+
 def _git_bytes(root, *args):
     return subprocess.run(['git', '-C', root, *args], capture_output=True, timeout=60)
 
@@ -1090,9 +1130,15 @@ def _cb_pattern():
     return re.compile(rf'(?:{banks}) {_MD} 예정된 (?:{kinds}) 원문을 못 받았다 — (?:{whys})')
 
 
+_SCALE_VAL = r"[0-9A-Za-z가-힣$%+\-−.,·~ ]{1,80}"
+_SCALE_NOTE = re.compile(
+    rf"요약 숫자 자릿수 확인: US 뉴스 {_MD} [0-9A-Za-z가-힣\u3040-\u30ff\u4e00-\u9fff .&'!・ー\-]{{1,30}} 기사 — "
+    rf"요약 {_SCALE_VAL}?(?: → {_SCALE_VAL}?)?, 본문 목록 {_SCALE_VAL} "
+    r'\((?:다시 요약해 바뀜 — 바뀐 숫자가 맞는지 확인|다시 요약해도 그대로 — 원문 확인 필요)\)')
 _MUST_NOTES = _MUST_NOTES + (_JP_CAL_NOTE, _jp_cov_pattern(), _cb_pattern(),
-                             re.compile(re.escape(CB_UNREAD)))   # 고정 문구 — 이름도 고정 목록뿐
-NOTE_PATTERNS = _MUST_NOTES + _NAME_NOTES + (_KR_NOTE, _KR_CHECK_NOTE)
+                             re.compile(re.escape(CB_UNREAD)),
+                             re.compile(re.escape(SCALE_UNREAD)))   # 고정 문구 — 이름도 고정 목록뿐
+NOTE_PATTERNS = _MUST_NOTES + _NAME_NOTES + (_KR_NOTE, _KR_CHECK_NOTE, _SCALE_NOTE)
 
 
 def _classified_notes(notes):
@@ -1103,7 +1149,8 @@ def _classified_notes(notes):
             other += 1
         elif any(p.fullmatch(n) for p in _NAME_NOTES):
             out.append((n, 'names'))
-        elif _KR_NOTE.fullmatch(n) or _KR_CHECK_NOTE.fullmatch(n):
+        elif _KR_NOTE.fullmatch(n) or _KR_CHECK_NOTE.fullmatch(n) or _SCALE_NOTE.fullmatch(n):
+            # 줄일 수 있는 안내 줄 — 요약 자릿수 줄은 기사마다 하나라 개수 상한이 없다(꼭 싣는 줄이면 크기 초과로 알림이 멈춘다)
             out.append((n, 'kr'))
         elif any(p.fullmatch(n) for p in _MUST_NOTES):
             out.append((n, 'must'))

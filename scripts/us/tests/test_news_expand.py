@@ -100,3 +100,87 @@ def test_other_wires_keep_their_own_name():
     item = {'url': 'https://news.yahoo.co.jp/articles/x', 'wire': '교도통신',
             'source': 'Yahoo!ニュース', 'published': '2026-09-25T10:00:00+09:00'}
     assert X.caption(item) == '교도통신 · 9월 25일'
+
+
+# ── 연결 문장의 숫자(2026-11-29 「숫자는 코드가 채운다」 US 뉴스, 사고 fa1d090f) ─────────────────
+import json as _json
+import os as _os
+import subprocess as _sp
+
+import pytest as _pytest
+
+_SITE = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+
+
+def _para(guid, summary, link):
+    return f'<p data-summary="{guid}">{summary} {link}</p>'
+
+
+def test_link_sentence_with_a_quantity_is_a_violation_when_on():
+    html = _para('g1', SUMMARY, '이날 WTI는 85.70달러로 0.20% 올랐다.')
+    v = X.summary_violations(html, NEWS, link_quantities=True)
+    assert len(v) == 1 and '85.70달러' in v[0] and '0.20%' in v[0] and '산업 섹션' in v[0]
+
+
+def test_link_quantities_are_off_by_default():
+    html = _para('g1', SUMMARY, '이날 WTI는 85.70달러로 0.20% 올랐다.')
+    assert X.summary_violations(html, NEWS) == []
+
+
+def test_dates_identifiers_and_fixed_names_in_a_link_sentence_pass():
+    for link in ('9월 29일 개장에 같은 재료가 다시 시험된다.', 'H100 공급이 같은 날 화제가 됐다.',
+                 '10년물과 S&P 500 이 같은 방향이었다.', '3분기 실적 발표가 남았다.'):
+        assert X.summary_violations(_para('g1', SUMMARY, link), NEWS, link_quantities=True) == [], link
+
+
+def test_counted_days_in_a_link_sentence_are_quantities():
+    v = X.summary_violations(_para('g1', SUMMARY, '3거래일 연속 같은 흐름이다.'), NEWS, link_quantities=True)
+    assert len(v) == 1
+
+
+def _git_show(spec):
+    r = _sp.run(['git', 'show', spec], cwd=_SITE, capture_output=True, text=True)
+    if r.returncode != 0:
+        _pytest.skip(f'git 이력 없음: {spec}')
+    return r.stdout
+
+
+def test_the_11_17_incident_draft_is_caught():
+    html = _git_show('fa1d090f^:news/2026-11-17.html')
+    news = _json.loads(_git_show('fa1d090f^:data/news/2026-11-17.json'))
+    v = X.summary_violations(html, news, link_quantities=True)
+    assert any('85.70달러' in m and '0.20%' in m for m in v)
+    assert len(v) == 3
+    assert X.summary_violations(html, news) == []          # 꺼진 판 = 지금 판정
+
+
+@_pytest.mark.parametrize('day', ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-27'])
+def test_published_posts_since_11_23_have_no_link_quantities(day):
+    html_p = _os.path.join(_SITE, 'news', f'{day}.html')
+    news_p = _os.path.join(_SITE, 'data', 'news', f'{day}.json')
+    if not (_os.path.exists(html_p) and _os.path.exists(news_p)):
+        _pytest.skip('발행본 없음')
+    html = open(html_p, encoding='utf-8').read()
+    news = _json.load(open(news_p, encoding='utf-8'))
+    assert X.summary_violations(html, news, link_quantities=True) == X.summary_violations(html, news)
+
+
+def test_link_rule_switch_is_us_news_from_11_23_only():
+    on = X.link_quantities_on
+    assert on('us', '2026-11-23') and on('us', '2026-12-01')
+    assert not on('us', '2026-11-20') and not on('us', None) and not on('us', '')
+    assert not on('kr-news', '2026-11-27') and not on('kr', '2026-11-27')
+
+
+def test_check_news_cli_turns_the_rule_on_for_dated_us_posts(tmp_path):
+    news = dict(NEWS, report_date='2026-11-24')
+    (tmp_path / 'news').mkdir()
+    (tmp_path / 'news' / '2026-11-24.json').write_text(_json.dumps(news), encoding='utf-8')
+    page = tmp_path / 'p.html'
+    page.write_text(_para('g1', SUMMARY, '이날 WTI는 85.70달러로 0.20% 올랐다.'), encoding='utf-8')
+    cli = [__import__('sys').executable, _os.path.join(_SITE, 'scripts', 'check_news.py'), '--html', str(page),
+           '--datadir', str(tmp_path)]
+    dated = _sp.run(cli + ['--date', '2026-11-24'], capture_output=True, text=True)
+    assert dated.returncode == 1 and '85.70달러' in dated.stderr
+    undated = _sp.run(cli, capture_output=True, text=True)
+    assert '85.70달러' not in undated.stderr

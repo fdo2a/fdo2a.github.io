@@ -168,3 +168,28 @@ X-코드(§2.1) + 작성자 선언 `data-nx="enum"` 하나뿐 — 99 이하 정�
 - **알던 한계**: 「3~6%」처럼 범위의 앞 숫자에만 칸을 달면 검사기는 범위 단위를 물려받아 통과로 보지만 채우기는 단위 없음으로 되돌린다(US 와 같은 파서 — 채우기가 막는다). 칸을 잘못 고른 것(11/27 모의의 0.34조원 ↔ 수급 칸)은 값이 같으면 잡지 못한다 — 설계 §6.1.
 
 **켜는 법**: 끈 채 몇 편의 기록(`verification/kr/<D>.json` 의 `sources.zones`)으로 block 구역의 칸 비율을 본 뒤, 사용자에게 알리고 `numsrc.KR_FILL_EFFECTIVE` 를 첫 막는 글 날짜로 바꾼다(작성자 지시문·KR_ORCHESTRATOR 의 조건문이 같은 이름을 본다). 켜는 날부터 KR_ORCHESTRATOR (b)·(c) 의 문장 수기 대조가 빠진다. 구역은 `config/number_fill.json` `markets.kr`.
+
+## 17. 2026-11-29 US 뉴스·산업 글 — 숫자는 코드가 채운다 3번째 보고서(스위치 꺼짐)
+
+근거: 뉴스 글 정정 커밋 중 숫자 사고 둘 — A. 11/17 월요일 기사 문단 뒤 연결 문장의 화요일 WTI 시세(fa1d090f), B. 11/19 수집
+요약 「980만 주」(813억 달러 ÷ 83달러 ≈ 9.8억 주, 2de0b94a). codex 설계 검토 4회(1·2 terra, 3·4 sol high)에서 DESIGN OK.
+
+1. **연결 문장 숫자** — `news_expand.summary_violations(link_quantities=)`(필수 게이트 `check_news` 한 곳). 켜는 범위는
+   `--market us` + `--date` ≥ `LINK_QTY_EFFECTIVE`(2026-11-23)뿐 — 11/20 까지 US 옛 글 18편(25문단)과 KR 뉴스(지시문이 아직
+   수치 연결을 허용, 11/06-18 6문단)는 다시 검사돼도 판정이 그대로다. 수량 = `numsrc.quantities(붙은 부분, fixed_terms)` 중 X-코드 아닌 것.
+   사고 직전 판 `fa1d090f^` 3문단이 걸리고 11/23-27 네 편은 0.
+2. **요약 자릿수 의심** — 수집 단계(`fetch_news.scale_checks`, 이번 실행에서 새로 만든 요약만, 저장 전). 요약 수량이 목록에 없고
+   목록에 갈래·통화(둘 다 없음 포함)·유효숫자열(2자리 이상)이 같고 지수만 다른 값이 있으면 본문과 함께 한 번 다시 요약
+   (`news_summary.recheck_scale`, `usable_summary`·`in_band` 일 때만 바꾼다). 결과와 무관하게 기사에 `scale_check`
+   `{status: changed|kept, before, after, list}` + notes 한 줄 + 아침 알림(어제 KST 수집 파일, `digest.scale_check_notes`, 고정 문구).
+   **기사·요약을 버리지 않는다** — 11/23 MUFG 「30조8000억 엔」(맞는 요약)이 목록의 다른 수량 308억 엔과 같은 꼴로 걸린다
+   (11/23-27 실측 1건). 목록만으로는 사고와 가를 수 없다. `carry_summaries` 가 `scale_check` 도 옮긴다.
+3. **목록 쓰레기 값** — `article_numbers.strip_junk`: 시각 문자열(`2026-11-27T17:30:00Z` 의 「27T」 → 27조)·주소 구간만 공백으로
+   바꾸고 뽑는다(EXTRACTOR v2, 앞 판에서 옮긴 항목은 v1 목록일 수 있다).
+4. **산업 세 섹션** — 스위치 `numsrc.NEWS_FILL_EFFECTIVE`(2099-12-31). 켠 판에서만 `facts._md_news`(팩터 분해의 excess_pct·
+   specific_pct·factors.*.contribution, 11/23-27 에 쓰인 꼴만 — `Book.news_slots`)와 시세 표 등락률 칸 대조(행의 한국어 종목
+   이름 → `memory`·`ai_infra`·`mlcc` 자산 → 그 `pct` 칸, `number_sources.INDUSTRY_NAMES`). 구역 `config/number_fill.json`
+   `markets["us-news"]`(산업 세 섹션 block, 나머지 warn). 끈 판 11/23-27 네 편 결과는 옛 코드와 바이트까지 같다.
+   켠 판 재연: 「칸 없음」·「코드 블록(표식 없음)」 0, 자료와 다름 0, block 구역 표식 없음 14-24건/편(한글 개수 「세 종목」, 범위
+   「3~6개월」의 3, 어림 「7%」, 「20거래일」) — **켜기 전에 작성자 지시문이 이것들을 다루게 하고 실제 글로 다시 잰다.**
+   켜는 커밋은 셋을 함께: 날짜, `config/prepub_gates.json` us-news `check_number_sources` `required: true`, 루틴 채우기 단계.

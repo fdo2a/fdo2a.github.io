@@ -25,11 +25,16 @@ FILL_EFFECTIVE = '2026-11-30'
 # KR 마감브리프의 같은 스위치(2026-11-27 KR 1차) — US 와 따로 켠다. 끈 채 main 에 올리고, 작성자가 block 구역에 칸을 다는
 # 비율을 실제 기록으로 잰 뒤 켠다(켜기 전 사용자에게 알린다). 그 전 KR 글은 숫자 출처 검사가 세기만 한다(막지 않는다).
 KR_FILL_EFFECTIVE = '2099-12-31'
-FILL_SWITCH = {'us': 'FILL_EFFECTIVE', 'kr': 'KR_FILL_EFFECTIVE'}
+# US 뉴스·산업 글의 같은 스위치(2026-11-29 「숫자는 코드가 채운다」 3번째 보고서) — 산업 세 섹션(메모리/DRAM·AI 인프라·MLCC)
+# 시세의 채우기·막기, 팩터 분해 칸(`price_context.factor_decomposition`)·시세 표 대조는 이날 글부터. 끈 채 올린다.
+# 켜는 일은 한 커밋에 셋 — 이 날짜, config/prepub_gates.json us-news 의 check_number_sources `required: true`,
+# US 뉴스 루틴의 채우기 단계(`fill_numbers.py --market us-news`). 켜기 전에 사용자에게 알린다.
+NEWS_FILL_EFFECTIVE = '2099-12-31'
+FILL_SWITCH = {'us': 'FILL_EFFECTIVE', 'kr': 'KR_FILL_EFFECTIVE', 'us-news': 'NEWS_FILL_EFFECTIVE'}
 
 
 def fill_effective(market):
-    """그 시장의 막는 판 적용일 — 스위치가 없는 시장(us-news)은 None(막는 판 없음)."""
+    """그 시장의 막는 판 적용일 — 스위치가 없는 시장은 None(막는 판 없음)."""
     name = FILL_SWITCH.get(market)
     return globals()[name] if name else None
 

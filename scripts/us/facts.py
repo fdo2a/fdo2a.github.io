@@ -120,6 +120,8 @@ class Book:
         self._files = {}
         self._ledger = ledger           # [기록] | None(못 읽음)
         self.dv_used = []
+        # US 뉴스·산업 글의 막는 판(numsrc.NEWS_FILL_EFFECTIVE 이후)에서만 켠다 — 팩터 분해 칸(`_md_news`). 끈 판은 지금 그대로
+        self.news_slots = False
 
     def file(self, alias):
         if alias not in self._files:
@@ -146,6 +148,8 @@ class Book:
         if not _num(leaf):
             raise Miss('칸 없음', '값이 숫자가 아니다')
         spec = SCHEMA[alias](keys, parents, data)
+        if spec is None and alias == 'md' and self.news_slots:
+            spec = _md_news(keys, parents, data)
         if spec is None:
             raise Miss('칸 없음', '스키마 표에 없는 경로')
         if alias in NO_STATUS:
@@ -436,6 +440,21 @@ def _md(keys, parents, data):
         return None
     if k[:2] == ('yield_drivers', 'decomposition') and len(k) == 4 and k[3].endswith('_bp'):
         return BP, True, ('md', 'decomp', k[3]), k[2], k[3], 1.0, {}, _row_date(parents[-1:], data, 'as_of')
+    return None
+
+
+def _md_news(keys, parents, data):
+    """US 뉴스·산업 글 산업 섹션의 팩터 분해(2026-11-29) — 11/23-27 네 편에 실제로 쓰인 꼴만: 묶음의 초과수익·고유 몫·
+    축별 기여(%p, 부호 있음). 관측일은 그 파일의 report_date(수집기가 그날 종가로 다시 계산한다)."""
+    k = tuple(keys)
+    if len(k) < 4 or k[:2] != ('price_context', 'factor_decomposition'):
+        return None
+    basket = k[2]
+    if len(k) == 4 and k[3] in ('excess_pct', 'specific_pct'):
+        return PP, True, ('md', 'factor', k[3]), basket, k[3], 1.0, {}, data.get('report_date')
+    if len(k) == 6 and k[3] == 'factors' and k[5] == 'contribution':
+        return PP, True, ('md', 'factor', 'contribution'), f'{basket}.{k[4]}', 'contribution', 1.0, {}, \
+            data.get('report_date')
     return None
 
 

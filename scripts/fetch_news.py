@@ -543,7 +543,7 @@ def carry_summaries(path, chosen):
         prev = old.get(it.get('guid'))
         # 실을 수 없는 요약은 옮기지 않는다 — 다시 요약하게 둔다(2026-10-18 일본어 요약·한자 조각)
         if prev and prev.get('summary_ko') and usable_summary(prev['summary_ko']):
-            for k in ('summary_ko', 'summary_model'):
+            for k in ('summary_ko', 'summary_model', 'scale_check'):   # 자릿수 확인 기록도 — 아침 알림이 남게
                 if prev.get(k):
                     it[k] = prev[k]
             n += 1
@@ -572,6 +572,72 @@ def apply_region_filter(rows, exempt=(), post=None):
     print(f"  지역 필터: {meta.get('mode')} · 판정 {meta.get('answered', 0)}/{meta.get('asked', 0)}"
           f" · 뺌 {len(meta.get('dropped') or [])} · 끝 {meta.get('stopped')}")
     return rows, meta
+
+
+def _after(text, raw, hits, flagged):
+    """다시 쓴 요약에서 그 수량이 어떻게 됐나 — 목록 값과 맞는 표기 / 다른 값으로 바뀌었는데 여전히 의심(그 표기) / 빠짐."""
+    from common import article_numbers as AN
+    from common import numsrc as S
+    for q in S.quantities(text):
+        if AN.ko_kind(q) and AN.in_list(q, hits):
+            return S.clip(q.raw, AN.MAX_MISSING_LEN)
+    return next((r for r, _ in flagged), '빠짐')
+
+
+def scale_checks(chosen, bodydir, fresh, notes, client=None, log=print):
+    """요약 숫자 자릿수 의심(2026-11-29, 사고 2de0b94a 「980만 주」) — 이번에 새로 만든 요약만, 저장 전에.
+
+    걸리면 본문과 함께 한 번 다시 요약하고(쓸 수 있는 요약일 때만 바꾼다) 결과가 어떻든 기사에 `scale_check` 를 남기고
+    notes 에 한 줄을 적는다. 목록만으로는 사고와 맞는 요약을 가를 수 없어 **기사·요약을 버리지 않는다.** 어떤 실패도
+    수집을 멈추지 않는다. → 걸린 기사 수."""
+    try:
+        from common import article_numbers as AN
+        import us.news_summary as NS
+    except Exception as e:                 # noqa: BLE001
+        log(f'  자릿수 확인 건너뜀 ({type(e).__name__})')
+        return 0
+    n, tried = 0, client is not None
+    for it in fresh:
+        try:
+            summary = it.get('summary_ko') or ''
+            if not summary or not it.get('body_file'):
+                continue
+            with open(os.path.join(bodydir, it['body_file']), encoding='utf-8') as fh:
+                body = fh.read()
+            sus = AN.scale_suspects(summary, it.get('title') or '', body)
+            if not sus:
+                continue
+            n += 1
+            vals = [(raw, [AN.ko_amount(e) for e in hits]) for raw, hits in sus]
+            if client is None and not tried:
+                tried = True
+                try:
+                    client = NS.make_client()
+                except Exception as e:     # noqa: BLE001 — 연결이 안 돼도 알림은 남긴다(그대로로 적는다)
+                    log(f'  자릿수 확인 — 요약기 연결 실패 ({type(e).__name__})')
+            new = None
+            if client is not None:
+                model = it.get('summary_model') or os.environ.get('NEWS_SUMMARY_MODEL') or NS.DEFAULT_MODEL
+                system = SYSTEM_ANALYSIS if it.get('category') == 'insight' else None
+                new = NS.recheck_scale(client, model, it, body, summary, vals, system=system)
+            before = '·'.join(raw for raw, _ in sus)
+            # 판정은 글자가 아니라 그 숫자로 — 다시 쓴 요약에 의심 표기가 그대로 남아 있으면(낱말만 바뀌어도) 「그대로」이고
+            # 앞 요약을 둔다. 사람이 봐야 하는 신호(kept)가 「바뀜」에 묻히지 않게(구현 점검, 11/29)
+            flagged = AN.scale_suspects(new, it.get('title') or '', body) if new else []
+            same = new is None or any(raw == r and raw in new for raw, _ in sus for r, _ in flagged)
+            if not same and new.strip() != summary.strip():
+                it['summary_ko'] = new
+                status, after = 'changed', '·'.join(_after(new, raw, hits, flagged) for raw, hits in sus)
+            else:
+                status, after = 'kept', before
+            listed = '·'.join(dict.fromkeys(v for _raw, vs in vals for v in vs))
+            it['scale_check'] = {'status': status, 'before': before[:80], 'after': after[:80], 'list': listed[:80]}
+            line = AN.scale_note(it.get('wire') or it.get('source'), it['scale_check'])
+            notes.append(line)
+            log(f'  {line}' + ('' if client is not None else ' — 요약기 연결 없음, 다시 요약하지 못했다'))
+        except Exception as e:             # noqa: BLE001 — 한 기사의 실패가 수집을 세우지 않는다
+            log(f'  자릿수 확인 실패 ({type(e).__name__})  {(it.get("title") or "")[:50]}')
+    return n
 
 
 def write_numbers(datadir, date, chosen, bodydir):
@@ -708,12 +774,14 @@ def main():
     # MLCC 행은 남아야 한다(2026-09-24 구현 검토 #2).
     payload['collect'] = news_collect(payload, final=False)
     save_json(path, payload)
+    had = {id(it) for it in chosen if it.get('summary_ko')}     # 앞 판에서 옮긴 요약 — 자릿수 확인을 다시 하지 않는다
     try:
         summarized = summarize_chosen(chosen, args.bodydir)
     except Exception as e:             # summarize_items 는 삼키게 짰지만, 저장을 걸지 않는다
         summarized = 0
         notes.append(f'요약 단계 실패: {type(e).__name__}')
         print(f'  요약 단계 실패 ({type(e).__name__})', file=sys.stderr)
+    scale_checks(chosen, args.bodydir, [it for it in chosen if it.get('summary_ko') and id(it) not in had], notes)
     payload['collect'] = news_collect(payload, final=True, feeds_read=feeds_read)
     save_json(path, payload)
     write_numbers(args.datadir, args.date, chosen, args.bodydir)

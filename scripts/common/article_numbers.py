@@ -16,7 +16,7 @@ import re
 
 from common import numsrc as S
 
-EXTRACTOR = 'v1'
+EXTRACTOR = 'v2'   # v2(2026-11-29): 본문·제목의 시각 문자열·주소를 지우고 뽑는다. 앞 판에서 옮긴 항목은 v1 목록일 수 있다
 KINDS = ('pct', 'pp', 'bp', 'times', 'money', 'num')
 CURRENCIES = ('USD', 'KRW', 'JPY', 'EUR', 'GBP', 'CNY', 'TWD')
 MAX_MISSING, MAX_MISSING_LEN = 12, 20
@@ -150,10 +150,21 @@ def _norm_list(nums):
     return [list(x) for x in sorted(seen, key=lambda x: (x[1], x[0], x[2] or ''))][:MAX_NUMBERS]
 
 
+# 본문에 섞여 오는 시각 문자열(`2026-11-27T17:30:00Z` → 「27T」 가 27조로 읽혔다, 하루 약 20건)과 주소(경로의 기사 번호).
+# 그 구간 글자만 공백으로 바꾼다 — 앞뒤 수량은 그대로 남는다. 목록에 거짓 값이 있으면 요약의 틀린 숫자가 「목록에 있음」이 된다.
+_JUNK = re.compile(r'https?://[A-Za-z0-9\-._~:/?#@!$&*+,;=%]+|\bwww\.[A-Za-z0-9\-._~:/?#@!$&*+,;=%]+'
+                   r'|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?', re.I)
+
+
+def strip_junk(text):
+    return _JUNK.sub(' ', text or '')
+
+
 def build_item(guid, summary_ko, title, body):
     """한 기사(또는 텔레그램 글)의 숫자 항목. body 가 None 이면 본문을 못 받은 것 — 제목 숫자만."""
+    title, clean = strip_junk(title), (strip_junk(body) if body else body)
     title_nums = _norm_list(english_numbers(title) + korean_numbers(title))
-    body_nums = _norm_list(english_numbers(body) + korean_numbers(body)) if body else []
+    body_nums = _norm_list(english_numbers(clean) + korean_numbers(clean)) if body else []
     item = {'guid': guid, 'summary_sha': summary_sha(summary_ko), 'title_numbers': title_nums,
             'body_numbers': body_nums, 'n': len(body_nums)}
     pool = body_nums + title_nums
@@ -168,6 +179,84 @@ def build_item(guid, summary_ko, title, body):
             missing.append(S.clip(q.raw, MAX_MISSING_LEN))
     item['summary_check'] = {'status': 'mismatch' if missing else 'ok', 'missing': missing[:MAX_MISSING]}
     return item
+
+
+# ── 요약 자릿수 의심(2026-11-29, 사고 2de0b94a — 「813억 달러 ÷ 83달러」 가 「980만 주」로 실렸다) ─────────────
+# 요약의 수량이 목록에 없고, 목록에 갈래·통화가 같고 유효숫자열이 같은데 10의 지수만 다른 값이 있으면 의심이다.
+# 목록만으로는 사고와 맞는 요약을 가를 수 없다(11/23 MUFG 「30조8000억 엔」 ↔ 다른 수량 308억 엔) — 요약을 버리지 않고
+# 한 번 다시 요약하고 알린다(fetch_news.scale_checks). 수집 단계, 이번에 새로 만든 요약에만.
+SCALE_STATUSES = ('changed', 'kept')
+_KO_UNIT = {'pct': '%', 'pp': '%p', 'bp': 'bp', 'times': '배'}
+_KO_CUR_NAME = {v: k for k, v in _KO_CUR.items()}
+
+
+def _mantissa(v):
+    digits, exp = f'{abs(v):.11e}'.split('e')
+    return digits.replace('.', '').rstrip('0') or '0', int(exp)
+
+
+def scale_suspects(summary_ko, title, body):
+    """-> [(요약의 표기, [목록 항목…])]. 본문이 없으면 빈 목록(대조할 근거가 없다)."""
+    if not body:
+        return []
+    return suspects_in(summary_ko, _pool(title, body))
+
+
+def _pool(title, body):
+    b, t = strip_junk(body), strip_junk(title)
+    return (_norm_list(english_numbers(b) + korean_numbers(b))
+            + _norm_list(english_numbers(t) + korean_numbers(t)))
+
+
+def suspects_in(summary_ko, pool):
+    """목록(본문+제목)과 대조 — 갈래·통화(둘 다 없음 포함)가 같고 유효숫자열(2자리 이상)이 같고 지수만 다른 항목들."""
+    out = []
+    for q in S.quantities(summary_ko or ''):
+        k = ko_kind(q)
+        if k is None or in_list(q, pool):
+            continue
+        md, me = _mantissa(q.value)
+        if len(md) < 2:
+            continue
+        hits = []
+        for e in pool:
+            em, ee = _mantissa(e[0])
+            if e[1] == k[0] and e[2] == k[1] and em == md and ee != me and e not in hits:
+                hits.append(e)
+        if hits:
+            out.append((S.clip(q.raw, MAX_MISSING_LEN), hits[:3]))
+    return out
+
+
+def ko_amount(entry):
+    """목록 항목 → 알림에 쓰는 한국어 표기(「308억 엔」「9.8억」「2.5%」)."""
+    v, kind, cur = entry
+    if kind in _KO_UNIT:
+        return f'{v:g}{_KO_UNIT[kind]}'
+    num = f'{v:,.4g}'
+    for unit, name in ((1e12, '조'), (1e8, '억'), (1e4, '만')):
+        if abs(v) >= unit:
+            num = f'{v / unit:,.4g}{name}'
+            break
+    return num + (f' {_KO_CUR_NAME[cur]}' if kind == 'money' and cur in _KO_CUR_NAME else '')
+
+
+_NOTE_SOURCE = re.compile(r"[^0-9A-Za-z가-힣\u3040-\u30ff\u4e00-\u9fff .&'!・ー\-]")
+
+
+def scale_note(source, check, day=None):
+    """수집 파일 notes·아침 알림에 같은 꼴로 싣는 한 줄. check = 기사의 `scale_check`."""
+    src = _NOTE_SOURCE.sub('', str(source or '매체 미상'))[:30].strip() or '매체 미상'
+    head = '요약 숫자 자릿수 확인: ' + (f'US 뉴스 {int(day[5:7])}/{day[8:10]} ' if day else '')
+    tail = ('다시 요약해 바뀜 — 바뀐 숫자가 맞는지 확인' if check['status'] == 'changed'
+            else '다시 요약해도 그대로 — 원문 확인 필요')
+    after = f' → {check["after"]}' if check['status'] == 'changed' else ''
+    return f'{head}{src} 기사 — 요약 {check["before"]}{after}, 본문 목록 {check["list"]} ({tail})'
+
+
+def scale_check_ok(c):
+    return (isinstance(c, dict) and c.get('status') in SCALE_STATUSES
+            and all(isinstance(c.get(k), str) and 0 < len(c[k]) <= 80 for k in ('before', 'after', 'list')))
 
 
 def _entry_ok(e):

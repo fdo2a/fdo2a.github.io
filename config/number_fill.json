@@ -1,6 +1,6 @@
 {
   "format": "number-fill/2",
-  "_doc": "숫자는 코드가 채운다 — 시장별(us 일간 2026-11-27, kr 마감브리프 2026-11-27) 구역(발행본 최상위 섹션, h2 제목 앞부분으로 찾는다)별 block|warn|exempt. block 구역에서는 칸 없이 쓴 숫자(표식 없음·코드 블록(표식 없음)·칸 없음·선언 무효)가 위반이다. 어느 구역이든 칸을 단 숫자의 자료와 다름·표식 오류·칸 무효·기준일 없음·잠정 표지 없음은 위반. 목록에 없는 섹션·헤드라인 카드·제목·메타 설명은 default. 완료 조건: 모든 구역이 block 이거나 exempt(이름·이유) — warn 이 남으면 완료가 아니다. KR 의 업종·섹터·특징주·기술적 분석은 수집 도장(kr_sector.json·kr_industry·kr_stock_moves·kr_technical)이 생긴 날부터 칸이 풀린다. 설계 docs/superpowers/specs/2026-11-20-number-sources.md 「2026-11-27 숫자는 코드가 채운다」·§16 KR 마감브리프",
+  "_doc": "숫자는 코드가 채운다 — 시장별(us 일간 2026-11-27, kr 마감브리프 2026-11-27, us-news 뉴스·산업 글 2026-11-29 — 스위치 numsrc.NEWS_FILL_EFFECTIVE) 구역(발행본 최상위 섹션, h2 제목 앞부분으로 찾는다)별 block|warn|exempt. block 구역에서는 칸 없이 쓴 숫자(표식 없음·코드 블록(표식 없음)·칸 없음·선언 무효)가 위반이다. 어느 구역이든 칸을 단 숫자의 자료와 다름·표식 오류·칸 무효·기준일 없음·잠정 표지 없음은 위반. 목록에 없는 섹션·헤드라인 카드·제목·메타 설명은 default. 완료 조건: 모든 구역이 block 이거나 exempt(이름·이유) — warn 이 남으면 완료가 아니다. KR 의 업종·섹터·특징주·기술적 분석은 수집 도장(kr_sector.json·kr_industry·kr_stock_moves·kr_technical)이 생긴 날부터 칸이 풀린다. 설계 docs/superpowers/specs/2026-11-20-number-sources.md 「2026-11-27 숫자는 코드가 채운다」·§16 KR 마감브리프",
   "markets": {
     "us": {
       "default": "warn",
@@ -39,6 +39,17 @@
         {"title": "정책·정치 촉매", "mode": "warn", "zone": "정책·정치 촉매"},
         {"title": "시장 판단과 복기", "mode": "warn", "zone": "복기"},
         {"title": "향후 확인 일정", "mode": "warn", "zone": "확인 일정"}
+      ],
+      "exempt": []
+    },
+    "us-news": {
+      "default": "warn",
+      "zones": [
+        {"title": "오늘의 뉴스", "mode": "warn", "zone": "오늘의 뉴스"},
+        {"title": "증권사 견해", "mode": "warn", "zone": "증권사 견해"},
+        {"title": "메모리", "mode": "block", "zone": "메모리/DRAM"},
+        {"title": "AI 인프라", "mode": "block", "zone": "AI 인프라"},
+        {"title": "MLCC", "mode": "block", "zone": "MLCC"}
       ],
       "exempt": []
     }

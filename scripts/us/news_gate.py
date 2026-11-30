@@ -213,7 +213,7 @@ def _read(html, title=TITLE):
 
 
 def check(html, collected, report_date=None, categories=DIGEST_CATEGORIES, title=TITLE,
-          floor=None):
+          floor=None, link_quantities=False):
     """-> 위반 메시지 목록. 빈 목록이면 통과.
 
     `floor` = (갈래 묶음, 하한) — KR 뉴스(2026-11-05, 「각각 최소 3개씩」). 그 갈래에 실을 수 있는
@@ -270,7 +270,7 @@ def check(html, collected, report_date=None, categories=DIGEST_CATEGORIES, title
         v.extend(_leaks(f'`data-news="{guid}"` 블록', it['text']))
 
     from us.news_expand import summary_violations
-    v.extend(summary_violations(html, collected))
+    v.extend(summary_violations(html, collected, link_quantities=link_quantities))
 
     v.extend(_leaks('뉴스 섹션의 표식 밖 산문', doc.section_stray_text))
     if doc.section_stray > STRAY_MAX:
