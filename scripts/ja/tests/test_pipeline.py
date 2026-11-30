@@ -843,3 +843,16 @@ def test_page_terms_absent_without_boj_tie(tmp_path):
     ft = FT()
     build(root, ft=ft, fr=FR())
     assert "우에다 총재" not in ft.calls[0]["names"]["terms"]
+
+
+def test_boj_tie_only_in_localized_news_summary_still_counts(tmp_path):
+    """codex 1회차(2026-11-30): 11/27 은 「일본은행 … 우에다 가즈오 총재」가 일본어 원제로 바뀌는 뉴스 요약에만 있었다.
+    원문화 뒤 단위로 근거를 모으면 비어 번역기가 참고 표기를 못 받는다."""
+    html = HTML.replace("<p data-summary=\"G1\">한글 요약</p>",
+                        "<p data-summary=\"G1\">일본은행 우에다 가즈오 총재의 발언이 관심사다.</p>")
+    html = html.replace("<table>", "<p>가장 가까운 확인은 11월 30일 우에다 총재의 발언이다.</p>\n<table>")
+    root = make_root(tmp_path, html=html)
+    ft = FT()
+    build(root, ft=ft, fr=FR())
+    assert all("가즈오" not in ko for c in ft.calls for ko in c["kos"])      # 요약은 원제로 바뀌어 번역하지 않는다
+    assert ft.calls[0]["names"]["terms"]["우에다 총재"] == "植田総裁"

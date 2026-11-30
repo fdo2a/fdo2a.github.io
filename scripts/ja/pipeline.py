@@ -165,6 +165,7 @@ class _Page:
         html = raw.decode("utf-8")
         recs = news.lookup(self.root, self.path)
         self.html2, rep = news.localize(html, recs)
+        self.ko_html = html
         self.detail["news"] = {k: list(getattr(rep, k)) for k in
                                ("localized", "kept", "missing", "no_source", "malformed", "unsure")
                                if getattr(rep, k)}
@@ -190,7 +191,10 @@ class _Page:
         self.list_uid = {u.attr: u.uid for u in lunits}
         self.doc = doc
         self.units = doc.units + lunits
-        self.roster_strong = glossary.roster_strong(u.ko for u in self.units)
+        # 이름 근거는 원문화 **전** 한글로 모은다 — 일본어 원제로 바뀌어 빠지는 뉴스 요약이 「일본은행 … 우에다 가즈오 총재」를
+        # 담은 유일한 문단일 수 있다(2026-11-29 일본 일간 11/27). 같은 글이 그 사람을 그렇게 가리켰다는 사실은 그대로다.
+        ko_units = X.split(self.ko_html).units if self.ko_html != self.html2 else doc.units
+        self.roster_strong = glossary.roster_strong([u.ko for u in ko_units] + [u.ko for u in lunits])
         self.roster_checked = tuple(glossary.ROSTER_CHECKED.get(self.path) or ())
         self.side_in = self._drop_roster(self.side_in)     # plan 보다 먼저 — 이웃 재검토·todo 가 여기서 정해진다
         self.plan = state.plan(X.Doc(self.html2, self.units), self.side_in)
