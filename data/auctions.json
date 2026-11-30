@@ -1,6 +1,6 @@
 {
-  "report_date": "2026-11-27",
-  "generated": "2026-11-28 12:06 KST",
+  "report_date": "2026-11-30",
+  "generated": "2026-12-01 07:01 KST",
   "source": "TreasuryDirect TA_WS",
   "ok": true,
   "error": null,
@@ -76,12 +76,12 @@
       "tail_status": "no_wi_source",
       "yield_ref": {
         "tenor": "5Y",
-        "level": 4.746,
-        "bp": 6.6,
-        "date": "2026-11-27",
+        "level": 4.765,
+        "bp": 1.9,
+        "date": "2026-11-30",
         "source": "naver",
         "basis": "cut_1600_et",
-        "stamp_et": "13:59"
+        "stamp_et": "15:59"
       }
     },
     {
@@ -153,12 +153,12 @@
       "tail_status": "no_wi_source",
       "yield_ref": {
         "tenor": "2Y",
-        "level": 4.708,
-        "bp": 5.8,
-        "date": "2026-11-27",
+        "level": 4.749,
+        "bp": 4.1,
+        "date": "2026-11-30",
         "source": "naver",
         "basis": "cut_1600_et",
-        "stamp_et": "14:06"
+        "stamp_et": "15:59"
       }
     }
   ],
@@ -171,8 +171,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-11-27",
-    "collected_at": "2026-11-28T12:06:48+09:00",
+    "as_of": "2026-11-30",
+    "collected_at": "2026-12-01T07:01:45+09:00",
     "source": "TreasuryDirect TA_WS",
     "response": "ok",
     "required_ok": true,
