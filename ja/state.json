@@ -205,6 +205,7 @@
     "data/news/2026-11-24.json": "cb596dd67fccdd899cca6df3f1fc077a7d190c61",
     "japan/data/2026-W46.news.json": "34fd1ddc6ac7016326a49576374bc52fd548807f",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
+    "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
     "japan/data/news/2026-11-10.json": "50bb96a59e6869fcb8b359c10adbe12a4fa9b082",
     "japan/data/news/2026-11-11.json": "2521d373df7cd2cfd460708ddefd36618230a2cc",
     "japan/data/news/2026-11-12.json": "7fb16e18a7dc16da0ee379e5c6ff7e0509c8b17e",
@@ -229,12 +230,12 @@
     "list:japan/daily.json": "cc98454c03dfe66c"
    },
    "reason": "확인 안 된 인명: 이케다 다카마사",
-   "renderer": "r2",
-   "rounds": 4,
+   "renderer": "r3",
+   "rounds": 5,
    "source_blob": "a05352005b0efa919a9ae2e4b3021d8b5c2a2a55",
    "status": "held",
    "text_hash": "e495e9a0662cfc22",
-   "updated": "2026-11-25T14:14:42+09:00"
+   "updated": "2026-12-01T01:31:14+09:00"
   },
   "japan/daily/2026-11-25.html": {
    "deps": {
@@ -745,16 +746,16 @@
     "japan/data/news/daily/2026-11-19.json": "57691134c2689f5617c5b2a192e9a141ef9aa619",
     "japan/data/news/daily/2026-11-20.json": "10eec1c0fe1a83e1c2d4d34ad2849d7e10eaaebc",
     "japan/data/news/daily/2026-11-24.json": "b9b9711f03577656ae85c52578c17bca60a3471a",
-    "link:posts/2026-11-24.html": "0",
+    "link:posts/2026-11-24.html": "1",
     "list:news.json": "6626f855d313711a"
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 4,
+   "rounds": 5,
    "source_blob": "c8c2cbe855b4bfcbab24f5fcc6c0d0b1c4136f28",
    "status": "published",
    "text_hash": "6898dcc68ec4b4de",
-   "updated": "2026-12-01T00:25:20+09:00"
+   "updated": "2026-12-01T01:31:14+09:00"
   },
   "news/2026-11-25.html": {
    "deps": {
@@ -1158,6 +1159,7 @@
     "data/news/2026-11-24.json": "cb596dd67fccdd899cca6df3f1fc077a7d190c61",
     "japan/data/2026-W46.news.json": "34fd1ddc6ac7016326a49576374bc52fd548807f",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
+    "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
     "japan/data/news/2026-11-10.json": "50bb96a59e6869fcb8b359c10adbe12a4fa9b082",
     "japan/data/news/2026-11-11.json": "2521d373df7cd2cfd460708ddefd36618230a2cc",
     "japan/data/news/2026-11-12.json": "7fb16e18a7dc16da0ee379e5c6ff7e0509c8b17e",
@@ -1181,13 +1183,13 @@
     "japan/data/news/daily/2026-11-24.json": "b9b9711f03577656ae85c52578c17bca60a3471a",
     "list:posts.json": "7e445b946a61dfe0"
    },
-   "reason": "기계 검사 1단위(#68)",
-   "renderer": "r2",
-   "rounds": 2,
+   "reason": "",
+   "renderer": "r3",
+   "rounds": 3,
    "source_blob": "26964ddb1ebcf71e106ce312b0d730110ad931b2",
-   "status": "held",
-   "text_hash": "cab998cbed5d2937",
-   "updated": "2026-11-29T01:18:35+09:00"
+   "status": "published",
+   "text_hash": "b9e9053f755a9ea2",
+   "updated": "2026-12-01T01:31:14+09:00"
   },
   "posts/2026-11-25.html": {
    "deps": {
