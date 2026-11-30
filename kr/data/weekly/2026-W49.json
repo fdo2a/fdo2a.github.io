@@ -384,7 +384,6 @@
   ],
   "_sessions": {
     "2026-11-30": {
-      "flows": {},
       "industry": {
         "전자장비와기기": 9.86,
         "생명보험": 9.57,
@@ -619,7 +618,15 @@
         "해운사",
         "사무용전자제품",
         "은행"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-11-30": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
     }
   }
 }

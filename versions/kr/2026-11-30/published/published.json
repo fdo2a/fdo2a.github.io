@@ -1,0 +1,46 @@
+{
+  "market": "kr",
+  "date": "2026-11-30",
+  "publish_commit": "54b9c46df3ab5b77da59c3bcc74001a13e318ed2",
+  "source": "publish_commit_tree",
+  "post": {
+    "path": "kr/posts/2026-11-30.html",
+    "sha256": "790a20ffe30b60cbeaf5681cf1261d40d7cdd7b3c007c70ec9f612ab99edb0ae"
+  },
+  "record": {
+    "path": "verification/kr/2026-11-30.json",
+    "sha256": "a2e6fbd8d3a91a315db453a6dfe12641807eaf288409ddf540e92a6caa6a9779"
+  },
+  "files": {
+    "kr/assets/kr_charts_2026-11-30.png": "10928ecca0ff45422135abc67145fdf2dfb29ceeae54259cb1368f6ea58f433c",
+    "kr/data/_collect_status.json": "ed3e91d34ce41226e0225fe77e9533b25d1cdaf2b2c1e447d8e4f2b639b82938",
+    "kr/data/history/kr_market.jsonl": "3faaed90baea4e5b4cb6a15dcbf6e56f6a5240837829880bfda8e96f62e1cd08",
+    "kr/data/kr_charts_manifest.json": "75cfbb8e656dc5fd8184e5b83ff3ab5063930b7288437c4f993b90640129b2ee",
+    "kr/data/kr_econ.json": "8171e4822f32c2d3c7070a099f08489230d03b21cfe99d9cd5261027ace84016",
+    "kr/data/kr_flows.json": "ed632dd04f5c57b05badb42791d03045812470745d6b572e371316b61569bd95",
+    "kr/data/kr_flows_intraday.json": "03cb9955f0f277790b13aab8b4d092a06f25f02445713a91fd1d190812298d8b",
+    "kr/data/kr_fund_view.html": "ac34404abf1259559a865b8c77525be61e6e614bfd5b67876139f78abfeeee57",
+    "kr/data/kr_fund_view.json": "4a9266d417078c4a8369c5d5703d6aa0b8b0f563acee89ff64ec309d7c191798",
+    "kr/data/kr_index_etf.json": "f5d7330aad6df98a81ec3e932645a3ddfc2777285b2c22003f5f82022e27be89",
+    "kr/data/kr_industry.json": "2163710517b8597415c5d4b90982b6c28fcf48a8b2460ad34c9c0bfb60365566",
+    "kr/data/kr_intraday.json": "92160020adac2f56fd34ac9d58a508a17d8e2a923ca552718b13b66ca73cb7b6",
+    "kr/data/kr_market_data.json": "a6dcdd688bd0980ce41cf0d043c54c793a172f340a7fd44a8973135b78085b20",
+    "kr/data/kr_movers.json": "3cb9defbe85c118174cd05bd4164c0cafd118218e4ed73340b3ea1d8f88ea34a",
+    "kr/data/kr_program.json": "f4e9ba2fe1eacef0815dd13217fc82f6f03f965f6cc7e8d468032230b3617b40",
+    "kr/data/kr_sector.html": "a4380471d5d98282c324e7409a069b692a6e46048256acf7128b9b31527524d4",
+    "kr/data/kr_sector.json": "01245cbc76bf25d991f1d78c635c741c39331035ee5334fd86ec972d87128c2d",
+    "kr/data/kr_session.json": "1bf2fef6bdbd20897111c91d227515bda9caeb389f936594f3425731366d6b37",
+    "kr/data/kr_stance.json": "a07f5640a4ac5cc842a84a858d98aedcb15e3246baab680db4402c8d54bcac48",
+    "kr/data/kr_stance_eval.json": "a4b80e4990f2d3702f109f68ccc7675a8df5788bb45aac9c9ae6aa3105d422a1",
+    "kr/data/kr_stock_moves.json": "45f301b71678afaacb3599cfd39327815517eff5f72a789d428839047a361743",
+    "kr/data/kr_technical.json": "7e1fee29cc5a73f804afd2b1f1c86309e6081273bcd33a90c1e5dca5e90e3e10",
+    "kr/data/kr_theme.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "kr/data/kr_top_value.json": "56eb4c0fe931915181f1e91530750599e732d41da06f951a9753fbe5870704a5",
+    "kr/data/news/2026-11-30.json": "f7552b905624193bb80f0c0257f638071aaf27269bfce6285f1175a5f61b3844",
+    "kr/data/telegram/2026-11-30.json": "29cdf486dc5339bf92249f70a663e71d29ab4f10a70ff922bf3a3be130b055c3",
+    "kr/data/weekly/2026-W49.json": "dce600137ddcd2c7826cba4ba9255596df78d22db57dd17b7a12cbae7dd9f9b4"
+  },
+  "stance_next_sha256": "a07f5640a4ac5cc842a84a858d98aedcb15e3246baab680db4402c8d54bcac48",
+  "stance_prev_sha256_estimated": "de90f44dbeae826fe9048f88e1cefc78445ffeaaf072b741b80786f3419764a7",
+  "pinned_at": "2026-12-01T06:00:31+09:00"
+}
