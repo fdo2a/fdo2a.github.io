@@ -165,11 +165,41 @@ def test_published_posts_since_11_23_have_no_link_quantities(day):
     assert X.summary_violations(html, news, link_quantities=True) == X.summary_violations(html, news)
 
 
-def test_link_rule_switch_is_us_news_from_11_23_only():
+def test_link_rule_switch_is_us_from_11_23_and_kr_news_from_11_19():
     on = X.link_quantities_on
     assert on('us', '2026-11-23') and on('us', '2026-12-01')
     assert not on('us', '2026-11-20') and not on('us', None) and not on('us', '')
-    assert not on('kr-news', '2026-11-27') and not on('kr', '2026-11-27')
+    assert on('kr-news', '2026-11-19') and on('kr-news', '2026-11-30')
+    assert not on('kr-news', '2026-11-18') and not on('kr-news', None)
+    assert not on('kr', '2026-11-27') and not on('jp-daily', '2026-11-27')
+
+
+# KR 뉴스 발행 커밋(글과 그때의 수집분) — 11/18 은 숫자 연결 문장이 있던 마지막 글, 11/19-30 은 0
+KR_NEWS_PUBLISH = {'2026-11-18': '1342d472', '2026-11-19': '822ce1cc', '2026-11-20': '5f7e310d',
+                   '2026-11-23': '79e82826', '2026-11-24': '7ad16971', '2026-11-25': 'da739404',
+                   '2026-11-26': 'e0218828', '2026-11-27': 'e629e526', '2026-11-30': '337f49ab'}
+
+
+def _kr_news(day):
+    c = KR_NEWS_PUBLISH[day]
+    try:
+        return _git_show(f'{c}:kr/news/{day}.html'), _json.loads(_git_show(f'{c}:kr/data/news/{day}.json'))
+    except Exception:
+        _pytest.skip('발행 커밋 없음(얕은 클론)')
+
+
+@_pytest.mark.parametrize('day', [d for d in KR_NEWS_PUBLISH if d >= '2026-11-19'])
+def test_kr_news_posts_since_11_19_pass_the_link_rule(day):
+    html, news = _kr_news(day)
+    assert X.link_quantities_on('kr-news', day)
+    assert X.summary_violations(html, news, link_quantities=True) == X.summary_violations(html, news)
+
+
+def test_kr_news_11_18_had_a_numbered_link_and_stays_unchecked():
+    html, news = _kr_news('2026-11-18')
+    v = X.summary_violations(html, news, link_quantities=True)
+    assert any('5,067.44' in m for m in v)
+    assert not X.link_quantities_on('kr-news', '2026-11-18')
 
 
 def test_check_news_cli_turns_the_rule_on_for_dated_us_posts(tmp_path):

@@ -202,3 +202,46 @@ def test_gate_demands_the_section_for_kr_categories_only():
     assert any('오늘의 뉴스' in v for v in kr)
     # US 갈래(politics·economy…)로 보면 policy 는 의무를 걸지 않는다 — 그래서 --market 이 필요하다
     assert G.check(html, collected, '2026-09-25') == []
+
+
+# ── 숫자는 코드가 채운다(2026-11-30) — 수집 숫자 목록·자릿수 확인을 US 와 같이 ───────────────────
+def test_main_writes_the_number_list_and_checks_scale_with_kr_instructions(tmp_path, monkeypatch):
+    rows = N.parse_list(payload(row('1', '한은 금통위, 기준금리 동결', '20260925160000')))
+    monkeypatch.setattr(F, 'harvest', lambda d, ctx: (rows, []))
+    monkeypatch.setattr(F, 'harvest_world', lambda d, ctx: ([], []))
+    monkeypatch.setattr(F, 'harvest_politics', lambda d, ctx: ([], []))
+    monkeypatch.setattr(F.time, 'sleep', lambda s: None)
+    monkeypatch.setattr(F, 'get', lambda url, ctx: page(PARA))
+
+    def summarize(items, bodydir, system=None):
+        items[0]['summary_ko'] = '외국인은 7,300억원을 순매수했다.'
+        return 1
+
+    seen = {}
+
+    def scale(chosen, bodydir, fresh, notes, **kw):
+        seen.update(kw, fresh=[it['guid'] for it in fresh])
+        return 0
+
+    monkeypatch.setattr(F, 'summarize_items', summarize)
+    monkeypatch.setattr(F, 'scale_checks', scale)
+    assert F.main(['--datadir', str(tmp_path), '--bodydir', str(tmp_path / 'b'), '--date', '2026-09-25']) == 0
+    assert seen['system'] is F.SYSTEM_KO_SOURCE and seen['market'] == 'KR' and len(seen['fresh']) == 1
+    doc = json.loads((tmp_path / 'news' / 'numbers' / '2026-09-25.json').read_text(encoding='utf-8'))
+    (item,) = doc['items']
+    assert set(item) <= {'guid', 'summary_sha', 'title_numbers', 'body_numbers', 'n', 'summary_check'}
+    assert item['summary_check']['status'] in ('ok', 'mismatch')
+
+
+def test_a_failing_number_step_does_not_stop_the_collection(tmp_path, monkeypatch):
+    rows = N.parse_list(payload(row('1', '한은 금통위, 기준금리 동결', '20260925160000')))
+    monkeypatch.setattr(F, 'harvest', lambda d, ctx: (rows, []))
+    monkeypatch.setattr(F, 'harvest_world', lambda d, ctx: ([], []))
+    monkeypatch.setattr(F, 'harvest_politics', lambda d, ctx: ([], []))
+    monkeypatch.setattr(F.time, 'sleep', lambda s: None)
+    monkeypatch.setattr(F, 'get', lambda url, ctx: page(PARA))
+    monkeypatch.setattr(F, 'summarize_items', lambda items, bodydir, system=None: 0)
+    import common.article_numbers as AN
+    monkeypatch.setattr(AN, 'write_day', lambda *a, **k: (_ for _ in ()).throw(OSError('disk')))
+    assert F.main(['--datadir', str(tmp_path), '--bodydir', str(tmp_path / 'b'), '--date', '2026-09-25']) == 0
+    assert (tmp_path / 'news' / '2026-09-25.json').exists()

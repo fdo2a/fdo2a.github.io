@@ -98,14 +98,17 @@ def _ws(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
-# 연결 문장 숫자 규칙을 켜는 첫 글 날짜(US 뉴스 글만 — check_news.py 가 켠다). 2026-11-17 사고(fa1d090f): 월요일 기사
-# 문단 뒤 연결 문장에 화요일 WTI 시세. 11/20 지시문이 「시세는 산업 섹션 문장으로」로 바꾼 뒤 11/23 글부터 위반 0 —
-# 그 전 글(25문단)·KR 뉴스(지시문이 아직 수치 연결을 허용)는 다시 검사돼도 판정이 그대로여야 한다.
-LINK_QTY_EFFECTIVE = '2026-11-23'
+# 연결 문장 숫자 규칙을 켜는 첫 글 날짜(시장별 — check_news.py 가 켠다). 그 전 글은 다시 검사돼도 판정이 그대로다.
+# US 뉴스: 2026-11-17 사고(fa1d090f) — 월요일 기사 문단 뒤 연결 문장에 화요일 WTI 시세. 11/20 지시문이 「시세는 산업 섹션
+#   문장으로」로 바꾼 뒤 11/23 글부터 위반 0(그 전 25문단).
+# KR 뉴스(2026-11-30): 연결 문장 숫자 6문단(11/09-18, 값은 그날 자료와 같았다)이 11/19 글부터 0. 지시문이 이미 「지수·수급
+#   설명을 되풀이하지 않는다」 — 숫자 없는 연결로 맞춘다. `kr`(11/05 까지의 옛 마감브리프)·일본은 켜지 않는다.
+LINK_QTY_EFFECTIVE = {'us': '2026-11-23', 'kr-news': '2026-11-19'}
 
 
 def link_quantities_on(market, date):
-    return market == 'us' and bool(date) and date >= LINK_QTY_EFFECTIVE
+    start = LINK_QTY_EFFECTIVE.get(market)
+    return bool(start) and bool(date) and date >= start
 
 
 def _link_quantities(tail):

@@ -21,7 +21,7 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from fetch_news import _context, get, save_json  # noqa: E402
+from fetch_news import _context, get, save_json, scale_checks, write_numbers  # noqa: E402
 from kr.news import (KST, LIST_URL, MAX_PAGES, PAGE_SIZE, POLITICS_SECTIONS, PRESELECT,  # noqa: E402
                      SECTION_URL, WORLD_SECTIONS, article_published, body_note, categorize, dedupe,
                      digestible, extract_body, with_spares, older_than, on_date, parse_list, parse_section, select,
@@ -220,7 +220,13 @@ def main(argv=None):
     except Exception as e:
         summarized = 0
         notes.append(f'요약 단계 실패: {type(e).__name__}')
+    # 숫자는 코드가 채운다 — KR 뉴스(2026-11-30, spec number-sources §18). US 와 같은 두 장치, 어떤 실패도 수집을 멈추지 않는다:
+    # 요약 숫자 자릿수가 원문 목록과 어긋나 보이면 KR 요약 지시문으로 한 번 다시 요약하고 알림 줄을 남긴다(기사는 빼지 않는다).
+    # KR 은 매 실행 목록을 새로 골라 요약도 매번 새것이다 — 아침 알림은 같은 날·기사·상태의 줄을 한 번만 낸다.
+    scale_checks(chosen, args.bodydir, [it for it in chosen if it.get('summary_ko')], notes,
+                 system=SYSTEM_KO_SOURCE, market='KR')
     save_json(path, payload)
+    write_numbers(args.datadir, args.date, chosen, args.bodydir)   # → kr/data/news/numbers/<date>.json (숫자만)
     got = sum(1 for it in chosen if it.get('body_chars'))
     print(f'{path} — 본문 {got}/{len(chosen)}건 · 요약 {summarized}건')
     return 0 if harvested else 1

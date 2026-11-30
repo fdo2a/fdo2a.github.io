@@ -584,12 +584,15 @@ def _after(text, raw, hits, flagged):
     return next((r for r, _ in flagged), '빠짐')
 
 
-def scale_checks(chosen, bodydir, fresh, notes, client=None, log=print):
+def scale_checks(chosen, bodydir, fresh, notes, client=None, log=print, system=None, market='US'):
     """요약 숫자 자릿수 의심(2026-11-29, 사고 2de0b94a 「980만 주」) — 이번에 새로 만든 요약만, 저장 전에.
 
     걸리면 본문과 함께 한 번 다시 요약하고(쓸 수 있는 요약일 때만 바꾼다) 결과가 어떻든 기사에 `scale_check` 를 남기고
     notes 에 한 줄을 적는다. 목록만으로는 사고와 맞는 요약을 가를 수 없어 **기사·요약을 버리지 않는다.** 어떤 실패도
-    수집을 멈추지 않는다. → 걸린 기사 수."""
+    수집을 멈추지 않는다. → 걸린 기사 수.
+
+    system = 다시 요약할 지시문(KR 은 `SYSTEM_KO_SOURCE` — 없으면 US 규칙: 인사이트는 분석 지시문, 나머지는 기본),
+    market = 알림 줄의 시장 이름('US'|'KR')."""
     try:
         from common import article_numbers as AN
         import us.news_summary as NS
@@ -618,8 +621,8 @@ def scale_checks(chosen, bodydir, fresh, notes, client=None, log=print):
             new = None
             if client is not None:
                 model = it.get('summary_model') or os.environ.get('NEWS_SUMMARY_MODEL') or NS.DEFAULT_MODEL
-                system = SYSTEM_ANALYSIS if it.get('category') == 'insight' else None
-                new = NS.recheck_scale(client, model, it, body, summary, vals, system=system)
+                sysp = system or (SYSTEM_ANALYSIS if it.get('category') == 'insight' else None)
+                new = NS.recheck_scale(client, model, it, body, summary, vals, system=sysp)
             before = '·'.join(raw for raw, _ in sus)
             # 판정은 글자가 아니라 그 숫자로 — 다시 쓴 요약에 의심 표기가 그대로 남아 있으면(낱말만 바뀌어도) 「그대로」이고
             # 앞 요약을 둔다. 사람이 봐야 하는 신호(kept)가 「바뀜」에 묻히지 않게(구현 점검, 11/29)
@@ -632,7 +635,7 @@ def scale_checks(chosen, bodydir, fresh, notes, client=None, log=print):
                 status, after = 'kept', before
             listed = '·'.join(dict.fromkeys(v for _raw, vs in vals for v in vs))
             it['scale_check'] = {'status': status, 'before': before[:80], 'after': after[:80], 'list': listed[:80]}
-            line = AN.scale_note(it.get('wire') or it.get('source'), it['scale_check'])
+            line = AN.scale_note(it.get('wire') or it.get('source'), it['scale_check'], market=market)
             notes.append(line)
             log(f'  {line}' + ('' if client is not None else ' — 요약기 연결 없음, 다시 요약하지 못했다'))
         except Exception as e:             # noqa: BLE001 — 한 기사의 실패가 수집을 세우지 않는다

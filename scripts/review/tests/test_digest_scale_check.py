@@ -56,3 +56,26 @@ def test_news_exists_tells_a_missing_day_from_a_git_failure(tmp_path):
     assert D.news_exists(root, '2026-11-29', rev='HEAD') is False      # 주말 — 조용
     with pytest.raises(RuntimeError):                                    # 읽기 실패는 「없음」이 아니다
         D.news_exists(root, '2026-11-27', rev='no-such-rev')
+
+
+def test_kr_lines_name_the_market_and_key_it_apart_from_us():
+    doc = {'items': [{'guid': '001-1', 'source': '연합뉴스', 'scale_check': CHANGED}]}
+    us_lines, us_keys = D.scale_check_notes(doc, '2026-11-30')
+    kr_lines, kr_keys = D.scale_check_notes(doc, '2026-11-30', market='KR')
+    assert kr_lines[0].startswith('요약 숫자 자릿수 확인: KR 뉴스 11/30 연합뉴스 기사')
+    assert [k for k, _ in kr_keys] == ['scale|kr|2026-11-30|001-1|changed']
+    assert [k for k, _ in us_keys] == ['scale|2026-11-30|001-1|changed']       # US 키는 그대로
+    assert D._classified_notes(kr_lines + [D.SCALE_UNREAD_KR]) == [(kr_lines[0], 'kr'), (D.SCALE_UNREAD_KR, 'must')]
+
+
+def test_news_exists_reads_the_kr_folder(tmp_path):
+    import subprocess
+    root = str(tmp_path)
+    subprocess.run(['git', 'init', '-q', root], check=True)
+    (tmp_path / 'kr' / 'data' / 'news').mkdir(parents=True)
+    (tmp_path / 'kr' / 'data' / 'news' / '2026-11-30.json').write_text('{"items": []}')
+    subprocess.run(['git', '-C', root, 'add', '.'], check=True)
+    subprocess.run(['git', '-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'x'], check=True)
+    assert D.news_exists(root, '2026-11-30', rev='HEAD', base='kr/data/news') is True
+    assert D.news_exists(root, '2026-11-30', rev='HEAD') is False
+    assert D.news_file(root, '2026-11-30', rev='HEAD', base='kr/data/news') == {'items': []}

@@ -244,10 +244,15 @@ def ko_amount(entry):
 _NOTE_SOURCE = re.compile(r"[^0-9A-Za-z가-힣\u3040-\u30ff\u4e00-\u9fff .&'!・ー\-]")
 
 
-def scale_note(source, check, day=None):
-    """수집 파일 notes·아침 알림에 같은 꼴로 싣는 한 줄. check = 기사의 `scale_check`."""
+SCALE_MARKETS = ('US', 'KR')
+
+
+def scale_note(source, check, day=None, market='US'):
+    """수집 파일 notes·아침 알림에 같은 꼴로 싣는 한 줄. check = 기사의 `scale_check`. market = 'US'|'KR'."""
+    if market not in SCALE_MARKETS:
+        raise ValueError(f'scale_note market {market!r}')
     src = _NOTE_SOURCE.sub('', str(source or '매체 미상'))[:30].strip() or '매체 미상'
-    head = '요약 숫자 자릿수 확인: ' + (f'US 뉴스 {int(day[5:7])}/{day[8:10]} ' if day else '')
+    head = '요약 숫자 자릿수 확인: ' + (f'{market} 뉴스 {int(day[5:7])}/{day[8:10]} ' if day else '')
     tail = ('다시 요약해 바뀜 — 바뀐 숫자가 맞는지 확인' if check['status'] == 'changed'
             else '다시 요약해도 그대로 — 원문 확인 필요')
     after = f' → {check["after"]}' if check['status'] == 'changed' else ''

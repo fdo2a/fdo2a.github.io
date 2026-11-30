@@ -102,3 +102,20 @@ def test_a_number_dropped_in_the_rewrite_reads_as_dropped(tmp_path):
     it, notes = _item(tmp_path, WRONG), []
     FN.scale_checks([it], str(tmp_path), [it], notes, client=Client([dropped]), log=lambda *_: None)
     assert it['scale_check']['status'] == 'changed' and it['scale_check']['after'] == '빠짐'
+
+
+def test_kr_passes_its_own_instructions_and_market_name(tmp_path):
+    from us.news_summary import SYSTEM_KO_SOURCE
+    it, notes, c = _item(tmp_path, WRONG, category='macro'), [], Client([RIGHT])
+    FN.scale_checks([it], str(tmp_path), [it], notes, client=c, log=lambda *_: None,
+                    system=SYSTEM_KO_SOURCE, market='KR')
+    assert c.calls[0]['system'] == SYSTEM_KO_SOURCE
+    assert AN.scale_note('연합뉴스', it['scale_check'], day='2026-11-30', market='KR').startswith(
+        '요약 숫자 자릿수 확인: KR 뉴스 11/30 연합뉴스 기사')
+
+
+def test_us_call_is_unchanged_by_the_new_parameters(tmp_path):
+    it, notes, c = _item(tmp_path, WRONG), [], Client([RIGHT])
+    FN.scale_checks([it], str(tmp_path), [it], notes, client=c, log=lambda *_: None)
+    assert c.calls[0].get('system') != __import__('us.news_summary', fromlist=['x']).SYSTEM_KO_SOURCE
+    assert AN.scale_note('CBS', it['scale_check'], day='2026-11-19').startswith('요약 숫자 자릿수 확인: US 뉴스 11/19')

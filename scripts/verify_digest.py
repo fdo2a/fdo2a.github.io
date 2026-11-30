@@ -153,23 +153,26 @@ def build(state, now, args, notes):
     except Exception as exc:  # noqa: BLE001
         print(f'한국은행·일본은행 일정 확인 실패: {exc}', file=sys.stderr)
         notes.append(D.CB_UNREAD)
-    # US 뉴스 요약 숫자 자릿수 확인 — 최근 며칠 수집 파일의 scale_check(2026-11-29). 접수된 줄은 기억해 다시 내지 않는다
-    # (KR 검사 키와 같은 자리). 파일이 없는 날(주말·휴장)은 조용하다
-    try:
-        for back in range(D.SCALE_DAYS, -1, -1):
-            day = (today - timedelta(days=back)).isoformat()
-            if not D.news_exists(root, day):
-                continue
-            doc = D.news_file(root, day)
-            if doc is None:
-                notes.append(D.SCALE_UNREAD)
-                continue
-            lines, keys = D.scale_check_notes(doc, day, seen=state.get('kr_checks_seen'))
-            notes.extend(lines)
-            KR_KEYS.extend(keys)
-    except Exception as exc:  # noqa: BLE001
-        print(f'US 뉴스 자릿수 확인 실패: {exc}', file=sys.stderr)
-        notes.append(D.SCALE_UNREAD)
+    # US·KR 뉴스 요약 숫자 자릿수 확인 — 최근 며칠 수집 파일의 scale_check(US 2026-11-29, KR 11-30). 접수된 줄은 기억해 다시
+    # 내지 않는다(KR 검사 키와 같은 자리). 파일이 없는 날(주말·휴장)은 조용하고, 못 읽으면 그 시장의 「읽지 못했어요」 한 줄
+    for market, base, unread in D.SCALE_SOURCES:
+        try:
+            for back in range(D.SCALE_DAYS, -1, -1):
+                day = (today - timedelta(days=back)).isoformat()
+                if not D.news_exists(root, day, base=base):
+                    continue
+                doc = D.news_file(root, day, base=base)
+                if doc is None:
+                    if unread not in notes:
+                        notes.append(unread)
+                    continue
+                lines, keys = D.scale_check_notes(doc, day, seen=state.get('kr_checks_seen'), market=market)
+                notes.extend(lines)
+                KR_KEYS.extend(keys)
+        except Exception as exc:  # noqa: BLE001
+            print(f'{market} 뉴스 자릿수 확인 실패: {exc}', file=sys.stderr)
+            if unread not in notes:
+                notes.append(unread)
     return posts, numbers, dict(published)
 
 
