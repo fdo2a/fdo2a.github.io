@@ -49,6 +49,7 @@
   .menubar a:hover { color: var(--text-2); }
   .menubar a[aria-current="page"] { color: var(--toss-blue); border-bottom-color: var(--toss-blue); }
   @media (max-width: 420px) { .menubar a { padding: 9px 9px; font-size: 12.5px; } }
+  .menubar a.lang { margin-left: auto; font-weight: 600; }
   /* 일간·주간 — 메뉴바와 위계가 다르므로 별도 클래스 (2026-08-30) */
   .subnav { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 14px; }
   .subnav button { font-size: 13px; font-weight: 600; color: var(--text-3);
@@ -124,6 +125,7 @@
     <a href="../kr/">한국 시장</a>
     <a href="../thesis/">메모리 thesis</a>
     <a href="../japan/" aria-current="page">일본 시장</a>
+    <a class="lang" href="../ja/japan/" hreflang="ja" lang="ja">日本語</a>
   </nav>
   <header class="site">
     <span class="brand">Japan Market</span>
