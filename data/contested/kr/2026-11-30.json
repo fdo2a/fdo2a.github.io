@@ -5,9 +5,9 @@
  "report_date": "2026-11-30",
  "status": "error",
  "reason": "fetch_incomplete",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-11-30T11:51:37+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-11-30T12:07:46+00:00",
  "cutoff_at": "2026-11-30T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 540,
+  "harvest": 527,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "discovery": "truncated",
   "hosts": {
    "kbs": "ok",
@@ -46,13 +46,13 @@
    "etoday": "ok"
   },
   "notes": [
-   "discover:540"
+   "discover:527"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 18885,
-   "out": 4048
+   "in": 18944,
+   "out": 3535
   }
  },
  "event": {
@@ -60,5 +60,5 @@
   "query": "수출 1조달러 시대",
   "trigger": []
  },
- "content_hash": "6f7f9680fab2a02a"
+ "content_hash": "8f94c545ebb4d4fe"
 }
