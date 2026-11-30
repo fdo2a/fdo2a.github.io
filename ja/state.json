@@ -40,12 +40,12 @@
     "list:japan/daily.json": "36f59dfc8e370b85"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 9,
+   "renderer": "r3",
+   "rounds": 10,
    "source_blob": "10c8cf3d61a572fe99ed84b171476db99dbc7343",
    "status": "published",
    "text_hash": "d8bdbf27d261e0b0",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "japan/daily/2026-11-17.html": {
    "deps": {
@@ -87,12 +87,12 @@
     "list:japan/daily.json": "818beb5c80b5107d"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 8,
+   "renderer": "r3",
+   "rounds": 9,
    "source_blob": "b5377add62945cd9754137f608f0a4f584cac29d",
    "status": "published",
    "text_hash": "9800269e6cbc17d9",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "japan/daily/2026-11-18.html": {
    "deps": {
@@ -183,12 +183,12 @@
     "list:japan/daily.json": "e66b45e1b20b2e3f"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 2,
+   "renderer": "r3",
+   "rounds": 3,
    "source_blob": "e8e1f8a17e00be67966ce86b87296d71c899cfd8",
    "status": "published",
    "text_hash": "b05f2f104f9a5e3d",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "japan/daily/2026-11-24.html": {
    "deps": {
@@ -275,12 +275,12 @@
     "list:japan/daily.json": "1acbfbf0c36dc0fc"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 2,
+   "renderer": "r3",
+   "rounds": 3,
    "source_blob": "395b28a77865ecda586529694e08b4dbd1f96ff8",
    "status": "published",
    "text_hash": "8c36949772c669ad",
-   "updated": "2026-11-26T13:12:13+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "japan/daily/2026-11-26.html": {
    "deps": {
@@ -320,12 +320,12 @@
     "list:japan/daily.json": "dffd6fe1580eaded"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 3,
+   "renderer": "r3",
+   "rounds": 4,
    "source_blob": "3c2e0c47cb4e0d028211219bea5b77ce4c6d6a5b",
    "status": "published",
    "text_hash": "8c8bda8d1853622b",
-   "updated": "2026-11-29T00:46:35+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "japan/daily/2026-11-27.html": {
    "deps": {
@@ -413,12 +413,12 @@
     "list:news.json": "b575ab1a3f728b39"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 11,
+   "renderer": "r3",
+   "rounds": 12,
    "source_blob": "cc7d63dfea074f008e5fee87895c16cc9ae8b3b4",
    "status": "published",
    "text_hash": "635fd19621794215",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "news/2026-11-17.html": {
    "deps": {
@@ -461,12 +461,12 @@
     "list:news.json": "814d85d10e6c0aef"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 6,
+   "renderer": "r3",
+   "rounds": 7,
    "source_blob": "bc4fb219e98d11c802c5068437e6af68a24af463",
    "status": "published",
    "text_hash": "20ab52a2f5282f69",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "news/2026-11-18.html": {
    "deps": {
@@ -510,12 +510,12 @@
     "list:news.json": "49430aaaa203616a"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 3,
+   "renderer": "r3",
+   "rounds": 4,
    "source_blob": "5d535e70a5d5b599e738677ea7739b82e0020d5b",
    "status": "published",
    "text_hash": "ff7c453967ebd7ed",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "news/2026-11-19.html": {
    "deps": {
@@ -559,12 +559,12 @@
     "list:news.json": "892944859be68149"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 5,
+   "renderer": "r3",
+   "rounds": 6,
    "source_blob": "c9e6c2d8b99451d8a9386dae1c5d61d5d07a6e4c",
    "status": "published",
    "text_hash": "00cdcee801c1149b",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "news/2026-11-20.html": {
    "deps": {
@@ -608,12 +608,12 @@
     "list:news.json": "af5d1ecf8060d551"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 2,
+   "renderer": "r3",
+   "rounds": 3,
    "source_blob": "01b5d29771ba5bfd6872d93d55630d3937972eda",
    "status": "published",
    "text_hash": "4a18a77bfa0714c2",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "news/2026-11-23.html": {
    "deps": {
@@ -702,12 +702,12 @@
     "list:news.json": "6626f855d313711a"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 2,
+   "renderer": "r3",
+   "rounds": 3,
    "source_blob": "c8c2cbe855b4bfcbab24f5fcc6c0d0b1c4136f28",
    "status": "published",
    "text_hash": "6898dcc68ec4b4de",
-   "updated": "2026-11-29T01:54:10+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "news/2026-11-25.html": {
    "deps": {
@@ -749,12 +749,12 @@
     "list:news.json": "28ee9c7c92021783"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 2,
+   "renderer": "r3",
+   "rounds": 3,
    "source_blob": "7cec48302446cee8e0ae42029e9b882ea2e8fa1e",
    "status": "published",
    "text_hash": "a30d52bd8fd8c4e6",
-   "updated": "2026-11-26T13:12:13+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "news/2026-11-27.html": {
    "deps": {
@@ -795,12 +795,12 @@
     "list:news.json": "f175d2a5bbc16328"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 1,
+   "renderer": "r3",
+   "rounds": 2,
    "source_blob": "25df2e309a721e77a29606542fe7099fedb9f6f8",
    "status": "published",
    "text_hash": "97a276e23950f907",
-   "updated": "2026-11-29T00:04:33+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "posts/2026-11-16.html": {
    "deps": {
@@ -843,12 +843,12 @@
     "list:posts.json": "902665be9fd9f16d"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 14,
+   "renderer": "r3",
+   "rounds": 15,
    "source_blob": "dd7857f743ffb1d8eb139e55c02384f0b51d7393",
    "status": "published",
    "text_hash": "069937bd1479e031",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "posts/2026-11-17.html": {
    "deps": {
@@ -891,12 +891,12 @@
     "list:posts.json": "b46fcd20564f47f4"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 7,
+   "renderer": "r3",
+   "rounds": 8,
    "source_blob": "172d44b184dcb38cce215b16667469e010f13434",
    "status": "published",
    "text_hash": "e0fc62f9919bb1a3",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "posts/2026-11-18.html": {
    "deps": {
@@ -989,12 +989,12 @@
     "list:posts.json": "fe204e4195da8da5"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 3,
+   "renderer": "r3",
+   "rounds": 4,
    "source_blob": "efce9883e25d0300c1d6b66b655178b74a54598a",
    "status": "published",
    "text_hash": "066c2594f6e16919",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "posts/2026-11-20.html": {
    "deps": {
@@ -1038,12 +1038,12 @@
     "list:posts.json": "b60dad3f6327d2fa"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 4,
+   "renderer": "r3",
+   "rounds": 5,
    "source_blob": "b3b791c65c209bc69dea072078f3b5f64238393e",
    "status": "published",
    "text_hash": "e79fba907e613ba0",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "posts/2026-11-23.html": {
    "deps": {
@@ -1085,12 +1085,12 @@
     "list:posts.json": "87518b49b6a5d1c2"
    },
    "reason": "",
-   "renderer": "r2",
-   "rounds": 2,
+   "renderer": "r3",
+   "rounds": 3,
    "source_blob": "463489fe48359f3f2d4fcd44a2c26ea3107b6cdb",
    "status": "published",
    "text_hash": "3a3e42c71e01f1c7",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-11-30T19:53:47+09:00"
   },
   "posts/2026-11-24.html": {
    "deps": {
