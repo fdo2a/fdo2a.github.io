@@ -521,6 +521,24 @@ def roster_terms() -> dict:
 
 NAMES = {**roster_terms(), **NAMES_TITLES}
 
+_PAGE_ROLE_KO = {"総裁": ("총재",), "副総裁": ("부총재",), "審議委員": ("심의위원", "위원")}
+
+
+def page_terms(strong) -> dict:
+    """그 글에서 일본은행 사람으로 확인된 구성원(`roster_strong`)의 「성 + 직함」 — 일본은행을 붙이지 않은 꼴.
+    번역기는 「우에다 일본은행 총재」만 받으면 문단에 「우에다 총재」만 있을 때 모르는 이름으로 올렸다
+    (2026-11-29 일본 일간 11/27 — 「11월 30일 우에다 총재의 발언」, 다른 문단에 「일본은행 … 우에다 가즈오 총재」).
+    그 자리가 맞는지는 여전히 `roster_misuse` 가 본다."""
+    out = {}
+    for m in BOJ_BOARD["members"]:
+        if m.family + m.given not in strong:
+            continue
+        for kf in (m.ko_family,) + tuple(m.ko_alias):
+            for role in _PAGE_ROLE_KO[m.role]:
+                out[f"{kf} {role}"] = m.family + m.role
+                out[f"{kf} {m.ko_given} {role}"] = m.family + m.given + m.role
+    return out
+
 
 def roster_evidence(ja: str, titles_blob: str) -> bool:
     """명단에서 만든 값의 근거: 명단의 풀네임이거나, 명단의 성 + **그 사람의** 직함(그 직함 꼴이 원제에서
@@ -640,7 +658,9 @@ def roster_misuse(ko: str, ja, strong=frozenset(), checked=()) -> list:
 NAMES_NOTE = ("確認済みの表記は二種類だけ: ①「姓+肩書」(日本語見出しで確認)、②日銀政策委員会の9名のフルネーム"
               "(日銀公式サイトで確認)。②の漢字は、本文がその人物を日銀の総裁・副総裁・審議委員として示している"
               "場合にだけ使う。同じ姓でも別人(企業の社長、大学教授、証券会社のストラテジストなど)には使わず、"
-              "unverified_names に入れる。参考資料にない名(下の名前)や人物が本文にあれば unverified_names に入れる。")
+              "unverified_names に入れる。参考資料にない名(下の名前)や人物が本文にあれば unverified_names に入れる。"
+              "参考資料に「日銀」を付けない「姓+肩書」(例: 우에다 총재)があれば、その人物はこの記事の別の段落で"
+              "日銀の人物と確認済みなので、その表記を使い unverified_names には入れない。")
 
 
 # ── 화면에 안 보이는 기계 표식 속성의 값 — 속성별 닫힌 어휘 ─────────────────────

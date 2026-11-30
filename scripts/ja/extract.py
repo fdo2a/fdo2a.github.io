@@ -31,7 +31,8 @@ OPAQUE = frozenset({"code"})
 RAW = frozenset({"script", "style"})
 # 한글이 있어도 단위로 만들지 않는 속성 — 주소·식별자·기계 표식.
 SKIP_ATTRS = frozenset("href src srcset id class style for name rel type http-equiv charset lang "
-                       "property data-news data-summary data-key data-index data-news-index".split())
+                       "property data-news data-summary data-key data-index data-news-index data-ref".split())
+# data-ref: 한글 글의 숫자 출처 표식(`scripts/common/numsrc.py`). 일본어판은 읽지 않아 `assemble` 이 지운다(2026-11-30).
 
 PH_RE = re.compile(r"⟦(/?)([a-z]+)(/?)⟧")
 

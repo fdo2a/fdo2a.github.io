@@ -420,3 +420,14 @@ CODEX_REPROS = [
 @pytest.mark.parametrize("rnd,ko,ja,other", CODEX_REPROS)
 def test_every_codex_repro_is_held(rnd, ko, ja, other):
     assert G.roster_misuse(ko, ja, G.roster_strong(other)) != []
+
+
+def test_page_terms_only_for_page_confirmed_members():
+    t = G.page_terms(frozenset({"田村直樹"}))
+    assert t["다무라 위원"] == "田村審議委員" and t["다무라 심의위원"] == "田村審議委員"
+    assert not any(k.startswith("우에다") for k in t)
+    assert G.page_terms(frozenset()) == {}
+    # 만든 꼴은 이름 검사가 닫힌 꼴로 받는다
+    ko = "일본은행 다무라 나오키 심의위원이 말했다. 다무라 위원은 인상을 주장했다."
+    assert G.roster_misuse(ko, "日銀の田村直樹審議委員が述べた。田村審議委員は利上げを主張した。",
+                           G.roster_strong([ko])) == []

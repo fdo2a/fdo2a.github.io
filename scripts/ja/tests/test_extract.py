@@ -4,6 +4,7 @@ import re
 import pytest
 
 from scripts.ja import extract as X
+from scripts.ja.assemble import _DROP_ATTR
 from scripts.ja.tests.corpus import read, target_paths
 
 HANGUL = re.compile(r"[가-힣]")
@@ -191,7 +192,7 @@ def test_oracle(path):
         assert e1 <= s2, (path, s1, e1, s2, e2, html[s1:e2][:200])
     # ② 더미로 바꾸면 script·style·주석 밖에 한글이 없다
     out = X.join(doc, {u.uid: dummy(u) for u in doc.units})
-    rest = outside_raw(out)
+    rest = outside_raw(_DROP_ATTR.sub("", out))     # data-ref 는 단위가 아니고 assemble 이 지운다(2026-11-30)
     left = [m.start() for m in HANGUL.finditer(rest)]
     assert not left, (path, [rest[max(0, i - 60):i + 30] for i in left[:3]])
 

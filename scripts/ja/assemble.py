@@ -33,7 +33,7 @@ from . import gate
 
 # 조립 규칙의 판. 이 파일(또는 extract·news 의 조립 결과)을 바꿔 이미 나간 일본어 글을 다시 조립해야 하면
 # 사람이 올린다 — 러너는 원장의 renderer 가 이 값과 다르면 모델 호출 없이 다시 조립한다.
-RENDERER = "r2"
+RENDERER = "r3"
 JA_BASE = "https://fdo2a.github.io/ja/"
 JA_FONTS = "'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic'"
 DEFAULT_STACK = "-apple-system,BlinkMacSystemFont,sans-serif"
@@ -43,6 +43,8 @@ OUT_OF_JA_DIRS = ("assets/", "kr/", "thesis/", "china/", "weekly/", "japan/posts
 OUT_OF_JA_FILES = ("about.html", "privacy.html")
 JA_ASSET = re.compile(r"^assets/yield_curve_[^/]*\.png$")
 URL_ATTRS = ("href", "src", "data-index", "data-news-index")
+# 한글 글의 숫자 출처 표식 — 값에 「닛케이」 같은 한글 칸 이름이 들어가고 일본어판에서는 아무도 읽지 않는다(2026-11-30).
+_DROP_ATTR = re.compile(r"""\s+data-ref\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)""")
 _ABS = re.compile(r"[a-zA-Z][a-zA-Z0-9+.\-]*:|#|//|/")
 # 일본어판 범위의 글(목록 json 이 있는 세 갈래) — `pipeline.LIST_SOURCES` 와 같은 꼴.
 ARTICLE = re.compile(r"(?:posts|news|japan/daily)/[^/]+\.html")
@@ -227,6 +229,8 @@ def _skeleton(html: str, path: str, ko_url: str, ja_url: str, live=None) -> str:
             new = _set_attr(new, "content", ja_url)
         elif t.tag == "meta" and (a.get("property") or "").lower() == "og:locale":
             new = _set_attr(new, "content", "ja_JP")
+        if "data-ref" in a:
+            new = _DROP_ATTR.sub("", new)
         for n, s, e, rv, q in reversed(list(X.attr_spans(new))):
             if n in URL_ATTRS:
                 fixed = rewrite_relative(_html.unescape(rv), path, live, n)

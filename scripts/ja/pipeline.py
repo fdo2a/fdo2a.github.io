@@ -271,7 +271,7 @@ class _Page:
                 for u in self.units]
 
     def _names(self):
-        return {"terms": dict(glossary.NAMES), "titles": list(self.titles)}
+        return {"terms": {**glossary.NAMES, **glossary.page_terms(self.roster_strong)}, "titles": list(self.titles)}
 
     def translate_keys(self, keys, hints=None, model=None):
         """키들을 번역해 기계 검사까지. 통과한 것은 cur 에, 남은 것은 gate_failed 에.

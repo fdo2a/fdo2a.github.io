@@ -825,3 +825,21 @@ def test_stale_list_translation_that_trips_is_dropped(tmp_path):
     pg = P._Page(root, PATH, side, no_call, no_call, P.Config())
     pg.load()
     assert "list" not in pg.side_in and "list_src" not in pg.side_in and pg.detail["roster_dropped"] == 1
+
+
+def test_page_confirmed_boj_member_title_goes_to_translator(tmp_path):
+    """2026-11-29 일본 일간 11/27 — 「11월 30일 우에다 총재의 발언」만 있는 문단에서 번역기가 우에다를 모르는 이름으로
+    올렸다. 다른 문단이 일본은행 총재로 가리켰으면 「우에다 총재 → 植田総裁」을 참고 자료로 받는다."""
+    boj = "<p>일본은행 우에다 가즈오 총재가 금리 인상을 시사했다.</p>\n<p>가장 가까운 확인은 11월 30일 우에다 총재의 발언이다.</p>\n"
+    root = make_root(tmp_path, html=HTML.replace("<table>", boj + "<table>"))
+    ft = FT()
+    build(root, ft=ft, fr=FR())
+    terms = ft.calls[0]["names"]["terms"]
+    assert terms["우에다 총재"] == "植田総裁" and terms["우에다 가즈오 총재"] == "植田和男総裁"
+
+
+def test_page_terms_absent_without_boj_tie(tmp_path):
+    root = make_root(tmp_path, html=HTML.replace("<table>", "<p>우에다 총재의 발언이 관심사다.</p>\n<table>"))
+    ft = FT()
+    build(root, ft=ft, fr=FR())
+    assert "우에다 총재" not in ft.calls[0]["names"]["terms"]

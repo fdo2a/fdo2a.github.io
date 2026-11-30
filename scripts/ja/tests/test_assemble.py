@@ -222,3 +222,17 @@ def test_link_targets():
 def test_link_targets_in_real_news_page():
     from scripts.ja.tests.corpus import read
     assert "posts/2026-11-13.html" in A.link_targets(read("news/2026-11-13.html"), "news/2026-11-13.html")
+
+
+def test_data_ref_number_markers_are_not_translated_and_dropped():
+    """2026-11-24 부터 한글 글의 숫자 출처 표식 data-ref 값에 「닛케이」 같은 칸 이름이 들어가 번역 단위가 됐고,
+    번역기가 「日経225」로 옮기거나 한글을 남겨 미국 일간 3편이 멈췄다. 일본어판은 이 표식을 읽지 않는다."""
+    src = ('<html lang="ko"><head><title>t</title></head><body>'
+           '<p><b data-ref="md:session.global_close.asia.rows[닛케이].pct">1.2%</b> 올랐다.</p>'
+           "<p><i data-ref='md:indices.SP500.pct'>0.5%</i></p></body></html>")
+    doc = X.split(src)
+    assert all(u.attr != "data-ref" for u in doc.units)
+    texts = {u.uid: "⟦a⟧1.2%⟦/a⟧上がった。" for u in doc.units}
+    out = A.build(src, "posts/2026-11-27.html", texts, ko_url=SITE + "posts/2026-11-27.html")
+    assert "data-ref" not in out and "<b>1.2%</b>" in out and "<i>0.5%</i>" in out
+    assert GT.check_doc(out, src) == []
