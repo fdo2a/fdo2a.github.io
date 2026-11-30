@@ -254,4 +254,5 @@ def test_the_news_brief_request_id_reaches_the_private_result(monkeypatch):
         stdout = ''
     monkeypatch.setattr(d.subprocess, 'run', lambda cmd, **k: calls.append(cmd) or R())
     assert d.fetch_review('us-news-2026-11-25-0123456789ab') is None and len(calls) == 1
-    assert d.fetch_review('kr-news-2026-11-25-0123456789ab') is None and len(calls) == 1
+    assert d.fetch_review('kr-news-2026-11-25-0123456789ab') is None and len(calls) == 2   # KR 뉴스(2026-11-30)도 읽는다
+    assert d.fetch_review('jp-news-2026-11-25-0123456789ab') is None and len(calls) == 2

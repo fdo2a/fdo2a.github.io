@@ -21,8 +21,10 @@ EFFECTIVE = '2026-11-09'                      # 발행 전 기록이 루틴에 �
 TARGETS = {'us': 'posts/{date}.html', 'kr': 'kr/posts/{date}.html'}
 # 기록·건별 알림 대상 = 세션 감시 + US 뉴스·산업 글(2026-11-20). 뉴스 글은 미발행 감시가 없다(게이트를 못 넘으면
 # 빼고 가는 글 — ORCHESTRATOR STEP 3.5). 기록이 루틴에 들어간 날부터만 본다 — 그 전 뉴스 글은 「기록 없음」 경보가 아니다.
-RECORD_TARGETS = dict(TARGETS, **{'us-news': 'news/{date}.html'})
-LABEL = {'us': 'US 일간', 'kr': 'KR 일간', 'us-news': 'US 뉴스·산업'}
+# KR 뉴스(2026-11-30)는 글 경로·이름표만 — 발행 감시의 「[글 막힘] KR 뉴스」가 `post_path`·`LABEL` 을 쓴다. `_PATH` 에는
+# 넣지 않는다: KR 뉴스에는 검증 기록이 없어(config/prepub_gates.json 에 kr-news 시장이 없다) 글마다 「기록 없음」 경보가 난다.
+RECORD_TARGETS = dict(TARGETS, **{'us-news': 'news/{date}.html', 'kr-news': 'kr/news/{date}.html'})
+LABEL = {'us': 'US 일간', 'kr': 'KR 일간', 'us-news': 'US 뉴스·산업', 'kr-news': 'KR 뉴스'}
 _PATH = {'us': re.compile(r'^posts/(\d{4}-\d{2}-\d{2})\.html$'),
          'kr': re.compile(r'^kr/posts/(\d{4}-\d{2}-\d{2})\.html$'),
          'us-news': re.compile(r'^news/(\d{4}-\d{2}-\d{2})\.html$')}

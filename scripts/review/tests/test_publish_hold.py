@@ -317,7 +317,7 @@ def test_the_text_comes_only_from_closed_tables(tmp_path, rec):
 def test_the_reason_table_is_exactly_the_eighteen_codes():
     assert set(W.HOLD_REASON) == set(P.NOT_RUN) | set(P.HOLD_CODES) and len(W.HOLD_REASON) == 18
     assert set(W.HOLD_NEXT_TEXT) == set(P.NEXT_VALUES)
-    assert W.HOLD_SECTIONS == ('us', 'us-news')          # us-news = US 뉴스·산업 브리프(2026-11-28)
+    assert W.HOLD_SECTIONS == ('us', 'us-news', 'kr', 'kr-news')   # us-news 11/28, KR 일간·뉴스 11/30
 
 
 def test_the_kst_overflow_is_an_unknown_time_not_a_crash(tmp_path):
@@ -541,7 +541,8 @@ def test_broken_hold_fields_do_not_reset_the_state_branch(world):          # noq
 
 def test_the_mac_summary_names_hold_keys():
     assert W._key_label(KEY) == 'US 일간 11/10 글 막힘'
-    for k in ('hold:kr:2026-11-10', 'hold:us:2026-11-31', 'hold:us:x', 'hold:us:2026-11-10:1'):
+    assert W._key_label('hold:kr:2026-11-10') == 'KR 일간 11/10 글 막힘'          # KR 일간도 세운다(2026-11-30)
+    for k in ('hold:jp:2026-11-10', 'hold:us:2026-11-31', 'hold:us:x', 'hold:us:2026-11-10:1'):
         assert W._key_label(k) == '알 수 없는 항목'
     st = W.new_state('x')
     W.add_event(st, 'missing', KEY, '본문', at(11, 11, 8), extra='held|x|1')
@@ -956,3 +957,51 @@ def test_the_news_hold_event_passes_the_worker_outbox_key_rule(tmp_path):
     (ev,) = [e for e in W.build_outbox(st, at(11, 11, 8))['events'] if e['key'] == NEWS_KEY]
     assert 1 <= len(ev['key']) <= 200 and not _re.search(r'[\x00-\x1f\x7f]', ev['key']) and ev['kind'] == 'missing'
     assert not _re.fullmatch(r'hold:us:(\d{4}-\d{2}-\d{2})', ev['key'])
+
+
+
+# ── KR 일간·KR 뉴스(2026-11-30, KR 설계 v1.2 §2.7-3) ─────────────────────────────────────────
+
+def put_kr(repo, section, rec):
+    F.write(repo, f'reviews/prepublish/{section}/{D}.json', P._dumps(dict(rec, section=section)))
+    return F.commit(repo, f'Hold {D} {P.HOLD_TITLE[section]}')
+
+
+def test_a_kr_daily_hold_makes_its_own_event(tmp_path):
+    repo = F.init(tmp_path)
+    st = base_state(repo)
+    put_kr(repo, 'kr', hold_rec('recovery_needed', 'person', attempt=1))
+    run(st, repo, at(11, 11, 8))
+    (ev,) = holds(st)
+    assert ev['key'] == f'hold:kr:{D}' and ev['kind'] == 'missing'
+    assert ev['text'].startswith('[글 막힘] KR 일간 11/10 · ')
+    assert W._key_label(ev['key']) == 'KR 일간 11/10 글 막힘'
+
+
+def test_a_kr_news_hold_beside_a_published_kr_brief_and_its_release_on_publish(tmp_path):
+    """브리프는 나갔고 뉴스만 세웠다 — 뉴스 막힘 하나. 뉴스 글이 올라가면(kr/news — WATCH_PATHS 밖) 닫힌다."""
+    repo = F.init(tmp_path)
+    F.publish(repo, 'kr', D)
+    st = base_state(repo)
+    put_kr(repo, 'kr-news', hold_rec())
+    run(st, repo, at(11, 11, 8))
+    (ev,) = holds(st)
+    assert ev['key'] == f'hold:kr-news:{D}' and ev['text'].startswith('[글 막힘] KR 뉴스 11/10 · 자동 재시도 예정\n')
+    assert W._key_label(ev['key']) == 'KR 뉴스 11/10 글 막힘'
+    assert [e['id'] for e in shipped(st, at(11, 11, 8))] == [ev['id']]
+    assert not _re_us_hold(ev['key'])                                 # Worker HOLD_KEY_RE(^hold:us:) 밖 — 글자 그대로
+    F.write(repo, f'kr/news/{D}.html', '<p>뉴스</p>')
+    F.commit(repo, f'Add KR news {D}')
+    run(st, repo, at(11, 11, 9))
+    assert [e['status'] for e in holds(st)] == ['cancelled'] and st['holds'][f'hold:kr-news:{D}']['live'] is False
+    assert 'kr/news' not in W.WATCH_PATHS                             # 기록·건별 알림은 그대로(KR 뉴스엔 검증 기록이 없다)
+
+
+def test_kr_news_is_a_label_but_not_a_record_target_path():
+    """`_PATH` 에 kr-news 가 없다 — 발행된 KR 뉴스 글마다 「기록 없음」 경보가 나지 않는다."""
+    assert V.post_path('kr-news', D) == f'kr/news/{D}.html' and V.LABEL['kr-news'] == 'KR 뉴스'
+    assert V.target_of(f'kr/news/{D}.html') is None
+
+
+def _re_us_hold(key):
+    return re.fullmatch(r'hold:us:(\d{4}-\d{2}-\d{2})', key)
