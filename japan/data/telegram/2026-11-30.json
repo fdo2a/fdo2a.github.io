@@ -1,0 +1,82 @@
+{
+ "report_date": "2026-11-30",
+ "market": "jp",
+ "collected_utc": "2026-11-30T09:39:02+00:00",
+ "window": {
+  "floor": "2026-11-27T16:30:00+09:00",
+  "ceiling": "2026-11-30T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27310",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-29T13:10:37+00:00",
+   "url": "https://t.me/aethersemiconductor/27310",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "모건스탠리",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "모건스탠리는 무라타제작소의 투자의견 비중확대와 전자부품 업종 톱픽 지위를 유지하면서도 DCF 기준 목표주가를 11,000엔에서 8,000엔으로 낮췄다고 전했다. 주된 이유는 글로벌 MLCC 출하금액 전망을 2026년 상향, 2027년 유지, 2028년 하향으로 조정한 데 있다. 이 과정에서 2026년에는 AI/DC용 수요와 고객의 재고 확보 움직임이 강했지만, 2027년부터는 범용 제품 가격이 하락할 것이라는 시각이 제시됐다. 모건스탠리는 주가가 고점 대비 크게 빠진 만큼 향후 12~18개월간 상승 여지가 크다고 보고, 범용 MLCC 가격 인상, AI 서버·DC용 수요 확대, MLCC 외 사업 성장, 주주환원에 따른 ROE 상승을 근거로 들었다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27320",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T04:50:42+00:00",
+   "url": "https://t.me/aethersemiconductor/27320",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "일본은행 우에다 총재는 자신의 연설이 12월 금리 인상 가능성을 시사한 것이냐는 질문에 특정 신호를 보낼 의도는 없었다고 답했다. 아울러 향후 금리 인상과 관련해 다양한 경로로 시장과 긴밀히 소통하고 있다고 밝혔다는 소식이다. 다만 이번 발언이 12월 인상 가능성을 어떻게 보는지에 대한 구체적 판단으로까지 이어졌는지는 전해진 내용만으로는 알기 어렵다는 시각이 있다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27321",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T05:15:52+00:00",
+   "url": "https://t.me/aethersemiconductor/27321",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "우에다 가즈오 일본은행 총재의 발언 요지는 기조적 물가상승률이 2%에 도달한 만큼 금융환경이 완화적인 상황에서 경제·물가·금융 여건에 따라 기준금리를 계속 올리겠다는 것이다. 다만 2% 도달은 이정표일 뿐 지속적·안정적 달성이 관건이며, 기대인플레이션 상승과 임금·물가 연동 기조가 되살아난 점을 들어 상하 양방향 위험을 함께 살펴야 한다는 시각이다. 국내기업물가 급등이 소비자물가로 번져 당분간 상승세가 이어지고, 유가 영향이 약해지면 상승폭이 줄어들 것이라는 전망도 제시됐다. 이 밖에 엔화 약세와 AI 투자의 수익성·자금조달 문제, 공급 제약도 주시해야 할 변수로 거론됐다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 49,
+  "outside": 13,
+  "chatter": 5,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 28,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 3,
+  "summarized": 3,
+  "news_use": 3
+ },
+ "usable": true
+}
