@@ -677,6 +677,7 @@
     "data/news/2026-11-23.json": "426bf92e50b20398e37d14a52b70e37fa02af9ae",
     "japan/data/2026-W46.news.json": "34fd1ddc6ac7016326a49576374bc52fd548807f",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
+    "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
     "japan/data/news/2026-11-09.json": "91343e57709f4dd76b638755671ad10e8faa324f",
     "japan/data/news/2026-11-10.json": "50bb96a59e6869fcb8b359c10adbe12a4fa9b082",
     "japan/data/news/2026-11-11.json": "2521d373df7cd2cfd460708ddefd36618230a2cc",
@@ -701,13 +702,13 @@
     "link:posts/2026-11-23.html": "1",
     "list:news.json": "05d6623e99c1a842"
    },
-   "reason": "기계 검사 1단위(#57)",
-   "renderer": "r2",
-   "rounds": 1,
+   "reason": "하루 검토 상한",
+   "renderer": "r3",
+   "rounds": 2,
    "source_blob": "609a0d1c7ba302cff62db00972f5a7750e68146c",
-   "status": "held",
+   "status": "pending",
    "text_hash": "d58738d2ec499bcb",
-   "updated": "2026-11-25T00:00:45+09:00"
+   "updated": "2026-12-01T02:07:03+09:00"
   },
   "news/2026-11-24.html": {
    "deps": {
