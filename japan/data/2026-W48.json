@@ -1,0 +1,287 @@
+{
+ "key": "2026-W48",
+ "start_date": "2026-11-23",
+ "end_date": "2026-11-27",
+ "core": {
+  "jgb10y": {
+   "label": "JGB 10년",
+   "value": 2.709,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -12.9,
+   "chg_4w_bp": -10.8,
+   "pctile_1y": 59
+  },
+  "ust10y": {
+   "label": "미 국채 10년",
+   "value": 4.85,
+   "asof": "2026-11-25",
+   "chg_1w_bp": -7.0,
+   "chg_4w_bp": -9.0,
+   "pctile_1y": 80
+  },
+  "jgb2y": {
+   "label": "JGB 2년",
+   "value": 1.761,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -6.5,
+   "chg_4w_bp": -11.4,
+   "pctile_1y": 78
+  },
+  "usjp2y": {
+   "label": "미·일 2년 금리차",
+   "value": 2.849,
+   "asof": "2026-11-25",
+   "asof_us": "2026-11-25",
+   "asof_jp": "2026-11-27",
+   "asof_gap_days": 2,
+   "chg_1w_bp": 4.5,
+   "chg_4w_bp": 16.4,
+   "pctile_1y": 92
+  },
+  "usdjpy": {
+   "value": 159.564,
+   "asof": "2026-11-27",
+   "pct_1w": 0.67,
+   "pct_4w": 1.3
+  }
+ },
+ "curve": [
+  {
+   "label": "JGB 2년",
+   "value": 1.761,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -6.5,
+   "chg_4w_bp": -11.4,
+   "pctile_1y": 78
+  },
+  {
+   "label": "JGB 5년",
+   "value": 2.086,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -11.2,
+   "chg_4w_bp": -15.1,
+   "pctile_1y": 71
+  },
+  {
+   "label": "JGB 10년",
+   "value": 2.709,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -12.9,
+   "chg_4w_bp": -10.8,
+   "pctile_1y": 59
+  },
+  {
+   "label": "JGB 20년",
+   "value": 3.615,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -10.2,
+   "chg_4w_bp": -3.7,
+   "pctile_1y": 60
+  },
+  {
+   "label": "JGB 30년",
+   "value": 3.931,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -8.3,
+   "chg_4w_bp": 2.3,
+   "pctile_1y": 66
+  },
+  {
+   "label": "JGB 40년",
+   "value": 4.027,
+   "asof": "2026-11-27",
+   "chg_1w_bp": -4.2,
+   "chg_4w_bp": 9.3,
+   "pctile_1y": 82
+  }
+ ],
+ "curve_10s30s": {
+  "label": "JGB 10-30년 차",
+  "value": 1.222,
+  "asof": "2026-11-27",
+  "chg_1w_bp": 4.6,
+  "chg_4w_bp": 13.1,
+  "pctile_1y": 65
+ },
+ "flows": {
+  "week_start": "2026-11-15",
+  "week_end": "2026-11-21",
+  "res_foreign_ltdebt_net": 4235,
+  "res_foreign_ltdebt_4w": 7645,
+  "net_selling_weeks_of_4": 2,
+  "nonres_jp_equity_net": -5716,
+  "nonres_jp_equity_4w": 2174,
+  "res_foreign_equity_net": -3508,
+  "unit": "억 엔",
+  "recent": [
+   {
+    "week_end": "2026-10-31",
+    "bonds": 13120,
+    "jp_equity": 11293
+   },
+   {
+    "week_end": "2026-11-07",
+    "bonds": -5343,
+    "jp_equity": -1023
+   },
+   {
+    "week_end": "2026-11-14",
+    "bonds": -4367,
+    "jp_equity": -2380
+   },
+   {
+    "week_end": "2026-11-21",
+    "bonds": 4235,
+    "jp_equity": -5716
+   }
+  ],
+  "res_foreign_ltdebt_word": "순매수",
+  "res_foreign_ltdebt_4w_word": "순매수",
+  "nonres_jp_equity_word": "순매도"
+ },
+ "hedged": {
+  "approx": true,
+  "ust_10y": 4.85,
+  "bill_3m": 4.16,
+  "jgb_1y": 1.627,
+  "jgb_10y": 2.709,
+  "hedge_cost": 2.533,
+  "hedged_ust10": 2.317,
+  "gap_vs_jgb10": -0.392,
+  "asof": {
+   "ust": "2026-11-25",
+   "bill": "2026-11-25",
+   "jgb": "2026-11-27"
+  }
+ },
+ "positioning": {
+  "date": "2026-11-17",
+  "lev_net": -23790,
+  "lev_net_chg": -6935,
+  "pct_3y": 71,
+  "lev_net_chg_4w": -900,
+  "nc_net": 116317
+ },
+ "equities": [
+  {
+   "name": "Nikkei 225",
+   "label": "닛케이 225",
+   "code": null,
+   "value": 58711.109,
+   "asof": "2026-11-27",
+   "pct_1w": 4.03,
+   "pct_4w": -7.23,
+   "rel_topix_4w": -3.63
+  },
+  {
+   "name": "TOPIX ETF",
+   "label": "TOPIX",
+   "code": "1306",
+   "value": 401.4,
+   "asof": "2026-11-27",
+   "pct_1w": 3.94,
+   "pct_4w": -3.6
+  },
+  {
+   "name": "TOPIX Banks ETF",
+   "label": "은행",
+   "code": "1615",
+   "value": 676.7,
+   "asof": "2026-11-27",
+   "pct_1w": 4.01,
+   "pct_4w": -5.82,
+   "rel_topix_4w": -2.22
+  },
+  {
+   "name": "J-REIT ETF",
+   "label": "REIT",
+   "code": "1343",
+   "value": 1780.5,
+   "asof": "2026-11-27",
+   "pct_1w": -0.34,
+   "pct_4w": -0.84,
+   "rel_topix_4w": 2.76
+  },
+  {
+   "name": "TOPIX Autos ETF",
+   "label": "자동차",
+   "code": "1622",
+   "value": 36850.0,
+   "asof": "2026-11-27",
+   "pct_1w": 2.02,
+   "pct_4w": 4.6,
+   "rel_topix_4w": 8.2
+  }
+ ],
+ "signals": {
+  "items": [
+   {
+    "key": "jgb2y_4w",
+    "label": "JGB 2년 4주 변화",
+    "value": -11.4,
+    "unit": "bp",
+    "threshold": 5.0,
+    "side": "B",
+    "why": "BOJ 정책 기대에 가장 민감하다. 오르면 추가 인상을 가격에 넣는 중"
+   },
+   {
+    "key": "usjp2y_4w",
+    "label": "미·일 2년 금리차 4주 변화",
+    "value": 16.4,
+    "unit": "bp",
+    "threshold": -10.0,
+    "side": "B",
+    "why": "좁혀지면(음수) 엔 캐리 매력이 줄어 인상 지속과 같은 방향"
+   },
+   {
+    "key": "usdjpy_4w",
+    "label": "엔·달러 4주 변화",
+    "value": 1.3,
+    "unit": "%",
+    "threshold": -1.5,
+    "side": "중립",
+    "why": "엔 강세(음수)가 인상 지속과 같은 방향"
+   },
+   {
+    "key": "banks_rel_4w",
+    "label": "은행주 − TOPIX 4주",
+    "value": -2.22,
+    "unit": "%p",
+    "threshold": 2.0,
+    "side": "B",
+    "why": "금리 수혜 업종이 앞서면 시장이 금리 상승 지속에 베팅"
+   },
+   {
+    "key": "yen_lev_4w",
+    "label": "엔 레버리지 순포지션 4주 변화",
+    "value": -900,
+    "unit": "계약",
+    "threshold": 0.0,
+    "side": "B",
+    "why": "엔 매수 쪽으로 늘면 인상 지속 쪽"
+   }
+  ],
+  "tally": {
+   "A": 0,
+   "B": 4,
+   "중립": 1
+  }
+ },
+ "next_events": [
+  {
+   "date": "2026-12-08",
+   "time_jst": "08:30",
+   "name_ko": "매월근로통계 속보(10월)",
+   "source": "https://www.e-stat.go.jp/release-calendar",
+   "watch": "명목·실질 임금"
+  },
+  {
+   "date": "2026-12-08",
+   "time_jst": "08:50",
+   "name_ko": "GDP 2차 속보(7-9월기)",
+   "source": "https://www.esri.cao.go.jp/jp/sna/kouhyou/kouhyou_top.html",
+   "watch": "1차 속보 대비 수정 방향"
+  }
+ ],
+ "fetch_status": {}
+}
