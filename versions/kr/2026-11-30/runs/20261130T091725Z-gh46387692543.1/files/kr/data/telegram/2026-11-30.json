@@ -1,0 +1,355 @@
+{
+ "report_date": "2026-11-30",
+ "market": "kr",
+ "collected_utc": "2026-11-30T09:15:18+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-11-26T22:38:28+00:00",
+  "kwusa": "2026-11-27T08:44:40+00:00",
+  "lim_econ": "2026-11-26T22:38:12+00:00",
+  "d_ticker": "2026-11-26T10:46:40+00:00",
+  "aethersemiconductor": "2026-11-27T07:53:46+00:00",
+  "FastStockNews": "2026-11-27T08:49:27+00:00",
+  "FastStockNewsUSA": "2026-11-27T09:05:05+00:00",
+  "insidertracking": "2026-11-27T09:15:11+00:00"
+ },
+ "window_note": [
+  "hedgecat0301: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "kwusa: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "lim_econ: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "d_ticker: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "aethersemiconductor: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNews: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNewsUSA: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "insidertracking: 직전 커서가 72시간보다 오래돼 72시간만 읽음"
+ ],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 3014,
+   "last_dt": "2026-11-29T22:36:07+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 61833,
+   "last_dt": "2026-11-30T09:14:50+00:00",
+   "read": 7
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 2148,
+   "last_dt": "2026-11-29T22:53:20+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 4272,
+   "last_dt": "2026-11-30T08:43:46+00:00",
+   "read": 18
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 27328,
+   "last_dt": "2026-11-30T08:44:52+00:00",
+   "read": 40
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 128712,
+   "last_dt": "2026-11-30T09:07:04+00:00",
+   "read": 76
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 24922,
+   "last_dt": "2026-11-30T09:09:49+00:00",
+   "read": 50
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 10,
+   "truncated": false,
+   "from_dt": "2026-11-27T09:15:18.194608+00:00",
+   "last_id": 70552,
+   "last_dt": "2026-11-30T09:01:17+00:00",
+   "read": 190
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27289",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-27T11:33:50+00:00",
+   "url": "https://t.me/aethersemiconductor/27289",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-11-27",
+   "summary_ko": "메모리 반도체 시장이 내년 상반기 AI용 제품은 품귀가 이어지는 반면 범용 D램과 낸드플래시는 가격 압박을 받는 양극화 국면에 들어설 것이라는 시각이 제시됐다. 유통시장에서는 이달 낸드플래시 현물 가격이 20% 넘게 떨어졌고 D램도 소폭 조정받고 있다. 시장조사업체 트렌드포스는 낸드 계약가가 내년 1분기 최대 5% 하락하고 2분기에는 하락폭이 커질 것으로 보았으며, D램은 상승폭이 둔화할 것이라는 의견을 내놓았다. 특히 중국 양쯔메모리테크놀로지(YMTC)의 생산 확대와 가격 협상 신호로 범용 낸드가 D램보다 먼저 약세에 들어설 것이라는 전망도 함께 전해졌다."
+  },
+  {
+   "id": "d_ticker/4256",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-28T10:44:19+00:00",
+   "url": "https://t.me/d_ticker/4256",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "BofA는 2028년에도 메모리 다운턴이 없고 상승 사이클이 이어질 것이라는 시각이다. 글로벌 DRAM 매출은 전년 대비 10% 증가한 1,580억 달러로 전망되며, 이는 비트 출하 19% 증가와 ASP 8% 하락을 가정한 결과다. 공급 확대와 중국 수요 둔화 같은 하락 요인이 있지만, 고사양 메모리 공급 부족과 ASIC 성장, HBM 믹스 및 장기공급계약 효과로 ASP가 크게 떨어져도 영업이익률은 50~60%를 유지할 것이라는 의견이다. 대부분 업체의 2028년 영업이익률도 60~70%로 예상된다."
+  },
+  {
+   "id": "aethersemiconductor/27304",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-28T12:43:29+00:00",
+   "url": "https://t.me/aethersemiconductor/27304",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "HPE의 F4Q26 실적은 매출 145억 4,700만 달러(전년 대비 50.3% 증가), EPS 1.43달러로 컨센서스를 웃돌았고, 모건스탠리는 이를 근거로 모델과 목표주가를 재검토 대상에 올렸다. 주문과 사상 최대 백로그는 FY27 추정치 상향을 뒷받침하지만, 전통 서버의 가격 순풍이 정상화되면 수익성이 유지될지 불확실하고 네트워킹 확대가 이를 상쇄하지 못할 수 있다는 시각이다. 클라우드&AI 영업이익률은 4분기 18.4%로 사상 최고였으나 FY27에는 약 14%로 낮아질 것이라는 경영진 전망이 제시됐고, 모건스탠리는 이를 고객의 가격 탄력성 확대에 따른 결과로 해석하며 마진 하락 위험을 지적했다. FY27 가이던스는 매출 성장 27~35%, EPS 5.05~5.35달러로 상향됐으나, 운전자본 부담으로 FCF는 실적만큼 오르기 어렵다는 의견이다. 투자의견은 비중확대, 목표주가는 64달러다."
+  },
+  {
+   "id": "d_ticker/4259",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-29T01:04:44+00:00",
+   "url": "https://t.me/d_ticker/4259",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261129018800003?section=search",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "삼성전자가 내년 1월 미국 라스베이거스에서 열리는 CES 2027에서 자체 개발한 휴머노이드를 처음 공개한다. 지난 7월 대표이사 직속으로 로봇 전담 조직인 RX사업추진실을 출범시킨 뒤 내놓는 첫 성과다. 갤럭시 폴더블폰 제조에서 쌓은 초정밀 가공·조립 기술을 로봇 손에 적용해 물체를 정교하게 다루도록 했다. 손가락 관절마다 구동부를 연결해 손안에서 물체를 돌리거나 고쳐 쥘 수 있고, 외관에는 플렉서블 디스플레이를 달아 로봇 상태를 표시하고 사람과 소통하도록 설계했다. 춤이나 덤블링보다는 제조 현장의 다양한 작업에 무게를 두었다. 이사회는 지난 26일 로봇 개발 현황을 점검한 뒤 공개를 최종 확정했다. 삼성전자는 2030년까지 국내외 공장을 AI 자율 공장으로 바꾸고 휴머노이드형 제조 로봇을 단계적으로 도입할 계획이며, 업계는 자체 생산 거점에서 성능을 검증하고 학습 데이터를 쌓을 수 있다는 점을 강점으로 꼽는다."
+  },
+  {
+   "id": "d_ticker/4263",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-29T05:55:22+00:00",
+   "url": "https://t.me/d_ticker/4263",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 개인투자자 사이에서는 네오클라우드 저평가론이 퍼지고 있다. 텍사스 환경품질위원회의 데이터센터 인허가 심사 재개 소식과 GPU 온디맨드 임대료 상승이 호재로 꼽히지만, 네비우스는 자회사 클릭하우스 지분이 높은 매출 배수로 부풀려졌다는 비판도 함께 나온다. 메모리 업종에서는 트렌드포스의 1Q28 범용 DRAM 가격 하락 전망이 부정적 여론을 키웠고, 중국 메모리 업체의 추격과 강세 측 근거인 LTA의 실효성에 대한 반론도 맞서고 있다. 스페이스X 데이터센터 임대 계약은 투자회수율 장점에도 3개월치 위약금으로 철회가 가능해 매출 불확실성이 크다는 시각이 있으며, 앤스로픽은 내부자 매각과 락업 해제 물량에 대한 우려 속에 주주서한의 성장 시나리오도 회계상 회의적이라는 의견이 제기된다."
+  },
+  {
+   "id": "d_ticker/4264",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-29T06:50:49+00:00",
+   "url": "https://t.me/d_ticker/4264",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "파이낸셜타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "텍사스 환경품질위원회(TCEQ)가 지난주 스페이스X 등 데이터센터 프로젝트의 대기오염 허가 발급을 재개하기로 했다는 소식이 전해졌다. 전력망 접속 측면에서는 텍사스 전력신뢰성위원회(ERCOT)가 474GW 규모의 접속 신청 가운데 우선 부하 66.4GW만 조건부 확정하고, 후순위 127.9GW는 2027년 4월에야 본격 심사에 들어갈 예정이어서 병목이 심화되고 있다는 분석이다. 이에 따라 데이터센터 사업자들이 자체 발전으로 우회하려 하며, 가스 발전소를 가동하려면 TCEQ의 환경 허가가 필수적이라는 시각이 제시됐다. 또한 사업자들이 2027년 1월 취임하는 민주당 지나 히노호사 신임 주지사 이전에 허가를 서둘러 받으려 한다는 의견도 함께 담겼다."
+  },
+  {
+   "id": "aethersemiconductor/27310",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-29T13:10:37+00:00",
+   "url": "https://t.me/aethersemiconductor/27310",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "모건스탠리MUFG증권은 무라타제작소의 비중확대 의견과 전자부품 업종 톱픽 지위를 유지하면서도 DCF 기준 목표주가를 11,000엔에서 8,000엔으로 낮췄다는 시각을 제시했다. 목표주가를 낮춘 주된 이유로는 글로벌 MLCC 출하금액 전망의 수정이 꼽혔다. 2026년 전망은 올리고 2027년은 유지했으며, 2028년 전망은 내린 것으로 나타났다. 또한 2026년에는 AI/DC용 수요와 고객의 재고 확보 움직임이 컸으나 2027년에는 범용 제품 가격이 하락할 것이라는 의견이다. 회사는 주가가 고점 대비 크게 떨어진 만큼 향후 12~18개월간 상승 여지가 크다고 보며, 범용 MLCC 가격 인상, AI 서버용 수요 확대, MLCC 외 사업 성장, 주주환원에 따른 ROE 개선을 근거로 들었다."
+  },
+  {
+   "id": "hedgecat0301/3014",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-11-29T22:36:07+00:00",
+   "url": "https://t.me/hedgecat0301/3014",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "키움 전략 한지영은 미국 증시의 AI 밸류체인 반등과 국내 수급 개선 흐름을 근거로 이번 주 코스피가 5,000pt 탈환을 시도할 것이라고 전망했다. 다만 AI 수익성 논란과 연준 긴축 우려가 완전히 해소되지 않았다는 점을 들어, 반등의 연속성을 확보하는 것이 관건이라는 시각을 제시했다. 주간 예상 레인지는 4,800~5,300pt로 제시됐다. 또한 증안펀드의 증액과 선제 집행이 수급 안정에 기여할 수 있다는 의견을 덧붙였다."
+  },
+  {
+   "id": "FastStockNews/128679",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-11-30T02:10:07+00:00",
+   "url": "https://t.me/FastStockNews/128679",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "머니투데이",
+    "url": "https://www.mt.co.kr/politics/2026/11/30/2026113011032496775",
+    "basis": "link"
+   },
+   "article_date": "2026-11-30",
+   "summary_ko": "국회 기획재정위원회는 주가 누르기 방지법을 의결했다. 같은 날 국내에서 생산한 전기차에 세액공제를 적용하는 내용도 함께 통과됐다. 다만 수출용 차량은 공제 대상에서 제외되고, 공제액은 시행령에서 정하기로 했다. 산업계에서는 이번 조치가 과잉과세로 이어질 수 있다는 우려가 여전하다는 지적이 나온다. 같은 위원회에서 처리된 종합부동산세 개정안에는 실거주 주택에 대해 14억 원을 공제하는 내용이 담겼다. 정부는 마약과의 전면전을 선포하며 전 부처가 한 몸처럼 움직여 가시적인 성과를 만들겠다고 밝혔다. 한편 12월 중순에는 전 국민이 함께 쓸 수 있는 AI 서비스가 공개될 예정이어서, 관련 기업과 시장의 반응에도 관심이 쏠린다. 아울러 특검의 수사기간을 30일 연장하는 방안과 최장 수사기간 연장을 위한 법 개정 요청도 검토되고 있다."
+  },
+  {
+   "id": "FastStockNews/128689",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-11-30T04:37:58+00:00",
+   "url": "https://t.me/FastStockNews/128689",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "디아이티가 에스케이하이닉스와 160억원 규모의 반도체 제조 장비 단일판매·공급계약을 체결했다는 공시 내용이 전해졌다. 계약 기간은 2026년 11월 29일부터 2027년 7월 1일까지 약 7개월이며, 대금은 장비 인도 후 90%를 30일 이내에 받고 검사 후 나머지 10%를 30일 이내에 받는 조건이다. 공시는 매출 대비 14.79%에 해당하는 계약이라고 밝혔다. 다만 이 계약이 회사 실적에 어떤 영향을 줄지에 대한 별도의 해석은 제시되지 않았다."
+  },
+  {
+   "id": "FastStockNews/128691",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-11-30T05:00:34+00:00",
+   "url": "https://t.me/FastStockNews/128691",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "스페이스X와 테슬라가 전액 주식 교환 방식의 합병을 논의 중이며 2026년 연말 이전이나 직후에 합의할 수 있다고 WSJ가 사안에 정통한 소식통을 인용해 보도했다. 머스크 CEO는 AI 모델, 반도체 칩 설계, 데이터센터, AI 기반 소비자 제품 분야에서 두 회사의 협력이 더 긴밀해질 수 있다고 보고 있으며, 지난 10월 잠재적 결합을 검토할 특별위원회를 구성했다고 확인한 바 있다. 이 위원회는 독립적이고 이해관계가 없는 사외이사로 꾸려졌다는 점에서, 합병이 성사되면 역대 최대 규모의 기업 인수·합병이 될 것이라는 시각도 함께 나온다. 한편 11월 27일 정규장에서 테슬라는 5.22% 오른 400.00달러, 스페이스X는 4.83% 오른 133.59달러에 마감했다."
+  },
+  {
+   "id": "aethersemiconductor/27323",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T06:24:08+00:00",
+   "url": "https://t.me/aethersemiconductor/27323",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447256",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "MUFG는 30일 발표한 아시아 외환 전망 보고서에서 2027년에도 원화 절상이 이어져 연말 달러-원 환율이 1,280원에 도달할 것이라고 내다봤다. 반도체 가격 상승이 수출과 설비투자를 키우고 교역조건과 소득을 끌어올려 한국 경제에 이익이 되고 있다고 평가했다. 근거로는 SK하이닉스의 D램과 고대역폭 메모리(HBM) 물량이 2029년까지 사실상 완판된 점을 들었다. 메모리 수요가 미국뿐 아니라 중국으로도 분산된 점도 긍정적으로 봤다. 수출업체의 달러 환전 증가와 거주자 외화예금 급증, 한국은행의 긴축 기조 유지도 원화를 떠받칠 요인으로 꼽았다. 분기별로는 내년 1분기 말 1,330원에서 4분기 말 1,280원까지 점차 낮아질 것으로 전망했다. 위험 요인으로는 미국 연방준비제도(Fed·연준)의 고금리 유지, 외국인 주식 자금 유출 확대, 거주자 해외투자 증가, 역자산효과에 따른 내수 위축이 제시됐다."
+  },
+  {
+   "id": "FastStockNews/128705",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-11-30T07:13:49+00:00",
+   "url": "https://t.me/FastStockNews/128705",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "GS그룹이 강원 동해시에 조성 중인 2.4GW급 AI데이터센터의 핵심 임차인으로 클로드 개발사 앤트로픽이 유력하게 떠올랐다는 소식이다. 대규모 전력 인프라를 갖추고 빠르게 가동할 수 있는 입지이고, 전기 공급이 수요를 웃돌며 주민 반발도 적어 최적지라는 분석이 나온다는 시각이 제시됐다. 임차가 확정되면 클라우드 서비스 업체가 아닌 대규모 언어모델 개발 기업이 국가 전략자산급 데이터센터를 쓰는 첫 사례가 될 것이라는 전망도 나온다. 투자은행 업계에 따르면 양측은 계약 전 의향서 단계까지 협상이 진전됐고, 일정 기간 우선 협상권을 갖는 배타적 협상권이 포함된 것으로 알려졌다."
+  },
+  {
+   "id": "aethersemiconductor/27325",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T08:21:59+00:00",
+   "url": "https://t.me/aethersemiconductor/27325",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "매일경제",
+    "url": "https://www.mk.co.kr/news/business/12221810",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "SK하이닉스가 미국 오하이오주 뉴올버니의 인텔 반도체 캠퍼스 용지에 D램 생산공장(팹)을 연내 착공하는 계획을 세우고 정부와 세부 사항 조율에 본격적으로 나선다. 미국 첨단 제조 투자 세액공제 혜택을 받으려면 12월 중 착공해야 하기 때문에 속도를 내는 것으로 알려졌다. 해외 팹에 적용할 D램 전공정 기술이 국가핵심기술에 해당하면 해외 이전 전에 산업통상부 승인이 필수여서, 이 절차도 함께 진행될 전망이다. 계획이 실행되면 국내 반도체 기업이 미국에 짓는 첫 D램 전공정 팹이 된다. 현재 국내 기업의 해외 D램 공장은 SK하이닉스의 중국 우시 공장이 유일하다. 업계는 이번 계획이 미국 내 반도체 생산 기반 확대의 첫걸음이 될 것으로 보고 있다."
+  },
+  {
+   "id": "d_ticker/4272",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-30T08:43:46+00:00",
+   "url": "https://t.me/d_ticker/4272",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 상원에서 공화당 존 코닌 의원과 민주당 마크 켈리 의원이 CHIPS 법의 핵심 세액공제인 AMIC(첨단제조투자 세액공제)만 떼어 내 5년 연장을 담은 법안을 발의했다는 소식이 전해졌다. AMIC는 2026년 말 만료를 앞두고 있으며, 발의안이 통과되면 연장된다. 글쓴이는 AMIC가 제조 투자와 일자리 창출을 뒷받침하는 장치라는 점에서 초당적 지지를 받을 수 있다는 시각을 보인다. 아울러 이 공제 만료 전 SK하이닉스가 미국 팹 착공을 선언해야 35% 세액공제를 받을 수 있고, 유력 후보지로는 메모리 회로를 포함한 완제품 생산이 명시된 인텔 오하이오 팹이 거론된다는 의견도 함께 제시됐다."
+  },
+  {
+   "id": "FastStockNews/128712",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-11-30T09:07:04+00:00",
+   "url": "https://t.me/FastStockNews/128712",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "아이엘이 자기주식이 아닌 자기전환사채를 20억원 규모로 매도하는 결정을 공시했다. 대금은 2026년 12월 1일 수령 예정이며, 재매각 손익은 5.9억원(41.37%)으로 제시됐다. 자금은 북미 완성차 및 휴머노이드 로봇용 램프 수요에 대응하는 생산능력 증설 시설투자와 차입금 상환에 쓰일 계획이라고 밝혔다. 해당 전환사채는 2025년 10월 31일 발행된 사모 7회차 물량으로, 전환가액 2,691원 대비 현재가 4,425원으로 전환 프리미엄이 64.44%에 달해 권리상태는 ITM으로 기록됐다. 이에 따라 전환 물량 50만 주(발행주식의 1.29%)가 공급 측면에서 부담이 될 수 있다는 시각이 제시됐다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-11-30",
+  "collected_at": "2026-11-30T18:17:15+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 16,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

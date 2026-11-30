@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-11-27",
+  "report_date": "2026-11-30",
   "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
   "threshold_pct": 5.0,
   "groups": [
@@ -13,130 +13,148 @@
       ],
       "members": [
         {
-          "name": "삼성전자",
-          "change_pct": 4.55,
-          "close": 179100,
-          "value": 2467705
+          "name": "SK하이닉스",
+          "change_pct": 11.44,
+          "close": 1237000,
+          "value": 7535013
         },
         {
-          "name": "SK하이닉스",
-          "change_pct": 5.41,
-          "close": 1110000,
-          "value": 3201474
+          "name": "삼성전자",
+          "change_pct": 7.04,
+          "close": 191700,
+          "value": 4222628
         },
         {
           "name": "삼성전자우",
-          "change_pct": 5.84,
-          "close": 145000,
-          "value": 466295
+          "change_pct": 7.52,
+          "close": 155900,
+          "value": 903093
         },
         {
           "name": "SK스퀘어",
-          "change_pct": 5.37,
-          "close": 687000,
-          "value": 271831
-        },
-        {
-          "name": "한미반도체",
-          "change_pct": 9.14,
-          "close": 161200,
-          "value": 101820
+          "change_pct": 12.08,
+          "close": 770000,
+          "value": 618109
         },
         {
           "name": "이수페타시스",
-          "change_pct": 5.39,
-          "close": 68400,
-          "value": 52804
+          "change_pct": 10.38,
+          "close": 75500,
+          "value": 85241
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "은행",
+      "industry": "제약",
       "direction": "down",
       "reasons": [
         "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "신한지주",
-          "change_pct": -0.94,
-          "close": 83900,
-          "value": 53483
+          "name": "삼성바이오로직스",
+          "change_pct": -0.81,
+          "close": 1340000,
+          "value": 125605
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "담배",
+      "industry": "화장품",
       "direction": "down",
       "reasons": [
         "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "KT&G",
-          "change_pct": -1.84,
-          "close": 176200,
-          "value": 61739
+          "name": "아모레퍼시픽",
+          "change_pct": -3.44,
+          "close": 137600,
+          "value": 53939
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "전기제품",
+      "industry": "전자장비와기기",
       "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "삼성SDI",
-          "change_pct": 8.25,
-          "close": 452500,
-          "value": 247851
+          "name": "삼성전기",
+          "change_pct": 11.45,
+          "close": 915000,
+          "value": 1072815
+        },
+        {
+          "name": "LG이노텍",
+          "change_pct": 15.97,
+          "close": 319500,
+          "value": 140007
+        },
+        {
+          "name": "대덕전자",
+          "change_pct": 9.74,
+          "close": 80000,
+          "value": 80425
+        },
+        {
+          "name": "코리아써키트",
+          "change_pct": 7.64,
+          "close": 81700,
+          "value": 62568
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "우주항공과국방",
+      "industry": "전기장비",
       "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "한화에어로스페이스",
-          "change_pct": 5.74,
-          "close": 663000,
-          "value": 93954
+          "name": "효성중공업",
+          "change_pct": 9.92,
+          "close": 1895000,
+          "value": 137968
         },
         {
-          "name": "LIG디펜스앤에어로스페이스",
-          "change_pct": 7.31,
-          "close": 418500,
-          "value": 93534
+          "name": "HD현대일렉트릭",
+          "change_pct": 8.24,
+          "close": 453000,
+          "value": 125755
         },
         {
-          "name": "한화시스템",
-          "change_pct": 13.76,
-          "close": 55800,
-          "value": 47391
+          "name": "LS ELECTRIC",
+          "change_pct": 8.13,
+          "close": 131600,
+          "value": 114888
+        },
+        {
+          "name": "가온전선",
+          "change_pct": 17.31,
+          "close": 244000,
+          "value": 49631
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-11-27",
-    "collected_at": "2026-11-27T18:10:41+09:00",
+    "as_of": "2026-11-30",
+    "collected_at": "2026-11-30T18:11:12+09:00",
     "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
     "response": "ok",
     "required_ok": true,
     "missing": [],
     "empty": "has_data",
-    "checked": 56,
+    "checked": 59,
     "expected": 60
   }
 }
