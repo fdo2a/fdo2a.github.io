@@ -14,12 +14,19 @@ import subprocess
 
 import review_gate as gate
 
-POST_PATH = {'us': 'posts/{date}.html', 'kr': 'kr/posts/{date}.html', 'us-news': 'news/{date}.html'}
-# 근거 폴더 — 일간은 발행 뒤 검토와 같은 표(`review_gate.SNAPSHOT`). US 뉴스·산업 브리프(2026-11-28)는 일간과 같은 data/ 다.
+POST_PATH = {'us': 'posts/{date}.html', 'kr': 'kr/posts/{date}.html', 'us-news': 'news/{date}.html',
+             'kr-news': 'kr/news/{date}.html'}
+# 근거 폴더 — 일간은 발행 뒤 검토와 같은 표(`review_gate.SNAPSHOT`). US 뉴스·산업 브리프(2026-11-28)는 일간과 같은 data/,
+# KR 뉴스(2026-11-30)는 KR 일간과 같은 kr/data/ 다.
 # review_gate.SNAPSHOT 에는 넣지 않는다 — 발행 뒤 러너가 그 표의 열쇠를 시장으로 읽는다.
-DATA_DIR = dict(gate.SNAPSHOT, **{'us-news': 'data'})
-# 뉴스 글 — 작업 공간에서 작성자가 읽은 두 파일. 묶기 전에 data_commit 의 판과 바이트를 맞댄다(설계 v1.3 §2.3).
-NEWS_WS_FILES = ('news/{date}.json', 'market_data.json')
+DATA_DIR = dict(gate.SNAPSHOT, **{'us-news': 'data', 'kr-news': 'kr/data'})
+NEWS_SECTIONS = ('us-news', 'kr-news')
+# 뉴스 글 — 작업 공간에서 작성자가 읽은 파일과 맞대는 법. 묶기 전에 data_commit 의 판과 맞댄다.
+# us-news(설계 news_prepub v1.3 §2.3): 두 파일을 바이트로. kr-news(KR 설계 v1.2 §2.3): 뉴스 파일 하나를 **읽은 내용으로** —
+# `routine_due.py kr-news-input` 이 P 의 판을 다시 직렬화해 쓴다(바이트는 수집기 꼴이 바뀌면 매일 다르다). 시세 파일은
+# 맞대지 않는다 — 작업 공간에 없다(작성자는 레포의 것을 읽는다, KR 설계 §5-7).
+NEWS_WS_FILES = {'us-news': (('news/{date}.json', 'bytes'), ('market_data.json', 'bytes')),
+                 'kr-news': (('news/{date}.json', 'json'),)}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 
@@ -125,15 +132,77 @@ def news_prompt(post_path, date, notes=False):
     return body
 
 
-def prompt(section, post_path, notes=False):
-    """발행 뒤 검토와 같은 사실 검토 + 발행 전 문체 지적(확신도·번역투·명료성). 리서치 노트가 있으면 그 자리를 알린다."""
+# KR 일간(KR 설계 v1.2 §2.4) — 발행 뒤 정정의 실제 꼴(10/16-11/29)을 정확성 검토에 더한다. 위 사실 검토의 목록에 싣는다.
+KR_DAILY_EXTRA = """
+**KR 일간에서 특히 볼 것(위 사실 지적 목록에 함께 적는다 — 문체 지적 아래가 아니다).** 발행 뒤에 실제로 고친 꼴이다.
+- 순매수·순매도의 **주체와 방향** — 누가 사고 누가 팔았나가 `kr_flows.json`·`kr_market_data.json` 과 같은가(두 시장 모두인가 한 시장인가).
+- 「만·모두·내내·꾸준히」 같은 한정어가 **근거 전체에서** 참인가(다른 지수·업종·종목·시간대에 반례가 없나 —
+  `kr_session`·`kr_stock_moves`·`kr_intraday` 등).
+- 작성자가 표를 **세거나 더해** 쓴 개수·합계·시각(몇 개 업종, 얼마를 받아 냈나, 저점·고점 시각).
+- 비교의 **기준과 방향** — 무엇 대비 무엇이 앞섰나, 「두 지수 다」인가 한쪽인가, 「움직이지 않았다」가 근거와 맞나.
+- 근거 파일이 비어 있는 것을 **관측처럼** 쓴 곳 — 예: 장중 투자자별 흐름(장중 수급은 상시 결측이다).
+- 정책·정치 촉매의 **날짜·심사 단계·당사자**가 `kr/data/news/` 의 그 기사 `summary_ko` 와 같은가, 요약이 유보한 것을
+  단정하지 않았나.
+"""
+
+# KR 일간 — 오늘 글이 새로 내는 판단(작업 공간 `kr_stance_next.json`). 근거 커밋(HEAD)의 `kr/data/kr_stance.json` 은 어제
+# 판단이다 — 러너는 묶음에서 post·prompt·notes 만 꺼내므로 파일을 더하지 않고 프롬프트 끝에 붙인다(KR 설계 §2.2).
+KR_STANCE_HEAD = ('\n\n**참고 — 오늘 글의 새 판단.** `kr/data/kr_stance.json` 은 어제 판단 — 복기 대상. '
+                  '오늘 글이 새로 내는 판단은 아래(작성자가 낸 `kr_stance_next.json` 그대로 — 근거 커밋에는 아직 없다):\n')
+
+
+# KR 뉴스(KR 설계 v1.2 §2.4) — `NEWS_PROMPT` 의 형제. KR 뉴스는 오류의 대부분이 작성자 문장(다시 쓴 제목·잇는 말)이었다 —
+# US 뉴스(요약에서 온 오류)와 반대다. 정확성만, 답 끝 표식 + 「없음」.
+KR_NEWS_PROMPT = """읽기 전용으로 검토만 해 줘. 파일을 고치지 말고 지적만 목록으로 돌려줘.
+
+대상: `{post}` (한국어 한국 증시 뉴스 글 — 발행 전 초안)
+근거 데이터: 같은 디렉터리의 `kr/data/` — 작성자가 읽은 판과 같은 커밋(그날 마감브리프 발행 커밋)에서 그대로 꺼낸 것이다.
+- `kr/data/news/{date}.json` — 기사마다 제목(`title`)·게시 시각(`published`)·매체(`source`)·한국어 요약(`summary_ko`).
+  글의 기사 블록 `data-news="<guid>"` 는 그 guid 기사다 — 블록의 제목(`news-head`)은 작성자가 다시 쓴 것이고, 요약 문단은
+  그 기사의 `summary_ko` 를 옮긴 것이다.
+- `kr/data/telegram/{date}.json` — 텔레그램 채널 글. 「증권사 견해·시장 의견」 섹션의 근거다. 이 파일이 없는 날은 그 섹션도
+  없다 — 그 대조만 건너뛰고 나머지를 본다.
+- `kr/data/kr_market_data.json` — 그날 지수·수급·환율. 시세를 잇는 문장의 수치의 근거다.
+기사 본문은 없다 — 요약이 원문과 맞는지는 볼 수 없으니 묻지 않는다.
+
+정확성만 본다. 네 가지다.
+1. 작성자가 다시 쓴 **제목·연결 문장·머리 산문·헤드라인 카드**가 그 기사의 요약·원 제목과 어긋나는 곳 — 말의 주인(누가
+   말했나, 여야 공동인가 한 의원인가), 인과의 앞뒤(무엇이 먼저고 무엇이 그 여파인가), 수치가 가리키는 대상, 요약에 없는 사실.
+2. 요약 문단 안의 모순 — 이름·약어·날짜·단위가 요약 안에서, 또는 제목·게시 시각·같은 날 다른 기사와 어긋나는 곳.
+3. 「증권사 견해·시장 의견」 섹션에서 말의 주인과 날짜 귀속이 근거와 다른 곳(예: 지난해 글을 그날 일처럼), 근거 없는 원인 단정.
+4. 시세를 잇는 문장의 수치·방향이 `kr/data/kr_market_data.json` 과 어긋나는 곳.
+
+문체·번역투·문장 구조는 보지 마. 레이아웃·HTML·CSS도 보지 마.
+지적마다 «위치(섹션과 기사 블록의 guid 또는 첫 문장) / 무엇이 틀렸나 / 무엇이 맞나(근거 파일과 값)»으로.
+지적이 없으면 목록 자리에 「지적 없음」이라고만 적는다.
+답의 **맨 끝**에 `{head}` 한 줄을 쓰고, 그 아래 한 줄에 `없음` 이라고만 쓴다 — 이 글은 문체 지적을 묻지 않는다.
+"""
+
+
+def kr_news_prompt(post_path, date, notes=False):
+    """KR 뉴스 — 정확성만. 리서치 노트가 있으면 그 자리를 알린다."""
+    body = KR_NEWS_PROMPT.format(post=post_path, date=date, head=gate.STYLE_FINDINGS_HEAD)
+    if notes:
+        head, tail = body.split('\n\n정확성만 본다.', 1)
+        body = head + '\n' + NOTES_LINE + '\n정확성만 본다.' + tail
+    return body
+
+
+def prompt(section, post_path, notes=False, stance_next=None):
+    """발행 뒤 검토와 같은 사실 검토 + 발행 전 문체 지적(확신도·번역투·명료성). 리서치 노트가 있으면 그 자리를 알린다.
+    KR 일간은 사실 검토 뒤에 KR 덧붙임(`KR_DAILY_EXTRA`)을, 맨 끝에 새 판단 JSON(`stance_next` 글자)을 붙인다."""
     body = gate.PROMPT.format(post=post_path, market=gate.MARKET_NAME.get(section, section),
                               datadir=gate.SNAPSHOT[section])
     if notes:
         body += NOTES_LINE
-    return body + PREPUB_STYLE_PROMPT.format(
+    if section == 'kr':
+        body += KR_DAILY_EXTRA
+    body += PREPUB_STYLE_PROMPT.format(
         n=gate.STYLE_FINDINGS_MAX, record=RECORD_ONLY_MAX, kinds='·'.join(f'「{k}」' for k in PREPUB_KINDS),
         head=gate.STYLE_FINDINGS_HEAD)
+    if stance_next is not None:
+        body += KR_STANCE_HEAD + '```json\n' + stance_next.strip() + '\n```\n'
+    return body
 
 
 def _blob(root, commit, path):
@@ -146,39 +215,64 @@ def _blob(root, commit, path):
     return out.stdout
 
 
-def _same_as_commit(root, commit, data_dir, workspace, date):
-    """뉴스 글 — 작업 공간의 두 파일이 근거 커밋의 판과 바이트까지 같은가(설계 v1.3 §2.3, 2회차 #2).
+def _parsed(raw, where):
+    try:
+        return json.loads(raw)
+    except ValueError as exc:
+        raise BundleError(f'{where} 를 JSON 으로 읽지 못했다 — {str(exc)[:80]}') from exc
+
+
+def _same_as_commit(root, commit, data_dir, workspace, date, section):
+    """뉴스 글 — 작업 공간의 파일이 근거 커밋의 판과 같은가(us-news 설계 v1.3 §2.3, KR 설계 v1.2 §2.3).
 
     다르면 검토기가 작성자가 읽은 것과 다른 자료와 맞댄다 — 조용히 넘기지 않고 묶지 않는다. 일어난 적은 없다.
-    두 쪽 다 없으면 같다(그날 뉴스 수집분이 없다), 한쪽만 없으면 다르다.
+    두 쪽 다 없으면 같다(그날 뉴스 수집분이 없다), 한쪽만 없으면 다르다. 맞대는 법(바이트·읽은 내용)은 `NEWS_WS_FILES`.
     """
-    for rel in NEWS_WS_FILES:
+    for rel, how in NEWS_WS_FILES[section]:
         rel = rel.format(date=date)
         ws = os.path.join(workspace, rel)
         mine = open(ws, 'rb').read() if os.path.isfile(ws) else None
-        if mine != _blob(root, commit, f'{data_dir}/{rel}'):
+        theirs = _blob(root, commit, f'{data_dir}/{rel}')
+        if how == 'json' and mine is not None and theirs is not None:
+            same = _parsed(mine, f'작업 공간 {rel}') == _parsed(theirs, f'근거 커밋 {commit[:8]} 의 {rel}')
+        else:
+            same = mine == theirs
+        if not same:
             raise BundleError(f'작업 공간 {rel} 이 근거 커밋 {commit[:8]} 의 판과 다르다 — 검토기가 다른 자료와 맞댄다')
 
 
-def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, data_commit=None, workspace=None):
+def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, data_commit=None, workspace=None,
+          stance_next=None):
     """→ manifest dict. `out_dir` 에 manifest.json·post.html·prompt.txt(·research_notes.md)를 쓴다.
 
     `notes_path` 는 작성자가 읽은 워크스페이스의 `research_notes.md` — 검토자가 같은 근거를 보게 한다(codex 구현 #2).
     `data_commit` 은 늦은 글만(2026-11-27) — 작업 공간을 꺼낸 그날 수집 커밋 C(`scripts/ci/late_workspace.py`). HEAD 는
     다음 날 자료라 검토기가 맞는 숫자를 오류로 짚는다. 작업 공간이 C 의 `data/` 를 그대로 푼 것이라 HEAD 대조는 하지 않는다.
-    뉴스 글(`us-news`)은 `data_commit`(브리프 발행 커밋 P, 늦은 글은 C)과 `workspace`(작성자가 읽은 작업 공간)가 둘 다
-    있어야 하고, 작업 공간의 `news/<D>.json`·`market_data.json` 을 그 커밋의 판과 맞댄다.
+    뉴스 글(`us-news`·`kr-news`)은 `data_commit`(브리프 발행 커밋 P, US 늦은 글은 C)과 `workspace`(작성자가 읽은 작업
+    공간)가 둘 다 있어야 하고, 작업 공간의 파일을 그 커밋의 판과 맞댄다(`NEWS_WS_FILES`).
+    `stance_next` 는 KR 일간만 — 작성자가 낸 `kr_stance_next.json` 경로. 그 JSON 을 프롬프트 끝에 붙인다(KR 설계 §2.2).
     """
     if section not in POST_PATH or not DATE.match(date or ''):
         raise BundleError(f'모르는 시장이나 날짜: {section} {date}')
     data_dir = DATA_DIR[section]
-    if section == 'us-news' and not (data_commit and workspace):
+    if section in NEWS_SECTIONS and not (data_commit and workspace):
         raise BundleError('뉴스 글은 근거 커밋(--data-commit)과 작업 공간(--datadir)이 둘 다 있어야 한다')
+    stance = None
+    if stance_next is not None:
+        if section != 'kr':
+            raise BundleError(f'새 판단(--stance-next)은 KR 일간에만 준다(받은 섹션: {section})')
+        try:
+            with open(stance_next, 'rb') as fh:
+                raw = fh.read()
+        except OSError as exc:
+            raise BundleError(f'새 판단 파일을 읽지 못했다 — {exc}') from exc
+        _parsed(raw, '새 판단 파일')
+        stance = raw.decode('utf-8')
     if data_commit:
         commit = _git(root, 'rev-parse', '--verify', f'{data_commit}^{{commit}}')
         _git(root, 'cat-file', '-e', f'{commit}:{data_dir.rstrip("/")}')
-        if section == 'us-news':
-            _same_as_commit(root, commit, data_dir.rstrip('/'), workspace, date)
+        if section in NEWS_SECTIONS:
+            _same_as_commit(root, commit, data_dir.rstrip('/'), workspace, date, section)
     else:
         commit = _git(root, 'rev-parse', 'HEAD')
         if _git(root, 'status', '--porcelain', '--', data_dir):
@@ -191,9 +285,13 @@ def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, da
     with open(post, 'w', encoding='utf-8') as fh:
         fh.write(html)
     gate._drop_contested(post)   # 발행 뒤 검토와 같게 — 쟁점 섹션은 별도 검증을 거친 생성물
-    entries = [('post.html', open(post, 'rb').read(), False),
-               ('prompt.txt', (news_prompt(post_path, date, notes=bool(notes_path)) if section == 'us-news'
-                               else prompt(section, post_path, notes=bool(notes_path))).encode('utf-8'), True)]
+    if section == 'us-news':
+        text = news_prompt(post_path, date, notes=bool(notes_path))
+    elif section == 'kr-news':
+        text = kr_news_prompt(post_path, date, notes=bool(notes_path))
+    else:
+        text = prompt(section, post_path, notes=bool(notes_path), stance_next=stance)
+    entries = [('post.html', open(post, 'rb').read(), False), ('prompt.txt', text.encode('utf-8'), True)]
     if notes_path:
         with open(notes_path, 'rb') as fh:
             entries.append(('research_notes.md', fh.read(), True))

@@ -19,7 +19,8 @@ RID = 'us-news-2026-11-25-0123456789ab'
 
 def test_the_news_request_id_is_a_request_id():
     assert cli.RID_RE.fullmatch(RID) and cli.RID_RE.fullmatch('us-2026-11-25-0123456789ab')
-    assert not cli.RID_RE.fullmatch('kr-news-2026-11-25-0123456789ab')
+    assert cli.RID_RE.fullmatch('kr-news-2026-11-25-0123456789ab')        # KR 뉴스(2026-11-30)
+    assert not cli.RID_RE.fullmatch('jp-news-2026-11-25-0123456789ab')
 
 
 def _hold(tmp_path, monkeypatch, capsys, state, prev):

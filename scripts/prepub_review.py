@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """발행 전 codex 검토 — 루틴이 부르는 진입점(절차: `.claude/PREPUB_REVIEW.md`).
 
-  prepub_review.py submit --section us|kr|us-news --date D --html H --notes research_notes.md --out DIR [--deadline-min 25]
-      [--data-commit C] [--datadir WS]   (us-news 는 둘 다 — 브리프 발행 커밋 P(늦은 글은 C)와 작업 공간)
+  prepub_review.py submit --section us|kr|us-news|kr-news --date D --html H --notes research_notes.md --out DIR [--deadline-min 25]
+      [--data-commit C] [--datadir WS]   (뉴스 글은 둘 다 — 브리프 발행 커밋 P(US 늦은 글은 C)와 작업 공간)
+      [--stance-next WS/kr_stance_next.json]   (KR 일간만 — 오늘 글의 새 판단을 프롬프트 끝에 붙인다)
       묶음 → review-drafts push → 비공개 워크플로 기동. `prepub: submitted rid=…` (exit 0) 또는
       `prepub: fallback submit_failed …` (exit 10). 마감 시각(절대)을 DIR/status.json 에 적는다.
   prepub_review.py wait --dir DIR [--minutes 9]
@@ -22,7 +23,8 @@
       → reviews/prepublish/<section>/<date>.json (발행 커밋에 함께 넣는다). **facts-done 이 없거나 올릴 파일이 판정을 마친
       판(또는 봉인한 판)과 다르면 exit 10** — 쓰지 않는다.
   prepub_review.py check-fixes --fixes WS/news_fixes.json --news WS/news/D.json --html H
-      뉴스 글(us-news)만 — 받아들인 요약 정정이 작업 공간 요약과 글 두 쪽에 다 들어갔나. exit 0 이어야 facts-done.
+      뉴스 글(us-news·kr-news)만 — 받아들인 요약 정정이 작업 공간 요약과 글 두 쪽에 다 들어갔나. exit 0 이어야 facts-done.
+      KR 뉴스의 --news 는 <NEWSDATA>/news/D.json(브리프 발행 커밋에서 꺼낸 판).
   prepub_review.py hold --dir DIR --section us|kr --date D [--state …] [--html H] [--push]
       글을 세운다 — 닫힌 칸만 든 보류 기록을 쓰고, 잠금을 어떻게 놓을지 마지막 줄로 알린다:
       `lock=release`(검토가 아예 돌지 않았다 — 재시도가 처음부터 다시 써도 잃는 것이 없다) ·
@@ -44,7 +46,9 @@ from prepub import submit as submit_mod  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FALLBACK = 10
 WAITING = 11
-SECTIONS = ('us', 'kr', 'us-news')    # us-news = US 뉴스·산업 브리프 news/<D>.html (2026-11-28)
+SECTIONS = ('us', 'kr', 'us-news', 'kr-news')    # us-news = US 뉴스·산업 브리프 news/<D>.html (2026-11-28), kr-news = KR 뉴스 kr/news/<D>.html (2026-11-30)
+# 세움 커밋 제목의 글 이름 — 섹션마다 그 글의 발행 커밋 제목을 따른다(Add KR brief·Add KR news)
+HOLD_TITLE = {'us': 'brief', 'us-news': 'news-industry brief', 'kr': 'KR brief', 'kr-news': 'KR news'}
 
 
 def _dumps(obj):
@@ -72,7 +76,9 @@ def cmd_submit(a):
         status['notes'] = bool(notes)
         kw = {'data_commit': a.data_commit} if a.data_commit else {}
         if a.datadir:
-            kw['workspace'] = a.datadir                # 뉴스 글 — 작업 공간 두 파일을 근거 커밋과 맞댄다
+            kw['workspace'] = a.datadir                # 뉴스 글 — 작업 공간 파일을 근거 커밋과 맞댄다
+        if a.stance_next:
+            kw['stance_next'] = a.stance_next          # KR 일간 — 오늘 글의 새 판단(근거 커밋에는 어제 판단뿐이다)
         man = bundle_mod.build(ROOT, a.section, a.date, a.html, os.path.join(a.out, 'bundle'),
                                notes_path=notes, **kw)
         status['request_id'] = rid = man['request_id']
@@ -350,7 +356,7 @@ HOLD_ORDER = HOLD_ORDER_M + ('attempt', 'last_counted')            # 11/22 선�
 HOLD_ORDER_N = HOLD_ORDER + ('next',)
 HOLD_KEYS_M, HOLD_KEYS, HOLD_KEYS_N = frozenset(HOLD_ORDER_M), frozenset(HOLD_ORDER), frozenset(HOLD_ORDER_N)
 NEXT_VALUES = ('retry', 'person')                  # retry = lock=release, person = lock=hold:…
-RID_RE = __import__('re').compile(r'(?:[a-z]{2}|us-news)-[0-9-]{10}-[0-9a-f]{12}')   # us-news = bundle.request_id('us-news', …)
+RID_RE = __import__('re').compile(r'(?:[a-z]{2}|us-news|kr-news)-[0-9-]{10}-[0-9a-f]{12}')   # 뉴스 = bundle.request_id('us-news'|'kr-news', …)
 STAMP_RE = __import__('re').compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z')
 
 
@@ -498,7 +504,7 @@ def cmd_hold(a):
     pushed = 'skipped'
     if a.push:
         try:
-            if push_record(ROOT, os.path.relpath(path, ROOT), f"Hold {a.date} {'news-industry brief' if a.section == 'us-news' else 'brief'} (prepub {state})", build=build):
+            if push_record(ROOT, os.path.relpath(path, ROOT), f'Hold {a.date} {HOLD_TITLE[a.section]} (prepub {state})', build=build):
                 pushed = 'ok'
         except Exception as exc:
             # 받기·올리기의 어떤 실패든(git 시간 초과·실행 실패 포함) 여기서 멈추면 재료 저장과 lock= 줄에 닿지 못한다
@@ -731,9 +737,12 @@ def main(argv=None):
     p.add_argument('--deadline-min', type=int, default=25)
     p.add_argument('--data-commit', default=None,
                    help='늦은 글 — 근거를 꺼낼 그날 수집 커밋(late_workspace.py 가 찍은 C). 없으면 HEAD. '
-                        '뉴스 글(us-news)은 늘 — 브리프 발행 커밋 P, 늦은 글은 C')
+                        '뉴스 글(us-news·kr-news)은 늘 — 브리프 발행 커밋 P, US 늦은 글은 C')
     p.add_argument('--datadir', default=None,
-                   help='뉴스 글(us-news)만 — 작성자가 읽은 작업 공간. news/<D>.json·market_data.json 을 근거 커밋과 맞댄다')
+                   help='뉴스 글만 — 작성자가 읽은 작업 공간. us-news 는 news/<D>.json·market_data.json(바이트), '
+                        'kr-news 는 news/<D>.json(읽은 내용)을 근거 커밋과 맞댄다')
+    p.add_argument('--stance-next', default=None,
+                   help='KR 일간만 — 작성자가 낸 kr_stance_next.json. 그 JSON 을 프롬프트 끝에 붙인다(못 읽으면 submit_failed)')
     p = sub.add_parser('wait')
     p.add_argument('--dir', required=True)
     p.add_argument('--minutes', type=float, default=9)
