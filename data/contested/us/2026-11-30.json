@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-11-30",
  "status": "none",
- "reason": "topic_too_long",
+ "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-01T07:43:54+00:00",
- "cutoff_at": "2026-12-01T07:43:54+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-01T08:47:58+00:00",
+ "cutoff_at": "2026-12-01T08:47:58+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "11e6a8712d1b5d3294d6784476f912aeaee59c792657a003f2f6216f3203c254"
  },
  "counts": {
-  "harvest": 174,
+  "harvest": 179,
   "candidates": 1,
   "articles": [
    5
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 24277,
-   "out": 6608
+   "in": 97401,
+   "out": 20109
   },
   "discovery": "throttled",
   "hosts": {
@@ -41,12 +41,42 @@
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "throttled"
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "4/4",
+   "pairs": "2/2",
+   "obs": "7/7"
+  },
+  "verified": {
+   "pairs": 2,
+   "claims": 4,
+   "obs": 7,
+   "strict_pairs": 1,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "structure",
+    "worry.most[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "edges[0]:unverified",
+    "memo[0]:unverified",
+    "worry.unlikely[0]:unverified"
+   ]
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "미 행정부의 대중국 사업 위험 경고와 엔비디아 젠슨 황 의회 증언 공방",
+  "query": "huang jensen risks",
   "trigger": []
  },
- "content_hash": "8a533edf27d42a39"
+ "problems": [
+  "edges[0]:unverified",
+  "memo[0]:unverified",
+  "worry.unlikely[0]:unverified"
+ ],
+ "content_hash": "872a8e1e25862f56"
 }
