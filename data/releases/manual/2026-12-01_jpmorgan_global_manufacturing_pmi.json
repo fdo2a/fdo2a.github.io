@@ -1,0 +1,38 @@
+{
+  "source": "J.P.Morgan Global Manufacturing PMI news release, S&P Global (user-supplied PDF)",
+  "release_et": "2026-12-01 11:00",
+  "release_kst": "2026-12-02 01:00",
+  "period": "2026-11",
+  "kind": "final",
+  "headline": {
+    "global_manufacturing_pmi": {
+      "value": 52.4,
+      "note": "3-month low; down further from September's 55-month high; 16th month above 50; October value not stated in the release"
+    }
+  },
+  "output": {
+    "months_rising": 16,
+    "ytd_2026_avg_output_index": 52.9,
+    "best_annual_since": 2021,
+    "y2021_avg_output_index": 53.7
+  },
+  "direction_only": {
+    "output_by_country": "majority expanding; China, US, euro area and Japan rose but sat mid-ranking; fastest Thailand, India, Germany; contracting incl. Brazil, Italy, Canada, Russia",
+    "sectors": "growth in consumer, intermediate and investment goods; investment goods strongest, consumer goods slowest",
+    "new_export_orders": "rose globally; up in China, euro area, Japan; decreased slightly in the US",
+    "employment": "rising 5th month; US, euro area and Japan up, China mild reduction",
+    "backlogs": "rising 10th month",
+    "business_optimism": "9-month high (J.P.Morgan: still a depressed level, first improvement after eight months of weakness)",
+    "supplier_delivery_times": "lengthened most in five months",
+    "input_prices": "eased slightly from October's recent high, still elevated; increases since the Middle East conflict among steepest since 2022",
+    "output_prices": "raised for 40th month",
+    "jpmorgan_view": "Maia Crook: solid output gains, output and new orders near recent peaks; high pricing PMIs reflect energy-shock passthrough and strong final demand"
+  },
+  "pmi_weights": {
+    "new_orders": 30,
+    "output": 25,
+    "employment": 20,
+    "suppliers_delivery_times_inverted": 15,
+    "stocks_of_purchases": 10
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "source": "S&P Global PMI Commodity Price & Supply Indicators news release (user-supplied PDF)",
+  "release_et": "2026-12-01 11:00",
+  "release_kst": "2026-12-02 01:00",
+  "period": "2026-11",
+  "collected": "2026-11-11/2026-11-27",
+  "scope": "global, 15 manufacturing PMI surveys incl. US; multiples of long-run average since 2005 (1.0 = average)",
+  "headline": {
+    "global_price_pressures_index": {
+      "value": 2.0,
+      "prev": 2.2
+    },
+    "global_supply_shortages_index": {
+      "value": 1.7,
+      "prev": 1.5
+    }
+  },
+  "price_pressures": {
+    "semiconductors": {
+      "value_approx": 14,
+      "note": "nearly 14x long-run trend; strongest since June; economist ties it to AI demand absorbing memory capacity"
+    },
+    "oil": {
+      "value": 1.9,
+      "note": "joint-lowest since February"
+    },
+    "below_average_items": [
+      "paint",
+      "polystyrene"
+    ],
+    "above_average_strong": [
+      "electrical items",
+      "transport",
+      "energy"
+    ]
+  },
+  "supply_shortages": {
+    "electrical_items": 4.4,
+    "semiconductors": 3.8,
+    "stainless_steel": 2.4,
+    "items_above_average": 9,
+    "items_monitored": 20,
+    "note": "polypropylene also well above usual; memory supply expected to stay constrained"
+  },
+  "release_inconsistencies": "body says two of 25 monitored commodities below average, quote says 26; 'paint' is not in the listed 25 PPI items — use the count loosely"
+}
