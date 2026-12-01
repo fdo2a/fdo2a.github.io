@@ -6,9 +6,9 @@
  "status": "none",
  "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-01T08:47:58+00:00",
- "cutoff_at": "2026-12-01T08:47:58+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-01T09:53:55+00:00",
+ "cutoff_at": "2026-12-01T09:53:55+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,62 +21,60 @@
   "sha256": "11e6a8712d1b5d3294d6784476f912aeaee59c792657a003f2f6216f3203c254"
  },
  "counts": {
-  "harvest": 179,
+  "harvest": 180,
   "candidates": 1,
   "articles": [
-   5
+   6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 97401,
-   "out": 20109
+   "in": 91501,
+   "out": 21714
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "short",
-   "bbc.co.uk": "ok"
+   "bbc.co.uk": "ok",
+   "finance.yahoo.com": "ok",
+   "abc.net.au": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
+  "gdelt": "ok",
   "grounded": {
-   "claims": "4/4",
-   "pairs": "2/2",
-   "obs": "7/7"
+   "claims": "6/6",
+   "pairs": "3/3",
+   "obs": "8/8"
   },
   "verified": {
-   "pairs": 2,
-   "claims": 4,
-   "obs": 7,
-   "strict_pairs": 1,
+   "pairs": 3,
+   "claims": 6,
+   "obs": 8,
+   "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
-    "structure",
-    "worry.most[0]"
+    "edges[0]",
+    "edges[1]"
    ],
    "outcome": "partial",
    "remaining": [
-    "edges[0]:unverified",
-    "memo[0]:unverified",
-    "worry.unlikely[0]:unverified"
+    "worry.moderate[0]:unverified"
    ]
   }
  },
  "event": {
-  "topic_ko": "미 행정부의 대중국 사업 위험 경고와 엔비디아 젠슨 황 의회 증언 공방",
-  "query": "huang jensen risks",
+  "topic_ko": "엔비디아 젠슨 황 스캔들과 수출통제 우회 공방",
+  "query": "huang congress faces",
   "trigger": []
  },
  "problems": [
-  "edges[0]:unverified",
-  "memo[0]:unverified",
-  "worry.unlikely[0]:unverified"
+  "worry.moderate[0]:unverified"
  ],
- "content_hash": "872a8e1e25862f56"
+ "content_hash": "6311290d4b28cb30"
 }
