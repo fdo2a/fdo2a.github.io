@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-01 06:53 KST",
-  "report_date": "2026-11-30",
+  "generated": "2026-12-02 06:53 KST",
+  "report_date": "2026-12-01",
   "schema": 2,
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
   "book_state": "ok",
-  "growth_score": 0.093,
+  "growth_score": 0.125,
   "inflation_score": 0.85,
-  "growth_diffusion": 0.556,
+  "growth_diffusion": 0.611,
   "inflation_diffusion": 0.833,
   "axis_summary": {
     "Labor": {
       "label_ko": "고용",
-      "score": 0.402,
+      "score": 0.483,
       "direction": "개선",
       "strength": "미미",
-      "breadth_ko": "일곱 중 넷이 개선, 둘은 보합, 하나는 반대",
-      "support": 4,
-      "improving": 5,
+      "breadth_ko": "일곱 중 다섯이 개선, 하나는 보합, 하나는 반대",
+      "support": 5,
+      "improving": 6,
       "total": 7,
       "leaders": [
         {
@@ -47,7 +47,7 @@
     },
     "Activity": {
       "label_ko": "생산·활동",
-      "score": -0.543,
+      "score": -0.529,
       "direction": "악화",
       "strength": "완만",
       "breadth_ko": "아홉 중 다섯이 악화, 둘은 보합, 둘은 반대",
@@ -147,8 +147,8 @@
     }
   },
   "axis_scores": {
-    "Labor": 0.402,
-    "Activity": -0.543,
+    "Labor": 0.483,
+    "Activity": -0.529,
     "Consumption": 0.42,
     "Inflation": 0.85
   },
@@ -162,24 +162,24 @@
       "fred_id": "JTSJOL",
       "transform": "level",
       "units": "K",
-      "direction": "보합",
+      "direction": "개선",
       "strength": "미미",
       "polarity": 1,
       "window": 3,
-      "momentum_z": -0.217,
-      "signed_z": -0.217,
-      "actual": 7523.0,
-      "previous": 7190.0,
-      "ref_period": "2026-09-01",
+      "momentum_z": 0.347,
+      "signed_z": 0.347,
+      "actual": 7739.0,
+      "previous": 7525.0,
+      "ref_period": "2026-10-01",
       "vs_prev": "개선",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 7434.667,
-        "recent_avg": 7349.333
+        "prior_avg": 7351.333,
+        "recent_avg": 7484.667
       },
-      "trend_cell_ko": "보합 · 3개월 평균 7,435K → 7,349K",
-      "is_new": false
+      "trend_cell_ko": "개선(미미) · 3개월 평균 7,351K → 7,485K",
+      "is_new": true
     },
     {
       "name": "Initial Jobless Claims",
@@ -782,20 +782,20 @@
       "strength": "미미",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 0.281,
-      "signed_z": 0.281,
-      "actual": -1.85,
-      "previous": 1.98,
-      "ref_period": "2026-09-01",
-      "vs_prev": "악화",
+      "momentum_z": 0.408,
+      "signed_z": 0.408,
+      "actual": 1.65,
+      "previous": -1.24,
+      "ref_period": "2026-10-01",
+      "vs_prev": "개선",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": -0.178,
-        "recent_avg": -0.006
+        "prior_avg": 0.243,
+        "recent_avg": 0.489
       },
-      "trend_cell_ko": "개선(미미) · 3개월 평균 -0.18% → -0.01%",
-      "is_new": false
+      "trend_cell_ko": "개선(미미) · 3개월 평균 +0.24% → +0.49%",
+      "is_new": true
     },
     {
       "name": "Factory Orders MoM",
@@ -854,15 +854,326 @@
       "is_new": false
     }
   ],
-  "new_releases": [],
+  "new_releases": [
+    "JOLTS Job Openings",
+    "Construction Spending MoM"
+  ],
   "anatomy_releases": [],
   "introduced": [],
   "introduced_since": {},
-  "headline_releases": [],
+  "headline_releases": [
+    {
+      "key": "construction-spending",
+      "label": "건설지출",
+      "tier": 2,
+      "agency": "Census",
+      "url": "https://www.census.gov/construction/c30/pdf/release.pdf",
+      "role": "scored",
+      "primary": "Construction Spending MoM",
+      "max_abs_z": 0.408,
+      "indicators": [
+        {
+          "name": "Construction Spending MoM",
+          "axis": "Activity",
+          "actual": 1.65,
+          "previous": -1.24,
+          "ref_period": "2026-10-01",
+          "momentum_z": 0.408,
+          "fred_id": "TTLCONS",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [
+        {
+          "label": "민간 건설",
+          "fred_id": "TLPRVCONS",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "민간"
+          ],
+          "actual": 2.1,
+          "cite_values": [
+            2.1
+          ],
+          "cite_forms": [
+            [
+              2.1,
+              ""
+            ]
+          ],
+          "text_value": 2.1,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "주거용(민간)",
+          "fred_id": "PRRESCONS",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "주거용"
+          ],
+          "actual": 3.1,
+          "cite_values": [
+            3.1
+          ],
+          "cite_forms": [
+            [
+              3.1,
+              ""
+            ]
+          ],
+          "text_value": 3.1,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "비주거용(민간)",
+          "fred_id": "PNRESCONS",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "비주거용"
+          ],
+          "actual": 1,
+          "cite_values": [
+            1
+          ],
+          "cite_forms": [
+            [
+              1,
+              ""
+            ]
+          ],
+          "text_value": 1.0,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "공공 건설",
+          "fred_id": "TLPBLCONS",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "공공"
+          ],
+          "actual": 0.4,
+          "cite_values": [
+            0.4
+          ],
+          "cite_forms": [
+            [
+              0.4,
+              ""
+            ]
+          ],
+          "text_value": 0.4,
+          "ref_period": "2026-10-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-01",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "민간 건설",
+            "fred_id": "TLPRVCONS",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 2.0615170412205286,
+            "text_ok": true,
+            "text_value": 2.1
+          },
+          {
+            "label": "주거용(민간)",
+            "fred_id": "PRRESCONS",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 3.099752305891501,
+            "text_ok": true,
+            "text_value": 3.1
+          },
+          {
+            "label": "비주거용(민간)",
+            "fred_id": "PNRESCONS",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 0.9629573574482686,
+            "text_ok": true,
+            "text_value": 1.0
+          },
+          {
+            "label": "공공 건설",
+            "fred_id": "TLPBLCONS",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 0.433488293990858,
+            "text_ok": true,
+            "text_value": 0.4
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    },
+    {
+      "key": "jolts",
+      "label": "JOLTS 구인·이직",
+      "tier": 2,
+      "agency": "BLS",
+      "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+      "role": "scored",
+      "primary": "JOLTS Job Openings",
+      "max_abs_z": 0.347,
+      "indicators": [
+        {
+          "name": "JOLTS Job Openings",
+          "axis": "Labor",
+          "actual": 7739.0,
+          "previous": 7525.0,
+          "ref_period": "2026-10-01",
+          "momentum_z": 0.347,
+          "fred_id": "JTSJOL",
+          "transform": "level",
+          "units": "K"
+        }
+      ],
+      "components": [
+        {
+          "label": "해고",
+          "fred_id": "JTSLDL",
+          "transform": "level",
+          "unit": "건",
+          "aliases": [
+            "해고"
+          ],
+          "actual": 1600000,
+          "cite_values": [
+            1600000,
+            1600,
+            160,
+            1.6
+          ],
+          "cite_forms": [
+            [
+              1600000,
+              ""
+            ],
+            [
+              1600,
+              "천"
+            ],
+            [
+              160,
+              "만"
+            ],
+            [
+              1.6,
+              "백만"
+            ]
+          ],
+          "text_value": 1600000.0,
+          "ref_period": "2026-10-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-01",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "채용",
+            "fred_id": "JTSHIL",
+            "transform": "level",
+            "unit": "건",
+            "round_ok": true,
+            "reason": "not_in_text",
+            "observation": "2026-10-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 5365.0,
+            "text_ok": false
+          },
+          {
+            "label": "자발적 이직",
+            "fred_id": "JTSQUL",
+            "transform": "level",
+            "unit": "건",
+            "round_ok": true,
+            "reason": "not_in_text",
+            "observation": "2026-10-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 3300.0,
+            "text_ok": false
+          },
+          {
+            "label": "해고",
+            "fred_id": "JTSLDL",
+            "transform": "level",
+            "unit": "건",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 1567.0,
+            "text_ok": true,
+            "text_value": 1600000.0
+          },
+          {
+            "label": "이직률",
+            "fred_id": "JTSQUR",
+            "transform": "level",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "not_in_text",
+            "observation": "2026-10-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 2.1,
+            "text_ok": false
+          }
+        ]
+      },
+      "anatomy_status": "partial",
+      "anatomy_reason": "components_short"
+    }
+  ],
   "last_seen": {
     "JOLTS Job Openings": [
-      "2026-09-01",
-      7523.0
+      "2026-10-01",
+      7739.0
     ],
     "Initial Jobless Claims": [
       "2026-11-21",
@@ -949,8 +1260,8 @@
       -105.05
     ],
     "Construction Spending MoM": [
-      "2026-09-01",
-      -1.85
+      "2026-10-01",
+      1.65
     ],
     "Factory Orders MoM": [
       "2026-09-01",
@@ -971,8 +1282,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-11-30",
-    "collected_at": "2026-12-01T06:53:46+09:00",
+    "as_of": "2026-12-01",
+    "collected_at": "2026-12-02T06:54:00+09:00",
     "source": "FRED (macro_metrics)",
     "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -1006,5 +1317,12 @@
       }
     }
   },
-  "anatomy_gaps": []
+  "anatomy_gaps": [
+    {
+      "key": "jolts",
+      "status": "partial",
+      "reason": "components_short",
+      "components": 1
+    }
+  ]
 }

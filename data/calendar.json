@@ -1,43 +1,15 @@
 {
-  "report_date": "2026-11-30",
-  "generated": "2026-12-01 07:01 KST",
+  "report_date": "2026-12-01",
+  "generated": "2026-12-02 07:01 KST",
   "horizon_days": 10,
   "events": [
     {
-      "key": "release-construction-spending-20261201",
-      "kind": "release",
-      "name_ko": "건설지출",
-      "date": "2026-12-01",
-      "time_et": "10:00",
-      "time_kst": "2026-12-02 00:00",
-      "status": "confirmed",
-      "source": "Census 공표 일정(Census·FRED 대조)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "release-jolts-20261201",
-      "kind": "release",
-      "name_ko": "JOLTS 구인·이직",
-      "date": "2026-12-01",
-      "time_et": "10:00",
-      "time_kst": "2026-12-02 00:00",
-      "status": "confirmed",
-      "source": "BLS 공표 일정(FRED)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "auction-20261201-6-Week",
+      "key": "auction-20261202-17-Week",
       "kind": "auction",
-      "name_ko": "6-Week 국채 입찰 900억 달러",
-      "date": "2026-12-01",
+      "name_ko": "17-Week 국채 입찰 750억 달러",
+      "date": "2026-12-02",
       "time_et": "11:30",
-      "time_kst": "2026-12-02 01:30",
+      "time_kst": "2026-12-03 01:30",
       "status": "confirmed",
       "source": "재무부 입찰 공고",
       "assets": [
@@ -74,6 +46,34 @@
       "watch": "추세 확인"
     },
     {
+      "key": "auction-20261203-4-Week",
+      "kind": "auction",
+      "name_ko": "4-Week 국채 입찰 1,000억 달러",
+      "date": "2026-12-03",
+      "time_et": "11:30",
+      "time_kst": "2026-12-04 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
+    },
+    {
+      "key": "auction-20261203-8-Week",
+      "kind": "auction",
+      "name_ko": "8-Week 국채 입찰 950억 달러",
+      "date": "2026-12-03",
+      "time_et": "11:30",
+      "time_kst": "2026-12-04 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
+    },
+    {
       "key": "release-employment-20261204",
       "kind": "release",
       "name_ko": "고용상황(Employment Situation)",
@@ -100,20 +100,6 @@
       "source": "Census·BEA 공표 일정(Census·FRED 대조)",
       "assets": [
         "달러",
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "release-existing-home-sales-20261209",
-      "kind": "release",
-      "name_ko": "기존주택 판매",
-      "date": "2026-12-09",
-      "time_et": "10:00",
-      "time_kst": "2026-12-10 00:00",
-      "status": "confirmed",
-      "source": "NAR 공표 일정(FRED)",
-      "assets": [
         "금리"
       ],
       "watch": "추세 확인"
@@ -166,6 +152,16 @@
     }
   ],
   "recent_auctions": [
+    {
+      "date": "2026-12-01",
+      "term": "6-Week",
+      "type": "Bill",
+      "offering_amt": 90000000000.0,
+      "high_yield": 4.218,
+      "bid_to_cover": 2.79,
+      "indirect_pct": 69.3,
+      "dealer_pct": 25.3
+    },
     {
       "date": "2026-11-30",
       "term": "13-Week",
@@ -265,36 +261,6 @@
       "bid_to_cover": 2.87,
       "indirect_pct": 60.7,
       "dealer_pct": 38.6
-    },
-    {
-      "date": "2026-11-23",
-      "term": "2-Year",
-      "type": "Note",
-      "offering_amt": 69000000000.0,
-      "high_yield": 4.7,
-      "bid_to_cover": 2.65,
-      "indirect_pct": 51.5,
-      "dealer_pct": 10.4
-    },
-    {
-      "date": "2026-11-23",
-      "term": "13-Week",
-      "type": "Bill",
-      "offering_amt": 95000000000.0,
-      "high_yield": 4.283,
-      "bid_to_cover": 2.74,
-      "indirect_pct": 59.9,
-      "dealer_pct": 31.7
-    },
-    {
-      "date": "2026-11-23",
-      "term": "26-Week",
-      "type": "Bill",
-      "offering_amt": 82000000000.0,
-      "high_yield": 4.498,
-      "bid_to_cover": 2.6,
-      "indirect_pct": 50.7,
-      "dealer_pct": 39.2
     }
   ],
   "blackout": {
@@ -304,14 +270,15 @@
   },
   "missing": [],
   "complete": true,
-  "unresolved": [],
+  "unresolved": [
+    "existing-home-sales"
+  ],
   "release_ids": {
     "claims": 180,
     "construction-spending": 229,
     "cpi": 10,
     "durable-goods": 95,
     "employment": 50,
-    "existing-home-sales": 291,
     "factory-orders": 95,
     "gdp": 53,
     "housing-starts": 27,
@@ -325,13 +292,15 @@
     "trade-balance": 51
   },
   "collect": {
-    "status": "ok",
-    "as_of": "2026-11-30",
-    "collected_at": "2026-12-01T07:01:43+09:00",
+    "status": "partial",
+    "as_of": "2026-12-01",
+    "collected_at": "2026-12-02T07:01:51+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
-    "response": "ok",
-    "required_ok": true,
-    "missing": [],
+    "response": "missing: unresolved:existing-home-sales",
+    "required_ok": false,
+    "missing": [
+      "unresolved:existing-home-sales"
+    ],
     "empty": "has_data"
   }
 }

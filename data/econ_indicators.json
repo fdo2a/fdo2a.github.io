@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01 06:53 KST",
+  "generated": "2026-12-02 06:53 KST",
   "source": "FRED via collect_market_data.py",
   "note": "Actual/Previous/ref_period are authoritative FRED values. Forecast/consensus and release dates are NOT here — the agent adds those from web only for recently-released indicators. Indicators absent from this list (ISM, S&P Global PMI, ADP, CB Confidence, NY Fed inflation exp) are web-sourced. role=anatomy rows (Philly Fed) are dissected but never scored.",
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
@@ -10,9 +10,9 @@
       "fred_id": "JTSJOL",
       "transform": "level",
       "units": "K",
-      "actual": 7523.0,
-      "previous": 7190.0,
-      "ref_period": "2026-09-01",
+      "actual": 7739.0,
+      "previous": 7525.0,
+      "ref_period": "2026-10-01",
       "vs_prev": "개선"
     },
     {
@@ -252,10 +252,10 @@
       "fred_id": "TTLCONS",
       "transform": "mom_pct",
       "units": "%",
-      "actual": -1.85,
-      "previous": 1.98,
-      "ref_period": "2026-09-01",
-      "vs_prev": "악화"
+      "actual": 1.65,
+      "previous": -1.24,
+      "ref_period": "2026-10-01",
+      "vs_prev": "개선"
     },
     {
       "axis": "Activity",
@@ -283,8 +283,8 @@
   ],
   "collect": {
     "status": "partial",
-    "as_of": "2026-11-30",
-    "collected_at": "2026-12-01T06:53:25+09:00",
+    "as_of": "2026-12-01",
+    "collected_at": "2026-12-02T06:53:34+09:00",
     "source": "FRED",
     "response": "missing: no_value:CPI YoY, no_value:Core CPI YoY",
     "required_ok": false,
