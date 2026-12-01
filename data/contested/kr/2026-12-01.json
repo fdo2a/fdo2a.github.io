@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-01T11:04:17+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-01T11:20:50+00:00",
  "cutoff_at": "2026-12-01T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 601,
+  "harvest": 589,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
    "dailian": "ok",
@@ -44,19 +44,19 @@
    "fnnews": "ok"
   },
   "notes": [
-   "discover:601"
+   "discover:589"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 20066,
-   "out": 7154
+   "in": 20049,
+   "out": 4631
   }
  },
  "event": {
   "topic_ko": "하나증권 2027년 코스피 전망(상단 8500) 보도 비교",
-  "query": "코스피 내년 상단",
+  "query": "내년 코스피 상단",
   "trigger": []
  },
- "content_hash": "33d0800bb8b99dea"
+ "content_hash": "976519aef40e3f18"
 }
