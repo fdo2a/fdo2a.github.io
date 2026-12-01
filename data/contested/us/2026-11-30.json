@@ -5,10 +5,10 @@
  "report_date": "2026-11-30",
  "status": "none",
  "reason": "analysis_unverified",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-01T09:53:55+00:00",
- "cutoff_at": "2026-12-01T09:53:55+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-01T10:14:33+00:00",
+ "cutoff_at": "2026-12-01T10:14:33+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,60 +21,83 @@
   "sha256": "11e6a8712d1b5d3294d6784476f912aeaee59c792657a003f2f6216f3203c254"
  },
  "counts": {
-  "harvest": 180,
+  "harvest": 182,
   "candidates": 1,
   "articles": [
-   6
+   5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 91501,
-   "out": 21714
+   "in": 47571,
+   "out": 13447
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "short",
-   "bbc.co.uk": "ok",
-   "finance.yahoo.com": "ok",
-   "abc.net.au": "ok"
+   "aljazeera.com": "ok",
+   "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "ok",
+  "gdelt": "throttled",
   "grounded": {
    "claims": "6/6",
    "pairs": "3/3",
-   "obs": "8/8"
+   "obs": "9/9"
   },
   "verified": {
-   "pairs": 3,
-   "claims": 6,
-   "obs": 8,
+   "pairs": 2,
+   "claims": 4,
+   "obs": 9,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
-    "edges[0]",
-    "edges[1]"
+    "edges[1]",
+    "edges[2]",
+    "memo[1]",
+    "memo[2]",
+    "structure",
+    "worry.moderate[0]",
+    "worry.most[0]",
+    "worry.unlikely[0]"
    ],
-   "outcome": "partial",
+   "outcome": "skipped_ratio",
    "remaining": [
-    "worry.moderate[0]:unverified"
+    "structure:unverified",
+    "structure:dangling",
+    "edges[1]:unverified",
+    "edges[2]:dangling",
+    "memo[1]:dangling",
+    "memo[2]:unverified",
+    "worry.most[0]:unverified",
+    "worry.most[0]:dangling",
+    "worry.moderate[0]:unverified",
+    "worry.unlikely[0]:dangling"
    ]
   }
  },
  "event": {
-  "topic_ko": "엔비디아 젠슨 황 스캔들과 수출통제 우회 공방",
+  "topic_ko": "엔비디아 젠슨 황 스캔들의 국가안보 쟁점과 의회 청문 형식 공방",
   "query": "huang congress faces",
   "trigger": []
  },
  "problems": [
-  "worry.moderate[0]:unverified"
+  "structure:unverified",
+  "structure:dangling",
+  "edges[1]:unverified",
+  "edges[2]:dangling",
+  "memo[1]:dangling",
+  "memo[2]:unverified",
+  "worry.most[0]:unverified",
+  "worry.most[0]:dangling",
+  "worry.moderate[0]:unverified",
+  "worry.unlikely[0]:dangling"
  ],
- "content_hash": "6311290d4b28cb30"
+ "content_hash": "432acad06e5dd5bb"
 }
