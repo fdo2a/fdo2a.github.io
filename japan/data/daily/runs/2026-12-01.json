@@ -1,0 +1,36 @@
+{
+ "run_id": "jpd-2026-12-01-1796117824-14470",
+ "session": "2026-12-01",
+ "input_commit": "67faf416333d0abf5836315ec09d1b8d3b20658b",
+ "html_sha256": "0176c6e8b00501aa0436b370c23ad389eb17c63507e1eeb12966562c5ea7feb6",
+ "snapshot_sha256": "d7f8ac2970d14df06ce6dff48ac3c171033e39d3e900f13eb8d8047eeaefe03b",
+ "news_sha256": "9c22be2eade658ff1ae49210af0a1da51580397d8d356bb3dcfcbcaead3c5d4c",
+ "telegram_sha256": "3a7932d217788a65049f41e4a57350dc2ce5ca9da4c7c79159cb3a56e1831eba",
+ "title": "일본 증시 마감 — 대형 반도체주가 쉬는 사이 소프트뱅크그룹·은행·전력주가 받쳐 닛케이 연속 상승",
+ "summary": "닛케이는 반도체 장비주가 밀린 가운데 소프트뱅크그룹·은행·전력주 덕에 올랐고, 단기 금리와 엔 약세는 12월 인상 경계를 가리켰다.",
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "finished_at": "2026-12-01T09:39:16.891788+00:00",
+ "published_at": "2026-12-01T09:39:22.159788+00:00"
+}
