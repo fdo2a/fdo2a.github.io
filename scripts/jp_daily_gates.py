@@ -38,8 +38,9 @@ class GateError(Exception):
 
 
 def inputs(session):
+    # 넷째 = 기여 묶음 종목 근거(2026-12-02) — 없는 날이 보통이다(없음도 None 해시로 고정된다)
     return [f'japan/data/daily/candidate/{session}.json', f'japan/data/news/daily/{session}.json',
-            f'japan/data/telegram/{session}.json']
+            f'japan/data/telegram/{session}.json', f'japan/data/news/daily/stocks/{session}.json']
 
 
 def html_path(run_dir, session):
@@ -271,7 +272,8 @@ def run_gates(run_dir, session, commands=None):
     _write_atomic(out, {
         'run_id': run_id, 'session': session, 'input_commit': rec.get('input_commit'),
         'html_sha256': sha256(page), 'snapshot_sha256': pinned[rel[0]], 'news_sha256': pinned[rel[1]],
-        'telegram_sha256': adopted_telegram(run_dir, session), 'title': title, 'summary': summary,
+        'telegram_sha256': adopted_telegram(run_dir, session), 'stock_news_sha256': pinned[rel[3]],
+        'title': title, 'summary': summary,
         'gates': results, 'verdict': 'pass',
         'finished_at': datetime.datetime.now(datetime.timezone.utc).isoformat()})
     log.append(f'다섯 게이트 통과 — {out}')

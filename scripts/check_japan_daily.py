@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from build_japan_daily import BojInputError, boj_state, load_telegram, news_path, snapshot_path  # noqa: E402
+from build_japan_daily import BojInputError, boj_state, load_telegram, news_path, snapshot_path, stock_news_path  # noqa: E402
 from japan import daily_gate  # noqa: E402
 
 
@@ -35,6 +35,8 @@ def main(argv=None):
         snap = json.load(fh)
     np = news_path(args.root, args.session)
     news = json.loads(np.read_text(encoding='utf-8')) if np.exists() else None
+    sp = stock_news_path(args.root, args.session)
+    stocks = json.loads(sp.read_text(encoding='utf-8')) if sp.exists() else None
     tg, why = load_telegram(args.root, args.session)
     if why:
         print(f'경고: 견해·의견 파일을 없는 것으로 본다 — {why}')
@@ -44,7 +46,7 @@ def main(argv=None):
     except BojInputError as e:
         boj, boj_err = None, f'일본은행 절을 판정할 수 없다 — {e}'
     v = daily_gate.check(html, snap, args.session, filename=os.path.basename(path), news=news, tg=tg, pairs=pairs,
-                         boj=boj)
+                         boj=boj, stocks=stocks)
     if boj_err:
         v = [boj_err] + v
     if v:

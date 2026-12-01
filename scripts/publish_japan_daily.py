@@ -59,7 +59,7 @@ def paths(session):
     return {'post': f'japan/daily/{session}.html', 'snapshot': f'japan/data/daily/{session}.json',
             'runs': f'japan/data/daily/runs/{session}.json', 'pin': f'japan/data/telegram/published/{session}.json',
             'candidate': f'japan/data/daily/candidate/{session}.json', 'news': f'japan/data/news/daily/{session}.json',
-            'telegram': f'japan/data/telegram/{session}.json'}
+            'telegram': f'japan/data/telegram/{session}.json', 'stocks': f'japan/data/news/daily/stocks/{session}.json'}
 
 
 def sha256(b):
@@ -156,6 +156,7 @@ def verified_inputs(run_dir, g, s):
     cand = _read(os.path.join(root, p['candidate']))
     news = _read(os.path.join(root, p['news']))
     tg = _read(os.path.join(root, p['telegram']))
+    stocks = _read(os.path.join(root, p['stocks']))
     bad = []
     if html is None or sha256(html) != g.get('html_sha256'):
         bad.append('조립본')
@@ -163,6 +164,9 @@ def verified_inputs(run_dir, g, s):
         bad.append('수집 후보 사본')
     if (sha256(news) if news is not None else None) != g.get('news_sha256'):
         bad.append('뉴스 사본')
+    # 종목 근거(2026-12-02, codex 설계 1회차 #6) — 없으면 None ↔ 기록 null. 옛 기록(키 없음)도 null 로 읽는다
+    if (sha256(stocks) if stocks is not None else None) != g.get('stock_news_sha256'):
+        bad.append('종목 근거 사본')
     want_tg = g.get('telegram_sha256')
     if want_tg is not None and (tg is None or sha256(tg) != want_tg):
         bad.append('견해 사본')
@@ -299,7 +303,7 @@ def verify_head(root, run_dir, remote='origin'):
         bad.append('커밋 경로가 manifest 와 다르다: ' + ', '.join(sorted(set(files) ^ set(_manifest(run_dir)))))
     want = {p['post']: pub.get('html_sha256'), p['snapshot']: pub.get('published_snapshot_sha256'),
             p['runs']: pub.get('runs_sha256'), p['pin']: pub.get('telegram_pin_sha256'),
-            p['news']: g.get('news_sha256')}
+            p['news']: g.get('news_sha256'), p['stocks']: g.get('stock_news_sha256')}
     blobs = {}
     for rel, h in want.items():
         b = blobs[rel] = _head_blob(root, rel)

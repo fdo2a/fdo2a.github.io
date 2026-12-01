@@ -74,6 +74,21 @@ jobs:
           S: ${{ steps.when.outputs.session }}
           P: ${{ steps.when.outputs.prev }}
         run: python scripts/collect_japan_daily.py --session "$S" --prev "$P" --scheduled-at "${{ github.event_name }}"
+      - name: Fetch stock evidence
+        # 닛케이 기여 묶음 종목의 「왜」 근거(2026-12-02) — 비차단. 경제 뉴스와 같은 야후 파이낸스(일본) 서버라
+        # 반드시 경제 뉴스 단계 **뒤**에 둔다(종목마다 빠르게 요청하면 막힌다 — 12/02 실측 81번째). 기여도 날이 아니면
+        # 아무것도 받지 않는다. 파일이 없으면 그날 근거 없음 — 작성자는 「확인된 재료는 없다」 로 쓴다.
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
+          S: ${{ steps.when.outputs.session }}
+          P: ${{ steps.when.outputs.prev }}
+        run: python scripts/fetch_japan_stock_news.py --session "$S" --prev "$P" --datadir japan/data --bodydir _workspace/japan_stock_news
       - name: Fetch Telegram notes
         # 일본 일간 「증권사 견해·시장 의견」(2026-11-15) — 비차단. 실패하거나 6분을 넘겨도 코어 수집분은 아래에서
         # 그대로 커밋된다. 파일은 끝에 한 번만 쓰이고 `usable: true` 가 아니면 없는 것으로 친다.

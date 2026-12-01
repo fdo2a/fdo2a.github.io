@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import weekly_sources as WS  # noqa: E402
 from japan import daily_b as BD  # noqa: E402
 from japan import daily_calendar as CAL  # noqa: E402
+from japan import daily_contrib as CB  # noqa: E402
 from japan import daily_facts as JF  # noqa: E402
 from japan import daily_index as IX  # noqa: E402
 from japan import daily_macro as MAC  # noqa: E402
@@ -41,6 +42,11 @@ from japan import daily_rates as RT  # noqa: E402
 DAILY_DIR = os.path.join('japan', 'data', 'daily')
 HISTORY = os.path.join('japan', 'data', 'history', 'jp_daily.jsonl')
 NIKKEI_CSV = 'https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv'
+NIKKEI_WEIGHTS = 'https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_stock_average_weight_jp.csv'
+SPARK = 'https://query1.finance.yahoo.com/v7/finance/spark'
+SPARK_BATCH = 20
+JPX_LISTING = 'https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsx'
+SECTOR17_PATH = os.path.join('japan', 'data', 'daily', 'jpx_sector17.json')
 BOJ_API = 'https://www.stat-search.boj.or.jp/api/v1'
 NAVER_PRICES = 'https://m.stock.naver.com/front-api/marketIndex/prices'
 JST = timezone(timedelta(hours=9))
@@ -314,6 +320,49 @@ def _add_b(snap, root, session):
     snap['facts']['b_diag'] = diag
 
 
+def _sectors17(fetch, codes, root, status):
+    """종목 → TOPIX-17 번호. 커밋된 표에 없는 코드가 있으면(구성 종목 교체) JPX 목록을 다시 받아 표를 바꾼다."""
+    path = os.path.join(root, SECTOR17_PATH)
+    try:
+        with open(path, encoding='utf-8') as fh:
+            book = json.load(fh)
+    except (OSError, ValueError):
+        book = {'codes': {}}
+    if all(c in book.get('codes', {}) for c in codes):
+        return book['codes']
+    try:
+        got = CB.parse_jpx_listing(fetch.jpx_listing())
+    except Exception as e:
+        status['contrib_sectors'] = _why(e)
+        return book.get('codes', {})
+    book = {'as_of': got['as_of'], 'source': JPX_LISTING, 'codes': dict(sorted(got['codes'].items()))}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(book, fh, ensure_ascii=False, separators=(',', ':'))
+    status['contrib_sectors'] = f'JPX 목록 {got["as_of"]} 로 업종표를 새로 받았다'
+    return book['codes']
+
+
+def _contrib(fetch, session, prev, nikkei, status, root):
+    """닛케이 기여도(`japan/daily_contrib.py`). 실패는 `contrib.ok=False` 와 사유 — 발행은 막지 않는다."""
+    try:
+        weights = CB.parse_weights(fetch.nikkei_weights())
+    except Exception as e:
+        status['contrib'] = f'비중 CSV — {_why(e)}'
+        return CB.fail(f'비중 CSV 를 받지 못했다 — {_why(e)}')
+    codes = [r['code'] for r in weights['rows']]
+    try:
+        prices = CB.parse_spark(fetch.spark(codes), session, prev)
+    except Exception as e:
+        status['contrib'] = f'종가 묶음 — {_why(e)}'
+        return CB.fail(f'종가 묶음을 받지 못했다 — {_why(e)}', weights_date=weights['date'])
+    c = CB.build(session, prev, weights, prices, nikkei, _sectors17(fetch, codes, root, status))
+    status['contrib'] = 'ok' if c['ok'] else c['why']
+    if c.get('names_missing'):
+        status['contrib_names'] = '한국어 이름 없음: ' + ', '.join(c['names_missing'])
+    return c
+
+
 def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=None, holidays=None):
     if os.path.exists(os.path.join(root, DAILY_DIR, f'{session}.json')):
         raise AlreadyPublished(f'{session} 은 이미 발행됐다 — 수집 후보를 덮지 않는다')
@@ -324,6 +373,7 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
     prev_snap = _prev_snapshot(root, prev)
 
     nikkei = _nikkei(fetch, session, prev, status)
+    contrib = _contrib(fetch, session, prev, nikkei, status, root)
     index = _index(fetch, session, prev, status)
     rows, stocks = [], []
     for code, name, sector in MOV.UNIVERSE:
@@ -346,7 +396,10 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
         'scheduled_at': scheduled_at, 'ran_at': now.astimezone(timezone.utc).isoformat(),
         'complete': bool(nikkei['ok']), 'fetch_status': status,
         # TOPIX·업종·스프레드는 facts 에만 — ETF(1306·1617~1633) 수집은 없앴다(v2)
-        'indices': {'nikkei': nikkei}, 'stocks': stocks, 'movers': MOV.build(session, rows),
+        # 기여도 날(`contrib.ok`)은 움직인 종목이 닛케이 225 기여 묶음이다 — 아니면 지금처럼 43종목 표본
+        'indices': {'nikkei': nikkei}, 'stocks': stocks,
+        'movers': CB.movers(session, contrib) if CB.is_on({'contrib': contrib}) else MOV.build(session, rows),
+        'contrib': contrib,
         'jgb': jgb, 'jgb_recollect': recollect, 'call_rate': call, 'fx': _fx(fetch, session, prev, status),
         'macro': macro, 'macro_periods': periods,
         'calendar': {'version': CAL.version(cal), 'today': today,
@@ -393,6 +446,26 @@ class Live:
 
     def nikkei_csv(self):
         return WS.http_get(NIKKEI_CSV, self.ctx)
+
+    def nikkei_weights(self):
+        return WS.http_get(NIKKEI_WEIGHTS, self.ctx)
+
+    def spark(self, codes):
+        """해외판 야후 spark — 20종목씩 묶어 225 종목을 12번에(일본 야후는 종목마다 요청하면 81번째에 막혔다)."""
+        import time
+        from curl_cffi import requests as cr
+        s = cr.Session(impersonate='chrome')
+        out = []
+        for i in range(0, len(codes), SPARK_BATCH):
+            syms = ','.join(f'{c}.T' for c in codes[i:i + SPARK_BATCH])
+            r = s.get(f'{SPARK}?symbols={syms}&range=5d&interval=1d', timeout=30)
+            r.raise_for_status()
+            out.append(r.json())
+            time.sleep(1)
+        return out
+
+    def jpx_listing(self):
+        return WS.http_get(JPX_LISTING, self.ctx, timeout=60)
 
     def quote(self, ticker):
         import yfinance as yf

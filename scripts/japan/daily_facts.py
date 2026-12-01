@@ -16,13 +16,15 @@ Pure — 네트워크 없음. 설계: design-drafts/jp-daily-v2/jp_daily_v2_desi
 import html as _html
 
 from japan import daily_b as B
+from japan import daily_contrib as CB
 from japan import daily_index as IX
 from japan import daily_rates as RT
 
 SCHEMA = 2
 GEN_KINDS = ('topix', 'sectors', 'curve')
-GEN_SECTION = {'topix': 'equity', 'sectors': 'equity', 'curve': 'bonds', 'usual': 'equity'}
+GEN_SECTION = {'topix': 'equity', 'sectors': 'equity', 'curve': 'bonds', 'usual': 'equity', 'contrib': 'equity'}
 B_KINDS = ('usual',)        # B 가 있는 스냅샷(`daily_b.has_b`)에서만 — 옛 글은 세 종류 그대로(바이트 동일)
+C_KINDS = ('contrib',)      # 기여도 날(`daily_contrib.is_on`)에서만
 MINUS = '−'
 
 # 문구 틀 — 바꾸면 게이트의 바이트 대조도 같이 바뀐다(같은 함수를 부른다).
@@ -46,6 +48,10 @@ TPL = {
     'usual_both': 'TOPIX 하루 등락폭은 직전 20거래일 평균의 약 {t}배다. 닛케이 225는 약 {n}배다.',
     'usual_topix': 'TOPIX 하루 등락폭은 직전 20거래일 평균의 약 {t}배다.',
     'usual_nikkei': '닛케이 225 하루 등락폭은 직전 20거래일 평균의 약 {n}배다.',
+    'contrib_move': ('닛케이 225 {move} {chg}엔 가운데 업종으로는 {sec} {sec_v}엔, 종목으로는 {top} {top_v}엔이 '
+                     '가장 컸다.'),
+    'contrib_against': ' 가장 크게 {against} 종목은 {name}({v}엔)이다.',
+    'contrib_flat': '닛케이 225는 전 거래일과 같았다.',
 }
 UNDER_PCT, UNDER_BP = '0.01% 미만', '0.1bp 미만'
 
@@ -309,12 +315,41 @@ def gen_usual(d):
     return ''
 
 
-GENERATORS = {'topix': gen_topix, 'sectors': gen_sectors, 'curve': gen_curve, 'usual': gen_usual}
+def _yen_text(v):
+    return f'{"+" if v > 0 else MINUS if v < 0 else ""}{abs(v):,.1f}'
+
+
+def gen_contrib(d):
+    """닛케이를 움직인 업종·종목 한 문장 — 등락 방향 쪽 1위 업종·1위 종목, 반대쪽 1위 종목."""
+    c = d['contrib']
+    chg = c['index_change']
+    if chg == 0:
+        return TPL['contrib_flat']
+    up = chg > 0
+    side = (lambda x: x > 0) if up else (lambda x: x < 0)
+    secs = [b for b in c['sectors'] if side(b['contrib'])]
+    stocks = [s for s in c['stocks'] if side(s['contrib'])]
+    if not up:
+        secs, stocks = secs[::-1], stocks[::-1]
+    sec, top = secs[0], stocks[0]
+    text = TPL['contrib_move'].format(move='상승' if up else '하락', chg=f'{abs(chg):,.2f}',
+                                      sec=CB.sector_name(sec['sector17']), sec_v=_yen_text(sec['contrib']),
+                                      top=CB.display_name(top), top_v=_yen_text(top['contrib']))
+    other = [s for s in c['stocks'] if (s['contrib'] < 0 if up else s['contrib'] > 0)]
+    if other:
+        o = other[-1] if up else other[0]
+        text += TPL['contrib_against'].format(against='끌어내린' if up else '떠받친', name=CB.display_name(o),
+                                              v=_yen_text(o['contrib']))
+    return text
+
+
+GENERATORS = {'topix': gen_topix, 'sectors': gen_sectors, 'curve': gen_curve, 'usual': gen_usual,
+              'contrib': gen_contrib}
 
 
 def kinds(d):
-    """이 스냅샷의 생성 문장 종류 — B 가 있을 때만 `usual` 이 붙는다."""
-    return GEN_KINDS + (B_KINDS if B.has_b(d) else ())
+    """이 스냅샷의 생성 문장 종류 — B 가 있을 때만 `usual`, 기여도 날만 `contrib` 이 붙는다."""
+    return GEN_KINDS + (B_KINDS if B.has_b(d) else ()) + (C_KINDS if CB.is_on(d) else ())
 
 
 def generated(d):

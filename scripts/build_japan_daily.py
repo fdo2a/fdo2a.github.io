@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT))
 from japan import daily_b as B  # noqa: E402
+from japan import daily_contrib as CB  # noqa: E402
 from japan import daily_render as R  # noqa: E402
 from us.news_expand import expand  # noqa: E402
 
@@ -31,6 +32,11 @@ def snapshot_path(root, session):
 
 def news_path(root, session):
     return Path(root) / 'japan' / 'data' / 'news' / 'daily' / f'{session}.json'
+
+
+def stock_news_path(root, session):
+    """기여 묶음 종목의 근거 기사(2026-12-02) — 수집 잡이 한 번 쓰고 다시 쓰지 않는다. 없으면 근거 없음."""
+    return Path(root) / 'japan' / 'data' / 'news' / 'daily' / 'stocks' / f'{session}.json'
 
 
 def telegram_path(root, session):
@@ -189,6 +195,15 @@ def cmd_diag(args):
         print(f'생성 문장 — TOPIX {b.get("topix")} · 업종 {b.get("sectors")} · '
               f'스프레드 2~10년 {curve.get("s2s10")} / 10~30년 {curve.get("s10s30")} '
               '(본문에는 <!--G:topix-->·<!--G:sectors-->·<!--G:curve--> 자리만 둔다)')
+        if CB.is_on(d):
+            c = d['contrib']
+            sp = stock_news_path(args.root, args.session)
+            ev = _load(sp).get('items') or [] if sp.exists() else []
+            print(f'닛케이 기여도 — 합계 {c["sum"]:,.2f}엔 = 공식 {c["index_change"]:,.2f}엔(비중 {c["weights_date"]}). '
+                  '주식 절 바로 아래에 <!--G:contrib--> 와 <!--T:contrib--> 자리를 더 둔다. 움직인 종목은 닛케이 225 '
+                  f'기여 묶음 — 종목 근거 {len(ev)}건' + (f'({sp})' if ev else '(없음 — 「확인된 재료는 없다」)'))
+        elif d.get('contrib'):
+            print(f'닛케이 기여도 없음 — {d["contrib"].get("why")} — 움직인 종목은 지금까지처럼 43종목 표본')
         if B.has_b(d):
             print(B.status_line(d) + ' — 주식 절 바로 아래에 <!--G:usual--> 자리를 하나 더 둔다(평소 대비 문장). '
                   '%·bp 수는 data-ref 로 묶거나 종목·닛케이의 그날 등락률 그대로만 쓴다 — 기간 변화·배수·어림수는 '
@@ -230,7 +245,7 @@ def cmd_assemble(args):
     except BojInputError as e:
         boj, errs = False, [f'일본은행: {e}']
     errs += R.validate_body(body, R.order(d['calendar'].get('event_day'), boj=boj), schema=d.get('schema'),
-                            b=B.has_b(d))
+                            b=B.has_b(d), c=CB.is_on(d))
     for k in ('title', 'summary'):
         if not str(meta.get(k, '')).strip():
             errs.append(f'meta.json 에 {k} 가 없다')

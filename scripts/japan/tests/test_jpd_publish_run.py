@@ -969,3 +969,33 @@ def test_run_dir_on_another_device_writes_nothing(tmp_path, monkeypatch):
 
 
 PUB_OUTPUTS = {POST, SNAPF, RUNS, PIN, 'japan/data/history/jp_daily.jsonl', 'japan/daily.json', 'sitemap.xml'}
+
+
+# ── 기여 묶음 종목 근거(2026-12-02, codex 설계 1회차 #6) — 고정·기록·발행 대조·HEAD 검증 ──────────────
+STK = f'japan/data/news/daily/stocks/{S}.json'
+STK_BODY = '{"session": "%s", "items": [{"guid": "sb1", "code": "9984", "summary_ko": "요약"}]}\n' % S
+
+
+def test_stock_evidence_hash_recorded_or_null(tmp_path):
+    _, _, clone = G.setup(tmp_path, files={CAND: cand(), NEWS: '{"items": []}\n', STK: STK_BODY})
+    d, ok = gated(clone)
+    assert ok and json.loads((d / 'gates.json').read_text())['stock_news_sha256'] == sha(STK_BODY.encode())
+    _, _, clone2 = G.setup(tmp_path / 'b', files={CAND: cand(), NEWS: '{"items": []}\n'})
+    d2, ok2 = gated(clone2)
+    assert ok2 and json.loads((d2 / 'gates.json').read_text())['stock_news_sha256'] is None
+
+
+def test_stock_evidence_changed_after_gates_refuses_publish(tmp_path):
+    _, _, clone = G.setup(tmp_path, files={CAND: cand(), NEWS: '{"items": []}\n', STK: STK_BODY})
+    d, ok = gated(clone)
+    assert ok
+    (d / 'root' / STK).write_text(STK_BODY.replace('요약', '바뀐 요약'), encoding='utf-8')
+    assert publish(clone, d) != 0
+    _assert_nothing_written(clone)
+
+
+def test_stock_evidence_day_verify_head_passes(tmp_path):
+    _, _, clone = G.setup(tmp_path, files={CAND: cand(), NEWS: '{"items": []}\n', STK: STK_BODY})
+    d, _ = gated(clone)
+    committed(clone, d)
+    assert verify_head(clone, d) == 0

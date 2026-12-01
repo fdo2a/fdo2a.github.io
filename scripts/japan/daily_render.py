@@ -10,6 +10,7 @@ from datetime import date
 
 from japan import daily_b as B
 from japan import daily_calendar as CAL
+from japan import daily_contrib as CB
 from japan import daily_facts as FX
 from japan import daily_rates as RT
 from scripts.common import post_shell as S
@@ -172,8 +173,11 @@ def _t_next(d):
 
 def render_tables(d):
     if FX.is_v2(d):
-        return {'indices': _t_indices_v2(d), 'sectors': _t_sectors_v2(d), 'jgb': _t_jgb_v2(d), 'fx': _t_fx(d),
-                'macro': _t_macro_v2(d), 'next': _t_next_v2(d)}
+        out = {'indices': _t_indices_v2(d), 'sectors': _t_sectors_v2(d), 'jgb': _t_jgb_v2(d), 'fx': _t_fx(d),
+               'macro': _t_macro_v2(d), 'next': _t_next_v2(d)}
+        if CB.is_on(d):                     # 기여도 날만 — 그 밖의 날 조립본은 바이트 그대로
+            out['contrib'] = _t_contrib(d)
+        return out
     return {'indices': _t_indices(d), 'sectors': _t_sectors(d), 'jgb': _t_jgb(d), 'fx': _t_fx(d),
             'macro': _t_macro(d), 'next': _t_next(d)}
 
@@ -263,6 +267,33 @@ def _t_jgb_v2(d):
     return _table(head, rows, cap)
 
 
+# ── 닛케이를 움직인 업종·종목(2026-12-02) — `daily_contrib.is_on` 인 스냅샷에서만 ──────────────────────
+def _yen(v):
+    return _cd(abs(v), 1 if v > 0 else -1 if v < 0 else 0, '엔', 1)
+
+
+def contrib_caption(c):
+    return (f'닛케이 기여 = 직전 세션 닛케이 지수 × 그 종목의 공식 비중(일본경제신문사, {day_ko(c["weights_date"])} 종가 기준) '
+            f'× 그날 등락률. 종가는 도쿄 15:30 마감가, 업종은 TOPIX-17 분류(일본거래소그룹). '
+            f'기여 합계 {c["sum"]:,.2f}엔 · 공식 등락 {c["index_change"]:,.2f}엔.')
+
+
+def _t_contrib(d):
+    c = d['contrib']
+    secs = c['sectors']
+    up = [b for b in secs if b['contrib'] > 0][:CB.TABLE_SECTORS]
+    down = [b for b in reversed(secs) if b['contrib'] < 0][:CB.TABLE_SECTORS]
+    srows = [[_e(CB.sector_name(b['sector17'])), str(b['n']), _yen(b['contrib'])] for b in up + down]
+    st = c['stocks']
+    top = [s for s in st if s['contrib'] > 0][:CB.TABLE_STOCKS]
+    bot = [s for s in reversed(st) if s['contrib'] < 0][:CB.TABLE_STOCKS]
+    rows = [[_e(CB.display_name(s)), _e(CB.sector_name(s['sector17'])),
+             _cd(abs(s['chg_pct']), 1 if s['chg_pct'] > 0 else -1 if s['chg_pct'] < 0 else 0, '%', 2), _yen(s['contrib'])]
+            for s in top + bot]
+    return (_table(['업종', '종목 수', '닛케이 기여'], srows, '업종별 합계 — 오른 쪽 상위 3개와 내린 쪽 상위 3개.')
+            + _table(['종목', '업종', '등락률', '닛케이 기여'], rows, contrib_caption(c)))
+
+
 # ── B(평소와의 차이) 열 — `daily_b.has_b` 인 스냅샷에서만. 값은 수집기가 `facts` 에 고정한 것만 읽는다 ──────
 B_IDX_CAPTION = (' 거래일 열은 휴장일을 뺀 N거래일 전 종가 대비 등락률, 평소 대비는 그날 등락폭을 직전 20거래일 '
                  '평균 등락폭으로 나눈 배수. 계산할 종가가 없는 칸은 「—」.')
@@ -329,6 +360,8 @@ def _t_next_v2(d):
 # ── 구조(2판) — 생성 요소를 넣는 자리를 조립기가 통제한다(11·12회차) ─────────────────────────
 GEN_PLACEHOLDERS = {'equity': ('topix', 'sectors'), 'bonds': ('curve',)}
 B_GEN_PLACEHOLDERS = {'equity': ('usual',)}      # B 가 있는 스냅샷만(`daily_b.has_b`) — 옛 글의 요구는 그대로
+C_PLACEHOLDERS = {'equity': ('contrib',)}        # 기여도 날만(`daily_contrib.is_on`) — 코드 표 자리
+C_GEN_PLACEHOLDERS = {'equity': ('contrib',)}    # 기여도 날만 — 생성 문장 자리
 _TOKEN = re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][\w-]*)((?:"[^"]*"|\'[^\']*\'|[^>"\'])*)>', re.S)
 _RAW = re.compile(r'(?is)<(script|style)\b')
 
@@ -379,7 +412,7 @@ def open_tokens(html):
     return {start: (stack[-1][1] if stack else None) for kind, _, start, _, stack in walk(html) if kind == 'open'}
 
 
-def validate_v2(body, b=False):
+def validate_v2(body, b=False, c=False):
     """2판 본문의 구조 — 자리표시자는 그 절 <section> 의 바로 아래 자식, 맨 바깥은 <section> 만,
     숨기는 속성·style·script·data-gen 금지(11회차 (b)2·12회차). 오류 목록."""
     errs = []
@@ -404,11 +437,11 @@ def validate_v2(body, b=False):
             errs.append(f'본문의 맨 바깥에 <{name}> 가 있다 — 머리 카드와 절 <section> 만 나열한다')
     wanted = {}
     for sec, names in GEN_PLACEHOLDERS.items():
-        for n in names + (B_GEN_PLACEHOLDERS.get(sec, ()) if b else ()):
+        for n in names + (B_GEN_PLACEHOLDERS.get(sec, ()) if b else ()) + (C_GEN_PLACEHOLDERS.get(sec, ()) if c else ()):
             wanted[f'<!--G:{n}-->'] = sec
     for tag in sorted(set(re.findall(r'<!--G:[^>]*?-->', body)) - set(wanted)):
         errs.append(f'{tag} 는 오늘 쓸 수 없는 생성 문장 자리다 — 진단의 「생성 문장」 줄에 나온 것만 둔다')
-    for sec, names in PLACEHOLDERS.items():
+    for sec, names in table_placeholders(c).items():
         for n in names:
             wanted[f'<!--T:{n}-->'] = sec
     comments = [(body[a:b], stack) for kind, _, a, b, stack in walk(body) if kind == 'comment']
@@ -428,11 +461,21 @@ def validate_v2(body, b=False):
     return list(dict.fromkeys(errs))
 
 
+def table_placeholders(c=False):
+    """그날 본문에 둘 코드 표 자리 — 기여도 날이면 주식 절에 `contrib` 이 더해진다."""
+    if not c:
+        return PLACEHOLDERS
+    out = dict(PLACEHOLDERS)
+    for sec, names in C_PLACEHOLDERS.items():
+        out[sec] = out.get(sec, ()) + names
+    return out
+
+
 def _plain_text(fragment):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', fragment)).strip()
 
 
-def validate_body(body, want, schema=None, b=False):
+def validate_body(body, want, schema=None, b=False, c=False):
     errs = []
     low = body.lower()
     for tag in ('<!doctype', '<html', '<head', '<body'):
@@ -459,7 +502,7 @@ def validate_body(body, want, schema=None, b=False):
             errs.append('data-section="views" 절에 data-tg-section 표식이 없다 — '
                         '<section class="card" data-section="views" data-tg-section>')
     inner = dict(found)
-    for sec, phs in PLACEHOLDERS.items():
+    for sec, phs in table_placeholders(c).items():
         for ph in phs:
             tag = f'<!--T:{ph}-->'
             n = body.count(tag)
@@ -468,7 +511,7 @@ def validate_body(body, want, schema=None, b=False):
             elif sec in inner and tag not in inner[sec]:
                 errs.append(f'{tag} 가 {sec} 절 밖에 있다')
     if schema == FX.SCHEMA:
-        errs += [e for e in validate_v2(body, b=b) if e not in errs]
+        errs += [e for e in validate_v2(body, b=b, c=c) if e not in errs]
         errs += [e for e in _v2_section_opens(body) if e not in errs]
     return errs
 

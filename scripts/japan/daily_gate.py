@@ -25,6 +25,7 @@ from common import movers as CM
 from common import telegram_gate as TG
 from common.numbers import strip_comments
 from japan import daily_b as B
+from japan import daily_contrib as CBN
 from japan import daily_facts as FX
 from japan import daily_render as R
 from japan.gate import _jo_eok, _text_figures, title_source
@@ -313,14 +314,16 @@ _BAD_REF = re.compile(r'data-ref\s*=\s*["\']([^"\']*)["\']', re.I)
 
 
 def _without_v2(snap):
-    """허용 수치 집합용 — `facts` 를 통째로 빼고, 어디에 있든 `denom` 을 뺀다."""
+    """허용 수치 집합용 — `facts` 를 통째로 빼고, 어디에 있든 `denom` 을 뺀다. 맨 위 `contrib`(225 종목 전부)도 뺀다 —
+    기여도 숫자는 표·생성 문장이 말하고, 작성자는 `movers` 묶음 멤버의 값만 쓴다(멤버의 `contrib` 은 남는다 — 다른
+    절에서 `data-ref="movers.groups.N.members.M.contrib"` 로 묶어 쓸 수 있다, codex 구현 1회차 #7)."""
     def strip(o):
         if isinstance(o, dict):
             return {k: strip(v) for k, v in o.items() if k not in ('facts', 'denom')}
         if isinstance(o, list):
             return [strip(v) for v in o]
         return o
-    return strip(snap)
+    return strip({k: v for k, v in snap.items() if k != 'contrib'})
 
 
 def verify_generated(html, snap):
@@ -359,7 +362,7 @@ def verify_generated(html, snap):
             v.append(f'생성 문장 data-gen="{kind}" 이 {sec} 절의 바로 아래에 있지 않다(부모 {parent or "없음"})')
             continue
         ok.append(frag)
-    where = {t: sec for sec, names in R.PLACEHOLDERS.items() for t in names}
+    where = {t: sec for sec, names in R.table_placeholders(True).items() for t in names}
     for name, frag in R.render_tables(snap).items():
         if not frag:
             continue
@@ -581,7 +584,7 @@ def _day_changes(snap):
     return out
 
 
-def _check_b_numbers(html, snap, news, exempt, skip):
+def _check_b_numbers(html, snap, news, exempt, skip, contrib_day=False):
     v = []
     day = _day_changes(snap)
     by = {str(it.get('guid')): it for it in (news or {}).get('items') or []}
@@ -625,6 +628,9 @@ def _check_b_numbers(html, snap, news, exempt, skip):
         rest = rest.replace(sec.group(0), ' ', 1)
     rest = re.sub(r'<(script|style|head)\b.*?</\1>', ' ', rest, flags=re.S)
     for m in _B_MOVER.finditer(rest):
+        if contrib_day:                    # 기여도 날 — 기사 숫자 없이 그 묶음 종목 값만
+            scan(m.group(2), _member_pairs(_group_of(snap, m.group(1))), '움직인 종목 — ')
+            continue
         cite = re.search(r'data-cite="([^"]+)"', m.group(1))
         it = by.get(cite.group(1)) if cite else None
         scan(m.group(2), set(_b_pairs((it or {}).get('summary_ko') or '')) if it else None, '움직인 종목 — ')
@@ -634,9 +640,32 @@ def _check_b_numbers(html, snap, news, exempt, skip):
     return v
 
 
-def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None):
+def _group_of(snap, attrs):
+    gid = re.search(r'data-mover\s*=\s*["\'](g\d+)["\']', attrs)
+    return next((g for g in (snap.get('movers') or {}).get('groups') or [] if gid and g['id'] == gid.group(1)), None)
+
+
+def _member_figures(group):
+    return _numbers([[m.get(k) for k in ('change_pct', 'contrib', 'close')] for m in (group or {}).get('members') or []])
+
+
+def _member_pairs(group):
+    out = set()
+    for m in (group or {}).get('members') or []:
+        for k, unit in (('change_pct', '%'), ('contrib', ''), ('close', '')):
+            x = m.get(k)
+            if _finite(x):
+                for nd in (0, 1, 2):
+                    out.add((_canon(abs(round(x, nd))), unit))
+    return out
+
+
+def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None, stocks=None):
     """`tg` = 쓸 수 있는(`usable`) 텔레그램 파일 내용 또는 None, `pairs` 는 (id, 문단, 요약)을 받는다.
-    `boj` = `build_japan_daily.boj_state` 결과(None 이면 실을 이벤트 없음 — 일본은행 절이 있으면 막힌다)."""
+    `boj` = `build_japan_daily.boj_state` 결과(None 이면 실을 이벤트 없음 — 일본은행 절이 있으면 막힌다).
+    `stocks` = 기여 묶음 종목 근거 파일(`build_japan_daily.stock_news_path`) 내용 또는 None.
+    기여도 날(`daily_contrib.is_on`): 이동 문단은 일간 뉴스 또는 **그 묶음 종목의** 근거 기사를 인용할 수 있고, 숫자는 그 묶음
+    종목 값만(기사 숫자 없음), 인용이 없으면 「확인된 재료」, 「지수 기여」 는 이동 문단 안에서만."""
     v = []
     boj = boj or {'due': [], 'diff': None, 'outlook_diff': None}
     boj_secs = [m.group(0) for m in _SEC.finditer(html) if m.group(1) == 'boj']
@@ -699,6 +728,8 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
     v += _check_unbound(allp, snap)
     rows = [r for r in (snap.get('jgb') or {}).values() if isinstance(r, dict)]
     jgb_today = bool(rows) and all(r.get('period') == session for r in rows)
+    contrib_day = v2 and CBN.is_on(snap)
+    mover_inners = {inner for _, inner in movers}
     for p in allp:
         t = _plain(p)
         if _CONSENSUS.search(t):
@@ -711,8 +742,9 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
             v.append(f'콜금리는 오늘 값이 아니다 — 콜이 든 문장에 「오늘」 을 쓰지 않는다: 「{hit.strip()[:50]}」')
         if not jgb_today and any('오늘' in view and _JGB_NAME.search(view) for view in views):
             v.append(f'JGB 는 오늘 값이 아니다(직전 세션) — JGB 가 든 문단에 「오늘」 을 쓰지 않는다: 「{t[:50]}」')
-        if '지수 기여' in t or '기여도' in t:
-            v.append(f'「지수 기여」 는 쓰지 않는다(표본 시총 계산은 지수 기여가 아니다): 「{t[:50]}」')
+        if ('지수 기여' in t or '기여도' in t) and not (contrib_day and p in mover_inners):
+            v.append(f'「지수 기여」 는 쓰지 않는다(표본 시총 계산은 지수 기여가 아니다): 「{t[:50]}」' if not contrib_day else
+                     f'「지수 기여」 는 움직인 종목 문단에서만 쓴다(그 밖은 표와 생성 문장이 말한다): 「{t[:50]}」')
 
     if v2:
         # facts(TOPIX·업종·스프레드·근거)와 모든 분모는 작성자 허용 수치가 아니다(§5-3) — 숫자를 쓸 길이 없다
@@ -753,11 +785,27 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
         v += _invented(' '.join(_head_texts(html)))      # <title>·meta description 도 작성자 글이다
         v += _check_v2_prose(html, snap, news, exempt, verified + boj_secs, _invented)
     if has_b:
-        v += _check_b_numbers(html, snap, news, exempt, verified + boj_secs)
+        v += _check_b_numbers(html, snap, news, exempt, verified + boj_secs, contrib_day=contrib_day)
     # 움직인 종목 — 원인은 인용한 기사(data-cite) 요약에서만, 아니면 「확인된 재료 없음」(codex 구현 검토 #8)
+    stock_by = {str(it.get('guid')): it for it in (stocks or {}).get('items') or []}
     for attrs, inner in movers:
         cite = re.search(r'data-cite="([^"]+)"', attrs)
         t = _plain(inner)
+        if contrib_day:
+            g = _group_of(snap, attrs)
+            own = _member_figures(g)
+            if cite:
+                gid = cite.group(1)
+                it = by_guid.get(gid) or stock_by.get(gid)
+                if it is None:
+                    v.append(f'data-cite="{gid}" 는 일간 뉴스·종목 근거 파일에 없다 — 「{t[:40]}」')
+                elif gid in stock_by and gid not in by_guid and it.get('code') not in {
+                        m.get('code') for m in (g or {}).get('members') or []}:
+                    v.append(f'data-cite="{gid}" 는 이 묶음 종목의 근거가 아니다(근거 종목 {it.get("code")}) — 「{t[:40]}」')
+            elif '확인된 재료' not in t:
+                v.append(f'움직인 종목 문단에 원인 근거가 없다 — data-cite="guid" 를 달거나 「확인된 재료는 없다」: 「{t[:40]}」')
+            v += _invented(inner, own)
+            continue
         if cite:
             it = by_guid.get(cite.group(1))
             if it is None:
