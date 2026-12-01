@@ -1,0 +1,12 @@
+{
+ "section": "us",
+ "date": "2026-12-01",
+ "request_id": "us-2026-12-01-8d605bbab195",
+ "state": "suspicious_output",
+ "reason": "검토 답을 버렸다(인코딩 덩어리)",
+ "hold": true,
+ "recorded_at": "2026-12-01T22:25:52Z",
+ "attempt": 1,
+ "last_counted": "suspicious_output",
+ "next": "retry"
+}
