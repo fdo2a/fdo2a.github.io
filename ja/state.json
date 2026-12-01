@@ -387,6 +387,7 @@
     "data/news/2026-11-24.json": "cb596dd67fccdd899cca6df3f1fc077a7d190c61",
     "data/news/2026-11-25.json": "195a5a71b8cc5095ad9e2f2a8fb6d7c9e9ba1845",
     "data/news/2026-11-27.json": "28eabc3de50187a019583255578f573cb6412b3a",
+    "data/news/2026-11-30.json": "6e9b7ae171c31c568fb184ac51e12cf08d56e154",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
     "japan/data/news/2026-11-16.json": "c897af0d3f835dbfcdf1332fae4416fca2d866a6",
@@ -413,11 +414,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "1859ac944844279b4cf32324c4c6d0c1a0196a22",
    "status": "published",
    "text_hash": "0ff80f0ca919ed29",
-   "updated": "2026-12-01T00:25:20+09:00"
+   "updated": "2026-12-01T17:09:57+09:00"
   },
   "news/2026-11-16.html": {
    "deps": {
