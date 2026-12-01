@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-01T11:20:50+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-01T11:37:04+00:00",
  "cutoff_at": "2026-12-01T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 589,
+  "harvest": 574,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "discovery": "truncated",
   "hosts": {
    "dailian": "ok",
@@ -44,13 +44,13 @@
    "fnnews": "ok"
   },
   "notes": [
-   "discover:589"
+   "discover:574"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 20049,
-   "out": 4631
+   "in": 20084,
+   "out": 3861
   }
  },
  "event": {
@@ -58,5 +58,5 @@
   "query": "내년 코스피 상단",
   "trigger": []
  },
- "content_hash": "976519aef40e3f18"
+ "content_hash": "cd58625b05ac705a"
 }
