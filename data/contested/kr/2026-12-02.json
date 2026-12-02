@@ -4,10 +4,10 @@
  "span": "daily",
  "report_date": "2026-12-02",
  "status": "none",
- "reason": "analysis_unverified",
+ "reason": "topic_too_long",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-02T11:03:39+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-02T11:21:39+00:00",
  "cutoff_at": "2026-12-02T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 641,
+  "harvest": 638,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
    "segye": "ok",
@@ -44,46 +44,19 @@
    "khan": "ok"
   },
   "notes": [
-   "discover:641"
+   "discover:638"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 56440,
-   "out": 16109
-  },
-  "grounded": {
-   "claims": "5/5",
-   "pairs": "2/2",
-   "obs": "7/7"
-  },
-  "verified": {
-   "pairs": 1,
-   "claims": 2,
-   "obs": 7,
-   "strict_pairs": 1,
-   "same_statistic_dropped": 0,
-   "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[1]",
-    "worry.moderate[0]",
-    "worry.most[0]"
-   ],
-   "outcome": "partial",
-   "remaining": [
-    "edges[0]:unverified"
-   ]
+   "in": 18731,
+   "out": 6884
   }
  },
  "event": {
-  "topic_ko": "트럼프 관세 압박 재확인과 USTR 무역법 301조 관세의 지위",
-  "query": "관세 트럼프 엄청난",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "edges[0]:unverified"
- ],
- "content_hash": "7cd631a38a21cf22"
+ "content_hash": "ee613b60ff2e95f2"
 }
