@@ -6,8 +6,8 @@
  "status": "none",
  "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-02T11:59:43+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-02T12:34:09+00:00",
  "cutoff_at": "2026-12-02T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 620,
+  "harvest": 590,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "discovery": "truncated",
   "hosts": {
    "segye": "ok",
@@ -44,36 +44,38 @@
    "khan": "ok"
   },
   "notes": [
-   "discover:620"
+   "discover:590"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 90672,
-   "out": 19872
+   "in": 58172,
+   "out": 15308
   },
   "grounded": {
    "claims": "4/4",
    "pairs": "1/1",
-   "obs": "9/9"
+   "obs": "8/8"
   },
   "verified": {
    "pairs": 1,
    "claims": 2,
-   "obs": 9,
+   "obs": 8,
    "strict_pairs": 1,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
-    "edges[2]",
-    "worry.moderate[0]"
+    "edges[1]",
+    "memo[0]",
+    "worry.moderate[0]",
+    "worry.most[0]",
+    "worry.unlikely[0]"
    ],
    "outcome": "partial",
    "remaining": [
-    "edges[2]:unverified",
-    "worry.moderate[0]:unverified"
+    "edges[1]:unverified"
    ]
   }
  },
@@ -83,8 +85,7 @@
   "trigger": []
  },
  "problems": [
-  "edges[2]:unverified",
-  "worry.moderate[0]:unverified"
+  "edges[1]:unverified"
  ],
- "content_hash": "28e65e64282f5318"
+ "content_hash": "7248936abd387cc7"
 }
