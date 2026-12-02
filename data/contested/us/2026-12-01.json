@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-01",
  "status": "none",
- "reason": "topic_too_long",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-02T10:29:30+00:00",
- "cutoff_at": "2026-12-02T10:29:30+00:00",
+ "reason": "analysis_unverified",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-02T11:38:20+00:00",
+ "cutoff_at": "2026-12-02T11:38:20+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "3c09aa876d9bc101fd5efe194e9c73523e23340a20795cda1c5007bfd84177dd"
  },
  "counts": {
-  "harvest": 208,
+  "harvest": 206,
   "candidates": 1,
   "articles": [
    6
@@ -29,25 +29,58 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 29572,
-   "out": 10505
+   "in": 85423,
+   "out": 28133
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
-   "aljazeera.com": "short",
-   "bbc.co.uk": "ok"
+   "aljazeera.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled"
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "11/11",
+   "pairs": "5/5",
+   "obs": "9/9"
+  },
+  "verified": {
+   "pairs": 4,
+   "claims": 8,
+   "obs": 9,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[1]",
+    "edges[2]",
+    "memo[0]",
+    "worry.moderate[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "edges[0]:unverified",
+    "edges[1]:unverified",
+    "edges[2]:unverified",
+    "worry.moderate[0]:unverified"
+   ]
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "젠슨 황 의회 증언과 엔비디아 칩의 중국 유출 논란",
+  "query": "huang jensen blindness",
   "trigger": []
  },
- "content_hash": "ea724fea73b8b377"
+ "problems": [
+  "edges[0]:unverified",
+  "edges[1]:unverified",
+  "edges[2]:unverified",
+  "worry.moderate[0]:unverified"
+ ],
+ "content_hash": "4ae9f9f7f19d39bd"
 }
