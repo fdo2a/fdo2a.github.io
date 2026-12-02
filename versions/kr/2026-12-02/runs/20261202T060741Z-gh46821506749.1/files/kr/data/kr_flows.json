@@ -1,0 +1,152 @@
+{
+  "KOSPI": {
+    "rows": [
+      {
+        "date": "2026-12-02",
+        "individual": -6999,
+        "foreign": 7885,
+        "institution": -9808
+      },
+      {
+        "date": "2026-12-01",
+        "individual": -13921,
+        "foreign": 9571,
+        "institution": -4366
+      },
+      {
+        "date": "2026-11-30",
+        "individual": -27870,
+        "foreign": 29596,
+        "institution": -10237
+      },
+      {
+        "date": "2026-11-27",
+        "individual": -17916,
+        "foreign": 11625,
+        "institution": 2190
+      },
+      {
+        "date": "2026-11-26",
+        "individual": -10748,
+        "foreign": -880,
+        "institution": 7529
+      },
+      {
+        "date": "2026-11-25",
+        "individual": 13449,
+        "foreign": -18193,
+        "institution": 39
+      },
+      {
+        "date": "2026-11-24",
+        "individual": -21350,
+        "foreign": 8130,
+        "institution": 8734
+      },
+      {
+        "date": "2026-11-23",
+        "individual": -3532,
+        "foreign": -2560,
+        "institution": 1758
+      },
+      {
+        "date": "2026-11-20",
+        "individual": 15381,
+        "foreign": -10956,
+        "institution": -9330
+      },
+      {
+        "date": "2026-11-19",
+        "individual": -560,
+        "foreign": -4086,
+        "institution": 120
+      }
+    ],
+    "latest_date": "2026-12-02",
+    "flows_date": "2026-12-02",
+    "flows_provisional": true,
+    "label": "당일 잠정치",
+    "stale": false,
+    "diagnostics": []
+  },
+  "KOSDAQ": {
+    "rows": [
+      {
+        "date": "2026-12-02",
+        "individual": -68,
+        "foreign": 1351,
+        "institution": -1276
+      },
+      {
+        "date": "2026-12-01",
+        "individual": -425,
+        "foreign": 1485,
+        "institution": -1032
+      },
+      {
+        "date": "2026-11-30",
+        "individual": -1921,
+        "foreign": -872,
+        "institution": 2881
+      },
+      {
+        "date": "2026-11-27",
+        "individual": -8828,
+        "foreign": 2970,
+        "institution": 5879
+      },
+      {
+        "date": "2026-11-26",
+        "individual": -1339,
+        "foreign": -1115,
+        "institution": 2378
+      },
+      {
+        "date": "2026-11-25",
+        "individual": -516,
+        "foreign": 165,
+        "institution": 281
+      },
+      {
+        "date": "2026-11-24",
+        "individual": -3366,
+        "foreign": 1299,
+        "institution": 2225
+      },
+      {
+        "date": "2026-11-23",
+        "individual": -1694,
+        "foreign": -376,
+        "institution": 1950
+      },
+      {
+        "date": "2026-11-20",
+        "individual": 2803,
+        "foreign": -1615,
+        "institution": -1065
+      },
+      {
+        "date": "2026-11-19",
+        "individual": -64,
+        "foreign": -2162,
+        "institution": 2257
+      }
+    ],
+    "latest_date": "2026-12-02",
+    "flows_date": "2026-12-02",
+    "flows_provisional": true,
+    "label": "당일 잠정치",
+    "stale": false,
+    "diagnostics": []
+  },
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-02",
+    "collected_at": "2026-12-02T15:05:11+09:00",
+    "source": "Naver 투자자별 매매동향",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data"
+  }
+}
