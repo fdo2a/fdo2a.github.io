@@ -1,0 +1,105 @@
+{
+ "source": "collect_kr_data.py kr/data commit 8a4bd35 (2026-12-02 09:13:46 UTC) 발췌",
+ "indices": {
+  "KOSPI": {
+   "close": 5348.86,
+   "change_pct": 1.22
+  },
+  "KOSDAQ": {
+   "close": 732.2,
+   "change_pct": 0.07
+  }
+ },
+ "flows_date": {
+  "KOSPI": "2026-12-02",
+  "KOSDAQ": "2026-12-02"
+ },
+ "flows_provisional": {
+  "KOSPI": true,
+  "KOSDAQ": true
+ },
+ "kospi_foreign_rows": [
+  {
+   "date": "2026-12-02",
+   "individual": -8611,
+   "foreign": 9616,
+   "institution": -9858
+  },
+  {
+   "date": "2026-12-01",
+   "individual": -13921,
+   "foreign": 9571,
+   "institution": -4366
+  },
+  {
+   "date": "2026-11-30",
+   "individual": -27870,
+   "foreign": 29596,
+   "institution": -10237
+  },
+  {
+   "date": "2026-11-27",
+   "individual": -17916,
+   "foreign": 11625,
+   "institution": 2190
+  },
+  {
+   "date": "2026-11-26",
+   "individual": -10748,
+   "foreign": -880,
+   "institution": 7529
+  }
+ ],
+ "movers_g1": {
+  "id": "g1",
+  "industry": "반도체와반도체장비",
+  "direction": "up",
+  "reasons": [
+   "지수 기여 상위"
+  ],
+  "members": [
+   {
+    "name": "SK하이닉스",
+    "change_pct": 2.46,
+    "close": 1291000,
+    "value": 4756862
+   },
+   {
+    "name": "삼성전자",
+    "change_pct": 1.19,
+    "close": 195500,
+    "value": 3144492
+   }
+  ]
+ },
+ "econ": {
+  "국고채 3년": {
+   "value": 3.739,
+   "date": "2026-12-02",
+   "unit": "연%",
+   "item_name": "국고채(3년)",
+   "prev": 3.693,
+   "prev_date": "2026-12-01",
+   "bp": 4.6
+  },
+  "국고채 10년": {
+   "value": 3.93,
+   "date": "2026-12-02",
+   "unit": "연%",
+   "item_name": "국고채(10년)",
+   "prev": 3.86,
+   "prev_date": "2026-12-01",
+   "bp": 7.0
+  }
+ },
+ "hypothesis_1125_basis": {
+  "SK하이닉스_1125_close": 1030000,
+  "KOSPI_1125_close": 4697.51,
+  "SK하이닉스_1202_close": 1291000,
+  "KOSPI_1202_close": 5348.86,
+  "calc": "python3 -c \"print(1291000/1030000-1, 5348.86/4697.51-1)\"",
+  "SK하이닉스_ret_pct": 25.34,
+  "KOSPI_ret_pct": 13.87,
+  "diff_pp": 11.47
+ }
+}
