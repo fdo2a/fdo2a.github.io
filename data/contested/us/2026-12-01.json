@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-01",
  "status": "none",
- "reason": "analysis_unverified",
+ "reason": "topic_too_long",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-02T09:22:44+00:00",
- "cutoff_at": "2026-12-02T09:22:44+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-02T10:29:30+00:00",
+ "cutoff_at": "2026-12-02T10:29:30+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "3c09aa876d9bc101fd5efe194e9c73523e23340a20795cda1c5007bfd84177dd"
  },
  "counts": {
-  "harvest": 211,
+  "harvest": 208,
   "candidates": 1,
   "articles": [
    6
@@ -29,58 +29,25 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 126541,
-   "out": 23849
+   "in": 29572,
+   "out": 10505
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
-   "theguardian.com": "short",
+   "theguardian.com": "ok",
    "aljazeera.com": "short",
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
-  "grounded": {
-   "claims": "6/6",
-   "pairs": "3/3",
-   "obs": "7/7"
-  },
-  "verified": {
-   "pairs": 3,
-   "claims": 6,
-   "obs": 7,
-   "strict_pairs": 0,
-   "same_statistic_dropped": 0,
-   "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[0]",
-    "memo[0]",
-    "worry.moderate[0]"
-   ],
-   "outcome": "partial",
-   "remaining": [
-    "edges[1]:unverified",
-    "memo[1]:unverified",
-    "worry.most[0]:unverified",
-    "worry.unlikely[0]:unverified"
-   ]
-  }
+  "gdelt": "throttled"
  },
  "event": {
-  "topic_ko": "젠슨 황 하원 비공개 증언과 메가스피드 경유 칩 유출·복귀 경위 공방",
-  "query": "huang jensen blindness",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "edges[1]:unverified",
-  "memo[1]:unverified",
-  "worry.most[0]:unverified",
-  "worry.unlikely[0]:unverified"
- ],
- "content_hash": "1b6cc5d8d5b250b9"
+ "content_hash": "ea724fea73b8b377"
 }
