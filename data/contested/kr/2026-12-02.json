@@ -1,0 +1,89 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-02",
+ "status": "none",
+ "reason": "analysis_unverified",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-02T11:03:39+00:00",
+ "cutoff_at": "2026-12-02T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "8a4bd35a6dab9fe75cbe6d52153f64554a1ad13b",
+  "sha256": "196931540baa29cdf5fa63acec89e7dd39b94b6069be1395721e6360b06f9ff3",
+  "extra": {
+   "kr_econ.json": "2f40c35a92f9c6743c289c7b0e15b29504d33e89a8dcf559d829720e6c3c9390",
+   "kr_flows.json": "61bb60e3ce5ca7d7e3738374261f1bad29998ca64ecad8a6d675cc02793a05bc",
+   "kr_session.json": "63242dcb6cbedd25361cb5cd5f51c80dbc6138fb39c96dadd1994410c904d975"
+  }
+ },
+ "counts": {
+  "harvest": 641,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "segye": "ok",
+   "seoul": "ok",
+   "news1": "short",
+   "joongang": "ok",
+   "newsis": "ok",
+   "khan": "ok"
+  },
+  "notes": [
+   "discover:641"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 56440,
+   "out": 16109
+  },
+  "grounded": {
+   "claims": "5/5",
+   "pairs": "2/2",
+   "obs": "7/7"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 7,
+   "strict_pairs": 1,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[1]",
+    "worry.moderate[0]",
+    "worry.most[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "edges[0]:unverified"
+   ]
+  }
+ },
+ "event": {
+  "topic_ko": "트럼프 관세 압박 재확인과 USTR 무역법 301조 관세의 지위",
+  "query": "관세 트럼프 엄청난",
+  "trigger": []
+ },
+ "problems": [
+  "edges[0]:unverified"
+ ],
+ "content_hash": "7cd631a38a21cf22"
+}
