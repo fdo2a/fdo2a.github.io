@@ -2,55 +2,55 @@
   "schema_version": 1,
   "calculation_version": "2026-10-06",
   "report_date": "2026-12-02",
-  "generated_at": "2026-12-02 15:05 KST",
+  "generated_at": "2026-12-02 18:11 KST",
   "status": "ok",
   "missing": [],
   "source_dates": {
     "session": "2026-12-02",
-    "CD 91일": "2026-12-01",
-    "국고채 3년": "2026-12-01",
-    "한국은행 기준금리": "2026-10"
+    "CD 91일": "2026-12-02",
+    "국고채 3년": "2026-12-02",
+    "한국은행 기준금리": "2026-11"
   },
   "fx": {
-    "last": 1325.23,
-    "last_t": "15:00",
+    "last": 1327.28,
+    "last_t": "15:30",
     "high": 1328.88,
     "high_t": "12:00",
     "low": 1323.48,
     "low_t": "14:00",
-    "bars": 13,
+    "bars": 14,
     "source": "야후 30분봉, 한국장 시간대 마지막 관측(서울 외환시장 공식 종가 아님)"
   },
   "cash_rates": [
     {
       "name": "CD 91일",
-      "value": 3.4,
-      "date": "2026-12-01",
-      "bp": 0.0
+      "value": 3.42,
+      "date": "2026-12-02",
+      "bp": 2.0
     },
     {
       "name": "국고채 3년",
-      "value": 3.693,
-      "date": "2026-12-01",
-      "bp": 1.9
+      "value": 3.739,
+      "date": "2026-12-02",
+      "bp": 4.6
     },
     {
       "name": "한국은행 기준금리",
-      "value": 3.0,
-      "date": "2026-10",
-      "bp": 0.0
+      "value": 3.25,
+      "date": "2026-11",
+      "bp": 25.0
     }
   ],
   "us_futures": {
     "ES": {
-      "pct": -0.28,
+      "pct": -0.31,
       "first_t": "09:00",
-      "last_t": "14:30"
+      "last_t": "15:30"
     },
     "NQ": {
-      "pct": -0.71,
+      "pct": -0.76,
       "first_t": "09:00",
-      "last_t": "14:30"
+      "last_t": "15:30"
     }
   },
   "observations": [
@@ -59,8 +59,8 @@
       "unit_name": "반도체·AI 하드웨어",
       "kind": "industry",
       "name": "반도체와반도체장비",
-      "change_pct": 1.21,
-      "breadth": 0.697,
+      "change_pct": 1.09,
+      "breadth": 0.646,
       "leading": true,
       "date": "2026-12-02"
     },
@@ -69,7 +69,7 @@
       "unit_name": "반도체·AI 하드웨어",
       "kind": "stock",
       "name": "SK하이닉스",
-      "change_pct": 2.78,
+      "change_pct": 2.46,
       "date": "2026-12-02"
     },
     {
@@ -77,7 +77,7 @@
       "unit_name": "반도체·AI 하드웨어",
       "kind": "stock",
       "name": "삼성전자",
-      "change_pct": 0.93,
+      "change_pct": 1.19,
       "date": "2026-12-02"
     },
     {
@@ -93,7 +93,7 @@
       "unit_name": "전력망",
       "kind": "industry",
       "name": "전기장비",
-      "change_pct": 6.2,
+      "change_pct": 6.45,
       "breadth": 0.857,
       "leading": true,
       "date": "2026-12-02"
@@ -103,7 +103,7 @@
       "unit_name": "전력망",
       "kind": "stock",
       "name": "HD현대일렉트릭",
-      "change_pct": 2.81,
+      "change_pct": 2.71,
       "date": "2026-12-02"
     },
     {
@@ -111,7 +111,7 @@
       "unit_name": "전력망",
       "kind": "stock",
       "name": "LS ELECTRIC",
-      "change_pct": 8.21,
+      "change_pct": 7.36,
       "date": "2026-12-02"
     },
     {
@@ -119,7 +119,7 @@
       "unit_name": "전력망",
       "kind": "stock",
       "name": "효성중공업",
-      "change_pct": 7.2,
+      "change_pct": 6.6,
       "date": "2026-12-02"
     },
     {
@@ -127,7 +127,7 @@
       "unit_name": "방산",
       "kind": "industry",
       "name": "우주항공과국방",
-      "change_pct": 0.23,
+      "change_pct": 0.67,
       "breadth": 0.568,
       "leading": true,
       "date": "2026-12-02"
@@ -137,25 +137,7 @@
       "unit_name": "방산",
       "kind": "stock",
       "name": "한화에어로스페이스",
-      "change_pct": 1.45,
-      "date": "2026-12-02"
-    },
-    {
-      "unit_id": "defense",
-      "unit_name": "방산",
-      "kind": "stock",
-      "name": "LIG디펜스앤에어로스페이스",
-      "change_pct": 1.87,
-      "date": "2026-12-02"
-    },
-    {
-      "unit_id": "industrials",
-      "unit_name": "산업재",
-      "kind": "industry",
-      "name": "기계",
-      "change_pct": -0.62,
-      "breadth": 0.449,
-      "leading": false,
+      "change_pct": 0.87,
       "date": "2026-12-02"
     },
     {
@@ -163,8 +145,8 @@
       "unit_name": "산업재",
       "kind": "industry",
       "name": "조선",
-      "change_pct": 0.78,
-      "breadth": 0.742,
+      "change_pct": 1.04,
+      "breadth": 0.774,
       "leading": true,
       "date": "2026-12-02"
     },
@@ -189,8 +171,8 @@
       "unit_name": "금속·광업",
       "kind": "industry",
       "name": "철강",
-      "change_pct": -0.55,
-      "breadth": 0.411,
+      "change_pct": -0.41,
+      "breadth": 0.536,
       "leading": false,
       "date": "2026-12-02"
     },
@@ -199,9 +181,17 @@
       "unit_name": "금속·광업",
       "kind": "industry",
       "name": "비철금속",
-      "change_pct": -0.49,
-      "breadth": 0.55,
+      "change_pct": -0.21,
+      "breadth": 0.575,
       "leading": false,
+      "date": "2026-12-02"
+    },
+    {
+      "unit_id": "metals",
+      "unit_name": "금속·광업",
+      "kind": "stock",
+      "name": "POSCO홀딩스",
+      "change_pct": -0.77,
       "date": "2026-12-02"
     },
     {
@@ -209,8 +199,8 @@
       "unit_name": "금융",
       "kind": "industry",
       "name": "은행",
-      "change_pct": -0.54,
-      "breadth": 0.273,
+      "change_pct": -0.05,
+      "breadth": 0.636,
       "leading": false,
       "date": "2026-12-02"
     },
@@ -219,7 +209,15 @@
       "unit_name": "금융",
       "kind": "stock",
       "name": "KB금융",
-      "change_pct": -1.27,
+      "change_pct": -1.2,
+      "date": "2026-12-02"
+    },
+    {
+      "unit_id": "financials",
+      "unit_name": "금융",
+      "kind": "stock",
+      "name": "신한지주",
+      "change_pct": 0.0,
       "date": "2026-12-02"
     },
     {
@@ -227,8 +225,8 @@
       "unit_name": "소프트웨어",
       "kind": "industry",
       "name": "IT서비스",
-      "change_pct": -0.1,
-      "breadth": 0.437,
+      "change_pct": 0.11,
+      "breadth": 0.487,
       "leading": false,
       "date": "2026-12-02"
     },
@@ -237,7 +235,7 @@
       "unit_name": "소프트웨어",
       "kind": "stock",
       "name": "NAVER",
-      "change_pct": 1.15,
+      "change_pct": 0.97,
       "date": "2026-12-02"
     },
     {
@@ -245,14 +243,38 @@
       "unit_name": "에너지",
       "kind": "stock",
       "name": "SK이노베이션",
-      "change_pct": -1.22,
+      "change_pct": -1.33,
+      "date": "2026-12-02"
+    },
+    {
+      "unit_id": "japan",
+      "unit_name": "일본",
+      "kind": "index",
+      "name": "닛케이",
+      "change_pct": 0.46,
+      "date": "2026-12-02"
+    },
+    {
+      "unit_id": "china",
+      "unit_name": "중국",
+      "kind": "index",
+      "name": "항셍",
+      "change_pct": -0.6,
+      "date": "2026-12-02"
+    },
+    {
+      "unit_id": "china",
+      "unit_name": "중국",
+      "kind": "index",
+      "name": "상해종합",
+      "change_pct": 0.4,
       "date": "2026-12-02"
     }
   ],
   "collect": {
     "status": "ok",
     "as_of": "2026-12-02",
-    "collected_at": "2026-12-02T15:05:17+09:00",
+    "collected_at": "2026-12-02T18:11:02+09:00",
     "source": "KR collector in-memory (fund view)",
     "response": "ok",
     "required_ok": true,

@@ -7,7 +7,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-02",
-    "collected_at": "2026-12-02T15:05:11+09:00",
+    "collected_at": "2026-12-02T18:10:57+09:00",
     "source": "Naver + yfinance",
     "response": "ok",
     "required_ok": true,
@@ -18,12 +18,12 @@
   },
   "indices": {
     "KOSPI": {
-      "close": 5327.67,
-      "change_pct": 0.82
+      "close": 5348.86,
+      "change_pct": 1.22
     },
     "KOSDAQ": {
-      "close": 731.09,
-      "change_pct": -0.09
+      "close": 732.2,
+      "change_pct": 0.07
     }
   },
   "flows_date": {
@@ -40,8 +40,8 @@
       "config_status": "ok",
       "KOSPI": {
         "status": "ok",
-        "naver_pct": 0.82,
-        "derived_pct": 0.8154,
+        "naver_pct": 1.22,
+        "derived_pct": 1.2164,
         "prev_close": 5284.58,
         "prev_source": "basic",
         "integ_prev": 5284.58,
@@ -50,8 +50,8 @@
       },
       "KOSDAQ": {
         "status": "ok",
-        "naver_pct": -0.09,
-        "derived_pct": -0.0861,
+        "naver_pct": 0.07,
+        "derived_pct": 0.0656,
         "prev_close": 731.72,
         "prev_source": "basic",
         "integ_prev": 731.72,
@@ -70,8 +70,8 @@
       }
     },
     "top_value": {
-      "rows": 2491,
-      "dash": 255,
+      "rows": 2489,
+      "dash": 241,
       "bad": 0,
       "dash_top100": 0,
       "positive_rows": 10
