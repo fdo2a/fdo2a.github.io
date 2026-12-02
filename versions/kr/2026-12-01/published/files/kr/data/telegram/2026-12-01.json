@@ -1,0 +1,341 @@
+{
+ "report_date": "2026-12-01",
+ "market": "kr",
+ "collected_utc": "2026-12-01T09:14:48+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-11-29T22:36:07+00:00",
+  "kwusa": "2026-11-30T09:14:50+00:00",
+  "lim_econ": "2026-11-29T22:53:20+00:00",
+  "d_ticker": "2026-11-30T08:43:46+00:00",
+  "aethersemiconductor": "2026-11-30T08:44:52+00:00",
+  "FastStockNews": "2026-11-30T09:07:04+00:00",
+  "FastStockNewsUSA": "2026-11-30T09:09:49+00:00",
+  "insidertracking": "2026-11-30T09:01:17+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-29T22:36:07+00:00",
+   "last_id": 3017,
+   "last_dt": "2026-12-01T07:10:19+00:00",
+   "read": 3
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-30T09:14:50+00:00",
+   "last_id": 61836,
+   "last_dt": "2026-11-30T22:52:17+00:00",
+   "read": 3
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-29T22:53:20+00:00",
+   "last_id": 2151,
+   "last_dt": "2026-12-01T07:35:59+00:00",
+   "read": 3
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-30T08:43:46+00:00",
+   "last_id": 4278,
+   "last_dt": "2026-11-30T23:08:03+00:00",
+   "read": 6
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-11-30T08:44:52+00:00",
+   "last_id": 27355,
+   "last_dt": "2026-12-01T08:46:42+00:00",
+   "read": 27
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-11-30T09:07:04+00:00",
+   "last_id": 128790,
+   "last_dt": "2026-12-01T08:48:40+00:00",
+   "read": 77
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-11-30T09:09:49+00:00",
+   "last_id": 24956,
+   "last_dt": "2026-12-01T05:04:58+00:00",
+   "read": 33
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-11-30T09:01:17+00:00",
+   "last_id": 70641,
+   "last_dt": "2026-12-01T09:12:24+00:00",
+   "read": 87
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27339",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T12:45:22+00:00",
+   "url": "https://t.me/aethersemiconductor/27339",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 일본 재무성의 2026년 10월 무역통계를 근거로 MLCC 수출이 아시아에서 빠르게 늘고 있다고 평가했다. 전체 MLCC 수출액은 전년 대비 29.9% 늘었으나 전월 대비로는 줄었고, 아시아 주요 지역은 전년 대비 37.6% 증가했다. 반면 유럽과 미국향 수출은 감소세라는 점도 짚었다. 이 회사는 대만향 ASP가 크게 오르는 것을 AI 수요가 강하다는 신호로 보는 시각을 제시했다. 나아가 무라타제작소와 타이요유덴의 주가가 과매도 상태라며, 두 회사를 MLCC 종목 가운데 최선호주로 꼽는 의견을 냈다."
+  },
+  {
+   "id": "FastStockNews/128718",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-11-30T13:07:27+00:00",
+   "url": "https://t.me/FastStockNews/128718",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "월스트리트 선물은 추수감사절 연휴 이후 상승세를 이어가며 정상 거래로 돌아왔고 나스닥이 상승을 주도했다. 달러는 주요 통화 대비 강세를 보였는데, 이를 12월의 일반적인 달러 약세 시기와 어긋나는 흐름으로 짚은 시각도 있다. 석유 시장에서는 OPEC+가 2027년 1분기 생산 할당량을 동결했고, 후티 반군의 사우디 기반 시설 공격 위협 속에서도 에너지 부문은 견조했다. 스페인 총선에서 PP-Vox 연합이 186석으로 절대 다수를 확보한 소식도 시장에 반영됐다. 오늘은 독일 잠정 물가상승률, 캐나다 GDP, 댈러스 연준 지수, 라가르드 총재 연설, 엔비디아 GTC 개막이 예정돼 있다."
+  },
+  {
+   "id": "aethersemiconductor/27341",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T13:56:55+00:00",
+   "url": "https://t.me/aethersemiconductor/27341",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "다리오 아모데이가 후속 에세이 'We Must Pace the Frontier, Part 2'에서 프론티어 AI 안전 확보를 위한 5가지 입법 원칙과 앤트로픽의 자발적 이행 조치를 공개했다는 소식이다. 그는 AI 개발을 전면 중단하는 것은 현실적으로도 바람직하지도 않다는 기존 입장을 유지하면서, AI가 여러 영역에서 인간의 역량을 넘어서는 만큼 안전을 위해 개발 속도를 조절할 필요가 있다고 강조했다. 이에 대해 경쟁사를 크게 앞서 있어 속도를 늦출 여유가 생긴 상황에서 나온 조치라는 시각과, 경쟁자가 추격해 오면 다시 가속할 것이라는 냉소적 의견이 함께 제기됐다."
+  },
+  {
+   "id": "aethersemiconductor/27343",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T14:48:23+00:00",
+   "url": "https://t.me/aethersemiconductor/27343",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "파이낸셜타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "텍사스 중간선거에서 민주당이 승리하면서 테크 억만장자들의 건설 사업에 대한 유권자 반감이 드러났고, 이 여파로 머스크의 스페이스X 확장에도 제동이 걸렸다는 시각이다. 스타베이스가 있는 캐머런 카운티는 240억 달러 규모 데이터센터와 가스 발전소에 요청된 10년간 100% 세금 감면을 거부했다. 이에 대해 신임 주지사와 법무장관이 기업 특혜를 손보겠다고 밝힌 가운데, 전문가들은 규제가 조금만 강화돼도 텍사스의 빠른 건설 속도가 느려지고 머스크가 누려 온 우호적 대우가 사라질 수 있다고 본다. 다만 초당적 법에 근거한 인센티브는 정권이 바뀌어도 쉽게 달라지기 어렵다는 분석도 함께 제기됐다."
+  },
+  {
+   "id": "d_ticker/4274",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-30T14:50:28+00:00",
+   "url": "https://t.me/d_ticker/4274",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "무라타 경영진은 사업 설명회에서 MLCC 매출을 2031년 3월기(2030년)에 2025년 대비 2배 이상인 1,800억 엔 이상으로 끌어올리겠다는 목표를 밝혔다. 데이터센터향 비중은 2025년 10~15%에서 2030년 45~50% 수준으로 높아질 것으로 전망됐다. 이를 위해 향후 5년간 MLCC 생산능력 확충에 1조 엔을 투입할 계획이라는 점도 함께 제시됐다. 이러한 목표는 AI 인프라 수요가 MLCC 사업의 성장을 이끌 것이라는 시각으로 읽힌다."
+  },
+  {
+   "id": "d_ticker/4275",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-30T15:09:27+00:00",
+   "url": "https://t.me/d_ticker/4275",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "코어사이언티픽이 SOFR에 3.50%p를 더한 금리로 11억 2,500만 달러 규모의 지연인출 브릿지 신용대출을 체결했다는 소식이 전해졌다. 이 대출은 필요할 때마다 나눠 인출하는 마이너스통장 방식으로, 내년 초 프로젝트 채권이 발행되기 전까지의 자금 공백을 메우는 용도다. 자금은 장비 구매, 전력 관련 보증금, 부동산 인수 비용 등에 투입될 예정이다. 이에 대해 데이터센터 공사 속도를 늦추지 않으려는 선제적 유동성 확보 전략이라는 시각이 제시됐다."
+  },
+  {
+   "id": "hedgecat0301/3015",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-11-30T22:48:14+00:00",
+   "url": "https://t.me/hedgecat0301/3015",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 12월이 과도하게 반영된 비관론을 되돌리는 시기가 될 것으로 보고, AI 불안이 이어질 가능성은 열어두되 현재 지수대에서는 위험 대비 기대수익이 개선될 수 있다고 진단했다. 12월 코스피 레인지는 4,600~6,000pt로 제시했으며, 업종은 반도체·IT하드웨어·기계 등 AI 인프라주 비중을 유지하면서 금융·건강관리·필수소비재로 변동성을 방어하고, 하반기 이후 낙폭과대 및 소외주 성격의 증권·방산을 단기 대응 업종으로 꼽았다. 퀀트 관점에서는 11월 이익 전망 상향 흐름이 유지됐고 이익모멘텀·목표주가 팩터가 견조했다고 평가했다. 반등 탄력은 반도체와의 상관성이, 하락 방어는 목표주가 방향이 좌우했다고 보고, 반도체 저상관·목표주가 비하향 업종으로 하방을 지키고 낙폭 큰 반도체·전력기기로 반등 탄력을 확보하는 바벨 전략이 유효하다고 판단했다."
+  },
+  {
+   "id": "hedgecat0301/3016",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-11-30T22:49:14+00:00",
+   "url": "https://t.me/hedgecat0301/3016",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 미국 증시의 연속 강세와 AI 밸류체인 반등을 근거로 국내 증시도 회복세를 이어갈 것으로 진단했다. 다만 최근 3거래일간 급등에 따른 단기 차익실현 매물로 상승폭은 제한될 것으로 봤다. 코어위브의 대출 초과 청약과 블랙프라이데이 AI 경유 구매 확대는 AI 자금 수요와 수익화에 대한 비관론을 일부 되돌리는 신호로 해석했다. 업종으로는 반도체와 IT하드웨어 등 낙폭과대주를 여전히 유효한 관심 대상으로 꼽았으며, 증안펀드 증액 과정에서 은행권 자본비율 부담이 완화될지도 주목할 변수로 제시했다. 12월은 과도하게 반영된 비관론을 되돌려 가는 시기가 될 것이라고 전망했다."
+  },
+  {
+   "id": "d_ticker/4278",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-11-30T23:08:03+00:00",
+   "url": "https://t.me/d_ticker/4278",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-11-30",
+   "summary_ko": "스페이스X가 텍사스 환경품질위원회에 낸 대기질 허가 신청서에 따르면, 240억 달러 규모 데이터센터에 블룸에너지 연료전지 4.3GW를 들인다는 계획이 담겼다. 회사는 이 데이터센터를 궤도 데이터센터 위성망 '스타마인드'용 AI 모델 학습에 쓸 계획이며, 앞서 미 연방통신위원회가 해당 프로젝트의 위성 100만 기 발사를 승인한 바 있다. 기사는 블룸에너지 주가가 정규장에서 18%, 장후에서 9% 올랐다는 점도 함께 전했다."
+  },
+  {
+   "id": "aethersemiconductor/27344",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-11-30T23:46:25+00:00",
+   "url": "https://t.me/aethersemiconductor/27344",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "분량 벗어남 409자"
+  },
+  {
+   "id": "FastStockNews/128740",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-01T00:19:23+00:00",
+   "url": "https://t.me/FastStockNews/128740",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261201035700003",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "용인시 처인구 원삼면 용인반도체클러스터 일반산업단지 공사현장이 1월 20일 분주한 모습을 보인 것으로 기사는 전한다. 다만 이 기사 본문에는 공사를 맡은 기관, 공사 규모와 공정 단계, 준공 목표 시점, 투자액, 고용 효과 등 운용자가 판단에 쓸 구체적 수치나 일정이 전혀 담겨 있지 않다. 기사에 붙은 내용은 포털 메뉴 목록, 다른 기사 제목, 광고 문구, 기자 이름과 저작권 고지뿐이어서 현장 상황을 뒷받침할 근거도 찾을 수 없다. 따라서 이 기사만으로는 산업단지 공사의 진척이나 향후 영향을 가늠하기 어렵다. 확인 가능한 사실은 해당 날짜에 공사현장이 활발히 움직였다는 점 하나이며, 추가 사실은 원문 전체를 확인한 뒤에야 판단할 수 있다."
+  },
+  {
+   "id": "FastStockNews/128744",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-01T00:41:38+00:00",
+   "url": "https://t.me/FastStockNews/128744",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "세미파이브가 반도체 팹리스 업체와 데이터센터용 고성능 반도체 ASIC 설계 및 개발 계약을 맺었다는 공시 내용이다. 계약총액은 287억원으로, 기간대비 10.93%, 매출대비 23.69%에 해당한다. 계약 기간은 2026년 10월 15일부터 2028년 11월 30일까지 약 2년 2개월이며, 선금 40%를 포함해 중도금과 잔금이 나뉘어 지급되는 조건이다. 계약상대방의 영업기밀 유지 요청에 따라 계약 관련 세부 내용은 2028년 11월 30일까지 유보됐다. 이번 수주가 회사 매출 기반을 넓히는 계기가 될 것이라는 시각이 있을 수 있으나, 원문에는 그러한 전망이 직접 제시되어 있지는 않다."
+  },
+  {
+   "id": "aethersemiconductor/27346",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-01T01:41:18+00:00",
+   "url": "https://t.me/aethersemiconductor/27346",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "매일경제",
+    "url": "https://www.mk.co.kr/news/business/12221810",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "SK하이닉스가 미국 오하이오주 뉴올버니에 있는 인텔 반도체 캠퍼스 용지에 D램 생산공장(팹)을 연내 착공하는 계획을 세우고 정부와 세부 협의에 나서기로 했다. 미국 첨단 제조 투자 세액공제 혜택을 받으려면 12월 중 착공해야 하는 점이 이번 추진의 배경으로 꼽힌다. 해외 팹에 적용될 D램 전공정 기술이 국가핵심기술에 해당하면 해외 이전 전에 산업통상부 승인을 받아야 하므로, 이 절차를 정부와 조율하는 것이 핵심 과제다. 계획이 실행되면 국내 반도체 기업이 미국에 짓는 첫 D램 전공정 팹이 된다. 현재 국내 기업의 D램 해외 공장은 SK하이닉스 우시 공장이 유일한데, 이번 계획으로 생산 거점이 미국으로 넓어질 전망이다. 다만 기사에는 투자 규모나 가동 시점에 대한 구체적 내용이 제시되지 않았다."
+  },
+  {
+   "id": "FastStockNews/128759",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-01T02:12:50+00:00",
+   "url": "https://t.me/FastStockNews/128759",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "일본 증시에서도 AI 관련주 강세가 이어지는 가운데, 이비덴(+6.86%)과 소프트뱅크(+5.21%), 무라타(+4.78%) 등이 상승 중이라는 소식이 전해졌다. 글쓴이는 반도체 기판, MLCC, 반도체 장비 업종이 낸드 플래시 완제품 업체인 키옥시아(보합권)보다 강세를 보이는 점이 특징적이라는 시각을 밝혔다."
+  },
+  {
+   "id": "FastStockNews/128781",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-01T06:42:34+00:00",
+   "url": "https://t.me/FastStockNews/128781",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "크래프톤이 자회사 크래프톤그리드를 현금 2,500억원에 취득해 지분 100%를 확보하기로 결정했다는 공시 내용이다. 취득 목적은 AI 데이터센터 구축 및 운영이며, 취득 예정일은 2027년 1월 29일로 제시됐다. 공시에 적힌 자본 대비 3.48%, 시총 대비 2.65%라는 비율을 두고, 이번 투자 규모가 회사 재무 구조에 비해 크지 않다는 시각으로 볼 수 있다는 의견도 함께 전해졌다."
+  },
+  {
+   "id": "hedgecat0301/3017",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-01T07:10:19+00:00",
+   "url": "https://t.me/hedgecat0301/3017",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "키움증권 전략가가 장 후반 아쉬운 흐름에도 큰 악재의 파도는 지나간 듯하다고 진단하며, 올해는 강세장보다 약세장으로 기억될 한해라는 시각을 밝혔다. 코스피가 5개월 만에 9,000pt에서 4,000pt대까지 밀린 점을 짚었고, 실적이 좋아져도 주가가 빠지고 밸류에이션이 낮아도 싸다는 말이 통하지 않는 어려운 시장이라는 의견을 전했다. 아울러 한국경제 베스트 애널리스트 투표를 독려하며 전략팀 구성원들도 함께 언급했다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-01",
+  "collected_at": "2026-12-01T18:16:16+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 15,
+  "summary_failed": 1,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

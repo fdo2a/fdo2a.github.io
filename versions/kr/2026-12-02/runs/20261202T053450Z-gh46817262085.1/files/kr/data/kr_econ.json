@@ -1,0 +1,133 @@
+{
+  "source": "ECOS (한국은행 경제통계시스템)",
+  "series": {
+    "국고채 3년": {
+      "value": 3.693,
+      "date": "2026-12-01",
+      "unit": "연%",
+      "item_name": "국고채(3년)",
+      "prev": 3.674,
+      "prev_date": "2026-11-30",
+      "bp": 1.9
+    },
+    "국고채 10년": {
+      "value": 3.86,
+      "date": "2026-12-01",
+      "unit": "연%",
+      "item_name": "국고채(10년)",
+      "prev": 3.841,
+      "prev_date": "2026-11-30",
+      "bp": 1.9
+    },
+    "CD 91일": {
+      "value": 3.4,
+      "date": "2026-12-01",
+      "unit": "연%",
+      "item_name": "CD(91일)",
+      "prev": 3.4,
+      "prev_date": "2026-11-30",
+      "bp": 0.0
+    },
+    "회사채 AA- 3년": {
+      "value": 4.354,
+      "date": "2026-12-01",
+      "unit": "연%",
+      "item_name": "회사채(3년, AA-)",
+      "prev": 4.334,
+      "prev_date": "2026-11-30",
+      "bp": 2.0
+    },
+    "한국은행 기준금리": {
+      "value": 3.0,
+      "date": "2026-10",
+      "unit": "연%",
+      "item_name": "한국은행 기준금리",
+      "prev": 3.0,
+      "prev_date": "2026-09",
+      "bp": 0.0
+    }
+  },
+  "missing": [],
+  "expectations": {
+    "policy": {
+      "label": "정책 기대",
+      "numerator": "국고채 3년",
+      "denominator": "한국은행 기준금리",
+      "note": "3년물이 기준금리보다 얼마나 위인가 — 정책 경로와 기간프리미엄이 섞여 있다",
+      "bp": 69.3,
+      "date": "2026-12-01",
+      "sessions": 535,
+      "change_bp": 1.9,
+      "prev_date": "2026-11-30",
+      "standing": {
+        "percentile": 66.7,
+        "sessions": 535,
+        "window": "2년",
+        "days": null,
+        "share_pct": null,
+        "side": "mid",
+        "short": "한가운데쯤",
+        "text": "최근 2년(535거래일)의 한가운데쯤"
+      }
+    },
+    "growth": {
+      "label": "성장 기대",
+      "numerator": "국고채 10년",
+      "denominator": "국고채 3년",
+      "note": "커브 기울기 — 장기 성장·물가 기대가 단기 정책 기대를 얼마나 웃도나",
+      "bp": 16.7,
+      "date": "2026-12-01",
+      "sessions": 535,
+      "change_bp": 0.0,
+      "prev_date": "2026-11-30",
+      "standing": {
+        "percentile": 8.8,
+        "sessions": 535,
+        "window": "2년",
+        "days": 47,
+        "share_pct": null,
+        "side": "low",
+        "short": "이보다 좁았던 날이 47일뿐",
+        "text": "최근 2년(535거래일) 가운데 이보다 좁았던 날이 47일뿐"
+      }
+    },
+    "credit": {
+      "label": "신용 가격",
+      "numerator": "회사채 AA- 3년",
+      "denominator": "국고채 3년",
+      "note": "같은 만기에서 신용 위험에 매겨진 값",
+      "bp": 66.1,
+      "date": "2026-12-01",
+      "sessions": 535,
+      "change_bp": 0.1,
+      "prev_date": "2026-11-30",
+      "standing": {
+        "percentile": 76.3,
+        "sessions": 535,
+        "window": "2년",
+        "days": null,
+        "share_pct": 24,
+        "side": "high",
+        "short": "넓은 쪽 24% 안",
+        "text": "최근 2년(535거래일) 가운데 넓은 쪽 24% 안"
+      }
+    }
+  },
+  "collect": {
+    "status": "partial",
+    "as_of": "2026-12-02",
+    "collected_at": "2026-12-02T14:30:30+09:00",
+    "source": "ECOS (한국은행 경제통계시스템)",
+    "response": "missing: stale:CD 91일:2026-12-01, stale:국고채 10년:2026-12-01, stale:국고채 3년:2026-12-01, stale:회사채 AA- 3년:2026-12-01",
+    "required_ok": false,
+    "missing": [
+      "stale:CD 91일:2026-12-01",
+      "stale:국고채 10년:2026-12-01",
+      "stale:국고채 3년:2026-12-01",
+      "stale:회사채 AA- 3년:2026-12-01"
+    ],
+    "empty": "has_data",
+    "checked": 5,
+    "expected": 5
+  }
+}

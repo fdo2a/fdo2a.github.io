@@ -114,13 +114,18 @@
     }
   },
   "collect": {
-    "status": "ok",
-    "as_of": "2026-12-01",
-    "collected_at": "2026-12-01T18:10:34+09:00",
+    "status": "partial",
+    "as_of": "2026-12-02",
+    "collected_at": "2026-12-02T14:30:30+09:00",
     "source": "ECOS (한국은행 경제통계시스템)",
-    "response": "ok",
-    "required_ok": true,
-    "missing": [],
+    "response": "missing: stale:CD 91일:2026-12-01, stale:국고채 10년:2026-12-01, stale:국고채 3년:2026-12-01, stale:회사채 AA- 3년:2026-12-01",
+    "required_ok": false,
+    "missing": [
+      "stale:CD 91일:2026-12-01",
+      "stale:국고채 10년:2026-12-01",
+      "stale:국고채 3년:2026-12-01",
+      "stale:회사채 AA- 3년:2026-12-01"
+    ],
     "empty": "has_data",
     "checked": 5,
     "expected": 5
