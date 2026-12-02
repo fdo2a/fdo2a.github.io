@@ -1,0 +1,59 @@
+{
+ "section": "us",
+ "date": "2026-12-02",
+ "request_id": "us-2026-12-02-205a6845c184",
+ "draft_sha": "f06f8dd31964186a6bc4a6639684e4cdee5e0bf6",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 1,
+ "skeleton_rejected": 0,
+ "checker_rejected": 1,
+ "style_findings": [],
+ "recorded_at": "2026-12-02T22:21:13Z",
+ "facts_done": true,
+ "final_sha256": "cf786cf42aae96d076eea456abf0a65676edd801d66b07e38a0e11744c10d203",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "강한 PCE·GDP에도 장기물이 내린 것을",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "지금 업종 방향을 표현하면",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "candidate"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

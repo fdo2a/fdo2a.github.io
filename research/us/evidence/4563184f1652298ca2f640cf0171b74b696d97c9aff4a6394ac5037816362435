@@ -1,0 +1,99 @@
+{
+  "report_date": "2026-12-02",
+  "universe": "S&P 500 중 달러 거래대금 상위 60",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "Semiconductors",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Nvidia (NVDA)",
+          "change_pct": -3.16,
+          "close": 151.72,
+          "value": 30310764915.83
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "Interactive Media & Services",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Alphabet Inc. (Class A) (GOOGL)",
+          "change_pct": -2.78,
+          "close": 291.63,
+          "value": 10136793294.79
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Pharmaceuticals",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "Lilly (Eli) (LLY)",
+          "change_pct": 2.44,
+          "close": 1410.55,
+          "value": 4421593405.51
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "Transaction & Payment Processing Services",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "Visa Inc. (V)",
+          "change_pct": 1.92,
+          "close": 433.11,
+          "value": 2464917281.07
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "Biotechnology",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Moderna (MRNA)",
+          "change_pct": 5.93,
+          "close": 252.67,
+          "value": 2280641599.36
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-02",
+    "collected_at": "2026-12-03T06:54:39+09:00",
+    "source": "Wikipedia S&P 500 constituents + yfinance",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 501,
+    "expected": 503
+  }
+}
