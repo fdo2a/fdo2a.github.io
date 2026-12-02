@@ -1,5 +1,5 @@
 {
- "report_date": "2026-12-01",
+ "report_date": "2026-12-02",
  "effective": "2026-11-06T17:30:00-05:00",
  "h41": {
   "candidates": [],
@@ -38,8 +38,8 @@
  },
  "notes": [],
  "today": false,
- "run_id": "46753482998-1",
- "generated": "2026-12-02 07:01 KST",
+ "run_id": "46925650744-1",
+ "generated": "2026-12-03 01:37 KST",
  "checked": {
   "h41": false,
   "qra": false
@@ -54,8 +54,8 @@
  "status": "complete",
  "collect": {
   "status": "ok",
-  "as_of": "2026-12-01",
-  "collected_at": "2026-12-02T07:01:52+09:00",
+  "as_of": "2026-12-02",
+  "collected_at": "2026-12-03T01:37:19+09:00",
   "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
   "response": "ok",
   "required_ok": true,

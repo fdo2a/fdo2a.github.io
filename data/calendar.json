@@ -1,22 +1,8 @@
 {
-  "report_date": "2026-12-01",
-  "generated": "2026-12-02 07:01 KST",
+  "report_date": "2026-12-02",
+  "generated": "2026-12-03 01:37 KST",
   "horizon_days": 10,
   "events": [
-    {
-      "key": "auction-20261202-17-Week",
-      "kind": "auction",
-      "name_ko": "17-Week 국채 입찰 750억 달러",
-      "date": "2026-12-02",
-      "time_et": "11:30",
-      "time_kst": "2026-12-03 01:30",
-      "status": "confirmed",
-      "source": "재무부 입찰 공고",
-      "assets": [
-        "금리"
-      ],
-      "watch": "응찰배율과 간접 낙찰 비중"
-    },
     {
       "key": "release-claims-20261203",
       "kind": "release",
@@ -105,6 +91,20 @@
       "watch": "추세 확인"
     },
     {
+      "key": "release-existing-home-sales-20261209",
+      "kind": "release",
+      "name_ko": "기존주택 판매",
+      "date": "2026-12-09",
+      "time_et": "10:00",
+      "time_kst": "2026-12-10 00:00",
+      "status": "confirmed",
+      "source": "NAR 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
       "key": "fomc-20261209",
       "kind": "fomc",
       "name_ko": "FOMC 성명",
@@ -152,6 +152,16 @@
     }
   ],
   "recent_auctions": [
+    {
+      "date": "2026-12-02",
+      "term": "17-Week",
+      "type": "Bill",
+      "offering_amt": 75000000000.0,
+      "high_yield": 4.438,
+      "bid_to_cover": 2.9,
+      "indirect_pct": 58.2,
+      "dealer_pct": 35.2
+    },
     {
       "date": "2026-12-01",
       "term": "6-Week",
@@ -221,46 +231,6 @@
       "bid_to_cover": 2.43,
       "indirect_pct": 58.2,
       "dealer_pct": 8.6
-    },
-    {
-      "date": "2026-11-24",
-      "term": "5-Year",
-      "type": "Note",
-      "offering_amt": 70000000000.0,
-      "high_yield": 4.719,
-      "bid_to_cover": 2.37,
-      "indirect_pct": 54.3,
-      "dealer_pct": 9.0
-    },
-    {
-      "date": "2026-11-24",
-      "term": "6-Week",
-      "type": "Bill",
-      "offering_amt": 90000000000.0,
-      "high_yield": 4.161,
-      "bid_to_cover": 2.88,
-      "indirect_pct": 60.4,
-      "dealer_pct": 37.3
-    },
-    {
-      "date": "2026-11-24",
-      "term": "52-Week",
-      "type": "Bill",
-      "offering_amt": 54000000000.0,
-      "high_yield": 4.578,
-      "bid_to_cover": 3.04,
-      "indirect_pct": 63.3,
-      "dealer_pct": 30.4
-    },
-    {
-      "date": "2026-11-24",
-      "term": "2-Year",
-      "type": "Note",
-      "offering_amt": 28000000000.0,
-      "high_yield": 0.05,
-      "bid_to_cover": 2.87,
-      "indirect_pct": 60.7,
-      "dealer_pct": 38.6
     }
   ],
   "blackout": {
@@ -270,15 +240,14 @@
   },
   "missing": [],
   "complete": true,
-  "unresolved": [
-    "existing-home-sales"
-  ],
+  "unresolved": [],
   "release_ids": {
     "claims": 180,
     "construction-spending": 229,
     "cpi": 10,
     "durable-goods": 95,
     "employment": 50,
+    "existing-home-sales": 291,
     "factory-orders": 95,
     "gdp": 53,
     "housing-starts": 27,
@@ -292,15 +261,13 @@
     "trade-balance": 51
   },
   "collect": {
-    "status": "partial",
-    "as_of": "2026-12-01",
-    "collected_at": "2026-12-02T07:01:51+09:00",
+    "status": "ok",
+    "as_of": "2026-12-02",
+    "collected_at": "2026-12-03T01:37:16+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
-    "response": "missing: unresolved:existing-home-sales",
-    "required_ok": false,
-    "missing": [
-      "unresolved:existing-home-sales"
-    ],
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
     "empty": "has_data"
   }
 }

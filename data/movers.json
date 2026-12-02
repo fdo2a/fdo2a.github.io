@@ -1,142 +1,99 @@
 {
-  "report_date": "2026-12-01",
+  "report_date": "2026-12-02",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
       "industry": "Semiconductors",
-      "direction": "up",
+      "direction": "down",
       "reasons": [
-        "지수 기여 상위",
-        "이상 등락"
+        "지수 기여 하위"
       ],
       "members": [
         {
           "name": "Nvidia (NVDA)",
-          "change_pct": 2.7,
-          "close": 156.67,
-          "value": 35717026449.8
-        },
-        {
-          "name": "Broadcom (AVGO)",
-          "change_pct": 5.41,
-          "close": 341.86,
-          "value": 8576940898.04
-        },
-        {
-          "name": "Micron Technology (MU)",
-          "change_pct": 5.96,
-          "close": 731.58,
-          "value": 25973935721.38
-        },
-        {
-          "name": "Advanced Micro Devices (AMD)",
-          "change_pct": 8.4,
-          "close": 463.7,
-          "value": 13496097361.09
-        },
-        {
-          "name": "Marvell Technology (MRVL)",
-          "change_pct": 6.03,
-          "close": 153.67,
-          "value": 7029402024.54
-        },
-        {
-          "name": "Intel (INTC)",
-          "change_pct": 5.64,
-          "close": 62.54,
-          "value": 6219107273.92
-        },
-        {
-          "name": "Analog Devices (ADI)",
-          "change_pct": 5.22,
-          "close": 369.19,
-          "value": 1975265455.98
+          "change_pct": -3.57,
+          "close": 151.08,
+          "value": 14527203180.99
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "Systems Software",
+      "industry": "Interactive Media & Services",
       "direction": "down",
       "reasons": [
         "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Microsoft (MSFT)",
-          "change_pct": -2.41,
-          "close": 475.46,
-          "value": 15942347056.39
+          "name": "Alphabet Inc. (Class C) (GOOG)",
+          "change_pct": -2.45,
+          "close": 289.32,
+          "value": 1885801405.78
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "down",
+      "industry": "Pharmaceuticals",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Apple Inc. (AAPL)",
-          "change_pct": -0.79,
-          "close": 351.19,
-          "value": 12944709668.77
+          "name": "Lilly (Eli) (LLY)",
+          "change_pct": 3.1,
+          "close": 1419.61,
+          "value": 1518495758.1
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "Electrical Components & Equipment",
+      "industry": "Transaction & Payment Processing Services",
       "direction": "up",
       "reasons": [
-        "이상 등락"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Bloom Energy (BE)",
-          "change_pct": 18.09,
-          "close": 227.22,
-          "value": 9340517547.26
+          "name": "Visa Inc. (V)",
+          "change_pct": 1.78,
+          "close": 432.53,
+          "value": 635750325.94
         }
       ]
     },
     {
       "id": "g5",
       "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "up",
+      "direction": "down",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Dell Technologies (DELL)",
-          "change_pct": 7.49,
-          "close": 353.01,
-          "value": 3442200252.21
-        },
-        {
-          "name": "Seagate Technology (STX)",
-          "change_pct": 5.33,
-          "close": 593.65,
-          "value": 2735773210.61
+          "name": "Sandisk (SNDK)",
+          "change_pct": -7.4,
+          "close": 86.93,
+          "value": 5088365325.22
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-01",
-    "collected_at": "2026-12-02T06:54:52+09:00",
+    "as_of": "2026-12-02",
+    "collected_at": "2026-12-03T01:31:41+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
     "missing": [],
     "empty": "has_data",
-    "checked": 502,
+    "checked": 501,
     "expected": 503
   }
 }
