@@ -1,0 +1,88 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-01",
+ "status": "none",
+ "reason": "analysis_unverified",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-02T07:57:06+00:00",
+ "cutoff_at": "2026-12-02T07:57:06+00:00",
+ "model": {
+  "pick": "sonnet",
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "e324291a1cf1e1f9905be7278d6b3d9977fcd0fc",
+  "sha256": "3c09aa876d9bc101fd5efe194e9c73523e23340a20795cda1c5007bfd84177dd"
+ },
+ "counts": {
+  "harvest": 209,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 89802,
+   "out": 23329
+  },
+  "discovery": "ok",
+  "hosts": {
+   "cnbc.com": "ok",
+   "theguardian.com": "short",
+   "aljazeera.com": "short",
+   "bbc.co.uk": "ok",
+   "channelnewsasia.com": "ok"
+  },
+  "notes": [],
+  "gdelt": "ok",
+  "grounded": {
+   "claims": "6/6",
+   "pairs": "3/3",
+   "obs": "7/7"
+  },
+  "verified": {
+   "pairs": 2,
+   "claims": 4,
+   "obs": 7,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[1]",
+    "edges[2]",
+    "memo[0]",
+    "worry.unlikely[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "structure:unverified",
+    "memo[0]:unverified",
+    "worry.most[0]:unverified",
+    "worry.unlikely[0]:unverified"
+   ]
+  }
+ },
+ "event": {
+  "topic_ko": "젠슨 황 의회 비공개 증언과 메가스피드 경유 칩 유출 의혹",
+  "query": "huang jensen blindness",
+  "trigger": []
+ },
+ "problems": [
+  "structure:unverified",
+  "memo[0]:unverified",
+  "worry.most[0]:unverified",
+  "worry.unlikely[0]:unverified"
+ ],
+ "content_hash": "91f0d524211308af"
+}
