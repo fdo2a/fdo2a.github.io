@@ -13,9 +13,9 @@
       "members": [
         {
           "name": "Nvidia (NVDA)",
-          "change_pct": -3.22,
-          "close": 151.62,
-          "value": 16316433007.66
+          "change_pct": -2.78,
+          "close": 152.31,
+          "value": 17809360663.09
         }
       ]
     },
@@ -28,10 +28,10 @@
       ],
       "members": [
         {
-          "name": "Alphabet Inc. (Class C) (GOOG)",
-          "change_pct": -2.48,
-          "close": 289.24,
-          "value": 2159754139.36
+          "name": "Alphabet Inc. (Class A) (GOOGL)",
+          "change_pct": -2.03,
+          "close": 293.89,
+          "value": 3556848279.67
         }
       ]
     },
@@ -45,9 +45,9 @@
       "members": [
         {
           "name": "Lilly (Eli) (LLY)",
-          "change_pct": 2.77,
-          "close": 1415.03,
-          "value": 1723384883.1
+          "change_pct": 2.28,
+          "close": 1408.28,
+          "value": 2080778454.75
         }
       ]
     },
@@ -62,24 +62,24 @@
         {
           "name": "Visa Inc. (V)",
           "change_pct": 1.66,
-          "close": 432.01,
-          "value": 736101855.64
+          "close": 432.02,
+          "value": 871198549.25
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "down",
+      "industry": "Biotechnology",
+      "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Sandisk (SNDK)",
-          "change_pct": -6.03,
-          "close": 88.21,
-          "value": 5672712356.08
+          "name": "Moderna (MRNA)",
+          "change_pct": 5.83,
+          "close": 252.43,
+          "value": 1342765753.41
         }
       ]
     }
@@ -87,13 +87,13 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-02",
-    "collected_at": "2026-12-03T02:07:33+09:00",
+    "collected_at": "2026-12-03T02:45:38+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
     "missing": [],
     "empty": "has_data",
-    "checked": 501,
+    "checked": 500,
     "expected": 503
   }
 }
