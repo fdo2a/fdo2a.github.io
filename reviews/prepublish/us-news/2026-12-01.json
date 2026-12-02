@@ -1,0 +1,30 @@
+{
+ "section": "us-news",
+ "date": "2026-12-01",
+ "request_id": "us-news-2026-12-01-95421ceed7b9",
+ "draft_sha": "ffb41725a7188ee7130832671977c59973faec46",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 0,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-02T15:14:05Z",
+ "facts_done": true,
+ "final_sha256": "2fe4cf90e0a1b76bdf8defd40b9b15419b9c067b8d32a245a7cc9135c9d2e328",
+ "clarity": [],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
