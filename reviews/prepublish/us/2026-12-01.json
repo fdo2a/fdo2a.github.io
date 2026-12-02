@@ -1,12 +1,52 @@
 {
  "section": "us",
  "date": "2026-12-01",
- "request_id": "us-2026-12-01-8d605bbab195",
- "state": "suspicious_output",
- "reason": "검토 답을 버렸다(인코딩 덩어리)",
- "hold": true,
- "recorded_at": "2026-12-01T22:25:52Z",
- "attempt": 1,
- "last_counted": "suspicious_output",
- "next": "retry"
+ "request_id": "us-2026-12-01-c5dc04bac6dd",
+ "draft_sha": "f5da14a3e324378dba79c2faceaa868b1098f0b1",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 1,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-02T15:03:40Z",
+ "facts_done": true,
+ "final_sha256": "3503de9edefff2f1a3f269236c8ff1b503916d175aa5d7cbfeac827aa8dd26db",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "5년 뒤 5년 명목금리는",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "당월 추정치는 예비치라 수정 폭이 크고",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }

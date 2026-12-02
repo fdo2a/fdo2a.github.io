@@ -1,0 +1,255 @@
+{
+  "source": "ISM Manufacturing PMI Report, November 2026 (user-supplied link https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/, read in the user's browser 2026-12-02 KST). Numbers and short paraphrase only; no text reproduced",
+  "release_et": "2026-12-01 10:00",
+  "release_kst": "2026-12-02 00:00",
+  "period": "2026-11",
+  "kind": "final",
+  "chair": "Susan Spence",
+  "headline": {
+    "manufacturing_pmi": {
+      "value": 55.4,
+      "prev": 55.5,
+      "chg": -0.1,
+      "direction": "growing",
+      "rate": "slower",
+      "trend_months": 11,
+      "note": "11th month of expansion after a 10-month contraction"
+    }
+  },
+  "components": {
+    "new_orders": {
+      "value": 56.9,
+      "prev": 55.5,
+      "chg": 1.4,
+      "direction": "growing",
+      "rate": "faster",
+      "trend_months": 11
+    },
+    "production": {
+      "value": 54.8,
+      "prev": 59.0,
+      "chg": -4.2,
+      "direction": "growing",
+      "rate": "slower",
+      "trend_months": 13
+    },
+    "employment": {
+      "value": 54.2,
+      "prev": 52.4,
+      "chg": 1.8,
+      "direction": "growing",
+      "rate": "faster",
+      "trend_months": 5
+    },
+    "supplier_deliveries": {
+      "value": 60.2,
+      "prev": 59.1,
+      "chg": 1.1,
+      "direction": "slowing",
+      "rate": "faster",
+      "trend_months": 12,
+      "note": "inverted index: above 50 = slower deliveries"
+    },
+    "inventories": {
+      "value": 51.0,
+      "prev": 51.4,
+      "chg": -0.4,
+      "direction": "growing",
+      "rate": "slower",
+      "trend_months": 2
+    },
+    "customers_inventories": {
+      "value": 42.6,
+      "prev": 41.6,
+      "chg": 1.0,
+      "direction": "too low",
+      "rate": "slower",
+      "trend_months": 26
+    },
+    "prices": {
+      "value": 70.2,
+      "prev": 75.2,
+      "chg": -5.0,
+      "direction": "increasing",
+      "rate": "slower",
+      "trend_months": 26
+    },
+    "backlog_of_orders": {
+      "value": 53.6,
+      "prev": 54.6,
+      "chg": -1.0,
+      "direction": "growing",
+      "rate": "slower",
+      "trend_months": 11
+    },
+    "new_export_orders": {
+      "value": 52.5,
+      "prev": 51.2,
+      "chg": 1.3,
+      "direction": "growing",
+      "rate": "faster",
+      "trend_months": 5
+    },
+    "imports": {
+      "value": 55.4,
+      "prev": 52.9,
+      "chg": 2.5,
+      "direction": "growing",
+      "rate": "faster",
+      "trend_months": 10
+    }
+  },
+  "overall_economy": {
+    "direction": "growing",
+    "trend_months": 25,
+    "threshold_pmi": 47.5,
+    "implied_real_gdp_annualized_pct": 2.7
+  },
+  "breadth": {
+    "industries_growing": 12,
+    "industries_contracting": 5,
+    "industries_total": 18,
+    "largest_six_expanding": 5,
+    "mfg_gdp_contracting_pct": {
+      "value": 11,
+      "prev": 6
+    },
+    "mfg_gdp_strong_contraction_pct": {
+      "value": 7,
+      "prev": 6,
+      "note": "composite PMI 45 or lower"
+    },
+    "subindexes_in_pmi_faster": [
+      "new_orders",
+      "employment",
+      "supplier_deliveries"
+    ],
+    "subindexes_in_pmi_slower": [
+      "production",
+      "inventories"
+    ]
+  },
+  "response_shares_pct": {
+    "new_orders": {
+      "higher": 26.1,
+      "same": 57.1,
+      "lower": 16.8,
+      "prev_higher": 24.2,
+      "prev_lower": 16.9
+    },
+    "production": {
+      "higher": 22.9,
+      "same": 61.3,
+      "lower": 15.8,
+      "prev_higher": 27.6,
+      "prev_lower": 11.5
+    },
+    "employment": {
+      "higher": 16.6,
+      "same": 72.1,
+      "lower": 11.3,
+      "prev_higher": 14.4,
+      "prev_lower": 10.8
+    },
+    "prices": {
+      "higher": 44.3,
+      "same": 51.7,
+      "lower": 4.0,
+      "prev_higher": 53.1,
+      "prev_lower": 2.8
+    }
+  },
+  "sentiment": {
+    "comments_positive_pct": 38,
+    "comments_negative_pct": 62,
+    "pos_to_neg_ratio": "1:1.7",
+    "prev_pos_to_neg_ratio": "1:2",
+    "negative_comment_mentions_pct": {
+      "pricing_volatility": 73,
+      "pricing_volatility_prev": 62,
+      "longer_lead_times": 40,
+      "tariffs": 27,
+      "iran_war": 21
+    },
+    "new_orders_pos_to_neg": "1.8:1 (same as Oct)",
+    "production_pos_to_neg": "2:1 (same as Oct)",
+    "employment_hiring_to_reducing": "1.7:1 (Oct 1.8:1)",
+    "new_export_orders_pos_to_neg": "2.4:1"
+  },
+  "prices_drivers_per_chair": [
+    "steel and aluminum price increases across the value chain",
+    "tariffs on many imported goods",
+    "petroleum-based products up on the Middle East conflict"
+  ],
+  "buying_policy_avg_days": {
+    "capex": {
+      "value": 175,
+      "prev": 175
+    },
+    "production_materials": {
+      "value": 91,
+      "prev": 87
+    },
+    "mro": {
+      "value": 47,
+      "prev": 46
+    }
+  },
+  "short_supply": [
+    "electrical components (17 months)",
+    "electronic components (21)",
+    "memory (11)",
+    "printed circuit boards (5)",
+    "semiconductors",
+    "steel (5)",
+    "steel products"
+  ],
+  "up_in_price_selected": [
+    "aluminum",
+    "copper",
+    "steel (several grades)",
+    "resins",
+    "freight",
+    "fuel",
+    "natural gas",
+    "semiconductors",
+    "electronic components",
+    "printed circuit boards"
+  ],
+  "down_in_price": [
+    "aluminum (also up)",
+    "copper (also up)"
+  ],
+  "gov_series_thresholds": {
+    "new_orders_census": 51.9,
+    "production_fed_ip": 52.0,
+    "employment_bls": 50.3,
+    "inventories_bea": 44.5,
+    "prices_ppi_intermediate": 52.8
+  },
+  "last_12_months_pmi": {
+    "2026-11": 55.4,
+    "2026-10": 55.5,
+    "2026-09": 54.5,
+    "2026-08": 54.6,
+    "2026-07": 55.6,
+    "2026-06": 53.3,
+    "2026-05": 54.0,
+    "2026-04": 52.7,
+    "2026-03": 52.7,
+    "2026-02": 52.4,
+    "2026-01": 52.6,
+    "2025-12": 47.9,
+    "avg_12m": 53.4,
+    "high": 55.6,
+    "low": 47.9
+  },
+  "direction_only": {
+    "respondent_themes": "tariffs paid and purchase price variance hurting profit (transportation equipment); steel mill past dues and rising steel prices threaten supply (fabricated metals); fuel and energy costs starting to ease, some transport relief (primary metals, transportation equipment); high mortgage rates slowing housing-linked demand (machinery); domestic raw materials cited as roughly 40% above European pricing (machinery); demand timing less predictable, inventory decisions harder (computer & electronic)"
+  },
+  "not_on_page": [
+    "consensus forecast",
+    "prior-month revision"
+  ],
+  "next_release_et": "2027-01-05 10:00"
+}
