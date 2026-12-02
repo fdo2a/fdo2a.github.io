@@ -13,9 +13,9 @@
       "members": [
         {
           "name": "Nvidia (NVDA)",
-          "change_pct": -3.57,
-          "close": 151.08,
-          "value": 14527203180.99
+          "change_pct": -3.22,
+          "close": 151.62,
+          "value": 16316433007.66
         }
       ]
     },
@@ -29,9 +29,9 @@
       "members": [
         {
           "name": "Alphabet Inc. (Class C) (GOOG)",
-          "change_pct": -2.45,
-          "close": 289.32,
-          "value": 1885801405.78
+          "change_pct": -2.48,
+          "close": 289.24,
+          "value": 2159754139.36
         }
       ]
     },
@@ -45,9 +45,9 @@
       "members": [
         {
           "name": "Lilly (Eli) (LLY)",
-          "change_pct": 3.1,
-          "close": 1419.61,
-          "value": 1518495758.1
+          "change_pct": 2.77,
+          "close": 1415.03,
+          "value": 1723384883.1
         }
       ]
     },
@@ -61,9 +61,9 @@
       "members": [
         {
           "name": "Visa Inc. (V)",
-          "change_pct": 1.78,
-          "close": 432.53,
-          "value": 635750325.94
+          "change_pct": 1.66,
+          "close": 432.01,
+          "value": 736101855.64
         }
       ]
     },
@@ -77,9 +77,9 @@
       "members": [
         {
           "name": "Sandisk (SNDK)",
-          "change_pct": -7.4,
-          "close": 86.93,
-          "value": 5088365325.22
+          "change_pct": -6.03,
+          "close": 88.21,
+          "value": 5672712356.08
         }
       ]
     }
@@ -87,7 +87,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-02",
-    "collected_at": "2026-12-03T01:31:41+09:00",
+    "collected_at": "2026-12-03T02:07:33+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
