@@ -1,0 +1,37 @@
+{
+ "run_id": "jpd-2026-12-02-1796204116-10125",
+ "session": "2026-12-02",
+ "input_commit": "588221a964fe962d65bbca944e54f878e0f1fb3b",
+ "html_sha256": "41aec97eacfb68c5d93b02e29df78d8efd30939330e92de5836b3215219d5513",
+ "snapshot_sha256": "5d7d9fb6e2db31de5bb6e8a009ac27a255301c110d35635ae4083dec86d5d7ed",
+ "news_sha256": "197d03a8f4269c56102549c8b1ad00b0ee4d8f8640874b4287b33c311d3fc723",
+ "telegram_sha256": "bf7143198dd3467cad242a97d0840b3e03faa726c5e813a0c3096183adc56af4",
+ "stock_news_sha256": null,
+ "title": "일본 증시 마감 — 닛케이는 올랐지만 후반에 힘이 빠졌고, 엔 약세와 JGB 금리 상승이 같이 왔다",
+ "summary": "닛케이는 AI·반도체주가 이끌며 올랐지만 후반 상승 폭이 줄었고, 미국 금리 상승으로 엔은 약해지고 JGB 금리는 전 구간에서 올랐다.",
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "finished_at": "2026-12-02T09:38:24.969457+00:00",
+ "published_at": "2026-12-02T09:38:31.302646+00:00"
+}

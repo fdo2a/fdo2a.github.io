@@ -1,0 +1,50 @@
+{
+ "report_date": "2026-12-02",
+ "market": "jp",
+ "collected_utc": "2026-12-02T09:34:36+00:00",
+ "window": {
+  "floor": "2026-12-01T16:30:00+09:00",
+  "ceiling": "2026-12-02T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27379",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-02T06:47:07+00:00",
+   "url": "https://t.me/aethersemiconductor/27379",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "웨드부시",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "키옥시아와 엔비디아는 GB200 NVL72 랙에 144개의 XD8 7.68TB SSD를 장착해 로우당 약 1.1PB 규모의 개념 검증을 시작했으며, GPU가 512바이트 블록 단위로 플래시에 직접 접근하게 하는 엔비디아 SCADA 소프트웨어를 활용한다고 전해졌다. 키옥시아는 GP2 SSD를 공개했지만 GPU당 접근 용량과 지연 시간, 처리량은 밝히지 않았고 상용화 일정도 없다. 이에 대해 성능형과 용량형 플래시 티어 수요가 함께 늘어 NAND의 추가 수요 동인이 될 수 있으나, 솔루션이 아직 구체화되지 않아 필요한 추가 용량은 산정하기 어렵다는 시각이 제시됐다. 엔비디아 설계 여부와 무관하게 KV 캐시 수요는 일정 부분 생길 것이라는 의견도 나왔다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 40,
+  "outside": 9,
+  "chatter": 5,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 25,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 1,
+  "summarized": 1,
+  "news_use": 1
+ },
+ "usable": true
+}
