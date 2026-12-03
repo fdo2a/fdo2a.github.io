@@ -27,6 +27,8 @@ from common.numbers import strip_comments
 from japan import daily_b as B
 from japan import daily_contrib as CBN
 from japan import daily_facts as FX
+from japan import daily_index as IX
+from japan import daily_perf as PF
 from japan import daily_render as R
 from japan.gate import _jo_eok, _text_figures, title_source
 from us.news_expand import caption as news_caption
@@ -362,7 +364,7 @@ def verify_generated(html, snap):
             v.append(f'생성 문장 data-gen="{kind}" 이 {sec} 절의 바로 아래에 있지 않다(부모 {parent or "없음"})')
             continue
         ok.append(frag)
-    where = {t: sec for sec, names in R.table_placeholders(True).items() for t in names}
+    where = {t: sec for sec, names in R.table_placeholders(True, True).items() for t in names}
     for name, frag in R.render_tables(snap).items():
         if not frag:
             continue
@@ -640,6 +642,55 @@ def _check_b_numbers(html, snap, news, exempt, skip, contrib_day=False):
     return v
 
 
+# 업종 기간 막대 날(`daily_perf.has_perf`) — 업종 이름과 **그 업종 자신의** 막대 값·그날 등락률이 한 문장에 함께 있으면 막는다
+# (설계 ② v2 #4: 12/1 식품 0.82% 가 종목 등락률 0.82 와 우연히 같아 기존 허용 숫자로 통과했다). 문장을 나눠 옮기는 경우는
+# 사용자가 받은 알던 한계다.
+def _sector_aliases():
+    out = {}
+    for key, name in IX.SECTORS:
+        names = {name, re.split(r'[·(]', name)[0]}
+        out[key] = sorted(n for n in names if len(n) >= 2)
+    return out
+
+
+_SECTOR_ALIASES = _sector_aliases()
+
+
+def _perf_own(snap):
+    """{업종 키: {(정규화 절댓값, '%')}} — 그 업종의 막대 값 전부와 그날 등락률, 2자리·1자리 반올림."""
+    own = {}
+    vals = PF.values(snap)
+    items = FX.items(snap)
+    for key in IX.SECTOR_KEYS:
+        xs = set(vals.get(key) or ())
+        chg = (items.get(f'sector.{key}.chg_pct') or {}).get('value')
+        if _finite(chg):
+            xs.add(abs(chg))
+        own[key] = {(_canon(round(x, nd)), '%') for x in xs for nd in (1, 2)}
+    return own
+
+
+def _check_perf_copy(html, snap, exempt, skip):
+    v = []
+    own = _perf_own(snap)
+    rest = html.replace(exempt, ' ', 1) if exempt else html
+    for frag in skip:
+        rest = rest.replace(frag, ' ', 1)
+    rest = re.sub(r'<section\b[^>]*\bdata-section="news"[^>]*>.*?</section>', ' ', rest, flags=re.S)
+    rest = re.sub(r'<(script|style|head)\b.*?</\1>', ' ', rest, flags=re.S)
+    sents = _units(rest) + [x for t in _head_texts(html) for x in _units(html_mod.escape(t))]
+    for sent in sents:
+        pairs = set(_b_pairs(sent))
+        if not pairs:
+            continue
+        for key, aliases in _SECTOR_ALIASES.items():
+            if any(a in sent for a in aliases) and pairs & own[key]:
+                v.append(f'업종 기간 수익률·업종 등락률은 표와 막대가 말한다 — 본문에 옮기지 않는다'
+                         f'({IX.SECTOR_NAMES[key]}): 「{sent[:60]}」')
+                break
+    return v
+
+
 def _group_of(snap, attrs):
     gid = re.search(r'data-mover\s*=\s*["\'](g\d+)["\']', attrs)
     return next((g for g in (snap.get('movers') or {}).get('groups') or [] if gid and g['id'] == gid.group(1)), None)
@@ -786,6 +837,8 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
         v += _check_v2_prose(html, snap, news, exempt, verified + boj_secs, _invented)
     if has_b:
         v += _check_b_numbers(html, snap, news, exempt, verified + boj_secs, contrib_day=contrib_day)
+    if v2 and PF.has_perf(snap):
+        v += _check_perf_copy(html, snap, exempt, verified + boj_secs)
     # 움직인 종목 — 원인은 인용한 기사(data-cite) 요약에서만, 아니면 「확인된 재료 없음」(codex 구현 검토 #8)
     stock_by = {str(it.get('guid')): it for it in (stocks or {}).get('items') or []}
     for attrs, inner in movers:

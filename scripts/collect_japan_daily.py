@@ -36,6 +36,7 @@ from japan import daily_facts as JF  # noqa: E402
 from japan import daily_index as IX  # noqa: E402
 from japan import daily_macro as MAC  # noqa: E402
 from japan import daily_movers as MOV  # noqa: E402
+from japan import daily_perf as PF  # noqa: E402
 from japan import daily_prices as PR  # noqa: E402
 from japan import daily_rates as RT  # noqa: E402
 
@@ -320,6 +321,24 @@ def _add_b(snap, root, session):
     snap['facts']['b_diag'] = diag
 
 
+def _add_perf(snap, root, session, fetch):
+    """업종 기간 막대(`japan/daily_perf.py`) — kabutore 받기·읽기 실패는 우리 기록만으로, 계산 예외는 전부 invalid.
+    어느 쪽도 발행을 막지 않는다(설계 ② v3)."""
+    kt, err = None, None
+    try:
+        kt = PF.parse_kabutore(fetch.kabutore_t17())
+    except Exception as e:  # noqa: BLE001 — 막대는 발행을 막지 않는다
+        err = f'받기·읽기 실패 — {_why(e)}'
+    try:
+        with open(os.path.join(root, 'data', 'market_holidays.json'), encoding='utf-8') as fh:
+            hd = json.load(fh)
+        items, diag = PF.compute(session, snap, root, hd, kt=kt, kt_err=err)
+    except Exception as e:  # noqa: BLE001
+        items, diag = PF.all_invalid(session, f'계산 실패: {_why(e)}'), [f'업종 기간 막대 계산 실패 — {_why(e)}']
+    snap['facts']['items'] += items
+    snap['facts']['p_diag'] = diag
+
+
 def _sectors17(fetch, codes, root, status):
     """종목 → TOPIX-17 번호. 커밋된 표에 없는 코드가 있으면(구성 종목 교체) JPX 목록을 다시 받아 표를 바꾼다."""
     path = os.path.join(root, SECTOR17_PATH)
@@ -409,6 +428,7 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
         'facts': JF.build(session, prev, index, jgb, raw, curve),
     }
     _add_b(snap, root, session)
+    _add_perf(snap, root, session, fetch)
     path = os.path.join(root, DAILY_DIR, 'candidate', f'{session}.json')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
@@ -463,6 +483,10 @@ class Live:
             out.append(r.json())
             time.sleep(1)
         return out
+
+    def kabutore_t17(self):
+        """kabutore 업종지수 페이지(≈2 MB, TOPIX-17 종가 시계열 내장) — 기준 시점 값만 쓴다(`daily_perf`)."""
+        return WS.http_get(PF.KT_URL, self.ctx, timeout=30)
 
     def jpx_listing(self):
         return WS.http_get(JPX_LISTING, self.ctx, timeout=60)

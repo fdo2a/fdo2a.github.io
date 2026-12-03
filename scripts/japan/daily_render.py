@@ -12,6 +12,8 @@ from japan import daily_b as B
 from japan import daily_calendar as CAL
 from japan import daily_contrib as CB
 from japan import daily_facts as FX
+from japan import daily_index as IX
+from japan import daily_perf as PF
 from japan import daily_rates as RT
 from scripts.common import post_shell as S
 from scripts.common.hidden import VOID            # 빈 요소 목록은 숨김 판정 공용 모듈과 하나다
@@ -177,6 +179,8 @@ def render_tables(d):
                'macro': _t_macro_v2(d), 'next': _t_next_v2(d)}
         if CB.is_on(d):                     # 기여도 날만 — 그 밖의 날 조립본은 바이트 그대로
             out['contrib'] = _t_contrib(d)
+        if PF.has_perf(d):                  # 업종 기간 막대가 있는 스냅샷만 — 빈 조각이면 자리만 지운다
+            out['perf'] = _t_perf(d)
         return out
     return {'indices': _t_indices(d), 'sectors': _t_sectors(d), 'jgb': _t_jgb(d), 'fx': _t_fx(d),
             'macro': _t_macro(d), 'next': _t_next(d)}
@@ -294,6 +298,69 @@ def _t_contrib(d):
             + _table(['종목', '업종', '등락률', '닛케이 기여'], rows, contrib_caption(c)))
 
 
+# ── 업종 기간별 수익률 막대(2026-12-02) — `daily_perf.has_perf` 인 스냅샷에서만. 미국 일간 막대와 같은 모양 ──────
+PERF_CSS = ('\n.spf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }\n'
+            '.spf-block { background: #fff; border: 1px solid #F2F4F6; border-radius: 14px; padding: 13px 16px;'
+            ' break-inside: avoid; page-break-inside: avoid; min-width: 0; }\n'
+            '.spf-title { font-size: 13.5px; font-weight: 800; color: #0050D9; letter-spacing: 0.03em; margin: 0 0 8px; }\n'
+            '.spf-row { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }\n'
+            '.spf-name { flex: 0 0 116px; font-size: 12.5px; font-weight: 600; color: #4E5968; text-align: right;'
+            ' white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n'
+            '.spf-track { flex: 1 1 auto; height: 13px; min-width: 0; }\n'
+            '.spf-bar { height: 13px; border-radius: 4px; min-width: 2px; }\n'
+            '.spf-bar.p { background: #00A85A; } .spf-bar.n { background: #FF4040; }\n'
+            '.spf-val { flex: 0 0 58px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }\n'
+            '.spf-val.p { color: #00A85A; } .spf-val.n { color: #FF4040; } .spf-val.z { color: #8B95A1; }\n'
+            '@media (max-width: 560px) { .spf-grid { grid-template-columns: 1fr; }'
+            ' .spf-name { flex-basis: 96px; font-size: 12px; } }\n')
+
+
+def _md(iso):
+    d = date.fromisoformat(iso)
+    return f'{d.month}월 {d.day}일'
+
+
+def perf_caption(d):
+    items = FX.items(d)
+    shown = PF.blocks(d)
+    anchors = []
+    for h, label, _ in shown:
+        e = (items.get(f'p.sector.{IX.SECTOR_KEYS[0]}.{h}') or {}).get('ends') or []
+        if e:
+            a = e[0]['date']
+            anchors.append(f'{label} {_md(a) if a[:4] == d["session"][:4] else f"{a[:4]}년 {_md(a)}"}')
+    cap = (f'TOPIX-17 업종지수(일본거래소그룹 공표 종가) 기준, {day_ko(d["session"])} 마감 · 각 기간 기준일 종가 대비 '
+           f'등락률(기준일 {", ".join(anchors)}).')
+    if 'kabutore' in PF.sources(d):
+        cap += (' 우리 기록이 닿지 않는 기준일 값은 가부트레(kabutore.biz) 공개 시계열에서 가져오되, 일본거래소그룹 '
+                '공표 종가와 겹치는 날을 모두 대조해 같을 때만 쓴다.')
+    missing = [label for h, _, label in PF.HORIZONS if h not in {b[0] for b in shown}]
+    if missing:
+        cap += f' {"·".join(missing)} 막대는 기준 값을 확인하지 못해 싣지 않았다.'
+    return cap
+
+
+def _t_perf(d):
+    shown = PF.blocks(d)
+    if not shown:
+        return ''
+    out = []
+    for _, label, rows in shown:
+        # 높은 값부터 — 부호는 반올림 전 방향(`direction`)을 따른다(−0.00 도 내린 것)
+        vals = sorted(rows, key=lambda r: abs(r[1]) if (r[2] or 0) > 0 else -abs(r[1]), reverse=True)
+        top = max(abs(v) for _, v, _ in vals) or 1
+        lines = []
+        for key, v, direction in vals:
+            cls = 'p' if direction and direction > 0 else 'n' if direction and direction < 0 else 'z'
+            mark = '+' if cls == 'p' else '-' if cls == 'n' else ''
+            w = max(round(abs(v) / top * 100), 1)
+            bar = '' if cls == 'z' else f'<div class="spf-bar {cls}" style="width:{w}%"></div>'
+            lines.append(f'<div class="spf-row"><span class="spf-name">{_e(IX.SECTOR_NAMES[key])}</span>'
+                         f'<div class="spf-track">{bar}</div><span class="spf-val {cls}">{mark}{abs(v):.2f}%</span></div>')
+        out.append(f'<div class="spf-block"><div class="spf-title">{label} 수익률</div>' + ''.join(lines) + '</div>')
+    return '<div class="spf-grid">' + ''.join(out) + f'</div><p class="caption">{perf_caption(d)}</p>'
+
+
 # ── B(평소와의 차이) 열 — `daily_b.has_b` 인 스냅샷에서만. 값은 수집기가 `facts` 에 고정한 것만 읽는다 ──────
 B_IDX_CAPTION = (' 거래일 열은 휴장일을 뺀 N거래일 전 종가 대비 등락률, 평소 대비는 그날 등락폭을 직전 20거래일 '
                  '평균 등락폭으로 나눈 배수. 계산할 종가가 없는 칸은 「—」.')
@@ -362,6 +429,7 @@ GEN_PLACEHOLDERS = {'equity': ('topix', 'sectors'), 'bonds': ('curve',)}
 B_GEN_PLACEHOLDERS = {'equity': ('usual',)}      # B 가 있는 스냅샷만(`daily_b.has_b`) — 옛 글의 요구는 그대로
 C_PLACEHOLDERS = {'equity': ('contrib',)}        # 기여도 날만(`daily_contrib.is_on`) — 코드 표 자리
 C_GEN_PLACEHOLDERS = {'equity': ('contrib',)}    # 기여도 날만 — 생성 문장 자리
+P_PLACEHOLDERS = {'equity': ('perf',)}           # 업종 기간 막대가 있는 스냅샷만(`daily_perf.has_perf`)
 _TOKEN = re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][\w-]*)((?:"[^"]*"|\'[^\']*\'|[^>"\'])*)>', re.S)
 _RAW = re.compile(r'(?is)<(script|style)\b')
 
@@ -412,7 +480,7 @@ def open_tokens(html):
     return {start: (stack[-1][1] if stack else None) for kind, _, start, _, stack in walk(html) if kind == 'open'}
 
 
-def validate_v2(body, b=False, c=False):
+def validate_v2(body, b=False, c=False, p=False):
     """2판 본문의 구조 — 자리표시자는 그 절 <section> 의 바로 아래 자식, 맨 바깥은 <section> 만,
     숨기는 속성·style·script·data-gen 금지(11회차 (b)2·12회차). 오류 목록."""
     errs = []
@@ -441,7 +509,7 @@ def validate_v2(body, b=False, c=False):
             wanted[f'<!--G:{n}-->'] = sec
     for tag in sorted(set(re.findall(r'<!--G:[^>]*?-->', body)) - set(wanted)):
         errs.append(f'{tag} 는 오늘 쓸 수 없는 생성 문장 자리다 — 진단의 「생성 문장」 줄에 나온 것만 둔다')
-    for sec, names in table_placeholders(c).items():
+    for sec, names in table_placeholders(c, p).items():
         for n in names:
             wanted[f'<!--T:{n}-->'] = sec
     comments = [(body[a:b], stack) for kind, _, a, b, stack in walk(body) if kind == 'comment']
@@ -461,13 +529,14 @@ def validate_v2(body, b=False, c=False):
     return list(dict.fromkeys(errs))
 
 
-def table_placeholders(c=False):
-    """그날 본문에 둘 코드 표 자리 — 기여도 날이면 주식 절에 `contrib` 이 더해진다."""
-    if not c:
+def table_placeholders(c=False, p=False):
+    """그날 본문에 둘 코드 표 자리 — 기여도 날이면 주식 절에 `contrib`, 막대가 있는 날이면 `perf` 가 더해진다."""
+    if not c and not p:
         return PLACEHOLDERS
     out = dict(PLACEHOLDERS)
-    for sec, names in C_PLACEHOLDERS.items():
-        out[sec] = out.get(sec, ()) + names
+    for extra in ((C_PLACEHOLDERS,) if c else ()) + ((P_PLACEHOLDERS,) if p else ()):
+        for sec, names in extra.items():
+            out[sec] = out.get(sec, ()) + names
     return out
 
 
@@ -475,7 +544,7 @@ def _plain_text(fragment):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', fragment)).strip()
 
 
-def validate_body(body, want, schema=None, b=False, c=False):
+def validate_body(body, want, schema=None, b=False, c=False, p=False):
     errs = []
     low = body.lower()
     for tag in ('<!doctype', '<html', '<head', '<body'):
@@ -502,7 +571,7 @@ def validate_body(body, want, schema=None, b=False, c=False):
             errs.append('data-section="views" 절에 data-tg-section 표식이 없다 — '
                         '<section class="card" data-section="views" data-tg-section>')
     inner = dict(found)
-    for sec, phs in table_placeholders(c).items():
+    for sec, phs in table_placeholders(c, p).items():
         for ph in phs:
             tag = f'<!--T:{ph}-->'
             n = body.count(tag)
@@ -511,7 +580,7 @@ def validate_body(body, want, schema=None, b=False, c=False):
             elif sec in inner and tag not in inner[sec]:
                 errs.append(f'{tag} 가 {sec} 절 밖에 있다')
     if schema == FX.SCHEMA:
-        errs += [e for e in validate_v2(body, b=b, c=c) if e not in errs]
+        errs += [e for e in validate_v2(body, b=b, c=c, p=p) if e not in errs]
         errs += [e for e in _v2_section_opens(body) if e not in errs]
     return errs
 
@@ -598,6 +667,9 @@ def assemble(body, meta, d):
     s = d['session']
     # 일본은행 절이 있는 날만 인용 카드 조판을 더한다 — 없는 날의 조립본은 바이트 그대로(옛 판 재연 시험)
     cb_css = CB_CSS if re.search(r'data-section="boj"', body) else ''
+    # 막대가 실린 날만 막대 조판을 더한다 — 없는 날(옛 글·실을 기간 없음)의 조립본은 바이트 그대로
+    if v2 and PF.has_perf(d) and render_tables(d).get('perf'):
+        cb_css += PERF_CSS
     url = f'https://fdo2a.github.io/japan/daily/{s}.html'
     title, summary = S.escape(meta['title'].strip()), S.escape(meta['summary'].strip())
     wd = S.WEEKDAYS[date.fromisoformat(s).weekday()]
