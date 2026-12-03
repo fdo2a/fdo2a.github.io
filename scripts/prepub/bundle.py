@@ -29,6 +29,56 @@ NEWS_WS_FILES = {'us-news': (('news/{date}.json', 'bytes'), ('market_data.json',
                  'kr-news': (('news/{date}.json', 'json'),)}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
+# 주간 3종(2026-12-03, 설계 weekly_prepub v1.4 §2.1·2.3 — 로컬 `../plans/attachments/2026-11-17-prepub-all/weekly_prepub_design_v1.md`).
+# 날짜 칸은 **그 주 ISO 금요일 WD** 다(기록 `reviews/prepublish/<섹션>/<WD>.json`, 요청 ID `<섹션>-<WD>-…`). 글 경로만
+# WD 의 ISO 주로 되짚는다(`post_path`).
+WEEKLY_POST = {'us-weekly': 'weekly/{key}.html', 'kr-weekly': 'kr/weekly/{key}.html',
+               'jp-weekly': 'japan/posts/{key}.html'}
+# 주간 근거 — 작성자가 읽는 파일의 절반이 제출 때 어느 커밋에도 없다(이 런이 만든다 — 발행 커밋 516bbdd0 이 처음 넣는다).
+# 그래서 일간처럼 커밋에서 꺼내지 않고 **작업 공간의 바이트를 묶음에 싣는다**(`ev01`…). 어떻게 싣나:
+#   ws   — 이 런이 만들었다(작업 공간에만 있을 수 있다). 있어야 한다. HEAD 와 견주지 않는다.
+#   head — HEAD 와 바이트가 같아야 한다(다르면 손댄 자료 — 묶지 않는다). 있어야 한다.
+#   opt  — head 와 같되 작업 공간에 없으면 싣지 않는다(`data/history/close_check.jsonl` 은 W48 뒤에 생겼다).
+#   prev — 지난주(`{pk}` = WD 7일 전의 ISO 주). HEAD 에 있을 때만 싣는다 — 없으면 프롬프트가 「지난주 자료 없음」.
+#   days — 그 주 일간 글(집계의 start_date~end_date). HEAD 에 있는 날만 — recap 만 받은 검토의 오탐(7a8ffb60 기각 2건).
+# KR 집계는 `ws` 다(12/03 「받아」 (가)): STEP 5 게이트가 원장과 어긋난 집계를 `kr/period.py --refinalize` 로 다시 만들고
+# 그 판을 발행 커밋에 넣는다(63c7662c, WEEKLY_ORCHESTRATOR STEP 5) — HEAD 와 같아야 한다고 하면 고친 주가 늘 선다.
+# KR `kr_flows.json` 은 날짜 없이 덮어쓰는 파일이라 `ws` 다 — 마지막 거래일 당일 잠정 수급이 원장에는 아직 없다
+# (`kr/weekly_facts.py`). 늦은 글은 그 주 끝 커밋 판으로 갈아 놓고 돈다(`late_workspace.py pin`).
+# 연구 원장(8.2 MB)·기사 본문은 싣지 않는다(설계 §2.3).
+WEEKLY_EVIDENCE = {
+    'us-weekly': (('recap_us.json', 'ws'), ('data/weekly_ext/{key}.insight.json', 'ws'),
+                  ('data/period_scorecard.json', 'ws'), ('data/history/period_scorecard.jsonl', 'ws'),
+                  ('data/weekly/{key}.json', 'head'), ('data/history/market.jsonl', 'head'),
+                  ('data/history/macro.jsonl', 'head'), ('data/history/releases.jsonl', 'head'),
+                  ('data/history/close_check.jsonl', 'opt'), ('data/weekly/{pk}.json', 'prev'),
+                  ('posts/{day}.html', 'days')),
+    'kr-weekly': (('recap_kr.json', 'ws'), ('kr/data/weekly/{key}.json', 'ws'), ('data/period_scorecard.json', 'ws'),
+                  ('kr/data/kr_flows.json', 'ws'), ('kr/data/history/kr_market.jsonl', 'head'),
+                  ('data/history/macro.jsonl', 'head'), ('kr/data/weekly/{pk}.json', 'prev'),
+                  ('kr/posts/{day}.html', 'days')),
+    'jp-weekly': (('japan/data/{key}.json', 'ws'), ('japan/data/{key}.news.json', 'ws'),
+                  ('japan/data/{pk}.json', 'prev'), ('japan/posts/{pk}.html', 'prev')),
+}
+WEEKLY_AGG = {'us-weekly': 'data/weekly/{key}.json', 'kr-weekly': 'kr/data/weekly/{key}.json'}
+# US 진단 파일의 `next_events` 는 조립이 meta.json(작성자 출력)에서 옮겨 적은 것이다(build_weekly_insight assemble) —
+# 근거가 아니다(12/03 「받아」 (나), 516bbdd0 4건). 묶음 판에서 그 칸만 뺀다. 「다음 주」 표의 그 행은 일간 글로 가른다.
+WRITER_KEYS = {'data/weekly_ext/{key}.insight.json': ('next_events',)}
+EVIDENCE_MAX = 24            # 러너 review.yml 이 받는 수(`ev01`-`ev24`)
+
+
+def week_key(day):
+    """날짜(그 주 ISO 금요일) → ISO 주 키 `2026-W48`."""
+    y, w, _ = dt.date.fromisoformat(day).isocalendar()
+    return f'{y}-W{w:02d}'
+
+
+def post_path(section, date):
+    """섹션·날짜 칸 → 글 경로. 주간은 날짜 칸(WD)의 ISO 주로 되짚는다."""
+    if section in WEEKLY_POST:
+        return WEEKLY_POST[section].format(key=week_key(date))
+    return POST_PATH[section].format(date=date)
+
 
 class BundleError(Exception):
     """묶을 수 없다 — 발행 전 검토 없이 발행으로 넘어간다(이유는 메시지)."""
@@ -339,6 +389,10 @@ def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, da
     일본 일간(`jp`)은 `data_commit`(실행 폴더 `inputs.json` 의 `input_commit`)이 늘 있어야 한다 — 작성자는 레포가 아니라
     그 커밋에서 꺼낸 `$D/root/` 만 읽었다. `notes_path` 는 작성자가 흐름 참고로 받은 전날 글(일본 설계 v1.5 §2.2).
     """
+    if section in WEEKLY_POST:
+        if notes_path or data_commit or workspace or stance_next is not None:
+            raise BundleError('주간 글은 --notes·--data-commit·--datadir·--stance-next 를 받지 않는다(근거는 작업 공간에서 싣는다)')
+        return _build_weekly(root, section, date, html_path, out_dir, rid)
     if section not in POST_PATH or not DATE.match(date or ''):
         raise BundleError(f'모르는 시장이나 날짜: {section} {date}')
     data_dir = DATA_DIR[section]
@@ -397,6 +451,236 @@ def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, da
     manifest = {'request_id': rid or request_id(section, date), 'section': section, 'date': date,
                 'post_path': post_path, 'data_commit': commit, 'files': files,
                 'source_html_sha256': source_sha,
+                'created_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    with open(os.path.join(out_dir, 'manifest.json'), 'w', encoding='utf-8') as fh:
+        json.dump(manifest, fh, ensure_ascii=False, indent=1)
+    return manifest
+
+
+# ── 주간 3종(설계 weekly_prepub v1.4 §2.3·2.4) ──────────────────────────────────────────────
+
+# US·KR 공용. 「묻는 것」 ①-⑥ 은 발행 뒤 정정의 실제 꼴(9-11월 정정 커밋 12개, 설계 §1)이다. 근거 안내는 묶음에 실제로 실은
+# 경로만 적는다(`{evidence}`) — `gate.PROMPT` 는 근거 폴더를 통째로 가리켜 못 쓴다.
+WEEKLY_PROMPT = """읽기 전용으로 검토만 해 줘. 파일을 고치지 말고 지적만 목록으로 돌려줘.
+
+대상: `{post}` ({what} — 발행 전 초안)
+근거 데이터: 같은 디렉터리에 레포 경로 그대로 놓았다 — 작성자가 읽은 판 그대로다(이 런이 만든 파일은 작업 공간의 판이다).
+{evidence}기사 원문과 연구 원장은 없다. 「연구 판단 복기」 구간(생성된 표·문단)의 서술은 묻지 않는다.
+
+**비교의 정본** — 같은 값이 여러 곳에 있으면 이것으로 가른다.
+- 「이번 주 등락」과 성과표 = `{agg}`. 「며칠에 얼마」 = 원장 `{ledger}` 의 그 날짜 행 — 그날 일간 글의 숫자가 원장과 다르면
+  두 값을 다 적는다.
+- {prev}- 「직전 4주·12주」 = `data/period_scorecard.json` 의 `rollup`.
+{extra}
+아래 여섯 가지를 본다. 발행 뒤에 실제로 고친 꼴이다.
+1. 「만·뿐·홀로·내내·모두·대부분」 같은 한정어 — 다른 자산·업종·종목·날에 반례가 없나.
+2. 센 것 — 연속 거래일 수·개수·요일·배수·몫(「두 배」「절반」「대부분」).
+3. 값의 주인 — 주간 값을 하루 문장에, 묶음(바스켓) 값을 그 안 일부 이름에, 일간 글의 값을 주간 값처럼 붙인 곳.
+4. 수급의 주체·방향·몫 — 누가 사고 팔았나, 몇 거래일인가, 받아 낸 몫이 얼마인가.
+5. 일간 글·원장에 없는 조건·트리거·관찰 기간, 일간 글과 다른 원인 — **그 주 일간 글 전체에서 찾아본 뒤에만** 「근거 없음」으로 적는다.
+6. **집계·표 쪽** — 성과표 값이 원장의 직전 주 마지막 종가 → 이번 주 마지막 종가와 어긋나는 곳, 일간 글이 이상값이라 뺀 값을
+   표가 실은 곳, 거래일이 빠진 합계, 표 라벨·일정표 날짜. 이 갈래는 지적 머리에 「집계·코드」라고 적는다 — 작성자가 아니라
+   코드가 쓴 칸이다.
+
+레이아웃·HTML·CSS는 보지 마. 별도 스크립트가 검사한다.
+지적마다 «위치(절과 첫 문장) / 무엇이 틀렸나 / 무엇이 맞나(근거 파일과 값)»으로.
+지적이 없으면 목록 자리에 「지적 없음」이라고만 적는다.
+"""
+WEEKLY_WHAT = {'us-weekly': '한국어 미국 증시 주간 인사이트', 'kr-weekly': '한국어 한국 증시 주간 정리'}
+WEEKLY_LEDGER = {'us-weekly': 'data/history/market.jsonl', 'kr-weekly': 'kr/data/history/kr_market.jsonl'}
+WEEKLY_EXTRA = {
+    'us-weekly': ('- 포지션 표의 「전주 대비」 = `data/weekly_ext/{key}.insight.json` 의 `positioning[].lev_net_chg`.\n'
+                  '- 「다음 주」 표에서 작성자가 더한 예고 일정(진단 파일의 `next_events`)은 작성자가 쓴 것이라 묶음 판에서 뺐다 —\n'
+                  '  그 행은 그 주 일간 글(`posts/`)에 그 예고가 있는지로만 가른다. 진단의 `next_week` 는 일정 수집이 쓴 것이다.\n'),
+    'kr-weekly': ('- 마지막 거래일의 수급은 원장에 아직 없을 수 있다 — `kr/data/kr_flows.json` 의 당일 잠정 값(`flows_provisional`)이\n'
+                  '  그날의 근거다.\n'),
+}
+WEEKLY_PREV = ('「지난주 얼마」 = `{p}` (지난주 집계).\n', '지난주 집계 없음 — 「지난주」 값을 말하는 문장은 가르지 않는다.\n')
+
+# 일본 주간 — 「묻는 것」은 정정 2곳의 꼴(016b1f14)뿐이라 근거가 얇다(설계 §5-4, 4주 뒤 다시 본다).
+JP_WEEKLY_PROMPT = """읽기 전용으로 검토만 해 줘. 파일을 고치지 말고 지적만 목록으로 돌려줘.
+
+대상: `{post}` (한국어 일본 시장 주간 — 발행 전 초안)
+근거 데이터: 같은 디렉터리에 레포 경로 그대로 놓았다 — 작성자가 읽은 판 그대로다(이 런이 만든 진단이다).
+{evidence}기사 본문은 없다 — 요약이 원문과 맞는지는 볼 수 없으니 묻지 않는다.
+
+**비교의 정본.**
+- 「이번 주 변화」 = `japan/data/{key}.json` 의 `chg_1w_bp`·`chg_4w_bp`(금리·스프레드), `pct_1w`·`pct_4w`(엔·주식),
+  `flows.recent`(재무성 주간 증권투자).
+- CFTC 「전주 대비」 = 이번 주 진단의 `positioning.lev_net_chg`·`lev_net_chg_4w`, 기준일 `positioning.date`. 두 주 진단의
+  값을 빼서 다시 계산하지 마 — 두 주가 같은 기준일 판일 수 있다(그러면 차가 0 이다).
+- {prev}
+아래 세 가지를 본다. 발행 뒤에 실제로 고친 꼴이다.
+1. 센 것 — 표의 행 수·지표 개수(예: 「여섯 지표」라고 썼는데 표는 7행).
+2. 뉴스 요약(`summary_ko`)이 유보한 단계(검토·추진·가능성)를 글이 단정(재개·확정)한 곳.
+3. 부호·기간·기준일 — `flows` 의 + 는 순매수, 1주 값과 4주 값을 바꿔 쓴 곳, CFTC 는 화요일 기준이다.
+
+레이아웃·HTML·CSS는 보지 마. 별도 스크립트가 검사한다.
+지적마다 «위치(절과 첫 문장) / 무엇이 틀렸나 / 무엇이 맞나(근거 파일과 값)»으로.
+지적이 없으면 목록 자리에 「지적 없음」이라고만 적는다.
+"""
+JP_WEEKLY_PREV = ('「지난주에는」(지난 글의 값·기준일) = `japan/data/{p}.json`, 지난주 글의 인용 = `japan/posts/{p}.html`.\n',
+                  '지난주 자료 없음 — 「지난주에는」 문장은 가르지 않는다.\n')
+EVIDENCE_DESC = {
+    'recap_us.json': '그 주 US 일간 발행본의 날짜·헤드라인·섹션 요약·수치(작성자의 주 소스)',
+    'recap_kr.json': '그 주 KR 일간 발행본의 날짜·헤드라인·섹션 요약·수치(작성자의 주 소스)',
+    'data/weekly_ext/{key}.insight.json': '이번 주 진단(이례적 움직임·레짐·포지션·연준·다음 주 일정)',
+    'data/period_scorecard.json': '기간 복기 스코어카드 — 판정·가중 점수·`rollup`',
+    'data/history/period_scorecard.jsonl': '주간 스코어카드 이력',
+    'data/weekly/{key}.json': '이번 주 집계 — 성과표의 정본',
+    'kr/data/weekly/{key}.json': '이번 주 집계 — 성과표의 정본',
+    'data/history/market.jsonl': '일별 시세 원장(그 날 발행본이 인쇄한 종가)',
+    'kr/data/history/kr_market.jsonl': '일별 시세·수급 원장',
+    'data/history/macro.jsonl': '매크로 등급·레짐 이력',
+    'data/history/releases.jsonl': '지표 발표 원장',
+    'data/history/close_check.jsonl': '종가 대조 기록',
+    'kr/data/kr_flows.json': '마지막 수집일의 투자자별 수급(당일 잠정 포함)',
+    'data/weekly/{pk}.json': '지난주 집계',
+    'kr/data/weekly/{pk}.json': '지난주 집계',
+    'japan/data/{key}.json': '이번 주 진단(금리·엔·주식·재무성 증권투자·CFTC·다음 주 일정)',
+    'japan/data/{key}.news.json': '이번 주 뉴스 후보(제목·주소·`summary_ko`) — 「이번 주 뉴스」 기사 문단은 그 기사의 `summary_ko` 를 옮긴 것',
+    'japan/data/{pk}.json': '지난주 진단',
+    'japan/posts/{pk}.html': '지난주 글',
+    'posts/{day}.html': '그 주 US 일간 발행본',
+    'kr/posts/{day}.html': '그 주 KR 일간 발행본',
+}
+
+
+def _ws_bytes(root, rel):
+    p = os.path.join(root, rel)
+    if not os.path.isfile(p):
+        return None
+    with open(p, 'rb') as fh:
+        return fh.read()
+
+
+def _strip_writer_keys(raw, keys, rel):
+    obj = _parsed(raw, f'작업 공간 {rel}')
+    if not isinstance(obj, dict):
+        raise BundleError(f'작업 공간 {rel} 이 JSON 객체가 아니다')
+    for k in keys:
+        obj.pop(k, None)
+    # 진단 파일을 쓰는 꼴 그대로(build_weekly_insight — indent=1, ensure_ascii=False) — 칸 하나만 빠진 판
+    return json.dumps(obj, ensure_ascii=False, indent=1).encode('utf-8')
+
+
+def weekly_evidence(root, section, date):
+    """→ (실을 [(레포 경로, 바이트)], 지난주가 실렸나, 키, 지난주 키). 표 `WEEKLY_EVIDENCE` 그대로 — 어긋나면 BundleError."""
+    key = week_key(date)
+    pk = week_key((dt.date.fromisoformat(date) - dt.timedelta(days=7)).isoformat())
+    head = _git(root, 'rev-parse', 'HEAD')
+    days = ()
+    if section in WEEKLY_AGG:
+        agg_rel = WEEKLY_AGG[section].format(key=key)
+        agg_raw = _ws_bytes(root, agg_rel)
+        if agg_raw is None:
+            raise BundleError(f'이번 주 집계 {agg_rel} 이 작업 공간에 없다')
+        agg = _parsed(agg_raw, f'작업 공간 {agg_rel}')
+        try:
+            start, end = dt.date.fromisoformat(agg['start_date']), dt.date.fromisoformat(agg['end_date'])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise BundleError(f'{agg_rel} 의 start_date·end_date 를 읽지 못했다') from exc
+        days = tuple((start + dt.timedelta(days=i)).isoformat() for i in range((end - start).days + 1))
+    out, prev = [], False
+    for tmpl, how in WEEKLY_EVIDENCE[section]:
+        rels = [tmpl.format(day=d) for d in days] if how == 'days' else [tmpl.format(key=key, pk=pk)]
+        for rel in rels:
+            mine = _ws_bytes(root, rel)
+            if how == 'ws':
+                if mine is None:
+                    raise BundleError(f'작업 공간에 {rel} 이 없다 — 작성자 입력이다')
+                strip = WRITER_KEYS.get(tmpl)
+                out.append((rel, _strip_writer_keys(mine, strip, rel) if strip else mine))
+                continue
+            theirs = _blob(root, head, rel)
+            if how in ('opt', 'days') and mine is None and theirs is None:
+                continue
+            if how == 'prev' and theirs is None:
+                continue
+            if theirs is None:
+                raise BundleError(f'{rel} 이 HEAD({head[:8]})에 없다')
+            if mine != theirs:
+                raise BundleError(f'작업 공간 {rel} 이 HEAD({head[:8]})와 다르다 — 검토기가 다른 자료와 맞댄다')
+            out.append((rel, mine))
+            prev = prev or how == 'prev'
+    if len(out) > EVIDENCE_MAX:
+        raise BundleError(f'근거 파일이 {len(out)}개 — 러너가 받는 {EVIDENCE_MAX}개를 넘는다')
+    return out, prev, key, pk
+
+
+def _evidence_lines(section, files, key, pk):
+    tmpls = {}
+    for tmpl, _ in WEEKLY_EVIDENCE[section]:
+        tmpls[tmpl.format(key=key, pk=pk, day='{day}')] = EVIDENCE_DESC[tmpl]
+    lines, days = [], []
+    for rel, _ in files:
+        if re.fullmatch(r'(?:kr/)?posts/\d{4}-\d{2}-\d{2}\.html', rel):
+            days.append(rel)
+            continue
+        lines.append(f'- `{rel}` — {tmpls[rel]}.\n')
+    if days:
+        folder = days[0].rsplit('/', 1)[0]
+        lines.append(f'- `{folder}/` 의 {len(days)}편({", ".join(d.rsplit("/", 1)[1][:-5] for d in days)}) — 그 주 일간 발행본 원문.\n')
+    return ''.join(lines)
+
+
+def weekly_prompt(section, post, files, prev, key, pk):
+    ev = _evidence_lines(section, files, key, pk)
+    if section == 'jp-weekly':
+        body = JP_WEEKLY_PROMPT.format(post=post, evidence=ev, key=key,
+                                       prev=(JP_WEEKLY_PREV[0].format(p=pk) if prev else JP_WEEKLY_PREV[1]))
+    else:
+        agg = WEEKLY_AGG[section].format(key=key)
+        p = agg.replace(key, pk)
+        body = WEEKLY_PROMPT.format(post=post, what=WEEKLY_WHAT[section], evidence=ev, agg=agg,
+                                    ledger=WEEKLY_LEDGER[section],
+                                    prev=(WEEKLY_PREV[0].format(p=p) if prev else WEEKLY_PREV[1]),
+                                    extra=WEEKLY_EXTRA[section].format(key=key))
+    return body + PREPUB_STYLE_PROMPT.format(
+        n=gate.STYLE_FINDINGS_MAX, record=RECORD_ONLY_MAX, kinds='·'.join(f'「{k}」' for k in PREPUB_KINDS),
+        head=gate.STYLE_FINDINGS_HEAD)
+
+
+def _build_weekly(root, section, date, html_path, out_dir, rid=None):
+    """주간 — 글·프롬프트 + 근거 `ev01`…(작업 공간의 바이트). `manifest.evidence = [[이름, 레포 경로], …]`, 해시는
+    `files` 에 다른 파일과 같이 — 러너(`run_review.verify_bundle`)가 맞대고 `assemble.py` 가 닫힌 경로 표에 놓는다."""
+    if not DATE.match(date or ''):
+        raise BundleError(f'모르는 날짜: {date}')
+    try:
+        friday = dt.date.fromisoformat(date).weekday() == 4
+    except ValueError:
+        friday = False
+    if not friday:
+        raise BundleError(f'주간의 날짜 칸은 그 주 ISO 금요일이다 — routine_due.py week-friday <KEY> (받은 값: {date})')
+    files_ev, prev, key, pk = weekly_evidence(root, section, date)
+    post_rel = post_path(section, date)
+    if any(rel == post_rel for rel, _ in files_ev):
+        raise BundleError(f'근거 경로가 글 경로와 같다: {post_rel}')
+    with open(html_path, encoding='utf-8') as fh:
+        html = fh.read()
+    os.makedirs(out_dir, exist_ok=True)
+    post = os.path.join(out_dir, 'post.html')
+    with open(post, 'w', encoding='utf-8') as fh:
+        fh.write(html)
+    gate._drop_contested(post)
+    text = weekly_prompt(section, post_rel, files_ev, prev, key, pk)
+    entries = [('post.html', open(post, 'rb').read(), False), ('prompt.txt', text.encode('utf-8'), True)]
+    evidence = []
+    for i, (rel, data) in enumerate(files_ev, 1):
+        name = f'ev{i:02d}'
+        evidence.append([name, rel])
+        entries.append((name, data, True))
+    files = {}
+    for name, data, write in entries:
+        if write:
+            with open(os.path.join(out_dir, name), 'wb') as fh:
+                fh.write(data)
+        files[name] = _sha256(data)
+    with open(html_path, 'rb') as fh:
+        source_sha = _sha256(fh.read())
+    manifest = {'request_id': rid or request_id(section, date), 'section': section, 'date': date,
+                'post_path': post_rel, 'data_commit': _git(root, 'rev-parse', 'HEAD'), 'files': files,
+                'evidence': evidence, 'source_html_sha256': source_sha,
                 'created_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
     with open(os.path.join(out_dir, 'manifest.json'), 'w', encoding='utf-8') as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)

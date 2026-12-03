@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """발행 전 codex 검토 — 루틴이 부르는 진입점(절차: `.claude/PREPUB_REVIEW.md`).
 
-  prepub_review.py submit --section us|kr|us-news|kr-news|jp --date D --html H --notes research_notes.md --out DIR [--deadline-min 25]
+  prepub_review.py submit --section us|kr|us-news|kr-news|jp|us-weekly|kr-weekly|jp-weekly --date D --html H --notes research_notes.md --out DIR [--deadline-min 25]
+      (주간 3종은 --date = 그 주 ISO 금요일, --notes·--data-commit·--datadir 없이 — 근거는 작업 공간의 파일을 묶음에 싣는다)
       [--data-commit C] [--datadir WS]   (뉴스 글은 둘 다 — 브리프 발행 커밋 P(US 늦은 글은 C)와 작업 공간.
                                           일본 일간은 --data-commit 만 — 실행 폴더 inputs.json 의 input_commit)
       [--stance-next WS/kr_stance_next.json]   (KR 일간만 — 오늘 글의 새 판단을 프롬프트 끝에 붙인다)
@@ -52,8 +53,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FALLBACK = 10
 WAITING = 11
 SECTIONS = ('us', 'kr', 'us-news', 'kr-news', 'jp')    # us-news = US 뉴스·산업 브리프 news/<D>.html (2026-11-28), kr-news = KR 뉴스 kr/news/<D>.html (2026-11-30), jp = 일본 일간 japan/daily/<D>.html (2026-12-03)
+# 주간 3종(2026-12-03, 설계 weekly_prepub v1.4) — 날짜 칸은 그 주 ISO 금요일(`routine_due.py week-friday <KEY>`), 글 경로는
+# 그 날짜의 ISO 주로 되짚는다(`bundle.post_path`): us-weekly = weekly/<KEY>.html, kr-weekly = kr/weekly/<KEY>.html,
+# jp-weekly = japan/posts/<KEY>.html
+SECTIONS += tuple(bundle_mod.WEEKLY_POST)
 # 세움 커밋 제목의 글 이름 — 섹션마다 그 글의 발행 커밋 제목을 따른다(Add KR brief·Add KR news·Add JP daily)
-HOLD_TITLE = {'us': 'brief', 'us-news': 'news-industry brief', 'kr': 'KR brief', 'kr-news': 'KR news', 'jp': 'JP daily'}
+HOLD_TITLE = {'us': 'brief', 'us-news': 'news-industry brief', 'kr': 'KR brief', 'kr-news': 'KR news', 'jp': 'JP daily',
+              'us-weekly': 'US weekly', 'kr-weekly': 'KR weekly', 'jp-weekly': 'JP weekly'}
 
 
 def _dumps(obj):
@@ -361,7 +367,7 @@ HOLD_ORDER = HOLD_ORDER_M + ('attempt', 'last_counted')            # 11/22 선�
 HOLD_ORDER_N = HOLD_ORDER + ('next',)
 HOLD_KEYS_M, HOLD_KEYS, HOLD_KEYS_N = frozenset(HOLD_ORDER_M), frozenset(HOLD_ORDER), frozenset(HOLD_ORDER_N)
 NEXT_VALUES = ('retry', 'person')                  # retry = lock=release, person = lock=hold:…
-RID_RE = __import__('re').compile(r'(?:[a-z]{2}|us-news|kr-news)-[0-9-]{10}-[0-9a-f]{12}')   # 뉴스 = bundle.request_id('us-news'|'kr-news', …)
+RID_RE = __import__('re').compile(r'(?:[a-z]{2}|us-news|kr-news|us-weekly|kr-weekly|jp-weekly)-[0-9-]{10}-[0-9a-f]{12}')   # 뉴스·주간 = bundle.request_id('us-news'|…|'jp-weekly', …)
 STAMP_RE = __import__('re').compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z')
 
 
