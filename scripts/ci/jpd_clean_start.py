@@ -7,16 +7,16 @@
 
 순서:
 1. 진행 중인 rebase·merge·cherry-pick 이 있거나 `git fetch origin main` 이 실패하면 거부.
-2. **가장 먼저 작업 폴더 전체를 본다** — 발행 산출물 7경로 밖에 추적 파일 변경이나 미추적 파일
+2. **가장 먼저 작업 폴더 전체를 본다** — 발행 산출물 8경로 밖에 추적 파일 변경이나 미추적 파일
    (`.gitignore` 제외)이 하나라도 있으면 HEAD 가 같든 뒤처졌든 거부.
 3. 변경이 없고 앞선 커밋이 없으면: 같으면 0, 뒤처졌으면 `merge --ff-only` 뒤 0.
-4. 그 밖(앞선 커밋이 있거나 7경로에 변경이 있음)은 아래가 **전부** 참일 때만 `reset --hard origin/main`
-   + 7경로 중 미추적 파일 삭제. `git clean` 은 쓰지 않는다.
+4. 그 밖(앞선 커밋이 있거나 8경로에 변경이 있음)은 아래가 **전부** 참일 때만 `reset --hard origin/main`
+   + 8경로 중 미추적 파일 삭제. `git clean` 은 쓰지 않는다.
    ⓐ 이 사본이 이 세션의 잠금을 쥐고 있다(`.git/run_lock_<KEY>` 의 SHA == 원격 잠금 ref 끝)
-   ⓑ 앞선 로컬 커밋이 전부 단일 부모이고 제목이 `Add JP daily [` 로 시작하며 7경로만 건드린다
-   ⓒ 작업 폴더의 변경·미추적 파일이 전부 7경로다(2 에서 이미 확인)
+   ⓑ 앞선 로컬 커밋이 전부 단일 부모이고 제목이 `Add JP daily [` 로 시작하며 8경로만 건드린다
+   ⓒ 작업 폴더의 변경·미추적 파일이 전부 8경로다(2 에서 이미 확인)
    ⓓ **되돌릴 변경이 전부 이 세션의 실패한 발행 기록 하나에 묶인다**(codex 구현 1회차 #3 — 사람 폴더도 잠금은
-      얻을 수 있다): `_workspace/jpd/jpd-<S>-*/publish.json` 가운데 한 기록이, `origin/main` 과 다른 7경로의 HEAD 판·
+      얻을 수 있다): `_workspace/jpd/jpd-<S>-*/publish.json` 가운데 한 기록이, `origin/main` 과 다른 8경로의 HEAD 판·
       작업 폴더 판을 모두 설명해야 한다. 설명 = 발행기가 **쓰기 전에** 적어 둔 바이트(`written` 해시 — 발행이 쓰는 도중에
       죽어도 각 경로는 origin 판이거나 이 바이트다, codex 구현 2회차)와 같거나, 공유 파일(목록·이력·sitemap)
       이면 부모 판에 그 기록의 이 세션 변경만 더한 바이트(`publish_japan_daily.expected_shared`, rebase 복구 뒤의 판)와 같다.
@@ -38,10 +38,12 @@ PREFIX = 'Add JP daily ['
 
 
 def outputs(session):
-    """실패한 발행이 남길 수 있는 경로 — 이 일곱뿐이다(수집 후보·뉴스·견해 수집 파일·BOJ 캐시는 아니다)."""
+    """실패한 발행이 남길 수 있는 경로 — 이 여덟뿐이다(수집 후보·뉴스·견해 수집 파일·BOJ 캐시는 아니다).
+    여덟째 = 발행 전 검토 기록(2026-12-03, 일본 설계 v1.5 §2.2-4 — 발행기가 실행 폴더의 기록을 싣는다)."""
     return {f'japan/daily/{session}.html', f'japan/data/daily/{session}.json',
             f'japan/data/daily/runs/{session}.json', f'japan/data/telegram/published/{session}.json',
-            'japan/data/history/jp_daily.jsonl', 'japan/daily.json', 'sitemap.xml'}
+            'japan/data/history/jp_daily.jsonl', 'japan/daily.json', 'sitemap.xml',
+            f'reviews/prepublish/jp/{session}.json'}
 
 
 class Refuse(Exception):

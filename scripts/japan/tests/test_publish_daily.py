@@ -7,6 +7,7 @@ import os
 import pytest
 
 import build_japan_daily as B
+from japan.tests import jpd_git as G
 import publish_japan_daily as PUB
 from japan.tests.test_daily_render import SNAP, S
 
@@ -45,6 +46,7 @@ def _root(tmp_path, snap=None, tg=TG):
         'snapshot_sha256': _sha(files[f'japan/data/daily/candidate/{S}.json']), 'news_sha256': None,
         'telegram_sha256': _sha(tgb) if tgb and tg.get('usable') else None, 'title': '일본 증시 마감',
         'summary': '헤드라인', 'gates': [], 'verdict': 'pass', 'finished_at': 'x'}), encoding='utf-8')
+    G.prepub_record(d)                       # 발행 전 검토를 끝낸 판(2026-12-03)
     return tmp_path, d
 
 

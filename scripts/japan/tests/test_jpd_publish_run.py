@@ -20,6 +20,7 @@ POST = f'japan/daily/{S}.html'
 SNAPF = f'japan/data/daily/{S}.json'
 RUNS = f'japan/data/daily/runs/{S}.json'
 PIN = f'japan/data/telegram/published/{S}.json'
+PREPUB = f'reviews/prepublish/jp/{S}.json'
 
 
 def sha(b):
@@ -75,10 +76,13 @@ def pinned(clone, n='1'):
     return d
 
 
-def gated(clone, html=None, commands=ALL_OK, n='1'):
+def gated(clone, html=None, commands=ALL_OK, n='1', reviewed=True):
+    """게이트를 통과하면 발행 전 검토 기록도 그 판으로 적는다(2026-12-03 — 발행기가 기록 없이는 쓰지 않는다)."""
     d = pinned(clone, n)
     (d / f'jpd_{S}.html').write_text(html or page(), encoding='utf-8')
     ok, _ = JG.run_gates(str(d), S, commands=commands)
+    if ok and reviewed:
+        G.prepub_record(d)
     return d, ok
 
 
@@ -240,7 +244,8 @@ def test_publish_writes_the_verified_bytes_and_the_manifest(repo):
     assert listing == [{'date': S, 'title': '일본 증시 마감 — 11월 18일', 'headline': 'TOPIX & 닛케이 "엇갈림" <요약>'}]
     man = (d / 'manifest.txt').read_text().split()
     assert sorted(man) == sorted([POST, SNAPF, RUNS, PIN, 'japan/data/history/jp_daily.jsonl',
-                                  'japan/daily.json', 'sitemap.xml'])
+                                  'japan/daily.json', 'sitemap.xml', PREPUB])
+    assert (clone / PREPUB).read_bytes() == (d / 'prepub_record.json').read_bytes()       # 검토 기록 바이트 그대로
     pub = json.loads((d / 'publish.json').read_text())
     assert pub['published_snapshot_sha256'] == sha((clone / SNAPF).read_bytes())
     assert pub['runs_sha256'] == sha((clone / RUNS).read_bytes()) and pub['telegram_pin_sha256'] == sha(tgdata().encode())
@@ -420,7 +425,7 @@ def test_post_edited_after_publish_before_staging_fails_verify_head(repo):
     assert verify_head(clone, d) == 4
 
 
-@pytest.mark.parametrize('rel', [SNAPF, RUNS, PIN])
+@pytest.mark.parametrize('rel', [SNAPF, RUNS, PIN, PREPUB])
 def test_one_byte_changed_in_a_published_file_fails_verify_head(repo, rel):
     _, _, clone = repo
     d, _ = gated(clone)
@@ -628,6 +633,7 @@ def test_v2_end_to_end_with_the_real_assembler_and_gates(tmp_path):
                      '--meta', str(d / f'jpd_{s}.meta.json'), '--out', str(d / f'jpd_{s}.html')]) == 0
     ok, log = JG.run_gates(str(d), s)
     assert ok, log
+    G.prepub_record(d)                                     # 발행 전 검토를 끝낸 판(2026-12-03)
     assert PUB.main(['--root', str(clone), '--run-dir', str(d), '--run-id', d.name]) == 0
     G.git(clone, 'add', '--', *(d / 'manifest.txt').read_text().split())
     assert check_staged(clone, d) == 0
@@ -816,7 +822,7 @@ class Kill(BaseException):
     pass
 
 
-N_WRITES = 9          # 기록 1 + 산출물 7 + manifest 1 (RICH + 견해 파일이 있는 날)
+N_WRITES = 10         # 기록 1 + 산출물 8(발행 전 검토 기록 포함, 2026-12-03) + manifest 1 (RICH + 견해 파일이 있는 날)
 
 
 def _killed_publish(monkeypatch, clone, d, k, at='open'):
@@ -998,4 +1004,51 @@ def test_stock_evidence_day_verify_head_passes(tmp_path):
     _, _, clone = G.setup(tmp_path, files={CAND: cand(), NEWS: '{"items": []}\n', STK: STK_BODY})
     d, _ = gated(clone)
     committed(clone, d)
+    assert verify_head(clone, d) == 0
+
+
+# ── 발행 전 codex 검토 기록(2026-12-03, 일본 설계 v1.5 §2.2-4) — 검토를 끝낸 바로 그 판에만 쓴다 ──────────────────
+
+def test_no_prepub_record_is_exit_4_and_nothing_written(repo):
+    _, _, clone = repo
+    d, ok = gated(clone, reviewed=False)
+    assert ok and publish(clone, d) == 4
+    _assert_nothing_written(clone)
+    assert not (d / 'publish.json').exists()
+
+
+@pytest.mark.parametrize('over', [{'final_sha256': 'b' * 64}, {'section': 'kr'}, {'date': P},
+                                  {'state': 'submitted'}, {'facts_done': False}])
+def test_a_prepub_record_for_another_version_is_exit_4(repo, over, capsys):
+    """판정 뒤 다시 조립·래퍼를 돌고 facts-done·record 를 다시 하지 않은 판 — 해시가 새 gates.json 과 다르다."""
+    _, _, clone = repo
+    d, ok = gated(clone)
+    G.prepub_record(d, **over)
+    assert publish(clone, d) == 4
+    assert '발행 전 검토 기록' in capsys.readouterr().err
+    _assert_nothing_written(clone)
+
+
+def test_a_record_left_for_the_old_html_after_regating_is_exit_4(repo):
+    """고친 판으로 래퍼를 다시 돌았다(새 html_sha256) — 옛 판의 기록은 받지 않는다."""
+    _, _, clone = repo
+    d, _ = gated(clone)
+    old = (d / 'prepub_record.json').read_bytes()
+    (d / f'jpd_{S}.html').write_text(page(body='<p>본문 3,824.00 고침</p>'), encoding='utf-8')
+    ok, _ = JG.run_gates(str(d), S, commands=ALL_OK)
+    assert ok
+    (d / 'prepub_record.json').write_bytes(old)
+    assert publish(clone, d) == 4
+    _assert_nothing_written(clone)
+
+
+def test_the_retry_overwrites_an_earlier_hold_record_on_main(tmp_path):
+    """앞 런이 lock=release 로 세운 기록(reviews/prepublish/jp/<S>.json)이 main 에 있다 — 재시도의 발행이 그 자리를
+    검토 기록으로 덮는다(이미 발행으로 보지 않는다). 커밋 경로·verify-head 도 그대로 통과한다."""
+    held = json.dumps({'section': 'jp', 'date': S, 'state': 'timeout', 'hold': True}, ensure_ascii=False) + '\n'
+    _, _, clone = G.setup(tmp_path, files={CAND: cand(), NEWS: '{"items": []}\n', PREPUB: held})
+    d, _ = gated(clone)
+    committed(clone, d)
+    assert PREPUB in (d / 'manifest.txt').read_text().split()
+    assert (clone / PREPUB).read_bytes() == (d / 'prepub_record.json').read_bytes()
     assert verify_head(clone, d) == 0

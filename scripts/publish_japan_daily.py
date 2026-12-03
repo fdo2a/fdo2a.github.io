@@ -11,10 +11,13 @@
   견해는 `telegram_sha256` 이 있을 때만 그 바이트를 고정한다 — `null` 인 날은 고정 파일을 만들지 않는다.
 - 조립본의 `<title>`·meta description 이 기록의 `title`·`summary` 와 같다. **제목·요약 인자는 없다** —
   `japan/daily.json` 항목은 이 값에서만 만든다.
+- **발행 전 codex 검토 기록**(2026-12-03, 일본 설계 v1.5 §2.2-4) `D/prepub_record.json` 이 있고 `section == 'jp'`·
+  `date == S`·`state == 'reviewed'`·`facts_done` 참·`final_sha256 == gates.json 의 html_sha256` — 검토를 끝낸 바로 그 판이다.
+  `prepub_review.py record --to` 가 쓴다. 그 바이트 그대로 여덟째 산출물 `reviews/prepublish/jp/<S>.json` 으로 싣는다.
 - exit 2 = 발행할 수 없는 상태(이미 발행됨, 후보가 `schema: 2` 가 아님·`complete` 거짓·세션 불일치).
 
 통과하면 확인한 그 바이트를 옮긴다: 글(`D` 의 조립본), 발행 스냅샷(`D/root` 후보 + `published`), 발행 기록
-`japan/data/daily/runs/<S>.json`(= gates.json + `published_at`), 견해 고정 파일, 이력, 목록, sitemap.
+`japan/data/daily/runs/<S>.json`(= gates.json + `published_at`), 견해 고정 파일, 발행 전 검토 기록, 이력, 목록, sitemap.
 쓰는 순서: ① `D/publish.json` — **쓰기 전에** 바꿀 경로와 그 바이트의 해시(`written`)·목록 항목·이력 행을 남긴다
 ② 경로마다 임시 파일(`D` 안) → `os.replace` 로 통째로 바꾼다 ③ `D/manifest.txt`(실제로 바뀐 경로) = 완료 표식.
 어디서 죽어도 산출물 경로는 origin 판이거나 `written` 의 바이트라 다음 실행의 시작 가드가 되돌린다. ③ 이 없으면
@@ -22,7 +25,7 @@
 커밋은 하지 않는다.
 
 `check-staged`: `git diff --cached --name-only` 가 manifest 와 정확히 같아야 0, 아니면 4.
-`verify-head`: **HEAD 커밋에서** 꺼낸 글·발행 스냅샷·발행 기록·견해 고정 파일·이 세션 뉴스 파일·목록 항목·이력 행·
+`verify-head`: **HEAD 커밋에서** 꺼낸 글·발행 스냅샷·발행 기록·견해 고정 파일·발행 전 검토 기록·이 세션 뉴스 파일·목록 항목·이력 행·
 sitemap 을 기록과 견준다. 목록·이력·sitemap 은 **부모 커밋의 판에 이 세션 변경만 더한 바이트**와 같아야 한다
 (다른 세션 항목을 지우거나 주석으로 감싼 판은 거부 — `expected_shared`, 시작 가드도 같은 함수로 되돌릴 판을 가린다). HEAD 가 `origin/main` 위 커밋 하나(`Add JP daily [<S>]`)이고 그 변경 경로가 manifest 와 같아야
 한다. 하나라도 다르면 4 — push 하지 않는다.
@@ -59,7 +62,8 @@ def paths(session):
     return {'post': f'japan/daily/{session}.html', 'snapshot': f'japan/data/daily/{session}.json',
             'runs': f'japan/data/daily/runs/{session}.json', 'pin': f'japan/data/telegram/published/{session}.json',
             'candidate': f'japan/data/daily/candidate/{session}.json', 'news': f'japan/data/news/daily/{session}.json',
-            'telegram': f'japan/data/telegram/{session}.json', 'stocks': f'japan/data/news/daily/stocks/{session}.json'}
+            'telegram': f'japan/data/telegram/{session}.json', 'stocks': f'japan/data/news/daily/stocks/{session}.json',
+            'prepub': f'reviews/prepublish/jp/{session}.json'}
 
 
 def sha256(b):
@@ -177,6 +181,32 @@ def verified_inputs(run_dir, g, s):
     return html, cand, (tg if want_tg is not None else None)
 
 
+PREPUB_RECORD = 'prepub_record.json'
+
+
+def verified_prepub_record(run_dir, g, s):
+    """-> 발행 전 검토 기록 바이트. 검토를 끝낸 바로 그 판의 기록이 아니면 Mismatch(일본 설계 v1.5 §2.2-4).
+    판정 뒤 다시 조립·래퍼를 돈 판은 facts-done 을 다시 찍지 않으면 `final_sha256` 이 새 `html_sha256` 과 다르다."""
+    raw = _read(os.path.join(run_dir, PREPUB_RECORD))
+    if raw is None:
+        raise Mismatch(f'{run_dir}/{PREPUB_RECORD} 이 없다 — 발행 전 codex 검토를 끝낸 기록이 없다')
+    try:
+        rec = json.loads(raw.decode('utf-8'))
+    except ValueError:
+        raise Mismatch(f'{PREPUB_RECORD} 을 읽지 못했다')
+    if not isinstance(rec, dict):
+        raise Mismatch(f'{PREPUB_RECORD} 이 객체가 아니다')
+    bad = [f'{k}={rec.get(k)!r}' for k, want in (('section', 'jp'), ('date', s), ('state', 'reviewed'))
+           if rec.get(k) != want]
+    if rec.get('facts_done') is not True:
+        bad.append(f'facts_done={rec.get("facts_done")!r}')
+    if rec.get('final_sha256') != g.get('html_sha256'):
+        bad.append('final_sha256 ≠ gates.json 의 html_sha256(검토를 끝낸 판이 아니다)')
+    if bad:
+        raise Mismatch('발행 전 검토 기록이 이 판의 것이 아니다: ' + ', '.join(bad))
+    return raw
+
+
 def _same_device(a, b):
     return os.stat(a).st_dev == os.stat(b).st_dev
 
@@ -196,6 +226,7 @@ def publish_run(root, run_dir, run_id):
     """-> 바뀐 경로 목록. 쓰기 전에 전부 확인한다."""
     g, s = load_record(run_dir, run_id)
     html, cand_b, pin_b = verified_inputs(run_dir, g, s)
+    prepub_b = verified_prepub_record(run_dir, g, s)
     p = paths(s)
     if os.path.exists(os.path.join(root, p['snapshot'])) or os.path.exists(os.path.join(root, p['post'])):
         raise AlreadyPublished(f'{s} 은 이미 발행됐다(또는 글 파일이 남아 있다) — 고칠 때는 review-gate 정정 경로를 쓴다')
@@ -211,7 +242,7 @@ def publish_run(root, run_dir, run_id):
     listing_b = _read(os.path.join(root, LISTING))
     entries = json.loads(listing_b.decode('utf-8')) if listing_b else []
     sm = _read(os.path.join(root, SITEMAP))
-    out = {p['post']: html, p['snapshot']: snap_b, p['runs']: runs_b,
+    out = {p['post']: html, p['snapshot']: snap_b, p['runs']: runs_b, p['prepub']: prepub_b,
            HISTORY: _history_bytes(_read(os.path.join(root, HISTORY)), history_row(snap)),
            LISTING: _json_bytes(upsert_entry(entries, listing_entry(g), key='date'), indent=2),
            SITEMAP: merge_sitemap(sm.decode('utf-8') if sm else '', [f'{BASE}/japan/daily/{s}.html'],
@@ -232,6 +263,7 @@ def publish_run(root, run_dir, run_id):
          _json_bytes({'run_id': g['run_id'], 'session': s, 'html_sha256': sha256(html),
                       'published_snapshot_sha256': sha256(snap_b), 'runs_sha256': sha256(runs_b),
                       'telegram_pin_sha256': sha256(pin_b) if pin_b is not None else None,
+                      'prepub_record_sha256': sha256(prepub_b),
                       'news_sha256': g.get('news_sha256'), 'manifest': changed,
                       'written': {rel: sha256(out[rel]) for rel in changed},
                       'entry': listing_entry(g), 'history_row': history_row(snap)}))
@@ -303,6 +335,7 @@ def verify_head(root, run_dir, remote='origin'):
         bad.append('커밋 경로가 manifest 와 다르다: ' + ', '.join(sorted(set(files) ^ set(_manifest(run_dir)))))
     want = {p['post']: pub.get('html_sha256'), p['snapshot']: pub.get('published_snapshot_sha256'),
             p['runs']: pub.get('runs_sha256'), p['pin']: pub.get('telegram_pin_sha256'),
+            p['prepub']: pub.get('prepub_record_sha256'),
             p['news']: g.get('news_sha256'), p['stocks']: g.get('stock_news_sha256')}
     blobs = {}
     for rel, h in want.items():

@@ -1,5 +1,6 @@
 """일본 일간 시작 가드 — 임시 git 저장소와 가짜 origin 으로만 돈다(설계 20판 §6-3, §11-10).
-거부할 때는 HEAD 도 파일도 그대로여야 한다. 되돌릴 수 있는 것은 실패한 발행의 산출물 7경로뿐이다."""
+거부할 때는 HEAD 도 파일도 그대로여야 한다. 되돌릴 수 있는 것은 실패한 발행의 산출물 8경로뿐이다
+(여덟째 = 발행 전 검토 기록 reviews/prepublish/jp/<S>.json, 2026-12-03)."""
 import subprocess
 import sys
 from pathlib import Path
@@ -40,7 +41,7 @@ def record(clone, session=S, run_id=None, skip=()):
     import json
     outputs = lambda s: {f'japan/daily/{s}.html', f'japan/data/daily/{s}.json', f'japan/data/daily/runs/{s}.json',  # noqa: E731
                          f'japan/data/telegram/published/{s}.json', 'japan/data/history/jp_daily.jsonl',
-                         'japan/daily.json', 'sitemap.xml'}
+                         'japan/daily.json', 'sitemap.xml', f'reviews/prepublish/jp/{s}.json'}
     run_id = run_id or f'jpd-{session}-1763460000-1'
     written = {}
     for rel in sorted(outputs(session)):
@@ -286,3 +287,29 @@ def test_deleting_a_shared_file_is_never_justified(tmp_path):
     record(clone)
     (clone / 'sitemap.xml').unlink()
     _refused(clone)
+
+
+def test_a_failed_publish_with_its_prepub_record_is_reset(tmp_path):
+    """발행기가 실은 여덟째 산출물(발행 전 검토 기록)도 실패한 발행의 것이면 되돌린다(2026-12-03)."""
+    from ci import jpd_clean_start as JC
+    assert f'reviews/prepublish/jp/{S}.json' in JC.outputs(S) and len(JC.outputs(S)) == 8
+    _, seed, clone = G.setup(tmp_path)
+    G.acquire(clone)
+    failed_publish_commit(clone, extra={f'reviews/prepublish/jp/{S}.json': '{"section": "jp"}\n'})
+    record(clone)
+    r = guard(clone)
+    assert r.returncode == 0, r.stderr + r.stdout
+    assert G.head(clone) == G.head(seed) and G.status(clone) == ''
+    assert not (clone / f'reviews/prepublish/jp/{S}.json').exists()
+
+
+def test_a_hand_made_prepub_record_is_refused(tmp_path):
+    """기록이 설명하지 못하는 검토 기록 바이트(사람의 편집)는 되돌리지 않는다."""
+    _, _, clone = G.setup(tmp_path)
+    G.acquire(clone)
+    failed_publish_commit(clone)
+    record(clone)
+    G.write(clone, f'reviews/prepublish/jp/{S}.json', '{"hand": true}\n')
+    before = snapshot(clone)
+    r = guard(clone)
+    assert r.returncode == 3 and snapshot(clone) == before

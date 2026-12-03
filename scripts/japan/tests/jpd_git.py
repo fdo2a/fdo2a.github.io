@@ -70,3 +70,19 @@ def head(root):
 
 def status(root):
     return git(root, 'status', '--porcelain', '--untracked-files=all').stdout
+
+
+def prepub_record(run_dir, **over):
+    """발행 전 검토 기록(2026-12-03, 일본 설계 v1.5 §2.2-4) — 실행 폴더의 gates.json 판을 검토를 끝낸 판으로 적는다.
+    `prepub_review.py record --to` 가 쓰는 꼴의 칸만. `over` 로 칸을 바꿔 거부를 시험한다."""
+    import json
+    run_dir = Path(run_dir)
+    g = json.loads((run_dir / 'gates.json').read_text(encoding='utf-8'))
+    rec = {'section': 'jp', 'date': g['session'], 'request_id': f'jp-{g["session"]}-0123456789ab',
+           'draft_sha': 'a' * 40, 'state': 'reviewed', 'reason': '', 'auth_saved': True,
+           'accuracy_findings': 0, 'facts_applied': 0, 'facts_rejected': 0,
+           'recorded_at': '2026-11-18T09:00:00Z', 'facts_done': True, 'final_sha256': g['html_sha256']}
+    rec.update(over)
+    p = run_dir / 'prepub_record.json'
+    p.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding='utf-8')
+    return p
