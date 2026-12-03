@@ -1,0 +1,131 @@
+{
+  "report_date": "2026-12-03",
+  "universe": "S&P 500 중 달러 거래대금 상위 60",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "Systems Software",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Microsoft (MSFT)",
+          "change_pct": -1.98,
+          "close": 467.11,
+          "value": 9335666239.67
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": -1.17,
+          "close": 346.85,
+          "value": 11407016742.28
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Semiconductors",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Advanced Micro Devices (AMD)",
+          "change_pct": 7.14,
+          "close": 490.43,
+          "value": 13678421574.25
+        },
+        {
+          "name": "Micron Technology (MU)",
+          "change_pct": 5.78,
+          "close": 761.1,
+          "value": 25855815135.71
+        },
+        {
+          "name": "NXP Semiconductors (NXPI)",
+          "change_pct": 8.85,
+          "close": 286.82,
+          "value": 1488295537.47
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "Systems Software",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Palo Alto Networks (PANW)",
+          "change_pct": 14.17,
+          "close": 461.91,
+          "value": 8972997678.01
+        },
+        {
+          "name": "CrowdStrike (CRWD)",
+          "change_pct": 13.53,
+          "close": 271.62,
+          "value": 6004782001.85
+        },
+        {
+          "name": "Fortinet (FTNT)",
+          "change_pct": 11.32,
+          "close": 164.58,
+          "value": 1724145365.74
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Sandisk (SNDK)",
+          "change_pct": 12.27,
+          "close": 101.12,
+          "value": 14451004380.99
+        },
+        {
+          "name": "Dell Technologies (DELL)",
+          "change_pct": 5.33,
+          "close": 376.18,
+          "value": 2731969954.99
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-03",
+    "collected_at": "2026-12-04T06:44:43+09:00",
+    "source": "Wikipedia S&P 500 constituents + yfinance",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 501,
+    "expected": 503
+  }
+}

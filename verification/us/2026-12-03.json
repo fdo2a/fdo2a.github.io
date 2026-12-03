@@ -1,0 +1,6340 @@
+{
+ "code": {
+  "dirty": false,
+  "dirty_sha256": null,
+  "head": "756bb86fe75ab7f43fbada788cb7850721f9a8d9",
+  "python": "3.11.18"
+ },
+ "created_at": {
+  "kst": "2026-12-04T07:24:52+09:00",
+  "utc": "2026-12-03T22:24:52+00:00"
+ },
+ "date": "2026-12-03",
+ "disabled": [
+  {
+   "name": "check_news",
+   "since": "2026-09-26",
+   "why": "뉴스·산업 브리프(STEP 3.5) 전용 — 시황 브리프 목록 밖"
+  }
+ ],
+ "format": "prepub-record/1",
+ "gates": [
+  {
+   "argv": [],
+   "ended": "2026-12-04T07:24:48+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "structure",
+   "name": "unconfirmed",
+   "note": null,
+   "output_sha256": null,
+   "reason": "",
+   "required": true,
+   "script_sha256": null,
+   "seconds": 0.0,
+   "started": "2026-12-04T07:24:48+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_macro.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:48+09:00",
+   "exit": 0,
+   "items": [
+    "매크로 게이트 통과"
+   ],
+   "kind": "structure",
+   "name": "check_macro",
+   "note": null,
+   "output_sha256": "15214a1d6318c231d1e97c464567b99243c3a2f3332146edbe7a799c8b4559a4",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2ababedde7a2d8e251b1220435130355c1fd4ef64f9643414da960a08e413ff5",
+   "seconds": 0.1,
+   "started": "2026-12-04T07:24:48+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_price_context.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:48+09:00",
+   "exit": 0,
+   "items": [
+    "price context gate: OK"
+   ],
+   "kind": "numbers",
+   "name": "check_price_context",
+   "note": null,
+   "output_sha256": "cb8b7a0160393d199c3606d566d83d8f024384d9c02a4a573f87ea6a4ff2287c",
+   "reason": "",
+   "required": true,
+   "script_sha256": "29fddbcbc8b0ed8357c60b816d28bc8ea925c8bfa483c0f8c53235ff6402188d",
+   "seconds": 0.06,
+   "started": "2026-12-04T07:24:48+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_sector_perf.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:48+09:00",
+   "exit": 0,
+   "items": [
+    "sector performance gate: OK"
+   ],
+   "kind": "numbers",
+   "name": "check_sector_perf",
+   "note": null,
+   "output_sha256": "86aac4e52c882362fd94b7961c6a2606040ba89905a156cd50c498593ea0804a",
+   "reason": "",
+   "required": true,
+   "script_sha256": "5fd4c795c06c95ba208c4dbb69ec3e14bb6e3a0be896069b7cebbe40bf6ece9b",
+   "seconds": 0.04,
+   "started": "2026-12-04T07:24:48+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_session.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "us"
+   ],
+   "ended": "2026-12-04T07:24:49+09:00",
+   "exit": 0,
+   "items": [
+    "session gate: OK"
+   ],
+   "kind": "numbers",
+   "name": "check_session",
+   "note": null,
+   "output_sha256": "b48111753af34051b1878f227f883fe95706998e0b3dadd74250368fddf2aa45",
+   "reason": "",
+   "required": true,
+   "script_sha256": "fda357035a1ec614464521cb006200a2b229ef4798a0f1229db9ed7d71da99c6",
+   "seconds": 0.06,
+   "started": "2026-12-04T07:24:48+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_fed.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:49+09:00",
+   "exit": 0,
+   "items": [
+    "연준 이벤트 없음 — 섹션 없이 발행 (OK)"
+   ],
+   "kind": "structure",
+   "name": "check_fed",
+   "note": null,
+   "output_sha256": "effb405f89659c4367f21926b56382f9767563f373f94334d43773ce13d219f7",
+   "reason": "",
+   "required": true,
+   "script_sha256": "9fff5beb6f26f1149aa3039ab371542cc9ea7d3d95de6bdb929444bd272d12fa",
+   "seconds": 0.03,
+   "started": "2026-12-04T07:24:49+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_auction.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:49+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "structure",
+   "name": "check_auction",
+   "note": null,
+   "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4add8a962f89402169df2b4c46b0def4427a2a91aa62c899ececb616b4691dd5",
+   "seconds": 0.08,
+   "started": "2026-12-04T07:24:49+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_liquidity.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-04T07:24:49+09:00",
+   "exit": 0,
+   "items": [
+    "liquidity gate: OK"
+   ],
+   "kind": "structure",
+   "name": "check_liquidity",
+   "note": null,
+   "output_sha256": "90db4a299dd8c368cd0f938f3bad4bf04e9e8b07928af59a758afd50da1e4a86",
+   "reason": "",
+   "required": true,
+   "script_sha256": "480c29e53f736304ce41226b4fe03919c1b61d484765131b084c55f74fe98344",
+   "seconds": 0.13,
+   "started": "2026-12-04T07:24:49+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_calendar.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:49+09:00",
+   "exit": 0,
+   "items": [
+    "calendar gate: OK"
+   ],
+   "kind": "structure",
+   "name": "check_calendar",
+   "note": null,
+   "output_sha256": "00a24c417bcb6d3d5065048448d5002f9b198df55489d5205c02dd8cd2bd0480",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d9a2ee6fc433f72eb9dbe70662f3a7ca34c6ee9f344b4cdfd45a0a86f5b547dc",
+   "seconds": 0.04,
+   "started": "2026-12-04T07:24:49+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_sources.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:49+09:00",
+   "exit": 0,
+   "items": [
+    "source gate: OK"
+   ],
+   "kind": "structure",
+   "name": "check_sources",
+   "note": null,
+   "output_sha256": "b090ac5d7b16265b85b9d2e7df7cb987f5947b9906e2829a7e7551708c3521fa",
+   "reason": "",
+   "required": true,
+   "script_sha256": "374170dd00bd66c5adb2cfb4fe0c6ad1d8ba200d9ec7ec5fdf86c9f493048b9b",
+   "seconds": 0.05,
+   "started": "2026-12-04T07:24:49+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_telegram.py",
+    "--html",
+    "{html}",
+    "--tg",
+    "{tg}",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-04T07:24:50+09:00",
+   "exit": 0,
+   "items": [
+    "텔레그램 인용 이상 없음 — <html>"
+   ],
+   "kind": "structure",
+   "name": "check_telegram",
+   "note": null,
+   "output_sha256": "40aac75c3a5b7596c357df64a11a34cae98648d65f3e277d78a5610d1c011000",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d021abadb1a5efdd7133fad9a15568cee40be1d675d1336edbf304ca77ad5805",
+   "seconds": 0.92,
+   "started": "2026-12-04T07:24:49+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_weight.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "us"
+   ],
+   "ended": "2026-12-04T07:24:50+09:00",
+   "exit": 0,
+   "items": [
+    "분량: 본문 11304자 · 뉴스 요약 0자 · 전체 11304자 (공백 제외)",
+    "경고: 시황군 4195자 < 판단군 6970자 — 중요한 분석이 몰린 날이 아니면 주요 자산의 움직임·큰 변동의 원인·자산 간 연결이 빠졌는지 점검한다(비율을 맞추려고 시황을 덧붙이지 않는다)",
+    "OK — 무게중심 게이트 통과 (축약일)"
+   ],
+   "kind": "structure",
+   "name": "check_weight",
+   "note": null,
+   "output_sha256": "c0654f171be4d3cff2c42e1823be0eed4655eff79c3fbdc0b1d4500a5c5463b1",
+   "reason": "",
+   "required": true,
+   "script_sha256": "7c5c74d79a6db1e9b794874489b42f98b503c3a8152ae69be246900aa7dc07cc",
+   "seconds": 0.07,
+   "started": "2026-12-04T07:24:50+09:00",
+   "status": "warn",
+   "timed_out": false,
+   "warn_count": 1
+  },
+  {
+   "argv": [
+    "scripts/check_movers.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:50+09:00",
+   "exit": 0,
+   "items": [
+    "움직인 종목 이상 없음 — <html>"
+   ],
+   "kind": "numbers",
+   "name": "check_movers",
+   "note": null,
+   "output_sha256": "751e25c67f1333389f4ccf23282ef3dedac9fb244dfe4d0c154cca3a1882d4a0",
+   "reason": "",
+   "required": true,
+   "script_sha256": "3bb587c6d26bb4ecdbfb2ec7407513474d10b51d7ba13a65a6ef600f7049b522",
+   "seconds": 0.06,
+   "started": "2026-12-04T07:24:50+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_fund.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "us"
+   ],
+   "ended": "2026-12-04T07:24:50+09:00",
+   "exit": 0,
+   "items": [
+    "펀드 섹션 이상 없음 — <html>"
+   ],
+   "kind": "structure",
+   "name": "check_fund",
+   "note": null,
+   "output_sha256": "ee85f6d387416e36e067f019c89270c1dfe2b4477c30e6d6b192706dc6afb331",
+   "reason": "",
+   "required": true,
+   "script_sha256": "61e0d1336497161684c1b7c81f3e81314f4e3239a51e9a8bf892eb4d2c17e4cd",
+   "seconds": 0.07,
+   "started": "2026-12-04T07:24:50+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_numbers.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-04T07:24:50+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_numbers",
+   "note": null,
+   "numbers": {
+    "delegated": 451,
+    "excluded": 27,
+    "prose_judged": 24,
+    "table_cells": 69,
+    "tokens_seen": 1034,
+    "unverified": 463,
+    "unverified_by": {
+     "매크로 표(예상치·표식 없는 행)": 165,
+     "사전 밖 자산": 20,
+     "시점·구간 단서": 24,
+     "연구 원장": 40,
+     "자산 없음": 168,
+     "자산 후보 둘 이상": 8,
+     "자산과 수치 사이가 멀다": 8,
+     "지표 해부": 30
+    }
+   },
+   "output_sha256": "cb5b1743fe906e6580118c813cb901a0fa1e48e5f05f41e01adc5d81d6484e21",
+   "reason": "",
+   "required": true,
+   "script_sha256": "b3c40a2c664d647bb1756a4b00d830f1e0f126a4b6d6c787cb46a03d00b01472",
+   "seconds": 0.3,
+   "started": "2026-12-04T07:24:50+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_number_sources.py",
+    "--market",
+    "us",
+    "--date",
+    "{date}",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-04T07:24:52+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_number_sources",
+   "note": null,
+   "output_sha256": "748b189e35b14f7480d4f79cb6c670e5a79d88982ed7f36e85a89dd8dfdccdb7",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ec15c9daea30cde8fc846ad56029dd615b2d3a8f78bc45cfb0f9effa44aaaea",
+   "seconds": 1.53,
+   "sources": {
+    "blocking": true,
+    "counts": {
+     "article": 5,
+     "data": 380,
+     "excluded": 605,
+     "level": 0,
+     "table": 695,
+     "telegram": 2,
+     "total": 1907,
+     "unknown": 220,
+     "web": 0
+    },
+    "declared": [],
+    "declared_set": [
+     "0.2%",
+     "5.4%",
+     "5거래일",
+     "5.05%",
+     "0.2%",
+     "50",
+     "4.5%",
+     "3%",
+     "50%",
+     "5.4%"
+    ],
+    "detail": {
+     "abs_refs": 27,
+     "article_common": 0,
+     "dv": 11,
+     "excluded_code": 595,
+     "excluded_enum": 0,
+     "invalid_refs": 0,
+     "lvl": 0,
+     "marker_empty": 0,
+     "stale_refs": 44,
+     "zone_contested": 0,
+     "zone_note": 0
+    },
+    "dv_list": [
+     "count(md:sectors)",
+     "count(md:sectors,pct,>0)",
+     "diff(md:yields.2Y.level,md:yields.2Y.week_ago)",
+     "diff(md:yields.5Y.level,md:yields.5Y.week_ago)",
+     "diff(md:yields.10Y.level,md:yields.10Y.week_ago)",
+     "diff(md:yields.30Y.level,md:yields.30Y.week_ago)",
+     "diff(md:yields.30Y.week_ago,md:yields.5Y.week_ago)",
+     "diff(md:yields.30Y.bp,md:yields.5Y.bp)",
+     "diff(md:yields.10Y.week_ago,md:yields.2Y.week_ago)",
+     "diff(md:commodities.Brent.last,md:commodities.WTI.last)",
+     "diff(md:commodities.Brent.prev,md:commodities.WTI.prev)"
+    ],
+    "fills": [
+     {
+      "asset": "Technology",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "sectors",
+      "ref": "md:sectors.Technology.pct",
+      "text": "1.84%",
+      "value": 1.8406709812013755
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "indices",
+      "ref": "md:indices.SP500.pct",
+      "text": "0.06%",
+      "value": 0.06377582996981435
+     },
+     {
+      "asset": "2Y",
+      "date": "2026-12-03",
+      "field": "bp",
+      "group": "yields",
+      "ref": "md:yields.2Y.bp",
+      "text": "0.5bp",
+      "value": 0.49999999999998934
+     },
+     {
+      "asset": "Technology",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "sectors",
+      "ref": "md:sectors.Technology.pct",
+      "text": "1.84%",
+      "value": 1.8406709812013755
+     },
+     {
+      "asset": "Initial Jobless Claims",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Initial Jobless Claims].actual",
+      "text": "181,000건",
+      "value": 181000.0
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.value",
+      "text": "28bp",
+      "value": 27.57
+     },
+     {
+      "asset": "semis",
+      "date": "2026-12-03",
+      "field": "rank",
+      "group": "units",
+      "ref": "fb:units[semis].rank",
+      "text": "24위",
+      "value": 24.0
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.value",
+      "text": "82bp",
+      "value": 81.5
+     },
+     {
+      "asset": "2Y",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.2Y.level",
+      "text": "4.873%",
+      "value": 4.873
+     },
+     {
+      "asset": "닛케이",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "global",
+      "ref": "md:session.global_close.asia.rows[닛케이].pct",
+      "text": "1.61%",
+      "value": 1.61
+     },
+     {
+      "asset": "항셍",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "global",
+      "ref": "md:session.global_close.asia.rows[항셍].pct|abs",
+      "text": "0.56%",
+      "value": -0.56
+     },
+     {
+      "asset": "상해종합",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "global",
+      "ref": "md:session.global_close.asia.rows[상해종합].pct|abs",
+      "text": "0.10%",
+      "value": -0.1
+     },
+     {
+      "asset": "유로스톡스50",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "global",
+      "ref": "md:session.global_close.europe.rows[유로스톡스50].pct",
+      "text": "0.17%",
+      "value": 0.17
+     },
+     {
+      "asset": "DAX",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "global",
+      "ref": "md:session.global_close.europe.rows[DAX].pct",
+      "text": "0.04%",
+      "value": 0.04
+     },
+     {
+      "asset": "FTSE100",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "global",
+      "ref": "md:session.global_close.europe.rows[FTSE100].pct",
+      "text": "0.02%",
+      "value": 0.02
+     },
+     {
+      "asset": "SK hynix",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "memory",
+      "ref": "md:memory.SKhynix.pct",
+      "text": "3.56%",
+      "value": 3.5631293570875355
+     },
+     {
+      "asset": "Samsung Elec",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "memory",
+      "ref": "md:memory.SamsungElec.pct",
+      "text": "2.81%",
+      "value": 2.813299232736566
+     },
+     {
+      "asset": "ES",
+      "date": "2026-12-03",
+      "field": "low",
+      "group": "futures",
+      "ref": "md:session.futures.contracts.ES.low",
+      "text": "7,316",
+      "value": 7315.5
+     },
+     {
+      "asset": "ES",
+      "date": "2026-12-03",
+      "field": "high",
+      "group": "futures",
+      "ref": "md:session.futures.contracts.ES.high",
+      "text": "7,425",
+      "value": 7424.75
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "futures_gap",
+      "ref": "md:session.futures.gap.SP500|abs",
+      "text": "0.6%",
+      "value": -0.6
+     },
+     {
+      "asset": "Nasdaq",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "futures_gap",
+      "ref": "md:session.futures.gap.Nasdaq|abs",
+      "text": "0.47%",
+      "value": -0.47
+     },
+     {
+      "asset": "Russell 2000",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "futures_gap",
+      "ref": "md:session.futures.gap.Russell2000|abs",
+      "text": "0.4%",
+      "value": -0.4
+     },
+     {
+      "asset": "VIX",
+      "date": "2026-12-03",
+      "field": "change",
+      "group": "moves",
+      "ref": "md:price_context.moves.VIX.change",
+      "text": "0.08p",
+      "value": 0.08
+     },
+     {
+      "asset": "VIX",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "levels",
+      "ref": "md:price_context.levels.VIX.value",
+      "text": "18.46",
+      "value": 18.46
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "indices",
+      "ref": "md:indices.SP500.pct",
+      "text": "0.06%",
+      "value": 0.06377582996981435
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "indices",
+      "ref": "md:indices.SP500.last",
+      "text": "7,406",
+      "value": 7405.97998046875
+     },
+     {
+      "asset": "Nasdaq",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "indices",
+      "ref": "md:indices.Nasdaq.pct",
+      "text": "0.34%",
+      "value": 0.3402719121686548
+     },
+     {
+      "asset": "Nasdaq",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "indices",
+      "ref": "md:indices.Nasdaq.last",
+      "text": "24,773",
+      "value": 24773.01953125
+     },
+     {
+      "asset": "Dow",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "indices",
+      "ref": "md:indices.Dow.pct|abs",
+      "text": "0.20%",
+      "value": -0.19597048409396578
+     },
+     {
+      "asset": "Dow",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "indices",
+      "ref": "md:indices.Dow.last",
+      "text": "51,157",
+      "value": 51156.87109375
+     },
+     {
+      "asset": "Russell 2000",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "indices",
+      "ref": "md:indices.Russell2000.pct|abs",
+      "text": "0.09%",
+      "value": -0.09145046958122238
+     },
+     {
+      "asset": "Russell 2000",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "indices",
+      "ref": "md:indices.Russell2000.last",
+      "text": "2,779",
+      "value": 2778.696533203125
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-03",
+      "field": "low",
+      "group": "bar",
+      "ref": "id:S&P 500.low",
+      "text": "7,345",
+      "value": 7345.47021484375
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-03",
+      "field": "high",
+      "group": "bar",
+      "ref": "id:S&P 500.high",
+      "text": "7,422",
+      "value": 7421.77978515625
+     },
+     {
+      "asset": "Nasdaq",
+      "date": "2026-12-03",
+      "field": "open_to_high_pct",
+      "group": "bar",
+      "ref": "id:Nasdaq.open_to_high_pct",
+      "text": "1.18%",
+      "value": 1.1834100840416362
+     },
+     {
+      "asset": "Nvidia",
+      "date": "2026-12-03",
+      "field": "open",
+      "group": "bar",
+      "ref": "id:Nvidia.open",
+      "text": "146.12달러",
+      "value": 146.1199951171875
+     },
+     {
+      "asset": "Nvidia",
+      "date": "2026-12-03",
+      "field": "high",
+      "group": "bar",
+      "ref": "id:Nvidia.high",
+      "text": "152.33달러",
+      "value": 152.3300018310547
+     },
+     {
+      "asset": "Nvidia",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "memory",
+      "ref": "md:memory.Nvidia.last",
+      "text": "150.57달러",
+      "value": 150.57000732421875
+     },
+     {
+      "asset": "Nvidia",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "memory",
+      "ref": "md:memory.Nvidia.pct|abs",
+      "text": "0.76%",
+      "value": -0.7579711885260965
+     },
+     {
+      "asset": "Technology",
+      "date": "2026-12-03",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Technology].contribution",
+      "text": "+0.62%p",
+      "value": 0.62
+     },
+     {
+      "asset": "Communication Services",
+      "date": "2026-12-03",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Communication Services].contribution",
+      "text": "-0.22%p",
+      "value": -0.22
+     },
+     {
+      "asset": "Financials",
+      "date": "2026-12-03",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Financials].contribution",
+      "text": "-0.11%p",
+      "value": -0.11
+     },
+     {
+      "asset": "Health Care",
+      "date": "2026-12-03",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Health Care].contribution",
+      "text": "-0.07%p",
+      "value": -0.07
+     },
+     {
+      "asset": "Consumer Discretionary",
+      "date": "2026-12-03",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Consumer Discretionary].contribution",
+      "text": "-0.06%p",
+      "value": -0.06
+     },
+     {
+      "asset": "Energy",
+      "date": "2026-12-03",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Energy].contribution",
+      "text": "-0.04%p",
+      "value": -0.04
+     },
+     {
+      "asset": "Industrials",
+      "date": "2026-12-03",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Industrials].contribution",
+      "text": "+0.05%p",
+      "value": 0.05
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "index_change",
+      "group": "contrib",
+      "ref": "md:price_context.sector_contribution.index_change",
+      "text": "0.06%",
+      "value": 0.06
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "residual",
+      "group": "contrib",
+      "ref": "md:price_context.sector_contribution.residual",
+      "text": "-0.11%p",
+      "value": -0.11
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "count",
+      "group": "count",
+      "ref": "dv:count(md:sectors)",
+      "text": "11개",
+      "value": 11.0
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "count",
+      "group": "count",
+      "ref": "dv:count(md:sectors,pct,>0)",
+      "text": "여섯",
+      "value": 6.0
+     },
+     {
+      "asset": "Materials",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "sectors",
+      "ref": "md:sectors.Materials.pct",
+      "text": "+1.24%",
+      "value": 1.2412710872811816
+     },
+     {
+      "asset": "Industrials",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "sectors",
+      "ref": "md:sectors.Industrials.pct",
+      "text": "+0.83%",
+      "value": 0.830991414073945
+     },
+     {
+      "asset": "Technology",
+      "date": "2026-12-03",
+      "field": "1W",
+      "group": "sector_performance",
+      "ref": "md:sector_performance.Technology.1W",
+      "text": "7.25%",
+      "value": 7.25
+     },
+     {
+      "asset": "Technology",
+      "date": "2026-12-03",
+      "field": "1M",
+      "group": "sector_performance",
+      "ref": "md:sector_performance.Technology.1M",
+      "text": "-5.34%",
+      "value": -5.34
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-03",
+      "field": "bp",
+      "group": "yields",
+      "ref": "md:yields.10Y.bp",
+      "text": "0.5bp",
+      "value": 0.49999999999998934
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.10Y.level",
+      "text": "5.085%",
+      "value": 5.085
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-03",
+      "field": "days",
+      "group": "levels",
+      "ref": "md:price_context.levels.10Y.plain.days",
+      "text": "25일",
+      "value": 25.0
+     },
+     {
+      "asset": "30Y",
+      "date": "2026-12-03",
+      "field": "bp",
+      "group": "yields",
+      "ref": "md:yields.30Y.bp|abs",
+      "text": "0.7bp",
+      "value": -0.6999999999999673
+     },
+     {
+      "asset": "30Y",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.30Y.level",
+      "text": "5.421%",
+      "value": 5.421
+     },
+     {
+      "asset": "30Y",
+      "date": "2026-12-03",
+      "field": "days",
+      "group": "levels",
+      "ref": "md:price_context.levels.30Y.plain.days",
+      "text": "25일",
+      "value": 25.0
+     },
+     {
+      "asset": "2Y",
+      "date": "2026-12-03",
+      "field": "bp",
+      "group": "yields",
+      "ref": "md:yields.2Y.bp",
+      "text": "0.5bp",
+      "value": 0.49999999999998934
+     },
+     {
+      "asset": "2Y",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.2Y.level",
+      "text": "4.873%",
+      "value": 4.873
+     },
+     {
+      "asset": "5Y",
+      "date": "2026-12-03",
+      "field": "bp",
+      "group": "yields",
+      "ref": "md:yields.5Y.bp",
+      "text": "0.9bp",
+      "value": 0.9000000000000341
+     },
+     {
+      "asset": "5Y",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.5Y.level",
+      "text": "4.934%",
+      "value": 4.934
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.2Y.level,md:yields.2Y.week_ago)",
+      "text": "22.3bp",
+      "value": 0.22299999999999986
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.5Y.level,md:yields.5Y.week_ago)",
+      "text": "25.4bp",
+      "value": 0.25400000000000045
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.10Y.level,md:yields.10Y.week_ago)",
+      "text": "22.3bp",
+      "value": 0.22299999999999986
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.30Y.level,md:yields.30Y.week_ago)",
+      "text": "17.0bp",
+      "value": 0.16999999999999993
+     },
+     {
+      "asset": "",
+      "date": "2026-11-25",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.30Y.week_ago,md:yields.5Y.week_ago)",
+      "text": "57.1bp",
+      "value": 0.5710000000000006
+     },
+     {
+      "asset": "spread_5s30s_bp",
+      "date": "2026-12-03",
+      "field": "spread_5s30s_bp",
+      "group": "spread",
+      "ref": "md:spread_5s30s_bp",
+      "text": "48.7bp",
+      "value": 48.70000000000001
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.30Y.bp,md:yields.5Y.bp)|abs",
+      "text": "1.6bp",
+      "value": -1.6000000000000014
+     },
+     {
+      "asset": "spread_2s10s_bp",
+      "date": "2026-12-03",
+      "field": "spread_2s10s_bp",
+      "group": "spread",
+      "ref": "md:spread_2s10s_bp",
+      "text": "21.2bp",
+      "value": 21.199999999999974
+     },
+     {
+      "asset": "",
+      "date": "2026-11-25",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.10Y.week_ago,md:yields.2Y.week_ago)",
+      "text": "21.2bp",
+      "value": 0.21199999999999974
+     },
+     {
+      "asset": "Initial Jobless Claims",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Initial Jobless Claims].actual",
+      "text": "181,000건",
+      "value": 181000.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-02",
+      "field": "nominal_chg_1d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.nominal_chg_1d_bp",
+      "text": "1bp",
+      "value": 1.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-02",
+      "field": "real_chg_1d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.real_chg_1d_bp",
+      "text": "3bp",
+      "value": 3.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-02",
+      "field": "breakeven_chg_1d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.breakeven_chg_1d_bp|abs",
+      "text": "2bp",
+      "value": -2.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-02",
+      "field": "nominal_chg_5d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.nominal_chg_5d_bp",
+      "text": "16bp",
+      "value": 16.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-02",
+      "field": "real_chg_5d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.real_chg_5d_bp",
+      "text": "12bp",
+      "value": 12.0
+     },
+     {
+      "asset": "term_premium_10y",
+      "date": "2026-11-27",
+      "field": "level",
+      "group": "yd",
+      "ref": "md:yield_drivers.rows.term_premium_10y.level",
+      "text": "0.87%",
+      "value": 0.87
+     },
+     {
+      "asset": "term_premium_10y",
+      "date": "2026-11-27",
+      "field": "chg_5d_bp",
+      "group": "yd",
+      "ref": "md:yield_drivers.rows.term_premium_10y.chg_5d_bp|abs",
+      "text": "6bp",
+      "value": -6.0
+     },
+     {
+      "asset": "hy_spread",
+      "date": "2026-12-02",
+      "field": "chg_5d_bp",
+      "group": "yd",
+      "ref": "md:yield_drivers.rows.hy_spread.chg_5d_bp|abs",
+      "text": "29bp",
+      "value": -29.0
+     },
+     {
+      "asset": "hy_spread",
+      "date": "2026-12-02",
+      "field": "level",
+      "group": "yd",
+      "ref": "md:yield_drivers.rows.hy_spread.level",
+      "text": "3.48%",
+      "value": 3.48
+     },
+     {
+      "asset": "equity_rates",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "corr",
+      "ref": "md:price_context.correlations[equity_rates].value",
+      "text": "0.258",
+      "value": 0.258
+     },
+     {
+      "asset": "equity_rates",
+      "date": "2026-12-03",
+      "field": "prior",
+      "group": "corr",
+      "ref": "md:price_context.correlations[equity_rates].prior",
+      "text": "-0.288",
+      "value": -0.288
+     },
+     {
+      "asset": "",
+      "date": "2026-12-02",
+      "field": "nominal",
+      "group": "5y5y",
+      "ref": "md:price_context.forward_5y5y.nominal",
+      "text": "5.23%",
+      "value": 5.23
+     },
+     {
+      "asset": "",
+      "date": "2026-12-02",
+      "field": "real",
+      "group": "5y5y",
+      "ref": "md:price_context.forward_5y5y.real",
+      "text": "3.10%",
+      "value": 3.1
+     },
+     {
+      "asset": "USD/KRW",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "fx",
+      "ref": "md:fx.USD/KRW.pct|abs",
+      "text": "0.51%",
+      "value": -0.5083907399113685
+     },
+     {
+      "asset": "USD/KRW",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "fx",
+      "ref": "md:fx.USD/KRW.last",
+      "text": "1,319.01",
+      "value": 1319.010009765625
+     },
+     {
+      "asset": "DXY",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "fx",
+      "ref": "md:fx.DXY.pct",
+      "text": "0.23%",
+      "value": 0.2289116664539348
+     },
+     {
+      "asset": "DXY",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "fx",
+      "ref": "md:fx.DXY.last",
+      "text": "105.083",
+      "value": 105.08300018310547
+     },
+     {
+      "asset": "DXY",
+      "date": "2026-12-03",
+      "field": "share_pct",
+      "group": "levels",
+      "ref": "md:price_context.levels.DXY.plain.share_pct",
+      "text": "13%",
+      "value": 13.0
+     },
+     {
+      "asset": "EUR/USD",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "fx",
+      "ref": "md:fx.EUR/USD.pct|abs",
+      "text": "0.24%",
+      "value": -0.23793951570693084
+     },
+     {
+      "asset": "EUR/USD",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "fx",
+      "ref": "md:fx.EUR/USD.last",
+      "text": "1.0815",
+      "value": 1.081548810005188
+     },
+     {
+      "asset": "USD/JPY",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "fx",
+      "ref": "md:fx.USD/JPY.last",
+      "text": "160.87",
+      "value": 160.87399291992188
+     },
+     {
+      "asset": "USD/JPY",
+      "date": "2026-12-03",
+      "field": "days",
+      "group": "levels",
+      "ref": "md:price_context.levels.USD/JPY.plain.days",
+      "text": "30일",
+      "value": 30.0
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.value",
+      "text": "175bp",
+      "value": 174.5
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.chg_1w",
+      "text": "11bp",
+      "value": 11.2
+     },
+     {
+      "asset": "USD/JPY",
+      "date": "2026-12-03",
+      "field": "high",
+      "group": "bar",
+      "ref": "id:USD/JPY.high",
+      "text": "161.04",
+      "value": 161.0449981689453
+     },
+     {
+      "asset": "USD/JPY",
+      "date": "2026-12-03",
+      "field": "low",
+      "group": "bar",
+      "ref": "id:USD/JPY.low",
+      "text": "160.18",
+      "value": 160.17999267578125
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "commodities",
+      "ref": "md:commodities.WTI.pct|abs",
+      "text": "3.68%",
+      "value": -3.6825264533367985
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "commodities",
+      "ref": "md:commodities.WTI.last",
+      "text": "84.22달러",
+      "value": 84.22000122070312
+     },
+     {
+      "asset": "Brent",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "commodities",
+      "ref": "md:commodities.Brent.pct|abs",
+      "text": "3.02%",
+      "value": -3.024763338895642
+     },
+     {
+      "asset": "Brent",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "commodities",
+      "ref": "md:commodities.Brent.last",
+      "text": "90.09달러",
+      "value": 90.08999633789062
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-03",
+      "field": "multiple",
+      "group": "moves",
+      "ref": "md:price_context.moves.WTI.multiple|abs",
+      "text": "1.25배",
+      "value": -1.25
+     },
+     {
+      "asset": "Gold",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "commodities",
+      "ref": "md:commodities.Gold.pct",
+      "text": "2.15%",
+      "value": 2.1475040990204697
+     },
+     {
+      "asset": "Gold",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "commodities",
+      "ref": "md:commodities.Gold.last",
+      "text": "3,767.20달러",
+      "value": 3767.199951171875
+     },
+     {
+      "asset": "Gold",
+      "date": "2026-12-03",
+      "field": "multiple",
+      "group": "moves",
+      "ref": "md:price_context.moves.Gold.multiple",
+      "text": "1.36배",
+      "value": 1.36
+     },
+     {
+      "asset": "Natural Gas",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "commodities",
+      "ref": "md:commodities.NaturalGas.pct",
+      "text": "4.58%",
+      "value": 4.576464425852733
+     },
+     {
+      "asset": "Natural Gas",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "commodities",
+      "ref": "md:commodities.NaturalGas.last",
+      "text": "3.679달러",
+      "value": 3.678999900817871
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-03",
+      "field": "high",
+      "group": "bar",
+      "ref": "id:WTI.high",
+      "text": "87.04달러",
+      "value": 87.04000091552734
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-03",
+      "field": "low",
+      "group": "bar",
+      "ref": "id:WTI.low",
+      "text": "84.14달러",
+      "value": 84.13999938964844
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:commodities.Brent.last,md:commodities.WTI.last)",
+      "text": "5.87달러",
+      "value": 5.8699951171875
+     },
+     {
+      "asset": "",
+      "date": "2026-12-02",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:commodities.Brent.prev,md:commodities.WTI.prev)",
+      "text": "5.46달러",
+      "value": 5.459999084472656
+     },
+     {
+      "asset": "Gold",
+      "date": "2026-12-03",
+      "field": "low",
+      "group": "bar",
+      "ref": "id:Gold.low",
+      "text": "3,670달러",
+      "value": 3670.199951171875
+     },
+     {
+      "asset": "Gold",
+      "date": "2026-12-03",
+      "field": "high",
+      "group": "bar",
+      "ref": "id:Gold.high",
+      "text": "3,804달러",
+      "value": 3803.60009765625
+     },
+     {
+      "asset": "real_10y",
+      "date": "2026-12-02",
+      "field": "chg_5d_bp",
+      "group": "yd",
+      "ref": "md:yield_drivers.rows.real_10y.chg_5d_bp",
+      "text": "12bp",
+      "value": 12.0
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "growth_score",
+      "group": "score",
+      "ref": "mm:growth_score",
+      "text": "0.179",
+      "value": 0.179
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "inflation_score",
+      "group": "score",
+      "ref": "mm:inflation_score",
+      "text": "0.85",
+      "value": 0.85
+     },
+     {
+      "asset": "vix3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.vix3m.value",
+      "text": "20.31",
+      "value": 20.31
+     },
+     {
+      "asset": "spy_trailing_pe",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "ratio",
+      "ref": "ml:rows.spy_trailing_pe.value",
+      "text": "23.52배",
+      "value": 23.5165
+     },
+     {
+      "asset": "ust2_minus_effr",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ust2_minus_effr.value",
+      "text": "98bp",
+      "value": 98.3
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.move.value",
+      "text": "92.72",
+      "value": 92.7247
+     },
+     {
+      "asset": "spread_jp_2y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_2y.value",
+      "text": "301bp",
+      "value": 300.6
+     },
+     {
+      "asset": "spread_gb_2y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_gb_2y.value",
+      "text": "-9bp",
+      "value": -9.0
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.value",
+      "text": "5.74달러",
+      "value": 5.74
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-02",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.gvz.value",
+      "text": "28.26",
+      "value": 28.26
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.move.value",
+      "text": "92.72",
+      "value": 92.7247
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.move.pctile",
+      "text": "70%",
+      "value": 70.2
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.move.chg_1w",
+      "text": "-4.82",
+      "value": -4.8153
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.move.chg_1m",
+      "text": "-7.25",
+      "value": -7.2453
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.move.prev",
+      "text": "89.43",
+      "value": 89.43
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-02",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.gvz.value",
+      "text": "28.26",
+      "value": 28.26
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-02",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.gvz.pctile",
+      "text": "84%",
+      "value": 83.6
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-02",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.gvz.chg_1w",
+      "text": "-7.58",
+      "value": -7.58
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-02",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.gvz.chg_1m",
+      "text": "+2.81",
+      "value": 2.81
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-02",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.gvz.prev",
+      "text": "29.30",
+      "value": 29.3
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.value",
+      "text": "+175bp",
+      "value": 174.5
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.chg_1w",
+      "text": "+11bp",
+      "value": 11.2
+     },
+     {
+      "asset": "spread_gb_2y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_gb_2y.value",
+      "text": "-9bp",
+      "value": -9.0
+     },
+     {
+      "asset": "spread_gb_2y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_gb_2y.chg_1w",
+      "text": "+5bp",
+      "value": 4.9
+     },
+     {
+      "asset": "spread_jp_2y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_2y.value",
+      "text": "+301bp",
+      "value": 300.6
+     },
+     {
+      "asset": "spread_jp_2y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_2y.chg_1w",
+      "text": "+9bp",
+      "value": 8.8
+     },
+     {
+      "asset": "spread_de_10y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_10y.value",
+      "text": "+179bp",
+      "value": 179.4
+     },
+     {
+      "asset": "spread_de_10y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_10y.chg_1w",
+      "text": "+15bp",
+      "value": 15.1
+     },
+     {
+      "asset": "spread_gb_10y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_gb_10y.value",
+      "text": "-18bp",
+      "value": -17.8
+     },
+     {
+      "asset": "spread_gb_10y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_gb_10y.chg_1w",
+      "text": "+10bp",
+      "value": 9.9
+     },
+     {
+      "asset": "spread_jp_10y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_10y.value",
+      "text": "+233bp",
+      "value": 233.0
+     },
+     {
+      "asset": "spread_jp_10y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_10y.chg_1w",
+      "text": "+12bp",
+      "value": 12.0
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.vix.value",
+      "text": "18.46",
+      "value": 18.46
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-03",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.vix.pctile",
+      "text": "64%",
+      "value": 64.3
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.vix.chg_1w",
+      "text": "-8.34",
+      "value": -8.34
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.vix.chg_1m",
+      "text": "-2.37",
+      "value": -2.37
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.vix.prev",
+      "text": "18.38",
+      "value": 18.38
+     },
+     {
+      "asset": "vix3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.vix3m.value",
+      "text": "20.31",
+      "value": 20.31
+     },
+     {
+      "asset": "vix3m",
+      "date": "2026-12-03",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.vix3m.pctile",
+      "text": "59%",
+      "value": 59.3
+     },
+     {
+      "asset": "vix3m",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.vix3m.chg_1w",
+      "text": "-5.98",
+      "value": -5.98
+     },
+     {
+      "asset": "vix3m",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.vix3m.chg_1m",
+      "text": "-0.96",
+      "value": -0.96
+     },
+     {
+      "asset": "vix3m",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.vix3m.prev",
+      "text": "20.25",
+      "value": 20.25
+     },
+     {
+      "asset": "spy_trailing_pe",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "ratio",
+      "ref": "ml:rows.spy_trailing_pe.value",
+      "text": "23.52배",
+      "value": 23.5165
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.value",
+      "text": "+5.74달러",
+      "value": 5.74
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.chg_1w",
+      "text": "-0.59달러",
+      "value": -0.59
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.chg_1m",
+      "text": "-2.58달러",
+      "value": -2.58
+     },
+     {
+      "asset": "ovx",
+      "date": "2026-12-02",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.ovx.value",
+      "text": "42.87",
+      "value": 42.87
+     },
+     {
+      "asset": "ovx",
+      "date": "2026-12-02",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.ovx.pctile",
+      "text": "52%",
+      "value": 51.8
+     },
+     {
+      "asset": "ovx",
+      "date": "2026-12-02",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.ovx.chg_1w",
+      "text": "-5.17",
+      "value": -5.17
+     },
+     {
+      "asset": "ovx",
+      "date": "2026-12-02",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.ovx.chg_1m",
+      "text": "-19.82",
+      "value": -19.82
+     },
+     {
+      "asset": "ovx",
+      "date": "2026-12-02",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.ovx.prev",
+      "text": "43.73",
+      "value": 43.73
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.value",
+      "text": "3.63%",
+      "value": 3.6257
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.core_pce_3m.gap",
+      "text": "1.63%p",
+      "value": 1.6257
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.value",
+      "text": "4.24%",
+      "value": 4.2354
+     },
+     {
+      "asset": "core_pce_6m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_6m.value",
+      "text": "2.99%",
+      "value": 2.985
+     },
+     {
+      "asset": "trimmed_pce_yoy",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.trimmed_pce_yoy.value",
+      "text": "2.37%",
+      "value": 2.37
+     },
+     {
+      "asset": "trimmed_pce_yoy",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.trimmed_pce_yoy.gap",
+      "text": "0.37%p",
+      "value": 0.37
+     },
+     {
+      "asset": "infl_exp_1y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.infl_exp_1y.value",
+      "text": "3.04%",
+      "value": 3.0421
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.value",
+      "text": "3.63%",
+      "value": 3.6257
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-03",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.core_pce_3m.gap",
+      "text": "+1.63%p",
+      "value": 1.6257
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.prev",
+      "text": "2.99%",
+      "value": 2.9874
+     },
+     {
+      "asset": "core_pce_6m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_6m.value",
+      "text": "2.99%",
+      "value": 2.985
+     },
+     {
+      "asset": "core_pce_6m",
+      "date": "2026-12-03",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_6m.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "core_pce_6m",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.core_pce_6m.gap",
+      "text": "+0.99%p",
+      "value": 0.985
+     },
+     {
+      "asset": "core_pce_6m",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_6m.prev",
+      "text": "2.97%",
+      "value": 2.9652
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_yoy.value",
+      "text": "3.26%",
+      "value": 3.2611
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-03",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_yoy.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.core_pce_yoy.gap",
+      "text": "+1.26%p",
+      "value": 1.2611
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_yoy.prev",
+      "text": "3.14%",
+      "value": 3.1424
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.value",
+      "text": "4.24%",
+      "value": 4.2354
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-03",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.supercore_pce_3m.gap",
+      "text": "+2.24%p",
+      "value": 2.2354
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.prev",
+      "text": "3.32%",
+      "value": 3.3192
+     },
+     {
+      "asset": "trimmed_pce_yoy",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.trimmed_pce_yoy.value",
+      "text": "2.37%",
+      "value": 2.37
+     },
+     {
+      "asset": "trimmed_pce_yoy",
+      "date": "2026-12-03",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.trimmed_pce_yoy.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "trimmed_pce_yoy",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.trimmed_pce_yoy.gap",
+      "text": "+0.37%p",
+      "value": 0.37
+     },
+     {
+      "asset": "trimmed_pce_yoy",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.trimmed_pce_yoy.prev",
+      "text": "2.27%",
+      "value": 2.27
+     },
+     {
+      "asset": "median_cpi",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.median_cpi.value",
+      "text": "3.67%",
+      "value": 3.665
+     },
+     {
+      "asset": "median_cpi",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.median_cpi.prev",
+      "text": "2.81%",
+      "value": 2.8082
+     },
+     {
+      "asset": "infl_exp_1y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.infl_exp_1y.value",
+      "text": "3.04%",
+      "value": 3.0421
+     },
+     {
+      "asset": "infl_exp_1y",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.infl_exp_1y.prev",
+      "text": "2.98%",
+      "value": 2.9801
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.unrate.value",
+      "text": "4.1%",
+      "value": 4.1
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-03",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.unrate.benchmark",
+      "text": "4.2%",
+      "value": 4.2
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.unrate.gap|abs",
+      "text": "0.1%p",
+      "value": -0.1
+     },
+     {
+      "asset": "vu_ratio",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "ratio",
+      "ref": "ml:rows.vu_ratio.value",
+      "text": "1.09배",
+      "value": 1.0949
+     },
+     {
+      "asset": "payroll_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "persons_k",
+      "ref": "ml:rows.payroll_3m.value",
+      "text": "411K",
+      "value": 411.0
+     },
+     {
+      "asset": "share_pbs",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_pbs.value",
+      "text": "26.28%",
+      "value": 26.2774
+     },
+     {
+      "asset": "share_health",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_health.value",
+      "text": "25.33%",
+      "value": 25.3285
+     },
+     {
+      "asset": "share_gov",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_gov.value",
+      "text": "7.79%",
+      "value": 7.7859
+     },
+     {
+      "asset": "u6",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.u6.prev",
+      "text": "7.6%",
+      "value": 7.6
+     },
+     {
+      "asset": "u6",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.u6.value",
+      "text": "7.9%",
+      "value": 7.9
+     },
+     {
+      "asset": "quits_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.quits_rate.value",
+      "text": "2.1%",
+      "value": 2.1
+     },
+     {
+      "asset": "Initial Jobless Claims",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Initial Jobless Claims].actual",
+      "text": "181,000건",
+      "value": 181000.0
+     },
+     {
+      "asset": "Initial Jobless Claims",
+      "date": "2026-12-03",
+      "field": "previous",
+      "group": "ind",
+      "ref": "mm:indicators[Initial Jobless Claims].previous",
+      "text": "191,000건",
+      "value": 191000.0
+     },
+     {
+      "asset": "Continuing Jobless Claims",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Continuing Jobless Claims].actual",
+      "text": "1,730,000건",
+      "value": 1730000.0
+     },
+     {
+      "asset": "Initial Claims 4-wk MA",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Initial Claims 4-wk MA].actual",
+      "text": "194,000건",
+      "value": 194000.0
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.unrate.value",
+      "text": "4.10%",
+      "value": 4.1
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-03",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.unrate.benchmark",
+      "text": "4.20%",
+      "value": 4.2
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-03",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.unrate.gap",
+      "text": "-0.10%p",
+      "value": -0.1
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.unrate.prev",
+      "text": "4.20%",
+      "value": 4.2
+     },
+     {
+      "asset": "u_star_cbo",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.u_star_cbo.value",
+      "text": "4.39%",
+      "value": 4.3884
+     },
+     {
+      "asset": "u_star_cbo",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.u_star_cbo.prev",
+      "text": "4.39%",
+      "value": 4.3924
+     },
+     {
+      "asset": "u6",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.u6.value",
+      "text": "7.90%",
+      "value": 7.9
+     },
+     {
+      "asset": "u6",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.u6.prev",
+      "text": "7.60%",
+      "value": 7.6
+     },
+     {
+      "asset": "prime_epop",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.prime_epop.value",
+      "text": "80.70%",
+      "value": 80.7
+     },
+     {
+      "asset": "prime_epop",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.prime_epop.prev",
+      "text": "80.70%",
+      "value": 80.7
+     },
+     {
+      "asset": "prime_lfpr",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.prime_lfpr.value",
+      "text": "83.70%",
+      "value": 83.7
+     },
+     {
+      "asset": "prime_lfpr",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.prime_lfpr.prev",
+      "text": "83.70%",
+      "value": 83.7
+     },
+     {
+      "asset": "vu_ratio",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "ratio",
+      "ref": "ml:rows.vu_ratio.value",
+      "text": "1.09배",
+      "value": 1.0949
+     },
+     {
+      "asset": "vu_ratio",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "ratio",
+      "ref": "ml:rows.vu_ratio.prev",
+      "text": "1.06배",
+      "value": 1.0585
+     },
+     {
+      "asset": "quits_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.quits_rate.value",
+      "text": "2.10%",
+      "value": 2.1
+     },
+     {
+      "asset": "quits_rate",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.quits_rate.prev",
+      "text": "2.20%",
+      "value": 2.2
+     },
+     {
+      "asset": "hires_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.hires_rate.value",
+      "text": "3.40%",
+      "value": 3.4
+     },
+     {
+      "asset": "hires_rate",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.hires_rate.prev",
+      "text": "3.40%",
+      "value": 3.4
+     },
+     {
+      "asset": "layoffs_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.layoffs_rate.value",
+      "text": "1.00%",
+      "value": 1.0
+     },
+     {
+      "asset": "layoffs_rate",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.layoffs_rate.prev",
+      "text": "1.00%",
+      "value": 1.0
+     },
+     {
+      "asset": "share_pbs",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_pbs.value",
+      "text": "26.28%",
+      "value": 26.2774
+     },
+     {
+      "asset": "share_pbs",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.share_pbs.prev",
+      "text": "13.56%",
+      "value": 13.5593
+     },
+     {
+      "asset": "share_health",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_health.value",
+      "text": "25.33%",
+      "value": 25.3285
+     },
+     {
+      "asset": "share_health",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.share_health.prev",
+      "text": "26.40%",
+      "value": 26.3983
+     },
+     {
+      "asset": "share_lah",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_lah.value",
+      "text": "10.22%",
+      "value": 10.219
+     },
+     {
+      "asset": "share_lah",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.share_lah.prev",
+      "text": "7.20%",
+      "value": 7.2034
+     },
+     {
+      "asset": "share_cons",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_cons.value",
+      "text": "7.30%",
+      "value": 7.2993
+     },
+     {
+      "asset": "share_cons",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.share_cons.prev",
+      "text": "21.61%",
+      "value": 21.6102
+     },
+     {
+      "asset": "share_gov",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_gov.value",
+      "text": "7.79%",
+      "value": 7.7859
+     },
+     {
+      "asset": "share_gov",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.share_gov.prev",
+      "text": "-5.08%",
+      "value": -5.0847
+     },
+     {
+      "asset": "share_mfg",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_mfg.value",
+      "text": "12.90%",
+      "value": 12.8954
+     },
+     {
+      "asset": "share_mfg",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.share_mfg.prev",
+      "text": "22.88%",
+      "value": 22.8814
+     },
+     {
+      "asset": "payroll_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "persons_k",
+      "ref": "ml:rows.payroll_3m.value",
+      "text": "+411K",
+      "value": 411.0
+     },
+     {
+      "asset": "payroll_3m",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "persons_k",
+      "ref": "ml:rows.payroll_3m.prev",
+      "text": "+236K",
+      "value": 236.0
+     },
+     {
+      "asset": "real_ahe_index",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.real_ahe_index.value",
+      "text": "11.260",
+      "value": 11.2601
+     },
+     {
+      "asset": "real_ahe_index",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.real_ahe_index.prev",
+      "text": "11.258",
+      "value": 11.2579
+     },
+     {
+      "asset": "eci_wages_yoy",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.eci_wages_yoy.value",
+      "text": "3.12%",
+      "value": 3.1175
+     },
+     {
+      "asset": "eci_wages_yoy",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.eci_wages_yoy.prev",
+      "text": "3.14%",
+      "value": 3.1383
+     },
+     {
+      "asset": "gdpnow",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.gdpnow.value",
+      "text": "3.10%",
+      "value": 3.1036
+     },
+     {
+      "asset": "Real GDP Growth QoQ (ann.)",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Real GDP Growth QoQ (ann.)].actual",
+      "text": "4.3%",
+      "value": 4.3
+     },
+     {
+      "asset": "mortgage30",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.mortgage30.value",
+      "text": "7.21%",
+      "value": 7.21
+     },
+     {
+      "asset": "permits",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "k_units",
+      "ref": "ml:rows.permits.value",
+      "text": "1,297K",
+      "value": 1297.0
+     },
+     {
+      "asset": "permits",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "k_units",
+      "ref": "ml:rows.permits.prev",
+      "text": "1,398K",
+      "value": 1398.0
+     },
+     {
+      "asset": "Factory Orders MoM",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Factory Orders MoM].actual",
+      "text": "1.01%",
+      "value": 1.01
+     },
+     {
+      "asset": "Factory Orders MoM",
+      "date": "2026-12-03",
+      "field": "previous",
+      "group": "ind",
+      "ref": "mm:indicators[Factory Orders MoM].previous",
+      "text": "2.05%",
+      "value": 2.05
+     },
+     {
+      "asset": "gdpnow",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.gdpnow.value",
+      "text": "3.10%",
+      "value": 3.1036
+     },
+     {
+      "asset": "saving_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.saving_rate.value",
+      "text": "4.10%",
+      "value": 4.1
+     },
+     {
+      "asset": "saving_rate",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.saving_rate.prev",
+      "text": "3.60%",
+      "value": 3.6
+     },
+     {
+      "asset": "permits",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "k_units",
+      "ref": "ml:rows.permits.value",
+      "text": "1,297K",
+      "value": 1297.0
+     },
+     {
+      "asset": "permits",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "k_units",
+      "ref": "ml:rows.permits.prev",
+      "text": "1,398K",
+      "value": 1398.0
+     },
+     {
+      "asset": "mortgage30",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.mortgage30.value",
+      "text": "7.21%",
+      "value": 7.21
+     },
+     {
+      "asset": "mortgage30",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.mortgage30.prev",
+      "text": "7.21%",
+      "value": 7.21
+     },
+     {
+      "asset": "Retail Sales MoM",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Retail Sales MoM].actual",
+      "text": "0.21%",
+      "value": 0.21
+     },
+     {
+      "asset": "Retail Sales MoM",
+      "date": "2026-12-03",
+      "field": "previous",
+      "group": "ind",
+      "ref": "mm:indicators[Retail Sales MoM].previous",
+      "text": "0.83%",
+      "value": 0.83
+     },
+     {
+      "asset": "saving_rate",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.saving_rate.prev",
+      "text": "3.6%",
+      "value": 3.6
+     },
+     {
+      "asset": "saving_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.saving_rate.value",
+      "text": "4.1%",
+      "value": 4.1
+     },
+     {
+      "asset": "real_policy_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.real_policy_rate.value",
+      "text": "0.85%",
+      "value": 0.8479
+     },
+     {
+      "asset": "r_star_sep",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.r_star_sep.value",
+      "text": "1.2%",
+      "value": 1.2
+     },
+     {
+      "asset": "policy_vs_rstar",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pp",
+      "ref": "ml:rows.policy_vs_rstar.value|abs",
+      "text": "0.35%p",
+      "value": -0.3521
+     },
+     {
+      "asset": "nfci",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.nfci.value",
+      "text": "-0.41",
+      "value": -0.407
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-02",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.chg_1w|abs",
+      "text": "71bp",
+      "value": -71.0
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-02",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.value",
+      "text": "1,346bp",
+      "value": 1346.0
+     },
+     {
+      "asset": "sloos_cre",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.sloos_cre.prev",
+      "text": "-11.3%",
+      "value": -11.3
+     },
+     {
+      "asset": "sloos_cre",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.sloos_cre.value",
+      "text": "8.8%",
+      "value": 8.8
+     },
+     {
+      "asset": "sloos_ci_small",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.sloos_ci_small.value",
+      "text": "5.1%",
+      "value": 5.1
+     },
+     {
+      "asset": "fed_target_lower",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_lower.value",
+      "text": "3.75%",
+      "value": 3.75
+     },
+     {
+      "asset": "fed_target_lower",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_lower.prev",
+      "text": "3.75%",
+      "value": 3.75
+     },
+     {
+      "asset": "fed_target_upper",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_upper.value",
+      "text": "4.00%",
+      "value": 4.0
+     },
+     {
+      "asset": "fed_target_upper",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_upper.prev",
+      "text": "4.00%",
+      "value": 4.0
+     },
+     {
+      "asset": "effr",
+      "date": "2026-12-02",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.effr.value",
+      "text": "3.89%",
+      "value": 3.89
+     },
+     {
+      "asset": "effr",
+      "date": "2026-12-02",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.effr.chg_1w",
+      "text": "+0.01%p",
+      "value": 0.01
+     },
+     {
+      "asset": "effr",
+      "date": "2026-12-02",
+      "field": "chg_1m",
+      "group": "pp",
+      "ref": "ml:rows.effr.chg_1m",
+      "text": "+0.01%p",
+      "value": 0.01
+     },
+     {
+      "asset": "effr",
+      "date": "2026-12-02",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.effr.prev",
+      "text": "3.89%",
+      "value": 3.89
+     },
+     {
+      "asset": "real_policy_rate",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.real_policy_rate.value",
+      "text": "0.85%",
+      "value": 0.8479
+     },
+     {
+      "asset": "r_star_sep",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.r_star_sep.value",
+      "text": "1.20%",
+      "value": 1.2
+     },
+     {
+      "asset": "policy_vs_rstar",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pp",
+      "ref": "ml:rows.policy_vs_rstar.value",
+      "text": "-0.35%p",
+      "value": -0.3521
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-02",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.value",
+      "text": "1,346bp",
+      "value": 1346.0
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-02",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.chg_1w",
+      "text": "-71bp",
+      "value": -71.0
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-02",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.chg_1m",
+      "text": "+27bp",
+      "value": 27.0
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-02",
+      "field": "prev",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.prev",
+      "text": "1,353bp",
+      "value": 1353.0
+     },
+     {
+      "asset": "sloos_ci_large",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.sloos_ci_large.value",
+      "text": "1.70%",
+      "value": 1.7
+     },
+     {
+      "asset": "sloos_ci_large",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.sloos_ci_large.prev",
+      "text": "0.00%",
+      "value": 0.0
+     },
+     {
+      "asset": "sloos_ci_small",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.sloos_ci_small.value",
+      "text": "5.10%",
+      "value": 5.1
+     },
+     {
+      "asset": "sloos_ci_small",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.sloos_ci_small.prev",
+      "text": "1.80%",
+      "value": 1.8
+     },
+     {
+      "asset": "sloos_cre",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.sloos_cre.value",
+      "text": "8.80%",
+      "value": 8.8
+     },
+     {
+      "asset": "sloos_cre",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.sloos_cre.prev",
+      "text": "-11.30%",
+      "value": -11.3
+     },
+     {
+      "asset": "nfci",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.nfci.value",
+      "text": "-0.41",
+      "value": -0.407
+     },
+     {
+      "asset": "nfci",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.nfci.prev",
+      "text": "-0.42",
+      "value": -0.42
+     },
+     {
+      "asset": "reserves",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "usd_b",
+      "ref": "ml:rows.reserves.value",
+      "text": "2.91조 달러",
+      "value": 2905.422
+     },
+     {
+      "asset": "reserves",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "usd_b",
+      "ref": "ml:rows.reserves.prev",
+      "text": "2.96조 달러",
+      "value": 2963.667
+     },
+     {
+      "asset": "on_rrp",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "usd_b",
+      "ref": "ml:rows.on_rrp.value",
+      "text": "9억 달러",
+      "value": 0.94
+     },
+     {
+      "asset": "on_rrp",
+      "date": "2026-12-03",
+      "field": "prev",
+      "group": "usd_b",
+      "ref": "ml:rows.on_rrp.prev",
+      "text": "9억 달러",
+      "value": 0.876
+     },
+     {
+      "asset": "fed_target_lower",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_lower.value",
+      "text": "3.75%",
+      "value": 3.75
+     },
+     {
+      "asset": "fed_target_upper",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_upper.value",
+      "text": "4.00%",
+      "value": 4.0
+     },
+     {
+      "asset": "ff_implied_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_implied_3m.value",
+      "text": "4.43%",
+      "value": 4.43
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_implied_6m.value",
+      "text": "4.69%",
+      "value": 4.69
+     },
+     {
+      "asset": "ff_gap_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_3m.value",
+      "text": "56bp",
+      "value": 55.5
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.value",
+      "text": "82bp",
+      "value": 81.5
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m1.value",
+      "text": "4.15%",
+      "value": 4.1507
+     },
+     {
+      "asset": "ff_post_m2",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m2.value",
+      "text": "4.34%",
+      "value": 4.34
+     },
+     {
+      "asset": "ff_post_m2",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.ff_post_m2.chg_1w",
+      "text": "0.07%p",
+      "value": 0.065
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m1.value",
+      "text": "4.15%",
+      "value": 4.1507
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.ff_post_m1.chg_1w",
+      "text": "+0.03%p",
+      "value": 0.0312
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "pp",
+      "ref": "ml:rows.ff_post_m1.chg_1m",
+      "text": "+0.07%p",
+      "value": 0.0734
+     },
+     {
+      "asset": "ff_post_m2",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m2.value",
+      "text": "4.34%",
+      "value": 4.34
+     },
+     {
+      "asset": "ff_post_m2",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.ff_post_m2.chg_1w",
+      "text": "+0.07%p",
+      "value": 0.065
+     },
+     {
+      "asset": "ff_post_m2",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "pp",
+      "ref": "ml:rows.ff_post_m2.chg_1m",
+      "text": "+0.20%p",
+      "value": 0.195
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.value",
+      "text": "+28bp",
+      "value": 27.57
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.chg_1w",
+      "text": "+3bp",
+      "value": 3.12
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.chg_1m",
+      "text": "+7bp",
+      "value": 7.34
+     },
+     {
+      "asset": "ff_gap_m2",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m2.value",
+      "text": "+47bp",
+      "value": 46.5
+     },
+     {
+      "asset": "ff_gap_m2",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m2.chg_1w",
+      "text": "+7bp",
+      "value": 6.5
+     },
+     {
+      "asset": "ff_gap_m2",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m2.chg_1m",
+      "text": "+20bp",
+      "value": 19.5
+     },
+     {
+      "asset": "ff_implied_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_implied_3m.value",
+      "text": "4.43%",
+      "value": 4.43
+     },
+     {
+      "asset": "ff_implied_3m",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.ff_implied_3m.chg_1w",
+      "text": "+0.09%p",
+      "value": 0.085
+     },
+     {
+      "asset": "ff_implied_3m",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "pp",
+      "ref": "ml:rows.ff_implied_3m.chg_1m",
+      "text": "+0.22%p",
+      "value": 0.22
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_implied_6m.value",
+      "text": "4.69%",
+      "value": 4.69
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.ff_implied_6m.chg_1w",
+      "text": "+0.17%p",
+      "value": 0.17
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "pp",
+      "ref": "ml:rows.ff_implied_6m.chg_1m",
+      "text": "+0.28%p",
+      "value": 0.275
+     },
+     {
+      "asset": "ff_gap_3m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_3m.value",
+      "text": "+56bp",
+      "value": 55.5
+     },
+     {
+      "asset": "ff_gap_3m",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_3m.chg_1w",
+      "text": "+9bp",
+      "value": 8.5
+     },
+     {
+      "asset": "ff_gap_3m",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_3m.chg_1m",
+      "text": "+22bp",
+      "value": 22.0
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.value",
+      "text": "+82bp",
+      "value": 81.5
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.chg_1w",
+      "text": "+17bp",
+      "value": 17.0
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-03",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.chg_1m",
+      "text": "+28bp",
+      "value": 27.5
+     },
+     {
+      "asset": "ust2_minus_effr",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ust2_minus_effr.value",
+      "text": "+98bp",
+      "value": 98.3
+     },
+     {
+      "asset": "Unemployment Rate",
+      "date": "2026-12-03",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Unemployment Rate].actual",
+      "text": "4.1%",
+      "value": 4.1
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.move.value",
+      "text": "92.72",
+      "value": 92.7247
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.move.chg_1w|abs",
+      "text": "4.82",
+      "value": -4.8153
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-02",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.gvz.chg_1w|abs",
+      "text": "7.58",
+      "value": -7.58
+     },
+     {
+      "asset": "vix3m",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.vix3m.chg_1w|abs",
+      "text": "5.98",
+      "value": -5.98
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.chg_1w|abs",
+      "text": "0.59달러",
+      "value": -0.59
+     },
+     {
+      "asset": "ovx",
+      "date": "2026-12-02",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.ovx.value",
+      "text": "42.87",
+      "value": 42.87
+     },
+     {
+      "asset": "spread_de_10y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_10y.value",
+      "text": "179bp",
+      "value": 179.4
+     },
+     {
+      "asset": "spread_de_10y",
+      "date": "2026-12-03",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_10y.chg_1w",
+      "text": "15bp",
+      "value": 15.1
+     },
+     {
+      "asset": "spread_jp_10y",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_10y.value",
+      "text": "233bp",
+      "value": 233.0
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "held",
+      "group": "regime",
+      "ref": "fb:market_regime.sessions_held",
+      "text": "13거래일",
+      "value": 13.0
+     },
+     {
+      "asset": "close",
+      "date": "2026-12-03",
+      "field": "price",
+      "group": "regime",
+      "ref": "fb:market_regime.inputs.close",
+      "text": "739.18",
+      "value": 739.18
+     },
+     {
+      "asset": "sma200",
+      "date": "2026-12-03",
+      "field": "price",
+      "group": "regime",
+      "ref": "fb:market_regime.inputs.sma200",
+      "text": "732.18",
+      "value": 732.18
+     },
+     {
+      "asset": "sma50",
+      "date": "2026-12-03",
+      "field": "price",
+      "group": "regime",
+      "ref": "fb:market_regime.inputs.sma50",
+      "text": "754.68",
+      "value": 754.68
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "drawdown",
+      "group": "regime",
+      "ref": "fb:market_regime.inputs.drawdown",
+      "text": "-5.12%",
+      "value": -5.12
+     },
+     {
+      "asset": "",
+      "date": "2026-12-03",
+      "field": "drawdown_pct",
+      "group": "rules",
+      "ref": "fb:market_regime.rules.drawdown_pct",
+      "text": "-5%",
+      "value": -5.0
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-03",
+      "field": "rel_3m",
+      "group": "units",
+      "ref": "fb:units[software].rel_3m",
+      "text": "-0.24%p",
+      "value": -0.24
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-03",
+      "field": "rel_3m_5d",
+      "group": "units",
+      "ref": "fb:units[software].rel_3m_5d",
+      "text": "-7.04%p",
+      "value": -7.04
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-03",
+      "field": "rel_3m_chg_pp",
+      "group": "units",
+      "ref": "fb:units[software].rel_3m_chg_pp",
+      "text": "+6.81%p",
+      "value": 6.81
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-03",
+      "field": "rank_5d",
+      "group": "units",
+      "ref": "fb:units[software].rank_5d",
+      "text": "19위",
+      "value": 19.0
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-03",
+      "field": "rank",
+      "group": "units",
+      "ref": "fb:units[software].rank",
+      "text": "13위",
+      "value": 13.0
+     },
+     {
+      "asset": "banks",
+      "date": "2026-12-03",
+      "field": "rel_3m",
+      "group": "units",
+      "ref": "fb:units[banks].rel_3m",
+      "text": "-5.83%p",
+      "value": -5.83
+     },
+     {
+      "asset": "banks",
+      "date": "2026-12-03",
+      "field": "rel_3m_5d",
+      "group": "units",
+      "ref": "fb:units[banks].rel_3m_5d",
+      "text": "+1.06%p",
+      "value": 1.06
+     },
+     {
+      "asset": "banks",
+      "date": "2026-12-03",
+      "field": "rel_3m_chg_pp",
+      "group": "units",
+      "ref": "fb:units[banks].rel_3m_chg_pp",
+      "text": "-6.88%p",
+      "value": -6.88
+     },
+     {
+      "asset": "banks",
+      "date": "2026-12-03",
+      "field": "rank_5d",
+      "group": "units",
+      "ref": "fb:units[banks].rank_5d",
+      "text": "11위",
+      "value": 11.0
+     },
+     {
+      "asset": "banks",
+      "date": "2026-12-03",
+      "field": "rank",
+      "group": "units",
+      "ref": "fb:units[banks].rank",
+      "text": "21위",
+      "value": 21.0
+     },
+     {
+      "asset": "semis",
+      "date": "2026-12-03",
+      "field": "rel_3m",
+      "group": "units",
+      "ref": "fb:units[semis].rel_3m",
+      "text": "-10.94%p",
+      "value": -10.94
+     },
+     {
+      "asset": "semis",
+      "date": "2026-12-03",
+      "field": "rel_3m_chg_pp",
+      "group": "units",
+      "ref": "fb:units[semis].rel_3m_chg_pp",
+      "text": "+8.51%p",
+      "value": 8.51
+     },
+     {
+      "asset": "semis",
+      "date": "2026-12-03",
+      "field": "rank",
+      "group": "units",
+      "ref": "fb:units[semis].rank",
+      "text": "24위",
+      "value": 24.0
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "risk",
+      "ref": "fb:risk.vix.level",
+      "text": "18.46",
+      "value": 18.46
+     },
+     {
+      "asset": "hy_spread",
+      "date": "2026-12-02",
+      "field": "chg_5d_bp",
+      "group": "risk",
+      "ref": "fb:risk.hy_spread.chg_5d_bp|abs",
+      "text": "29bp",
+      "value": -29.0
+     },
+     {
+      "asset": "",
+      "date": "2026-12-02",
+      "field": "chg_4w_bn",
+      "group": "liq",
+      "ref": "fb:liquidity.net.chg_4w_bn|abs",
+      "text": "194억 달러",
+      "value": -19.4
+     },
+     {
+      "asset": "2Y",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.2Y.level",
+      "text": "4.873%",
+      "value": 4.873
+     },
+     {
+      "asset": "ff_post_m2",
+      "date": "2026-12-03",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m2.value",
+      "text": "4.34%",
+      "value": 4.34
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-03",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.10Y.level",
+      "text": "5.085%",
+      "value": 5.085
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "indices",
+      "ref": "md:indices.SP500.last",
+      "text": "7,405.98",
+      "value": 7405.97998046875
+     },
+     {
+      "asset": "spread_5s30s_bp",
+      "date": "2026-12-03",
+      "field": "spread_5s30s_bp",
+      "group": "spread",
+      "ref": "md:spread_5s30s_bp",
+      "text": "48.7bp",
+      "value": 48.70000000000001
+     },
+     {
+      "asset": "Technology",
+      "date": "2026-12-03",
+      "field": "last",
+      "group": "sectors",
+      "ref": "md:sectors.Technology.last",
+      "text": "167.09",
+      "value": 167.08999633789062
+     },
+     {
+      "asset": "Micron",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "memory",
+      "ref": "md:memory.Micron.pct",
+      "text": "+5.78%",
+      "value": 5.7803178907629205
+     },
+     {
+      "asset": "Marvell",
+      "date": "2026-12-03",
+      "field": "pct",
+      "group": "ai_infra",
+      "ref": "md:ai_infra.Marvell.pct",
+      "text": "+4.89%",
+      "value": 4.892151032273162
+     }
+    ],
+    "first_sha256": "91063365651507c5b32203e7f73a48fc505dcc52c9449ff5457a832c93502726",
+    "history": {
+     "ambiguous": 43,
+     "first_unknown": 223,
+     "fixed": 0,
+     "gone": 6,
+     "gone_printed": [
+      "4.873%",
+      "둘",
+      "둘",
+      "50 위",
+      "4.5%",
+      "50 위"
+     ],
+     "still": 174
+    },
+    "history_why": "",
+    "removal": {
+     "ambiguous_absent": 0,
+     "followed": 603,
+     "gone": 17,
+     "listed": 17,
+     "matched": 17,
+     "reasons": {
+      "문장 고쳐 씀": 17
+     },
+     "unlisted": []
+    },
+    "runs": {
+     "article": 6,
+     "data": 379,
+     "excluded": 896,
+     "level": 0,
+     "table": 721,
+     "telegram": 2,
+     "total": 2222,
+     "unknown": 218,
+     "web": 0
+    },
+    "unknown": [
+     {
+      "text": "4.873% — 실업수당 청구에 2년물이 반응하지 않은 이유는 12월 3일 16:00 ET 2년물 · 대비 12월 4일 16",
+      "why": "표식 없음"
+     },
+     {
+      "text": "9만 명 — BLS 11월 비농업 고용 첫 발표치가 ·을 넘고 2년물이 · 이상 오르면 이 해석을 뒷받침하고, ·을 넘는",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5.5bp — BLS 11월 비농업 고용 첫 발표치가 ·을 넘고 2년물이 · 이상 오르면 이 해석을 뒷받침하고, ·을 넘는",
+      "why": "표식 없음"
+     },
+     {
+      "text": "9만 명 — BLS 11월 비농업 고용 첫 발표치가 ·을 넘고 2년물이 · 이상 오르면 이 해석을 뒷받침하고, ·을 넘는",
+      "why": "표식 없음"
+     },
+     {
+      "text": "0bp — BLS 11월 비농업 고용 첫 발표치가 ·을 넘고 2년물이 · 이상 오르면 이 해석을 뒷받침하고, ·을 넘는",
+      "why": "표식 없음"
+     },
+     {
+      "text": "9만 명 — 그 사이이거나 비농업이 · 이하이거나 실업률이 ·를 넘으면 판단을 보류한다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4.1% — 그 사이이거나 비농업이 · 이하이거나 실업률이 ·를 넘으면 판단을 보류한다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "-3.44%p — 기술 업종의 포지션 되감기 판단은 11월 23일 종가 대비 12월 4일 종가의 XLK 누적 등락률에서 S&P",
+      "why": "표식 없음"
+     },
+     {
+      "text": "+3.44%p — 기술 업종의 포지션 되감기 판단은 11월 23일 종가 대비 12월 4일 종가의 XLK 누적 등락률에서 S&P",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20bp — 같은 기간 16:00 ET 기준 10년물이 · 이상 오르면 원인은 판단하지 않는다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "+0.568%p — 12월 3일 현재 그 차이는 ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6종 — 지수 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "11종 — 섹터 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5거래일 — 12월 2일 하루 10년물 · 상승은 실질금리 · 상승과 기대인플레 · 하락이 상쇄된 결과였고, · · 상승",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1.98% — 마이크로소프트는 · 내려 지수 기여 하위였다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1.17% — 애플은 · 내려 마이크로소프트와 함께 지수를 깎은 대형주였다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "8.85% — NXP는 ·, AMD는 ·, 마이크론은 · 올라 지수 기여 상위에 들었지만, 같은 업종의 엔비디아는 내렸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "7.14% — NXP는 ·, AMD는 ·, 마이크론은 · 올라 지수 기여 상위에 들었지만, 같은 업종의 엔비디아는 내렸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5.78% — NXP는 ·, AMD는 ·, 마이크론은 · 올라 지수 기여 상위에 들었지만, 같은 업종의 엔비디아는 내렸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "14.17% — 팔로알토네트웍스가 ·, 크라우드스트라이크가 ·, 포티넷이 · 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "13.53% — 팔로알토네트웍스가 ·, 크라우드스트라이크가 ·, 포티넷이 · 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "11.32% — 팔로알토네트웍스가 ·, 크라우드스트라이크가 ·, 포티넷이 · 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "10% — Anthropic이 12월 1일 AI 모델로 격자 기반 암호 체계를 깰 가능성을 찾았다고 발표한 뒤 AI를",
+      "why": "표식 없음"
+     },
+     {
+      "text": "12.27% — 샌디스크는 ·, 델은 · 올라 하드웨어·스토리지 쪽에서 하루 등락이 컸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5.33% — 샌디스크는 ·, 델은 · 올라 하드웨어·스토리지 쪽에서 하루 등락이 컸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "18일 — 미국 경기 국면은 성장 보합·물가 재가속인 비용압박을 11월 10일부터 ·째 유지한다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "7개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "9개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3개 — 고용 개선 · 중 · 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가 재가속 · 중 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "79 — 주식 중립 ·영업일 채권 중립 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5 — 주식 중립 ·영업일 채권 중립 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "18 — 주식 중립 ·영업일 채권 중립 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "79 — 주식 중립 ·영업일 채권 중립 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "18 — 주식 중립 ·영업일 채권 중립 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "79 — 주식 중립 ·영업일 채권 중립 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "79 — 주식 중립 ·영업일 채권 중립 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "50 — ISM 제조업 PMI가 계속 ·을 넘거나 10년물이 ·를 밑돌면 판단을 바꾼다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4.5% — ISM 제조업 PMI가 계속 ·을 넘거나 10년물이 ·를 밑돌면 판단을 바꾼다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5.4% — 30년물이 · 위에서 · 머물면 판단을 바꾸고(12월 3일 현재 ·째), ·를 밑돌거나 근원 CPI 전월비가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5거래일 — 30년물이 · 위에서 · 머물면 판단을 바꾸고(12월 3일 현재 ·째), ·를 밑돌거나 근원 CPI 전월비가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3거래일 — 30년물이 · 위에서 · 머물면 판단을 바꾸고(12월 3일 현재 ·째), ·를 밑돌거나 근원 CPI 전월비가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5.05% — 30년물이 · 위에서 · 머물면 판단을 바꾸고(12월 3일 현재 ·째), ·를 밑돌거나 근원 CPI 전월비가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "0.2% — 30년물이 · 위에서 · 머물면 판단을 바꾸고(12월 3일 현재 ·째), ·를 밑돌거나 근원 CPI 전월비가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20일 — 달러지수가 · 동안 · 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3% — 달러지수가 · 동안 · 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "50bp — 달러지수가 · 동안 · 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "50% — 달러지수가 · 동안 · 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "15% — 10년 실질금리가 더 내리거나 금 20일 수익률이 ·를 넘으면 판단을 바꾼다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5.4% — 30년물이 ·를 넘어 더 오르는지와 하이퍼스케일러의 4분기 설비투자 가이던스가 판단을 바꿀 신호다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "8개 — 물가 축은 · 지표 중 ·로 산출했다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개 — 물가 축은 · 지표 중 ·로 산출했다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2개 — 2025년 10월 CPI 비교 기준값이 공식적으로 제공되지 않아 2026년 10월 전년 동월 대비 지표 ·를",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2% — 근원 PCE 물가는 10월까지 석 달 연율 ·로 · 목표보다 · 높고, 주거·에너지를 뺀 서비스(슈퍼코어)는",
+      "why": "표식 없음"
+     },
+     {
+      "text": "여섯 — · 달 연율(·)이 석 달보다 낮아 가속은 최근 석 달에 몰렸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "+0.85 — 물가축 ·",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_all": [
+     {
+      "n": "4.873%",
+      "s": "실업수당 청구에 2년물이 반응하지 않은 이유는 12월 3일 16:00 ET 2년물 4.873% 대비 12월 4일 16:00 ET 변화로 확인한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "9만 명",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명을 넘고 2년물이 5.5bp 이상 오르면 이 해석을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 해석이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5.5bp",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명을 넘고 2년물이 5.5bp 이상 오르면 이 해석을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 해석이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "9만 명",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명을 넘고 2년물이 5.5bp 이상 오르면 이 해석을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 해석이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0bp",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명을 넘고 2년물이 5.5bp 이상 오르면 이 해석을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 해석이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "9만 명",
+      "s": "그 사이이거나 비농업이 9만 명 이하이거나 실업률이 4.1%를 넘으면 판단을 보류한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.1%",
+      "s": "그 사이이거나 비농업이 9만 명 이하이거나 실업률이 4.1%를 넘으면 판단을 보류한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "-3.44%p",
+      "s": "기술 업종의 포지션 되감기 판단은 11월 23일 종가 대비 12월 4일 종가의 XLK 누적 등락률에서 S&P 500 누적 등락률을 뺀 값이 -3.44%p 이하이면 뒷받침되고 +3.44%p 이상이면 약해져 불확실성 제거에 따른 재평가를 우선 설명으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+3.44%p",
+      "s": "기술 업종의 포지션 되감기 판단은 11월 23일 종가 대비 12월 4일 종가의 XLK 누적 등락률에서 S&P 500 누적 등락률을 뺀 값이 -3.44%p 이하이면 뒷받침되고 +3.44%p 이상이면 약해져 불확실성 제거에 따른 재평가를 우선 설명으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20bp",
+      "s": "같은 기간 16:00 ET 기준 10년물이 20bp 이상 오르면 원인은 판단하지 않는다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+0.568%p",
+      "s": "12월 3일 현재 그 차이는 +0.568%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6종",
+      "s": "지수 6종",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "11종",
+      "s": "섹터 11종",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5거래일",
+      "s": "12월 2일 하루 10년물 1bp(12월 2일 기준) 상승은 실질금리 3bp(12월 2일 기준) 상승과 기대인플레 2bp(12월 2일 기준) 하락이 상쇄된 결과였고, 5거래일 16bp(12월 2일 기준) 상승 가운데 12bp(12월 2일 기준)가 실질금리였다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1.98%",
+      "s": "마이크로소프트는 1.98% 내려 지수 기여 하위였다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1.17%",
+      "s": "애플은 1.17% 내려 마이크로소프트와 함께 지수를 깎은 대형주였다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "8.85%",
+      "s": "NXP는 8.85%, AMD는 7.14%, 마이크론은 5.78% 올라 지수 기여 상위에 들었지만, 같은 업종의 엔비디아는 내렸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "7.14%",
+      "s": "NXP는 8.85%, AMD는 7.14%, 마이크론은 5.78% 올라 지수 기여 상위에 들었지만, 같은 업종의 엔비디아는 내렸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5.78%",
+      "s": "NXP는 8.85%, AMD는 7.14%, 마이크론은 5.78% 올라 지수 기여 상위에 들었지만, 같은 업종의 엔비디아는 내렸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "14.17%",
+      "s": "팔로알토네트웍스가 14.17%, 크라우드스트라이크가 13.53%, 포티넷이 11.32% 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "13.53%",
+      "s": "팔로알토네트웍스가 14.17%, 크라우드스트라이크가 13.53%, 포티넷이 11.32% 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "11.32%",
+      "s": "팔로알토네트웍스가 14.17%, 크라우드스트라이크가 13.53%, 포티넷이 11.32% 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "10%",
+      "s": "Anthropic이 12월 1일 AI 모델로 격자 기반 암호 체계를 깰 가능성을 찾았다고 발표한 뒤 AI를 이용한 공격이 늘 것이라는 우려로 사이버보안 주가가 신고가를 기록했고, 코인베이스는 10% 떨어졌다는 보도가 나왔다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "12.27%",
+      "s": "샌디스크는 12.27%, 델은 5.33% 올라 하드웨어·스토리지 쪽에서 하루 등락이 컸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5.33%",
+      "s": "샌디스크는 12.27%, 델은 5.33% 올라 하드웨어·스토리지 쪽에서 하루 등락이 컸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "18일",
+      "s": "미국 경기 국면은 성장 보합·물가 재가속인 비용압박을 11월 10일부터 18일째 유지한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "7개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "9개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3개",
+      "s": "고용 개선 7개 중 4개 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "79",
+      "s": "주식 중립 79영업일 채권 중립 5영업일 FX 중립 18영업일 에너지 중립 79영업일 귀금속 중립 18영업일 메모리 우호 79영업일 AI 인프라 중립 79영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5",
+      "s": "주식 중립 79영업일 채권 중립 5영업일 FX 중립 18영업일 에너지 중립 79영업일 귀금속 중립 18영업일 메모리 우호 79영업일 AI 인프라 중립 79영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "18",
+      "s": "주식 중립 79영업일 채권 중립 5영업일 FX 중립 18영업일 에너지 중립 79영업일 귀금속 중립 18영업일 메모리 우호 79영업일 AI 인프라 중립 79영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "79",
+      "s": "주식 중립 79영업일 채권 중립 5영업일 FX 중립 18영업일 에너지 중립 79영업일 귀금속 중립 18영업일 메모리 우호 79영업일 AI 인프라 중립 79영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "18",
+      "s": "주식 중립 79영업일 채권 중립 5영업일 FX 중립 18영업일 에너지 중립 79영업일 귀금속 중립 18영업일 메모리 우호 79영업일 AI 인프라 중립 79영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "79",
+      "s": "주식 중립 79영업일 채권 중립 5영업일 FX 중립 18영업일 에너지 중립 79영업일 귀금속 중립 18영업일 메모리 우호 79영업일 AI 인프라 중립 79영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "79",
+      "s": "주식 중립 79영업일 채권 중립 5영업일 FX 중립 18영업일 에너지 중립 79영업일 귀금속 중립 18영업일 메모리 우호 79영업일 AI 인프라 중립 79영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "50",
+      "s": "ISM 제조업 PMI가 계속 50을 넘거나 10년물이 4.5%를 밑돌면 판단을 바꾼다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.5%",
+      "s": "ISM 제조업 PMI가 계속 50을 넘거나 10년물이 4.5%를 밑돌면 판단을 바꾼다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5.4%",
+      "s": "30년물이 5.4% 위에서 5거래일 머물면 판단을 바꾸고(12월 3일 현재 3거래일째), 5.05%를 밑돌거나 근원 CPI 전월비가 0.2% 이하로 내려오면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5거래일",
+      "s": "30년물이 5.4% 위에서 5거래일 머물면 판단을 바꾸고(12월 3일 현재 3거래일째), 5.05%를 밑돌거나 근원 CPI 전월비가 0.2% 이하로 내려오면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3거래일",
+      "s": "30년물이 5.4% 위에서 5거래일 머물면 판단을 바꾸고(12월 3일 현재 3거래일째), 5.05%를 밑돌거나 근원 CPI 전월비가 0.2% 이하로 내려오면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5.05%",
+      "s": "30년물이 5.4% 위에서 5거래일 머물면 판단을 바꾸고(12월 3일 현재 3거래일째), 5.05%를 밑돌거나 근원 CPI 전월비가 0.2% 이하로 내려오면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0.2%",
+      "s": "30년물이 5.4% 위에서 5거래일 머물면 판단을 바꾸고(12월 3일 현재 3거래일째), 5.05%를 밑돌거나 근원 CPI 전월비가 0.2% 이하로 내려오면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20일",
+      "s": "달러지수가 20일 동안 3% 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 50bp 인상 확률이 50%를 넘으면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3%",
+      "s": "달러지수가 20일 동안 3% 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 50bp 인상 확률이 50%를 넘으면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "50bp",
+      "s": "달러지수가 20일 동안 3% 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 50bp 인상 확률이 50%를 넘으면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "50%",
+      "s": "달러지수가 20일 동안 3% 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 판단을 바꾸고, 12월 50bp 인상 확률이 50%를 넘으면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "15%",
+      "s": "10년 실질금리가 더 내리거나 금 20일 수익률이 15%를 넘으면 판단을 바꾼다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5.4%",
+      "s": "30년물이 5.4%를 넘어 더 오르는지와 하이퍼스케일러의 4분기 설비투자 가이던스가 판단을 바꿀 신호다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "8개",
+      "s": "물가 축은 8개 지표 중 6개로 산출했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개",
+      "s": "물가 축은 8개 지표 중 6개로 산출했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2개",
+      "s": "2025년 10월 CPI 비교 기준값이 공식적으로 제공되지 않아 2026년 10월 전년 동월 대비 지표 2개를 계산에서 제외했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2%",
+      "s": "근원 PCE 물가는 10월까지 석 달 연율 3.63%로 2% 목표보다 1.63%p 높고, 주거·에너지를 뺀 서비스(슈퍼코어)는 석 달 연율 4.24%다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "여섯",
+      "s": "여섯 달 연율(2.99%)이 석 달보다 낮아 가속은 최근 석 달에 몰렸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+0.85",
+      "s": "물가축 +0.85",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+0.478",
+      "s": "고용축 +0.478",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "195,000",
+      "s": "195,000",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "76K",
+      "s": "76K",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "67K",
+      "s": "67K",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10,000건",
+      "s": "노동부는 11월 28일로 끝난 주의 계절조정 신규 실업수당 청구가 181,000건으로 전주보다 10,000건 줄었고, 전주 값은 189,000건에서 191,000건으로 상향 수정됐다고 밝혔다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "189,000건",
+      "s": "노동부는 11월 28일로 끝난 주의 계절조정 신규 실업수당 청구가 181,000건으로 전주보다 10,000건 줄었고, 전주 값은 189,000건에서 191,000건으로 상향 수정됐다고 밝혔다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "14,000건",
+      "s": "LSEG 예상(195,000건)보다 14,000건 적고 1969년 5월 이후 가장 적다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "44,000건",
+      "s": "계속 청구(11월 21일 주)는 1,730,000건으로 44,000건 늘었고, 신규 청구 4주 평균은 194,000건이다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "182,427건",
+      "s": "노동부에 따르면 조정 전 신규 청구는 182,427건으로 전주보다 31,972건(14.9%) 줄었는데, 계절요인은 22,679건(10.6%) 감소를 예상했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "31,972건",
+      "s": "노동부에 따르면 조정 전 신규 청구는 182,427건으로 전주보다 31,972건(14.9%) 줄었는데, 계절요인은 22,679건(10.6%) 감소를 예상했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "14.9%",
+      "s": "노동부에 따르면 조정 전 신규 청구는 182,427건으로 전주보다 31,972건(14.9%) 줄었는데, 계절요인은 22,679건(10.6%) 감소를 예상했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "22,679건",
+      "s": "노동부에 따르면 조정 전 신규 청구는 182,427건으로 전주보다 31,972건(14.9%) 줄었는데, 계절요인은 22,679건(10.6%) 감소를 예상했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10.6%",
+      "s": "노동부에 따르면 조정 전 신규 청구는 182,427건으로 전주보다 31,972건(14.9%) 줄었는데, 계절요인은 22,679건(10.6%) 감소를 예상했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "9,293건",
+      "s": "실제 감소가 예상보다 9,293건 컸고, 이 차이가 헤드라인 감소폭(10,000건)과 거의 같다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10,000건",
+      "s": "실제 감소가 예상보다 9,293건 컸고, 이 차이가 헤드라인 감소폭(10,000건)과 거의 같다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "47,659건",
+      "s": "계속 청구는 반대로 조정 전 47,659건 줄어 계절요인이 예상한 86,004건보다 덜 줄었고, 그래서 계절조정치가 늘었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "86,004건",
+      "s": "계속 청구는 반대로 조정 전 47,659건 줄어 계절요인이 예상한 86,004건보다 덜 줄었고, 그래서 계절조정치가 늘었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "19만 건",
+      "s": "12월 10일 발표되는 다음 주 신규 청구가 다시 19만 건대로 돌아오면 이번 저점은 연휴 계절조정 효과로 본다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-0.361",
+      "s": "생산·활동축 -0.361",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-07 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "07",
+      "s": "2026-07 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-09 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "09",
+      "s": "2026-09 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4개월",
+      "s": "인구조사국은 10월 제조업 신규 주문이 1.01% 늘어 4개월 연속 증가했다고 밝혔다(9월 2.05%). 내구재 주문은 선행치와 같은 0.2% 증가로 수정되지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0.2%",
+      "s": "인구조사국은 10월 제조업 신규 주문이 1.01% 늘어 4개월 연속 증가했다고 밝혔다(9월 2.05%). 내구재 주문은 선행치와 같은 0.2% 증가로 수정되지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "1.2%",
+      "s": "출하는 1.2% 늘었고, 재고는 0.4% 늘어 13개월 연속 증가했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0.4%",
+      "s": "출하는 1.2% 늘었고, 재고는 0.4% 늘어 13개월 연속 증가했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "13개월",
+      "s": "출하는 1.2% 늘었고, 재고는 0.4% 늘어 13개월 연속 증가했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0.8%",
+      "s": "미충족 주문은 0.8% 늘었는데, 운송장비가 그 증가를 이끌었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "68억 달러",
+      "s": "신규 주문 증가분 68억 달러 가운데 60억 달러가 비내구재(1.8% 증가)에서 나왔고, 비내구재 출하 증가는 석유·석탄 제품(5.9% 증가)이 이끌었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "60억 달러",
+      "s": "신규 주문 증가분 68억 달러 가운데 60억 달러가 비내구재(1.8% 증가)에서 나왔고, 비내구재 출하 증가는 석유·석탄 제품(5.9% 증가)이 이끌었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "1.8%",
+      "s": "신규 주문 증가분 68억 달러 가운데 60억 달러가 비내구재(1.8% 증가)에서 나왔고, 비내구재 출하 증가는 석유·석탄 제품(5.9% 증가)이 이끌었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.9%",
+      "s": "신규 주문 증가분 68억 달러 가운데 60억 달러가 비내구재(1.8% 증가)에서 나왔고, 비내구재 출하 증가는 석유·석탄 제품(5.9% 증가)이 이끌었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "1.3%",
+      "s": "운송장비를 뺀 신규 주문은 1.3% 늘었고, 내구재 안에서는 기계류(1.8% 증가)가 증가를 이끌었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "1.8%",
+      "s": "운송장비를 뺀 신규 주문은 1.3% 늘었고, 내구재 안에서는 기계류(1.8% 증가)가 증가를 이끌었다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "9",
+      "s": "그래서 헤드라인의 9할 가까이가 명목 비내구재라 제조 수요가 실질로 강해졌다고 읽기는 어렵다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+0.42",
+      "s": "소비축 +0.42",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "25bp",
+      "s": "연준은 9월 16일 25bp 인상한 뒤 10월 28일 10대2로 동결해 목표 범위는 3.75%~4.00%다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "10대",
+      "s": "연준은 9월 16일 25bp 인상한 뒤 10월 28일 10대2로 동결해 목표 범위는 3.75%~4.00%다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2",
+      "s": "연준은 9월 16일 25bp 인상한 뒤 10월 28일 10대2로 동결해 목표 범위는 3.75%~4.00%다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "25bp",
+      "s": "다음 수는 12월 9일 FOMC의 25bp 인상으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "25bp",
+      "s": "CME FedWatch 기준 다음 주 FOMC의 25bp 인상 가능성은 93.5%로 전해졌지만, 원 페이지의 관측 시각은 확인하지 못했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "50bp",
+      "s": "위 고리들로 보면 앞으로 6개월 정책금리는 12월을 포함해 두 번, 모두 50bp 오를 것으로 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2%",
+      "s": "근원 PCE 석 달 연율이 2% 목표보다 크게 높고(가용 지표 기준의 물가 재가속과 같은 방향), 실업률은 연준 장기 실업률보다 낮으며, 실질 정책금리가 중립보다 낮아 두 번은 올려야 정책이 중립을 조금 넘는 긴축이 된다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "50bp",
+      "s": "우리 예측(6개월 50bp)보다 약 32bp 많아, 예측대로라면 단기 금리가 내려올 여지는 시장 쪽에 남아 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "32bp",
+      "s": "우리 예측(6개월 50bp)보다 약 32bp 많아, 예측대로라면 단기 금리가 내려올 여지는 시장 쪽에 남아 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "50bp",
+      "s": "12월 10일 11월 근원 CPI 전월비가 0.2% 이하로 내려오면 6개월 50bp 인상 예측을 25bp로 낮춘다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "25bp",
+      "s": "12월 10일 11월 근원 CPI 전월비가 0.2% 이하로 내려오면 6개월 50bp 인상 예측을 25bp로 낮춘다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "둘",
+      "s": "성장이 금리를 버티는 동안 이익 기대가 주가를 받치지만, 그 금리가 할인율로 되돌아와 둘이 맞선다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20일",
+      "s": "달러지수가 20일 동안 3% 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 FX 판단을 바꾸고, 12월 50bp 인상 확률이 50%를 넘으면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "50bp",
+      "s": "달러지수가 20일 동안 3% 넘게 내리거나 FedWatch에 인하 확률이 다시 나타나면 FX 판단을 바꾸고, 12월 50bp 인상 확률이 50%를 넘으면 반대쪽으로 옮긴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "14,000건",
+      "s": "신규 실업수당 청구가 예상보다 14,000건 적게 나왔지만 2년물과 10년물은 각각 0.5bp 오르는 데 그쳤고, S&P 500은 하락 출발 뒤 반등해 보합으로 끝났다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0.5bp",
+      "s": "신규 실업수당 청구가 예상보다 14,000건 적게 나왔지만 2년물과 10년물은 각각 0.5bp 오르는 데 그쳤고, S&P 500은 하락 출발 뒤 반등해 보합으로 끝났다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "580억 달러",
+      "s": "12월 7일 13:00 ET(12월 8일 03:00 KST) 3년물 입찰 580억 달러.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "390억 달러",
+      "s": "12월 8일 13:00 ET(12월 9일 03:00 KST) 10년물 입찰 390억 달러.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "220억 달러",
+      "s": "12월 10일 13:00 ET(12월 11일 03:00 KST) 30년물 입찰 220억 달러.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3거래일",
+      "s": "이 조건에서 벗어난 상태가 3거래일 이어져야 국면이 바뀐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "9만 명",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명(LSEG 컨센서스)을 넘고 2년물이 5.5bp 이상 오르면 판단을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 판단이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.5bp",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명(LSEG 컨센서스)을 넘고 2년물이 5.5bp 이상 오르면 판단을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 판단이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "9만 명",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명(LSEG 컨센서스)을 넘고 2년물이 5.5bp 이상 오르면 판단을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 판단이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0bp",
+      "s": "BLS 11월 비농업 고용 첫 발표치가 9만 명(LSEG 컨센서스)을 넘고 2년물이 5.5bp 이상 오르면 판단을 뒷받침하고, 9만 명을 넘는데 2년물 변화가 0bp 이하이면 판단이 약해져 인상 경로 포화를 우선 설명으로 본다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.5bp",
+      "s": "5.5bp는 11월 5일~12월 3일 20거래일 2년물 하루 변화 절댓값의 평균이고, 11월 20일 이전 값은 16:00 ET가 아니라 17:05 ET 종가라 기준이 섞여 있다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "20거래일",
+      "s": "5.5bp는 11월 5일~12월 3일 20거래일 2년물 하루 변화 절댓값의 평균이고, 11월 20일 이전 값은 16:00 ET가 아니라 17:05 ET 종가라 기준이 섞여 있다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0bp",
+      "s": "0bp와 5.5bp 사이, 비농업 9만 명 이하, 실업률 4.1% 초과, 고용보고서 미발표면 판단을 보류한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.5bp",
+      "s": "0bp와 5.5bp 사이, 비농업 9만 명 이하, 실업률 4.1% 초과, 고용보고서 미발표면 판단을 보류한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "9만 명",
+      "s": "0bp와 5.5bp 사이, 비농업 9만 명 이하, 실업률 4.1% 초과, 고용보고서 미발표면 판단을 보류한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.1%",
+      "s": "0bp와 5.5bp 사이, 비농업 9만 명 이하, 실업률 4.1% 초과, 고용보고서 미발표면 판단을 보류한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.5bp",
+      "s": "직전 고용보고서 날(11월 6일) 2년물은 4.5bp 올라 기준보다 작았는데, 이것은 포화 설명에 유리한 선례다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.862%",
+      "s": "16:00 ET 기준 10년물은 11월 25일 4.862%에서 12월 3일 5.085%로 22.3bp 올라 뒷받침 기준(+13.3bp)을 넘었고, 같은 기간 S&P 500은 7,182.78에서 7,405.98로 3.107% 올라 원인을 판단하지 않는 조건(누적 0% 미만)에 들지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "22.3bp",
+      "s": "16:00 ET 기준 10년물은 11월 25일 4.862%에서 12월 3일 5.085%로 22.3bp 올라 뒷받침 기준(+13.3bp)을 넘었고, 같은 기간 S&P 500은 7,182.78에서 7,405.98로 3.107% 올라 원인을 판단하지 않는 조건(누적 0% 미만)에 들지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+13.3bp",
+      "s": "16:00 ET 기준 10년물은 11월 25일 4.862%에서 12월 3일 5.085%로 22.3bp 올라 뒷받침 기준(+13.3bp)을 넘었고, 같은 기간 S&P 500은 7,182.78에서 7,405.98로 3.107% 올라 원인을 판단하지 않는 조건(누적 0% 미만)에 들지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7,182.78",
+      "s": "16:00 ET 기준 10년물은 11월 25일 4.862%에서 12월 3일 5.085%로 22.3bp 올라 뒷받침 기준(+13.3bp)을 넘었고, 같은 기간 S&P 500은 7,182.78에서 7,405.98로 3.107% 올라 원인을 판단하지 않는 조건(누적 0% 미만)에 들지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "3.107%",
+      "s": "16:00 ET 기준 10년물은 11월 25일 4.862%에서 12월 3일 5.085%로 22.3bp 올라 뒷받침 기준(+13.3bp)을 넘었고, 같은 기간 S&P 500은 7,182.78에서 7,405.98로 3.107% 올라 원인을 판단하지 않는 조건(누적 0% 미만)에 들지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0%",
+      "s": "16:00 ET 기준 10년물은 11월 25일 4.862%에서 12월 3일 5.085%로 22.3bp 올라 뒷받침 기준(+13.3bp)을 넘었고, 같은 기간 S&P 500은 7,182.78에서 7,405.98로 3.107% 올라 원인을 판단하지 않는 조건(누적 0% 미만)에 들지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "22.3bp",
+      "s": "같은 기간 2년물 22.3bp, 5년물 25.4bp, 30년물 17.0bp로 중간 만기가 이끌고 장기물이 가장 덜 올라 5s30s가 57.1bp에서 48.7bp로 좁혀졌고, 1월 27일 회의 뒤 내재 금리도 1주 동안 올랐다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "25.4bp",
+      "s": "같은 기간 2년물 22.3bp, 5년물 25.4bp, 30년물 17.0bp로 중간 만기가 이끌고 장기물이 가장 덜 올라 5s30s가 57.1bp에서 48.7bp로 좁혀졌고, 1월 27일 회의 뒤 내재 금리도 1주 동안 올랐다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "17.0bp",
+      "s": "같은 기간 2년물 22.3bp, 5년물 25.4bp, 30년물 17.0bp로 중간 만기가 이끌고 장기물이 가장 덜 올라 5s30s가 57.1bp에서 48.7bp로 좁혀졌고, 1월 27일 회의 뒤 내재 금리도 1주 동안 올랐다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "57.1bp",
+      "s": "같은 기간 2년물 22.3bp, 5년물 25.4bp, 30년물 17.0bp로 중간 만기가 이끌고 장기물이 가장 덜 올라 5s30s가 57.1bp에서 48.7bp로 좁혀졌고, 1월 27일 회의 뒤 내재 금리도 1주 동안 올랐다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "17.0bp",
+      "s": "인상 경로가 장기 기대를 낮춘다는 대안은 평탄화는 나왔지만 장기물 금리가 17.0bp 올라 뒷받침되지 않았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "162.38",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2.901%",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7,237.17",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7,405.98",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2.333%",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+0.568%p",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "3.44%p",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-1.227%p",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.924%",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.085%",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "16.1bp",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+20bp",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "3.9bp",
+      "s": "11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0.568%p로 판단 구간(±3.44%p) 안이다(전 거래일 -1.227%p). 같은 기간 16:00 ET 기준 10년물은 4.924%에서 5.085%로 16.1bp 올라, 원인을 판단하지 않는 +20bp 조건까지 3.9bp 남았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "3.44%p",
+      "s": "결론은 12월 4일 종가에서 내고, 하루에 ±3.44%p 경계를 넘기 어려워 판단 보류로 끝날 가능성이 크다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.862",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.085",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.650",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.873",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.680",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.934",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.251",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.421",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7,182.78",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7,405.98",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "162.38",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "167.09",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7,237.17",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7,405.98",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.924",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.085",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "100",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "1",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "100",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "100",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+22.3",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+22.3",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+25.4",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+17.0bp",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+3.107%",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+2.901%",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+2.333%",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+0.568%p",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+16.1bp",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "57.1",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "48.7bp",
+      "s": "입력: 일간 종가(주식·ETF는 Yahoo), 국채는 16:00 ET 무렵 값. 11월 25일→12월 3일: 10년물 4.862→5.085, 2년물 4.650→4.873, 5년물 4.680→4.934, 30년물 5.251→5.421, S&P 500 7,182.78→7,405.98. 11월 23일→12월 3일: XLK 162.38→167.09, S&P 500 7,237.17→7,405.98, 10년물 4.924→5.085. 금리 변화 = (끝 − 시작) × 100, 누적 = (끝/시작 − 1) × 100, 차이 = XLK 누적 − …",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     }
+    ],
+    "unknown_by": {
+     "코드 블록(표식 없음)": 137,
+     "표식 없음": 83
+    },
+    "unknown_total": 220,
+    "violations": 0,
+    "web_by": {},
+    "zones": {
+     "(제목 없음)": {
+      "data": 3,
+      "mode": "warn",
+      "total": 23,
+      "unknown": 0
+     },
+     "금리": {
+      "data": 33,
+      "mode": "warn",
+      "total": 116,
+      "unknown": 1
+     },
+     "매크로": {
+      "data": 233,
+      "mode": "warn",
+      "total": 847,
+      "unknown": 127
+     },
+     "복기": {
+      "data": 8,
+      "mode": "warn",
+      "total": 133,
+      "unknown": 67
+     },
+     "세계 지수": {
+      "data": 15,
+      "mode": "warn",
+      "total": 53,
+      "unknown": 0
+     },
+     "세계 지수·업종": {
+      "data": 30,
+      "mode": "warn",
+      "total": 68,
+      "unknown": 2
+     },
+     "업종": {
+      "data": 0,
+      "mode": "block",
+      "total": 61,
+      "unknown": 0
+     },
+     "움직인 종목": {
+      "data": 0,
+      "mode": "warn",
+      "total": 15,
+      "unknown": 11
+     },
+     "원자재": {
+      "data": 17,
+      "mode": "block",
+      "total": 32,
+      "unknown": 0
+     },
+     "유동성·수급": {
+      "data": 0,
+      "mode": "warn",
+      "total": 34,
+      "unknown": 0
+     },
+     "전략 코멘트": {
+      "data": 6,
+      "mode": "warn",
+      "total": 46,
+      "unknown": 11
+     },
+     "펀드 점검판": {
+      "data": 22,
+      "mode": "warn",
+      "total": 442,
+      "unknown": 1
+     },
+     "환율": {
+      "data": 13,
+      "mode": "block",
+      "total": 37,
+      "unknown": 0
+     }
+    }
+   },
+   "started": "2026-12-04T07:24:50+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_research.py",
+    "check",
+    "--span",
+    "daily",
+    "--html",
+    "{html}",
+    "--root",
+    "research/us",
+    "--market",
+    "us",
+    "--date",
+    "{date}",
+    "--cycle",
+    "{cycle}"
+   ],
+   "ended": "2026-12-04T07:24:52+09:00",
+   "exit": 0,
+   "items": [
+    "RESEARCH_OK"
+   ],
+   "kind": "structure",
+   "name": "check_research",
+   "note": null,
+   "output_sha256": "b07ae556f94f4f1cfa887f6909d5974d37234606485396e81f20c0f23646bbde",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d54dcf4ef6d44931fe5fc7bb03f625616884aa4bda1f649ed69f9fcfe7c96afd",
+   "seconds": 0.1,
+   "started": "2026-12-04T07:24:52+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_style.py",
+    "{html}"
+   ],
+   "ended": "2026-12-04T07:24:52+09:00",
+   "exit": 0,
+   "items": [
+    "말투 이상 없음 — <html>"
+   ],
+   "kind": "format",
+   "name": "check_style",
+   "note": null,
+   "output_sha256": "d7a85560f21ba2236770c94bcfa56bc3df693de5589033368759eeb2cdacc7f6",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ffd7ef01b1b78a44d60afab21a10479758e3b54404214f30baf75077484a4a9",
+   "seconds": 0.05,
+   "started": "2026-12-04T07:24:52+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_readability.py",
+    "--strict",
+    "--no-inline-images",
+    "{html}"
+   ],
+   "ended": "2026-12-04T07:24:52+09:00",
+   "exit": 0,
+   "items": [
+    "== <html>",
+    "문장 223 · 중앙 60자 · P90 104자 · 120자 초과 14문장 · 수치 중앙 1개/P90 4개 · 문단 P90 429자",
+    "note 수치 8개 문장 (6개 넘음 — 읽기 어려우면 표로) · 추정 기여도로 기술이 +0.62%p를 보탰고 커뮤니케이션서비스 -0.22%p, 금융 -0.11%p, 헬스케어 -0.07%p, 경기소비재 -0.06%p, 에너지 -…",
+    "note 수치 8개 문장 (6개 넘음 — 읽기 어려우면 표로) · 달러지수는 0.23% 오른 105.083으로 최근 2년(504거래일) 가운데 높은 쪽 13% 안에 있고, 유로는 0.24% 내린 1.0815, 달러-엔은 160.…",
+    "note 수치 9개 문장 (6개 넘음 — 읽기 어려우면 표로) · 16:00 ET 기준 10년물은 11월 25일 4.862%에서 12월 3일 5.085%로 22.3bp 올라 뒷받침 기준(+13.3bp)을 넘었고, 같은 기간 S&…",
+    "note 수치 10개 문장 (6개 넘음 — 읽기 어려우면 표로) · 11월 23일 종가 대비 XLK는 162.38에서 167.09로 2.901%, S&P 500은 7,237.17에서 7,405.98로 2.333% 올라 차이는 +0…",
+    "note 산문 소수점 1,319.01 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 3,767.20 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 7,182.78 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 7,237.17 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 7,405.98 — 호가가 아니면 반올림을 생각해 본다",
+    "info 135자 문장 · AMD·마이크론·NXP 같은 반도체와 팔로알토·크라우드스트라이크 같은 사이버보안주가 급등해 기술 업종이 1.84% 올랐지만, 엔비디아는 하락 출발한 뒤 끝내 내렸…",
+    "info 122자 문장 · 키움증권 한지영 연구원은 중국의 AI칩 밀수 수사에서 엔비디아가 직접 대상이 아니고 기존 우회 수출 규제가 이미 시행 중이라는 점을 들어, 글로벌 AI 인프라 수…",
+    "info 129자 문장 · 반도체·AI 하드웨어 업종은 3개월 상대수익률이 5거래일 전보다 나아졌지만 순위는 24위 그대로이고, 엔비디아에는 12월 4일 분기 보고서(10-Q) 제출 기한이…",
+    "info 142자 문장 · 기술 업종의 포지션 되감기 판단은 11월 23일 종가 대비 12월 4일 종가의 XLK 누적 등락률에서 S&P 500 누적 등락률을 뺀 값이 -3.44%p 이하이면…",
+    "info 138자 문장 · 그 사이 연합인포맥스를 인용해, 세일즈포스가 3분기 매출과 EPS는 컨센서스를 웃돌았지만 4분기 매출과 EPS 가이던스가 컨센서스에 못 미쳐 시간외 주가가 급락했…",
+    "info 길이 표시 14건 중 5건만 출력 — 막지 않는다",
+    "기준 — 세는 대상: 본문 <p> 가운데 20자 넘는 문단의 문장. 표·차트, 그리고 caption·sub·muted·footer-note·source(s)·note·disclaimer·fed-trans·cb-trans 클래스 문단은 세지 않는다.",
+    "수치: 숫자 토큰(%·bp·원·억원·조원·달러·엔·건·배 단위 포함). 연도·날짜·시각, 「20일선·10년물·30분봉」 같은 기간 표기, 한 자리 수는 빼고 센다.",
+    "note(문체 참고): 문장당 수치 6개 초과, 산문의 과잉 정밀(원 단위 소수·백만 이상 값의 소수)·천 단위+소수, 헤드라인 80자 초과·수치 4개 초과.",
+    "note 는 발행을 막지 않는다(--strict 도 세지 않는다) — 다시 읽어 보고, 자연스러우면 그대로 둔다.",
+    "FAIL 은 조판이 깨지는 구조 문제뿐이다: 섹션 경계를 넘는 div, 인라인 이미지(--no-inline-images), 조판 미적용."
+   ],
+   "kind": "structure",
+   "name": "check_readability",
+   "note": null,
+   "output_sha256": "3970eb98cd944977261a495365651c7f97a1b1b8b13a078fc106e12e2c6491c5",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2a3dbeb2e5e018c7879a70567adc7ebbff4a71f0a078f2bb477df9a1fb07b007",
+   "seconds": 0.06,
+   "started": "2026-12-04T07:24:52+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/apply_colors.py",
+    "--check",
+    "{html}"
+   ],
+   "ended": "2026-12-04T07:24:52+09:00",
+   "exit": 0,
+   "items": [
+    "미적용 0편 · 이미 적용 1편 · 대상 1편"
+   ],
+   "kind": "format",
+   "name": "apply_colors_check",
+   "note": null,
+   "output_sha256": "f84dea3d0adf0019cdd91f716917514cf7075304d7fe3295e89d326e65b0d3d1",
+   "reason": "",
+   "required": false,
+   "script_sha256": "f30eb5298059531af009a4a544920907a8065305be01ddba7812b3b601f38e67",
+   "seconds": 0.04,
+   "started": "2026-12-04T07:24:52+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  }
+ ],
+ "generator": {
+  "prepub_gates.json": "cd0d1e7b42ff0c56d6f73c592b9883e9761fd4484a785d142c9625c086ee5ffc",
+  "record.py": "b406297dcd9eeb2259f02322d6e91010ca98e1993ee0eaf66aa885c963f931bb",
+  "run_gates.py": "3aff0eecc639067791dbe96fcd8cc5270756718984addedb27ca6861d6b8873a"
+ },
+ "inputs": {
+  "capped": false,
+  "count": 61,
+  "files": [
+   {
+    "path": "<datadir>/_collect_status.json",
+    "ref": "repo:data/_collect_status.json",
+    "sha256": "8110187342cf224cedf57801a87b749c145a2eb47ed0f29b91ed8ce333aa6993"
+   },
+   {
+    "path": "<datadir>/auctions.json",
+    "ref": "repo:data/auctions.json",
+    "sha256": "1c6a3fa47b4f74232c67251c06a681e11900e79f7dbbe5ecd6d39e1712a96287"
+   },
+   {
+    "path": "<datadir>/calendar.json",
+    "ref": "repo:data/calendar.json",
+    "sha256": "f7217947b388ecf74b4aa3b6d31bd16162b1c1a5e58073563f294565e1429d9c"
+   },
+   {
+    "path": "<datadir>/econ_indicators.json",
+    "ref": "repo:data/econ_indicators.json",
+    "sha256": "7539d400d25a26ccb3f1a5cb4414e3a03a8e3688949de0dd3cc23d2777ba8079"
+   },
+   {
+    "path": "<datadir>/fill_report.json",
+    "ref": "workspace-only",
+    "sha256": "9baf8c025fbc230a0c4587dc430c3136f86178ab39553dca62596c918654be6d"
+   },
+   {
+    "path": "<datadir>/fund_board.html",
+    "ref": "repo:data/fund_board.html",
+    "sha256": "0dec4cbb9e0eaacf1e1d06affea05e03ac84b6790f4dc513fb3e2d1d3445030b"
+   },
+   {
+    "path": "<datadir>/fund_board.json",
+    "ref": "repo:data/fund_board.json",
+    "sha256": "2cd28e00770825ca6bdf4895459775629669ed9ae23542ab0642d5b50573f6c3"
+   },
+   {
+    "path": "<datadir>/gates_check.txt",
+    "ref": "workspace-only",
+    "sha256": "54401df69173cfd44f84d773cab1e139476b1d053135cff8832c1fe42f59ccf6"
+   },
+   {
+    "path": "<datadir>/gates_check2.txt",
+    "ref": "workspace-only",
+    "sha256": "aa986b56a62535bdcab95f0009c2d62cbf87031ced2493ef709ddc590d6ed072"
+   },
+   {
+    "path": "<datadir>/intraday.json",
+    "ref": "repo:data/intraday.json",
+    "sha256": "27f24ffbe44c95a05ab17875f0eb7e606c76003edff2b71fa3bb9a3f1bc0525a"
+   },
+   {
+    "path": "<datadir>/macro.json",
+    "ref": "git:6ec8fdf6ea516bb68a23468d2fbcaccfbe81ffdb:data/macro.json",
+    "sha256": "0a90c1dcbab4af2a5c8979091c4665a969cce6a6fea756a80db887db79dd83dd"
+   },
+   {
+    "path": "<datadir>/macro_eval.json",
+    "ref": "repo:data/macro_eval.json",
+    "sha256": "d41d123bb8a4a2c2d2a0767a969a6b331e123d12a4d786988e805044b07c2971"
+   },
+   {
+    "path": "<datadir>/macro_lens.json",
+    "ref": "repo:data/macro_lens.json",
+    "sha256": "db490ba387df55d4161f41858eb856feecd0047f3a36034c45aaab162fe79d21"
+   },
+   {
+    "path": "<datadir>/macro_lens_tables.html",
+    "ref": "repo:data/macro_lens_tables.html",
+    "sha256": "6aa32a14c0d4e81c26216aea468dcff4c1f2213d8d847f9c6c7b23867d5d13e4"
+   },
+   {
+    "path": "<datadir>/macro_metrics.json",
+    "ref": "repo:data/macro_metrics.json",
+    "sha256": "f35bd7eed90e9932644f5ee964afc873a0efa93d3ed11576318e8cd76a16005b"
+   },
+   {
+    "path": "<datadir>/macro_next.json",
+    "ref": "repo:data/macro.json",
+    "sha256": "c21d2d80e41d043384973884e2409ece186804fedb102906cff80bbe2d214bcf"
+   },
+   {
+    "path": "<datadir>/market_data.json",
+    "ref": "repo:data/market_data.json",
+    "sha256": "cdfb224a8ed5ab1c87b7ef55419276c81ecd35cab0ba4d9f3ee677ad9ca28b26"
+   },
+   {
+    "path": "<datadir>/morning_brief_2026-12-03.body.html",
+    "ref": "workspace-only",
+    "sha256": "d5b918b9dbcf157c90c0eb4b1135855b70bb4638b105bfeecac9d0ce80fb2bc2"
+   },
+   {
+    "path": "<datadir>/morning_brief_2026-12-03.html",
+    "ref": "workspace-only",
+    "sha256": "6e03e4a7174d1af7c1d52209585ac0853ca15563cd4395569a1c1f0add1b03e7"
+   },
+   {
+    "path": "<datadir>/morning_brief_2026-12-03.meta.json",
+    "ref": "workspace-only",
+    "sha256": "1219d4ac254d42425952d0a4baa38983285c5a50abfa7b1c33ba672ff5186853"
+   },
+   {
+    "path": "<datadir>/movers.json",
+    "ref": "repo:data/movers.json",
+    "sha256": "e2d86383f85667fe26335fa6fc390bba7e7ba62aacbded88138b1b003878e4d1"
+   },
+   {
+    "path": "<datadir>/numsrc_first.html",
+    "ref": "workspace-only",
+    "sha256": "91063365651507c5b32203e7f73a48fc505dcc52c9449ff5457a832c93502726"
+   },
+   {
+    "path": "<datadir>/pre_fix_snapshot.html",
+    "ref": "workspace-only",
+    "sha256": "380ba0a3c1ce8829205aedc6e7caa4c154187d55be9d53a7c78fce277dd20342"
+   },
+   {
+    "path": "<datadir>/prev_post.html",
+    "ref": "workspace-only",
+    "sha256": "3a655f9c99ddaff2c12b7c2eaaeac5802de68522e0567708ff3c52eb12170385"
+   },
+   {
+    "path": "<datadir>/removed.json",
+    "ref": "workspace-only",
+    "sha256": "1351ce8ee8428d2dbc7041776967258bd212d321efd7fc1b1cf2bdeafee25dbb"
+   },
+   {
+    "path": "<datadir>/research_notes.md",
+    "ref": "workspace-only",
+    "sha256": "576cae168ed1ce3170e7d6e446bd30b7677570906967c49c19c07f975c415aaa"
+   },
+   {
+    "path": "<datadir>/research_summary.json",
+    "ref": "workspace-only",
+    "sha256": "04d3a2968e9627053d5e100b6440f92f0fc8993312331671586a5afee1aaedb2"
+   },
+   {
+    "path": "<datadir>/sector_performance.html",
+    "ref": "repo:data/sector_performance.html",
+    "sha256": "9abe7b7d1aff8b88cbb02646cda32b252b4d14951a0692024c9ffb42648e1fb9"
+   },
+   {
+    "path": "<datadir>/telegram.json",
+    "ref": "repo:data/telegram/2026-12-03.json",
+    "sha256": "3d189768554bcdc55dbb60cde4f7ece85f018d3e3febbd8629f50303ee1f39f9"
+   },
+   {
+    "path": "<datadir>/yield_curve.png",
+    "ref": "repo:data/yield_curve.png",
+    "sha256": "2b571a9800dd2b41f7586fe23952f1944e99b9a9449adc88a6dde57bf861ccff"
+   },
+   {
+    "path": "<datadir>/fed/chair-speech-20261116.txt",
+    "ref": "repo:data/fed/chair-speech-20261116.txt",
+    "sha256": "7aee9676b2a3404dc1ff44a075dfc7635ffb7a5cb025bc3135561f9233060300"
+   },
+   {
+    "path": "<datadir>/fed/events.json",
+    "ref": "repo:data/fed/events.json",
+    "sha256": "34355c319820f948b788bc015aa356d41a7c277834781317626fb416f6acfc47"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261007.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261007.txt",
+    "sha256": "21b33f7348abbb4fd60d957210117d63e95d98e794661d499755d4d321811a01"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261118.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261118.txt",
+    "sha256": "1eaa28f4177e5971ff07fe49620ff47a32b0ac01c3d7446fe633aec0389fa374"
+   },
+   {
+    "path": "<datadir>/fed/fomc-projections-20260916.txt",
+    "ref": "repo:data/fed/fomc-projections-20260916.txt",
+    "sha256": "49ce913fe9d12178a38a93c724009e20d4e959320ffe6c0bd7c8d40f921cb02d"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20260916.txt",
+    "ref": "repo:data/fed/fomc-statement-20260916.txt",
+    "sha256": "407288109f9ca0f6358730a94e7f0258e16559d53fe6f28d7501c72c7c3b3be4"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20261028.txt",
+    "ref": "repo:data/fed/fomc-statement-20261028.txt",
+    "sha256": "6450a2171d74f47ac85da4f6825d8e8ad71468d109d817e1b425d405d180c72a"
+   },
+   {
+    "path": "<datadir>/fed/jackson-hole-20260828.txt",
+    "ref": "repo:data/fed/jackson-hole-20260828.txt",
+    "sha256": "a0ff7e424cd11b039af1c4304eb77b1c7ce7189147c3e9298af9af59f94a5b9f"
+   },
+   {
+    "path": "<datadir>/fed/seen.json",
+    "ref": "repo:data/fed/seen.json",
+    "sha256": "a5df8db18dfb04d80a8d125b41811b19ec7ee32732dc4fb0f1b00869e1b35405"
+   },
+   {
+    "path": "<datadir>/fed/statements.json",
+    "ref": "repo:data/fed/statements.json",
+    "sha256": "5f197370a4076584818157a68e17a0991a4dd8924c1bd06ccfbeed4aaa33f502"
+   },
+   {
+    "path": "<datadir>/liquidity/liquidity.json",
+    "ref": "repo:data/liquidity/liquidity.json",
+    "sha256": "848a6ca6d6431a7f6feda57ac1d10988d9cd9da3cb39ddbd37ebc8447c04f8c5"
+   },
+   {
+    "path": "<datadir>/liquidity/state.json",
+    "ref": "repo:data/liquidity/state.json",
+    "sha256": "dd24150186c87a663ccf62354ed8b162264ee2a3d7785877cb158d2ec0444cb2"
+   },
+   {
+    "path": "<datadir>/liquidity/table.html",
+    "ref": "repo:data/liquidity/table.html",
+    "sha256": "e2ef4c7e8fd17bda77bb396f4973edc2bb83004f6632f208d0952f107d63b8f1"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_borrowing.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_borrowing.txt",
+    "sha256": "6e68303d9a23af00f69514852a38445d9bb3493e17a28347fbd4c7e00d46cc80"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_refunding.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_refunding.txt",
+    "sha256": "f553e5b9c3875ed9ba1f8030745c20cb1ea7738048093cc47d0cd7f7d38895a8"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_tbac.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_tbac.txt",
+    "sha256": "81b285c9d68d029aaaf8bd2dc5d6ce8f663f0d47e1cf533707cc1648302b3b2f"
+   },
+   {
+    "path": "<datadir>/news/2026-12-03.json",
+    "ref": "repo:data/news/2026-12-03.json",
+    "sha256": "14d2f2a24908173b1e8697331046f49cf6c8177c926ca7dc17ac18b9e70fc8d1"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-03.json",
+    "ref": "repo:data/news/numbers/2026-12-03.json",
+    "sha256": "5b85cddfe339fd9dad812c059e0ddcb8f5ff6322a90b5ab28c239b1408d2a2f8"
+   },
+   {
+    "path": "<datadir>/releases/claims.txt",
+    "ref": "repo:data/releases/claims.txt",
+    "sha256": "588dbb89e060dde8957035a361160e00a829fc243019be80c6052e5c55a0efca"
+   },
+   {
+    "path": "<datadir>/releases/factory-orders.txt",
+    "ref": "repo:data/releases/factory-orders.txt",
+    "sha256": "efcfa812a03f5e5f95b46e45ca41d7082ac78ef54c8a5c902e8f93380e4670ce"
+   },
+   {
+    "path": "<datadir>/releases/index.json",
+    "ref": "repo:data/releases/index.json",
+    "sha256": "bf859109abda07d3e49582af981e671ae9c8c1275aff7bde9a34ca9919b6daad"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "sha256": "70ca1b132920c02ea24c192d413620e2c82c5ce8b5baada6935b58cb4cfd04e3"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "sha256": "21219bc54ed9e8bcbd1673a0088f9e294c65684e2efa055416b019d9447a8085"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "ref": "repo:data/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "sha256": "0fab58d68135e0b4d67bf47a5d7991172f1c09e3f50cca483db5cf45dc2356c7"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "ref": "repo:data/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "sha256": "903a8b3e32858748c7a690e1767ea25f87010b1ad543c9df16dea8317aa68d88"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "ref": "repo:data/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "sha256": "44042b6f2651c764ccb992568403c3b4c2c0636198b7501b0d2755bda83039fd"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "sha256": "064d161f42964885c202ac5f416926fb5fcbfb714b599532eb4a0e3f4f81d4d0"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "sha256": "1e45fbc308799f787347661b29291253daa069a60bcd6b96b2a5bc636694fc21"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "ref": "repo:data/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "sha256": "12889131aa96f3927f8d9ca8a6e88941674bf4740ad704bcb95514c00eb7aff9"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-03.json",
+    "ref": "repo:data/telegram/numbers/2026-12-03.json",
+    "sha256": "cf791c0b9386992222f055f3f4ece65aa5c5a19a32df28e81104bdfd03a8aef1"
+   },
+   {
+    "path": "<tg>/telegram.json",
+    "ref": "repo:data/telegram/2026-12-03.json",
+    "sha256": "3d189768554bcdc55dbb60cde4f7ece85f018d3e3febbd8629f50303ee1f39f9"
+   }
+  ],
+  "incomplete": false,
+  "unreadable": 0
+ },
+ "manual": "수기 대조(문장 수치 표본 등)는 자동 기록 대상이 아니다 — 이 기록에 들어 있지 않다",
+ "market": "us",
+ "post": {
+  "blob": "d77a8800720e13c6ec2cc7df473846ae93234ba9",
+  "path": "posts/2026-12-03.html",
+  "sha256": "6e03e4a7174d1af7c1d52209585ac0853ca15563cd4395569a1c1f0add1b03e7"
+ },
+ "preservation": {
+  "note": "같은 바이트가 이 커밋의 레포 경로에 있으면 repo:<경로>, 로컬 origin/main 추적 이력의 앞 커밋에 있으면 git:<커밋>:<경로> 로 참조한다(복원 가능성 — 그 파일을 원본으로 썼다는 증거는 아니다). workspace-only 는 해시만 남는다 — 원본은 보관하지 않았다",
+  "workspace_only": 12,
+  "workspace_only_files": [
+   "<datadir>/fill_report.json",
+   "<datadir>/gates_check.txt",
+   "<datadir>/gates_check2.txt",
+   "<datadir>/morning_brief_2026-12-03.body.html",
+   "<datadir>/morning_brief_2026-12-03.html",
+   "<datadir>/morning_brief_2026-12-03.meta.json",
+   "<datadir>/numsrc_first.html",
+   "<datadir>/pre_fix_snapshot.html",
+   "<datadir>/prev_post.html",
+   "<datadir>/removed.json",
+   "<datadir>/research_notes.md",
+   "<datadir>/research_summary.json"
+  ]
+ },
+ "repo_inputs": {
+  "digest": "d88bef125d458fd46b85e439f8eddc1064dbf2b63ba9cebdbae1a86ae1fc1c8d",
+  "files": 1235,
+  "paths": [
+   "scripts",
+   "config",
+   "research/us",
+   "posts"
+  ]
+ },
+ "summary": {
+  "blocking": [],
+  "integrity": [],
+  "not_run": [],
+  "note_format": [],
+  "note_numbers": [],
+  "publish_ok": true,
+  "status": "pass_with_warnings",
+  "verified": true,
+  "warned": [
+   "check_weight"
+  ]
+ }
+}
