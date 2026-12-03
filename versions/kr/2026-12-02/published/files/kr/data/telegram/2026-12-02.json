@@ -1,0 +1,337 @@
+{
+ "report_date": "2026-12-02",
+ "market": "kr",
+ "collected_utc": "2026-12-02T05:33:21+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-01T07:10:19+00:00",
+  "kwusa": "2026-11-30T22:52:17+00:00",
+  "lim_econ": "2026-12-01T07:35:59+00:00",
+  "d_ticker": "2026-11-30T23:08:03+00:00",
+  "aethersemiconductor": "2026-12-01T08:46:42+00:00",
+  "FastStockNews": "2026-12-01T08:48:40+00:00",
+  "FastStockNewsUSA": "2026-12-01T05:04:58+00:00",
+  "insidertracking": "2026-12-01T09:12:24+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-01T07:10:19+00:00",
+   "last_id": 3018,
+   "last_dt": "2026-12-01T22:42:22+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-30T22:52:17+00:00",
+   "last_id": 61838,
+   "last_dt": "2026-12-01T22:57:52+00:00",
+   "read": 2
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-01T07:35:59+00:00",
+   "last_id": 2153,
+   "last_dt": "2026-12-02T02:15:50+00:00",
+   "read": 2
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-11-30T23:08:03+00:00",
+   "last_id": 4287,
+   "last_dt": "2026-12-02T03:20:52+00:00",
+   "read": 9
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-01T08:46:42+00:00",
+   "last_id": 27376,
+   "last_dt": "2026-12-02T05:21:34+00:00",
+   "read": 21
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-01T08:48:40+00:00",
+   "last_id": 128842,
+   "last_dt": "2026-12-02T05:33:12+00:00",
+   "read": 52
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-01T05:04:58+00:00",
+   "last_id": 24992,
+   "last_dt": "2026-12-02T04:58:18+00:00",
+   "read": 35
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 6,
+   "truncated": false,
+   "from_dt": "2026-12-01T09:12:24+00:00",
+   "last_id": 70744,
+   "last_dt": "2026-12-02T05:00:34+00:00",
+   "read": 97
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27360",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-01T13:10:45+00:00",
+   "url": "https://t.me/aethersemiconductor/27360",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "스페이스X가 100만 개 규모의 궤도 데이터센터 '스타마인드'를 추진하는 가운데, 러시아 위성의 근접 기동 등으로 지구 궤도 충돌 위험이 커지고 있어 스페이스X가 가장 크게 노출돼 있다는 시각이 제기됐다. 특히 스타마인드가 놓일 550~1000km 궤도는 잔해가 오래 머무는 곳이라 연쇄 충돌 가능성이 거론되며, 루이스 교수는 위성이 늘어날수록 이런 위험이 더 커질 것이라는 의견을 내놓았다."
+  },
+  {
+   "id": "aethersemiconductor/27362",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-01T13:30:08+00:00",
+   "url": "https://t.me/aethersemiconductor/27362",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "NVIDIA와 AI 반도체 스타트업 Cerebras가 12월 1일 수년에 걸친 전략적 협력을 발표했다는 소식이 전해졌다. 양사는 AI 추론 작업을 나눠 각 하드웨어의 강점에 맞게 배분하는 방식을 택했으며, 프롬프트 처리는 NVIDIA의 GB300 NVL72 랙이, 토큰 생성과 답변 출력은 Cerebras의 CS-3 시스템이 맡고 두 시스템의 작업 조율은 NVIDIA의 Dynamo 소프트웨어가 담당하는 구조다. 초기 서비스는 2026년 말 Cerebras Cloud를 통해 출시될 예정이며, 2027년에는 Vera Rubin NVL72와 차세대 CS-4·CS-5를 결합하는 계획도 제시됐다. 이번 협력을 두고 기존 시장 지배자에 도전해 온 Cerebras가 NVIDIA와 손잡으면서 AI 추론 시장의 경쟁 구도에도 변화가 생길 수 있다는 시각도 함께 전해졌다."
+  },
+  {
+   "id": "aethersemiconductor/27364",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-01T14:16:23+00:00",
+   "url": "https://t.me/aethersemiconductor/27364",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아가 12월 1일 발표한 16개 항목을 정리하면, 우주 데이터센터를 위해 스페이스X와 Vera Rubin 기반 플랫폼을 공동 개발하고 Cerebras와는 추론 시장을 함께 공략하는 협력을 맺었다. 미국 내 AI 인프라 생산에는 최대 5,000억 달러 규모 투자가 거론되었고, 반도체·광통신·모듈형 데이터센터 등 공급망 파트너들이 대거 참여하는 구도다. 이 밖에도 전력망 상황에 맞춰 데이터센터 소비전력을 조절하는 기술, 에이전트 전용 서버, 에이전트 보안, 로봇, 양자 오류 정정, 핵융합 연구 가속 등 여러 분야의 소식이 함께 담겼다. 원문은 이를 두고 AI 에이전트와 피지컬 AI 확장이 엔비디아의 다음 성장 축이라는 시각을 드러낸다고 볼 수 있다."
+  },
+  {
+   "id": "d_ticker/4282",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-01T14:51:28+00:00",
+   "url": "https://t.me/d_ticker/4282",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "루브릭의 선행 P/E가 227배로 높게 거래되는 만큼, 명목 성장률보다 신규 계약만 따로 본 증분 성장률이 중요하다는 시각이 제시됐다. 핵심 지표인 순증 ARR 성장률은 2분기 35%에서 3분기 25%, 4분기 7%로 둔화될 것으로 전망되며, 이는 연간 ARR 가이던스에서 역산한 추정치라는 설명이다. 다만 내년 하반기에는 신규 영업조직이 수습 기간을 마친 뒤 계약 확보가 늘어 62% 수준으로 2%p 상향되며 급가속할 것이라는 가정이 덧붙었다. 보안 제품별 전문 영업 인력을 갖춘 조직이 성숙하면 성장이 더 커질 수 있고, 통합 보안 플랫폼으로 확장하면 업셀링에도 유리하다는 의견이다."
+  },
+  {
+   "id": "d_ticker/4283",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-01T15:00:22+00:00",
+   "url": "https://t.me/d_ticker/4283",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "좋은 종목을 가르는 기준으로 금융·기술 관점에 더해 실무 관점, 곧 고객과의 협상 방식과 계약 조건, 고객 확보 전략을 중시해야 한다는 시각이 제시됐다. 글쓴이는 팔란티어의 성장도 기술력보다 '부트캠프'라는 세일즈 전략이 고객을 확보하는 데 크게 작용했다고 보며, 이는 영업 성과가 곧바로 실적으로 이어진다는 점에서 중요하다는 의견이다. 업계 경험이 없다면 게임이론으로 B2B 계약에서 실무진과 의사결정권자가 정보 비대칭 속에서 이익을 극대화하는 균형을 이해하는 방법도 제안한다. 나아가 훌륭한 기업을 발굴하려면 기업이 만드는 부가가치가 현장 의사결정에서 어떤 계약 조건으로 바뀌는지를 읽어야 한다는 견해를 밝힌다."
+  },
+  {
+   "id": "FastStockNews/128794",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-01T22:41:52+00:00",
+   "url": "https://t.me/FastStockNews/128794",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "블룸에너지는 스페이스X에 연료전지를 공급한다는 소식에 주가가 이틀 사이 39% 올랐다는 내용이 전해졌다. 같은 날 미국 증시에서는 엔비디아와 앤트로픽 관련 호재에 힘입어 반도체주가 급등했고 브로드컴과 AMD가 상승을 이끌었다는 소식도 이어졌다. 특히 AMD는 구글 웨이모와 로보택시용 반도체 공급계약을 맺으면서 오랜만에 급등했다는 점이 주목받았다. 다만 이 기사들은 개별 종목의 주가 움직임을 전하는 데 그쳤으며, 이것이 반도체 업황의 본격적 회복을 뜻한다고 보기는 어렵다는 시각도 함께 제시됐다."
+  },
+  {
+   "id": "hedgecat0301/3018",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-01T22:42:22+00:00",
+   "url": "https://t.me/hedgecat0301/3018",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 미국 AI주 랠리와 11월 수출 서프라이즈를 근거로 오늘 국내 증시가 상승 출발할 것이라고 전망했다. 반도체 중심의 수출 호조가 과도하게 반영된 이익 불신을 완화하고, 외국인 순매수 전환이 추가 수급 복원으로 이어질 수 있다고 보았다. 다만 이란 관련 유가 부담과 젠슨황 CEO 청문회는 단기 변수로 남아 있다고 짚었다. 증안펀드는 가동 시점과 운용 방식에 대한 잡음이 차익실현 명분을 키울 수 있어, 집행 시점과 회수 조건을 비공개로 두는 방식이 정책 효과를 높일 것이라고 제언했다."
+  },
+  {
+   "id": "FastStockNews/128807",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-02T00:03:18+00:00",
+   "url": "https://t.me/FastStockNews/128807",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "아시아경제",
+    "url": "https://view.asiae.co.kr/article/2026120208100646982",
+    "basis": "link"
+   },
+   "article_date": "2026-12-02",
+   "summary_ko": "오텍캐리어가 경북 구미에 조성되는 200MW급 AI 데이터센터에 1000억원 규모의 고효율 공냉식 냉동기 160대를 공급하는 본계약을 지난달 30일 체결했다. 단일 프로젝트 기준 회사 역대 최대 냉동기 공급 계약이다. 이번 계약으로 올해 냉동기 공급을 확정한 대형 데이터센터의 IT 용량은 인천 부평 48MW와 합쳐 총 248MW로 늘었다. 서울 도심 3개 현장에는 모듈형 냉동기 47대를 공급하며, 수도권 5개 현장에서 확보한 냉각설비 사업 규모는 총 13MW다. 경북 사천 스카이시티 200MW급 데이터센터에 대해서도 태왕디앤디, 제이앤제이퍼스트홀딩스와 냉각·공조 장비 공급을 추진하는 업무협약을 지난달 17일 맺었다. 구미 프로젝트에는 전원 복구 후 120초 이내 100% 부하에 도달하는 제품이 투입되며, 회사는 2027년부터 순차 공급할 계획이다. 또한 엔비디아 제품 적격 인증을 받은 냉각수 분배장치와 AI 기반 유지관리 서비스를 결합한 통합 냉각 솔루션도 확대할 방침이다."
+  },
+  {
+   "id": "FastStockNews/128809",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-02T00:07:00+00:00",
+   "url": "https://t.me/FastStockNews/128809",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "이투데이",
+    "url": "https://www.etoday.co.kr/news/view/2655567",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "iM증권은 GS건설의 투자의견 '매수'를 유지하고 목표주가를 4만2000원으로 올렸다. 폐배터리 신사업 정리 부담에도 GS이니마 매각과 주택 분양 증가, AI 데이터센터 사업으로 중장기 실적 성장이 가능하다고 봤다. 동해 AI 데이터센터는 100MW 규모로 시작해 1.2GW까지 확대될 계획이며, 초기 시설은 내년 1분기 본공사에 들어갈 전망이다. iM증권은 초기 100MW에서 1조~1조4000억원의 매출이 발생하고, 700MW 규모로 넓히면 누적 매출이 7조~9조8000억원에 이를 것으로 추정했다. 연결 순차입금은 3분기 말 3조2000억원에서 약 1조6000억원으로 줄어들 것으로 추산됐다."
+  },
+  {
+   "id": "d_ticker/4285",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-02T02:33:02+00:00",
+   "url": "https://t.me/d_ticker/4285",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "골드만삭스가 홍콩에서 만난 투자자들의 말을 전하며, 심한 메모리 다운사이클에서는 가격이 20~30% 하락에 그치지 않고 70~80%까지 떨어질 수 있다는 시각을 소개했다. 반면 강세론자들은 가격 하락기에 서버당 메모리 탑재량이 늘어나면 그 수요가 추가 하락을 완충할 수 있다고 보고 있으며, 골드만삭스 역시 시장이 이런 가격 탄력성을 과소평가하고 있다는 의견을 밝혔다."
+  },
+  {
+   "id": "d_ticker/4286",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-02T03:07:08+00:00",
+   "url": "https://t.me/d_ticker/4286",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "뉴욕타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-12-01",
+   "summary_ko": "미 하원이 12월 1일 에너지·기반시설 사업의 연방 인허가 절차를 바꾸는 BAAJA법안을 249대176으로 통과시키면서 상원(11월 19일 62대33 통과)에 이어 양원 의결을 마쳤고, 이제 대통령 서명만 남았다는 소식이다. 이를 두고 송전·발전 사업의 인허가 기간이 줄어들 가능성이 한층 커졌다는 시각이 제시됐다. 다만 실제 기자재 발주가 앞당겨질지는 법안 서명과 개별 사업 일정에 달려 있다는 견해다. 법안을 협상한 의원들과 산업계·노조는 전력망 확충에 도움이 된다고 보는 반면, 일부 민주당 의원과 환경단체는 환경심사와 소송 기회가 줄어들 수 있다고 우려하고 있다. 대통령 서명 시점과 개별 사업의 착공 일정은 아직 확인되지 않았다."
+  },
+  {
+   "id": "d_ticker/4287",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-02T03:20:52+00:00",
+   "url": "https://t.me/d_ticker/4287",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "텍사스 전력망(ERCOT)에는 75MW 이상 대형부하의 접속 신청이 474GW에 달해 있는데, 현 주지사가 허수를 걸러내기 위해 2026년 8월 일괄 계통심사(Batch Zero)를 전면 중단했다는 배경이 소개됐다. 이후 서류가 제대로 갖춰진 건만 추려 잠정 수요는 194GW 규모로 줄었고, ERCOT이 12월 10일 적격성 검증 보고서로 이 가운데 최종 포함될 수요를 정한다는 일정이 제시됐다. 글쓴이는 이 날을 허수가 걷히고 실제 전력을 쓸 수요가 확정되는 시점으로 보며, Batch Zero 통과 프로젝트는 30일 내 접속계약을 맺고 송전망 증강이 이뤄져야 한다는 점을 짚었다. 이를 근거로 심사 통과 후 데이터센터와 유틸리티 등 실수요만 남아 전력기기 수주 상방이 열릴 수 있다는 시각을 전했다."
+  },
+  {
+   "id": "FastStockNews/128833",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-02T04:02:02+00:00",
+   "url": "https://t.me/FastStockNews/128833",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "NVIDIA가 전력망, 로보틱스, 양자 연구용 신규 플랫폼을 공개했다는 외신 소식이다. 콘스텔레이션 에너지, 엔지, 실리콘밸리 파워 등 에너지 공급업체와 전력망 운영사들은 AI 팩토리의 전력망 유연성을 확보하기 위해 엔비디아와 협력하고 있다고 회사 측이 밝혔다. 베이커 휴즈, 이튼, GE 버노바, 히타치 에너지, SLB, 토탈에너지스 등 에너지 인프라와 소프트웨어 기업들도 협력사로 이름을 올렸다고 전해졌다."
+  },
+  {
+   "id": "FastStockNews/128839",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-02T04:45:57+00:00",
+   "url": "https://t.me/FastStockNews/128839",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "OCI가 SK실트론과 반도체용 폴리실리콘을 공급하는 단일판매·공급계약을 체결했다고 공시했다. 계약총액은 8,065억원으로, 공시에 따르면 기간 대비 4.91%, 매출 대비 40.1%에 해당한다. 계약 기간은 2026년 12월 2일부터 2034년 12월 31일까지 약 8년 2개월이다. 이 공시를 두고 장기 대형 계약이 회사 매출 규모에 적지 않은 영향을 줄 수 있다는 시각이 제시된다."
+  },
+  {
+   "id": "aethersemiconductor/27375",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-02T05:20:34+00:00",
+   "url": "https://t.me/aethersemiconductor/27375",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "이주완이라는 인물이 \"7만 전자, 20만 닉스는 적정 주가이지 바닥이라고 한 것은 아니다\"라고 밝히며, 개인적으로는 삼성전자가 4만 원까지 내려갈 수 있다고 보고 있다는 시각을 전했다. 아울러 그가 SK하이닉스 스톡옵션 3천 주를 7만 원대에 매도했다는 소문도 함께 언급됐는데, 이는 확인되지 않은 이야기로 다뤄야 한다."
+  },
+  {
+   "id": "aethersemiconductor/27376",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-02T05:21:34+00:00",
+   "url": "https://t.me/aethersemiconductor/27376",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 엑손모빌에 대해 비중확대 의견을 유지하며, 2027년 자본지출(capex) 가이던스 290억 달러가 LNG 증설 부담을 우려했던 시장보다 양호하다는 시각을 제시했다. 이 우려가 최근 에너지 업종 지수 대비 약세의 일부 원인이었다는 해석도 함께 나왔다. 업스트림 생산 가이던스 500만 boe/d는 추정치를 웃돌았지만, 호르무즈 해협이 2027년 내내 완전히 열린다는 가정을 깔고 있어 다소 걸러 볼 필요가 있다는 의견이다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-02",
+  "collected_at": "2026-12-02T14:34:40+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 16,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

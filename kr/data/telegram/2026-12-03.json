@@ -1,0 +1,341 @@
+{
+ "report_date": "2026-12-03",
+ "market": "kr",
+ "collected_utc": "2026-12-03T09:58:03+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-01T22:42:22+00:00",
+  "kwusa": "2026-12-01T22:57:52+00:00",
+  "lim_econ": "2026-12-02T02:15:50+00:00",
+  "d_ticker": "2026-12-02T03:20:52+00:00",
+  "aethersemiconductor": "2026-12-02T05:21:34+00:00",
+  "FastStockNews": "2026-12-02T05:33:12+00:00",
+  "FastStockNewsUSA": "2026-12-02T04:58:18+00:00",
+  "insidertracking": "2026-12-02T05:00:34+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-01T22:42:22+00:00",
+   "last_id": 3019,
+   "last_dt": "2026-12-02T22:47:57+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-01T22:57:52+00:00",
+   "last_id": 61842,
+   "last_dt": "2026-12-02T23:02:14+00:00",
+   "read": 4
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-02T02:15:50+00:00",
+   "last_id": 2154,
+   "last_dt": "2026-12-02T22:38:37+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-02T03:20:52+00:00",
+   "last_id": 4306,
+   "last_dt": "2026-12-03T04:32:19+00:00",
+   "read": 19
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-02T05:21:34+00:00",
+   "last_id": 27411,
+   "last_dt": "2026-12-03T07:30:22+00:00",
+   "read": 35
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-02T05:33:12+00:00",
+   "last_id": 128932,
+   "last_dt": "2026-12-03T09:07:54+00:00",
+   "read": 89
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-02T04:58:18+00:00",
+   "last_id": 25036,
+   "last_dt": "2026-12-03T08:49:06+00:00",
+   "read": 42
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 6,
+   "truncated": false,
+   "from_dt": "2026-12-02T05:00:34+00:00",
+   "last_id": 70851,
+   "last_dt": "2026-12-03T09:55:07+00:00",
+   "read": 104
+  }
+ },
+ "items": [
+  {
+   "id": "d_ticker/4291",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-02T11:30:33+00:00",
+   "url": "https://t.me/d_ticker/4291",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "옥타는 3분기에 창사 이래 최대 규모 계약 2건을 성사시켰지만, 12개월 내 잔여이행의무(cRPO) 성장률 전망을 4분기 YoY 12~13%로 낮춰 주가가 하락했다. 회사 측은 계약 체결 지연 등 계절적 이상 징후는 아니고 경영진이 늘 적용해 온 보수적 산정 방식을 따른 결과라고 설명했다는 점도 전해졌다. 상장 후 39개 분기 연속 분기 EPS가 컨센서스를 웃돌았다는 사실은 이런 보수성을 보여준다는 시각이 제시됐다. 한편 4분기부터 멈췄던 영업인력 충원과 AI 제품 R&D 투자를 재개하기로 해 단기 비용 부담이 커질 수 있으나, 미래 성장을 위한 재투자라는 의견이 나온다. 보안 플랫폼 확대에 따른 업셀링 기회는 늘었지만 계약 기간이 길어질 우려가 있는데, 경영진은 영업 사이클이 길어지지 않았다고 강조했다는 내용도 담겼다."
+  },
+  {
+   "id": "aethersemiconductor/27385",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-02T12:44:15+00:00",
+   "url": "https://t.me/aethersemiconductor/27385",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "웨드부시는 앤트로픽 CEO 다리오 아모데이의 두 번째 서한에서 차기 모델 지연이 핵심이라고 전했다. 회사는 가중치 보안과 정렬 강화를 위해 차기 모델의 사전학습 시작을 11월에서 빨라야 1월로 미뤘고, 신규 프런티어 모델의 일반 출시와 내부 배포도 늦췄다. 새 모델 학습 후 14일간 역량 연구에 쓰지 않는 RSI 제한 실험과 5개 부문 입법안도 담겼다. 웨드부시는 이번 지연이 당장 매출과 컴퓨트 비용·수요에 실질적 영향은 없을 것이라는 시각을 밝혔으며, 6주 이상으로 길어지거나 잦아질 경우 상황이 달라질 수 있다는 의견을 덧붙였다. 투자의견은 Outperform, 12개월 목표주가는 120달러다."
+  },
+  {
+   "id": "d_ticker/4295",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-02T14:27:38+00:00",
+   "url": "https://t.me/d_ticker/4295",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "테라팹이 머스크의 칩 제조 계획을 위해 인텔의 차세대 14A 공정 라이선스를 확보하고 있으며, 가속기 칩 생산라인에 일부 공정을 통합하는 작업이 진행 중이라는 소식이다. 인텔 측은 공정 정보를 넘기고 장비 구매 검토를 지원하는 중이라고 전해졌다. 반면 TSMC와의 라이선스 협상은 성사 가능성이 낮다는 시각이 제시됐다. 또한 테라팹은 ASML의 EUV 장비를 최소 1대 주문했으나, 파일럿 라인 준비가 늦어져 올해 말 예정이던 인도가 내년 초로 미뤄졌다는 내용이다. 경영진은 2027~2030년에 EUV 장비가 100대 필요할 수 있다는 가능성도 언급한 것으로 보인다."
+  },
+  {
+   "id": "aethersemiconductor/27391",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-02T14:37:41+00:00",
+   "url": "https://t.me/aethersemiconductor/27391",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "테라팹이 머스크의 본궤도 구상을 위해 인텔의 차세대 14A 공정 라이선스를 취득 중이라는 소식이 전해졌다. 직원들은 가속기 칩 생산 라인에 14A 공정 일부를 통합하고 있으며, 인텔 측이 제조 정보를 넘기고 장비 구매 검토도 지원하는 중이라고 한다. 반면 TSMC와의 공정 라이선스 협상은 성사 가능성이 낮다는 시각이 제시됐다. 아울러 ASML 장비 최소 1대를 주문했으나, 파일럿 라인 준비가 늦어져 올해 말 예정이던 반입이 내년 초로 미뤄졌다는 내용도 함께 전해졌다. 경영진은 2027~2030년 EUV 장비가 100대 필요할 수 있다는 가능성을 언급했다고 한다."
+  },
+  {
+   "id": "aethersemiconductor/27393",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-02T14:47:56+00:00",
+   "url": "https://t.me/aethersemiconductor/27393",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 크레도의 F2Q27 실적과 F3Q27 가이던스가 실망스러웠다고 평가했다. 매출은 컨센서스를 웃돌며 전년 대비 크게 늘었지만 매출총이익률과 영업이익률은 소폭 미달했고, 다음 분기 매출총이익률 가이던스도 시장 기대에 못 미쳤다는 시각이다. 경영진은 ZeroFlap 광학 램프가 하반기 매출총이익률을 압박할 것으로 내다봤으나, FY27 매출 성장률 가이던스는 재확인했다. JP모건은 이번 실적으로 실행력에 대한 우려가 커졌다고 보면서도, 구리 부문 고객 반등, 1.6T 램프, ZF 트랜시버와 OmniConnect의 성장 궤도 등 긍정적 요인이 여럿 있다고 판단했다. 이에 단기 추정치를 소폭 낮추고 목표배수를 25배에서 20배로 조정해 목표주가를 250달러로 내렸으며, 투자의견 Overweight는 유지했다는 의견이다."
+  },
+  {
+   "id": "FastStockNews/128862",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-02T22:46:26+00:00",
+   "url": "https://t.me/FastStockNews/128862",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "뉴스핌",
+    "url": "https://www.newspim.com/news/view/20261203000030",
+    "basis": "link"
+   },
+   "article_date": "2026-12-03",
+   "summary_ko": "세일즈포스 주가가 2일(현지시간) 시간외 거래에서 10% 급락했다. 4분기 실적 전망이 시장 기대에 미치지 못한 것이 원인이다. 3분기 매출과 조정 주당순이익은 예상치를 웃돌았다. 매출은 116억3000만달러로 전년 동기보다 13% 늘었고, 조정 EPS는 4.14달러였다. 그러나 4분기 매출 가이던스는 121억4000만~122억9000만달러로 LSEG 전망치 123억4000만달러에 못 미쳤다. EPS 전망치도 시장 예상보다 낮게 제시됐다. 잔여계약가치 증가율 전망과 3분기 잉여현금흐름도 시장 기대에 미치지 못했다. 회사는 같은 날 챗GPT 연동 플러그인을 공개하고 핀과 브레이즈 인수를 추진하고 있다. 연초 이후 주가는 약 27% 하락해 같은 기간 S&P500지수 8% 상승과 대조를 이뤘다."
+  },
+  {
+   "id": "hedgecat0301/3019",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-02T22:47:57+00:00",
+   "url": "https://t.me/hedgecat0301/3019",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "키움 한지영 애널리스트는 미국 AI주 조정과 젠슨황 엔비디아 CEO 청문회 경계가 국내 반도체·IT하드웨어의 차익실현 압력으로 이어져 오늘 국내 증시가 하락 출발할 것으로 본다. 다만 제3국 수출 규제는 이미 시행 중인 우회 수출 단속을 감안하면 글로벌 AI 인프라 수요를 위축시킬 정도로 강화되기는 어렵다고 진단했다. 코스피가 5거래일간 급등해 단기 물량 소화가 필요하다고 보면서도, 반도체 비중 유지는 유효하다고 판단했다. 아울러 외국인 순매수가 반도체와 IT하드웨어에 쏠리고 반등폭이 제한적이었던 건설, 화학, 소프트웨어, 운송을 단기 관심군으로 제시했다."
+  },
+  {
+   "id": "FastStockNews/128865",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-02T23:00:30+00:00",
+   "url": "https://t.me/FastStockNews/128865",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "지투지바이오가 메타바이오메드 보통주를 주당 4,500원에 공개매수한다는 공시가 전해졌다. 목표수량은 7,064,576주(지분 26.0%)이고 매수총액은 318억원이며, 대금은 현금으로 지급된다. 매수 전 지분율은 3.98%이고, 공개매수 기간은 2026년 12월 3일부터 22일까지 20일간이다. 공시 시점 현재가 3,520원 대비 27.8% 높은 가격이라는 점이 함께 제시됐다."
+  },
+  {
+   "id": "d_ticker/4297",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T00:50:01+00:00",
+   "url": "https://t.me/d_ticker/4297",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "라피더스가 AI 칩 양산을 2028년 이후로 미루는 가운데 자동차·로봇용 칩은 2027년 소량 양산부터 먼저 추진한다는 소식이 전해졌다. 파운드리가 설계 도면을 받기 전 팹리스가 참고해야 할 공정설계키트(PDK)는 자동차·로봇용을 2027년 초에 내놓고, AI 데이터센터용은 회로 구조가 복잡해 2028년경으로 늦춘다고 한다. 아울러 일본 경제산업성이 라피더스 지원을 위해 5500억 엔 규모의 정부 대출 보증 한도 신설을 검토 중이라는 점도 함께 알려졌다. 이는 기존 3조 엔 규모의 보조금·출자에 더해지는 재정 지원이라는 시각이다."
+  },
+  {
+   "id": "d_ticker/4302",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T01:23:08+00:00",
+   "url": "https://t.me/d_ticker/4302",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "샌디스크 경영진이 12월 2일 UBS 컨퍼런스 콜에서 가격 하한선 기준 GPM이 약 80% 수준으로 보장돼 있다고 밝혔다는 소식이 전해졌다. 이를 3Q26 GPM 85.1%와 비교하면 하락 폭이 5%p 안팎으로 제한될 것이라는 것이 글쓴이의 계산이며, 믹스를 고려하지 않은 단순 산출이라는 단서가 달렸다. 경영진은 최근 낸드 현물가격 하락이 데이터센터 업황을 대변하지 못한다고 주장했는데, eSSD가 현물 시장에서 거래되지 않는다는 점을 이유로 들었다. 또 eSSD 믹스가 향후 1~2년 내 전체 낸드 시장의 60%를 차지할 것으로 보고 소비자향 낸드와는 분리해 봐야 한다는 의견을 내놓았다. 기존 LTA 외에 추가로 맺는 2차 물량은 초기 계약보다 샌디스크에 훨씬 유리한 가격 조건에서 책정되고 있다고도 밝혔다. 구조적 수요 측면에서는 AI 에이전트 워크로드의 스크래치 패드 용도에 기존 DRAM 대신 SLC 낸드를 투입하는 방안이 논의되고 있다는 시각이 제시됐다. 한편 주가는 4% 하락 마감했다."
+  },
+  {
+   "id": "FastStockNews/128901",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-03T03:10:00+00:00",
+   "url": "https://t.me/FastStockNews/128901",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "코어위브의 43억 달러 규모 칩 담보 대출에는 80억 달러 넘는 주문이 몰려 대출 규모의 약 2배에 달했고, 이에 북 마감 시한도 미 동부시간 목요일 정오로 당초보다 5시간 앞당겨졌다고 전해졌다. 무디스가 이 대출에 정크보다 3단계 높은 Baa1 등급을 준 반면, 대출 예상 수익률은 약 7.6%로 코어위브 2032년 만기 하이일드 채권 요구 수익률 15.7%의 절반에도 못 미친다. 회사 본체 신용 지표가 악화되는 상황에서 빅테크 계약으로 상환 현금흐름이 확보된 칩 담보 금융이 더 안전한 투자처로 여겨진다는 시각이 제시됐다. 이 구조는 모회사 레버리지를 늘리지 않고 조달 비용을 낮출 수 있다는 의견도 나왔다."
+  },
+  {
+   "id": "d_ticker/4304",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T03:21:19+00:00",
+   "url": "https://t.me/d_ticker/4304",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 하원에서 공화당 마이크 켈리 의원과 민주당 돈 베이어 의원이 공동 발의한 「Powering America Act」는 미국산 변압기, 핵심 부품, 변압기용 전기강판을 45X 첨단제조 생산세액공제 대상에 넣는 내용을 담고 있다. 이 법안이 전력기기 업계에서 BAAJA 법안만큼 중요하다는 시각이 제시됐다. 주요 전력산업 단체가 지지하고 있어 통과 가능성도 상대적으로 높다는 의견이다. 다만 법안은 아직 하원 세입위원회에 회부된 초기 단계여서 통과가 확정된 상황은 아니라는 점이 함께 짚어졌다."
+  },
+  {
+   "id": "aethersemiconductor/27410",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T07:02:55+00:00",
+   "url": "https://t.me/aethersemiconductor/27410",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "세일즈포스의 F3Q27 매출은 116.3억 달러로 JPM과 컨센서스 추정치를 웃돌았고, 유기적 고정환율 성장률은 약 8%로 F2Q보다 높아져 하반기 재가속 약속을 지킨 것으로 평가된다는 시각이다. 다만 F4Q 매출 가이던스 중간값은 컨센서스를 밑돌았고 인수 효과 소멸과 환율 부담이 반영된 것으로 보이며, JPM은 상단 달성 시 하반기 가속 가능성이 남아 있다고 본다. FCF는 ASR 자금 조달 부채의 이자 지급 영향으로 컨센서스에 못 미쳤다는 설명이다. JPM은 환율 역풍을 반영해 추정치를 소폭 낮추고 목표주가 260달러와 비중확대 의견을 유지했다."
+  },
+  {
+   "id": "FastStockNews/128922",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-03T07:12:04+00:00",
+   "url": "https://t.me/FastStockNews/128922",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "케이씨텍이 삼성전자와 반도체 제조 장비 단일판매·공급계약을 체결했다고 공시했다. 계약총액은 333억원이며 매출 대비 8.69%에 해당한다고 밝혔다. 대금은 50%가 2027년 1월 10일 수령 예정이고, 40%는 납품 후, 나머지 10%는 설치 완료 후 받는 조건이다. 계약 기간은 2026년 12월 2일부터 2027년 6월 30일까지 약 7개월이다. 공시에는 당시 시가총액 2조원, 현재가 101,100원이 함께 기재됐다."
+  },
+  {
+   "id": "FastStockNews/128927",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-03T07:29:35+00:00",
+   "url": "https://t.me/FastStockNews/128927",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성전기와 동우화인켐이 세운 합작법인 글라셈이 공식 출범해 유리기판 양산을 준비하고 있다는 소식이 전해졌다. 이번 투자는 4800억원대 규모로, 유리기판 소재 공급망을 내재화하려는 것으로 소개됐다. 기사는 2040년 약 17조원 규모로 성장할 것으로 보는 시장 전망과 2028년 양산 목표를 함께 제시하며, AI 반도체 시장에서 유리기판이 판을 바꿀 기술이 될 수 있다는 시각을 담았다."
+  },
+  {
+   "id": "aethersemiconductor/27411",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T07:30:22+00:00",
+   "url": "https://t.me/aethersemiconductor/27411",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "바클레이스는 양자컴퓨터의 암호 해독 위협이 여러 해에 걸친 보안 전환 주기를 만든다는 시각을 제시했다. 양자 보안이 하드웨어보다 먼저 투자 기회가 될 수 있다는 것이다. 이 위협은 RSA·ECC 같은 공개키 암호에 집중되며, 정책 시한과 '지금 수집하고 나중에 해독하는' 공격, 양자 해독 시점의 앞당겨짐이 주요 촉매로 꼽혔다. 해법으로는 양자내성암호가 주된 전환 경로가 되고 양자키분배는 고보안 용도로 한정될 것이라는 의견이 담겼다. 디지털 자산은 취약성이 특히 크다는 진단도 덧붙었다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-03",
+  "collected_at": "2026-12-03T18:59:30+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 16,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

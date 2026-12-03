@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "calculation_version": "2026-10-06",
+  "report_date": "2026-12-03",
+  "generated_at": "2026-12-03 18:55 KST",
+  "status": "ok",
+  "missing": [],
+  "source_dates": {
+    "session": "2026-12-03",
+    "CD 91일": "2026-12-03",
+    "국고채 3년": "2026-12-03",
+    "한국은행 기준금리": "2026-11"
+  },
+  "fx": {
+    "last": 1322.88,
+    "last_t": "15:30",
+    "high": 1326.48,
+    "high_t": "09:00",
+    "low": 1317.34,
+    "low_t": "11:30",
+    "bars": 14,
+    "source": "야후 30분봉, 한국장 시간대 마지막 관측(서울 외환시장 공식 종가 아님)"
+  },
+  "cash_rates": [
+    {
+      "name": "CD 91일",
+      "value": 3.41,
+      "date": "2026-12-03",
+      "bp": -1.0
+    },
+    {
+      "name": "국고채 3년",
+      "value": 3.766,
+      "date": "2026-12-03",
+      "bp": 2.7
+    },
+    {
+      "name": "한국은행 기준금리",
+      "value": 3.25,
+      "date": "2026-11",
+      "bp": 25.0
+    }
+  ],
+  "us_futures": {
+    "ES": {
+      "pct": 0.21,
+      "first_t": "09:00",
+      "last_t": "15:30"
+    },
+    "NQ": {
+      "pct": 0.78,
+      "first_t": "09:00",
+      "last_t": "15:30"
+    }
+  },
+  "observations": [
+    {
+      "unit_id": "semis",
+      "unit_name": "반도체·AI 하드웨어",
+      "kind": "industry",
+      "name": "반도체와반도체장비",
+      "change_pct": 2.35,
+      "breadth": 0.926,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "semis",
+      "unit_name": "반도체·AI 하드웨어",
+      "kind": "stock",
+      "name": "SK하이닉스",
+      "change_pct": 3.56,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "semis",
+      "unit_name": "반도체·AI 하드웨어",
+      "kind": "stock",
+      "name": "삼성전자",
+      "change_pct": 2.81,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "semis",
+      "unit_name": "반도체·AI 하드웨어",
+      "kind": "index",
+      "name": "대만가권",
+      "change_pct": 1.92,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "grid",
+      "unit_name": "전력망",
+      "kind": "industry",
+      "name": "전기장비",
+      "change_pct": 13.29,
+      "breadth": 0.8,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "grid",
+      "unit_name": "전력망",
+      "kind": "industry",
+      "name": "전기제품",
+      "change_pct": 2.47,
+      "breadth": 0.794,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "grid",
+      "unit_name": "전력망",
+      "kind": "stock",
+      "name": "HD현대일렉트릭",
+      "change_pct": 20.08,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "grid",
+      "unit_name": "전력망",
+      "kind": "stock",
+      "name": "LS ELECTRIC",
+      "change_pct": 13.38,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "grid",
+      "unit_name": "전력망",
+      "kind": "stock",
+      "name": "효성중공업",
+      "change_pct": 13.61,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "defense",
+      "unit_name": "방산",
+      "kind": "industry",
+      "name": "우주항공과국방",
+      "change_pct": 6.97,
+      "breadth": 0.973,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "defense",
+      "unit_name": "방산",
+      "kind": "stock",
+      "name": "한화에어로스페이스",
+      "change_pct": 8.06,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "defense",
+      "unit_name": "방산",
+      "kind": "stock",
+      "name": "LIG디펜스앤에어로스페이스",
+      "change_pct": 5.49,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "industrials",
+      "unit_name": "산업재",
+      "kind": "industry",
+      "name": "기계",
+      "change_pct": 7.16,
+      "breadth": 0.86,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "industrials",
+      "unit_name": "산업재",
+      "kind": "industry",
+      "name": "조선",
+      "change_pct": 3.84,
+      "breadth": 0.871,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "industrials",
+      "unit_name": "산업재",
+      "kind": "stock",
+      "name": "HD현대중공업",
+      "change_pct": 4.21,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "industrials",
+      "unit_name": "산업재",
+      "kind": "stock",
+      "name": "삼성중공업",
+      "change_pct": 2.47,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "metals",
+      "unit_name": "금속·광업",
+      "kind": "industry",
+      "name": "철강",
+      "change_pct": 3.35,
+      "breadth": 0.696,
+      "leading": false,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "metals",
+      "unit_name": "금속·광업",
+      "kind": "industry",
+      "name": "비철금속",
+      "change_pct": 4.76,
+      "breadth": 0.75,
+      "leading": false,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "metals",
+      "unit_name": "금속·광업",
+      "kind": "stock",
+      "name": "POSCO홀딩스",
+      "change_pct": 3.86,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "financials",
+      "unit_name": "금융",
+      "kind": "industry",
+      "name": "증권",
+      "change_pct": 2.2,
+      "breadth": 0.897,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "financials",
+      "unit_name": "금융",
+      "kind": "stock",
+      "name": "KB금융",
+      "change_pct": 1.48,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "financials",
+      "unit_name": "금융",
+      "kind": "stock",
+      "name": "신한지주",
+      "change_pct": 0.46,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "software",
+      "unit_name": "소프트웨어",
+      "kind": "industry",
+      "name": "소프트웨어",
+      "change_pct": 7.75,
+      "breadth": 0.816,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "software",
+      "unit_name": "소프트웨어",
+      "kind": "industry",
+      "name": "IT서비스",
+      "change_pct": 8.41,
+      "breadth": 0.866,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "software",
+      "unit_name": "소프트웨어",
+      "kind": "stock",
+      "name": "NAVER",
+      "change_pct": 2.05,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "energy",
+      "unit_name": "에너지",
+      "kind": "industry",
+      "name": "석유와가스",
+      "change_pct": 1.98,
+      "breadth": 0.895,
+      "leading": true,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "japan",
+      "unit_name": "일본",
+      "kind": "index",
+      "name": "닛케이",
+      "change_pct": 1.61,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "china",
+      "unit_name": "중국",
+      "kind": "index",
+      "name": "항셍",
+      "change_pct": -0.56,
+      "date": "2026-12-03"
+    },
+    {
+      "unit_id": "china",
+      "unit_name": "중국",
+      "kind": "index",
+      "name": "상해종합",
+      "change_pct": -0.1,
+      "date": "2026-12-03"
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-03",
+    "collected_at": "2026-12-03T18:55:31+09:00",
+    "source": "KR collector in-memory (fund view)",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data"
+  }
+}

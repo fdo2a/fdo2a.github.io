@@ -1,10 +1,12 @@
 {
-  "report_date": "2026-12-02",
+  "report_date": "2026-12-03",
   "charts": {
-    "kr_charts": null,
+    "kr_charts": {
+      "file": "kr_charts_2026-12-03.png",
+      "sha256": "61f63a7593e8b0cb9eb1ec5aeabbe3294d8f2772607ca5eb099ee7d8b09af6e3",
+      "bytes": 224465
+    },
     "kr_flows_intraday": null
   },
-  "notes": {
-    "kr_charts": "충돌 — kr/assets/kr_charts_2026-12-02.png 가 이미 다른 바이트로 있다. 발행된 그림을 지키려 두었다"
-  }
+  "notes": {}
 }
