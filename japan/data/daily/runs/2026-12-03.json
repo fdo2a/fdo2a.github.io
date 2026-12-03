@@ -1,0 +1,37 @@
+{
+ "run_id": "jpd-2026-12-03-1796310370-18964",
+ "session": "2026-12-03",
+ "input_commit": "1a11127361380773ebb2613dce3ad4b12011b08f",
+ "html_sha256": "fe10d411c2303435027a0b362de7a0972f8c0ed0e129d007878fa18b6a2ad7c9",
+ "snapshot_sha256": "f39fedd574c80d6e83ec7963c34ccbe50a8dcdfb74005a4045ef24d4b1571ca1",
+ "news_sha256": "7ded2bca0063f9ce24134948498850fdffbacc20d7c1b7547d0c4ada6f7d592b",
+ "telegram_sha256": "43341a7f7cfd0b69244d1a684a4e703d5ecd2cdde26dfb46c0b4f3ad18c44cca",
+ "stock_news_sha256": null,
+ "title": "일본 증시 마감 — 개입 경계 구간의 엔 약세 속에서 닛케이는 AI·반도체주가 끌어 크게 올랐다",
+ "summary": "닛케이는 AI·반도체 주력주가 끌어 크게 올랐고, 엔은 개입 경계 구간에서 약세를 지켰으며 JGB 금리는 초장기를 중심으로 전 구간에서 올랐다.",
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "finished_at": "2026-12-03T15:08:12.145856+00:00",
+ "published_at": "2026-12-03T15:08:16.872518+00:00"
+}
