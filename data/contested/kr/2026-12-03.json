@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-03T11:15:00+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-03T11:31:20+00:00",
  "cutoff_at": "2026-12-03T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 500,
+  "harvest": 481,
   "candidates": 1,
   "articles": [
    6
@@ -33,32 +33,32 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
    "kbs": "ok",
    "etoday": "ok",
    "news1": "short",
-   "herald": "ok",
    "yna": "blocked:robots",
+   "herald": "ok",
    "dt": "ok",
    "newspim": "ok",
    "dailian": "ok"
   },
   "notes": [
-   "discover:500"
+   "discover:481"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 19286,
-   "out": 4563
+   "in": 19327,
+   "out": 3930
   }
  },
  "event": {
   "topic_ko": "산업통상부 2027년 예산 13조4281억원 확정",
-  "query": "산업부 예산 최대",
+  "query": "산업부 최대 예산",
   "trigger": []
  },
- "content_hash": "f18010e559e7d874"
+ "content_hash": "6a279b4ebb473d6c"
 }
