@@ -1,12 +1,45 @@
 {
  "section": "kr",
  "date": "2026-12-03",
- "request_id": "kr-2026-12-03-921853582db5",
- "state": "limit",
- "reason": "codex 사용 한도",
- "hold": true,
- "recorded_at": "2026-12-03T12:32:56Z",
- "attempt": 0,
- "last_counted": null,
- "next": "retry"
+ "request_id": "kr-2026-12-03-d97b240ddecc",
+ "draft_sha": "b8f18baf90f47ad578729c4b5ca96cc9e094d0fb",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 6,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-03T17:38:07Z",
+ "facts_done": true,
+ "final_sha256": "ce226e548d35f14f61926f1b30a17d52e009ccc70ab2c31fd9cf6578c964547f",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
