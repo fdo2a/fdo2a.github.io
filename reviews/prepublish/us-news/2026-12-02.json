@@ -1,12 +1,12 @@
 {
  "section": "us-news",
  "date": "2026-12-02",
- "request_id": "us-news-2026-12-02-39a1b26d3de8",
+ "request_id": "us-news-2026-12-02-2d99ab21a3f1",
  "state": "suspicious_output",
  "reason": "검토 답을 버렸다(인코딩 덩어리)",
  "hold": true,
- "recorded_at": "2026-12-02T22:29:30Z",
- "attempt": 1,
+ "recorded_at": "2026-12-03T06:17:25Z",
+ "attempt": 2,
  "last_counted": "suspicious_output",
- "next": "retry"
+ "next": "person"
 }
