@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """발행 전 codex 검토 — 루틴이 부르는 진입점(절차: `.claude/PREPUB_REVIEW.md`).
 
-  prepub_review.py submit --section us|kr|us-news|kr-news --date D --html H --notes research_notes.md --out DIR [--deadline-min 25]
-      [--data-commit C] [--datadir WS]   (뉴스 글은 둘 다 — 브리프 발행 커밋 P(US 늦은 글은 C)와 작업 공간)
+  prepub_review.py submit --section us|kr|us-news|kr-news|jp --date D --html H --notes research_notes.md --out DIR [--deadline-min 25]
+      [--data-commit C] [--datadir WS]   (뉴스 글은 둘 다 — 브리프 발행 커밋 P(US 늦은 글은 C)와 작업 공간.
+                                          일본 일간은 --data-commit 만 — 실행 폴더 inputs.json 의 input_commit)
       [--stance-next WS/kr_stance_next.json]   (KR 일간만 — 오늘 글의 새 판단을 프롬프트 끝에 붙인다)
       묶음 → review-drafts push → 비공개 워크플로 기동. `prepub: submitted rid=…` (exit 0) 또는
       `prepub: fallback submit_failed …` (exit 10). 마감 시각(절대)을 DIR/status.json 에 적는다.
@@ -19,9 +20,10 @@
       정확성 지적을 전부 판정했고, 받아들인 수정을 반영해 게이트를 다시 통과했다는 표시(검토가 온 판에만).
   prepub_review.py seal --dir DIR --html H --why style|note
       판정을 마친 판에 guard 를 지난 문체 편집·에디터 노트만 더했다는 표시.
-  prepub_review.py record --dir DIR --html posts/D.html --section us|kr --date D [--style-applied N] …
+  prepub_review.py record --dir DIR --html posts/D.html --section us|kr --date D [--style-applied N] … [--to FILE]
       → reviews/prepublish/<section>/<date>.json (발행 커밋에 함께 넣는다). **facts-done 이 없거나 올릴 파일이 판정을 마친
-      판(또는 봉인한 판)과 다르면 exit 10** — 쓰지 않는다.
+      판(또는 봉인한 판)과 다르면 exit 10** — 쓰지 않는다. `--to` 면 레포가 아니라 그 파일에 쓴다 — 일본 일간은 실행 폴더
+      `$D/prepub_record.json` 에 쓰고 발행기가 여덟째 산출물로 싣는다(일본 설계 v1.5 §2.2).
   prepub_review.py check-fixes --fixes WS/news_fixes.json --news WS/news/D.json --html H
       뉴스 글(us-news·kr-news) — 받아들인 요약 정정이 작업 공간 요약과 글 두 쪽에 다 들어갔나. exit 0 이어야 facts-done.
   prepub_review.py check-fixes --fixes DIR/facts_fixes.jsonl --html H
@@ -49,9 +51,9 @@ from prepub import submit as submit_mod  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FALLBACK = 10
 WAITING = 11
-SECTIONS = ('us', 'kr', 'us-news', 'kr-news')    # us-news = US 뉴스·산업 브리프 news/<D>.html (2026-11-28), kr-news = KR 뉴스 kr/news/<D>.html (2026-11-30)
-# 세움 커밋 제목의 글 이름 — 섹션마다 그 글의 발행 커밋 제목을 따른다(Add KR brief·Add KR news)
-HOLD_TITLE = {'us': 'brief', 'us-news': 'news-industry brief', 'kr': 'KR brief', 'kr-news': 'KR news'}
+SECTIONS = ('us', 'kr', 'us-news', 'kr-news', 'jp')    # us-news = US 뉴스·산업 브리프 news/<D>.html (2026-11-28), kr-news = KR 뉴스 kr/news/<D>.html (2026-11-30), jp = 일본 일간 japan/daily/<D>.html (2026-12-03)
+# 세움 커밋 제목의 글 이름 — 섹션마다 그 글의 발행 커밋 제목을 따른다(Add KR brief·Add KR news·Add JP daily)
+HOLD_TITLE = {'us': 'brief', 'us-news': 'news-industry brief', 'kr': 'KR brief', 'kr-news': 'KR news', 'jp': 'JP daily'}
 
 
 def _dumps(obj):
@@ -744,6 +746,13 @@ def cmd_record(a):
         except Exception:
             extra = {}
         rec.update(extra)
+    if a.to:
+        # 일본 일간 — 레포를 건드리지 않는다. 발행기(publish_japan_daily)가 이 파일을 확인해 커밋 경로에 싣는다
+        path = os.path.abspath(a.to)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        _write(path, rec)
+        print(f"prepub: recorded {path} state={rec['state']}")
+        return 0
     folder = os.path.join(ROOT, 'reviews', 'prepublish', a.section)
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, f'{a.date}.json')
@@ -764,7 +773,8 @@ def main(argv=None):
     p.add_argument('--deadline-min', type=int, default=25)
     p.add_argument('--data-commit', default=None,
                    help='늦은 글 — 근거를 꺼낼 그날 수집 커밋(late_workspace.py 가 찍은 C). 없으면 HEAD. '
-                        '뉴스 글(us-news·kr-news)은 늘 — 브리프 발행 커밋 P, US 늦은 글은 C')
+                        '뉴스 글(us-news·kr-news)은 늘 — 브리프 발행 커밋 P, US 늦은 글은 C. '
+                        '일본 일간(jp)도 늘 — 실행 폴더 inputs.json 의 input_commit')
     p.add_argument('--datadir', default=None,
                    help='뉴스 글만 — 작성자가 읽은 작업 공간. us-news 는 news/<D>.json·market_data.json(바이트), '
                         'kr-news 는 news/<D>.json(읽은 내용)을 근거 커밋과 맞댄다')
@@ -793,6 +803,8 @@ def main(argv=None):
     p.add_argument('--date', required=True)
     for k in ('style-applied', 'style-rejected', 'skeleton-rejected', 'checker-rejected'):
         p.add_argument(f'--{k}', type=int, default=0)
+    p.add_argument('--to', default=None,
+                   help='레포 대신 이 파일에 쓴다 — 일본 일간은 $D/prepub_record.json(발행기가 싣는다)')
     p = sub.add_parser('facts-done')
     p.add_argument('--dir', required=True)
     p.add_argument('--html', required=True)

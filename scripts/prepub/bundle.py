@@ -15,11 +15,11 @@ import subprocess
 import review_gate as gate
 
 POST_PATH = {'us': 'posts/{date}.html', 'kr': 'kr/posts/{date}.html', 'us-news': 'news/{date}.html',
-             'kr-news': 'kr/news/{date}.html'}
+             'kr-news': 'kr/news/{date}.html', 'jp': 'japan/daily/{date}.html'}
 # 근거 폴더 — 일간은 발행 뒤 검토와 같은 표(`review_gate.SNAPSHOT`). US 뉴스·산업 브리프(2026-11-28)는 일간과 같은 data/,
-# KR 뉴스(2026-11-30)는 KR 일간과 같은 kr/data/ 다.
+# KR 뉴스(2026-11-30)는 KR 일간과 같은 kr/data/, 일본 일간(2026-12-03)은 입력 고정이 읽은 커밋의 japan/data/ 다.
 # review_gate.SNAPSHOT 에는 넣지 않는다 — 발행 뒤 러너가 그 표의 열쇠를 시장으로 읽는다.
-DATA_DIR = dict(gate.SNAPSHOT, **{'us-news': 'data', 'kr-news': 'kr/data'})
+DATA_DIR = dict(gate.SNAPSHOT, **{'us-news': 'data', 'kr-news': 'kr/data', 'jp': 'japan/data'})
 NEWS_SECTIONS = ('us-news', 'kr-news')
 # 뉴스 글 — 작업 공간에서 작성자가 읽은 파일과 맞대는 법. 묶기 전에 data_commit 의 판과 맞댄다.
 # us-news(설계 news_prepub v1.3 §2.3): 두 파일을 바이트로. kr-news(KR 설계 v1.2 §2.3): 뉴스 파일 하나를 **읽은 내용으로** —
@@ -188,6 +188,91 @@ def kr_news_prompt(post_path, date, notes=False):
     return body
 
 
+# 일본 일간 마감브리프(일본 설계 v1.5 §2.4) — 일본용 하나. `review_gate.SNAPSHOT` 에 `jp` 가 없어 공용 `prompt()` 를 못 쓴다.
+# 「보는 것」 ①-⑧ 은 발행 뒤 정정의 실제 꼴(10/27-11/19)이다. 코드가 쓴 문장·표·`data-ref` 값은 게이트가 대조를 끝냈다.
+# 근거 안내는 근거 커밋에 실제로 있는 경로만 싣는다(§2.3, `_jp_evidence`). 공용 `NOTES_LINE`(노트 = 원인의 정본)은 쓰지
+# 않는다 — 일본의 노트는 전날 글이다. 문체 부분은 KR 과 같이 붙인다(러너가 답 끝 표식을 요구한다).
+JP_DAILY_PROMPT = """읽기 전용으로 검토만 해 줘. 파일을 고치지 말고 지적만 목록으로 돌려줘.
+
+대상: `{post}` (한국어 일본 증시 일간 마감브리프 — 발행 전 초안)
+근거 데이터: 같은 디렉터리의 `japan/data/` — 작성자가 읽은 판과 같은 커밋(입력 고정이 읽은 커밋)에서 그대로 꺼낸 것이다.
+이 글은 아직 발행 전이라 이 날의 발행 스냅샷(`japan/data/daily/{date}.json`)은 없다 — 아래 파일이 근거다.
+- `japan/data/daily/candidate/{date}.json` — 그날 수집 후보: 지수·종목·`facts`·`jgb`·`fx`·`macro`·`contrib`.
+- `japan/data/news/daily/{date}.json` — 기사마다 일본어 원제목(`title`)·게시 시각(`published`)·매체(`source`)·한국어 요약
+  (`summary_ko`). 글의 기사 블록 `data-news="<guid>"` 는 그 guid 기사다 — 블록의 한국어 제목과 잇는 말은 작성자가 쓴 것이고,
+  요약 문단은 그 기사의 `summary_ko` 를 옮긴 것이다.
+{evidence}- 글에 일본은행 절이 있으면 인용의 근거는 `japan/data/boj/` 의 그 결정 원문 `<key>.txt` 다. 실리지 않은 일본은행 이벤트는
+  지적 대상이 아니다.
+기사 본문은 없다 — 요약이 원문과 맞는지는 볼 수 없으니 묻지 않는다.
+
+**코드가 쓴 것은 다시 계산하지 마.** `<p data-gen>` 문장, 표, `data-ref` 가 붙은 값은 발행 게이트가 근거와 바이트·값으로
+대조를 끝냈다. 묻는 것은 **작성자가 쓴 문장이 그것과, 그리고 근거와 어긋나는가**다.
+「전날…」 문장과 당일 대비 변화는 이 순서로 가른다. **당일 대비 변화는 `japan/data/daily/candidate/{date}.json` 의 변화
+칸(JGB `chg_bp` 등)이 정본이다.** 직전 세션 파일은 출처(`source`)·관측일이 맞는 과거 값을 말하는 문장에만 쓴다 — 직전 발행
+스냅샷의 JGB 는 출처·관측일이 당일 후보와 다를 수 있다(예: 직전 스냅샷은 재무성 값, 당일 변화는 네이버 마감 대비).{notes}
+
+아래 여덟 가지를 본다. 발행 뒤에 실제로 고친 꼴이다.
+1. 제목·리드·전략 코멘트가 같은 글의 다른 절·코드가 쓴 문장·기사 요약과 모순되는 곳.
+2. 기사를 끌어 쓴 문장의 시점 — 게시 시각과 「장 마감 무렵」「오후」 같은 말이 맞나, 그 문장이 종가 방향과 맞나.
+3. 나라·기관·인물(누가 했나)이 근거와 다른 곳.
+4. 「전 만기·모두·만·더」 같은 한정어·비교가 근거 전체에서 참인가, 「전날…」 문장이 위 순서로 갈라 맞나.
+5. 요약 문단의 날짜·인명·사명이 **일본어 원제목·게시 시각·같은 날 다른 기사**와 어긋나는 곳(음역 포함).
+6. 기사 블록의 한국어 제목·잇는 말이 요약에 없는 사실을 말하는 곳.
+7. 「증권사 견해·시장 의견」 절의 화자 — `relay_firm` 이 없는 이름을 증권사처럼 쓴 곳, 요약의 「전문가」를 증권사로 바꾼 곳.
+8. 코드 고정 문구·표가 작성자 문장과 맞서는 곳 — 어느 쪽이 근거와 맞는지 함께 적는다.
+
+레이아웃·HTML·CSS는 보지 마. 별도 스크립트가 검사한다.
+지적마다 «위치(절과 첫 문장, 기사 블록이면 guid) / 무엇이 틀렸나 / 무엇이 맞나(근거 파일과 값)»으로.
+지적이 없으면 목록 자리에 「지적 없음」이라고만 적는다.
+"""
+JP_NOTES = ' 전날 글(`research_notes.md`)은 흐름 참고다.'
+JP_NOTES_LINE = ('\n`research_notes.md` 는 전날 글이다(작성자가 흐름 참고로 읽은 판) — 흐름 참고용이고 사실의 근거가 아니다.\n')
+# 직전 세션 파일 — 근거 커밋에 있는 것 하나만 가리킨다(§2.3). 직전 세션이 발행되지 않은 날(11/24 ← 11/20)은 후보뿐이다.
+JP_PREV = {
+    'published': '- `japan/data/daily/{p}.json` — 직전 세션({p}) 발행 스냅샷.\n',
+    'candidate': ('- 직전 세션({p})은 발행되지 않았다 — 같은 커밋의 수집 후보 `japan/data/daily/candidate/{p}.json` 이 직전 세션 '
+                  '값의 근거다.\n'),
+    'none': '- 직전 세션 파일 없음 — 「전날…」 문장은 `japan/data/daily/candidate/{date}.json` 안의 전일 대비 값으로만 가른다.\n',
+}
+
+
+def _jp_evidence(root, commit, date):
+    """일본 일간 — 근거 커밋에 실제로 있는 경로만 고른 근거 안내 줄(설계 v1.5 §2.3). 탐침은 일반 파일 넷뿐이다:
+    `daily/<P>.json`·`daily/candidate/<P>.json`·`telegram/<S>.json`·`news/daily/stocks/<S>.json`. `boj/` 는 폴더라
+    탐침하지 않는다(`_blob` 이 `BundleError` — 588221a9 에서 재현) — 프롬프트의 고정 문구 하나다.
+    직전 세션 `P` 는 그 커밋의 당일 후보 `prev_session`. 후보가 없거나 `P` 를 못 읽으면 묶지 않는다(입력 고정의 필수다)."""
+    raw = _blob(root, commit, f'japan/data/daily/candidate/{date}.json')
+    if raw is None:
+        raise BundleError(f'근거 커밋 {commit[:8]} 에 당일 후보 japan/data/daily/candidate/{date}.json 이 없다')
+    prev = _parsed(raw, f'근거 커밋 {commit[:8]} 의 당일 후보').get('prev_session')
+    if not isinstance(prev, str) or not DATE.match(prev):
+        raise BundleError(f'당일 후보의 prev_session 을 읽지 못했다({prev!r})')
+    if _blob(root, commit, f'japan/data/daily/{prev}.json') is not None:
+        kind = 'published'
+    elif _blob(root, commit, f'japan/data/daily/candidate/{prev}.json') is not None:
+        kind = 'candidate'
+    else:
+        kind = 'none'
+    lines = JP_PREV[kind].format(p=prev, date=date)
+    if _blob(root, commit, f'japan/data/telegram/{date}.json') is not None:
+        lines += ('- `japan/data/telegram/{d}.json` — 텔레그램 채널 글(`relay_firm`·`summary_ko`). 「증권사 견해·시장 의견」 '
+                  '절의 근거다.\n').format(d=date)
+    if _blob(root, commit, f'japan/data/news/daily/stocks/{date}.json') is not None:
+        lines += '- `japan/data/news/daily/stocks/{d}.json` — 움직인 종목의 근거 기사.\n'.format(d=date)
+    return lines
+
+
+def jp_daily_prompt(root, commit, post_path, date, notes=False):
+    """일본 일간 — 일본 프롬프트 + 문체 지적(KR 과 같다). 노트(전날 글)가 있을 때만 그 파일을 말한다."""
+    body = JP_DAILY_PROMPT.format(post=post_path, date=date, evidence=_jp_evidence(root, commit, date),
+                                  notes=JP_NOTES if notes else '')
+    if notes:
+        body += JP_NOTES_LINE
+    return body + PREPUB_STYLE_PROMPT.format(
+        n=gate.STYLE_FINDINGS_MAX, record=RECORD_ONLY_MAX, kinds='·'.join(f'「{k}」' for k in PREPUB_KINDS),
+        head=gate.STYLE_FINDINGS_HEAD)
+
+
 def prompt(section, post_path, notes=False, stance_next=None):
     """발행 뒤 검토와 같은 사실 검토 + 발행 전 문체 지적(확신도·번역투·명료성). 리서치 노트가 있으면 그 자리를 알린다.
     KR 일간은 사실 검토 뒤에 KR 덧붙임(`KR_DAILY_EXTRA`)을, 맨 끝에 새 판단 JSON(`stance_next` 글자)을 붙인다."""
@@ -251,12 +336,16 @@ def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, da
     뉴스 글(`us-news`·`kr-news`)은 `data_commit`(브리프 발행 커밋 P, US 늦은 글은 C)과 `workspace`(작성자가 읽은 작업
     공간)가 둘 다 있어야 하고, 작업 공간의 파일을 그 커밋의 판과 맞댄다(`NEWS_WS_FILES`).
     `stance_next` 는 KR 일간만 — 작성자가 낸 `kr_stance_next.json` 경로. 그 JSON 을 프롬프트 끝에 붙인다(KR 설계 §2.2).
+    일본 일간(`jp`)은 `data_commit`(실행 폴더 `inputs.json` 의 `input_commit`)이 늘 있어야 한다 — 작성자는 레포가 아니라
+    그 커밋에서 꺼낸 `$D/root/` 만 읽었다. `notes_path` 는 작성자가 흐름 참고로 받은 전날 글(일본 설계 v1.5 §2.2).
     """
     if section not in POST_PATH or not DATE.match(date or ''):
         raise BundleError(f'모르는 시장이나 날짜: {section} {date}')
     data_dir = DATA_DIR[section]
     if section in NEWS_SECTIONS and not (data_commit and workspace):
         raise BundleError('뉴스 글은 근거 커밋(--data-commit)과 작업 공간(--datadir)이 둘 다 있어야 한다')
+    if section == 'jp' and not data_commit:
+        raise BundleError('일본 일간은 근거 커밋(--data-commit = inputs.json 의 input_commit)이 있어야 한다')
     stance = None
     if stance_next is not None:
         if section != 'kr':
@@ -289,6 +378,8 @@ def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, da
         text = news_prompt(post_path, date, notes=bool(notes_path))
     elif section == 'kr-news':
         text = kr_news_prompt(post_path, date, notes=bool(notes_path))
+    elif section == 'jp':
+        text = jp_daily_prompt(root, commit, post_path, date, notes=bool(notes_path))
     else:
         text = prompt(section, post_path, notes=bool(notes_path), stance_next=stance)
     entries = [('post.html', open(post, 'rb').read(), False), ('prompt.txt', text.encode('utf-8'), True)]
