@@ -10,11 +10,11 @@ read -r S P < <(python3 scripts/ci/routine_due.py jp-session)   # 세션, 직전
 KEY=$(bash scripts/ci/run_lock.sh key jp_daily)                 # jpd-<S>
 ```
 
-`DONE`·`BUSY`·`SKIP` 면 그 한 줄만 보고하고 끝낸다(`SKIP` = 오늘 발행할 세션이 아니다 — 휴장일·주말, 보충 발행 없음).
+`DONE`·`BUSY`·`SKIP`·`HOLD` 면 그 한 줄만 보고하고 끝낸다(`SKIP` = 오늘 발행할 세션이 아니다 — 휴장일·주말, 보충 발행 없음. `HOLD` = 발행 전 검토(STEP 3.5)가 이 세션을 세워 두었다 — 사람이 `unhold` 하거나 고친 코드 push 가 풀기 전에는 쓰지 않는다, 2026-12-03).
 
-**KR 브리프가 올라온 뒤에 시작한다**(사용자 지시 2026-10-27 — 본 회차는 18:20 KST 에 깨어 기다린다). `DUE` 면 잠금 전에 `bash scripts/ci/wait_for_kr.sh` (Bash timeout 600000) — exit 0(`DONE` — KR 발행 완료, 한국 휴장일도 즉시 `DONE`)이면 진행, exit 2 면 같은 명령을 다시. **최대 8번(약 72분)** 까지 기다리고, 그래도 KR 이 없으면 기다리지 않고 진행한다(일본 일간을 KR 실패에 묶지 않는다). 재시도 회차(21:00)는 기다리지 않는다. 기다린 뒤에는 `routine_due.py jp_daily` 를 한 번 더 — 그사이 다른 런이 발행했으면 `DONE` 으로 끝난다.
+**KR 브리프가 올라온 뒤에 시작한다**(사용자 지시 2026-10-27 — 본 회차는 18:20 KST 에 깨어 기다린다). `DUE` 면 잠금 전에 `bash scripts/ci/wait_for_kr.sh` (Bash timeout 600000) — exit 0(`DONE` — KR 발행 완료, 한국 휴장일도 즉시 `DONE`. 또는 `HOLD` — KR 발행 전 검토가 KR 글을 세웠다, 풀릴 때까지 오지 않으니 기다리지 않는다)이면 진행, exit 2 면 같은 명령을 다시. **최대 8번(약 72분)** 까지 기다리고, 그래도 KR 이 없으면 기다리지 않고 진행한다(일본 일간을 KR 실패에 묶지 않는다). 재시도 회차(21:00)는 기다리지 않는다. 기다린 뒤에는 `routine_due.py jp_daily` 를 한 번 더 — 그사이 다른 런이 발행했으면 `DONE` 으로 끝난다.
 
-**세션 `S` 는 여기서 한 번 정하고 끝까지 그대로 쓴다** — 자정을 넘긴 재시도가 날짜 산술로 다시 만들면 다른 세션이 된다. `bash scripts/ci/run_lock.sh acquire "$KEY" 120` — exit 3 이면 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다).
+**세션 `S` 는 여기서 한 번 정하고 끝까지 그대로 쓴다** — 자정을 넘긴 재시도가 날짜 산술로 다시 만들면 다른 세션이 된다. `bash scripts/ci/run_lock.sh acquire "$KEY" 120` — exit 3 이면 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **exit 6 이면 발행 전 검토가 이 세션을 세워 두었다**(STEP 3.5 — 2026-12-03) — 아무것도 읽거나 쓰지 말고 「held」와 출력 줄만 보고하고 끝낸다(일본은 판정 표시를 달지 않으니 넘겨받는 길은 없다).
 
 **잠금을 얻은 직후 — `run_id`·실행 폴더·시작 가드(2026-11-19).**
 
@@ -26,7 +26,7 @@ python3 scripts/ci/jpd_clean_start.py --key "$KEY" --session "$S"
 
 - 실행 폴더 `$D` 는 STEP 1 의 입력 고정이 만든다. **다른 `run_id` 폴더는 읽지 않는다** — 실패한 실행의 초안·조립본·`gates.json` 을 이어 쓰지 않는다. 레포 루트에 `jpd_<S>.*` 를 만들지 않는다.
 - 가드 exit 0 = 이 사본이 `origin/main` 과 같은 커밋에서 시작한다(뒤처졌으면 ff 로 맞췄고, 이 세션의 잠금을 쥔 채 실패한 발행 산출물만 남았으면 되돌렸다). **exit 3 = 거부, 아무것도 건드리지 않았다** — 발행 산출물 밖의 변경·미추적 파일, 잠금 없는 사본의 잔재, 다른 제목·경로의 앞선 커밋, 진행 중인 rebase, fetch 실패. 잠금을 풀고 가드 출력을 PushNotification 으로 보내고 끝낸다. 가드를 건너뛰거나 손으로 `reset`·`clean` 하지 않는다.
-- 가드가 되돌릴 수 있는 것은 발행 산출물 7경로(`japan/daily/<S>.html`·`japan/data/daily/<S>.json`·`japan/data/daily/runs/<S>.json`·`japan/data/telegram/published/<S>.json`·`japan/data/history/jp_daily.jsonl`·`japan/daily.json`·`sitemap.xml`)뿐이다.
+- 가드가 되돌릴 수 있는 것은 발행 산출물 8경로(`japan/daily/<S>.html`·`japan/data/daily/<S>.json`·`japan/data/daily/runs/<S>.json`·`japan/data/telegram/published/<S>.json`·`japan/data/history/jp_daily.jsonl`·`japan/daily.json`·`sitemap.xml`·`reviews/prepublish/jp/<S>.json`)뿐이다.
 
 수집 전후, 작성자를 부르기 직전과 돌아온 직후, 커밋 직전에 `bash scripts/ci/run_lock.sh renew "$KEY"` — exit 3 이면 잠금을 잃었으니 커밋하지 않고 끝낸다. **쓰지 않고 끝나는 모든 경로**에서 `bash scripts/ci/run_lock.sh release "$KEY"` 로 푼다. **발행기(STEP 4-1)가 파일을 쓴 뒤 push 없이 끝나는 경로(「중단 경로」)는 잠금을 풀기 전에 시작 가드를 한 번 더 돌려** 발행 산출물을 `origin/main` 으로 되돌린다 — 가드는 잠금을 쥔 사본에서만 되돌리므로 순서가 바뀌면 거부된다. 실행 폴더는 남겨도 된다(다음 실행은 새 `run_id` 라 읽지 않는다). release 가 exit 4·5 면 그 출력을 붙여 PushNotification 으로 보고한다.
 
@@ -71,24 +71,65 @@ python3 scripts/jp_daily_gates.py --run-dir $D --session $S
 
 **「증권사 견해·시장 의견」 절은 일간을 붙잡지 않는다(2026-11-15).** 위반 문구가 `data-tg`·그 절·「텔레그램 요약과 겹친다」를 가리키면: **첫 되돌림에 한해** 그 회차의 다른 위반과 함께 작성자에게 돌려준다. 그 뒤에도 남았거나 나중 회차에 새로 나오면 작성자를 부르지 않고 `python3 scripts/tg_news.py strip --html $D/jpd_$S.html` 로 **절 전체**만 뺀 뒤 래퍼를 처음부터 다시 돌린다(조립이 그 절 때문에 실패하면 같은 명령을 `$D/jpd_$S.body.html` 에 쓰고 다시 조립). strip 으로 사라지지 않는 것(절 밖에 남은 `data-tg`, 작성자 산문 속 채널 이름·요약과 겹치는 문장)은 보통의 산문 위반이다 — 아래 예산으로 돌려준다. 게이트를 다 통과하면 `check_japan_daily.py` 가 찍은 「문단 / 요약」 짝(래퍼 출력)을 읽는다 — 뜻이 요약과 다르거나 요약에 없는 평가·전망을 덧붙인 문단이 있으면 **지우지 않고** 그 짝을 작성자 예산 안에서 돌려준다(예산이 남지 않았으면 절 전체 strip 뒤 래퍼를 다시). 문단 하나를 골라 지우는 자동 삭제는 하지 않는다(2026-11-19).
 
-위반은 목록 그대로 작성자에게 돌려준다(STEP 2 의 예산 — 조립 실패와 합쳐 최대 세 번, 두 번째부터 Opus). **래퍼를 통과한 판을 어떤 이유로든(견해 문단 의미 대조 포함) 작성자에게 되돌릴 때는 먼저** `python3 scripts/jp_daily_gates.py --invalidate "<되돌린 이유>" --run-dir $D --session $S` — 그 판의 발행 자격을 지우고 이유를 로그에 남긴다. 고친 판은 `$D` 안에서 다시 조립하고 래퍼를 처음부터 다시 돌린다. 그래도 남으면 발행하지 않고 잠금을 풀고 위반 목록을 PushNotification 으로 보낸다. 윤문은 하지 않는다 — 게이트를 통과한 판이 최종본이다. **`gates.json` 을 쓴 뒤에는 `$D/jpd_$S.html` 을 건드리지 않는다** — 1바이트라도 바뀌면 발행기가 거부한다. 번역투는 작성자가 마감에서 고친다(2026-10-22) — 게이트를 다 통과한 판으로 `python3 scripts/scan_translationese.py $D/jpd_$S.html | tail -1` 을 돌려 남은 개수를 최종 보고에 옮긴다(읽기만, 발행을 막지 않는다).
+위반은 목록 그대로 작성자에게 돌려준다(STEP 2 의 예산 — 조립 실패와 합쳐 최대 세 번, 두 번째부터 Opus). **래퍼를 통과한 판을 어떤 이유로든(견해 문단 의미 대조 포함) 작성자에게 되돌릴 때는 먼저** `python3 scripts/jp_daily_gates.py --invalidate "<되돌린 이유>" --run-dir $D --session $S` — 그 판의 발행 자격을 지우고 이유를 로그에 남긴다. 고친 판은 `$D` 안에서 다시 조립하고 래퍼를 처음부터 다시 돌린다. 그래도 남으면 발행하지 않고 잠금을 풀고 위반 목록을 PushNotification 으로 보낸다. 윤문은 하지 않는다 — 게이트를 통과한 판이 최종본이다(그 뒤 바뀌는 길은 STEP 3.5 의 검토 수정 하나 — 그때도 `--invalidate` 부터). **`gates.json` 을 쓴 뒤에는 `$D/jpd_$S.html` 을 건드리지 않는다** — 1바이트라도 바뀌면 발행기가 거부한다. 번역투는 작성자가 마감에서 고친다(2026-10-22) — 게이트를 다 통과한 판으로 `python3 scripts/scan_translationese.py $D/jpd_$S.html | tail -1` 을 돌려 남은 개수를 최종 보고에 옮긴다(읽기만, 발행을 막지 않는다).
+
+## STEP 3.5 — 발행 전 codex 검토 (STEP 3 뒤, STEP 4-1 앞, 2026-12-03)
+
+`.claude/PREPUB_REVIEW.md` §8 을 따른다 — STEP 3 을 다 지난 판(`$D/gates.json` 있음, 견해 문단 대조·strip 끝)을 비공개 레포 `fdo2a/review-runner` 의 codex 검토에 보내고, 받은 지적을 근거와 대조해 고친 뒤 발행한다. **검토를 끝내지 못하면(실패·한도·25분 마감·고치다 막힘) 발행하지 않는다** — PREPUB_REVIEW §5 로 글을 세우고 끝낸다(STEP 4 없음). 판정 표시(`judging`·`fixing`)는 달지 않는다 — 죽으면 재시도가 새 `run_id` 로 처음부터 다시 쓰고 다시 검토한다. 기다리는 동안과 고치는 동안 9분마다 `bash scripts/ci/run_lock.sh renew "$KEY"`. **이 STEP 은 레포를 건드리지 않는다** — 기록도 실행 폴더에 쓰고, STEP 4-1 의 발행기가 싣는다. 명령은 아래 그대로, 인자를 줄이지 않는다(시험이 이 블록의 명령을 각 스크립트의 인자 검사에 넣어 본다).
+
+1. 올리고 기다린다. 근거 커밋 `IC` 는 입력 고정이 읽은 커밋이다(작성자는 그 커밋에서 꺼낸 `$D/root/` 만 읽었다). 전날 글은 작성자에게 넘긴 것과 같은 판을 그 커밋에서 꺼내 `--notes` 로 붙인다 — 그 커밋에 없으면(직전 세션 미발행) 꺼내지 않고 `--notes` 없는 줄로 낸다.
+
+```bash
+IC=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["input_commit"])' "$D/inputs.json")
+export PREPUB_DIR=$(mktemp -d /tmp/prepub-jp.XXXXXX)
+if git cat-file -e "$IC:japan/daily/$P.html" 2>/dev/null; then git show "$IC:japan/daily/$P.html" > "$PREPUB_DIR/prev_daily.html"; fi
+python3 scripts/prepub_review.py submit --section jp --date "$S" --html "$D/jpd_$S.html" --out "$PREPUB_DIR" --data-commit "$IC" --notes "$PREPUB_DIR/prev_daily.html"
+python3 scripts/prepub_review.py submit --section jp --date "$S" --html "$D/jpd_$S.html" --out "$PREPUB_DIR" --data-commit "$IC"
+python3 scripts/prepub_review.py wait --dir "$PREPUB_DIR" --minutes 9
+python3 scripts/prepub_review.py split --review "$PREPUB_DIR/review.md" --html "$D/jpd_$S.html" --section jp --date "$S" --out "$PREPUB_DIR"
+```
+
+   submit 은 두 줄 중 하나만(전날 글을 꺼냈으면 첫 줄). exit 10 이면 → 세우기(아래 4). `wait` 는 exit 11 인 동안 되풀이(그 사이 `renew`), exit 0 이면 `split`, exit 10 이면 → 세우기.
+2. 판정 — `$PREPUB_DIR/facts.md` 를 읽고 지적마다 근거를 직접 열어 가른다(PREPUB_REVIEW §2 의 표, 일본의 갈래는 §8). 근거는 `$D/root/` 의 사본, 직전 세션 파일은 `git show "$IC":japan/data/daily/<P>.json`(당일 대비는 당일 후보 먼저). **고칠 것이 있으면** 아래 순서로 한다. 작성자(`japan-daily-writer`, `model: "opus"`)는 그 지적과 근거 값만 받아 그 문단만 고친다(뉴스 요약에서 온 오류는 그 기사의 자리표시 줄을 뺀다 — §8). **작성자 예산은 STEP 2 의 4회와 따로 2번**(수정 1 + 게이트 되돌림 1). 견해 절을 빼기로 했으면 조립 뒤 `tg_news.py strip` 을 조립된 판에 한다(조립이 body 에서 다시 만들어 앞의 strip 을 되살린다). 래퍼 뒤 STEP 3 의 「문단 / 요약」 짝을 다시 읽고, 견해 절을 뺐으면 최종 판에 그 절이 없는지 확인한다. 지적을 다 가른 뒤(고칠 것이 없어도) 그 판으로 `facts-done`.
+
+```bash
+python3 scripts/jp_daily_gates.py --invalidate "prepub review" --run-dir "$D" --session "$S"
+python3 scripts/build_japan_daily.py assemble --session "$S" --root "$D/root" --body "$D/jpd_$S.body.html" --meta "$D/jpd_$S.meta.json" --out "$D/jpd_$S.html"
+python3 scripts/tg_news.py strip --html "$D/jpd_$S.html"
+python3 scripts/jp_daily_gates.py --run-dir "$D" --session "$S"
+python3 scripts/prepub_review.py facts-done --dir "$PREPUB_DIR" --html "$D/jpd_$S.html" --applied "$APPLIED" --rejected "$REJECTED"
+```
+
+   (`--invalidate` → 작성자 → 조립 → 견해 절을 뺄 때만 `strip` → 래퍼 → 견해 절 없음 확인 → `facts-done`. 고칠 것이 없으면 `facts-done` 만.) 작성자가 실패하거나 래퍼가 예산 안에 통과하지 못하거나, 코드가 쓴 문장·표·고정 문구 쪽이 틀렸으면(고칠 길이 없다) → 세우기 `--state recovery_needed`. `facts-done` 이 exit 10 이면 → 세우기. `$D/gates.json` 을 쓴 뒤에는 `$D/jpd_$S.html` 을 건드리지 않는 규칙(STEP 3)은 그대로다 — `facts-done`·`record` 는 읽기만 한다.
+3. 기록 — 실행 폴더에 쓴다(레포가 아니다). exit 10 이면 → 세우기. 그다음 STEP 4.
+
+```bash
+python3 scripts/prepub_review.py record --dir "$PREPUB_DIR" --section jp --date "$S" --html "$D/jpd_$S.html" --to "$D/prepub_record.json"
+```
+
+4. 세우기(PREPUB_REVIEW §5, 섹션 `jp`) — 검토가 돌지 않은 실패는 `--state` 없이(상태 파일의 부호), 판정 뒤 막힘은 `--state recovery_needed`. 마지막 줄의 `lock=` 대로 `bash scripts/ci/run_lock.sh release "$KEY"` 또는 `bash scripts/ci/run_lock.sh hold "$KEY" <부호>`. PushNotification `[일본 글 막힘] <S> · <기록의 reason> · 다음: …`. 그리고 **끝낸다** — STEP 4 를 하지 않는다.
+
+```bash
+python3 scripts/prepub_review.py hold --dir "$PREPUB_DIR" --section jp --date "$S" --html "$D/jpd_$S.html" --push
+python3 scripts/prepub_review.py hold --dir "$PREPUB_DIR" --section jp --date "$S" --state recovery_needed --html "$D/jpd_$S.html" --push
+```
 
 ## STEP 4 — 발행
 
 **발행기는 완료된 검증에만 묶이고, 커밋에는 발행기가 적은 경로만 들어간다(2026-11-19).** 이 STEP 에서 어느 줄이든 실패해 push 없이 끝나면 「중단 경로」다: `python3 scripts/ci/jpd_clean_start.py --key "$KEY" --session "$S"`(잠금을 쥔 채 발행 산출물만 `origin/main` 으로 되돌린다) → 잠금 release → 출력을 PushNotification. 최종 회차(STEP 1-5 의 조건)면 「<S> 일본 일간 미발행」 경보로 보낸다. 가드가 exit 3 이면 되돌리지 못한 것이니 그 출력도 함께 붙인다.
 
-1. `python3 scripts/publish_japan_daily.py --run-dir $D --run-id $RUN_ID` — **제목·요약 인자는 없다.** 쓰기 전에 `$D/gates.json` 이 이 `run_id` 의 통과 기록인지, `$D` 의 조립본과 `$D/root` 의 후보·뉴스·견해 사본 해시가 기록과 같은지, 조립본의 `<title>`·description 이 기록과 같은지 본다. 통과하면 그 바이트를 옮긴다: 글 `japan/daily/<S>.html`, 발행 스냅샷 `japan/data/daily/<S>.json`(후보 사본 + `published`), 발행 기록 `japan/data/daily/runs/<S>.json`, (`telegram_sha256` 이 있을 때만) 견해 고정 파일 `japan/data/telegram/published/<S>.json`, 이력, `japan/daily.json`(검증된 제목·요약), sitemap. 실제로 바뀐 경로는 `$D/manifest.txt`, 옮긴 것의 해시는 `$D/publish.json`.
+1. `python3 scripts/publish_japan_daily.py --run-dir $D --run-id $RUN_ID` — **제목·요약 인자는 없다.** 쓰기 전에 `$D/gates.json` 이 이 `run_id` 의 통과 기록인지, `$D` 의 조립본과 `$D/root` 의 후보·뉴스·견해 사본 해시가 기록과 같은지, 조립본의 `<title>`·description 이 기록과 같은지, **발행 전 검토 기록 `$D/prepub_record.json`(STEP 3.5-3)이 이 판(`final_sha256` = `gates.json` 의 `html_sha256`, `section: jp`·`date: S`·`state: reviewed`·`facts_done`)의 것인지** 본다. 통과하면 그 바이트를 옮긴다: 글 `japan/daily/<S>.html`, 발행 스냅샷 `japan/data/daily/<S>.json`(후보 사본 + `published`), 발행 기록 `japan/data/daily/runs/<S>.json`, (`telegram_sha256` 이 있을 때만) 견해 고정 파일 `japan/data/telegram/published/<S>.json`, 발행 전 검토 기록 `reviews/prepublish/jp/<S>.json`, 이력, `japan/daily.json`(검증된 제목·요약), sitemap. 실제로 바뀐 경로는 `$D/manifest.txt`, 옮긴 것의 해시는 `$D/publish.json`.
    - exit 2 = 이미 발행된 세션이거나 후보가 발행할 수 없는 상태(2판 아님·`complete` 거짓) — 아무것도 쓰지 않았다. 잠금을 풀고 끝낸다.
-   - **exit 4 = 검증 기록이 없거나 어긋났다** — 아무것도 쓰지 않았다. 잠금을 풀고 출력을 PushNotification 으로 보낸다. 다시 게이트를 돌려 같은 실행에서 이어 붙이지 않는다(재시도 회차가 새 `run_id` 로 처음부터).
+   - **exit 4 = 검증 기록(또는 발행 전 검토 기록)이 없거나 어긋났다** — 아무것도 쓰지 않았다. 잠금을 풀고 출력을 PushNotification 으로 보낸다. 다시 게이트를 돌려 같은 실행에서 이어 붙이지 않는다(재시도 회차가 새 `run_id` 로 처음부터).
 2. 커밋 직전 가드: `git fetch -q origin main` — **실패하면 중단 경로** — 성공하면 `git cat-file -e origin/main:japan/daily/$S.html` 이 있으면(다른 런이 발행) 중단 경로. 없을 때만 진행.
 3. **아래 다섯 줄을 순서대로, 한 줄씩. 어느 줄이든 exit 0 이 아니면 다음 줄로 가지 않고 중단 경로.**
    - `git add -- $(cat $D/manifest.txt)` — **명시 경로만 스테이징한다. 디렉터리 단위 `git add` 는 쓰지 않는다.** 수집기 파일(`candidate/`·뉴스·`japan/data/telegram/<S>.json`)은 올리지 않는다 — 워크플로 몫이다.
    - `python3 scripts/publish_japan_daily.py check-staged --run-dir $D` — `git diff --cached --name-only` 가 manifest 와 **정확히 같아야** 0. 더 올라갔거나 빠졌으면 exit 4.
    - `git commit -m "Add JP daily [$S]"`
-   - `python3 scripts/publish_japan_daily.py verify-head --run-dir $D` — **push 전 확인이다.** `HEAD` 커밋에서 꺼낸 글·발행 스냅샷·발행 기록·견해 고정 파일(검증이 채택하지 않은 날은 「없음」이어야 한다)·이 세션 뉴스 파일(검증 때 없었으면 「없음」)·`japan/daily.json` 의 이 세션 항목·이력 행·sitemap 을 검증 기록과 견주고, `HEAD` 가 `origin/main` 위의 커밋 하나이며 그 변경 경로가 manifest 와 같은지 본다. 하나라도 다르면 exit 4 — push 하지 않는다. 이미 push 한 커밋은 amend 하지 않는다.
+   - `python3 scripts/publish_japan_daily.py verify-head --run-dir $D` — **push 전 확인이다.** `HEAD` 커밋에서 꺼낸 글·발행 스냅샷·발행 기록·견해 고정 파일(검증이 채택하지 않은 날은 「없음」이어야 한다)·발행 전 검토 기록·이 세션 뉴스 파일(검증 때 없었으면 「없음」)·`japan/daily.json` 의 이 세션 항목·이력 행·sitemap 을 검증 기록과 견주고, `HEAD` 가 `origin/main` 위의 커밋 하나이며 그 변경 경로가 manifest 와 같은지 본다. 하나라도 다르면 exit 4 — push 하지 않는다. 이미 push 한 커밋은 amend 하지 않는다.
    - `git push`
 4. push 가 거절되면 `git pull --rebase`. **rebase 가 끝나면 충돌이 있었든 없었든** 2 의 `fetch`·`cat-file` 가드와 `verify-head` 만 다시 돌리고(커밋을 새로 만들지 않는다) push 한다. `japan/daily.json`·`sitemap.xml` 에서 충돌하면 **원격 판을 받고(`git checkout --ours <파일>` — rebase 중에는 `--ours` 가 upstream, `--theirs` 는 재적용 중인 로컬 커밋이다)** `python3 scripts/update_archives.py --kind jp-daily --key $S` 로 이 세션 항목만 다시 넣는다 — **제목·요약 인자는 받지 않는다**, 발행 기록 `japan/data/daily/runs/<S>.json` 의 검증된 값을 읽는다(sitemap 충돌도 같은 명령이 이 세션 URL 을 병합한다). 이 명령은 두 파일을 다 다시 쓰므로 `git add -- japan/daily.json sitemap.xml`(이 두 경로만, 폴더째가 아니다) → `GIT_EDITOR=true git rebase --continue` → 위의 가드·`verify-head` → push. 글 파일 자체가 충돌하거나 다른 파일에서 충돌하면 `git rebase --abort` 하고 중단 경로. rebase 로 이 세션 뉴스 파일이 새로 들어오거나 바뀌었으면 `verify-head` 가 거부한다 — 중단 경로(재시도 회차가 새 `run_id` 로 다시 쓴다).
-5. 잠금 release, PushNotification 으로 `https://fdo2a.github.io/japan/daily/<S>.html`.
+5. 잠금 release, PushNotification 으로 `https://fdo2a.github.io/japan/daily/<S>.html` 과 `발행 전 검토 — …` 한 줄(PREPUB_REVIEW §8).
 
 ## 규칙
 

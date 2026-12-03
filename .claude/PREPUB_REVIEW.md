@@ -238,3 +238,35 @@ KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`k
   하나만 밀린다(일간 기록은 건드리지 않는다). 잠금도 §5-3 그대로. PushNotification 은 `[KR 뉴스 막힘] [DATE] · <reason> · 다음: …`,
   그리고 STEP 3.5 의 나머지만 하지 않고 STEP 4 로 간다(알림에 내지 않은 사유로 적는다). 사람이 지우는 기록은 `reviews/prepublish/kr-news/<D>.json`.
 - **보고**: `발행 전 검토(뉴스) — <reviewed|fallback 이유> · 정확성 지적 n(반영 n·기각 n) · 요약 정정 n`.
+
+## 8. 일본 일간 마감브리프 (JAPAN_DAILY_ORCHESTRATOR STEP 3.5, 2026-12-03)
+
+위 1-5 를 섹션 `jp` 로 그대로 하되 아래만 다르다. 명령 전체는 JAPAN_DAILY_ORCHESTRATOR STEP 3.5 에 있다. 잠금 키 `$KEY`(`jpd-<S>`),
+글 `$D/jpd_$S.html`(`D` = 실행 폴더). 설계: `../plans/attachments/2026-11-17-prepub-all/jp_prepub_design_v1.md` v1.5(로컬).
+
+- **자리**: STEP 3(래퍼·견해 문단 대조·strip) 뒤, STEP 4-1(발행기) 앞. `export PREPUB_DIR=$(mktemp -d /tmp/prepub-jp.XXXXXX)`.
+  근거 커밋 = `$D/inputs.json` 의 `input_commit`(`IC`, `--data-commit "$IC"` 필수 — 없으면 exit 10 → §5). 전날 글
+  `japan/daily/<P>.html` 이 `IC` 에 있으면 꺼내 `--notes` 로 붙인다(없는 날은 `--notes` 없이). 프롬프트는 그 커밋에 실제로 있는
+  직전 세션 파일만 가리킨다(`daily/<P>.json` → 없으면 `daily/candidate/<P>.json`). 기사 본문은 근거 폴더에 없다.
+- **판정 표시를 달지 않는다** — 기다리는 동안과 고치는 동안 9분마다 표시 없는 `renew "$KEY"` 만. 죽으면 재시도가 새 `run_id` 로
+  처음부터 다시 쓰고 다시 검토한다.
+- **판정**(2): 근거는 `$D/root/` 의 사본, 직전 세션 파일은 `git show "$IC":japan/data/daily/<P>.json`. 당일 대비는 당일 후보
+  `candidate/<S>.json` 의 변화 칸이 정본이고, 직전 파일은 출처·관측일이 맞는 과거 값에만 쓴다.
+
+| 지적이 가리키는 곳 | 받아들였을 때 |
+|---|---|
+| 작성자 산문 — 제목·리드·절 산문·뉴스 한국어 제목과 잇는 말·움직인 종목의 원인·일본은행 절 | 작성자가 그 문단만 고친다 |
+| 뉴스 요약 문단(조립이 `summary_ko` 로 채운다) | 작성자가 그 기사의 자리표시 줄을 뺀다(절의 마지막 블록이면 다른 후보로 바꾼다 — 바꿀 후보가 없으면 `recovery_needed`). 뉴스 파일은 고치지 않는다 — 보고에 guid·틀린 글자·맞는 글자를 적는다 |
+| 「증권사 견해·시장 의견」 | `tg_news.py strip` 으로 절 전체(조립 뒤, 조립된 판에) |
+| 코드가 쓴 문장·표·고정 문구 | 작성자 문장이 틀렸으면 그 문장을 고친다. 코드 쪽이 틀렸으면 고칠 길이 없다 → `recovery_needed`(코드를 고친 push 가 푼다) |
+
+  고친 뒤 `--invalidate` → 작성자 → 조립 → (견해 절을 뺄 때만) strip → 래퍼 전부 → 견해 문단 짝 다시 읽기 → `facts-done`.
+  **작성자 예산은 STEP 2 의 4회와 따로 2번**(수정 1 + 게이트 되돌림 1, `model: "opus"`). 넘거나 작성자가 실패하면 `recovery_needed`.
+- **문체(3)는 고치지 않는다** — 번역투·용어 후보는 기록만(4 의 `record` 가 수와 분류를 싣는다). 일본에는 STYLE_CLOSE 가 없다.
+- **기록**: `record … --to "$D/prepub_record.json"` — 레포가 아니라 실행 폴더에 쓴다. exit 10 → §5. STEP 4-1 의 발행기가 그 파일을
+  여덟째 산출물 `reviews/prepublish/jp/<S>.json` 으로 싣는다 — `state=reviewed`·`facts_done`·`final_sha256 == gates.json 의 html_sha256`
+  이 아니면 exit 4 로 아무것도 쓰지 않는다(그때는 STEP 4 의 중단 경로).
+- **세우기**: §5 그대로 `--section jp`, 잠금은 `$KEY`. PushNotification 은 `[일본 글 막힘] <S> · <reason> · 다음: …`. 세우면
+  STEP 4 를 하지 않는다. 세운 세션은 STEP 0 의 `HOLD`(또는 `acquire` exit 6)에서 끝나고, 고친 코드 push 가 풀거나 사람이
+  `unhold` 한다 — 세션이 06:00 JST 에 넘어가면 그날 글은 없다. 사람이 풀 때 지우는 기록은 `reviews/prepublish/jp/<S>.json`.
+- **보고**: `발행 전 검토 — <reviewed|fallback 이유> · 정확성 지적 n(반영 n·기각 n) · 문체 후보 n(기록만) · 요약 오류 n(guid)`.
