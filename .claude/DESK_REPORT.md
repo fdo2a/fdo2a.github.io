@@ -119,7 +119,11 @@ an editor answer these questions; they need not appear as a fixed list in the re
 5. How might the view be expressed, and why use that instrument? Compare directional,
    relative-value or hedging expressions only when they help and evidence allows.
    Consider basis risk, liquidity, spread/slippage, carry, roll and financing as
-   relevant. Unavailable inputs limit the idea; they are not zero costs. Do not
+   relevant. Unavailable inputs limit the idea; they are not zero costs. Disclose a
+   missing input beside the idea it limits; on a day with no named instrument there
+   is nothing to disclose, so do not add a standing cost sentence. In Korean prose
+   name the instrument itself (2년물, 기술주 비중) — "expression" is our checklist
+   word, not the reader's. Do not
    invent fair values, hedge ratios, payoff numbers, probabilities or target prices.
 6. What changes the decision now? State whether this is worth investigating,
    conditional on a named observation, already sufficiently reflected in price,
