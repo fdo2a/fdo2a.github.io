@@ -90,7 +90,7 @@ python3 scripts/prepub_review.py split --review "$PREPUB_DIR/review.md" --html "
 ```
 
    submit 은 두 줄 중 하나만(전날 글을 꺼냈으면 첫 줄). exit 10 이면 → 세우기(아래 4). `wait` 는 exit 11 인 동안 되풀이(그 사이 `renew`), exit 0 이면 `split`, exit 10 이면 → 세우기.
-2. 판정 — `$PREPUB_DIR/facts.md` 를 읽고 지적마다 근거를 직접 열어 가른다(PREPUB_REVIEW §2 의 표, 일본의 갈래는 §8). 근거는 `$D/root/` 의 사본, 직전 세션 파일은 `git show "$IC":japan/data/daily/<P>.json`(당일 대비는 당일 후보 먼저). **고칠 것이 있으면** 아래 순서로 한다. 작성자(`japan-daily-writer`, `model: "opus"`)는 그 지적과 근거 값만 받아 그 문단만 고친다(뉴스 요약에서 온 오류는 그 기사의 자리표시 줄을 뺀다 — §8). **작성자 예산은 STEP 2 의 4회와 따로 2번**(수정 1 + 게이트 되돌림 1). 견해 절을 빼기로 했으면 조립 뒤 `tg_news.py strip` 을 조립된 판에 한다(조립이 body 에서 다시 만들어 앞의 strip 을 되살린다). 래퍼 뒤 STEP 3 의 「문단 / 요약」 짝을 다시 읽고, 견해 절을 뺐으면 최종 판에 그 절이 없는지 확인한다. 지적을 다 가른 뒤(고칠 것이 없어도) 그 판으로 `facts-done`.
+2. 판정 — `$PREPUB_DIR/facts.md` 를 읽고 지적마다 근거를 직접 열어 가른다(PREPUB_REVIEW §2 의 표, 일본의 갈래는 §8). 근거는 `$D/root/` 의 사본, 직전 세션 파일은 같은 커밋에서 발행 스냅샷 → 후보 순으로 연다 — `git show "$IC":japan/data/daily/<P>.json`, 없으면(직전 세션 미발행) `git show "$IC":japan/data/daily/candidate/<P>.json`, 둘 다 없으면 직전 파일 없이 당일 후보만(검토기 프롬프트와 같은 순서). 당일 대비는 당일 후보 먼저. **고칠 것이 있으면** 아래 순서로 한다. 작성자(`japan-daily-writer`, `model: "opus"`)는 그 지적과 근거 값만 받아 그 문단만 고친다(뉴스 요약에서 온 오류는 그 기사의 자리표시 줄을 뺀다 — §8). **작성자 예산은 STEP 2 의 4회와 따로 2번**(수정 1 + 게이트 되돌림 1). 견해 절을 빼기로 했으면 조립 뒤 `tg_news.py strip` 을 조립된 판에 한다(조립이 body 에서 다시 만들어 앞의 strip 을 되살린다). 래퍼 뒤 STEP 3 의 「문단 / 요약」 짝을 다시 읽고, 견해 절을 뺐으면 최종 판에 그 절이 없는지 확인한다. 지적을 다 가른 뒤(고칠 것이 없어도) 그 판으로 `facts-done`.
 
 ```bash
 python3 scripts/jp_daily_gates.py --invalidate "prepub review" --run-dir "$D" --session "$S"
