@@ -141,7 +141,20 @@ python3 scripts/check_style.py $(pwd)/weekly_<KEY>.html
 
 ## STEP 5 — KR 주간 정리
 
-STEP 4와 같되 `market=kr`, 입력 `recap_kr.json`·`kr/data/weekly/<KEY>.json`, 산출 `kr_weekly_<KEY>.html` → `kr/weekly/<KEY>.html`. 게이트도 같은 인자로 돈다.
+STEP 4와 같되 `market=kr`, 입력 `recap_kr.json`·`kr/data/weekly/<KEY>.json`, 산출 `kr_weekly_<KEY>.html` → `kr/weekly/<KEY>.html`. 게이트도 같은 인자로 돈다. **STEP 4 의 「숫자 칸」 문단(us-weekly)은 KR 에 쓰지 않는다** — KR 은 아래 명령이다.
+
+**숫자 칸(2026-12-03 「숫자는 코드가 채운다」 KR 주간 — 스위치 `numsrc.KR_WEEKLY_FILL_EFFECTIVE` 꺼짐).** writer 산출 직후, 발행 게이트 전에:
+
+```bash
+[ -e kr_weekly_<KEY>.first.html ] || cp kr_weekly_<KEY>.html kr_weekly_<KEY>.first.html   # 첫 판 — 고쳐 써도 처음 판
+python3 scripts/fill_numbers.py --market kr-weekly --key <KEY> --html kr_weekly_<KEY>.html --report kr_weekly_<KEY>.fill_report.json
+python3 scripts/check_number_sources.py --market kr-weekly --key <KEY> --html kr_weekly_<KEY>.html \
+  --first kr_weekly_<KEY>.first.html --removed kr_weekly_<KEY>.removed.json
+```
+
+**꺼진 동안 이 둘은 막지 않는다** — STEP 4 의 같은 문단과 같다(채우기는 글을 바꾸지 않고 0, 숫자 출처 검사는 집계·「켜면 막을 것」·「경고:」 줄만 — exit 와 무관하게 출력을 최종 보고에 옮기고 다음 게이트로 간다). 칸은 본문에만 단다. `--removed` 는 꼭 작업 공간 경로로 준다(기본값이 `kr/data/removed.json` 이다).
+
+**발행 게이트 `check_period.py --market kr` 는 스위치와 무관하게 집계 주간 등락을 지수 원장으로 검산한다**(2026-12-03, W42 발행본 사고). 「집계 주간 등락이 원장과 다르다」가 나오면 writer 에게 돌려주지 않는다 — `python3 scripts/kr/period.py --refinalize <KEY>` 로 집계를 다시 만들고(수집 없음, 그 주 `_sessions` + 지금 원장), **다시 만든 `kr/data/weekly/<KEY>.json` 을 발행 커밋에 넣는다**. 바뀐 지수 값이 본문·성과표·제목에 있으면 writer 에게 새 값으로 고치게 한 뒤 게이트를 처음부터 다시 돈다. 「원장을 읽지 못해」가 나오면 발행하지 않고 알린다.
 
 ## STEP 6 — 목록·sitemap·커밋
 

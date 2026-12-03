@@ -242,6 +242,9 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
     if market == 'us-weekly':
         from us import weekly_facts as WF
         book = WF.Book(datadir, key)
+    elif market == 'kr-weekly':
+        from kr import weekly_facts as KW
+        book = KW.Book(datadir, key)
     elif market == 'kr':
         from kr import facts as KF
         book = KF.Book(datadir, date, ledger if ledger is not None else KF.load_ledger(repo), _cycle(html))
@@ -307,8 +310,8 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
         slots.append(slot)
     out.append(html[pos:])
     new = ''.join(out)
-    # US 주간은 칸을 본문에만 단다 — 제목·설명은 period_gate 몫(설계 v5 배선). 머리를 건드리지 않는다
-    new, head = (new, []) if market == 'us-weekly' else _fill_head(new, meta, book, terms, date)
+    # US·KR 주간은 칸을 본문에만 단다 — 제목·설명은 period_gate 몫(설계 v5 배선). 머리를 건드리지 않는다
+    new, head = (new, []) if market in ('us-weekly', 'kr-weekly') else _fill_head(new, meta, book, terms, date)
     hz, hmode = Z.zone_of(zones, '')
     for h in head:
         h.update(zone=hz, mode=hmode)
@@ -321,7 +324,7 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
                       'changed': sum(1 for x in slots if not x.get('problem') and x.get('filled') != x.get('written')),
                       'stale_stamped': sum(1 for x in slots if x.get('asof')), 'problems': len(problems),
                       'blocking': sum(1 for x in problems if x.get('blocking')),
-                      **({'note_stamped': sum(1 for x in slots if x.get('note'))} if market == 'kr' else {})},
+                      **({'note_stamped': sum(1 for x in slots if x.get('note'))} if market in ('kr', 'kr-weekly') else {})},
            'problems': problems, 'slots': slots}
     return new, rep
 

@@ -74,6 +74,8 @@ class Inputs:
         self.telegram = AN.lists_for(_try(AN.numbers_path(datadir, 'telegram', date)), tsum)
         if ledger is not None:
             self.ledger = ledger
+        elif market == 'kr-weekly':
+            self.ledger = []              # 주간 글은 cycle 칸(연구 원장 발췌)을 쓰지 않는다
         elif market == 'kr':
             from kr import facts as KF
             self.ledger = KF.load_ledger(repo)
@@ -107,6 +109,18 @@ class Inputs:
             if wb.date != date:
                 raise S.InputError(f'집계 end_date {wb.date} 가 글 날짜 {date} 와 다르다')
             self.agg, self.insight = wb.agg(), wb.insight()
+        elif market == 'kr-weekly':
+            # KR 주간 정리(2026-12-03) — 날짜는 집계 end_date, 자료는 레포 kr/data 의 집계·세션 원장·지수 원장·kr_flows.json
+            # (`kr/weekly_facts.py`). 없거나 다른 주면 판정하지 않는다
+            from kr import weekly_facts as KW
+            if not key:
+                raise S.InputError('kr-weekly 는 --key 가 있어야 한다')
+            kb = KW.Book(datadir, key)
+            if kb.agg() is None or kb.agg().get('key') != key:
+                raise S.InputError(f'KR 주간 집계 weekly/{key}.json 이 없거나 다른 주다')
+            if kb.date != date:
+                raise S.InputError(f'집계 end_date {kb.date} 가 글 날짜 {date} 와 다르다')
+            self.agg, self.insight = kb.agg(), None
         elif market == 'kr':
             # 표 네 개 대조(`kr.number_audit`)와 같은 입력 — check_numbers --market kr 이 읽는 그 판
             from kr import number_audit as K
@@ -128,7 +142,7 @@ class Inputs:
 
     def cycle_of(self, html):
         """(cycle id | None, 못 쓰는 이유). 일간은 글 속성, 뉴스 글은 같은 날 커밋된 일간의 그 속성."""
-        if self.market == 'us-weekly':
+        if self.market in ('us-weekly', 'kr-weekly'):
             return None, '주간 글은 cycle 칸을 쓰지 않는다'
         if self.market in ('us', 'kr'):
             m = re.search(r'data-research-cycle="([^"]+)"', html)
@@ -190,6 +204,9 @@ class Classifier:
         elif inp.market == 'us-weekly':
             from us import weekly_facts as WF
             self.book = WF.Book(inp.datadir, inp.key, agg=inp.agg, insight=inp.insight)
+        elif inp.market == 'kr-weekly':
+            from kr import weekly_facts as KW
+            self.book = KW.Book(inp.datadir, inp.key, agg=inp.agg)
         else:
             self.book = F.Book(inp.datadir, inp.date, inp.ledger, None)
         self.detail = {k: 0 for k in ('dv', 'lvl', 'abs_refs', 'stale_refs', 'invalid_refs', 'article_common',
@@ -208,7 +225,7 @@ class Classifier:
         self._titles, self._rows = {}, {}
         self.generated = set()           # US 주간 — 조립기 표·캡션 노드(글자가 그대로면 코드 표)
         self.per_block, self.doc = [], None
-        if self.blocking or inp.market == 'us-weekly':
+        if self.blocking or inp.market in ('us-weekly', 'kr-weekly'):
             from us import zones as Z
             try:
                 self.zones = Z.load(market=inp.market)
@@ -730,6 +747,9 @@ def result(inp, html, first_html=None, removed=(), correction=False):
             # US 주간은 /weekly/<KEY>.html (KR 주간 /kr/weekly/ 는 아니다)
             href = _canonical_href(first_html) or ''
             other = not re.search(r'/weekly/' + re.escape(inp.key or '') + r'\.html$', href) or '/kr/weekly/' in href
+        elif inp.market == 'kr-weekly':
+            href = _canonical_href(first_html) or ''
+            other = not re.search(r'/kr/weekly/' + re.escape(inp.key or '') + r'\.html$', href)
         else:
             other = (path_kind, d) != (want, inp.date) or kr_path != (inp.market == 'kr')
         if other:
@@ -751,6 +771,11 @@ def result(inp, html, first_html=None, removed=(), correction=False):
         from us import weekly_rules as WR
         weekly = WR.check(c, inp.agg)
         extra['weekly'] = {'would_block': weekly['block'], 'warnings': weekly['warn']}
+    elif inp.market == 'kr-weekly':
+        # K(칸 없는 수급 연속)와 알림 — 스위치 전에는 세기만 한다. A 는 아래 violations 의 칸 대조(2026-12-03)
+        from kr import weekly_rules as KR
+        weekly = KR.check(c, c.book)
+        extra['weekly'] = {'would_block': weekly['block'], 'warnings': weekly['warn'], 'k': weekly['k']}
     if c.blocking:
         viols, removal = violations(items, c, None if correction else first_items, () if correction else removed)
         if weekly is not None:

@@ -33,8 +33,12 @@ NEWS_FILL_EFFECTIVE = '2099-12-31'
 # US 주간 인사이트의 같은 스위치(2026-12-01 「숫자는 코드가 채운다」 US 주간 — 날짜는 집계 end_date). 끈 채 올린다.
 # 켜는 커밋에 함께: 이 날짜, 작성자 지시문(period-report-writer 의 칸 쓰는 법), WEEKLY_ORCHESTRATOR STEP 4 의 「막지 않는다」 풀기.
 WEEKLY_FILL_EFFECTIVE = '2099-12-31'
+# KR 주간 정리의 같은 스위치(2026-12-03 「숫자는 코드가 채운다」 KR 주간 — 날짜는 집계 end_date). 끈 채 올린다.
+# 켜는 커밋에 함께: 이 날짜, 작성자 지시문(period-report-writer KR 절의 칸 쓰는 법), WEEKLY_ORCHESTRATOR STEP 5 의 「막지 않는다」 풀기.
+# 집계↔지수 원장 주간 등락 검산(check_period --market kr)은 이 스위치와 무관하게 지금부터 막는다.
+KR_WEEKLY_FILL_EFFECTIVE = '2099-12-31'
 FILL_SWITCH = {'us': 'FILL_EFFECTIVE', 'kr': 'KR_FILL_EFFECTIVE', 'us-news': 'NEWS_FILL_EFFECTIVE',
-               'us-weekly': 'WEEKLY_FILL_EFFECTIVE'}
+               'us-weekly': 'WEEKLY_FILL_EFFECTIVE', 'kr-weekly': 'KR_WEEKLY_FILL_EFFECTIVE'}
 
 
 def fill_effective(market):

@@ -226,3 +226,62 @@ def finalize(agg, index_closes):
                         if sess[d].get('leading_undecided') else {})}
                     for d in dates]
     return out
+
+
+def refinalize(path, ledger_path):
+    """이미 쌓인 주간 파일을 지금 지수 원장으로 다시 마무리한다(수집 없음, 2026-12-03). 그 주 `_sessions` 와
+    `history/kr_market.jsonl` 로 `finalize` 만 다시 돌리고 `_` 로 시작하는 열쇠(`_sessions`·`_provenance`)는 그대로 둔다 —
+    수집기(`collect_kr_data.py` 기간 집계 단계)·판 관리(`versions_kr.merge_week`)가 쓰는 모양과 같다. → 새 사전.
+    W42 발행본: 집계를 만들 때 원장 10/08 행이 덮여 있었고 원장을 고친 뒤 집계를 다시 만들지 않았다(-11.22% vs -14.46%).
+    판 관리가 보류한 주(`missing` 의 「held:」)는 다시 만들지 않는다 — 보류는 사람이 `versions.py promote` 로 푼다."""
+    import json
+    from kr.history import index_series
+    from us.history import read_jsonl
+    with open(path, encoding='utf-8') as fh:
+        old = json.load(fh)
+    if any(isinstance(m, str) and m.startswith('held:') for m in old.get('missing') or []):
+        raise ValueError('판 관리가 보류한 주간이다 — refinalize 가 아니라 versions.py promote 절차로 푼다')
+    sessions = old.get('_sessions') or {}
+    if not sessions:
+        raise ValueError('_sessions 가 비었다 — 다시 마무리할 세션 원장이 없다')
+    rows = read_jsonl(ledger_path)
+    if not rows:
+        raise ValueError(f'지수 원장 {ledger_path} 를 읽지 못했다')
+    final = finalize({'span': old.get('span') or 'weekly', 'key': old.get('key'), 'sessions': sessions},
+                     index_series(rows))
+    for k, v in old.items():
+        if k.startswith('_'):
+            final[k] = v
+    return final
+
+
+def _main(argv=None):
+    import argparse
+    import json
+    import os
+    ap = argparse.ArgumentParser(description='KR 주간 집계를 지금 지수 원장으로 다시 마무리한다(수집 없음)')
+    ap.add_argument('--refinalize', metavar='KEY', required=True, help='기간 키(2026-W42)')
+    ap.add_argument('--datadir', default='kr/data')
+    a = ap.parse_args(argv)
+    path = os.path.join(a.datadir, 'weekly', f'{a.refinalize}.json')
+    ledger = os.path.join(a.datadir, 'history', 'kr_market.jsonl')
+    try:
+        final = refinalize(path, ledger)
+    except (OSError, ValueError) as e:
+        print(f'FATAL: {e}')
+        return 2
+    with open(path, encoding='utf-8') as fh:
+        tail = '\n' if fh.read().endswith('\n') else ''       # 수집기는 줄바꿈 없이, 판 관리는 줄바꿈으로 쓴다 — 그대로
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps(final, ensure_ascii=False, indent=2) + tail)
+    idx = final.get('indices') or {}
+    print(f"kr weekly {a.refinalize}: {final['sessions']} sessions, complete {final['complete']}, "
+          + ', '.join(f"{n} {v['pct']:+.4f}%" for n, v in sorted(idx.items())))
+    return 0
+
+
+if __name__ == '__main__':
+    import os
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    sys.exit(_main())

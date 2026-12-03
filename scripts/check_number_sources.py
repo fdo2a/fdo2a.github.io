@@ -11,6 +11,8 @@
           [--removed <W>/removed.json] [--json]
   python3 scripts/check_number_sources.py --market us-weekly --key <KEY> --html weekly_<KEY>.html [--repo .] \
           [--first weekly_<KEY>.first.html] [--removed weekly_<KEY>.removed.json] [--json]
+  python3 scripts/check_number_sources.py --market kr-weekly --key <KEY> --html kr_weekly_<KEY>.html [--repo .] \
+          [--first kr_weekly_<KEY>.first.html] --removed kr_weekly_<KEY>.removed.json [--json]
 
 처음 2주는 **아무것도 막지 않는다**(config/prepub_gates.json `required: false`). 확인 불가 숫자는 실패가 아니라 기록에
 싣는 집계다 — 그래서 위반 줄을 내지 않고 `sources` 로만 낸다. 「확인 불가 0」은 「오류 0」이 아니다.
@@ -31,6 +33,10 @@ Exit 0 = 분류 끝(칸 합 == 총수) / 2 = 입력을 읽지 못함·칸 합이
 (`wa:` 집계·`wi:` 진단·`wl:` 원장), 조립기 표·캡션은 코드 표. 서술 구역은 모두 warn 이고 막는 것은 사고 난 꼴(바스켓 값을
 일부 종목에·칸 없는 연속 거래일·칸 없는 날짜 하루 등락, `scripts/us/weekly_rules.py`)과 칸 대조다. 스위치
 `numsrc.WEEKLY_FILL_EFFECTIVE` 전에는 그 꼴을 「켜면 막을 것」으로 세기만 하고 막지 않는다. 「경고:」 줄은 막지 않는다.
+**KR 주간 정리(`--market kr-weekly --key <KEY>`, 2026-12-03)**: 날짜는 집계 end_date, 자료는 레포 `kr/data`, 칸은
+`scripts/kr/weekly_facts.py`(`ka:` 집계·`ks:` 세션 원장·`kl:` 지수 원장·`dv:streak`). 막는 것은 칸 대조와 칸 없는 수급 연속
+거래일(`scripts/kr/weekly_rules.py` K — h1·제목·설명은 본문에 같은 값의 연속 칸). 스위치 `numsrc.KR_WEEKLY_FILL_EFFECTIVE` 전에는
+「켜면 막을 것」으로 세기만 한다. `--removed` 기본값이 `kr/data/removed.json` 이라 작업 공간 경로를 준다.
 로직 `scripts/us/number_sources.py`·`scripts/common/numsrc.py`·`scripts/us/facts.py`·`scripts/kr/facts.py`.
 """
 import argparse
@@ -48,9 +54,9 @@ from common import numsrc as S  # noqa: E402
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--market', choices=('us', 'us-news', 'kr', 'us-weekly'), required=True)
+    ap.add_argument('--market', choices=('us', 'us-news', 'kr', 'us-weekly', 'kr-weekly'), required=True)
     ap.add_argument('--date')
-    ap.add_argument('--key', help='US 주간 기간 키(2026-W49) — 날짜는 집계 end_date')
+    ap.add_argument('--key', help='US·KR 주간 기간 키(2026-W49) — 날짜는 집계 end_date')
     ap.add_argument('--html', required=True)
     ap.add_argument('--datadir')
     ap.add_argument('--repo', default='.')
@@ -65,18 +71,21 @@ def main(argv=None):
     ap.add_argument('--fill-effective', help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     eff = a.effective or S.EFFECTIVE
-    if a.market == 'us-weekly':
-        from us import weekly_facts as WF
+    if a.market in ('us-weekly', 'kr-weekly'):
+        if a.market == 'us-weekly':
+            from us import weekly_facts as WF
+        else:
+            from kr import weekly_facts as WF      # KR 주간(2026-12-03) — 자료는 레포 kr/data
         if not a.key or a.date:
-            print('FATAL: us-weekly 는 --key 만 받는다(날짜는 집계 end_date)', file=sys.stderr)
+            print(f'FATAL: {a.market} 는 --key 만 받는다(날짜는 집계 end_date)', file=sys.stderr)
             return 2
-        a.datadir = a.datadir or os.path.join(a.repo, 'data')
+        a.datadir = a.datadir or os.path.join(a.repo, 'data' if a.market == 'us-weekly' else 'kr/data')
         a.date = WF.end_date(a.datadir, a.key)
         if a.date is None:
             print(f'FATAL: 집계 weekly/{a.key}.json 을 읽지 못했다', file=sys.stderr)
             return 2
     elif not a.date or not a.datadir or a.key:
-        print('FATAL: --date·--datadir 가 있어야 한다(--key 는 us-weekly 만)', file=sys.stderr)
+        print('FATAL: --date·--datadir 가 있어야 한다(--key 는 us-weekly·kr-weekly 만)', file=sys.stderr)
         return 2
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', a.date):
         print('FATAL: --date 는 YYYY-MM-DD', file=sys.stderr)

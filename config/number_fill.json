@@ -1,6 +1,6 @@
 {
   "format": "number-fill/2",
-  "_doc": "숫자는 코드가 채운다 — 시장별(us 일간 2026-11-27, kr 마감브리프 2026-11-27, us-news 뉴스·산업 글 2026-11-29 — 스위치 numsrc.NEWS_FILL_EFFECTIVE, us-weekly 주간 인사이트 2026-12-01 — 스위치 numsrc.WEEKLY_FILL_EFFECTIVE, 서술 구역 전부 warn·부록 exempt, 막는 것은 us/weekly_rules.py 의 사고 꼴) 구역(발행본 최상위 섹션, h2 제목 앞부분으로 찾는다)별 block|warn|exempt. block 구역에서는 칸 없이 쓴 숫자(표식 없음·코드 블록(표식 없음)·칸 없음·선언 무효)가 위반이다. 어느 구역이든 칸을 단 숫자의 자료와 다름·표식 오류·칸 무효·기준일 없음·잠정 표지 없음은 위반. 목록에 없는 섹션·헤드라인 카드·제목·메타 설명은 default. 완료 조건: 모든 구역이 block 이거나 exempt(이름·이유) — warn 이 남으면 완료가 아니다. KR 의 업종·섹터·특징주·기술적 분석은 수집 도장(kr_sector.json·kr_industry·kr_stock_moves·kr_technical)이 생긴 날부터 칸이 풀린다. 설계 docs/superpowers/specs/2026-11-20-number-sources.md 「2026-11-27 숫자는 코드가 채운다」·§16 KR 마감브리프",
+  "_doc": "숫자는 코드가 채운다 — 시장별(us 일간 2026-11-27, kr 마감브리프 2026-11-27, us-news 뉴스·산업 글 2026-11-29 — 스위치 numsrc.NEWS_FILL_EFFECTIVE, us-weekly 주간 인사이트 2026-12-01 — 스위치 numsrc.WEEKLY_FILL_EFFECTIVE, 서술 구역 전부 warn·부록 exempt, 막는 것은 us/weekly_rules.py 의 사고 꼴, kr-weekly KR 주간 정리 2026-12-03 — 스위치 numsrc.KR_WEEKLY_FILL_EFFECTIVE, 구역 전부 warn·연구 요약 블록 exempt, 막는 것은 kr/weekly_rules.py 의 K) 구역(발행본 최상위 섹션, h2 제목 앞부분으로 찾는다)별 block|warn|exempt. block 구역에서는 칸 없이 쓴 숫자(표식 없음·코드 블록(표식 없음)·칸 없음·선언 무효)가 위반이다. 어느 구역이든 칸을 단 숫자의 자료와 다름·표식 오류·칸 무효·기준일 없음·잠정 표지 없음은 위반. 목록에 없는 섹션·헤드라인 카드·제목·메타 설명은 default. 완료 조건: 모든 구역이 block 이거나 exempt(이름·이유) — warn 이 남으면 완료가 아니다. KR 의 업종·섹터·특징주·기술적 분석은 수집 도장(kr_sector.json·kr_industry·kr_stock_moves·kr_technical)이 생긴 날부터 칸이 풀린다. 설계 docs/superpowers/specs/2026-11-20-number-sources.md 「2026-11-27 숫자는 코드가 채운다」·§16 KR 마감브리프",
   "markets": {
     "us": {
       "default": "warn",
@@ -65,6 +65,16 @@
       ],
       "exempt": [{"zone": "부록", "why": "조립기 표(주간 성과·일별 기록)뿐이다"},
                  {"zone": "연구 판단 복기", "why": "data-research-summary 블록 — 원장에서 생성, 바이트 대조(제목이 아니라 블록에 묶는다)"}]
+    },
+    "kr-weekly": {
+      "default": "warn",
+      "zones": [
+        {"title": "한 주의 서사", "mode": "warn", "zone": "한 주의 서사"},
+        {"title": "성과", "mode": "warn", "zone": "성과"},
+        {"title": "복기", "mode": "warn", "zone": "복기"},
+        {"title": "다음 주에 볼 것", "mode": "warn", "zone": "다음 주에 볼 것"}
+      ],
+      "exempt": [{"zone": "연구 판단 복기", "why": "data-research-summary 블록 — 원장에서 생성, 바이트 대조(제목이 아니라 블록에 묶는다)"}]
     }
   }
 }

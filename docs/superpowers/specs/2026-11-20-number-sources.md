@@ -261,3 +261,62 @@ W38 헛. W42 「10월 15일 … WTI만」은 날짜 문장이라 뺐다.
 ⑤ 집합 주장은 날짜 문장을 뺐다(측정 근거: W42). **켜기 전 할 일**: 작성자 지시문(`period-report-writer`)에 칸 쓰는 법,
 STEP 4 「막지 않는다」 문단 바꾸기, 발행 뒤 재검사(`review/style_pass._period_gates` 의 근거 폴더)에 원장 `data/history/market.jsonl`
 이 있는지 — 칸 단 글부터 `wl:` 칸이 그 폴더에서 풀려야 한다.
+
+## 20. KR 주간 정리 (2026-12-03, 스위치 꺼짐 — 집계 검산만 지금부터)
+
+설계 v1.1(계획 파일 `../plans/2026-11-27-숫자는-코드가-채운다.md` 「KR 주간 (12/03)」, codex 설계 2회 FAIL 0)의 구현. 근거 사고:
+W44 「외국인 매수 2거래일」(세션 원장 3 — h1·본문·설명, 016b1f14), W42 집계 주간 등락 -11.22%(원장 -14.46%, 3c082ebf),
+W39 업종 세션값 9/23 가정용품 +162.28(64aaea2e), W47 「나눠 받았다」 46%(2de0b94a), W44 「금융만」·W39 「반도체뿐」(집합),
+W37 주간 거래대금이 3일 합계(7a8ffb60).
+
+- **시장·스위치**: `kr-weekly`, `numsrc.KR_WEEKLY_FILL_EFFECTIVE = '2099-12-31'`(`FILL_SWITCH`). 날짜 = 집계 `end_date`(CLI 는
+  `--key` 만, `--datadir` 기본 `<repo>/kr/data`). 끈 판의 `check_number_sources` 는 집계·「켜면 막을 것」·「경고:」만 내고 exit 0,
+  `fill_numbers` 는 글을 바꾸지 않는다. 첫 판은 canonical `/kr/weekly/<KEY>.html` 만.
+- **칸 풀이기** `kr/weekly_facts.py`: `ka:` 집계(`indices.<KOSPI|KOSDAQ>.pct|end`·`flows.<시장>.<주체>`·
+  `flows_sessions_by_market.<시장>`·`sessions`·`industry.<업종>.pct|sessions|rank`), `ks:` 세션 원장(`flows.<시장>.<주체>@D` —
+  `_sessions[D].flows` → 그 주 가장 늦은 세션의 `extra_flows[D]` → D 가 끝 날이면 `kr_flows.json` 그 날 행(시장 `latest_date == D`
+  이고 `flows_provisional`, 표지 「당일 잠정」); `industry.<업종>@D`), `kl:` 지수 원장(`<지수>.close|pct@D`), `dv:streak`(수급
+  `buy|sell`·지수 `up|down`, 달력 = 지수 원장 날짜, 값 모르는 날·원장 첫 행에 닿으면 칸 없음). **칸 무효**: 집계 key·complete·
+  end_date, `ka:indices.*.pct` ≠ 원장 재계산(4자리, `kr.period._pct`), 업종 세션값 하나라도 |x|>30. 모든 칸의 관측일 = end_date.
+  연속 칸에는 「당일 잠정」을 달지 않는다(수급 값 칸 `ks:flows…@끝 날`에만).
+- **구역** `config/number_fill.json` `markets["kr-weekly"]`: 한 주의 서사·성과·복기·다음 주에 볼 것 warn(목록 밖도 warn),
+  `data-research-summary` 블록은 규칙에서 뺀다.
+- **막는 꼴**(`kr/weekly_rules.py`, 켠 판 — A 는 기존 칸 대조): **K** 칸 없는 수급 연속 거래일. 문장에 주체(외국인·기관·개인)와
+  매매 낱말이 있고 숫자 자리가 K1-K5(계획 파일 「K 꼴 전부」 그대로)면 그 숫자에 `dv:streak(ks:flows.…)` 칸. 숫자 뒤 「만에·동안·
+  합계·만·만으로·가운데·모두·사이·합산」, 지수 주어 절(절에 주체가 없고 「코스피는·지수가」 또는 「하락을 멈·이어·끝」), 「다음 주에
+  볼 것」 구역은 뺀다. h1·`<title>`·meta 설명(description·og:description)의 K 꼴은 본문에 같은 값으로 풀리는 `dv:streak(ks:flows.…)`
+  칸이 있어야 한다(시장·주체·방향까지 짝짓지는 않는다 — 일어난 적 없음, codex 설계 1회 범위 밖 제안 받지 않음). US C·E 는 쓰지 않는다.
+- **알림**(막지 않는다, 끈 판에도 나온다): 세션 업종 이상값, 거래대금 상위·업종 자료가 있는 날 < 세션 수, 「받았·받아·받고·받으며」
+  + 판 주체 — 날짜 없는 문장은 기간 표지(「표의·한 주·이번 주·주간·N거래일 동안·합계·만으로」)가 있을 때 주간 확정치 합으로, 주 안
+  날짜 하나뿐인 문장은 그날 세션 값으로 받은 몫 < 50%, 집합 주장(주체·WICS 섹터·「금융」·그 주 업종 + 「만·뿐」(「만이 아니라」 제외)·
+  「혼자·홀로」(「혼자가 아니」 제외)·「유일하게」 — 참거짓은 가리지 않는다), 한글 수사 수급 연속(「나흘 연속」), 지수 연속 거래일.
+- **집계 검산 — 스위치·칸과 무관하게 지금부터**: `check_period.py --market kr` 가 집계 `indices.<지수>.pct` 를 같은 폴더(`--agg` 의
+  `kr/data`) `history/kr_market.jsonl` 로 다시 재서 4자리가 다르면 위반 「집계 주간 등락이 원장과 다르다 … python3
+  scripts/kr/period.py --refinalize <KEY>」. 원장을 못 읽으면 위반(검산 없이 통과시키지 않는다). `--refinalize` = 그 주 `_sessions`
+  + 지금 원장으로 `finalize` 만 다시(수집 없음), `_` 열쇠(`_sessions`·`_provenance`)와 끝 줄바꿈 유무는 그대로, 판 관리가 보류한
+  주(`missing` 의 「held:」)는 거절.
+- **check_period 칸**: KR 은 `--market kr` 이고 글에 `data-ref` 가 있을 때만 `weekly_slots(…, market='kr')` 가 같은 풀이기로 칸을
+  풀어 풀이기 값을 허용 집합에 더한다. 칸 0개 글은 판정이 칸 이전과 같다 — 단 집계 검산은 예외.
+- **배선**: WEEKLY_ORCHESTRATOR STEP 5 — writer 산출 → `kr_weekly_<KEY>.first.html` → fill → check_number_sources(꺼진 동안 막지
+  않음) → check_period. 집계 검산 위반이면 writer 가 아니라 `--refinalize` 하고 다시 만든 집계를 발행 커밋에 넣는다.
+
+**실측(발행 커밋의 글·집계·원장·kr_flows.json, W37·W39-W48 11편)**: K 꼴 **33**(본문 17 + h1 4 + 제목 2 + description 5 +
+og:description 5), HEAD 33. 설계 실측 「34 = 본문 21 + 머리 13」은 측정 스크립트가 지수 주어 W42 「7거래일 연속 하락을 멈췄고」와
+「다음 주에 볼 것」 W47 「7거래일째로 이어지는지」(둘 다 설계가 빼는 것)를 넣고 W46 「앞선 7거래일 순매도」를 같은 문장의 「7거래일」로
+접은 수다(34 − 2 + 1 = 33; 본문+h1 = 21 은 같다). 33개 모두 그 주 자료로 풀리는 칸 하나에 묶인다(시험의 전수표) — 칸 값이 쓴 수와
+다른 것은 W44 발행본 넷(h1·본문 「2거래일」 = 설계의 「본문 2」, description·og:description = 설계의 「설명 1」, 같은 글이 두 자리),
+HEAD 0. 끝 날 연속(W45 11/6·W47 11/20)은 발행 커밋 kr_flows.json 당일 잠정 행으로 센다. 집계 검산: 발행 커밋 11편 중 W42 두 지수만
+(-11.2181 vs -14.4565, -6.4073 vs -10.9261), HEAD 0. `--refinalize` 는 W42 발행 커밋 `_sessions` + HEAD 원장으로 HEAD 집계를
+바이트까지 다시 만들고, HEAD 11편은 다시 만들어도 바이트가 같다. 알림(발행 커밋): 받은 몫 1(W47 46%), 집합 주장 9(W44 「금융만」·
+W39 「반도체(+2.79%)뿐」 포함, HEAD 8), 이상값 1(W39 가정용품), 자료 날 수 1(W37 거래대금 3/5), 지수 연속 1(W42), 한글 수사 1(W41
+「나흘 연속」). check_period(오늘 레포 회수 파일) 판정은 7b6bf7e9 판과 줄까지 같고, 더해진 줄은 W42 발행 커밋의 검산 둘뿐.
+
+**켜기 전 할 일**: 작성자 지시문(`period-report-writer` KR 절)에 칸 쓰는 법, STEP 5 「막지 않는다」 풀기. 알던 한계 둘 — ① 수집기는
+`extra_flows` 를 같은 주 안에서만 채워 금요일 확정 수급은 그 주 `_sessions` 에 들어가지 않는다(끝 날 칸은 발행 때의 kr_flows.json
+당일 잠정 행으로만 풀린다), ② 그래서 kr_flows.json 이 다음 날로 넘어간 뒤의 발행 뒤 재검사(HEAD)에서는 끝 날 수급·연속 칸을 다시
+풀 수 없다(칸 없음 — 지어내지 않는다). 칸 단 글이 없는 동안은 아무것도 바뀌지 않는다. ③ 끝 날 `ks:flows…@D` 값 칸은
+「당일 잠정」 표지를 지녀 채우기가 표지를 찍고 숫자 출처 검사가 표지를 본다(KR 일간과 같은 계약) — 이 fill → check 경로는 KR 주간
+시험이 아직 없다(켜는 커밋에서 하나 둔다). ④ K1-K5 밖 연속 주장 — W47 「최근 10거래일 내내 코스닥을 팔았다」(「내내」)는 K 가 아니다
+(틀린 적 없음 — 일어나면 꼴을 더한다). 발행 뒤 재검사 경로(`review/style_pass.
+_period_gates`, `STYLE_REWRITE` 꺼짐)의 근거 목록(`review.kinds.evidence`)에는 지수 원장이 없다 — 그 경로를 다시 켜면 집계 검산이
+「원장을 읽지 못해」로 멈추므로 `kr/data/history/kr_market.jsonl` 을 근거에 더한다.
