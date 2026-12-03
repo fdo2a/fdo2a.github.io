@@ -5,9 +5,9 @@
  "report_date": "2026-12-03",
  "status": "error",
  "reason": "fetch_incomplete",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-03T12:03:46+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-03T12:19:59+00:00",
  "cutoff_at": "2026-12-03T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 466,
+  "harvest": 454,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "discovery": "truncated",
   "hosts": {
    "kbs": "ok",
@@ -46,13 +46,13 @@
    "dailian": "ok"
   },
   "notes": [
-   "discover:466"
+   "discover:454"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 19424,
-   "out": 4256
+   "in": 19447,
+   "out": 4067
   }
  },
  "event": {
@@ -60,5 +60,5 @@
   "query": "산업부 최대 예산",
   "trigger": []
  },
- "content_hash": "0ec1ce1e238367c0"
+ "content_hash": "fa8e4000d25ee6da"
 }
