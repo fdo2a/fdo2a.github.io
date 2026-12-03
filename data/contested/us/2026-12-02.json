@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-02",
+ "status": "none",
+ "reason": "analysis_unverified",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-03T05:01:59+00:00",
+ "cutoff_at": "2026-12-03T05:01:59+00:00",
+ "model": {
+  "pick": "sonnet",
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "ba0c60bb87146556970c2467001414218e10743d",
+  "sha256": "81341e6aa1232ca722128392903b9d1591a5f7c7ab4e5be5d26ff33bf6abc4ba"
+ },
+ "counts": {
+  "harvest": 215,
+  "candidates": 1,
+  "articles": [
+   5
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 88507,
+   "out": 24695
+  },
+  "discovery": "throttled",
+  "hosts": {
+   "cnbc.com": "ok",
+   "theguardian.com": "short",
+   "bbc.co.uk": "ok"
+  },
+  "notes": [],
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "8/8",
+   "pairs": "4/4",
+   "obs": "8/8"
+  },
+  "verified": {
+   "pairs": 4,
+   "claims": 8,
+   "obs": 8,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "memo[2]",
+    "variables[1]",
+    "worry.moderate[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "structure:unverified",
+    "variables[0]:unverified",
+    "memo[1]:unverified"
+   ]
+  }
+ },
+ "event": {
+  "topic_ko": "엔비디아 젠슨 황 의회 증언과 메가스피드 경유 중국 칩 우회 의혹",
+  "query": "huang nvidia chips",
+  "trigger": []
+ },
+ "problems": [
+  "structure:unverified",
+  "variables[0]:unverified",
+  "memo[1]:unverified"
+ ],
+ "content_hash": "618f3f6339f8c0ec"
+}
