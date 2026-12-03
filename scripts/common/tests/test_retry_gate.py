@@ -345,7 +345,9 @@ def test_window_never_blocks_an_on_time_slot():
                         post = rd.japan_post_day(rd.japan_key(now), hol['jp'])
                         if now.astimezone(rd.SEOUL).date() < post:
                             continue
-                    got = rg.action(kind, 'DUE x', now, hol, 'gate')
+                    # 화-금 주간 틱은 늦은 글 자리다(2026-12-03) — 현재 주는 토요일 본 런 전이라 DUE 는 early 가 맞다
+                    line = 'LATE x' if cron == '37 4 * * 2-5' else 'DUE x'
+                    got = rg.action(kind, line, now, hol, 'gate')
                     assert got[0] == 'fire', (kind, cron, now, got)
                     checked += 1
         d = date.fromordinal(d.toordinal() + 1)
@@ -632,9 +634,28 @@ def test_a_fix_push_unholds_then_judges_us_once():
     assert 'permissions' not in gate
     assert not any(k.startswith(rg.TOKEN_PREFIX) for st in resume['steps'] for k in (st.get('env') or {}))
     run = resume['steps'][-1]['run']
-    assert 'resume_on_fix.py --market "$m"' in run and 'for m in us kr jp; do' in run    # 일본 일간 2026-12-03
+    assert 'resume_on_fix.py --market "$m"' in run and 'for m in us kr jp weekly japan; do' in run  # 일본 일간·주간 둘 2026-12-03
     assert '|| rc=1' in run and 'exit $rc' in run           # 앞 시장이 실패해도 뒤 시장을 돈다(Actions bash 는 -e)
     assert gate['needs'] == 'resume' and 'cancelled()' in gate['if']
     env = gate['steps'][-1]['env']
-    assert "'us,kr,jp_daily'" in env['KINDS'] and "'gate'" in env['MODE']
+    assert "'us,kr,jp_daily,weekly,japan'" in env['KINDS'] and "'gate'" in env['MODE']
     assert "github.event.schedule || 'manual'" not in text      # push 가 손 실행 줄에 끼지 않는다
+
+
+# ── 주간 늦은 글 틱(2026-12-03, 주간 설계 v1.4 §2.7(3)) ──────────────────────────────────────
+
+def test_the_weekday_weekly_tick_fires_late_and_stays_quiet_on_wait():
+    """화-금 13:37 KST — 현재 주는 본 런(토) 전이라 WAIT 가 빨갛지 않고, 지난 주의 LATE 는 본 런 창 없이 쏜다."""
+    assert rg.SLOTS['37 4 * * 2-5'] == ('weekly',)
+    for day in (8, 9, 10, 11):                                  # 2026-12-08(화) - 12-11(금)
+        now = utc(2026, 12, day, 4, 37)
+        assert rg.action('weekly', 'WAIT 2026-W50 us 마지막 거래일 2026-12-11 마감 전', now, NO_HOL, 'gate')[0] == 'noop'
+        assert rg.action('weekly', 'LATE 2026-W49 미발행: weekly/2026-W49.html', now, NO_HOL, 'gate') == ('fire', 'LATE')
+        assert rg.action('weekly', 'HOLD 2026-W50 발행 전 검사로 세움', now, NO_HOL, 'gate')[0] == 'noop'
+
+
+def test_a_japan_late_week_fires_before_the_post_day():
+    """일본 주간 LATE — 이번 주 게시일(월 13:00) 전이라도 지난 주는 쏜다."""
+    sat = utc(2026, 12, 5, 4, 7)                                # 토 13:07 KST — 키 W49, 게시일 12/7
+    assert rg.action('japan', 'WAIT 2026-W49 MOF 금요일 커브 게시일(2026-12-07) 전', sat, NO_HOL, 'gate')[0] == 'noop'
+    assert rg.action('japan', 'LATE 2026-W48 미발행: japan/posts/2026-W48.html', sat, NO_HOL, 'gate') == ('fire', 'LATE')

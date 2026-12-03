@@ -201,3 +201,39 @@ def test_a_fix_push_unholds_the_jp_daily_lock_and_leaves_kr_alone(tmp_path):
     assert _subject(run, f'jpd-{day}').startswith('released ')
     assert _resume_refs(run, day, 'jp') == ['a' * 12]
     assert _subject(run, f'kr-{kr_day}').startswith('held ')           # KR 세움은 KR 실행의 몫이다
+
+
+# ── 주간·일본 주간(2026-12-03, 주간 설계 v1.4 §2.7(2)) ────────────────────────────────────────
+
+def test_the_weekly_window_is_the_current_key_and_the_late_weeks():
+    tue = datetime(2026, 12, 8, 4, 37, tzinfo=timezone.utc)          # 화 13:37 KST — 주간 키 W50, 일본 키 W49
+    assert rf.sessions(tue, (), 'weekly') == ['2026-W48', '2026-W49', '2026-W50']
+    assert rf.sessions(tue, (), 'japan') == ['2026-W47', '2026-W48', '2026-W49']
+    assert rf.MARKETS['weekly'][1]('2026-W49') == ('weekly/2026-W49.html', 'kr/weekly/2026-W49.html')
+    assert rf.MARKETS['weekly'][2] == 'weekly' and rf.MARKETS['japan'][2] == 'japan'
+    assert rf.MARKETS['japan'][1]('2026-W49') == ('japan/posts/2026-W49.html',)
+    assert rf.CALENDAR['weekly'] == 'us' and rf.CALENDAR['japan'] == 'jp'
+
+
+def test_a_fix_push_unholds_a_held_late_week(tmp_path):
+    """지난 주(늦은 글 창)의 세운 주간 — 잠금 weekly-<KEY> 를 풀고 표시 ref 는 resume/weekly-<KEY>/<sha12>."""
+    seed, run = _setup(tmp_path)
+    rd = rf.rd
+    later = datetime.now(timezone.utc) + timedelta(minutes=5)
+    key = rd.late_keys(rd.week_of(later, rd._holidays('us')))[-1]
+    assert _lock(seed, 'acquire', f'weekly-{key}', '240').returncode == 0
+    assert _lock(seed, 'hold', f'weekly-{key}', 'recovery_needed').returncode == 0
+    jkey = rd.japan_key(later)
+    assert _lock(seed, 'acquire', f'japan-{jkey}', '240').returncode == 0
+    assert _lock(seed, 'hold', f'japan-{jkey}', 'recovery_needed').returncode == 0
+
+    r = _resume(run, 'a' * 40, later, '--market', 'weekly')
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert f'weekly-{key}: 풀었다' in r.stdout and 'japan-' not in r.stdout
+    assert _subject(run, f'weekly-{key}').startswith('released ')
+    assert _resume_refs(run, key, 'weekly') == ['a' * 12]
+    assert _subject(run, f'japan-{jkey}').startswith('held ')          # 일본 주간은 japan 실행의 몫
+
+    r = _resume(run, 'a' * 40, later, '--market', 'japan')
+    assert r.returncode == 0 and f'japan-{jkey}: 풀었다' in r.stdout, r.stdout + r.stderr
+    assert _subject(run, f'japan-{jkey}').startswith('released ')

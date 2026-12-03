@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""고친 코드가 main 에 올라오면 세운 US·KR·일본 일간 글을 자동으로 푼다 (2026-11-27 US, 2026-11-30 KR, 2026-12-03 일본).
+"""고친 코드가 main 에 올라오면 세운 US·KR·일본 일간 글과 주간 둘을 자동으로 푼다 (2026-11-27 US, 2026-11-30 KR,
+2026-12-03 일본 일간·주간·일본 주간).
 
-    python3 scripts/ci/resume_on_fix.py [--market us|kr|jp] --sha <push 한 main 끝> --pushed-at <push 시각 epoch|ISO>
+    python3 scripts/ci/resume_on_fix.py [--market us|kr|jp|weekly|japan] --sha <push 한 main 끝> --pushed-at <push 시각 epoch|ISO>
 
 retry-gate.yml 의 `resume` 잡이 main 에 `scripts/**`·`config/**`·`.claude/**` 를 바꾼 push 마다 시장마다 부른다. 그 뒤
 같은 실행의 `gate` 잡이 `retry_gate.py --kinds us,kr,jp_daily --mode gate` 를 한 번 부른다 — 무엇을 쓸지는 `routine_due` 가
@@ -16,6 +17,9 @@ v1.5 §2.7-5) 중 글(US `posts/D`·`news/D`, KR `kr/posts/D`·그날 실을 기
   3. 그 ref 를 부모 없는 빈 커밋으로 **만든다**(덮지 않는다 — 있으면 push 가 거부된다). 잠금 ref 는 acquire·hold 마다
      새 커밋으로 바뀌어 제목에 둔 횟수가 사라지므로 따로 둔다.
   4. `run_lock.sh unhold <L>-<D>`.
+주간(`weekly` — US·KR 주간, 잠금 `weekly-<KEY>`)·일본 주간(`japan`, 잠금 `japan-<KEY>`)은 세션 자리에 주 키가 온다.
+대상 = 현재 키 + 늦은 글 창의 2주(`routine_due.late_keys` — 주간 설계 v1.4 §2.7(2)). 지난 주가 풀리면 같은 실행의 판정이
+LATE 로 그 주 자료를 쓴다. 표시 ref 는 `refs/heads/resume/weekly-<KEY>/<sha12>`.
 세움만 푼다 — 판정·수정 표시(judging·fixing)와 release 되는 일시 멈춤은 지금 장치가 맡는다. 다시 같은 이유로 멈추면
 기존 세는 규칙대로 다시 서고 즉시 텔레그램이 다시 알린다.
 
@@ -60,6 +64,12 @@ def sessions(now, holidays, market='us'):
         return [rd.jp_session(now, holidays)]
     if market == 'us':
         return rd.us_late_sessions(now, holidays) + [rd.us_session(now, holidays)]
+    if market == 'weekly':
+        key = rd.week_of(now, holidays)
+        return rd.late_keys(key) + [key]
+    if market == 'japan':
+        key = rd.japan_key(now)
+        return rd.late_keys(key) + [key]
     raise ValueError(f'모르는 시장: {market}')
 
 
@@ -67,7 +77,11 @@ def sessions(now, holidays, market='us'):
 # 잠금 이름은 `routine_due.lock_name` 그대로 — 일본 일간은 시장 키 `jp`, 잠금 `jpd-<S>`(일본 설계 v1.5 §2.7-5).
 MARKETS = {'us': (('posts', 'news'), rd.us_want, 'us'),
            'kr': (('kr/posts', 'kr/news'), lambda d: rd.kr_want(d, rd._kr_news_expected_at), 'kr'),
-           'jp': (('japan/daily',), rd.jp_daily_want, 'jpd')}
+           'jp': (('japan/daily',), rd.jp_daily_want, 'jpd'),
+           'weekly': (('weekly', 'kr/weekly'), lambda k: tuple(p.format(k) for p, _, _ in rd.WEEKLY.values()), 'weekly'),
+           'japan': (('japan/posts',), lambda k: (f'japan/posts/{k}.html',), 'japan')}
+# 시장 → 휴장 달력 열쇠(`data/market_holidays.json`). 주간 키는 US 세션으로, 일본 주간 키는 서울 날짜로 정해진다.
+CALENDAR = {'us': 'us', 'kr': 'kr', 'jp': 'jp', 'weekly': 'us', 'japan': 'jp'}
 
 
 def plan(candidates, tips, resumes, sha12, pushed_at):
@@ -154,7 +168,7 @@ def main(argv=None):
         return 1
     m = a.market
     dirs, want, lock = MARKETS[m]
-    hol = rd._holidays(m, a.files_ref)
+    hol = rd._holidays(CALENDAR[m], a.files_ref)
     listed = _git('ls-tree', '-r', '--name-only', a.files_ref, '--', *dirs)
     if listed.returncode:
         print(f'::error::resume-on-fix {m}: {a.files_ref} 목록을 읽지 못했다 — {listed.stderr.strip()[-200:]}')

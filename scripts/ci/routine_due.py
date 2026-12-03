@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """재시도 루틴의 첫 단계 — 모델 없이 「지금 돌 일이 있는가」를 판정한다 (2026-09-27).
 
-    python3 scripts/ci/routine_due.py us|kr|weekly|japan|jp_daily  # 한 줄: DONE|BUSY|WAIT|DUE|HOLD <이유> (HOLD = us 만, 2026-11-22)
+    python3 scripts/ci/routine_due.py us|kr|weekly|japan|jp_daily  # 한 줄: DONE|BUSY|WAIT|DUE|HOLD <이유> (HOLD = 세운 글, 2026-11-22)
                                        # us 는 LATE <D> 미발행: … 도 (현재 세션이 DONE·HOLD 일 때 지난 5거래일의 빠진 글, 2026-11-27)
+                                       # weekly·japan 은 LATE <KEY> 미발행: … 도 (현재 키가 DUE·BUSY 가 아닐 때 지난 2주, 2026-12-03)
     python3 scripts/ci/routine_due.py lock-name us|kr|jp_daily  # 루틴 잠금 이름 (run_lock.sh key 가 부른다)
     python3 scripts/ci/routine_due.py lock-name us --session D  # 늦은 글 — 세션을 정한 런의 잠금 이름
     python3 scripts/ci/routine_due.py jp-session       # 일본 일간 세션·직전 세션 (잠금 전에 고정)
     python3 scripts/ci/routine_due.py japan-key        # 일본 주간 키·그 주 금요일·MOF 게시일 (STEP 0)
     python3 scripts/ci/routine_due.py week-key         # 달력상 이번 주 키 (주간 STEP 0 이 맞대 본다)
+    python3 scripts/ci/routine_due.py week-friday KEY  # 그 주 ISO 금요일 — 주간 발행 전 검토의 날짜 칸(2026-12-03)
     python3 scripts/ci/routine_due.py week-end         # 달력상 그 주 마지막 US 거래일 (주간 스냅샷 기본 종료일)
     python3 scripts/ci/routine_due.py weekly-ready KEY # 주간 STEP 1 — DONE|READY <남은 시장>|WAIT|ERROR (잠금을 보지 않는다)
 
@@ -109,10 +111,13 @@ def _trading_forward(d, holidays=()):
     return d
 
 
-def decide_japan(key, files, lock_age, today, holidays=()):
+def decide_japan(key, files, lock_age, today, holidays=(), flag=None):
+    """`flag` = 잠금 표시 — 2026-12-03 주간 발행 전 검토부터 세운 주(held)는 HOLD(주간 설계 v1.4 §2.7(1))."""
     path = f'japan/posts/{key}.html'
     if path in files:
         return 'DONE', f'{key} 발행 완료'
+    if flag == 'held':
+        return 'HOLD', f'{key} 발행 전 검사로 세움 — 고친 코드 push 나 사람이 unhold 해야 다시 쓴다'
     post = japan_post_day(key, holidays)
     if today < post:
         return 'WAIT', f'{key} MOF 금요일 커브 게시일({post.isoformat()}) 전'
@@ -299,10 +304,14 @@ def weekly_holds(key, markets, now, cal, aggs=None):
     return why
 
 
-def decide_weekly(key, aggs, files, lock_age, now, cal):
+def decide_weekly(key, aggs, files, lock_age, now, cal, flag=None):
+    """`flag` = 잠금 표시(2026-12-03 주간 발행 전 검토). 글이 빠졌고 세운 채(held)면 HOLD — US 만 선 주도
+    `missing={us}` + held 라 HOLD 다. 풀리면 DUE 로 돌아가 재시도가 남은 글만 쓴다."""
     missing = weekly_missing(key, files)
     if not missing:
         return 'DONE', f'{key} 발행 완료'
+    if flag == 'held':
+        return 'HOLD', f'{key} 발행 전 검사로 세움({", ".join(missing.values())}) — 고친 코드 push 나 사람이 unhold 해야 다시 쓴다'
     # 남은 시장만 본다 — 이미 나간 쪽 집계가 사라졌다고 남은 글을 막지 않는다(codex #6).
     why = weekly_holds(key, missing, now, cal, aggs)
     if why:
@@ -310,6 +319,73 @@ def decide_weekly(key, aggs, files, lock_age, now, cal):
     if lock_age is not None and lock_age < STALE_MIN['weekly']:
         return 'BUSY', f'{key} 작성 중 (잠금 {lock_age}분 전)'
     return 'DUE', f'{key} 미발행: {", ".join(missing.values())}'
+
+
+# ── 주간 늦은 글(2026-12-03, 주간 설계 v1.4 §2.7(3)) ─────────────────────────────────────
+# 주가 넘어간 빠진 주간 글을 그 주 자료로 낸다. 창 = 현재 키 앞의 2주(US 일간 5거래일 ≈ 1주 + 여유 1주).
+# 주간은 화-금 내내 현재 키가 WAIT 라 US 처럼 「DONE·HOLD 일 때만」이 아니라 「DUE·BUSY 가 아닐 때」 본다.
+LATE_WEEKS = 2
+
+
+def week_key_of(day):
+    y, w, _ = day.isocalendar()
+    return f'{y}-W{w:02d}'
+
+
+def late_keys(key):
+    """현재 키 **앞의** 2주, 오래된 것부터."""
+    friday = japan_friday(key)
+    return [week_key_of(friday - timedelta(days=7 * i)) for i in range(LATE_WEEKS, 0, -1)]
+
+
+def decide_period_late(current, rows, stale):
+    """rows = [(키, 빠진 경로들, 잠금 나이, 표시, 준비 안 된 이유 | None)] 오래된 것부터.
+
+    빠진 글이 없거나 세운 채(held — 고친 코드 push 가 푼다)면 대상이 아니다. 잠금이 살아 있으면 BUSY(한 번에
+    하나), 준비가 안 됐으면(집계·스냅샷·그 주 끝 커밋) 대상이 아니다. 남은 것 가운데 가장 오래된 하나를 LATE."""
+    if current[0] in ('DUE', 'BUSY'):
+        return current
+    busy = due = None
+    for key, missing, age, flag, notready in rows:
+        if not missing or flag == 'held':
+            continue
+        if age is not None and age < stale:
+            busy = busy or f'{key} 작성 중 (잠금 {age}분 전) — 늦은 글'
+            continue
+        if notready is None and due is None:
+            due = f'{key} 미발행: {", ".join(missing)}'
+    if busy:
+        return 'BUSY', busy
+    if due:
+        return 'LATE', due
+    return current
+
+
+def _snapshot_ready(market, key, end):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import snapshot_ready
+    return snapshot_ready.verdict(market, _show_json(f'data/weekly_ext/{key}.json'), key, end,
+                                  jp_holidays=_holidays('jp') if market == 'japan' else None)
+
+
+def weekly_late_notready(key, missing, now, cal, aggs):
+    """그 지난 주를 지금 낼 수 있나 — 이유(없으면 None). 집계(weekly_holds)·US 스냅샷·그 주 끝 수집 커밋."""
+    why = weekly_holds(key, missing, now, cal, aggs)
+    if why:
+        return '; '.join(why)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import late_workspace
+    friday = japan_friday(key)
+    for m in missing:
+        end = _trading_back(friday, cal[m][0]).isoformat()
+        if m == 'us':
+            v, w = _snapshot_ready('us', key, end)
+            if v != 'READY':
+                return f'us 스냅샷 {v} {w}'.strip()
+        path = 'data/market_data.json' if m == 'us' else 'kr/data/kr_market_data.json'
+        if late_workspace.find_commit(end, 'origin/main', path=path) is None:
+            return f'{m} {end} 수집 커밋 없음'
+    return None
 
 
 def valid_key(key):
@@ -512,6 +588,13 @@ def main(argv=None):
                 json.dump(data, fh, ensure_ascii=False, indent=2)
         print('expected' if kr_news_expected(data) else 'none')
         return 0
+    if args[0] == 'week-friday':
+        # 주간 발행 전 검토의 날짜 칸 — 그 주 ISO 금요일(기록 reviews/prepublish/<섹션>/<WD>.json·요청 ID).
+        if len(args) != 2 or not valid_key(args[1]):
+            print('usage: routine_due.py week-friday YYYY-Www', file=sys.stderr)
+            return 2
+        print(japan_friday(args[1]).isoformat())
+        return 0
     if args[0] == 'week-key':
         # 주간 오케스트레이터가 데이터로 정한 키와 맞대 본다 — 다르면 데이터가 밀린 것이다.
         print(week_of(datetime.now(timezone.utc), _holidays('us')))
@@ -577,17 +660,43 @@ def main(argv=None):
         age, flag = _lock_state(lock_name('jp_daily', now, holidays=hol), now)
         verdict = decide_jp_daily(now, _files('japan/daily'), age, hol, flag)
     elif kind == 'japan':
-        key = japan_key(now)
-        verdict = decide_japan(key, _files('japan/posts'),
-                               _lock_age(lock_name('japan', now, key), now),
-                               now.astimezone(SEOUL).date(), _holidays('jp'))
+        key, hol = japan_key(now), _holidays('jp')
+        files, today = _files('japan/posts'), now.astimezone(SEOUL).date()
+        age, flag = _lock_state(lock_name('japan', now, key), now)
+        verdict = decide_japan(key, files, age, today, hol, flag)
+        if verdict[0] not in ('DUE', 'BUSY'):
+            rows = []
+            for k in late_keys(key):
+                path = f'japan/posts/{k}.html'
+                if path in files:
+                    continue
+                age, flag = _lock_state(lock_name('japan', now, k), now)
+                notready = None
+                if flag != 'held' and (age is None or age >= STALE_MIN['japan']):
+                    v, w = _snapshot_ready('japan', k, japan_friday(k).isoformat())
+                    notready = None if v == 'READY' else f'스냅샷 {v} {w}'.strip()
+                rows.append((k, [path], age, flag, notready))
+            verdict = decide_period_late(verdict, rows, STALE_MIN['japan'])
     else:
         key = week_of(now, _holidays('us'))
         aggs = {'us': _show_json(f'data/weekly/{key}.json'),
                 'kr': _show_json(f'kr/data/weekly/{key}.json')}
-        verdict = decide_weekly(key, aggs, _files('weekly', 'kr/weekly'),
-                                _lock_age(lock_name('weekly', now, key), now), now,
-                                {m: _calendar(m) for m in WEEKLY})
+        files, cal = _files('weekly', 'kr/weekly'), {m: _calendar(m) for m in WEEKLY}
+        age, flag = _lock_state(lock_name('weekly', now, key), now)
+        verdict = decide_weekly(key, aggs, files, age, now, cal, flag)
+        if verdict[0] not in ('DUE', 'BUSY') and not stale:
+            rows = []
+            for k in late_keys(key):
+                missing = weekly_missing(k, files)
+                if not missing:
+                    continue
+                age, flag = _lock_state(lock_name('weekly', now, k), now)
+                notready = None
+                if flag != 'held' and (age is None or age >= STALE_MIN['weekly']):
+                    notready = weekly_late_notready(
+                        k, missing, now, cal, {m: _show_json(WEEKLY[m][1].format(k)) for m in missing})
+                rows.append((k, list(missing.values()), age, flag, notready))
+            verdict = decide_period_late(verdict, rows, STALE_MIN['weekly'])
     print(' '.join(verdict) + stale)
     return 0
 
