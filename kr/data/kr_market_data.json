@@ -7,7 +7,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-03",
-    "collected_at": "2026-12-03T18:55:25+09:00",
+    "collected_at": "2026-12-03T19:36:14+09:00",
     "source": "Naver + yfinance",
     "response": "ok",
     "required_ok": true,
@@ -70,7 +70,7 @@
       }
     },
     "top_value": {
-      "rows": 2491,
+      "rows": 2490,
       "dash": 260,
       "bad": 0,
       "dash_top100": 0,
