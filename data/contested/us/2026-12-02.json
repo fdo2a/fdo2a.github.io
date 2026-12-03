@@ -6,9 +6,9 @@
  "status": "none",
  "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-03T05:01:59+00:00",
- "cutoff_at": "2026-12-03T05:01:59+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-03T06:08:51+00:00",
+ "cutoff_at": "2026-12-03T06:08:51+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,64 +21,81 @@
   "sha256": "81341e6aa1232ca722128392903b9d1591a5f7c7ab4e5be5d26ff33bf6abc4ba"
  },
  "counts": {
-  "harvest": 215,
+  "harvest": 213,
   "candidates": 1,
   "articles": [
-   5
+   6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "tokens": {
-   "in": 88507,
-   "out": 24695
+   "in": 57797,
+   "out": 16595
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "short",
+   "aljazeera.com": "ok",
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
+  "gdelt": "ok",
   "grounded": {
    "claims": "8/8",
    "pairs": "4/4",
-   "obs": "8/8"
+   "obs": "6/6"
   },
   "verified": {
-   "pairs": 4,
-   "claims": 8,
-   "obs": 8,
+   "pairs": 1,
+   "claims": 2,
+   "obs": 6,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
-    "edges[0]",
-    "memo[2]",
+    "edges[1]",
+    "edges[2]",
+    "memo[0]",
+    "memo[1]",
+    "structure",
     "variables[1]",
-    "worry.moderate[0]"
+    "worry.most[0]",
+    "worry.unlikely[0]"
    ],
-   "outcome": "partial",
+   "outcome": "skipped_ratio",
    "remaining": [
-    "structure:unverified",
-    "variables[0]:unverified",
-    "memo[1]:unverified"
+    "structure:dangling",
+    "variables[1]:unverified",
+    "edges[1]:dangling",
+    "edges[2]:unverified",
+    "edges[2]:dangling",
+    "memo[0]:dangling",
+    "memo[1]:dangling",
+    "worry.most[0]:dangling",
+    "worry.unlikely[0]:unverified"
    ]
   }
  },
  "event": {
-  "topic_ko": "엔비디아 젠슨 황 의회 증언과 메가스피드 경유 중국 칩 우회 의혹",
+  "topic_ko": "엔비디아 의회 증언과 메가스피드 경유 중국 칩 우회 의혹",
   "query": "huang nvidia chips",
   "trigger": []
  },
  "problems": [
-  "structure:unverified",
-  "variables[0]:unverified",
-  "memo[1]:unverified"
+  "structure:dangling",
+  "variables[1]:unverified",
+  "edges[1]:dangling",
+  "edges[2]:unverified",
+  "edges[2]:dangling",
+  "memo[0]:dangling",
+  "memo[1]:dangling",
+  "worry.most[0]:dangling",
+  "worry.unlikely[0]:unverified"
  ],
- "content_hash": "618f3f6339f8c0ec"
+ "content_hash": "1ceb80b970717f0f"
 }
