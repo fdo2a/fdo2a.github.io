@@ -430,7 +430,7 @@
   "collect": {
     "status": "partial",
     "as_of": "2026-12-03",
-    "collected_at": "2026-12-04T05:47:51+09:00",
+    "collected_at": "2026-12-04T06:15:26+09:00",
     "source": "macro_metrics.json + macro.json",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -464,5 +464,5 @@
       }
     }
   },
-  "collection_run": "47199236828-1"
+  "collection_run": "47204166115-1"
 }

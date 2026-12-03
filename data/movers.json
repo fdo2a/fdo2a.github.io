@@ -5,22 +5,6 @@
   "groups": [
     {
       "id": "g1",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "down",
-      "reasons": [
-        "지수 기여 하위"
-      ],
-      "members": [
-        {
-          "name": "Apple Inc. (AAPL)",
-          "change_pct": -1.52,
-          "close": 345.62,
-          "value": 8007789772.5
-        }
-      ]
-    },
-    {
-      "id": "g2",
       "industry": "Systems Software",
       "direction": "down",
       "reasons": [
@@ -29,9 +13,25 @@
       "members": [
         {
           "name": "Microsoft (MSFT)",
-          "change_pct": -2.01,
-          "close": 466.95,
-          "value": 6817300208.42
+          "change_pct": -1.98,
+          "close": 467.11,
+          "value": 8780179512.2
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": -1.17,
+          "close": 346.85,
+          "value": 11407016742.28
         }
       ]
     },
@@ -46,15 +46,21 @@
       "members": [
         {
           "name": "Advanced Micro Devices (AMD)",
-          "change_pct": 6.96,
-          "close": 489.63,
-          "value": 11308047070.95
+          "change_pct": 7.14,
+          "close": 490.43,
+          "value": 13230824265.85
         },
         {
           "name": "Micron Technology (MU)",
-          "change_pct": 5.16,
-          "close": 756.62,
-          "value": 23088671397.38
+          "change_pct": 5.78,
+          "close": 761.1,
+          "value": 25855815135.71
+        },
+        {
+          "name": "NXP Semiconductors (NXPI)",
+          "change_pct": 8.85,
+          "close": 286.82,
+          "value": 1466115746.3
         }
       ]
     },
@@ -69,21 +75,21 @@
       "members": [
         {
           "name": "Palo Alto Networks (PANW)",
-          "change_pct": 14.43,
-          "close": 462.98,
-          "value": 7133594358.97
+          "change_pct": 14.17,
+          "close": 461.91,
+          "value": 8972997678.01
         },
         {
           "name": "CrowdStrike (CRWD)",
-          "change_pct": 13.87,
-          "close": 272.44,
-          "value": 4981648105.05
+          "change_pct": 13.53,
+          "close": 271.62,
+          "value": 5712085653.22
         },
         {
           "name": "Fortinet (FTNT)",
-          "change_pct": 11.68,
-          "close": 165.11,
-          "value": 1265096765.63
+          "change_pct": 11.32,
+          "close": 164.58,
+          "value": 1702685285.56
         }
       ]
     },
@@ -97,15 +103,15 @@
       "members": [
         {
           "name": "Sandisk (SNDK)",
-          "change_pct": 11.72,
-          "close": 100.63,
-          "value": 13176916298.9
+          "change_pct": 12.27,
+          "close": 101.12,
+          "value": 14309234339.38
         },
         {
           "name": "Dell Technologies (DELL)",
-          "change_pct": 5.74,
-          "close": 377.66,
-          "value": 2386484169.58
+          "change_pct": 5.3,
+          "close": 376.09,
+          "value": 2538457039.28
         }
       ]
     }
@@ -113,7 +119,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-03",
-    "collected_at": "2026-12-04T05:47:46+09:00",
+    "collected_at": "2026-12-04T06:15:19+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
