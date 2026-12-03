@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 ALIASES = {'md': 'market_data.json', 'id': 'intraday.json', 'ei': 'econ_indicators.json', 'mm': 'macro_metrics.json',
            'mv': 'movers.json', 'fb': 'fund_board.json', 'au': 'auctions.json', 'lq': 'liquidity/liquidity.json',
-           'cal': 'calendar.json'}
+           'cal': 'calendar.json', 'ml': 'macro_lens.json'}
 NO_STATUS = frozenset({'ei', 'mv'})       # 상태 칸이 없는 파일 — 늘 U(설계 §3.1). intraday 는 11/23 부터 collect 도장(11/28 뺌)
 OPS2 = ('diff', 'sum', 'ratio', 'pctchg')
 OPS_HIST = ('ret', 'chgbp', 'streak')
@@ -146,6 +146,11 @@ class Book:
             raise Miss('칸 무효', f'{ALIASES[alias]} 를 읽지 못했다')
         keys, leaf, parents = _walk(data, path)
         if not _num(leaf):
+            if alias == 'ml' and leaf is None and len(keys) == 3 and keys[0] == 'rows':
+                # missing 에 오른 행은 값이 null 이다 — 「칸 없음」(warn 구역에서 안 막힘)이 아니라 무효로 본다
+                miss = data.get('missing')
+                if isinstance(miss, list) and any(isinstance(m, dict) and m.get('key') == keys[1] for m in miss):
+                    raise Miss('칸 무효', f'missing 에 {keys[1]} 가 있다')
             raise Miss('칸 없음', '값이 숫자가 아니다')
         spec = SCHEMA[alias](keys, parents, data)
         if spec is None and alias == 'md' and self.news_slots:
@@ -579,11 +584,42 @@ def _id(keys, parents, data):
     return None
 
 
+# 매크로 렌즈(macro_lens.json, 2026-12-03 §9 자산 방향) — 행의 kind 가 단위를 정한다. 설계 impl §D
+#   kind → (인쇄 단위, 부호 의미, 배율, 환산표)
+ML_KINDS = {'pct': (PCT, True, 1.0, {}), 'pp': (PP, True, 1.0, {'bp': 100.0}), 'bp': (BP, True, 1.0, {'%p': 0.01}),
+            'persons_k': (COUNT, True, 1e3, {}), 'k_units': (COUNT | frozenset({'호'}), True, 1e3, {}),
+            'index': (NUM, True, 1.0, {}), 'ratio': (RATIO, False, 1.0, {}), 'count': (NUM, True, 1.0, {}),
+            'usd_b': (USD, False, 1e9, {}), 'usd': (USD, True, 1.0, {}), 'pctile': (PCT, False, 1.0, {})}
+ML_FIELDS = ('value', 'prev', 'benchmark', 'gap', 'chg_1w', 'chg_1m', 'pctile')
+ML_FREQ = frozenset({'daily', 'weekly', 'monthly', 'quarterly', 'irregular'})
+
+
+def _ml(keys, parents, data):
+    k = tuple(keys)
+    if len(k) != 3 or k[0] != 'rows' or k[2] not in ML_FIELDS:
+        return None
+    row = parents[-1]
+    kind = row.get('kind')
+    if kind not in ML_KINDS:
+        return None
+    f = k[2]
+    if f == 'pctile':
+        kind = 'pctile'
+    elif f in ('gap', 'chg_1w', 'chg_1m') and kind == 'pct':
+        kind = 'pp'                      # 비율 행의 차이·변화는 %p
+    units, signed, scale, conv = ML_KINDS[kind]
+    if f in ('gap', 'chg_1w', 'chg_1m'):
+        signed = True                    # 차이·변화는 부호가 뜻이다(비율·달러 규모도)
+    d = row.get('observed_at') if row.get('freq') == 'daily' else data.get('report_date')
+    return units, signed, ('ml', kind, f), k[1], f, scale, dict(conv), d
+
+
 def _none(keys, parents, data):
     return (NUM, True, (), '', '', 1.0, {}, data.get('report_date')) if keys else None
 
 
-SCHEMA = {'md': _md, 'mm': _mm, 'fb': _fb, 'au': _au, 'cal': _cal, 'lq': _lq, 'id': _id, 'ei': _none, 'mv': _none}
+SCHEMA = {'md': _md, 'mm': _mm, 'fb': _fb, 'au': _au, 'cal': _cal, 'lq': _lq, 'id': _id, 'ml': _ml, 'ei': _none,
+          'mv': _none}
 
 
 # ── 상태(설계 §3.1) ───────────────────────────────────────────────────────
@@ -665,12 +701,29 @@ def _st_id(keys, parents, data, date):
     return ''
 
 
+def _st_ml(keys, parents, data, date):
+    if data.get('report_date') != date:
+        return 'macro_lens 가 글 날짜 판이 아니다'
+    miss = data.get('missing')
+    if not isinstance(miss, list):
+        return 'macro_lens missing 을 읽지 못했다'
+    if any(not isinstance(m, dict) or m.get('key') == keys[1] for m in miss):
+        return f'missing 에 {keys[1]} 가 있다'
+    row = parents[-1]
+    if row.get('freq') not in ML_FREQ:
+        return f'{keys[1]} 의 freq 를 모른다'
+    obs = row.get('observed_at')
+    if not isinstance(obs, str) or obs[:10] > date:
+        return f'{keys[1]} 의 관측일이 글 날짜 뒤이거나 없다'
+    return ''
+
+
 def _st_none(keys, parents, data, date):
     return '상태 칸이 없다'
 
 
 STATUS = {'md': _st_md, 'mm': _st_mm, 'fb': _st_fb, 'au': _st_au, 'cal': _st_cal, 'lq': _st_lq,
-          'id': _st_id, 'ei': _st_none, 'mv': _st_none}
+          'id': _st_id, 'ml': _st_ml, 'ei': _st_none, 'mv': _st_none}
 
 
 def load_ledger(repo):

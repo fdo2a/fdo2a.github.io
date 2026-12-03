@@ -55,8 +55,10 @@ REGISTRY = {
         'news/{D}.json': None, 'scorecard.json': None, 'fund_factors.json': None,
         'fomc_dates.json': None, 'fed/seen.json': None, 'fed/statements.json': None,
         'liquidity/state.json': None,
+        'macro_lens.json': None,          # §9 매크로 렌즈 칸(2026-12-03)
         'sector_performance.html': 'market_data.json', 'yield_curve.png': 'market_data.json',
         'fund_board.html': 'fund_board.json', 'auction_table.html': 'auctions.json',
+        'macro_lens_tables.html': 'macro_lens.json',
         'liquidity/table.html': 'liquidity/liquidity.json',
         'liquidity/qra/*.txt': 'liquidity/liquidity.json',
         'releases/*.txt': 'releases/index.json',
@@ -87,6 +89,7 @@ STEP_OF = {
            'scorecard.json': 'collect', 'macro_eval.json': 'macro_eval', 'releases/index.json': 'releases',
            'fed/events.json': 'fed', 'calendar.json': 'calendar', 'auctions.json': 'auctions',
            'liquidity/liquidity.json': 'liquidity', 'telegram/{D}.json': 'telegram',
+           'macro_lens.json': 'macro_lens',
            'news/{D}.json': 'news'},       # US 뉴스 글의 gate 자료(2026-11-22) — fetch_news.py 가 collect 칸을 쓴다
     'kr': {'kr_market_data.json': 'collect', 'kr_session.json': 'collect', 'kr_movers.json': 'collect',
            'kr_fund_view.json': 'collect', 'kr_stance_eval.json': 'collect', 'kr_flows.json': 'collect',

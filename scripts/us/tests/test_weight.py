@@ -67,22 +67,10 @@ def test_measured_2026_08_27_shape_is_only_a_warning_now():
     assert not any('매크로' in x for x in warnings(_doc(sizes), 'us'))
 
 
-def test_abbreviated_cap_does_not_count_the_anatomy_blocks():
-    from us.weight import check_volume as cv
-    body = '<p>' + '가' * 2000 + '</p>'
-    block = '<div class="card"><div data-release="cpi"><p>' + '나' * 1500 + '</p></div></div>'
-    doc = _doc(dict(US_FULL, **{'매크로': 0})).replace(
-        '<h2>매크로</h2>', '<h2>매크로</h2>' + body + block, 1)
-    m = measure(doc, 'us')
-    assert m['sections']['매크로'] >= 3500 and m['macro_ex_anatomy'] < 2400
-    assert not any('매크로' in x and '상한' in x for x in cv(m, True, 'us'))
-
-
-def test_abbreviated_day_caps_macro():
+def test_abbreviated_day_no_longer_caps_macro():
+    """2026-12-03 — 축약일 2,400자 차단 폐지(§9 자산 방향은 매일 같은 논증을 다시 쓴다)."""
     v = check_volume(measure(_doc(US_FULL), 'us'), True, 'us')
-    assert any('매크로' in x and '2400' in x for x in v)
-    ok = dict(US_FULL, **{'매크로': 2000})
-    assert check_volume(measure(_doc(ok), 'us'), True, 'us') == []
+    assert not any('매크로' in x for x in v)
 
 
 def test_short_macro_with_content_does_not_need_padding():

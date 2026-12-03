@@ -54,7 +54,7 @@ def test_every_step_id_runs_the_script_that_writes_its_files(market):
                    'releases': 'fetch_releases.py --datadir data', 'fed': 'collect_fed_events.py',
                    'calendar': 'build_calendar.py', 'auctions': 'build_auctions.py',
                    'liquidity': 'build_liquidity.py', 'telegram': 'fetch_telegram.py',
-                   'news': 'fetch_news.py'},
+                   'news': 'fetch_news.py', 'macro_lens': 'build_macro_lens.py'},
             'kr': {'collect': 'collect_kr_data.py', 'telegram': 'fetch_telegram.py'}}[market]
     for sid, script in want.items():
         assert script in by_id[sid], (sid, by_id.get(sid))

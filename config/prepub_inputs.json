@@ -277,6 +277,13 @@
      ]
     },
     {
+     "path": "<datadir>/macro_lens.json",
+     "class": "writer",
+     "name": "매크로 자산 방향 값",
+     "risk": "§9 고리 카드·연준 고리의 기준선·반영도 숫자 — 수집이 실패하거나 낡으면 그 칸이 무효",
+     "covered_by": "check_numbers 숫자 출처(ml: 칸 — 글 날짜 판·missing·관측일 검사, 매크로 구역은 warn 이라 보고만)"
+    },
+    {
      "path": "<datadir>/macro_next.json",
      "class": "gate",
      "name": "매크로 책(작성자 산출)",
@@ -495,6 +502,13 @@
      "risk": "작성자가 그대로 넣는 생성 표",
      "covered_by": "check_liquidity(liquidity.json·발행본 원장과 대조)",
      "rewritten_by": "build_liquidity --recompute"
+    },
+    {
+     "path": "<datadir>/macro_lens_tables.html",
+     "class": "writer",
+     "name": "매크로 자산 방향 표",
+     "risk": "작성자가 그대로 넣는 생성 표",
+     "covered_by": "check_numbers(표 숫자 칸 ml: 을 macro_lens.json 과 대조)"
     },
     {
      "path": "<datadir>/liquidity/qra/*.txt",

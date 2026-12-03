@@ -74,7 +74,8 @@ OPTIONAL_SECTIONS = ('오늘의 장',)
 # 길이 하한과 비율 문턱은 패딩을 유도하므로 쓰지 않는다. 비율은 measure()의 진단값.
 # 매크로 중복을 억제하는 상한과 필수 섹션의 존재·내용 검사는 유지한다.
 THRESHOLDS = {
-    'us': {'macro_max': 4600, 'macro_max_abbrev': 2400},
+    # 축약일 2,400자 차단은 2026-12-03 뺐다 — §9 자산 방향은 매일 같은 논증을 다시 쓴다(사용자 「매일 반복해도 괜찮아」).
+    'us': {'macro_max': 4600},
     # KR 시황군 2,200·판단군 1,800 절대 하한은 2026-10-13 사용자 결정으로 폐지했다 — 글자
     # 수보다 핵심 시장 정보의 누락을 먼저 본다. 균형(시황군 ≥ 판단군)은 아래 warnings() 의 경고다.
     'kr': {},
@@ -137,8 +138,7 @@ def measure(html_doc, market='us'):
     out = {'sections': sections, 'recap': recap, 'judgment': judgment,
            'ratio': (recap / judgment) if judgment else None, 'missing': missing}
     if market == 'us':
-        # 축약일 2,400자는 발표 해부 블록을 빼고 잰다(2026-11-08) — 발표가 겹친 날 필수 해부가
-        # 접힌 §9 를 넘기지 않게. 블록 경계는 게이트와 같은 파서(us.release_blocks).
+        # 발표 해부 블록을 뺀 §9 글자 수 — 진단값(축약일 차단은 2026-12-03 폐지). 블록 경계는 us.release_blocks.
         from us.release_blocks import without_blocks
         seg = section_slice(html_doc, '매크로')
         out['macro_ex_anatomy'] = prose_chars(without_blocks(seg)) if seg is not None else 0
@@ -154,13 +154,6 @@ def check_volume(m, abbreviated=False, market='us'):
     for title, count in m['sections'].items():
         if title not in OPTIONAL_SECTIONS and title not in m['missing'] and count == 0:
             v.append(f'섹션 「{title}」의 본문이 비어 있다 — 필수 설명을 남길 것')
-
-    if market == 'us' and abbreviated:
-        # 발표일 4,600자는 2026-11-08 사용자 지시로 경고가 됐다(warnings()). 차단은 축약일뿐이다.
-        macro = m.get('macro_ex_anatomy', m['sections'].get('매크로', 0))
-        hi = t['macro_max_abbrev']
-        if macro > hi:
-            v.append(f'매크로가 발표 해부를 빼고 {macro}자로 축약일 상한 {hi}자를 넘는다')
 
     return v
 

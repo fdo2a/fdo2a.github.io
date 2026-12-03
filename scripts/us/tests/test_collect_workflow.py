@@ -101,6 +101,7 @@ def test_us_stamp_runs_after_every_writer_and_before_both_commits():
     names, steps = _steps(WF)
     i = names.index('Stamp collection status')
     for writer in ('Collect', 'Fetch primary releases', 'Sanitize primary releases', 'Evaluate macro regime',
+                   'Build macro lens',
                    'Fetch Telegram channels', 'Fetch Fed events', 'Build the next-ten-days calendar',
                    'Treasury coupon auction results', 'Fed H.4.1 and Treasury refunding (liquidity)',
                    'Sanitize liquidity'):
@@ -188,7 +189,8 @@ def ran(outputs, collect_ok=True):
 SETUP = ['Install CJK font (for chart labels)', 'Install Python deps']
 LEDGER = 'Record new releases (weekly regime ledger)'
 RELEASE_CHAIN = ['Fetch primary releases', 'Sanitize primary releases',
-                 'Cross-check release components', 'Evaluate macro regime']
+                 'Cross-check release components', 'Evaluate macro regime',
+                 'Build macro lens']          # §9 매크로 렌즈(2026-12-03) — 평가 바로 뒤, 수집 성공 때만
 NON_CORE = ['Fetch market news', 'Fetch Telegram channels', 'Fetch Fed events',
             'Refresh FOMC schedule', 'Build the next-ten-days calendar',
             'Treasury coupon auction results']

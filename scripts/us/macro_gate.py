@@ -216,23 +216,28 @@ def _check_transmission(section, macro_eval, v):
         if allowed and d not in allowed:
             v.append(f'§8 {key}: 방향 {d}는 허용 범위 {allowed} 밖이다')
 
-    _check_groups(section, v, abbreviated=bool((macro_eval or {}).get('abbreviated')))
+    ev = macro_eval or {}
+    # 새 방식(매일 전체) 전에 발행된 글은 축약일에 경로 블록을 접었다 — 발행 뒤 재검사가 옛 글을 막지 않게
+    legacy_fold = bool(ev.get('abbreviated')) and str(ev.get('report_date') or '') < ASSET_VIEW_FROM
+    if not legacy_fold:
+        _check_groups(section, v)
     return cells
 
 
-def _check_groups(section, v, abbreviated=False):
-    """Every channel gets a narrated block, and every block names a number.
+# 첫 「매일 전체」 글의 세션 날짜(2026-12-03 §9 자산 방향). 이보다 앞선 축약일 글은 옛 접기 규칙으로 본다.
+ASSET_VIEW_FROM = '2026-12-03'
+
+
+def _check_groups(section, v):
+    """Every channel gets a narrated block, and every block names a number — every day.
 
     The strip alone would say what the macro likes without ever saying why, and a
     block with no figure in it is the 「추이 확인 필요」 non-answer wearing a heading.
 
-    On an abbreviated day (설계 5, 2026-08-30) the channels collapse to the direction
-    strip on purpose — yesterday's reading still stands, so restating it is the
-    duplication we set out to remove. Demanding the prose here would block
-    publication every quiet day, and most days are quiet.
+    The abbreviated-day exemption (설계 5, 2026-08-30) was removed 2026-12-03: the
+    asset-direction argument is restated daily on purpose (user: repetition helps it
+    stick). docs/superpowers/specs/2026-12-03-us-macro-asset-view.md
     """
-    if abbreviated:
-        return
     blocks = parse_group_blocks(section)
     for key, label, _ in TRANSMISSION_GROUPS:
         text = blocks.get(key)

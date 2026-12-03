@@ -209,6 +209,7 @@ print(json.dumps(out, default=str))
 5. **경제지표 (토큰 절약 — 웹서치 최소화)**: 지표 Actual/Previous/기준월의 **1차 출처는 커밋된 `data/econ_indicators.json`**(FRED 확정치, 27종 — 필라 연은은 해부만, 점수 밖). 이 파일을 읽어 그대로 사용하고 **개별 지표를 웹서치로 재확인하지 않는다**. 웹은 아래 두 경우에만 쓴다:
    - (a) **컨센서스(Forecast)와 정확한 발표일**: `econ_indicators.json`에는 없다. `ref_period`가 가장 최근(≈최근 1~2주 내 발표)인 지표에 한해서만 컨센서스·발표일을 타겟 검색한다 — 하루에 보통 1~3개뿐. 오래된 기준월 지표는 Forecast 칸을 비우고 발표일은 기준월로 갈음(웹서치 낭비 금지).
    - (b) **FRED에 없는 지표** — ISM Mfg/Services PMI, S&P Global PMI, ADP, CB Consumer Confidence, NY Fed 1-Yr Inflation Exp.(필라델피아 연은은 2026-11-08 부터 `econ_indicators.json` 에 있다) 이 중 **최근 7일 내 발표된 것만** 검색해 Actual/Forecast/Previous를 채운다. 최근 발표가 아니면 생략 가능.
+   - (c) **§9 자산 방향 값(2026-12-03)** — 기준선·분해·반영도 값(근원 PCE 연율, 실업률−연준 장기 실업률, 업종 몫, 실질 정책금리−중립금리, CCC 스프레드, 대출 태도, 선물 내재 금리, 해외 금리차 등)은 커밋된 `data/macro_lens.json` 이 낸다 — **웹서치로 다시 찾지 않는다.** `missing` 에 있는 행만, 작성에 꼭 필요하면 원출처로 한 번 찾아 연구 원장에 근거를 남긴다. FedWatch 확률은 지금처럼 조사한다.
    - tradingeconomics 캘린더 페이지 **통째 WebFetch 금지**(토큰 과다) — 필요한 항목만 타겟 WebSearch.
 5b. **신규 발표 원문 해부 (2026-08-18 사용자 지시 — 원문을 직접 열어 읽고 숫자를 분석할 것)**: `data/macro_metrics.json`의 `headline_releases`(그날 새로 나온 발표 전부)가 오늘 새로 나온 **발표문**과 기관·URL·그 발표문이 담은 지표들을 지목한다. 항목은 지표가 아니라 발표문 단위다 — CPI YoY와 CPI MoM은 한 건으로 묶여 있다. 목록이 비면 이 항목 전체를 건너뛴다.
 

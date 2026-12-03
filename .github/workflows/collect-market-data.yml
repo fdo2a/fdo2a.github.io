@@ -181,6 +181,17 @@ jobs:
         continue-on-error: true
         run: python scripts/eval_macro_regime.py --datadir data
 
+      - name: Build macro lens
+        id: macro_lens
+        # Non-core (2026-12-03, §9 macro asset view): the numbers the writer copies into
+        # `ml:` slots plus the generated tables. A failed source nulls only its row with a
+        # reason; the file is always written so yesterday's values never pass as today's.
+        if: ${{ !cancelled() && steps.collect.outcome == 'success' && steps.collect.outputs.skipped != 'true' }}
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python scripts/build_macro_lens.py --datadir data
+
       - name: Fetch market news
         id: news                    # stamp_collect.STEP_OF — 이 단계의 결과로 news/D.json 의 run 을 판정한다(2026-11-22)
         if: steps.collect.outputs.skipped != 'true'
@@ -348,6 +359,7 @@ jobs:
           git add data/yields_1600.json 2>/dev/null || true
           git add data/movers.json 2>/dev/null || true
           git add data/macro_metrics.json data/macro_eval.json 2>/dev/null || true
+          git add data/macro_lens.json data/macro_lens_tables.html 2>/dev/null || true
           git add data/scorecard.json 2>/dev/null || true
           # 점검판: JSON 은 늘 있고, HTML 은 그릴 수 없는 날 지워진다 — -A 로 삭제까지 담는다.
           git add data/fund_board.json 2>/dev/null || true

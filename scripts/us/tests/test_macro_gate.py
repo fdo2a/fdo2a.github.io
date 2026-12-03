@@ -513,16 +513,21 @@ STRIP_ONLY = ('<section><h2>매크로</h2>'
               '<p>전달경로 판정은 전일과 같다.</p></section>')
 
 
-def test_full_day_still_requires_narrated_blocks():
+def test_abbreviated_posts_before_the_asset_view_keep_the_old_fold():
+    """새 방식 전 글(축약일, 블록 없이 스트립만)은 발행 뒤 재검사에서도 통과한다 — 그날부터는 매일 블록."""
+    from us.macro_gate import ASSET_VIEW_FROM, _check_transmission
+    old, new = [], []
+    _check_transmission(STRIP_ONLY, {'abbreviated': True, 'report_date': '2026-12-02', 'transmission': {}}, old)
+    _check_transmission(STRIP_ONLY, {'abbreviated': True, 'report_date': ASSET_VIEW_FROM, 'transmission': {}}, new)
+    assert not any('서술 블록' in x for x in old)
+    assert sum('서술 블록' in x for x in new) == 4
+
+
+def test_every_day_requires_narrated_blocks():
+    """2026-12-03 — 축약일 면제 폐지: 경로 블록 넷은 매일 있어야 한다."""
     v = []
-    _check_groups(STRIP_ONLY, v, abbreviated=False)
+    _check_groups(STRIP_ONLY, v)
     assert len(v) == 4
-
-
-def test_abbreviated_day_accepts_strip_without_narration():
-    v = []
-    _check_groups(STRIP_ONLY, v, abbreviated=True)
-    assert v == []
 
 
 def test_macro_next_must_carry_axis_directions():
