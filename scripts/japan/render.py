@@ -33,7 +33,27 @@ def _int(v, signed=True):
     return f'{v:+,}' if signed else f'{v:,}'
 
 
+def core_row_count(d):
+    """코어 표의 행 수 — 게이트가 코어 절의 「N 지표」와 맞대 본다(경고만)."""
+    return len(_core_rows(d))
+
+
+def _us_4w_blank(d):
+    """미국 다리를 US 주간 집계(16:00 ET 컷)에서 가져왔는데 4주를 비운 주 — 같은 기준 주간 값이 4주 연속 없다."""
+    c = d.get('core') or {}
+    return any((c.get(k) or {}).get('source') == 'us_weekly' and (c.get(k) or {}).get('chg_4w_bp') is None
+               for k in ('ust10y', 'usjp2y'))
+
+
 def _t_core(d):
+    note = (' 미 국채와 금리차의 4주는 같은 기준(뉴욕 오후 4시)의 주간 값이 네 주 쌓이기 전까지 비워 둔다.'
+            if _us_4w_blank(d) else '')
+    return _table(['지표', '수준', '1주', '4주', '1년 백분위', '기준일'], _core_rows(d),
+                  '1주는 그 주 시작 전 마지막 값, 4주는 그보다 3주 앞선 마지막 값과 비교한다. '
+                  'JGB는 도쿄, 미 국채는 뉴욕 마감이라 기준일이 다를 수 있다. 엔 선물 백분위는 3년 기준.' + note)
+
+
+def _core_rows(d):
     c, rows = d['core'], []
     for k in ('jgb10y', 'ust10y', 'jgb2y', 'usjp2y'):
         r = c.get(k)
@@ -54,9 +74,7 @@ def _t_core(d):
     if p:
         rows.append(['엔 선물 레버리지 펀드(계약)', _cv(p['lev_net'], _int(p['lev_net'])), _c(p.get('lev_net_chg'), '', 0),
                      _c(p.get('lev_net_chg_4w'), '', 0), str(p['pct_3y']), _e(p['date'])])
-    return _table(['지표', '수준', '1주', '4주', '1년 백분위', '기준일'], rows,
-                  '1주는 그 주 시작 전 마지막 값, 4주는 그보다 3주 앞선 마지막 값과 비교한다. '
-                  'JGB는 도쿄, 미 국채는 뉴욕 마감이라 기준일이 다를 수 있다. 엔 선물 백분위는 3년 기준.')
+    return rows
 
 
 def _t_curve(d):
@@ -89,6 +107,17 @@ def _t_yen(d):
     return t
 
 
+def _hedge_date_note(d):
+    """헤지 표의 미 국채 10년(FRED)이 코어 표 미 국채 10년과 다른 날 값이면 그 날짜를 단다. 코어 표가 US 주간 집계
+    (16:00 ET 컷)를 쓴 주에만 생긴다 — 예전 진단은 두 표가 같은 계열이라 캡션이 그대로다(2026-12-03)."""
+    h, u = d.get('hedged') or {}, (d.get('core') or {}).get('ust10y') or {}
+    day = (h.get('asof') or {}).get('ust')
+    if not day or not u.get('asof') or day == u['asof']:
+        return ''
+    _, m, dd = day.split('-')
+    return f' (미 국채는 {int(m)}월 {int(dd)}일 기준)'
+
+
 def _t_flows(d):
     f, h = d.get('flows'), d.get('hedged')
     out = ''
@@ -107,7 +136,8 @@ def _t_flows(d):
                 ['JGB 10년', f"{h['jgb_10y']:.3f}%"],
                 ['헤지 후 미 국채 − JGB', _signed(h['gap_vs_jgb10'], '%p', 3)]]
         out += _table(['헤지 후 비교', ''], rows,
-                      '근사다. 실제 헤지 비용은 선물환 포인트와 통화 베이시스를 포함해 이보다 수십 bp 벌어질 수 있다.')
+                      '근사다. 실제 헤지 비용은 선물환 포인트와 통화 베이시스를 포함해 이보다 수십 bp 벌어질 수 있다.'
+                      + _hedge_date_note(d))
     return out or '<p class="caption">자금흐름 자료를 받지 못했다.</p>'
 
 
@@ -118,7 +148,7 @@ def _t_equity(d):
                   'TOPIX·은행·REIT·자동차는 상장 ETF(1306·1615·1343·1622)로 본다. 지수 자체가 아니다.')
 
 
-_SIDE = {'A': '인상 지속 쪽', 'B': '인상 중단 쪽', '중립': '중립'}
+_SIDE = {'A': '인상 지속 쪽', 'B': '인상 중단 쪽', '중립': '중립', '보류': '판정 보류'}
 
 
 def _t_signals(d):
@@ -131,8 +161,11 @@ def _t_signals(d):
         thr = '증감 부호' if i['unit'] == '계약' else f"±{abs(i['threshold']):g}{i['unit']}"
         rows.append([_e(i['label']), val, thr, _SIDE[i['side']]])
     t = s['tally']
+    # 보류는 있을 때만 적는다 — 보류 없는 주의 표는 예전과 같다. 보류 = 그 주 입력 값이 없어 판정하지 않은 신호
+    held = f" · 판정 보류 {t['보류']}개" if t.get('보류') else ''
     return _table(['신호', '이번 값', '기준', '가리키는 쪽'], rows,
-                  f"인상 지속 {t['A']}개 · 인상 중단 {t['B']}개 · 중립 {t['중립']}개. 기준은 미리 정해 둔 값이다.")
+                  f"인상 지속 {t['A']}개 · 인상 중단 {t['B']}개 · 중립 {t['중립']}개{held}. 기준은 미리 정해 둔 값이다."
+                  + (' 판정 보류는 이번 주 값이 없어 어느 쪽으로도 세지 않은 신호다.' if held else ''))
 
 
 def _t_next(d):

@@ -293,3 +293,51 @@ def check(html, diag, news_texts=(), digest=None):
         if word in text:
             v.append('buy-side 표기가 남았다')
     return v
+
+
+# ── 경고(발행을 막지 않는다, 2026-12-03) ─────────────────────────────────────────────────────────────
+# 위반 목록(check)과 따로 낸다 — 종료 코드를 바꾸지 않는다. 설계: docs/superpowers/specs/2026-11-20-number-sources.md §21
+_KNUM = {'한': 1, '하나': 1, '두': 2, '둘': 2, '세': 3, '셋': 3, '네': 4, '넷': 4, '다섯': 5, '여섯': 6,
+         '일곱': 7, '여덟': 8, '아홉': 9, '열': 10}
+_NWORD = r'(\d+|' + '|'.join(sorted(_KNUM, key=len, reverse=True)) + r')'
+_N_IND = re.compile(r'(?<![\d.가-힣])' + _NWORD + r'\s*(?:개\s*)?지표')
+_N_WEEKS = re.compile(r'(?<![\d.가-힣])' + _NWORD + r'\s*주\s*(?:째|연속)')
+STREAK_SECTIONS = ('core', 'curve')
+
+
+def _n(word):
+    return int(word) if word.isdigit() else _KNUM[word]
+
+
+def _section_text(fragment):
+    """표를 뺀 절 글자(제목 포함) — 「코어 6 지표」는 <h2> 에도 있었다(W40-W42)."""
+    return re.sub(r'\s+', ' ', _TAG.sub(' ', _TABLE.sub(' ', fragment))).strip()
+
+
+def warnings(html, diag, us_week_end=None):
+    """경고 줄. `us_week_end` = 그 주 미국 마지막 거래일(달력으로 못 정하면 None)."""
+    from japan.render import core_row_count
+    w = []
+    secs = {n: b for n, b in _SEC.findall(html)}
+    core = diag.get('core') or {}
+    # (a) 미국 다리가 그 주 끝까지 오지 않았다 — US 주간 집계(16:00 컷)를 못 써 FRED 로 내려간 주
+    legs = [('미 국채 10년', (core.get('ust10y') or {}).get('asof')),
+            ('미·일 2년 금리차 미국 다리', (core.get('usjp2y') or {}).get('asof_us'))]
+    if us_week_end is None:
+        w.append('그 주 미국 마지막 거래일을 달력(data/market_holidays.json)으로 정하지 못해 미국 다리 기준일을 확인하지 못했다')
+    else:
+        for name, asof in legs:
+            if asof and asof < us_week_end:
+                w.append(f'{name} 기준일 {asof} 이 그 주 미국 마지막 거래일 {us_week_end} 보다 앞선다 — '
+                         f'US 주간 집계(16:00 ET 컷)를 쓰지 못해 FRED 로 쟀고 그 뒤 움직임이 빠졌다. '
+                         f'본문이 미국 쪽을 말할 때 그 날짜를 밝혔는지 본다')
+    # (b) 코어 절의 「N 지표」 ≠ 코어 표 행 수
+    rows = core_row_count(diag)
+    for m in _N_IND.finditer(_section_text(secs.get('core', ''))):
+        if _n(m.group(1)) != rows:
+            w.append(f'코어 절의 「{m.group(0)}」 — 코어 표는 {rows}행이다(같은 방향인 지표 수를 말한 것이면 그대로 둔다)')
+    # (c) 금리·커브 절의 「N주째·N주 연속」 — 코드가 세지 않는 연속
+    for name in STREAK_SECTIONS:
+        for m in _N_WEEKS.finditer(' '.join(_prose(secs.get(name, '')))):
+            w.append(f'{name} 절의 「{m.group(0)}」 — 금리·커브의 연속 주 수는 진단에 없다. 표의 1주·4주로 맞는지 본다')
+    return w

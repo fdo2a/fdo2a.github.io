@@ -81,9 +81,13 @@ def week_news(key, dirs=NEWS_DIRS, japan_dir=JAPAN_NEWS_DIR):
 def cmd_diag(args):
     snap = _load(f'data/weekly_ext/{args.key}.json')
     cal = _load('japan/data/calendar.json')
-    agg_path = Path(f'data/weekly/{args.key}.json')
-    us_agg = _load(agg_path) if agg_path.exists() else None
-    d = C.build(snap, cal, args.key, us_agg)
+    us_agg = _agg(args.key)
+    # 미국 다리(2026-12-03): 같은 주 US 집계가 16:00 컷·그 주 미국 마지막 거래일까지면 수준·1주를 그 집계에서,
+    # 4주는 앞선 세 주 집계도 같은 기준일 때만. 휴장 달력은 US 주간 루틴과 같은 `us` 목록
+    us_prev = {k: _agg(k) for k in (C.shift_key(args.key, -i) for i in (1, 2, 3))}
+    hol = Path('data/market_holidays.json')
+    us_cal = C.us_calendar(_load(hol)) if hol.exists() else None
+    d = C.build(snap, cal, args.key, us_agg, us_prev=us_prev, us_calendar=us_cal)
     Path('japan/data').mkdir(parents=True, exist_ok=True)
     Path(f'japan/data/{args.key}.json').write_text(json.dumps(d, ensure_ascii=False, indent=1),
                                                     encoding='utf-8')
@@ -94,9 +98,18 @@ def cmd_diag(args):
     print(f'japan/data/{args.key}.json — 신호 인상 지속 {t["A"]} · 인상 중단 {t["B"]} · 중립 {t["중립"]} '
           f'· 일정 {len(d["next_events"])} · 일본 뉴스 {len(news)}'
           f'(이번 주 뉴스 후보 {sum(1 for r in news if r.get("digest"))})')
+    ok, why = C.us_leg_ok(us_agg, args.key, us_cal)
+    print(f'  미국 다리: {why}' if ok else f'  ! 미국 다리 FRED 로 — {why}')
+    if t.get('보류'):
+        print(f'  ! 판정 보류 신호 {t["보류"]}개(입력 값 없음)')
     for k, v in d['fetch_status'].items():
         print(f'  ! 스냅샷 실패 {k}: {v}')
     return 0
+
+
+def _agg(key):
+    p = Path(f'data/weekly/{key}.json')
+    return _load(p) if p.exists() else None
 
 
 def cmd_assemble(args):

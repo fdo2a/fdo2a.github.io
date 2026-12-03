@@ -1,4 +1,4 @@
-"""일본 주간 — 코어 6 지표·신호 계산."""
+"""일본 주간 — 코어 지표·신호 계산."""
 from datetime import date, timedelta
 
 from japan import core as C
@@ -75,8 +75,12 @@ def test_hedged_treasury_is_labelled_an_approximation():
 def test_signals_tally_the_two_scenarios():
     d = C.build(_snap(), {'events': []}, '2026-W39')
     s = d['signals']
-    assert set(s['tally']) == {'A', 'B', '중립'}
+    # 이 스냅샷엔 주식 ETF 가 없고 CFTC 가 두 주뿐이다 — 은행주·엔 레버리지 4주 신호는 입력이 없어
+    # 「보류」(중립으로 세지 않는다, 2026-12-03)
+    assert set(s['tally']) == {'A', 'B', '중립', '보류'}
     assert sum(s['tally'].values()) == len(s['items'])
+    held = {i['key'] for i in s['items'] if i['side'] == '보류'}
+    assert held == {'banks_rel_4w', 'yen_lev_4w'} and s['tally']['보류'] == 2
     jgb = next(i for i in s['items'] if i['key'] == 'jgb2y_4w')
     assert jgb['side'] == 'A'          # 2년물이 4주에 +bp → 인상 지속 쪽
 

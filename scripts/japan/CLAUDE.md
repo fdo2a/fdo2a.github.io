@@ -8,7 +8,7 @@ One post per week, on the day MOF posts Friday's JGB curve (next Tokyo business 
 |---|---|
 | `scripts/common/weekly_sources.py` | Parsers + fetchers shared with the US weekly insight (MOF curve and flows, CFTC, yfinance, FRED, fed funds contracts) |
 | `scripts/collect_weekly_data.py` | Snapshot `data/weekly_ext/<KEY>.json`. **No daily collection** — every source returns full history. **Runs only in Actions** (`collect-weekly-data.yml`; routines cannot reach these hosts) — routines check `scripts/ci/snapshot_ready.py` and dispatch |
-| `core.py` | Core six, curve, flows, hedged proxy, positioning, equities, fixed A/B signals. Pure |
+| `core.py` | Core rows, curve, flows, hedged proxy, positioning, equities, fixed A/B signals. Pure |
 | `render.py` | Tables, body contract (`SECTIONS`, `<!--T:name-->`), assembly |
 | `gate.py` | Publish gate; CLI `scripts/check_japan.py` |
 | `news.py` + `scripts/fetch_japan_news.py` | 「이번 주 뉴스」: Yahoo!ファイナンス category lists (`__PRELOADED_STATE__`, paged) + BOJ + NLI → `japan/data/news/<date>.json`, summaries only. Actions `collect-japan-news.yml` |
@@ -16,7 +16,7 @@ One post per week, on the day MOF posts Friday's JGB curve (next Tokyo business 
 ## Invariants
 
 - **Spreads subtract each leg's own latest value**, never the date intersection — a Japanese holiday week leaves no common date and the intersection prints a fake "0bp" (W39: 9/21-23). `leg_spread()` keeps both as-of dates.
-- **US legs take the published close** from `data/weekly/<KEY>.json` when FRED lags (`with_published_close`).
+- **US legs**: level/1w from the same-key `data/weekly/<KEY>.json` only when `us_leg_ok` (cut basis, full US week), 4w only after 4 such weeks, else FRED + `with_published_close`. A None signal input is `보류`, never 중립.
 - **MOF sign: net = acquisition − disposition, + is net buying.** Residents buying foreign bonds is an *outflow*; net selling is the repatriation side. The gate checks 순매수/순매도 against the weekly value, or the 4-week sum when the sentence says 4주.
 - **Hedged UST is an approximation** (US 3M − JGB 1Y; no forward points or basis). `approx: True`; any paragraph mentioning 헤지 must say 근사.
 - **Never `ZQ=F`** — it rolled silently from Sep to Nov on 2026-09-25. Name contract months.
@@ -28,7 +28,7 @@ One post per week, on the day MOF posts Friday's JGB curve (next Tokyo business 
 - **Collect finished JST days** (last 5), **merging**: re-runs keep stored summarised items. Frozen = summarised + lists settled (read, capped, 4 tries). Allowlist `MEDIA_RANK`; paid (`_VipPurchase`) = no body.
 - The `news` section is optional in `ORDER` but always checked for order, uniqueness and title; `data-news` blocks outside it are blocked, ≤3 per category, no `same_event` pair. Flow-direction checks skip it.
 
-When changing this: read `docs/superpowers/specs/2026-09-26-weekly-insight-and-japan-design.md` before touching `core.py` or `gate.py`, and `docs/superpowers/specs/2026-10-18-japan-news-design.md` before touching `news.py`, `fetch_japan_news.py` or the news part of `gate.py`.
+When changing this: read `docs/superpowers/specs/2026-09-26-weekly-insight-and-japan-design.md` and `docs/superpowers/specs/2026-11-20-number-sources.md` §21 before touching `core.py` or `gate.py`, and `docs/superpowers/specs/2026-10-18-japan-news-design.md` before touching `news.py`, `fetch_japan_news.py` or the news part of `gate.py`.
 
 ## Japan daily close brief (2026-10-27)
 

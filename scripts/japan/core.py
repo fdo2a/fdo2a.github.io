@@ -1,4 +1,4 @@
-"""일본 주간 — 코어 6 지표, 커브, 자금흐름, 포지션, 주식 전달, 시나리오 신호. 순수.
+"""일본 주간 — 코어 지표, 커브, 자금흐름, 포지션, 주식 전달, 시나리오 신호. 순수.
 
 한 줄의 질문: **일본이 금리 정상화를 계속할 수 있는 경제인가.** 사슬은
 BOJ → JGB → 엔화·자금흐름 → 일본 기업. 여기서 계산하는 것은 그 사슬의 숫자이고, 해석은
@@ -11,7 +11,12 @@ BOJ → JGB → 엔화·자금흐름 → 일본 기업. 여기서 계산하는 �
 - MOF 순취득은 + 가 순매수. 거주자의 해외채권 순매수는 **자금 유출**, 순매도가 「귀환」쪽이다.
 - 헤지 후 미국채는 **근사**다 — 헤지 비용을 미 3개월 − JGB 1년으로 잡는다. 실제 비용은
   선물환 포인트와 통화 베이시스(수십 bp)를 포함한다. `approx: True` 를 게이트가 본문 라벨로 강제.
-- 시나리오 신호는 1차에서 **코드가 정한 고정 집합**이다. 작성자가 기준을 고르지 않는다.
+- 시나리오 신호는 1차에서 **코드가 정한 고정 집합**이다. 작성자가 기준을 고르지 않는다. 입력이 없는
+  신호는 「보류」다(중립으로 세지 않는다, 2026-12-03).
+- 미 국채 10년 행과 미·일 2년 금리차의 미국 다리는 같은 주 US 주간 집계(16:00 ET 컷)가 그 주 미국 마지막
+  거래일까지 왔을 때 수준·1주를 그 집계에서 가져온다(`us_leg_ok`). 4주는 같은 기준 집계 4주 연속일 때만,
+  아니면 비운다 — 한 창 안에 두 기준을 섞지 않는다. 그 밖에는 FRED + `with_published_close`
+  (설계: docs/superpowers/specs/2026-11-20-number-sources.md §21).
 
 설계: 프로젝트 루트 plan.md 「2026-09-26 US 주간 재구성 + 일본 주간 리포트」.
 """
@@ -131,6 +136,106 @@ def with_published_close(rows, us_agg, tenor):
     return list(rows) + [(end, y['end'])]
 
 
+CUT_BASIS = 'cut_1600_et'
+US_TENORS = ('2Y', '10Y')
+
+
+def shift_key(key, weeks):
+    """ISO 주 키를 `weeks` 주 옮긴다 — 주 번호 산수가 아니라 날짜로(53주가 있는 해)."""
+    y, w = key.split('-W')
+    d = date.fromisocalendar(int(y), int(w), 1) + timedelta(weeks=weeks)
+    yy, ww, _ = d.isocalendar()
+    return f'{yy}-W{ww:02d}'
+
+
+def us_calendar(holidays_json):
+    """`data/market_holidays.json` → (US 휴장일, valid_through) — US 주간 루틴(`routine_due._calendar`)과 같은
+    `us` 목록. 못 읽으면 None(미국 마지막 거래일을 모른다 → 집계를 쓰지 않는다)."""
+    got = (holidays_json or {}).get('us') if isinstance(holidays_json, dict) else None
+    days = got.get('dates') if isinstance(got, dict) else None
+    if not isinstance(days, list) or not got.get('valid_through'):
+        return None
+    return tuple(days), str(got['valid_through'])
+
+
+def us_week_end(key, us_cal):
+    """그 ISO 주의 미국 마지막 거래일 — 금요일에서 휴장을 거슬러(`routine_due.weekly_holds` 와 같은 규칙).
+    달력이 없거나 그 주 금요일을 덮지 못하면 None(추측하지 않는다)."""
+    from ci.routine_due import _trading_back, japan_friday   # 늦은 import — ci → japan.core 순환을 피한다
+    if not us_cal:
+        return None
+    dates, through = us_cal
+    friday = japan_friday(key)
+    try:
+        if friday > date.fromisoformat(through):
+            return None
+    except ValueError:
+        return None
+    return _trading_back(friday, dates).isoformat()
+
+
+def us_leg_ok(agg, key, us_cal):
+    """(쓸 수 있나, 이유). 같은 주 US 주간 집계가 16:00 컷 기준이고, 두 만기의 시작·끝이 있고, complete 이며,
+    끝 날이 그 주 미국 마지막 거래일일 때만 참. 주 중간 집계(complete 이지만 수요일에서 끝남)는 거짓이다."""
+    if not isinstance(agg, dict):
+        return False, 'US 주간 집계 없음'
+    if agg.get('yields_basis') != CUT_BASIS:
+        return False, f"US 주간 집계 국채 기준 {agg.get('yields_basis')!r} ≠ {CUT_BASIS}"
+    y = agg.get('yields') or {}
+    for t in US_TENORS:
+        if (y.get(t) or {}).get('start') is None or (y.get(t) or {}).get('end') is None:
+            return False, f'US 주간 집계에 {t} 시작·끝 없음'
+    if agg.get('complete') is not True:
+        return False, 'US 주간 집계 불완전'
+    last = us_week_end(key, us_cal)
+    if last is None:
+        return False, f'{key} 미국 마지막 거래일을 달력으로 정하지 못함'
+    if agg.get('end_date') != last:
+        return False, f"US 주간 집계 끝 {agg.get('end_date')} ≠ 미국 마지막 거래일 {last}"
+    return True, f'US 주간 집계({CUT_BASIS}, {last})'
+
+
+def _with_level(rows, day, level):
+    """FRED 1년 분포에 집계 수준을 놓는다 — `day` 이전 FRED 값 뒤에 (day, level) 을 붙인다. 분포 기준(FRED 종가)과
+    수준 기준(16:00 컷)이 다른 것은 알던 한계(spec §21)."""
+    return [(d, v) for d, v in rows if d < day and v is not None] + [(day, level)]
+
+
+def _agg_leg(agg, prev, key, us_cal, tenor):
+    """집계 다리 — {value, asof, chg_1w, chg_4w}(레벨 차, % 단위). 4주는 이번 주 포함 4주 연속 같은 기준일 때만."""
+    y = agg['yields'][tenor]
+    chg_4w = None
+    olds = [(prev or {}).get(shift_key(key, -i)) for i in (1, 2, 3)]
+    if all(us_leg_ok(a, shift_key(key, -i), us_cal)[0] for i, a in zip((1, 2, 3), olds)):
+        chg_4w = round(y['end'] - olds[-1]['yields'][tenor]['start'], 4)
+    return {'value': round(y['end'], 4), 'asof': agg['end_date'],
+            'chg_1w': round(y['end'] - y['start'], 4), 'chg_4w': chg_4w}
+
+
+def _agg_rate_row(leg, fred_rows, label):
+    return {'label': label, 'value': round(leg['value'], 3), 'asof': leg['asof'],
+            'chg_1w_bp': _bp(leg['chg_1w']), 'chg_4w_bp': _bp(leg['chg_4w']),
+            'pctile_1y': _pctile(_with_level(fred_rows, leg['asof'], leg['value']), leg['asof']),
+            'source': 'us_weekly'}
+
+
+def _agg_spread(leg, fred_us, jp, start, end, label):
+    """미·일 2년 — 미국 다리는 집계, 일본 다리는 도쿄 마감(`level_changes`). 백분위는 FRED−JGB 1년 분포에 놓는다."""
+    b = level_changes(jp, start, end)
+    if not b:
+        return None
+
+    def diff(x, y):
+        return None if x is None or y is None else _bp(x - y)
+    value = round(leg['value'] - b['value'], 3)
+    hist = [(d, v) for d, v in spread_rows(fred_us, jp) if d < leg['asof']] + [(leg['asof'], value)]
+    return {'label': label, 'value': value,
+            'asof': min(leg['asof'], b['asof']), 'asof_us': leg['asof'], 'asof_jp': b['asof'],
+            'asof_gap_days': abs((date.fromisoformat(leg['asof']) - date.fromisoformat(b['asof'])).days),
+            'chg_1w_bp': diff(leg['chg_1w'], b['chg_1w']), 'chg_4w_bp': diff(leg['chg_4w'], b['chg_4w']),
+            'pctile_1y': _pctile(hist, end), 'source': 'us_weekly'}
+
+
 def yen_positioning(snap, end):
     c = (snap.get('cftc') or {}).get('097741') or {}
     rows = [r for r in c.get('rows') or [] if r['date'] <= end
@@ -222,9 +327,13 @@ SIGNALS = (
 )
 
 
+HOLD = '보류'
+
+
 def _side(key, x, thr):
     if x is None:
-        return '중립'
+        # 입력이 없으면 판정하지 않는다 — 중립으로 세면 「없는 값」이 「기준 안의 값」처럼 읽힌다(2026-12-03)
+        return HOLD
     if key in ('usjp2y_4w', 'usdjpy_4w'):
         if x <= thr:
             return 'A'
@@ -254,7 +363,8 @@ def signals(core, eq, pos):
                       'threshold': thr, 'side': _side(key, val[key], thr), 'why': why})
     tally = {'A': 0, 'B': 0, '중립': 0}
     for i in items:
-        tally[i['side']] += 1
+        tally[i['side']] = tally.get(i['side'], 0) + 1
+    # 보류는 있을 때만 키를 둔다 — 보류가 없는 주의 진단은 예전과 바이트로 같다(W40-W48 재현)
     return {'items': items, 'tally': tally}
 
 
@@ -263,16 +373,26 @@ def next_events(calendar, end, days=14):
     return [e for e in (calendar or {}).get('events') or [] if end < e.get('date', '') <= hi]
 
 
-def build(snap, calendar, key, us_agg=None):
+def build(snap, calendar, key, us_agg=None, us_prev=None, us_calendar=None):
+    """`us_prev` = {앞선 세 주 키: US 주간 집계}, `us_calendar` = `us_calendar(market_holidays.json)`.
+    둘이 없거나 `us_leg_ok` 가 거짓이면 미국 다리는 예전 경로(FRED + `with_published_close`) 그대로다."""
     start, end = week_bounds(key)
     jgb2 = _jgb_rows(snap, '2Y')
     ust2 = with_published_close(_fred(snap, 'DGS2'), us_agg, '2Y')
     ust10 = with_published_close(_fred(snap, 'DGS10'), us_agg, '10Y')
+    if us_leg_ok(us_agg, key, us_calendar)[0]:
+        leg2 = _agg_leg(us_agg, us_prev, key, us_calendar, '2Y')
+        leg10 = _agg_leg(us_agg, us_prev, key, us_calendar, '10Y')
+        ust10y = _agg_rate_row(leg10, _fred(snap, 'DGS10'), '미 국채 10년')
+        usjp2y = _agg_spread(leg2, _fred(snap, 'DGS2'), jgb2, start, end, '미·일 2년 금리차')
+    else:
+        ust10y = _rate_row(ust10, start, end, '미 국채 10년')
+        usjp2y = leg_spread(ust2, jgb2, start, end, '미·일 2년 금리차')
     core = {
         'jgb10y': _rate_row(_jgb_rows(snap, '10Y'), start, end, 'JGB 10년'),
-        'ust10y': _rate_row(ust10, start, end, '미 국채 10년'),
+        'ust10y': ust10y,
         'jgb2y': _rate_row(jgb2, start, end, 'JGB 2년'),
-        'usjp2y': leg_spread(ust2, jgb2, start, end, '미·일 2년 금리차'),
+        'usjp2y': usjp2y,
         'usdjpy': _price_changes(_price(snap, 'USD/JPY'), start, end),
     }
     curve = [r for r in (_rate_row(_jgb_rows(snap, t), start, end, f'JGB {t[:-1]}년')
