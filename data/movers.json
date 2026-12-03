@@ -15,7 +15,7 @@
           "name": "Microsoft (MSFT)",
           "change_pct": -1.98,
           "close": 467.11,
-          "value": 8780179512.2
+          "value": 9335666239.67
         }
       ]
     },
@@ -48,7 +48,7 @@
           "name": "Advanced Micro Devices (AMD)",
           "change_pct": 7.14,
           "close": 490.43,
-          "value": 13230824265.85
+          "value": 13678421574.25
         },
         {
           "name": "Micron Technology (MU)",
@@ -60,7 +60,7 @@
           "name": "NXP Semiconductors (NXPI)",
           "change_pct": 8.85,
           "close": 286.82,
-          "value": 1466115746.3
+          "value": 1488295537.47
         }
       ]
     },
@@ -83,13 +83,13 @@
           "name": "CrowdStrike (CRWD)",
           "change_pct": 13.53,
           "close": 271.62,
-          "value": 5712085653.22
+          "value": 6004782001.85
         },
         {
           "name": "Fortinet (FTNT)",
           "change_pct": 11.32,
           "close": 164.58,
-          "value": 1702685285.56
+          "value": 1724145365.74
         }
       ]
     },
@@ -105,13 +105,13 @@
           "name": "Sandisk (SNDK)",
           "change_pct": 12.27,
           "close": 101.12,
-          "value": 14309234339.38
+          "value": 14451004380.99
         },
         {
           "name": "Dell Technologies (DELL)",
-          "change_pct": 5.3,
-          "close": 376.09,
-          "value": 2538457039.28
+          "change_pct": 5.33,
+          "close": 376.18,
+          "value": 2731969954.99
         }
       ]
     }
@@ -119,7 +119,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-03",
-    "collected_at": "2026-12-04T06:15:19+09:00",
+    "collected_at": "2026-12-04T06:44:43+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,

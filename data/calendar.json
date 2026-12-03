@@ -1,6 +1,6 @@
 {
   "report_date": "2026-12-03",
-  "generated": "2026-12-04 06:16 KST",
+  "generated": "2026-12-04 06:45 KST",
   "horizon_days": 10,
   "events": [
     {
@@ -271,7 +271,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-03",
-    "collected_at": "2026-12-04T06:16:12+09:00",
+    "collected_at": "2026-12-04T06:45:34+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
     "response": "ok",
     "required_ok": true,
