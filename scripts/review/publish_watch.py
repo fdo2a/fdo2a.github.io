@@ -63,12 +63,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ── 글 막힘(즉시 알림, 2026-11-22 — 설계 instant_telegram v1.4, spec 2026-11-22-prepub-hold.md 「글 막힘 알림」) ──
 # 대상 섹션. 발행 전 검토가 붙는 섹션이 생기면 여기에 한 줄을 더한다 — key·이름표·글 경로는 섹션 공통이다.
-HOLD_SECTIONS = ('us', 'us-news', 'kr', 'kr-news', 'jp')   # us-news = US 뉴스·산업 news/<D>.html (11/28), kr·kr-news = KR 일간·뉴스 (11/30), jp = 일본 일간 (12/03)
+HOLD_SECTIONS = ('us', 'us-news', 'kr', 'kr-news', 'jp',   # us-news = US 뉴스·산업 news/<D>.html (11/28), kr·kr-news = KR 일간·뉴스 (11/30), jp = 일본 일간 (12/03)
+                 'us-weekly', 'kr-weekly', 'jp-weekly')    # 주간 셋 (12/03) — 날짜는 그 주 금요일, 글은 weekly/<KEY>.html 등
 # 막힘이 풀렸나(그 날짜 글이 이 판에 있나)를 볼 때만 WATCH_PATHS 에 더해 읽는 글 폴더 — KR 뉴스(2026-11-30)·일본 일간
 # (2026-12-03). WATCH_PATHS 에 넣으면 기록·건별 알림도 그 폴더를 보게 된다(둘 다 검증 기록이 없다).
-HOLD_EXTRA_PATHS = ('kr/news', 'japan/daily')
+HOLD_EXTRA_PATHS = ('kr/news', 'japan/daily', 'weekly', 'kr/weekly', 'japan/posts')
 HOLD_DIR = 'reviews/prepublish/{section}'
 HOLD_WINDOW = timedelta(days=7)               # 파일 이름의 날짜가 오늘(KST)에서 7일 안인 것만 본다
+# 주간은 막힌 주를 2주 뒤까지 늦게 올릴 수 있어(routine_due LATE_WEEKS) 그 금요일에서 21일 안을 본다
+HOLD_WINDOW_SECTION = {'us-weekly': timedelta(days=21), 'kr-weekly': timedelta(days=21),
+                       'jp-weekly': timedelta(days=21)}
 HOLD_SHIP = '_hold_ship'                      # 이번 실행이 살아 있다고 확인한 막힘 사건 id — 상태 파일에 저장하지 않는다
 # 부호 → 이유(닫힌 표). 기록의 `reason` 글자는 옮기지 않는다. 집합은 prepub_review 의 NOT_RUN ∪ HOLD_CODES 와 같다(시험).
 HOLD_REASON = {
@@ -939,7 +943,7 @@ def _hold_live(root, tip, tree, today):
             if not m or not _real_date(m.group(1)):
                 continue
             d = m.group(1)
-            if not today - HOLD_WINDOW <= date.fromisoformat(d) <= today + timedelta(days=1):
+            if not today - HOLD_WINDOW_SECTION.get(section, HOLD_WINDOW) <= date.fromisoformat(d) <= today + timedelta(days=1):
                 continue
             if V.post_path(section, d) in tree:                 # 그 날짜 글이 이 판에 있다 — 막힘이 아니다
                 continue

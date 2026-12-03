@@ -317,7 +317,8 @@ def test_the_text_comes_only_from_closed_tables(tmp_path, rec):
 def test_the_reason_table_is_exactly_the_eighteen_codes():
     assert set(W.HOLD_REASON) == set(P.NOT_RUN) | set(P.HOLD_CODES) and len(W.HOLD_REASON) == 18
     assert set(W.HOLD_NEXT_TEXT) == set(P.NEXT_VALUES)
-    assert W.HOLD_SECTIONS == ('us', 'us-news', 'kr', 'kr-news', 'jp')   # us-news 11/28, KR 일간·뉴스 11/30, 일본 일간 12/03
+    assert W.HOLD_SECTIONS == ('us', 'us-news', 'kr', 'kr-news', 'jp',   # us-news 11/28, KR 일간·뉴스 11/30, 일본 일간 12/03
+                               'us-weekly', 'kr-weekly', 'jp-weekly')    # 주간 셋 12/03
 
 
 def test_the_kst_overflow_is_an_unknown_time_not_a_crash(tmp_path):
@@ -1032,3 +1033,48 @@ def test_jp_daily_is_a_label_but_not_a_record_target_path():
     """`_PATH`·`TARGETS` 에 jp 가 없다 — 일본 일간 글마다 「기록 없음」 경보·미발행 감시가 생기지 않는다."""
     assert V.post_path('jp', D) == f'japan/daily/{D}.html' and V.LABEL['jp'] == '일본 일간'
     assert V.target_of(f'japan/daily/{D}.html') is None and 'jp' not in V.TARGETS
+
+
+# ── 주간 셋(2026-12-03, 주간 설계 v1.4) ─────────────────────────────────────────────────────
+
+WF = '2026-11-13'                          # 2026-W46 의 금요일
+
+
+@pytest.mark.parametrize('section,post,label', [('us-weekly', 'weekly/2026-W46.html', 'US 주간'),
+                                                ('kr-weekly', 'kr/weekly/2026-W46.html', 'KR 주간'),
+                                                ('jp-weekly', 'japan/posts/2026-W46.html', '일본 주간')])
+def test_a_weekly_hold_lives_three_weeks_and_closes_when_the_week_post_lands(tmp_path, section, post, label):
+    """세운 주간 — 날짜는 그 주 금요일. 늦은 글이 2주 뒤까지 올라올 수 있어 21일 동안 살아 있고,
+    그 주의 글(`<KEY>.html`)이 올라가면 닫힌다."""
+    repo = F.init(tmp_path)
+    st = base_state(repo, at(11, 14, 7))
+    F.write(repo, f'reviews/prepublish/{section}/{WF}.json',
+            P._dumps(dict(hold_rec('recovery_needed', 'person', attempt=1, date=WF), section=section)))
+    F.commit(repo, f'Hold {WF} {P.HOLD_TITLE[section]}')
+    run(st, repo, at(11, 28, 8))                                      # 15일 뒤 — 일간(7일)이면 이미 안 본다
+    (ev,) = holds(st)
+    assert ev['key'] == f'hold:{section}:{WF}' and ev['text'].startswith(f'[글 막힘] {label} 11/13 · ')
+    assert W._key_label(ev['key']) == f'{label} 11/13 글 막힘'
+    F.write(repo, post, '<p>주간</p>')
+    F.commit(repo, f'Add {section} 2026-W46')
+    run(st, repo, at(11, 28, 9))
+    assert [e['status'] for e in holds(st)] == ['cancelled'] and st['holds'][f'hold:{section}:{WF}']['live'] is False
+
+
+def test_a_weekly_hold_older_than_three_weeks_is_not_read(tmp_path):
+    repo = F.init(tmp_path)
+    st = base_state(repo, at(11, 14, 7))
+    F.write(repo, f'reviews/prepublish/us-weekly/{WF}.json',
+            P._dumps(dict(hold_rec('recovery_needed', 'person', attempt=1, date=WF), section='us-weekly')))
+    F.commit(repo, 'Hold weekly')
+    run(st, repo, at(12, 5, 8))                                       # 22일 뒤
+    assert holds(st) == []
+
+
+def test_weekly_sections_are_labels_but_not_record_target_paths():
+    """주간 글 경로는 금요일 날짜의 ISO 주로 짓는다. `_PATH`·`TARGETS` 에는 없다(검증 기록·미발행 감시 밖)."""
+    assert V.post_path('us-weekly', WF) == 'weekly/2026-W46.html'
+    assert V.post_path('kr-weekly', WF) == 'kr/weekly/2026-W46.html'
+    assert V.post_path('jp-weekly', WF) == 'japan/posts/2026-W46.html'
+    assert V.target_of('weekly/2026-W46.html') is None and 'us-weekly' not in V.TARGETS
+    assert 'weekly' not in W.WATCH_PATHS and 'weekly' in W.HOLD_EXTRA_PATHS

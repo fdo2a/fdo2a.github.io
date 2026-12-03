@@ -24,9 +24,13 @@ TARGETS = {'us': 'posts/{date}.html', 'kr': 'kr/posts/{date}.html'}
 # KR 뉴스(2026-11-30)는 글 경로·이름표만 — 발행 감시의 「[글 막힘] KR 뉴스」가 `post_path`·`LABEL` 을 쓴다. `_PATH` 에는
 # 넣지 않는다: KR 뉴스에는 검증 기록이 없어(config/prepub_gates.json 에 kr-news 시장이 없다) 글마다 「기록 없음」 경보가 난다.
 # 일본 일간(2026-12-03)도 같은 까닭으로 글 경로·이름표만 — 「[글 막힘] 일본 일간」. 미발행 감시(TARGETS)에도 넣지 않는다.
+# 주간 셋(2026-12-03)도 같다 — 글 경로·이름표만. 날짜는 그 주의 금요일이고 글 경로는 그 날짜의 ISO 주(`{key}`)로 짓는다.
 RECORD_TARGETS = dict(TARGETS, **{'us-news': 'news/{date}.html', 'kr-news': 'kr/news/{date}.html',
-                                  'jp': 'japan/daily/{date}.html'})
-LABEL = {'us': 'US 일간', 'kr': 'KR 일간', 'us-news': 'US 뉴스·산업', 'kr-news': 'KR 뉴스', 'jp': '일본 일간'}
+                                  'jp': 'japan/daily/{date}.html',
+                                  'us-weekly': 'weekly/{key}.html', 'kr-weekly': 'kr/weekly/{key}.html',
+                                  'jp-weekly': 'japan/posts/{key}.html'})
+LABEL = {'us': 'US 일간', 'kr': 'KR 일간', 'us-news': 'US 뉴스·산업', 'kr-news': 'KR 뉴스', 'jp': '일본 일간',
+         'us-weekly': 'US 주간', 'kr-weekly': 'KR 주간', 'jp-weekly': '일본 주간'}
 _PATH = {'us': re.compile(r'^posts/(\d{4}-\d{2}-\d{2})\.html$'),
          'kr': re.compile(r'^kr/posts/(\d{4}-\d{2}-\d{2})\.html$'),
          'us-news': re.compile(r'^news/(\d{4}-\d{2}-\d{2})\.html$')}
@@ -84,6 +88,10 @@ def target_of(path):
 
 
 def post_path(market, date):
+    if '{key}' in RECORD_TARGETS[market]:     # 주간 — 금요일 날짜 → ISO 주
+        from datetime import date as _d
+        y, w, _ = _d.fromisoformat(date).isocalendar()
+        return RECORD_TARGETS[market].format(key=f'{y}-W{w:02d}')
     return RECORD_TARGETS[market].format(date=date)
 
 
