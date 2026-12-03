@@ -92,6 +92,28 @@ def parse_spark(responses, session, prev):
     return got, bad
 
 
+def base_closes(responses, day):
+    """spark 응답 목록 → ({code: 비중 날짜 `day` 의 일봉 종가}, {code: 사유}). 비중 굴리기의 분모(설계 ① 고침, 12/03)."""
+    got, bad = {}, {}
+    for resp in responses or []:
+        for it in ((resp or {}).get('spark') or {}).get('result') or []:
+            sym = it.get('symbol') or ''
+            code = sym[:-2] if sym.endswith('.T') else sym
+            try:
+                r = it['response'][0]
+                days = {_jst(a).strftime('%Y-%m-%d'): b
+                        for a, b in zip(r.get('timestamp') or [], r['indicators']['quote'][0]['close'])}
+            except (KeyError, IndexError, TypeError) as e:
+                bad[code] = f'응답 모양이 다르다({type(e).__name__})'
+                continue
+            v = days.get(day)
+            if isinstance(v, (int, float)) and v > 0:
+                got[code] = float(v)
+            else:
+                bad[code] = f'비중 날짜 {day} 일봉이 없다'
+    return got, bad
+
+
 def _col(ref):
     return re.match(r'[A-Z]+', ref).group(0)
 
@@ -142,17 +164,25 @@ def fail(why, **extra):
     return dict({'ok': False, 'why': why}, **extra)
 
 
-def build(session, prev, weights, prices, nikkei, sectors17):
+def build(session, prev, weights, prices, nikkei, sectors17, base=None):
     """weights = parse_weights 결과, prices = parse_spark 의 (got, bad), nikkei = 스냅샷 `indices.nikkei`,
-    sectors17 = {code: 1..17}. → 스냅샷 `contrib`."""
+    sectors17 = {code: 1..17}. → 스냅샷 `contrib`.
+
+    비중 날짜 m 이 prev 보다 이르면(12/02 실측: 공식 CSV 는 월말 기준으로 12/1 에 한 번 올라오고 12/3 까지 그대로)
+    `base` = {'index': 날짜 m 의 닛케이 공식 종가, 'closes': (base_closes 결과)} 로 굴린다. 가격가중이라
+    f_i / D = w_i(m) · I(m) / p_i(m) 이고 기여_i = (p_i − p_i,prev) · f_i / D. m = prev 이면 지금 식과 같다.
+    m 과 그날 사이에 환산계수·제수·구성이 바뀌면 합계 검사(±0.5엔)가 걸러 낸다."""
     if not (nikkei or {}).get('ok') or not (nikkei.get('denom') or {}).get('value'):
         return fail('닛케이 공식 종가·직전 세션 분모가 없다')
     if (nikkei['denom'].get('date')) != prev:
         return fail(f'닛케이 분모 날짜 {nikkei["denom"].get("date")} ≠ 직전 세션 {prev}')
     if weights is None:
         return fail('비중 CSV 를 읽지 못했다')
-    if weights['date'] != prev:
+    rolled = weights['date'] != prev
+    if rolled and not (weights['date'] < prev and base):
         return fail(f'비중 CSV 날짜 {weights["date"]} ≠ 직전 세션 {prev}', weights_date=weights['date'])
+    if rolled and not ((base or {}).get('index') or 0) > 0:
+        return fail(f'비중 날짜 {weights["date"]} 의 닛케이 공식 종가가 없다', weights_date=weights['date'])
     got, bad = prices
     rows = weights['rows']
     missing = [r['code'] for r in rows if r['code'] not in got]
@@ -162,15 +192,22 @@ def build(session, prev, weights, prices, nikkei, sectors17):
     nosec = [r['code'] for r in rows if r['code'] not in sectors17]
     if nosec:
         return fail(f'업종을 모르는 종목 {len(nosec)}개 — {", ".join(nosec[:5])}', weights_date=weights['date'])
+    if rolled:
+        bgot, bbad = base['closes']
+        nobase = [r['code'] for r in rows if r['code'] not in bgot]
+        if nobase:
+            why = '; '.join(f'{c} {bbad.get(c, "응답에 없다")}' for c in nobase[:3])
+            return fail(f'비중 날짜 {weights["date"]} 종가 없음 {len(nobase)}종목 — {why}', weights_date=weights['date'])
     i_prev, i_now = nikkei['denom']['value'], nikkei['value']
     change = i_now - i_prev
     stocks = []
     for r in rows:
         p0, p1 = got[r['code']]
         rr = p1 / p0 - 1
+        c = (r['weight'] * base['index'] * (p1 - p0) / bgot[r['code']]) if rolled else i_prev * r['weight'] * rr
         stocks.append({'code': r['code'], 'name_ja': r['name_ja'], 'name_ko': NM.name_ko(r['code']),
                        'sector17': sectors17[r['code']], 'close': p1, 'prev_close': p0,
-                       'chg_pct': round(rr * 100, 2), 'contrib': i_prev * r['weight'] * rr})
+                       'chg_pct': round(rr * 100, 2), 'contrib': c})
     total = sum(s['contrib'] for s in stocks)
     if abs(total - change) > TOLERANCE_YEN:
         return fail(f'기여 합계 {total:.2f}엔 ≠ 공식 등락 {change:.2f}엔(허용 {TOLERANCE_YEN}엔) — '
@@ -186,7 +223,8 @@ def build(session, prev, weights, prices, nikkei, sectors17):
     for b in sectors:
         b['contrib'] = round(b['contrib'], 4)
     stocks.sort(key=lambda s: -s['contrib'])
-    return {'ok': True, 'why': None, 'weights_date': weights['date'], 'index_prev': i_prev, 'index': i_now,
+    return {'ok': True, 'why': None, 'weights_date': weights['date'], 'weights_rolled': rolled,
+            'index_prev': i_prev, 'index': i_now,
             'index_change': round(change, 2), 'sum': round(total, 2), 'stocks': stocks, 'sectors': sectors,
             'names_missing': [s['code'] for s in stocks if not s['name_ko']]}
 

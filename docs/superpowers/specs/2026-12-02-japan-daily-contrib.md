@@ -13,6 +13,14 @@
   기사만** 근거로 했다 — 단독 기사(「村田製作所 <6981> が４日続伸」)·묶음 기사(「*任天堂<7974> 8643 -343」) 둘 다 이 꼴이고,
   순위표·기술 신호 기사는 설명문에 코드가 없어 저절로 빠진다. 이름 글자 맞추기보다 엄격하다.
 - 업종 합계는 TOPIX-17 기준 — 12/1 정보통신·서비스 110.2엔(닛케이 자체 36업종 「情報通信」 은 114.0엔으로 다르다).
+## 첫 실제 수집에서 꺼짐 → 고침 (2026-12-03)
+- **증상**: 12/2 글의 기여도가 꺼졌다(`contrib.ok: false` → 43종목 표본). 사유 「비중 CSV 날짜 2026-11-30 ≠ 직전 세션 2026-12-01」.
+- **원인 1 — 비중 CSV 는 매일이 아니라 월말 기준으로 보인다.** Last-Modified 2026-12-01 07:05 GMT, 日付 2026/11/30. 12/2 18:33·21:42 JST, 12/3 15:16 JST 에도 그대로 11/30. 한 번 본 것이라 「매달 한 번」은 추정이다. 「날짜 = prev」 검사로는 월말 다음 첫 세션 하루만 켜진다.
+- **원인 2 — spark 일봉이 하루씩 빠진다.** range=3mo 225종목 중 60일 가운데 약 15일에 1-2종목 일봉이 없다(12/1 3382, 11/27 9434, 11/26 7912·2503, 11/25 8591, 9/8·10/14 8306). 「종가 없음」 으로 하루 넷 중 하나는 꺼질 자리다. v8 chart(`/v8/finance/chart/<code>.T?range=3mo&interval=1d`)는 같은 날 그 일봉이 있고 응답 모양이 spark `response[0]` 과 같다.
+- **고침**: 가격가중이라 I = Σ p·f/D → f_i/D = w_i(m)·I(m)/p_i(m) (m = 비중 날짜). 기여_i = w_i(m)·I(m)·(p_i(S) − p_i(prev))/p_i(m). m = prev 이면 옛 식 I_prev·w·r 과 같다. I(m) 은 공식 종가 CSV, p_i(m) 은 spark 일봉. m 과 그날 사이에 환산계수·제수·구성이 바뀌면 합계 검사(±0.5엔)가 걸러 낸다. m > prev 이거나 재료가 없으면 꺼진다(지금처럼). spark 가 빠뜨린 종목만 chart 로 하나씩 다시 받는다(최대 `REFILL_MAX` = 10, 넘으면 받지 않고 꺼진다 — 그건 일봉 빠짐이 아니라 다른 고장).
+- **실측**: 12/2 를 11/30 비중·I(11/30) = 60070.75 로 굴림 → Σ **276.88 = 공식 276.88**(3382 의 12/1 일봉 2194.5 는 chart 로 채움). 상위 도쿄일렉트론 +87.0, 패스트리테일링 +69.6, 리쿠르트 +63.2, 하위 소프트뱅크그룹 −80.9. 12/1(굴리지 않음) 285.10 = 공식 그대로.
+- **범위 밖 — 일어난 적 없음**: 월중 구성 종목 교체·환산계수 변경일(합계 검사가 꺼 버린다, 일어나면 그때 본다), chart 도 같은 날 빠뜨리는 경우.
+
 ## Measured facts (local, 2026-12-02 01:00-02:30 JST)
 - **Weights**: `https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_stock_average_weight_jp.csv` (CP932, header `日付,コード,社名,業種,セクター,ウエート`, 225 rows + 1 copyright footer row with no ウエート, weights in % with 4 decimals, sum 100.0001%). At 2026-12-02 01:56 JST its 日付 was 2026/11/30 (the prev session of 12/1). The component/weight HTML pages are behind Cloudflare (403); this CSV path is not. Same host as the official Nikkei close CSV the collector already reads (`nikkei_stock_average_daily_jp.csv`).
 - **Identity**: Nikkei = Σ p·f / D. With prev-close weights w_{i,S-1} and returns r_i, Δindex = I_{S-1}·Σ w_{i,S-1}·r_i exactly while D and factors are unchanged.

@@ -26,13 +26,13 @@ def _spark():
         return json.load(fh)
 
 
-def weights_csv():
-    """실제 CSV 와 같은 꼴(CP932, 머리줄, 꼬리 저작권 줄) — 값만 지어낸 것."""
+def weights_csv(day=P):
+    """실제 CSV 와 같은 꼴(CP932, 머리줄, 꼬리 저작권 줄) — 값만 지어낸 것. `day` = CSV 의 날짜 열."""
     codes = [it['symbol'][:-2] for o in _spark() for it in o['spark']['result']]
     rest = (100.0 - sum(BIG.values())) / (len(codes) - len(BIG))
     lines = ['日付,コード,社名,業種,セクター,ウエート']
     for c in codes:
-        lines.append(f'"{P.replace("-", "/")}","{c}","社名{c}","業種","セクター","{BIG.get(c, rest):.4f}%"')
+        lines.append(f'"{day.replace("-", "/")}","{c}","社名{c}","業種","セクター","{BIG.get(c, rest):.4f}%"')
     lines.append('"本資料は日経の著作物であり"')
     return ('\r\n'.join(lines) + '\r\n').encode('cp932')
 
@@ -157,3 +157,48 @@ def test_jpx_listing_parse_by_column_letter():
 
 def test_is_on():
     assert C.is_on({'contrib': {'ok': True}}) and not C.is_on({'contrib': {'ok': False}}) and not C.is_on({})
+
+
+# ── 월말 비중 굴리기 (12/03 실측: 공식 CSV 는 11/30 날짜로 12/1 에 올라와 12/3 까지 그대로) ─────────────
+
+M, I_M = '2026-11-25', 58000.0          # 고정 자료에서 225 종목 일봉이 다 있는 날
+
+
+def rolled_change(day, index, closes):
+    """굴린 식의 합계 — f_i/D = w_i·I(m)/p_i(m), 기여_i = (p_i − p_i,prev)·f_i/D."""
+    got, _ = C.parse_spark(_spark(), S, P)
+    return sum(r['weight'] * index * (got[r['code']][1] - got[r['code']][0]) / closes[r['code']]
+               for r in C.parse_weights(weights_csv(day))['rows'])
+
+
+def _rolled(day=M, index=I_M):
+    w = C.parse_weights(weights_csv(day))
+    base = {'index': index, 'closes': C.base_closes(_spark(), day)}
+    nk = dict(NIKKEI, value=round(I_PREV + rolled_change(M, I_M, C.base_closes(_spark(), M)[0]), 2))
+    return w, base, nk
+
+
+def test_rolled_month_end_weights_sum_matches():
+    w, base, nk = _rolled()
+    c = _build(weights=w, base=base, nikkei=nk)
+    assert c['ok'] and c['weights_rolled'] and c['weights_date'] == M
+    assert abs(c['sum'] - c['index_change']) <= 0.01
+    # 같은 비중을 직전 세션 것으로 보고 옛 식(I_prev·w·r)에 넣으면 합계가 어긋난다 — 굴리기가 실제로 값을 바꾼다
+    old = _build(weights=dict(w, date=P), nikkei=nk)
+    assert not old['ok'] and '기여 합계' in old['why']
+    assert _build()['weights_rolled'] is False
+
+
+def test_rolled_needs_base_and_earlier_date():
+    w, base, nk = _rolled()
+    assert '비중 CSV 날짜' in _build(weights=w, nikkei=nk)['why']                       # 굴릴 재료가 없다
+    later = dict(w, date='2026-12-02')
+    assert '비중 CSV 날짜' in _build(weights=later, base=base, nikkei=nk)['why']        # 비중이 직전 세션보다 늦다
+    assert '공식 종가가 없다' in _build(weights=w, base=dict(base, index=None), nikkei=nk)['why']
+
+
+def test_rolled_base_bar_gap_fails_with_code():
+    """고정 자료의 실제 빈칸 — 11/27 에 9434 일봉이 없다(spark 가 하루씩 빠뜨린다, 12/03 실측)."""
+    w, base, nk = _rolled(day='2026-11-27')
+    c = _build(weights=w, base=base, nikkei=nk)
+    assert not c['ok'] and '종가 없음 1종목' in c['why'] and '9434' in c['why']

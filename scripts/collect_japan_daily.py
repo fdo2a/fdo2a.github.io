@@ -46,6 +46,9 @@ NIKKEI_CSV = 'https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average
 NIKKEI_WEIGHTS = 'https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_stock_average_weight_jp.csv'
 SPARK = 'https://query1.finance.yahoo.com/v7/finance/spark'
 SPARK_BATCH = 20
+SPARK_RANGE = '3mo'      # 비중 CSV 는 월말 기준(12/03 실측) — 그 날짜 일봉까지 닿아야 굴릴 수 있다
+CHART = 'https://query1.finance.yahoo.com/v8/finance/chart'
+REFILL_MAX = 10          # spark 가 일봉을 빠뜨린 종목만 chart 로 다시 받는다(12/03 실측: 60일 중 15일, 하루 1-2종목)
 JPX_LISTING = 'https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsx'
 SECTOR17_PATH = os.path.join('japan', 'data', 'daily', 'jpx_sector17.json')
 BOJ_API = 'https://www.stat-search.boj.or.jp/api/v1'
@@ -362,20 +365,56 @@ def _sectors17(fetch, codes, root, status):
     return book['codes']
 
 
+def _refill(fetch, responses, codes, session, prev, day, status):
+    """spark 가 일봉을 빠뜨린 종목(12/03 실측: 12/1 3382 등 60일 중 15일)을 chart 로 다시 받아 응답을 갈아 끼운다.
+    `day` = 비중 날짜(굴릴 때) 또는 None. 빠진 종목이 REFILL_MAX 를 넘으면 받지 않는다(그대로 실패로 간다)."""
+    got, _ = CB.parse_spark(responses, session, prev)
+    need = {c for c in codes if c not in got}
+    if day:
+        need |= {c for c in codes if c not in CB.base_closes(responses, day)[0]}
+    if not need:
+        return responses
+    if len(need) > REFILL_MAX:
+        status['contrib_refill'] = f'종가·일봉이 빠진 종목 {len(need)}개 — {REFILL_MAX}개를 넘어 다시 받지 않았다(일봉 빠짐이 아닌 다른 고장)'
+        return responses
+    try:
+        extra = fetch.chart(sorted(need))
+    except Exception as e:
+        status['contrib_refill'] = f'chart 로 다시 받기 실패 — {_why(e)}'
+        return responses
+    back = {(it.get('symbol') or '')[:-2] for r in extra for it in ((r or {}).get('spark') or {}).get('result') or []}
+    kept = [{'spark': {'result': [it for it in ((r or {}).get('spark') or {}).get('result') or []
+                                  if (it.get('symbol') or '')[:-2] not in back]}} for r in responses or []]
+    status['contrib_refill'] = f'chart 로 다시 받음: {", ".join(sorted(need))} (받은 것 {len(back)}개)'
+    return kept + list(extra)
+
+
 def _contrib(fetch, session, prev, nikkei, status, root):
-    """닛케이 기여도(`japan/daily_contrib.py`). 실패는 `contrib.ok=False` 와 사유 — 발행은 막지 않는다."""
+    """닛케이 기여도(`japan/daily_contrib.py`). 실패는 `contrib.ok=False` 와 사유 — 발행은 막지 않는다.
+    비중 CSV 는 월말 기준이라(12/03 실측) 날짜가 prev 보다 이르면 그날 닛케이 공식 종가·종목 종가로 굴린다."""
     try:
         weights = CB.parse_weights(fetch.nikkei_weights())
     except Exception as e:
         status['contrib'] = f'비중 CSV — {_why(e)}'
         return CB.fail(f'비중 CSV 를 받지 못했다 — {_why(e)}')
     codes = [r['code'] for r in weights['rows']]
+    day = weights['date'] if weights['date'] < prev else None
     try:
-        prices = CB.parse_spark(fetch.spark(codes), session, prev)
+        responses = fetch.spark(codes)
     except Exception as e:
         status['contrib'] = f'종가 묶음 — {_why(e)}'
         return CB.fail(f'종가 묶음을 받지 못했다 — {_why(e)}', weights_date=weights['date'])
-    c = CB.build(session, prev, weights, prices, nikkei, _sectors17(fetch, codes, root, status))
+    responses = _refill(fetch, responses, codes, session, prev, day, status)
+    prices = CB.parse_spark(responses, session, prev)
+    base = None
+    if day:
+        try:
+            idx = PR.nikkei_official(fetch.nikkei_csv(), day)
+        except Exception as e:
+            idx = None
+            status['contrib_base'] = f'닛케이 CSV — {_why(e)}'
+        base = {'index': idx, 'closes': CB.base_closes(responses, day)}
+    c = CB.build(session, prev, weights, prices, nikkei, _sectors17(fetch, codes, root, status), base=base)
     status['contrib'] = 'ok' if c['ok'] else c['why']
     if c.get('names_missing'):
         status['contrib_names'] = '한국어 이름 없음: ' + ', '.join(c['names_missing'])
@@ -478,9 +517,25 @@ class Live:
         out = []
         for i in range(0, len(codes), SPARK_BATCH):
             syms = ','.join(f'{c}.T' for c in codes[i:i + SPARK_BATCH])
-            r = s.get(f'{SPARK}?symbols={syms}&range=5d&interval=1d', timeout=30)
+            r = s.get(f'{SPARK}?symbols={syms}&range={SPARK_RANGE}&interval=1d', timeout=30)
             r.raise_for_status()
             out.append(r.json())
+            time.sleep(1)
+        return out
+
+    def chart(self, codes):
+        """spark 가 빠뜨린 종목만 v8 chart 로 하나씩 — 결과를 spark 응답 한 묶음 모양으로 감싼다(meta·timestamp·close 같은 꼴)."""
+        import time
+        from curl_cffi import requests as cr
+        s = cr.Session(impersonate='chrome')
+        out = []
+        for c in codes:
+            try:
+                r = s.get(f'{CHART}/{c}.T?range={SPARK_RANGE}&interval=1d', timeout=30)
+                r.raise_for_status()
+                out.append({'spark': {'result': [{'symbol': f'{c}.T', 'response': r.json()['chart']['result']}]}})
+            except Exception:
+                pass                # 못 받은 종목은 spark 응답이 남아 「종가 없음」 사유로 실패한다
             time.sleep(1)
         return out
 
