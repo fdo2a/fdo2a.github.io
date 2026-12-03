@@ -632,9 +632,9 @@ def test_a_fix_push_unholds_then_judges_us_once():
     assert 'permissions' not in gate
     assert not any(k.startswith(rg.TOKEN_PREFIX) for st in resume['steps'] for k in (st.get('env') or {}))
     run = resume['steps'][-1]['run']
-    assert 'resume_on_fix.py --market "$m"' in run and 'for m in us kr; do' in run
+    assert 'resume_on_fix.py --market "$m"' in run and 'for m in us kr jp; do' in run    # 일본 일간 2026-12-03
     assert '|| rc=1' in run and 'exit $rc' in run           # 앞 시장이 실패해도 뒤 시장을 돈다(Actions bash 는 -e)
     assert gate['needs'] == 'resume' and 'cancelled()' in gate['if']
     env = gate['steps'][-1]['env']
-    assert "'us,kr'" in env['KINDS'] and "'gate'" in env['MODE']
+    assert "'us,kr,jp_daily'" in env['KINDS'] and "'gate'" in env['MODE']
     assert "github.event.schedule || 'manual'" not in text      # push 가 손 실행 줄에 끼지 않는다

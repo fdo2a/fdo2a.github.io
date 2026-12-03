@@ -80,3 +80,22 @@ def test_weekend_skips():
 
 def test_after_midnight_retry_still_due():
     assert rd.decide_jp_daily(utc(2026, 10, 26, 15, 30), set(), None)[0] == 'DUE'
+
+
+# 일본 일간 발행 전 검토(2026-12-03, 일본 설계 v1.5 §2.7-1) — 세운 세션은 HOLD, 재시도 관문이 쏘지 않는다
+def test_a_held_jp_daily_session_is_hold_not_due():
+    now = utc(2026, 10, 26, 13, 0)                                     # 22:00 KST — 120분 넘게 지난 세움
+    assert rd.decide_jp_daily(now, set(), rd.STALE_MIN['jp_daily'] + 60, flag='held')[0] == 'HOLD'
+    assert rd.decide_jp_daily(now, {'japan/daily/2026-10-26.html'}, 300, flag='held')[0] == 'DONE'   # 풀려 발행됐다
+    assert rd.decide_jp_daily(utc(2026, 10, 24, 10, 0), set(), 300, flag='held')[0] == 'SKIP'          # 보충 발행 없음 그대로
+
+
+def test_main_jp_daily_passes_the_lock_flag(monkeypatch, capsys):
+    monkeypatch.setattr(rd, '_git', lambda *a: type('R', (), {'returncode': 0, 'stdout': '', 'stderr': ''})())
+    monkeypatch.setattr(rd, '_holidays', lambda m, ref='origin/main': ())
+    monkeypatch.setattr(rd, '_files', lambda *a, **k: set())
+    seen = []
+    monkeypatch.setattr(rd, '_lock_state', lambda name, now: seen.append(name) or (300, 'held'))
+    monkeypatch.setattr(rd, 'datetime', type('D', (), {'now': staticmethod(lambda tz=None: utc(2026, 10, 26, 13, 0))}))
+    assert rd.main(['jp_daily']) == 0
+    assert capsys.readouterr().out.startswith('HOLD 2026-10-26 발행 전 검사로 세움') and seen == ['jpd-2026-10-26']

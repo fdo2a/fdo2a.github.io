@@ -171,3 +171,33 @@ def test_a_fix_push_unholds_the_kr_session_and_leaves_us_alone(tmp_path):
     assert _resume_refs(run, day, 'kr') == ['a' * 12]
     assert _subject(run, f'us-{us_day}').startswith('held ')          # US 세움은 US 실행의 몫이다
     assert _resume_refs(run, us_day) == []
+
+
+# ── 일본 일간(2026-12-03, 일본 설계 v1.5 §2.7-5) — 현재 세션만, 시장 키 jp · 잠금 jpd-<S> · ref resume/jp-<S>/… ──────
+
+def test_the_jp_window_is_the_current_session_only():
+    eve = datetime(2026, 12, 3, 10, 0, tzinfo=timezone.utc)            # 19:00 JST 목 → 세션 12/03
+    assert rf.sessions(eve, (), 'jp') == ['2026-12-03']
+    assert rf.sessions(datetime(2026, 12, 3, 5, 0, tzinfo=timezone.utc), (), 'jp') == ['2026-12-02']   # 14:00 JST 마감 전
+    assert rf.MARKETS['jp'][0] == ('japan/daily',) and rf.MARKETS['jp'][2] == 'jpd'
+    assert rf.MARKETS['jp'][1]('2026-12-03') == ('japan/daily/2026-12-03.html',)
+
+
+def test_a_fix_push_unholds_the_jp_daily_lock_and_leaves_kr_alone(tmp_path):
+    """시장 키 jp 로 불러 잠금 jpd-<S> 를 읽고 푼다 — jp-<S> 라는 잠금은 없다(조회·해제 둘 다 접두사 표)."""
+    seed, run = _setup(tmp_path)
+    rd = rf.rd
+    later = datetime.now(timezone.utc) + timedelta(minutes=5)
+    day = rd.jp_session(later, rd._holidays('jp'))
+    kr_day = rd.kr_session(later, rd._holidays('kr'))
+    assert _lock(seed, 'acquire', f'jpd-{day}', '120').returncode == 0
+    assert _lock(seed, 'hold', f'jpd-{day}', 'recovery_needed').returncode == 0
+    assert _lock(seed, 'acquire', f'kr-{kr_day}', '120').returncode == 0
+    assert _lock(seed, 'hold', f'kr-{kr_day}', 'recovery_needed').returncode == 0
+
+    r = _resume(run, 'a' * 40, later, '--market', 'jp')
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert f'jp-{day}: 풀었다' in r.stdout and 'kr-' not in r.stdout
+    assert _subject(run, f'jpd-{day}').startswith('released ')
+    assert _resume_refs(run, day, 'jp') == ['a' * 12]
+    assert _subject(run, f'kr-{kr_day}').startswith('held ')           # KR 세움은 KR 실행의 몫이다

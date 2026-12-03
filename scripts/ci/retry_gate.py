@@ -7,7 +7,7 @@
 재시도 루틴은 주 116회 떴고 거의 전부 `routine_due.py` → DONE 으로 8초 만에 끝났다. 그래도 매번 새 클라우드
 세션을 냈다. 여기서 같은 `routine_due.py <kind>` 를 부르고(루틴이 보는 것과 같은 한 줄), 줄이 `DUE` 로 시작하고
 그 세션 본 런 뒤일 때만 그 루틴의 API 트리거(`/fire`)를 친다. `LATE`(US 늦은 글, 2026-11-27)는 본 런 창 없이 쏜다.
-고친 코드가 main 에 올라오면 retry-gate.yml 의 push 실행이 `--kinds us,kr --mode gate`(KR 은 2026-11-30)로 틱 하나를 앞당긴다. 루틴 프롬프트의 Step 1 재판정은 그대로라
+고친 코드가 main 에 올라오면 retry-gate.yml 의 push 실행이 `--kinds us,kr,jp_daily --mode gate`(KR 은 2026-11-30, 일본 일간은 2026-12-03)로 틱 하나를 앞당긴다. 루틴 프롬프트의 Step 1 재판정은 그대로라
 잘못 쏜 발화는 8초짜리 no-op 이다. 이중 발화는 `run_lock.sh` 가 가른다.
 
 **창**: 예약은 2-5시간 늦게 온다(AGENTS 규칙 10). 늦은 틱이 다음 세션의 「본 런 전」 구간에 떨어지면 `routine_due`

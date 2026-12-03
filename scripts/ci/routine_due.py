@@ -210,9 +210,15 @@ def decide_us_late(now, files, current, locks, holidays=(), collected=lambda d: 
 JP_LATE_HOURS = 6     # 자정을 넘긴 재시도가 어제 세션을 이어받는 창(JST)
 
 
-def decide_jp_daily(now, files, lock_age, holidays=()):
+def jp_daily_want(d):
+    return (f'japan/daily/{d}.html',)
+
+
+def decide_jp_daily(now, files, lock_age, holidays=(), flag=None):
     """보충 발행은 없다 — 기대 세션이 오늘(JST, 06시 전이면 어제)이 아니면 SKIP(codex 구현 검토 #11).
-    휴장일·주말 저녁에 직전 미발행 세션을 DUE 로 돌려주면 루틴이 지난 세션을 발행한다."""
+    휴장일·주말 저녁에 직전 미발행 세션을 DUE 로 돌려주면 루틴이 지난 세션을 발행한다.
+    `flag` = 잠금 표시 — 2026-12-03 일본 발행 전 검토부터 세운 세션(held)은 HOLD(일본 설계 v1.5 §2.7-1). 일본은 판정·수정
+    표시를 달지 않는다(§2.2) — 표시는 늘 held 이거나 없다."""
     session = jp_session(now, holidays)
     jst = now.astimezone(TOKYO)
     allowed = {jst.date().isoformat()}
@@ -220,8 +226,7 @@ def decide_jp_daily(now, files, lock_age, holidays=()):
         allowed.add((jst.date() - timedelta(days=1)).isoformat())
     if session not in allowed:
         return 'SKIP', f'{session} 세션은 오늘 발행 대상이 아니다 — 보충 발행 없음'
-    return _daily(session, files, lock_age, STALE_MIN['jp_daily'],
-                  lambda d: (f'japan/daily/{d}.html',))
+    return _daily(session, files, lock_age, STALE_MIN['jp_daily'], jp_daily_want, flag)
 
 
 KR_NEWS_FROM = '2026-11-06'     # KR 뉴스 글 분리 — `kr.news.SPLIT_FROM` 과 같다(테스트)
@@ -569,8 +574,8 @@ def main(argv=None):
         verdict = decide_kr(now, _files('kr/posts', 'kr/news'), age, hol, _kr_news_expected_at, flag)
     elif kind == 'jp_daily':
         hol = _holidays('jp')
-        verdict = decide_jp_daily(now, _files('japan/daily'),
-                                  _lock_age(lock_name('jp_daily', now, holidays=hol), now), hol)
+        age, flag = _lock_state(lock_name('jp_daily', now, holidays=hol), now)
+        verdict = decide_jp_daily(now, _files('japan/daily'), age, hol, flag)
     elif kind == 'japan':
         key = japan_key(now)
         verdict = decide_japan(key, _files('japan/posts'),

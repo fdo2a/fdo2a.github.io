@@ -8,7 +8,9 @@
 #
 #   bash scripts/ci/wait_for_kr.sh [max_seconds=540]
 #
-# exit 0 = KR published (prints the DONE line) · 2 = still not published at max_seconds
+# exit 0 = KR published (prints the DONE line) — or KR is HOLD (its pre-publish review held the post; it will not land
+#          until a person or a fix push releases it, so Japan stops waiting — 2026-12-03, Japan prepub design v1.5 §2.7-3)
+#        · 2 = still not published at max_seconds
 set -u
 MAX=${1:-540}
 DUE=${ROUTINE_DUE:-python3 scripts/ci/routine_due.py}
@@ -17,7 +19,7 @@ END=$(( $(date +%s) + MAX ))
 while :; do
   LINE=$($DUE kr 2>/dev/null | head -n 1)
   case "$LINE" in
-    DONE*) echo "$LINE"; exit 0 ;;
+    DONE*|HOLD*) echo "$LINE"; exit 0 ;;
   esac
   [ "$(date +%s)" -lt "$END" ] || { echo "KR 아직 미발행: ${LINE:-판정 실패}"; exit 2; }
   /bin/sleep "$STEP"

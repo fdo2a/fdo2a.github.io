@@ -6,8 +6,9 @@ name: Retry gate (routine fire on DUE)
 # 예약 문자열은 scripts/ci/retry_gate.py 의 SLOTS 와 글자까지 같아야 한다(시험). UTC — KST = UTC+9.
 # 두 줄이 같은 분에 맞지 않게 분을 달리 둔다(시험) — 실행은 github.event.schedule 한 줄만 본다.
 # 예약은 2~5시간 늦게 올 수 있다 — 늦은 틱이 본 런 전에 떨어지면 스크립트의 창이 막는다.
-# 고친 코드 push(2026-11-27, KR 2026-11-30): main 에 scripts·config·.claude 가 바뀌면 resume 잡이 세운 US·KR 세션을 풀고
-# (resume_on_fix.py — KR 은 현재 세션만), gate 잡이 US·KR 판정을 한 번 돌린다 — 3시간 틱 하나를 앞당길 뿐 판정 규칙은 같다.
+# 고친 코드 push(2026-11-27, KR 2026-11-30, 일본 일간 2026-12-03): main 에 scripts·config·.claude 가 바뀌면 resume 잡이 세운
+# US·KR·일본 일간 세션을 풀고(resume_on_fix.py — KR·일본은 현재 세션만), gate 잡이 US·KR·일본 일간 판정을 한 번 돌린다 —
+# 3시간 틱 하나를 앞당길 뿐 판정 규칙은 같다.
 # 설계: docs/superpowers/specs/2026-11-19-retry-gate.md · ../plans/attachments/2026-11-17-prepub-all/auto_resume_design_v2.md (로컬)
 on:
   push:
@@ -54,15 +55,15 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Unhold held US and KR sessions after a fix
-        # 세운 시각 < push 시각인 held 세션만, 세션당 3번·push 하나당 1번(refs/heads/resume/<us|kr>-<D>/<sha12>).
-        # 두 시장을 차례로 — 앞 시장이 실패해도 뒤 시장을 돌고, 하나라도 실패면 잡이 빨갛다.
+      - name: Unhold held US, KR and JP daily sessions after a fix
+        # 세운 시각 < push 시각인 held 세션만, 세션당 3번·push 하나당 1번(refs/heads/resume/<us|kr|jp>-<D>/<sha12>).
+        # 세 시장을 차례로 — 앞 시장이 실패해도 뒤 시장을 돌고, 하나라도 실패면 잡이 빨갛다.
         env:
           SHA: ${{ github.sha }}
           PUSHED_AT: ${{ github.event.repository.pushed_at }}
         run: |
           rc=0
-          for m in us kr; do
+          for m in us kr jp; do
             python3 scripts/ci/resume_on_fix.py --market "$m" --sha "$SHA" --pushed-at "$PUSHED_AT" || rc=1
           done
           exit $rc
@@ -83,7 +84,7 @@ jobs:
         # 표준 라이브러리만(pip 없음). 토큰은 루틴마다 하나 — 웹 화면에서 만든 값을 레포 비밀값에 넣는다.
         env:
           SCHEDULE: ${{ github.event.schedule }}
-          KINDS: ${{ github.event_name == 'push' && 'us,kr' || github.event.inputs.kinds }}
+          KINDS: ${{ github.event_name == 'push' && 'us,kr,jp_daily' || github.event.inputs.kinds }}
           MODE: ${{ github.event_name == 'push' && 'gate' || github.event.inputs.mode }}
           RETRY_GATE_LIVE: ${{ vars.RETRY_GATE_LIVE }}
           ROUTINE_FIRE_TOKEN_US: ${{ secrets.ROUTINE_FIRE_TOKEN_US }}

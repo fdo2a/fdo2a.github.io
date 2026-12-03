@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""고친 코드가 main 에 올라오면 세운 US·KR 글을 자동으로 푼다 (2026-11-27 US, 2026-11-30 KR).
+"""고친 코드가 main 에 올라오면 세운 US·KR·일본 일간 글을 자동으로 푼다 (2026-11-27 US, 2026-11-30 KR, 2026-12-03 일본).
 
-    python3 scripts/ci/resume_on_fix.py [--market us|kr] --sha <push 한 main 끝> --pushed-at <push 시각 epoch|ISO>
+    python3 scripts/ci/resume_on_fix.py [--market us|kr|jp] --sha <push 한 main 끝> --pushed-at <push 시각 epoch|ISO>
 
 retry-gate.yml 의 `resume` 잡이 main 에 `scripts/**`·`config/**`·`.claude/**` 를 바꾼 push 마다 시장마다 부른다. 그 뒤
-같은 실행의 `gate` 잡이 `retry_gate.py --kinds us,kr --mode gate` 를 한 번 부른다 — 무엇을 쓸지는 `routine_due` 가
+같은 실행의 `gate` 잡이 `retry_gate.py --kinds us,kr,jp_daily --mode gate` 를 한 번 부른다 — 무엇을 쓸지는 `routine_due` 가
 정한다(현재 세션 DUE, US 지난 세션 LATE). 이 스크립트는 쏘지 않는다.
 
-하는 일: 대상 세션(US = 현재 세션과 그 앞 5거래일, KR = **현재 세션만** — KR 에는 늦은 글이 없다, KR 설계 §2.7-4) 중
-글(US `posts/D`·`news/D`, KR `kr/posts/D`·그날 실을 기사가 있으면 `kr/news/D` — `routine_due` 와 같은 표)이 빠졌고
-잠금이 `held` 이며 **그 세움이 이 push 보다 먼저인** 세션마다(`<M>` = us·kr)
+하는 일: 대상 세션(US = 현재 세션과 그 앞 5거래일, KR·일본 = **현재 세션만** — 늦은 글이 없다, KR 설계 §2.7-4·일본 설계
+v1.5 §2.7-5) 중 글(US `posts/D`·`news/D`, KR `kr/posts/D`·그날 실을 기사가 있으면 `kr/news/D`, 일본 `japan/daily/D` —
+`routine_due` 와 같은 표)이 빠졌고 잠금(`<L>-<D>` — `<L>` 은 시장 표의 잠금 접두사: us·kr·**jpd**)이 `held` 이며
+**그 세움이 이 push 보다 먼저인** 세션마다(`<M>` = us·kr·jp)
   1. `refs/heads/resume/<M>-<D>/*` 가 이미 3개 이상이면 건너뛴다(자동 해제는 세션당 3번 — 그 뒤는 사람만).
   2. `refs/heads/resume/<M>-<D>/<push SHA 12자리>` 가 있으면 건너뛴다(이 push 로는 이미 풀었다).
   3. 그 ref 를 부모 없는 빈 커밋으로 **만든다**(덮지 않는다 — 있으면 push 가 거부된다). 잠금 ref 는 acquire·hold 마다
      새 커밋으로 바뀌어 제목에 둔 횟수가 사라지므로 따로 둔다.
-  4. `run_lock.sh unhold <M>-<D>`.
+  4. `run_lock.sh unhold <L>-<D>`.
 세움만 푼다 — 판정·수정 표시(judging·fixing)와 release 되는 일시 멈춤은 지금 장치가 맡는다. 다시 같은 이유로 멈추면
 기존 세는 규칙대로 다시 서고 즉시 텔레그램이 다시 알린다.
 
@@ -51,15 +52,22 @@ def parse_time(text):
 
 
 def sessions(now, holidays, market='us'):
-    """푸는 대상이 될 수 있는 세션 — US 는 현재 세션과 늦은 글 창(routine_due 와 같다), KR 은 현재 세션만."""
+    """푸는 대상이 될 수 있는 세션 — US 는 현재 세션과 늦은 글 창(routine_due 와 같다), KR·일본은 현재 세션만.
+    일본은 세션이 지나면(다음 날 06:00 JST) `decide_jp_daily` 가 SKIP 이라 풀어도 쓰지 않는다 — 보충 발행 없음."""
     if market == 'kr':
         return [rd.kr_session(now, holidays)]
-    return rd.us_late_sessions(now, holidays) + [rd.us_session(now, holidays)]
+    if market == 'jp':
+        return [rd.jp_session(now, holidays)]
+    if market == 'us':
+        return rd.us_late_sessions(now, holidays) + [rd.us_session(now, holidays)]
+    raise ValueError(f'모르는 시장: {market}')
 
 
-# 시장 → (글 폴더, 그 세션에 나와야 하는 글). 글 표는 routine_due 의 판정과 같다.
-MARKETS = {'us': (('posts', 'news'), rd.us_want),
-           'kr': (('kr/posts', 'kr/news'), lambda d: rd.kr_want(d, rd._kr_news_expected_at))}
+# 시장 → (글 폴더, 그 세션에 나와야 하는 글, 잠금 접두사). 글 표는 routine_due 의 판정과 같다.
+# 잠금 이름은 `routine_due.lock_name` 그대로 — 일본 일간은 시장 키 `jp`, 잠금 `jpd-<S>`(일본 설계 v1.5 §2.7-5).
+MARKETS = {'us': (('posts', 'news'), rd.us_want, 'us'),
+           'kr': (('kr/posts', 'kr/news'), lambda d: rd.kr_want(d, rd._kr_news_expected_at), 'kr'),
+           'jp': (('japan/daily',), rd.jp_daily_want, 'jpd')}
 
 
 def plan(candidates, tips, resumes, sha12, pushed_at):
@@ -123,7 +131,7 @@ def make_marker(session, sha12, market='us'):
 
 
 def unhold(session, market='us'):
-    r = subprocess.run(['bash', os.path.join(HERE, 'run_lock.sh'), 'unhold', f'{market}-{session}'],
+    r = subprocess.run(['bash', os.path.join(HERE, 'run_lock.sh'), 'unhold', f'{MARKETS[market][2]}-{session}'],
                        capture_output=True, text=True, timeout=120)
     return r.returncode, (r.stdout + r.stderr).strip()[-300:]
 
@@ -145,7 +153,7 @@ def main(argv=None):
         print(f'::error::resume-on-fix: push SHA 가 이상하다 ({a.sha!r})')
         return 1
     m = a.market
-    dirs, want = MARKETS[m]
+    dirs, want, lock = MARKETS[m]
     hol = rd._holidays(m, a.files_ref)
     listed = _git('ls-tree', '-r', '--name-only', a.files_ref, '--', *dirs)
     if listed.returncode:
@@ -154,7 +162,7 @@ def main(argv=None):
     files = set(listed.stdout.split())
     missing = [s for s in sessions(pushed_at, hol, m) if any(f not in files for f in want(s))]
     try:
-        tips = {s: lock_tip(f'{m}-{s}') for s in missing}
+        tips = {s: lock_tip(f'{lock}-{s}') for s in missing}
         held = [s for s in missing if tips[s] and tips[s][1].startswith('held ')]
         resumes = {s: resume_refs(s, m) for s in held}
     except RuntimeError as exc:
