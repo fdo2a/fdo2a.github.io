@@ -1,0 +1,2038 @@
+{
+  "report_date": "2026-12-03",
+  "harvested": 1341,
+  "notes": [
+    "요약 숫자 자릿수 확인: Yahoo Finance 기사 — 요약 9.8억 엔 → 98억 엔, 본문 목록 98억 엔 (다시 요약해 바뀜 — 바뀐 숫자가 맞는지 확인)",
+    "요약 숫자 자릿수 확인: Investing.com 기사 — 요약 11, 본문 목록 110 (다시 요약해도 그대로 — 원문 확인 필요)"
+  ],
+  "items": [
+    {
+      "guid": "c4a54bef-31a8-370f-82a8-e2e84b8bf052",
+      "url": "https://finance.yahoo.com/technology/ai/articles/murata-manufacturing-tse-6981-expands-111418234.html?.tsrc=rss",
+      "title": "Murata Manufacturing (TSE:6981) Expands AI Factory Plans, Is It Still Undervalued?",
+      "summary": "Murata Manufacturing (TSE:6981) just entered a three year collaboration with Accenture focused on AI driven factory upgrades, data heavy process simulations, and tighter governance around data and intellectual property. The Murata Manufacturing share price has jumped 5.01% in the last day and 23.35% over the past week, even though the 30 day share price return is down 6.17% and the 90 day return i",
+      "published": "2026-12-03T11:14:18+00:00",
+      "category": "mlcc",
+      "source": "Yahoo Finance",
+      "body_chars": 4626,
+      "body_file": "01-mlcc.txt",
+      "summary_ko": "Murata Manufacturing(TSE:6981)는 AI 기반 공장 고도화, 데이터 중심 공정 시뮬레이션, 데이터·지식재산 관리 강화를 주제로 Accenture와 3년 협업을 시작했다. 이 발표 이후 주가는 하루 새 5.01%, 일주일 새 23.35% 올랐으나 30일 수익률은 -6.17%, 90일 수익률은 -17.27%를 기록했다. 현재 주가는 5,949엔이며 주가수익비율(P/E)은 37.4배다. 동종 기업 평균 37.9배와 비슷하지만, 일본 전자업종 평균 14배보다는 크게 높다. 심플리 월스트리트의 적정 P/E는 23.3배로 현 수준을 밑돈다. 현금흐름할인(DCF) 모델 기준 적정 가치는 약 10,353엔으로, 현재가는 이보다 약 42.5% 낮다. 다만 AI 관련 공장 효율화 성과가 기대에 못 미치거나 경쟁사가 가격을 내려 프리미엄이 줄어들면 주가가 조정받을 수 있다는 위험이 남아 있다. 기사는 이 분석이 투자 권유가 아니라고 밝히고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "1944e94c-0e86-3962-aa79-b0c76eea89eb",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/taiyo-yuden-tse-6976-stock-211635067.html?.tsrc=rss",
+      "title": "Taiyo Yuden (TSE:6976) Stock May Be A Bargain On Cash Flow Potential",
+      "summary": "Taiyo Yuden has delivered a strong share price run, and that puts the spotlight squarely on a simple question for investors who care about valuation. Do the cash flows of this electronic components producer support where the stock trades today, or has price moved ahead of the underlying money it can generate over time? Over the past 3 years, Taiyo Yuden has returned 125.4%, which puts a lot of pas",
+      "published": "2026-12-02T21:16:35+00:00",
+      "category": "mlcc",
+      "source": "Yahoo Finance",
+      "body_chars": 3811,
+      "body_file": "02-mlcc.txt",
+      "summary_ko": "Taiyo Yuden(6976)은 최근 3년간 주가가 125.4% 올랐으며, Simply Wall St는 현금흐름 잠재력을 기준으로 이 주식을 다시 평가했다. 기사에 따르면 최근 12개월 잉여현금흐름은 약 98억 엔이며, 할인현금흐름(DCF) 모형은 이 현금창출이 감소하지 않고 늘어난다고 가정한다. 예측치는 2030년대 초 수십억 엔 규모까지 오른 뒤 완만해지는 흐름으로, 성숙한 제조사에 가까운 그림이다. 현금흐름을 할인해 얻은 내재가치는 현재 주가 7,590엔을 크게 웃돈다고 제시됐다. 기사는 이를 두고 시장이 향후 커패시터 수요를 더 보수적으로 보거나 모형보다 높은 요구수익률을 적용하고 있다는 뜻으로 해석했다. 다만 주가수익비율(P/E)은 58.1배로 높고, 매체는 투자 경고 신호 2건(중대 1건)이 있다고 덧붙였다. 이 글은 일반 정보 제공 목적이며 매수·매도 권유가 아니다.",
+      "summary_model": "claude-haiku-5-5",
+      "scale_check": {
+        "status": "changed",
+        "before": "9.8억 엔",
+        "after": "98억 엔",
+        "list": "98억 엔"
+      }
+    },
+    {
+      "guid": "7dbeacbb-e9fc-3582-913f-a9dd490453ad",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/murata-manufacturing-stocks-jump-14-175554133.html?.tsrc=rss",
+      "title": "Murata Manufacturing Stocks Jump 14.89% as Data Center Sales Double",
+      "summary": "The capacitor leader rallied in Tokyo after its first half showed data center sales up 101.8% and record orders.",
+      "published": "2026-11-24T17:55:54+00:00",
+      "category": "mlcc",
+      "source": "Yahoo Finance",
+      "body_chars": 1332,
+      "body_file": "03-mlcc.txt",
+      "summary_ko": "Murata Manufacturing 주가는 11월 24일 도쿄 정규장 종가에 전일 대비 14.89% 오른 5,400엔을 기록해 닛케이225 상승률 2위에 올랐다. AI 서버에 많이 쓰이는 적층세라믹커패시터를 만드는 이 회사는 엔비디아 젠슨 황의 복귀 이후 개장한 시장에서 반도체·부품주 강세를 주도했다. 직전 실적에서 상반기 매출은 1조 908억 엔으로 20.8% 늘었고, 영업이익은 2,459억 엔으로 48.9% 증가했다. 데이터센터 매출은 1,649억 엔으로 두 배 넘게 뛰어 전체 매출의 15.1%를 차지했으며, 2분기 수주는 7,534억 엔으로 사상 최대를 기록해 수주잔고비율이 1.28배였다. 회사는 연간 매출 전망을 2조 2,600억 엔, 영업이익 전망을 5,200억 엔으로 올렸다. 시가총액 8조 5,100억 엔 기준으로 올해 예상 영업이익의 약 16배에 거래되며, 구루포커스의 적정가치 3,860엔보다 약 40% 높은 수준이다. 관건은 하반기 데이터센터 매출이 가이던스에서 암시한 2,600억 엔에 도달하느냐다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "108563500",
+      "url": "https://www.cnbc.com/2026/12/03/ai-cybersecurity-post-quantum-encryption.html",
+      "title": "AI is fueling a cyberattack explosion. The cryptography finding is a 'major earthquake'",
+      "summary": "Cybersecurity teams are facing rising AI-assisted attacks as Anthropic’s research has added urgency to post-quantum migration",
+      "published": "2026-12-03T20:47:09+00:00",
+      "category": "ai",
+      "source": "CNBC",
+      "body_chars": 4918,
+      "body_file": "18-ai.txt",
+      "summary_ko": "Anthropic은 2026년 12월 1일 AI 모델이 고급 암호 체계와 연결된 수학 문제를 풀어 격자 기반 암호 시스템을 깰 가능성을 찾았다고 발표했다. 양자컴퓨터 시대의 대안으로 기대됐던 방식이라 연구자들은 후속 보호 기술을 다시 고민해야 할 처지다. AI 공격 증가로 사이버보안 업계는 이미 인력이 부족하며, 팔로알토네트웍스 Unit 42는 사건 건수가 4배로 늘었다. 크라우드스트라이크 CEO 조지 커츠는 현재 위협 환경이 경력 중 최악이라고 말했다. 발표 후 비트코인 등 주요 암호화폐가 하락했고 코인베이스 주가는 10% 떨어졌다. 반면 사이버보안 기업 주가는 신고가를 기록했다. NSA는 기업들에 양자 이후 시대를 준비하라고 경고하면서도 암호 체계에 대한 즉각적이고 광범위한 위협은 없다고 덧붙였다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+      "title": "OpenAI slapped with a human rights complaint over its climate pollution",
+      "summary": "OpenAI is failing to prevent \"human rights harms\" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleges. The complaint makes the case that OpenAI is \"failing to take adequate action to prevent or mitigate the human rights harms to […]",
+      "published": "2026-12-03T15:22:46-05:00",
+      "category": "ai",
+      "source": "The Verge",
+      "body_chars": 4959,
+      "body_file": "19-ai.txt",
+      "summary_ko": "국제 단체 ClientEarth와 유럽 싱크탱크 Leitmotiv는 OpenAI가 데이터센터 에너지 사용에 따른 기후변화 피해를 막을 적절한 조치를 취하지 않는다며, 12월 1일 유엔 인권이사회에 진정서를 냈다. 법적 구속력은 없지만 유엔 전문가의 정보 요청이나 경고 서한, 인권 조사로 이어져 향후 AI 기업 소송의 근거가 될 수 있다고 단체는 본다. Leitmotiv는 OpenAI 투자자 메모의 2030년 30GW 컴퓨팅 용량 목표를 근거로 관련 온실가스 배출이 이산화탄소 약 115.78메가톤에 해당한다고 추산했다. 구글과 마이크로소프트가 파리협정 목표에 맞춘 감축 계획을 보고하는 것과 달리, OpenAI는 캘리포니아 공시 규정에 따라 직접 운영 배출량만 공개했다. 회사는 청정 에너지 확충에 구매력을 쓰겠다고 밝혔다. 다만 컬럼비아대 Gerrard 교수는 유엔 인권이사회의 판단이 권고적이라 당장 OpenAI가 입는 위험은 평판 리스크에 그친다고 평가했다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+      "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+      "title": "The most important indicator in AI hasn’t turned red yet",
+      "summary": "Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
+      "published": "2026-12-03T19:59:55+00:00",
+      "category": "ai",
+      "source": "TechCrunch",
+      "body_chars": 6189,
+      "body_file": "20-ai.txt",
+      "summary_ko": "GPU 임대가격은 AI 인프라 시장의 수요를 가늠하는 핵심 지표로, 현재까지는 붕괴 신호가 나타나지 않았다고 기사는 전한다. 지수 제공업체인 SemiAnalysis, SiliconData, Ornn의 현물 가격은 대체로 안정적이며, 중국 고객 대상 고급 칩 판매 제한 이후 온디맨드 시장에서 일회성 소폭 하락이 있었으나 전반적인 임대가격에는 아직 영향이 없다. Ornn 기준 엔비디아 B200의 시간당 임대가는 3개월 전 6.38달러에서 8.92달러로 올랐고, SemiAnalysis 기준으로도 5.52달러에서 6.62달러로 상승했다. 다만 토큰 가격 하락과 임대가 상승으로 GPU 사용자의 손익분기 수요는 높아지고 있고, 오픈라우터와 Ramp 등의 자료에서는 토큰 사용량 증가세가 둔화된 것으로 나타났다. 엔비디아는 클라우드 고객에 최대 1180억달러 규모의 지원을 약속해 둔 상태여서, 중국향 물량을 다른 고객에게 돌리는 방식이 언제까지 유효할지가 관건이라고 기사는 짚었다. 반면 투자자 레오폴드 아셴브레너는 재귀적 자기개선이 진행되면 시간당 임대가가 100달러 이상으로 오를 것이라고 주장하고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.foxbusiness.com/economy/jobless-claims-plunge-lowest-level-since-1969",
+      "url": "https://www.foxbusiness.com/economy/jobless-claims-plunge-lowest-level-since-1969",
+      "title": "Jobless claims plunge to lowest level since 1969",
+      "summary": "New jobless claims fell to 181,000, the lowest since May 1969, and the Labor Department reported a resilient labor market ahead of the November jobs report.",
+      "published": "2026-12-03T14:35:21-05:00",
+      "category": "macro",
+      "source": "Fox Business",
+      "body_chars": 4966,
+      "body_file": "21-macro.txt",
+      "summary_ko": "미국 노동부는 11월 28일로 끝난 주의 신규 실업수당 청구 건수가 전주보다 1만 건 줄어든 18만 1000건이라고 3일 발표했다. 이는 1969년 5월 이후 57년여 만의 최저 수준이다. 경제학자들이 LSEG를 통해 예상한 19만 5000건보다도 낮았다. 추수감사절 연휴가 수치를 과장했을 수 있다는 분석이 있지만, 청구 건수는 7월 중순 이후 낮은 수준을 이어왔다. 이전 주 수치는 19만 1000건으로 상향 수정됐고, 4주 이동평균은 19만 4000건으로 전주보다 2500건 떨어졌다. 옥스퍼드이코노믹스의 매튜 마틴은 노동 수요가 조금씩 늘고 있어 실업률이 낮아질 위험이 크다고 짚었다. 시장은 다음 주 연방공개시장위원회(FOMC)에서 0.25%포인트 금리 인상이 이뤄질 가능성을 93.5%로 보고 있다. 11월 고용보고서는 4일 발표되며, 경제학자들은 비농업 일자리가 9만 개, 민간 일자리가 8만 6000개 늘었을 것으로 예상한다. 실업률은 최근 4.1% 안팎에서 안정세를 보이고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.pbs.org/newshour/economy/u-s-unemployment-claims-tumble-to-181000-lowest-since-1969-as-layoffs-remain-scarce",
+      "url": "https://www.pbs.org/newshour/economy/u-s-unemployment-claims-tumble-to-181000-lowest-since-1969-as-layoffs-remain-scarce",
+      "title": "U.S. unemployment claims tumble to 181,000, lowest since 1969 as layoffs remain scarce",
+      "summary": "Claims have remained at historically low levels so far this year, never topping 230,000 in a single week. They've hovered around 200,000 a week since mid-September.",
+      "published": "2026-12-03T12:18:02-05:00",
+      "category": "macro",
+      "source": "PBS NewsHour",
+      "wire": "AP",
+      "body_chars": 2508,
+      "body_file": "22-macro.txt",
+      "summary_ko": "미국의 신규 실업수당 청구 건수가 지난주 18만1000건으로 줄어 1969년 5월 이후 가장 낮은 수준을 기록했다. 직전 주 수정치 18만9000건에서 감소했으며, 4주 평균은 19만4000건이다. 실업수당 신청은 해고의 대리지표로, 해고가 여전히 드물고 대다수 미국인이 고용 안정성을 누리고 있음을 보여준다. 다만 제퍼리스의 토머스 사이먼스 수석이코노미스트는 추수감사절 전후의 계절조정 잡음 때문에 이번 수치를 신뢰하기 어렵다고 경고했다. 올해 월평균 고용 증가는 8만6000명으로 역사적으로는 완만하지만 2025년보다 개선됐다. 기업들은 인력 감축에는 소극적이지만 적극적으로 채용하지도 않는 이른바 '저고용·저해고' 노동시장이 형성되어 있어, 구직자와 청년층이 일자리를 찾기 어려운 상황이다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "108562327",
+      "url": "https://www.cnbc.com/2026/12/02/private-companies-added-76000-jobs-in-november-close-to-expectations.html",
+      "title": "Private companies added 76,000 jobs in November, close to expectations",
+      "summary": "The ADP report serves as a precursor for the nonfarm payrolls count that the Bureau of Labor Statistics will release Friday.",
+      "published": "2026-12-02T15:25:52+00:00",
+      "category": "macro",
+      "source": "CNBC",
+      "body_chars": 2116,
+      "body_file": "23-macro.txt",
+      "summary_ko": "ADP 고용보고서에 따르면 2026년 11월 민간 부문 고용은 전월보다 7만6000명 늘어 시장 예상치를 1000명 웃돌았다. 10월 수치는 6만7000명으로 하향 수정됐다. 교육·보건 서비스가 4만명으로 증가를 주도했고, 여가·접객업과 금융도 늘었다. ADP의 넬라 리처드슨 수석이코노미스트는 단기적으로는 좋지만 장기적으로는 노동시장의 역동성이 더 필요하다고 평가했다. 이 보고서는 5일 발표될 미국 노동통계국의 비농업 고용 지표를 가늠하는 선행지표로, 월스트리트는 8만6000명 증가와 실업률 4.1% 유지를 예상한다. 노동시장은 해고와 채용이 모두 낮은 상태가 이어지고 있다. 연준 인사들은 고용을 견조하다고 보고 물가에 주목하고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.theguardian.com/us-news/2026/dec/03/trump-signs-baaja-law",
+      "url": "https://www.theguardian.com/us-news/2026/dec/03/trump-signs-baaja-law",
+      "title": "Trump signs Baaja energy permitting bill into law despite environmental concerns",
+      "summary": "<p>The law would fast-track US datacenter and fracking projects, undermining tribal sovereignty, critics say</p><p><a href=\"https://www.theguardian.com/us-news/donaldtrump\">Donald Trump</a> has signed into law a <a href=\"https://www.theguardian.com/environment/2026/dec/03/baaja-environment-permitting-bill-congress\">sweeping bill </a>that rewrites federal permitting rules, aimed at speeding up the ",
+      "published": "2026-12-03T20:33:32+00:00",
+      "category": "politics",
+      "source": "The Guardian",
+      "body_chars": 4195,
+      "body_file": "24-politics.txt",
+      "summary_ko": "트럼프 미국 대통령이 연방 인허가 규정을 새로 짜는 'Baaja'(양당 미국 경제성 및 일자리법) 법안에 서명해 법으로 확정했다. 이 법은 연방 인프라와 에너지 사업의 승인 절차를 빠르게 하는 것이 목적으로, 송유관과 발전소, 데이터센터는 물론 풍력·태양광 사업까지 적용 대상에 든다. 하원은 민주당 46명과 공화당 202명, 무소속 1명의 찬성으로 이번 주 법안을 통과시켰고, 상원은 지난달 62 대 33으로 승인했다. 석유·가스 업계와 에너지 개발사, 노조가 지지했으며 민주당 상원의원 마틴 하이너리치는 저렴한 에너지 공급과 10만 명 넘는 일자리 창출을 내세웠다. 반면 반대 측은 환경·문화유산 보호법을 훠손하고 부족 주권을 약화시키며 대중 참여를 줄인다고 비판한다. 하킴 제프리스 하원 소수당 대표 등 민주당 지도부는 국가환경정책법을 사실상 무력화한다고 주장했다. 지난달 민주당 주 법무장관 17명도 반대 서한을 보냈고, 시에라클럽 등 환경단체도 반대 입장을 냈다. 트럼프 대통령은 자신의 SNS에서 이 법이 \"우리 나라에 매우 좋다\"며 대규모 투자와 일자리 창출을 기대한다고 밝혔다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.cbsnews.com/news/baaja-bill-vote-permitting-reform-house/",
+      "url": "https://www.cbsnews.com/news/baaja-bill-vote-permitting-reform-house/",
+      "title": "What to know about the bipartisan permitting reform law",
+      "summary": "President Trump signed the bipartisan law — designed to speed up approvals for both renewable and fossil fuel projects — on Thursday, after it pitted unions and the clean energy industry against environmental and tribal groups.",
+      "published": "2026-12-03T15:16:15-05:00",
+      "category": "politics",
+      "source": "CBS News",
+      "body_chars": 9688,
+      "body_file": "25-politics.txt",
+      "summary_ko": "트럼프 대통령이 의회 권력 교체를 불과 몇 주 앞두고 에너지·인프라 사업의 허가 절차를 크게 바꾸는 초당적 법안 BAAJA에 서명해 법으로 확정했다. 법안은 지난달 상원을 통과했고 이날 하원에서도 통과됐으며, 원안은 약 500쪽 분량이다. 민주당 의원 대다수는 반대표를 던졌지만 양당에서 충분한 지지를 얻어 양원을 모두 넘었다. 법안은 재생에너지와 화석연료 사업 모두의 승인을 앞당기는 것을 목표로 하며, 국가환경정책법(NEPA) 검토 대상을 줄이고 기존 송전선·가스관 개량 사업을 제외했다. 검토 완료 후 연방기관은 대부분 120일 안에 결정해야 하고, 환경 소송에서 패소하더라도 법원은 공사 중단 권한이 제한된다. 소송 제기 기한은 150일로 정해졌다. 데이터센터가 전력 설비 비용을 부담하도록 하는 규정도 담겼다. 백악관 경제자문위원회는 허가 기간 단축으로 가구당 연간 전기요금이 178~251달러 줄 수 있다고 추정했지만, 라이트지엄 연구소는 2040년까지 연 50~78달러 절감에 그칠 것으로 봤다. 반면 원주민 단체와 환경단체는 문화유산 보존 장치 약화와 부족 주권 침해를 우려하며 반대하고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.nbcnews.com/politics/justice-department/doj-drops-minnesota-ice-protester-cases-posted-social-media-pam-bondi-rcna612652",
+      "url": "https://www.nbcnews.com/politics/justice-department/doj-drops-minnesota-ice-protester-cases-posted-social-media-pam-bondi-rcna612652",
+      "title": "DOJ drops Minnesota ICE protester cases posted on social media by Pam Bondi",
+      "summary": "The federal criminal cases against all 16 protesters named in social media posts by then-Attorney General Pam Bondi in January are now on track to be dismissed.",
+      "published": "2026-12-03T20:03:26+00:00",
+      "category": "politics",
+      "source": "NBC News",
+      "body_chars": 5403,
+      "body_file": "26-politics.txt",
+      "summary_ko": "법무부가 팸 본디 전 법무장관이 소셜미디어에 올린 미네소타 반이민단속 시위자 16명의 연방 형사사건을 기각하는 절차에 들어갔다고 NBC 뉴스가 3일 보도했다. 본디 전 장관은 올해 1월 X에 시위자 16명의 이름과 수갑을 찬 사진을 올리며 연방 법집행관 폭행 혐의로 체포됐다고 밝혔다. 이 작업은 2025년 말부터 2026년 초 미네소타에서 진행된 '메트로 서지' 작전 중 이뤄졌으며, 이 작전에서 미국 시민 르네 굿과 알렉스 프레티가 숨졌다. 6월 연방 치안판사는 정부가 본디의 게시물이 법무부 정책을 위반했는지에 답하지 못했다며, 기각이 피고인을 검찰 괴롭힘으로부터 보호할 유일하게 적절한 구제책이라고 밝혔다. 법무부는 증거 문제와 추가 영상 검토, 피고인과의 심리 전 전환 합의 등을 이유로 들었다. 지난달에는 벽돌을 던졌다는 혐의를 받은 피고인의 사건도 기각 신청됐는데, 해당 연방 직원이 퇴직했고 증인들의 기억이 흐려졌다는 점이 이유였다. 한편 시위자 폴 존슨의 사건에서는 정부가 그가 제기한 ICE와 국경순찰대의 폭행 및 보복 체포 주장을 조사하겠다고 밝혔다. 본디 전 장관은 4월 트럼프 대통령에 의해 해임됐다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "108563363",
+      "url": "https://www.cnbc.com/2026/12/03/trump-energy-permitting-bill.html",
+      "title": "Trump signs permit reform law to speed energy projects, streamline environmental reviews",
+      "summary": "The Bipartisan American Affordability and Jobs Act, or BAAJA, passed the Republican-controlled Congress with substantial support from Democratic lawmakers.",
+      "published": "2026-12-03T20:41:09+00:00",
+      "category": "industry",
+      "source": "CNBC",
+      "body_chars": 4265,
+      "body_file": "27-industry.txt",
+      "summary_ko": "트럼프 대통령이 목요일(12월 3일) 허가 절차를 크게 줄여 에너지 사업 착공을 앞당기겠다는 초당적 법안 '미국 감당 가능성 및 일자리법'(BAAJA)에 서명했다. 이 법은 공화당 주도 의회를 통과했으며 민주당 의원 다수의 지지를 받았고, 재생에너지와 석유 업계가 모두 지지했다. 법은 국가환경정책법과 국가역사보존법에 따른 심사 기한을 정하고 심사 범위를 좁히며, 소송 제기 기간을 크게 줄인다. 연방 허가 취소를 제한하고, 부당하게 지연된 허가에 대해서는 사업자가 소송을 낼 수 있게 했다. 주와 부족이 수질법상 조항으로 사업을 막는 것도 제한하며, 연방에너지규제위원회가 지역 이해관계자가 결정하지 않을 때 송전선 사업을 승인할 권한을 강화했다. 미국석유협회는 이를 10여 년 만에 나온 가장 중요한 에너지 법안이라고 평가했다. 반면 시에라클럽 등 환경단체와 다수 민주당 의원은 환경법을 약화시키고, 행정부가 재생에너지를 계속 막으면서 석유·가스 사업만 빠르게 추진할 것이라고 우려한다. 에너지부 장관은 재생에너지에도 도움이 된다고 주장했으나, 업계 측도 공공 참여와 환경 심사는 여전히 남아 있다고 밝혔다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.cbsnews.com/news/ford-recall-carbon-monoxide-leak-escape-bronco-sport/",
+      "url": "https://www.cbsnews.com/news/ford-recall-carbon-monoxide-leak-escape-bronco-sport/",
+      "title": "Ford recalls 704,000 cars due to carbon monoxide risk, 2 deaths",
+      "summary": "The National Highway Traffic Safety Administration said Ford is aware of two deaths potentially linked to the defect.",
+      "published": "2026-12-02T15:02:29-05:00",
+      "category": "industry",
+      "source": "CBS News",
+      "body_chars": 2754,
+      "body_file": "28-industry.txt",
+      "summary_ko": "포드가 2일(현지시각) 미국에서 704,152대를 리콜한다고 발표했다. 대상은 2020~2022년식 에스케이프와 2021~2024년식 브롱코 스포츠로, 엔진의 촉매 변환기 유입 원추부에 균열이 생기면 일산화탄소가 차량 실내로 새어 들어올 수 있다는 결함 때문이다. 포드는 이 결함과 관련된 사망 사고 2건을 파악하고 있다고 밝혔으며, 두통과 어지럼증, 구역감, 실신 등의 신고도 일부 접수됐다. 미국 교통안전국은 해당 리콜을 긴급으로 분류했고, 결함 차량 비율은 약 18%로 추산됐다. 특히 공회전 중에 누출 위험이 커진다. 교통안전국은 이 결함이 주행 중에는 위험을 일으키지 않는다고 설명했다. 포드는 수리 방안을 개발 중이며 소유주에게는 배기가스 냄새나 배기음 증가, 엔진 경고등 점등 시 즉시 정비소를 찾으라고 당부했다. 소유자 통지 우편은 12월 11일부터 발송될 예정이다. 교통안전국은 2024년 포드와 맺은 동의명령을 통해 이번 결함을 확인했으며, 포드는 과거 익스플로러 차량의 일산화탄소 누출 논란으로 약 6년간 조사를 받은 바 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://abcnews.com/Business/wireStory/kenya-starts-commercial-oil-production-bid-diversify-exports-138595393",
+      "url": "https://abcnews.com/Business/wireStory/kenya-starts-commercial-oil-production-bid-diversify-exports-138595393",
+      "title": "Kenya starts commercial oil production in bid to diversify exports",
+      "summary": "Kenya has begun commercial oil production, with President William Ruto marking the occasion by sending off the first trucks carrying crude from northwestern Kenya to Mombasa for export",
+      "published": "2026-12-02T08:12:27-05:00",
+      "category": "industry",
+      "source": "ABC News",
+      "body_chars": 2059,
+      "body_file": "29-industry.txt",
+      "summary_ko": "케냐가 북서부 투르카나 카운티 남로키처 분지의 아모싱 유전에서 상업 원유 생산을 시작했다고 윌리엄 루토 대통령이 2일 밝혔다. 루토 대통령은 이날 첫 원유 운반 트럭을 출발시키며 원유를 몸바사항으로 보내 수출할 예정이라고 전했다. 1차 생산량은 하루 2만 배럴로 예상되며 생산량은 점차 늘릴 계획이다. 이번 생산은 영국 툴로 오일이 상업성 있는 매장량을 발견한 지 약 15년 만이며, 툴로 지분을 인수한 케냐 기업 겔프에너지가 사업을 이끈다. 현재 원유 수입국인 케냐는 국내 생산으로 수입을 늘리고 농산물 수출에 치우친 경제 구조를 다변화하려 한다. 케냐는 해안가에 건설 중인 인도 다angote 계열 정유공장에 원유를 공급할 예정이며, 완공 시 하루 70만 배럴을 처리할 수 있다. 다만 일부 주민은 탐사 과정의 환경 피해와 토지 보상 지연을 문제 삼고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.foxbusiness.com/economy/housing-market-may-shift-2027-heres-what-means-buyers",
+      "url": "https://www.foxbusiness.com/economy/housing-market-may-shift-2027-heres-what-means-buyers",
+      "title": "The housing market may shift in 2027. Here’s what it means for buyers.",
+      "summary": "Realtor.com&apos;s 2027 housing forecast projects mortgage rates averaging 6.9% and home prices rising 1.2% to $423,000, as buyers gain leverage.",
+      "published": "2026-12-03T09:43:46-05:00",
+      "category": "economy",
+      "source": "Fox Business",
+      "body_chars": 6198,
+      "body_file": "30-economy.txt",
+      "summary_ko": "Realtor.com은 2027년 주택시장이 매수자 쪽으로 기울 것으로 내다봤다. 2027년 평균 모기지 금리는 6.9%로 2025~2026년보다 0.25%포인트 높고, 금리 부담은 여전히 구매력을 제약할 전망이다. 2026년 30년 고정 모기지 금리는 2월 4년래 최저치인 6% 아래로 떨어졌다가 10월에는 3년래 최고치인 7.4%까지 올랐다. 주택 판매가격은 2027년 1.2% 오른 42만 3000달러가 되지만 물가상승률 2.9%에는 못 미쳐 실질 가격은 하락한다. 미매각 주택 재고는 5% 늘어 155만 호로 2019년 이후 최대치가 된다. 매물 공급 개월 수는 4.8개월로 2014년 이후 가장 매수자에게 유리한 환경이다. 다만 월 상환액 상승률 3.4%는 소득 상승률 3.5%와 비슷해 중간 가구의 소득 대비 부담률은 28.8%로 여전히 높다. 지역별로는 대도시의 약 25%가 여전히 매도자 시장이어서 차이가 크다. Realtor.com 헤일 수석 이코노미스트는 매수자의 협상력은 커졌지만 가격과 금리 탓에 매수 진입 비용은 여전히 매우 높다고 평가했다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.foxbusiness.com/economy/private-sector-added-76000-jobs-november-below-expectations-adp-says",
+      "url": "https://www.foxbusiness.com/economy/private-sector-added-76000-jobs-november-below-expectations-adp-says",
+      "title": "Private sector added 76,000 jobs in November, slightly below expectations, ADP says",
+      "summary": "The figure reported on Wednesday is below economists’ estimates of an increase of 80,000 jobs. The prior month&apos;s reading was revised lower to 67,000.",
+      "published": "2026-12-02T08:28:03-05:00",
+      "category": "economy",
+      "source": "Fox Business",
+      "body_chars": 4367,
+      "body_file": "31-economy.txt",
+      "summary_ko": "ADP가 2일 발표한 11월 민간고용 보고서에 따르면 민간 부문은 11월에 7만6000명을 늘렸다. 이는 경제학자들의 예상치인 8만명을 소폭 밑돌았지만 전월 수정치 6만7000명보다는 많았다. ADP의 넬라 리처드슨 수석이코노미스트는 노동시장이 익숙한 흐름을 따르고 있다며 단기적으로는 좋은 신호지만 장기적으로는 노동시장의 역동성이 더 필요하다고 평가했다. 업종별로는 교육·보건 서비스가 4만명으로 가장 많이 늘었고, 여가·숙박업이 1만8000명, 금융활동이 1만3000명, 건설이 1만2000명 증가했다. 반면 전문·사업 서비스는 5000명, 제조업도 5000명 줄었고 천연자원·광업은 4000명 감소했다. 규모별로는 500명 이상 대기업이 1만3000명, 50~499명 기업이 3만7000명, 50명 미만 기업이 2만8000명을 늘렸다. 시장의 관심은 이번 주 금요일 오전 발표될 노동부의 비농업 고용지표로 쏠려 있다. 정부 집계치는 9만명 증가가 예상되며, 실업률은 4.1%로 유지될 전망이다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://news.yahoo.co.jp/articles/0d204fe3f36fa8b9d53288fcd4ed5f74fc444381?source=rss",
+      "url": "https://news.yahoo.co.jp/articles/0d204fe3f36fa8b9d53288fcd4ed5f74fc444381?source=rss",
+      "title": "国立大学に入学する人の授業料は令和10年度から毎年見直す案。標準額より高い授業料の大学は85大学中「11大学」(LIMO)",
+      "summary": "2026年10月22日、財務省の財政制度分科会は、国立大学の授業料の標準額を、物価や賃金の動きに応じて毎年度見直す仕組みにすべきではないかと、資料で示しました。◆【図表】国立大学の授業料標準額と上限、",
+      "published": "2026-12-03T20:17:00+00:00",
+      "category": "global",
+      "source": "Yahoo!ニュース",
+      "region": "japan",
+      "wire": "LIMO",
+      "body_chars": 837,
+      "body_file": "04-global.txt",
+      "summary_ko": "재무성 재정제도분과회는 2026년 10월 22일 회의 자료에서 국립대학 수업료 표준액을 물가와 임금 동향에 따라 매년 견직하는 방안을 제시했다. 현재 표준액은 연 53만5800엔으로 2005년도 이후 그대로이며, 각 대학은 이의 120%인 64만2960엔까지 정할 수 있다. 자료는 사립대학과 달리 국립대학 표준액이 물가 상승을 따라가지 못하고 디플레이션기의 가격이 유지되고 있다고 지적했다. 시기는 2028년도부터 시작되는 차기 중기목표·계획기간에 맞추는 것으로 적혀 있다. 다만 이는 결정이 아닌 제안 단계이며, 구체적인 금액도 제시되지 않았다. 표준액은 문부과학성령으로 정해지므로 실제 개정 여부와 내용은 향후 문부과학성 발표로 확인해야 한다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.aljazeera.com/?t=1796306535",
+      "url": "https://www.aljazeera.com/news/2026/12/3/flydubai-resumes-flights-to-israel-after-terrorist-axe-attack-on-board?traffic_source=rss",
+      "title": "Flydubai resumes flights to Israel after ‘terrorist’ axe attack on board",
+      "summary": "Israel's transport minister approved flydubai’s operations after two-month halt following talks with officials in Dubai.",
+      "published": "2026-12-03T15:35:08+00:00",
+      "category": "global",
+      "source": "Al Jazeera",
+      "region": "mideast",
+      "body_chars": 1448,
+      "body_file": "05-global.txt",
+      "summary_ko": "이스라엘 교통장관은 11월 24일 플라이두바이의 이스라엘 운항 재개를 승인했다. 플라이두바이는 9월 30일 여객기 FZ1073편에서 발생한 기내 공격 사건 이후 이스라엘 노선 운항을 중단했다. 아랍에미리트 검찰총장은 오만 국적 부기장이 테러를 저지르려 했으나 기장과 일부 승객에 의해 저지됐다고 밝혔다. 당시 174명을 태운 보잉 737기는 사우디아라비아 프린스 술탄 빈 압둘아지즈 국제공항에 비상착륙했고, 용의자는 체포된 뒤 아랍에미리트로 인도됐다. 운항 재개 후 플라이두바이 FZ1081편이 12월 3일 벤구리온 국제공항에 착륙했으며, 같은 날 항공편 2편이 더 예정돼 있다. 이스라엘은 이후 외국 항공사를 대상으로 승무원 심사와 국적 규정을 강화했다. 이스라엘 항공사들은 두바이 노선 재개를 위해 현지 보안당국의 승인을 기다리고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.aljazeera.com/?t=1796305128",
+      "url": "https://www.aljazeera.com/news/2026/12/3/eighty-uk-mps-sign-motion-demanding-govt-urgently-act-to-get-aid-into-gaza?traffic_source=rss",
+      "title": "Eighty UK MPs sign motion demanding gov’t urgently act to get aid into Gaza",
+      "summary": "MP Richard Burgon, who tabled the motion, tells Al Jazeera UK sanctions 'should be extended to the Israeli government'.",
+      "published": "2026-12-03T14:56:18+00:00",
+      "category": "global",
+      "source": "Al Jazeera",
+      "region": "europe",
+      "body_chars": 3908,
+      "body_file": "06-global.txt",
+      "summary_ko": "영국 노동당 소속 리처드 버건 의원은 이번 주 목요일 자신이 낸 동의안에 하원의원 80명이 서명했다고 밝혔다. 동의안은 가자지구에 구호물자를 신속히 반입하도록 정부가 긴급히 나서라고 요구하며, 인도적 지원 반입을 막는 이스라엘 관리와 관련자 모두에게 제재를 부과하라고 촉구한다. 동의안은 11월 10일 제출됐고 노동당 의원 5명이 공동 발의했다. 서명에는 녹색당, 스코틀랜드국민당, 자유민주당 의원과 제러미 코빈 전 노동당 대표도 참여했다. 가자지구는 침수 피해로 텐트 2만 개 이상이 영향을 받고 있으며, 이스라엘의 전쟁으로 배수망 등 기반시설 상당수가 파괴된 상태다. 동의안은 팔레스타인 난민구호기구(UNRWA)의 재정난 해소와 유엔 주도 겨울 쉼터 모금에서 나타난 70% 재원 부족 문제를 정부가 국제 파트너와 함께 해결하라고 요구한다. 버건 의원은 영국의 제재가 이스라엘 정부까지 확대돼야 한다고 주장했다. 다만 기사는 정부 조치가 충분하지 않다는 비판도 함께 전했다. 지난해 10월 휴전 이후에도 이스라엘의 공습으로 1,736명이 숨졌다고 보도됐다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "108562072",
+      "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+      "title": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admitted Nvidia chips were smuggled to China",
+      "summary": "\"We need to know if Nvidia broke export control laws ... and if the administration turned a blind eye,\" said Rep. Ro Khanna after Huang's testimony.",
+      "published": "2026-12-03T14:33:06+00:00",
+      "category": "global",
+      "source": "CNBC",
+      "region": "china",
+      "body_chars": 5906,
+      "body_file": "07-global.txt",
+      "summary_ko": "제이슨 황 엔비디아 최고경영자는 하원 두 위원회에 출석해 약 12시간 동안 증언했다. 메크스 하원 외교위원회 간사는 황 CEO가 그간 밀수가 없다고 했으나 이번에 처음으로 칩이 중국으로 밀반출된 사실을 인정했다고 말했다. 매스트 외교위원장은 황 CEO가 국가안보와 관련해 \"고의적 무지\"를 보였다고 비판했다. 중국 간첩 의심을 받는 메가스피드 임원 앨리스 황과의 관계를 묻자 \"기억나지 않는다\"거나 \"모른다\"는 답변이 반복됐다고 덧붙였다. 싱가포르 기업 메가스피드는 엔비디아 고객사로, 첨단 칩을 중국으로 밀반입한 혐의로 조사를 받고 있다. 무데이 위원장은 황 CEO가 메가스피드를 내부 판매 중단 목록에 올린 사실을 몰랐다는 주장을 믿기 어렵다고 밝혔다. 카나 민주당 간사는 JD 밴스 부통령이 이사회를 설득해 황 CEO를 복귀시켰다고 말했고, 백악관 측이 트럼프 대통령 무도회 기부금을 요청한 시기가 수출 정책 검토와 겹쳤다고 주장했다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "http://www.nli-research.co.jp/report/detail/id=87440?site=nli",
+      "url": "http://www.nli-research.co.jp/report/detail/id=87440?site=nli",
+      "title": "インド経済の見通し～投資・輸出が高成長を支えるも、2027年度は金融引き締めにより減速へ",
+      "summary": "■要旨 インドの2026年7-9月期の実質ＧＤＰ成長率は前年同期比7.9％となり、前期の7.8％から小幅に加速した。投資や輸出が成長を支えたが、内需には減速の兆しがみられる。インド準備銀行（ＲＢＩ）は物価上昇圧力の高まりから10月に利上げに転じた。10月のＣＰＩ上昇率は6.1％と許容上限の６％を上回り、12月も追加利上げが有力である。 2027年は公務員給与・年金の引き上げによる消費の押し上げが期待される一方、財政負担の増加が懸念される。ウッタルプラデシュ州議会選挙を控え、雇用・物価対策と構造改革の両立が課題となる。通商面ではＥＵとの自由貿易協定（ＦＴＡ）の発効が輸出拡大や雇用創出につながると期待される一方、米国との通商交渉の行方に不透明感が残る。 インド経済は減税効果の一巡や物価高、金融引き締めの影響から2026年度後半に成長ペースが鈍化すると予想する。2027年度後半は給与改定により一",
+      "published": "2026-12-03T17:47:56+09:00",
+      "category": "insight",
+      "source": "ニッセイ基礎研究所",
+      "region": "japan",
+      "body_chars": 863,
+      "body_file": "12-insight.txt",
+      "summary_ko": "인도 경제에 대해 닛세이기초연구소는 2027년도에 금융긴축의 영향으로 성장이 둔화될 것으로 본다. 연구소에 따르면 인도의 2026년 7~9월기 실질 GDP 성장률은 전년 동기 대비 7.9%로 전기의 7.8%보다 소폭 가속했다. 투자와 수출이 성장을 떠받쳤으나 내수에는 둔화 조짐이 보인다고 평가했다. 인도준비은행은 10월 물가 상승 압력에 따라 금리 인상으로 돌아섰고, 10월 소비자물가 상승률이 허용 상한 6%를 웃도는 6.1%를 기록해 12월에도 추가 인상이 유력하다고 연구소는 전했다. 이에 따라 연구소는 실질 GDP 성장률이 2026년도 7.5%, 2027년도 7.1%, 2028년도 6.9%로 점차 낮아질 것으로 예상했다. 또 인도준비은행이 2026년도 말까지 정책금리를 6.00%로 올린 뒤 2028년도에 인하로 전환할 것으로 본다고 밝혔다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://think.ing.com/articles/polands-central-bank-strikes-a-less-hawkish-tone-as-we-trim-rate-hike-odds/#When:16:38:00Z",
+      "url": "https://think.ing.com/articles/polands-central-bank-strikes-a-less-hawkish-tone-as-we-trim-rate-hike-odds/",
+      "title": "Poland’s central bank strikes a less hawkish tone as we trim rate hike odds",
+      "summary": "CENTRAL AND EASTERN EUROPE: Poland’s central bank struck a slightly less hawkish tone in December than in November. It remains ready to act, but weaker demand, softer wage growth and subdued core inflation are reducing price pressures. Energy prices and government support will be key in 2027",
+      "published": "2026-12-03T16:38:00+00:00",
+      "category": "insight",
+      "source": "ING THINK",
+      "body_chars": 5727,
+      "body_file": "13-insight.txt",
+      "summary_ko": "ING는 폴란드 중앙은행(NBP)이 12월 기준금리 회의 후 기자회견에서 11월보다 다소 덜 매파적인 어조를 보였다고 평가하며, 금리 인상 가능성을 낮춰 본다. 글로벌 에너지 충격이 지속되는 가운데서도 중앙은행은 필요시 행동할 준비가 되어 있다는 입장을 유지하고 있다. 근거로는 11월 인플레이션이 에너지 가격 하락으로 다시 하락해 허용 범위 안에 머물렀고, 근원 인플레이션은 3% 안팎에서 안정적이며, 임금 상승률이 약 6%로 완만하다는 점이 제시됐다. 나보타 총재는 수요 둔화가 에너지 가격의 다른 품목 전이를 억제하고 있다고 보았다. 다만 2027년 상반기 인플레이션은 연료 가격 인하 프로그램(CPN)이 중단되면 허용 상단인 3.5%를 넘을 수 있어, 정부 지원 규모가 핵심 변수로 꼽혔다. ING는 이사회가 신중하고 인내심 있게 대응할 것으로 보며, 25bp 인상은 2027년 3월 이전에는 어려울 것으로 예상했다. 인플레이션 위험이 커지면 2027년 2분기에 추가 인상이 있을 수 있으나, 금리를 2027년 내내 동결하는 시나리오도 함께 고려하고 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.investing.com/analysis/the-energy-report-the-real-deal-200692857",
+      "url": "https://www.investing.com/analysis/the-energy-report-the-real-deal-200692857",
+      "title": "The Energy Report: The Real Deal",
+      "summary": null,
+      "published": "2026-12-03T16:20:00+00:00",
+      "category": "insight",
+      "source": "Investing.com",
+      "body_chars": 10300,
+      "body_file": "14-insight.txt",
+      "summary_ko": "필자는 하원을 통과해 대통령 서명만 남은 초당적 에너지 허가개혁법(BAAJA)이 파이프라인·발전소·송전망의 인허가 기간을 줄여 장기적으로 에너지 가격을 낮추고 국내 공급을 늘릴 것이라고 본다. 키스톤 XL 사례처럼 규제 지연으로 비용이 불어난 점을 근거로 들며, 사업 자금조달의 위험 프리미엄이 줄어든다고 주장한다. 다만 단기 가격 영향은 크지 않다고 봤다. 한편 필자는 미국과 러시아의 디젤 공급 합의가 사실상 무산돼 미국 디젤 수급이 여전히 빡빡하다고 진단한다. 천연가스에 대해서는 EIA 전망을 인용해 2026년 건조 가스 생산이 약 113 Bcf/d로 늘고, 11~3월 헨리허브 평균 가격이 MMBtu당 2.87달러로 16% 낮아질 것이라고 전했다.",
+      "summary_model": "claude-haiku-5-5",
+      "scale_check": {
+        "status": "kept",
+        "before": "11",
+        "after": "11",
+        "list": "110"
+      }
+    },
+    {
+      "guid": "https://www.bis.org/speeches/20261203-resilience-age-shocks-lessons-central-and-eastern-europe",
+      "url": "https://www.bis.org/speeches/20261203-resilience-age-shocks-lessons-central-and-eastern-europe",
+      "title": "Resilience in an age of shocks - lessons from central and eastern Europe",
+      "summary": "Speech by Mr Boris Vujčić, Vice-President of the European Central Bank, at the Conference on European Economic Integration (CEEI) 2026, Vienna, 24 November 2026.",
+      "published": "2026-12-03T00:00:00+00:00",
+      "category": "insight",
+      "source": "BIS",
+      "body_chars": 2127,
+      "body_file": "15-insight.txt",
+      "summary_ko": "BIS가 공개한 이 연설문은 중유럽·동유럽(CEE) 국가들의 소득 수렴을 유럽의 가장 두드러진 경제적 성취 중 하나로 평가한다. 연설자는 1990년대 중반 이후 이 지역 소득이 두 배 넘게 늘었고 선진 유럽 경제와의 격차도 크게 좁혀졌다고 제시한다. 그 배경으로 EU 가입과 단일시장 심화를 꼽고, 개방성이 수렴의 핵심이었다고 본다. 유럽 및 글로벌 가치사슬 편입은 생산성을 높였고, 외국인직접투자는 자본축적과 기술이전을 앞당겼다. 그러나 같은 개방성 때문에 이 지역은 잇따른 충격에 노출되었다. 연설자는 불과 수년 사이 팬데믹, 러시아의 우크라이나 침공, 전례 없는 에너지 충격, 글로벌 공급망 교란, 최근의 무역 긴장과 중동 분쟁이 이어졌다고 열거한다.",
+      "summary_model": "claude-haiku-5-5"
+    }
+  ],
+  "region_filter": {
+    "mode": "jev",
+    "market": "us",
+    "model": "jev-1.14.0",
+    "threshold": 0.9,
+    "asked": 151,
+    "answered": 151,
+    "dropped": [
+      {
+        "guid": "108563142",
+        "title": "Modi’s push to redraw India's electoral map gets parliamentary approval as rivals warn of power grab",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108563172",
+        "title": "Russia urges foreign diplomats to leave Kyiv after strikes damage German Embassy, UK envoy residence",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108560436",
+        "title": "North Korea’s Kim Jong Un to visit China at Xi’s invitation, state media report",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108560421",
+        "title": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108561976",
+        "title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108561297",
+        "title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108560381",
+        "title": "China tightens grip on outbound investment as firms grow more cautious of going abroad",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108560528",
+        "title": "India’s economy expands 7.9%, making room for a central bank rate hike",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/",
+        "title": "Iran claims more tankers hit sea mines in Strait of Hormuz",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/there-are-now-more-than-3000-billionaires-around-the-world-as-their-combined-wealth-hits-nearly-20-trillion",
+        "title": "There are now more than 3,000 billionaires around the world, as their combined wealth hits nearly $20 trillion",
+        "label": "foreign",
+        "confidence": 0.98
+      }
+    ],
+    "stopped": "complete",
+    "errors": {},
+    "candidates": [
+      {
+        "guid": "108563003",
+        "title": "Major crypto political donors lend Trump Media $450 million to help repay debt",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108563142",
+        "title": "Modi’s push to redraw India's electoral map gets parliamentary approval as rivals warn of power grab",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108563172",
+        "title": "Russia urges foreign diplomats to leave Kyiv after strikes damage German Embassy, UK envoy residence",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108563075",
+        "title": "U.S. lawmakers set to vote on shutting Chinese automakers out of American market",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108562641",
+        "title": "Senate unanimously passes expanded Epstein Transparency Act, sends it to Trump",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561507",
+        "title": "Chuck Schumer elected Senate majority leader over Chris Van Hollen",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560836",
+        "title": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560305",
+        "title": "Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560501",
+        "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it ‘dead’ last year",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 0.77,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560436",
+        "title": "North Korea’s Kim Jong Un to visit China at Xi’s invitation, state media report",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560421",
+        "title": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108562327",
+        "title": "Private companies added 76,000 jobs in November, close to expectations",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561976",
+        "title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561584",
+        "title": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561511",
+        "title": "Job openings rose in October to highest level in more than two years",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.94,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561297",
+        "title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560381",
+        "title": "China tightens grip on outbound investment as firms grow more cautious of going abroad",
+        "category": "economy",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560528",
+        "title": "India’s economy expands 7.9%, making room for a central bank rate hike",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559695",
+        "title": "U.S. tariff-hike threats pile pressure on partners to sign trade deals",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559571",
+        "title": "Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559195",
+        "title": "Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108557811",
+        "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108558435",
+        "title": "Consumer confidence shoots up after Democrats' midterm victories — though inflation worries persist",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108552992",
+        "title": "St. Louis Fed's Musalem says four more rate hikes may be needed in coming months",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560744",
+        "title": "Black Friday and Cyber Monday spending stays strong despite inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108555275",
+        "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108550816",
+        "title": "‘We will sue them’: Canada threatens Stellantis as Trump trade war reshapes Jeep production plans",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.43,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560744",
+        "title": "Black Friday and Cyber Monday spending stays strong despite inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108555275",
+        "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108557811",
+        "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559018",
+        "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108557778",
+        "title": "Fed's John Williams indicates higher interest rates likely 'over time' to address inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108555723",
+        "title": "Warsh wants Fed officials to talk less. Instead, they’re talking more",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/ice-weakened-officer-readiness-by-sharply-cutting-training-for-hiring-spree-watchdog-finds",
+        "title": "ICE 'weakened officer readiness' by sharply cutting training for hiring spree, watchdog finds",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.79,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/news-wrap-congress-approves-bill-to-force-release-of-more-epstein-records",
+        "title": "News Wrap: Congress approves bill to force release of more Epstein records",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/what-justices-signaled-as-supreme-court-hears-case-on-ar-15-bans",
+        "title": "What justices signaled as Supreme Court hears case on AR-15 bans",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/how-a-cryptic-message-from-the-trump-administration-is-keeping-these-tps-beneficiaries-in-limbo",
+        "title": "How a cryptic message from the Trump administration is keeping these TPS beneficiaries in limbo",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/rep-ayanna-pressley-is-released-from-a-hospital-after-being-treated-for-acute-severe-hypertension",
+        "title": "Rep. Ayanna Pressley is released from a hospital after being treated for acute severe hypertension",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/senate-passes-bill-allowing-states-and-victims-to-sue-for-epstein-files-and-sends-it-to-trump",
+        "title": "Senate passes bill allowing states and victims to sue for Epstein files and sends it to Trump",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/supreme-court-to-weigh-whether-ar-15-bans-violate-second-amendment",
+        "title": "Supreme Court to weigh whether AR-15 bans violate Second Amendment",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/house-overwhelmingly-passes-bill-to-compel-the-release-of-more-epstein-records",
+        "title": "House overwhelmingly passes bill to compel the release of more Epstein records",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/03/trump-signs-baaja-law",
+        "title": "Trump signs Baaja energy permitting bill into law despite environmental concerns",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/03/detained-immigrants-mass-hunger-strike-ice-facilities",
+        "title": "Detained immigrants on mass hunger strike at six ICE facilities across the US",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/03/jared-kushner-lawsuit-book-princes-and-thieves",
+        "title": "Jared Kushner sues after book alleged ties to secret bank accounts funded by Gulf states",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/sport/2026/dec/01/knicks-nba-basketball-white-house-invitation",
+        "title": "James Dolan’s willingness to take the Knicks to meet Trump was a disaster waiting to happen | Lee Escobedo",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/media/2026/dec/02/bari-weiss-60-minutes-viewership",
+        "title": "Bari Weiss radically overhauled 60 Minutes. So far, it hasn’t moved the needle with viewers",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.92,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/ng-interactive/2026/dec/02/ice-detention-pregnancy",
+        "title": "Revealed: ICE detained 800 pregnant immigrants for unprecedented lengths of time",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/02/abdul-el-sayed-gun-violence-prevention-agenda-washington",
+        "title": "Abdul El-Sayed takes his gun violence prevention agenda to Washington",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/nov/30/chuck-schumer-democrats-chris-van-hollen",
+        "title": "After the blue tsunami, will progressives oust Chuck Schumer as Senate leader?",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/national-security/federal-appeals-court-rules-firing-squad-execution-nidal-hasan-back-rcna610968",
+        "title": "Fort Hood gunman appeals to Supreme Court after Army delays execution to Saturday",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/justice-department/doj-drops-minnesota-ice-protester-cases-posted-social-media-pam-bondi-rcna612652",
+        "title": "DOJ drops Minnesota ICE protester cases posted on social media by Pam Bondi",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/immigration/democrats-seek-details-deaths-immigration-detention-trump-rcna612445",
+        "title": "Democrats seek details on deaths in immigration detention under Trump",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/justice-department/judge-grills-doj-official-misconduct-claims-failed-caseagainst-ice-pro-rcna612401",
+        "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/health/health-news/ultraprocessed-food-definition-school-meal-changes-trump-admin-rcna612360",
+        "title": "Trump administration proposes definition of ultraprocessed food and changes to school meals",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/politics-news/democrats-red-state-senators-will-navigate-abortion-politics-rcna612362",
+        "title": "How Democrats’ red-state senators will navigate abortion politics",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/new-stock-trading-restrictions-congress-president-show-signs-life-rcna612248",
+        "title": "New stock trading restrictions for Congress and the president show signs of life",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/supreme-court/supreme-court-hears-major-gun-cases-challenging-bans-ar-15s-rcna610289",
+        "title": "Supreme Court conservatives appear skeptical of AR-15 rifle bans",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/senate-passes-bill-epstein-files-trump-rcna612390",
+        "title": "Senate unanimously passes Epstein files enforcement bill, sending it to Trump’s desk",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/2026-election/ohio-county-ballots-state-house-seat-david-fournier-edward-schimmel-rcna612274",
+        "title": "Ohio county finds hundreds of missing ballots that appear to change an election result",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/ayanna-pressley-hospitalized-debilitating-head-pain-house-votes-rcna612278",
+        "title": "Rep. Ayanna Pressley released from hospital after experiencing acute severe hypertension",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/house-vote-second-epstein-files-bill-thomas-massie-justice-department-rcna612197",
+        "title": "House overwhelmingly passes new bill on Epstein files",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/house-passes-major-energy-projects-infrastructure-permitting-reform-rcna612247",
+        "title": "House passes major bill to make it easier to build energy projects, sending it to Trump",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/politics-news/democrats-promise-change-collides-washingtons-old-guard-politics-desk-rcna612266",
+        "title": "Democrats’ promise of change collides with Washington’s old guard: From the Politics Desk",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/jd-vance/vance-challenges-democrats-republicans-potential-2028-preview-rcna612235",
+        "title": "Vance’s first post-midterms speech previews a potential 2028 message",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/schumer-van-hollen-democrats-get-ready-pick-senate-majority-leader-rcna610891",
+        "title": "Senate Democrats re-elect Chuck Schumer as leader after blowout election wins",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/supreme-court/supreme-court-plane-seizure-alaska-beer-eighth-amendment-rcna610035",
+        "title": "Dispute over plane seized by Alaska for illicit beer shipment lands at Supreme Court",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/baaja-bill-vote-permitting-reform-house/",
+        "title": "What to know about the bipartisan permitting reform law",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/trump-signs-bipartisan-permitting-reform-bill-energy-projects-baaja/",
+        "title": "Trump signs bipartisan bill aimed at boosting energy projects",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/",
+        "title": "Iran claims more tankers hit sea mines in Strait of Hormuz",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/trump-to-announce-new-pardons/",
+        "title": "Trump set to announce more than 60 pardons, sources say",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/school-lunch-rules-ultraprocessed-food-definition/",
+        "title": "New federal school lunch rules would cut sugar, boost protein",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/justice-department-memo-qatar-air-force-one/",
+        "title": "DOJ withholds memo on Qatari Air Force One, invoking privilege",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/fort-hood-shooter-nidal-hasan-execution-firing-squad-appeals-court/",
+        "title": "Fort Hood shooter to be executed Saturday, Army says",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/pentagon-report-kuwait-iran-drone-strike-that-killed-6-soldiers/",
+        "title": "Pentagon defends handling of strike that killed 6 soldiers",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/ice-weakened-training-requirements-new-recruits/",
+        "title": "ICE weakened training protocols as it ramped up hiring, report finds",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.86,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/shrinking-diplomatic-ranks-weakened-us-overseas-influence-report-state-department/",
+        "title": "Shrinking of diplomatic ranks has weakened U.S. influence, report says",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.86,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/north-carolina-man-2-sons-trapping-torturing-killing-black-bears/",
+        "title": "Father and 2 sons accused of torturing, killing dozens of bears",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 0.77,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/epstein-files-senate-passes-bill-justice-department/",
+        "title": "Senate approves bill to compel release of more Epstein files",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/supreme-court-to-weigh-ban-ar-15-rifles-guns/",
+        "title": "Supreme Court hears arguments over banning AR-15s",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/supreme-court-ar-15-semiautomatic-weapons-bans-connecticut-cook-county/",
+        "title": "Supreme Court appears closely split on AR-15 bans",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/rep-ayanna-pressley-transported-to-hospital-debilitating-head-pain/",
+        "title": "Rep. Pressley transported to hospital, treated for hypertension",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/nidal-hasan-delay-execution-petition/",
+        "title": "Fort Hood shooter Nidal Hasan will petition to delay his execution",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.96,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/trump-fort-hood-shooter-nidal-hasan-execution-live-stream/",
+        "title": "Trump calls off plan to livestream Fort Hood shooter's execution",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/nidal-hasan-execution-date-fort-hood-firing-squad-october-2026/",
+        "title": "Fort Hood shooter Nidal Hasan to be executed Dec. 3, email states",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/election-democrats-made-big-gains-south-dakota-senate-138642490",
+        "title": "In an election where Democrats made big gains, the South Dakota Senate was the exception",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/trump-administration-wades-legal-fight-nycs-pied-terre-138641567",
+        "title": "Trump administration wades into legal fight over NYC's pied-à-terre tax",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/recount-begins-ohio-county-results-2500-ballots-uncounted-138636950",
+        "title": "Recount begins in Ohio county where results from over 2,500 ballots went uncounted",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/college-football-picks-1-georgia-picked-beat-5-138613055",
+        "title": "College football picks: No. 1 Georgia picked to beat No. 5 Texas again in SEC championship game",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.82,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/national-redistricting-battle-resumes-mississippi-weighs-new-supreme-138608815",
+        "title": "What to know: National redistricting battle resumes as Mississippi weighs new Supreme Court borders",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/rep-ayanna-pressley-hospitalized-after-debilitating-head-pain-138590366",
+        "title": "Rep. Ayanna Pressley released from hospital after treatment for severe hypertension",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/chuba-hubbard-helped-carry-carolina-commanding-3-game-138577909",
+        "title": "Chuba Hubbard has helped to carry Carolina to commanding 3-game lead in NFC South",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.73,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/ryan-fitzpatricks-apology-bo-nix-rainy-pittsburgh-unraveling-138558498",
+        "title": "Ryan Fitzpatrick’s apology to Bo Nix came just before a rainy Pittsburgh unraveling by Denver's QB",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.62,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/faa-leader-face-congress-contractor-incompatible-routers-caused-138555152",
+        "title": "FAA leader to face Congress as contractor says incompatible routers caused nationwide ground stop",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/schumer-van-hollen-facing-off-vote-become-senate-138554967",
+        "title": "Schumer and Van Hollen are facing off in a vote to become Senate Democratic leader",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/rainy-night-turnovers-rookie-breakthrough-raiders-qb-fernando-138551910",
+        "title": "A rainy night, no turnovers and a rookie breakthrough for Raiders QB Fernando Mendoza",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.31,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/chargers-facing-real-possibility-winless-home-entire-season-138551051",
+        "title": "Chargers are facing the real possibility of going winless at home for entire season",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.77,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/decosta-backs-minter-after-baltimores-losing-streak-reaches-138550716",
+        "title": "DeCosta backs Minter after Baltimore's losing streak reaches 7 games",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.68,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/losses-turnovers-continue-mount-falcons-struggling-quarterback-michael-138545941",
+        "title": "Losses and turnovers continue to mount for Falcons and struggling quarterback Michael Penix Jr.",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.7,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/ryans-after-texans-stunning-26-23-ot-win-138545889",
+        "title": "Ryans after Texans’ stunning 26-23 OT win over Ravens: 'We need all the momentum we can get'",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.74,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/warning-letters-democrats-thrust-texas-prosecutor-spotlight-138544875",
+        "title": "Warning letters to Democrats thrust Texas prosecutor into spotlight",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/aaron-glenn-hell-return-bye-answers-improve-suddenly-138544768",
+        "title": "Aaron Glenn says he'll return from the bye with answers on how to improve the suddenly surging Jets",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.67,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/seahawks-face-questions-sam-darnolds-future-playoff-hopes-138544770",
+        "title": "Seahawks face questions about Sam Darnold's future as playoff hopes take a hit against 49ers",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.74,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/mounting-injuries-leave-jaguars-turning-backups-close-afc-138543511",
+        "title": "Mounting injuries leave the Jaguars turning to backups as they try to close out the AFC South",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.7,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/job-jeff-hafley-dolphins-lauded-nfl-coaches-138539366",
+        "title": "The job Jeff Hafley is doing with Dolphins keeps getting lauded by other NFL coaches",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.86,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/after-helping-democrats-win-left-wing-creators-champion-138512480",
+        "title": "After helping Democrats win, left-wing creators consider how to champion and challenge them",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/soggy-meltdown-bo-nix-broncos-6-game-win-138502718",
+        "title": "A soggy meltdown for Bo Nix as the Broncos’ 6-game win streak ends in a 27-5 loss at Pittsburgh",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.79,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/lions-long-break-hope-healthy-after-falling-division-138489463",
+        "title": "Lions have long break and hope to get healthy after falling out of division lead with loss to Bears",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.43,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/aclu-seeks-court-order-blocking-trump-administrations-efforts-138488643",
+        "title": "ACLU seeks court order blocking Trump administration's efforts to unmask ICE critics on social media",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/rams-stayed-playoff-race-midseason-evolution-dominant-running-138488253",
+        "title": "Rams have stayed in playoff race thanks to their midseason evolution into a dominant running team",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.66,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/there-are-now-more-than-3000-billionaires-around-the-world-as-their-combined-wealth-hits-nearly-20-trillion",
+        "title": "There are now more than 3,000 billionaires around the world, as their combined wealth hits nearly $20 trillion",
+        "category": "economy",
+        "label": "foreign",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/u-s-unemployment-claims-tumble-to-181000-lowest-since-1969-as-layoffs-remain-scarce",
+        "title": "U.S. unemployment claims tumble to 181,000, lowest since 1969 as layoffs remain scarce",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/cyber-monday-could-set-a-daily-online-spending-record-amid-high-inflation",
+        "title": "Cyber Monday could set a daily online spending record amid high inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/what-to-know-about-a-new-law-that-aims-to-help-you-decide-when-to-claim-social-security-benefits",
+        "title": "What to know about a new law that aims to help you decide when to claim Social Security benefits",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/u-s-shoppers-spent-billions-on-black-friday-while-seeking-wide-ranging-deals",
+        "title": "U.S. shoppers spent billions on Black Friday while seeking wide-ranging deals",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/american-consumers-face-pitfalls-with-rise-of-buy-now-pay-later",
+        "title": "American consumers face pitfalls with rise of 'buy now, pay later'",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/before-sunrise-at-macys-a-familiar-black-friday-ritual-returns-despite-weeks-of-online-deals",
+        "title": "Weeks of hot deals are encouraging record Black Friday spending despite inflation concerns",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/trump-calls-gdp-figures-fake-and-demands-an-investigation-of-commerce-department",
+        "title": "Trump calls GDP figures 'fake' and demands an investigation of Commerce Department",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/how-trumps-newest-tariffs-could-impact-americans-and-the-economy",
+        "title": "How Trump's newest tariffs could impact Americans and the economy",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/the-holiday-season-can-be-expensive-here-are-some-tips-for-keeping-credit-card-debt-in-check",
+        "title": "The holiday season can be expensive. Here are some tips for keeping credit card debt in check",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.94,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/3-tips-for-getting-the-best-deals-this-holiday-shopping-season",
+        "title": "3 tips for getting the best deals this holiday shopping season",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.91,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/inflation-remains-stubbornly-high-despite-a-drop-in-gas-prices",
+        "title": "Inflation remains stubbornly high, despite a drop in gas prices",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.94,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/jobless-claims-plunge-lowest-level-since-1969",
+        "title": "Jobless claims plunge to lowest level since 1969",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/housing-market-may-shift-2027-heres-what-means-buyers",
+        "title": "The housing market may shift in 2027. Here’s what it means for buyers.",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.96,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/private-sector-added-76000-jobs-november-below-expectations-adp-says",
+        "title": "Private sector added 76,000 jobs in November, slightly below expectations, ADP says",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/warren-buffett-remembered-one-kind-weve-lost-legend",
+        "title": "Warren Buffett remembered as 'one of a kind': 'We've lost a legend'",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/chocolate-fudge-recalled-over-dozen-states-due-undeclared-walnut-allergen",
+        "title": "Chocolate fudge recalled in over a dozen states due to undeclared walnut allergen",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/trump-accounts-explained-how-government-billionaires-spacex-shaping-savings-program",
+        "title": "Trump Accounts explained: How government, billionaires and SpaceX are shaping the savings program",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/pre-workout-supplement-recalled-over-undeclared-dangerous-stimulant",
+        "title": "Pre-workout supplement recalled over undeclared dangerous stimulant",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.7,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/feds-shut-down-6b-bank-largest-financial-shuttering-3-years",
+        "title": "Feds shut down $6B bank in largest financial shuttering in 3 years",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/why-buying-home-harder-today-than-1980s",
+        "title": "Why buying a home is harder today than in the 1980s",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/youth-atvs-recalled-over-high-speed-crash-hazard-risk-death",
+        "title": "Youth ATVs recalled over high-speed crash hazard, risk of death",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.76,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/us-economy-q3-2026-second-estimate",
+        "title": "US economy grew at a solid pace in third quarter, revised data shows",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/october-2026-pce-inflation",
+        "title": "Fed's favored inflation gauge rose in October ahead of expected Fed rate hike next month",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/thanksgiving-dinner-prices-hit-all-time-high-one-staple-driving-surge",
+        "title": "Thanksgiving dinner prices hit an all-time high – and one staple is driving the surge",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/pentagon-reportedly-talks-gm-ford-scale-us-military-drone-production",
+        "title": "Pentagon reportedly in talks with GM, Ford to scale US military drone production",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/stellantis-recalls-82000-ram-trucks-over-anti-lock-brake-software-bug",
+        "title": "Stellantis recalls 82,000 Ram trucks over anti-lock brake software bug",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.88,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/bill-ackman-says-federal-reserve-about-make-another-mistake",
+        "title": "Bill Ackman says Federal Reserve is 'about to make another mistake'",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/honda-recalls-810k-vehicles-over-dangerous-takata-airbag-inflator-rupture-risk",
+        "title": "Honda recalls 810K vehicles over dangerous Takata airbag inflator rupture risk",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.62,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/walmart-shoppers-stocked-up-emergency-supplies-after-series-tech-outages-report",
+        "title": "Walmart shoppers stocked up on emergency supplies after series of tech outages: report",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/california-entrepreneur-says-state-avoided-economic-disaster-billionaire-tax-rejection",
+        "title": "California entrepreneur says state avoided economic disaster with billionaire tax rejection",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/holiday-airfares-hit-highest-levels-decade-jet-fuel-prices-surge",
+        "title": "Holiday airfares hit highest levels in a decade as jet fuel prices surge",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.7,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/12/01/nx-s1-6059522/why-scott-bessent-is-seen-as-a-transformational-treasury-secretary",
+        "title": "Why Scott Bessent is seen as a 'transformational' Treasury Secretary",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/30/nx-s1-6057153/holiday-season-spending-expected-to-break-records",
+        "title": "Holiday season spending expected to break records",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.96,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/30/nx-s1-6055662/what-black-friday-spending-surge-says-about-the-state-of-the-u-s-economy",
+        "title": "What Black Friday spending surge says about the state of the U.S. economy",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/29/nx-s1-6054115/whats-behind-the-recent-stock-market-swings-and-whats-coming-next",
+        "title": "What's behind the recent stock market swings, and what's coming next?",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.96,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/29/nx-s1-6054064/why-the-us-government-is-increasingly-acquiring-stakes-in-private-companies",
+        "title": "Why the US government is increasingly acquiring stakes in private companies",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/27/nx-s1-6026486/macys-tries-to-reinvent-with-luxury",
+        "title": "Can luxury save Macy's?",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/27/nx-s1-6047460/record-spending-expected-on-black-friday",
+        "title": "Record spending expected on Black Friday",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/27/nx-s1-6054846/why-americans-are-still-black-friday-shopping-despite-strained-wallets",
+        "title": "Why Americans are still Black Friday shopping despite strained wallets",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/data-graphics/grocery-price-tracker-inflation-trends-eggs-bread-trump-administration-rcna257424",
+        "title": "How grocery prices have changed since Trump took office",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.axios.com/2026/12/03/jobless-claims-unemployment-benefits-ism",
+        "title": "Jobless claims fall to multidecade low",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.axios.com/2026/11/30/ai-fed-rates-monetary-policy",
+        "title": "What a wobbling stock market means for Fed rate hikes",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.axios.com/2026/11/27/consumer-spending-cheap-retail",
+        "title": "America's new bargain hunt",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.axios.com/2026/11/26/trump-gdp-investigation-economy-statistics",
+        "title": "Trump demands investigation into GDP data revisions",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      }
+    ],
+    "late": 0,
+    "seconds": 10.3,
+    "categories": [
+      "economy",
+      "macro",
+      "politics"
+    ]
+  },
+  "funnel": {
+    "categories": {
+      "ai": {
+        "CNBC": {
+          "candidates": 24,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "PBS NewsHour": {
+          "candidates": 4,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "The Guardian": {
+          "candidates": 3,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "NBC News": {
+          "candidates": 5,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "CBS News": {
+          "candidates": 8,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "Fox Business": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "NPR": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "Fortune": {
+          "candidates": 6,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "TechCrunch": {
+          "candidates": 11,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "Ars Technica": {
+          "candidates": 3,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "The Verge": {
+          "candidates": 5,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "Axios": {
+          "candidates": 10,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        }
+      },
+      "macro": {
+        "CNBC": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "PBS NewsHour": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "Fox Business": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "Axios": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {
+            "same_story": 1
+          }
+        }
+      },
+      "politics": {
+        "CNBC": {
+          "candidates": 3,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "PBS NewsHour": {
+          "candidates": 6,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "The Guardian": {
+          "candidates": 6,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "NBC News": {
+          "candidates": 9,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "CBS News": {
+          "candidates": 14,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "ABC News": {
+          "candidates": 6,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        }
+      },
+      "industry": {
+        "CNBC": {
+          "candidates": 15,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "CBS News": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "ABC News": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        }
+      },
+      "economy": {
+        "Fox Business": {
+          "candidates": 2,
+          "tried": 2,
+          "with_body": 2,
+          "chosen": 2,
+          "fail": {}
+        }
+      }
+    },
+    "legacy_filled": 0,
+    "stopped": [],
+    "blocked": [],
+    "seconds": {
+      "extra_feeds": 3.4,
+      "confirm": 3.8
+    },
+    "guid_collisions": []
+  },
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-03",
+    "collected_at": "2026-12-04T05:52:07+09:00",
+    "source": "news feeds (fetch_news.py)",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "detail": "메모 2건"
+  }
+}

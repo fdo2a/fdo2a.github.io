@@ -1,49 +1,39 @@
 {
-  "report_date": "2026-12-02",
-  "generated": "2026-12-03 06:55 KST",
+  "report_date": "2026-12-03",
+  "generated": "2026-12-04 05:54 KST",
   "source": "TreasuryDirect TA_WS",
   "ok": true,
   "error": null,
   "complete": true,
   "pending": [],
   "today": [],
-  "recent": [
+  "recent": [],
+  "next": [
     {
-      "date": "2026-11-25",
-      "key": "nominal-7y",
-      "kind": "nominal",
-      "years": 7,
-      "reopening": false,
-      "label_ko": "7년물",
-      "term": "7-Year",
-      "cusip": "91282CSA0",
-      "offering_amt": 44000000000.0,
-      "close_time_et": "11:30 AM",
-      "bid_to_cover": 2.43,
-      "indirect_pct": 58.2,
-      "direct_pct": 33.2,
-      "dealer_pct": 8.6,
-      "high_yield": 4.708,
-      "n_hist": 6,
-      "avg6": {
-        "bid_to_cover": 2.48,
-        "indirect_pct": 63.6,
-        "direct_pct": 24.7,
-        "dealer_pct": 11.7
-      },
-      "prev_offering_amt": 44000000000.0,
-      "prev_date": "2026-10-29",
-      "btc_vs_avg": -0.05,
-      "dealer_vs_avg_pp": -3.1,
-      "indirect_vs_avg_pp": -5.4,
-      "insufficient": false,
-      "demand_ko": "엇갈림",
-      "tail_bp": null,
-      "tail_status": "no_wi_source",
-      "yield_ref": null
+      "date": "2026-12-07",
+      "key": "nominal-3y",
+      "label_ko": "3년물",
+      "offering_amt": 58000000000.0,
+      "close_time_et": "01:00 PM",
+      "reopening": false
+    },
+    {
+      "date": "2026-12-08",
+      "key": "nominal-10y",
+      "label_ko": "10년물 재발행",
+      "offering_amt": 39000000000.0,
+      "close_time_et": "01:00 PM",
+      "reopening": true
+    },
+    {
+      "date": "2026-12-10",
+      "key": "nominal-30y",
+      "label_ko": "30년물 재발행",
+      "offering_amt": 22000000000.0,
+      "close_time_et": "01:00 PM",
+      "reopening": true
     }
   ],
-  "next": [],
   "rule": {
     "avg_n": 6,
     "min_hist": 3,
@@ -52,8 +42,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-02",
-    "collected_at": "2026-12-03T06:55:08+09:00",
+    "as_of": "2026-12-03",
+    "collected_at": "2026-12-04T05:54:23+09:00",
     "source": "TreasuryDirect TA_WS",
     "response": "ok",
     "required_ok": true,

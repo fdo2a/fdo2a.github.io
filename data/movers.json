@@ -1,93 +1,119 @@
 {
-  "report_date": "2026-12-02",
+  "report_date": "2026-12-03",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
-      "industry": "Semiconductors",
+      "industry": "Technology Hardware, Storage & Peripherals",
       "direction": "down",
       "reasons": [
         "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Nvidia (NVDA)",
-          "change_pct": -3.16,
-          "close": 151.72,
-          "value": 30310764915.83
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": -1.52,
+          "close": 345.62,
+          "value": 8007789772.5
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "Interactive Media & Services",
+      "industry": "Systems Software",
       "direction": "down",
       "reasons": [
         "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Alphabet Inc. (Class A) (GOOGL)",
-          "change_pct": -2.78,
-          "close": 291.63,
-          "value": 10136793294.79
+          "name": "Microsoft (MSFT)",
+          "change_pct": -2.01,
+          "close": 466.95,
+          "value": 6817300208.42
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "Pharmaceuticals",
+      "industry": "Semiconductors",
       "direction": "up",
       "reasons": [
-        "지수 기여 상위"
+        "지수 기여 상위",
+        "이상 등락"
       ],
       "members": [
         {
-          "name": "Lilly (Eli) (LLY)",
-          "change_pct": 2.44,
-          "close": 1410.55,
-          "value": 4421593405.51
+          "name": "Advanced Micro Devices (AMD)",
+          "change_pct": 6.96,
+          "close": 489.63,
+          "value": 11308047070.95
+        },
+        {
+          "name": "Micron Technology (MU)",
+          "change_pct": 5.16,
+          "close": 756.62,
+          "value": 23088671397.38
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "Transaction & Payment Processing Services",
+      "industry": "Systems Software",
       "direction": "up",
       "reasons": [
-        "지수 기여 상위"
+        "지수 기여 상위",
+        "이상 등락"
       ],
       "members": [
         {
-          "name": "Visa Inc. (V)",
-          "change_pct": 1.92,
-          "close": 433.11,
-          "value": 2464917281.07
+          "name": "Palo Alto Networks (PANW)",
+          "change_pct": 14.43,
+          "close": 462.98,
+          "value": 7133594358.97
+        },
+        {
+          "name": "CrowdStrike (CRWD)",
+          "change_pct": 13.87,
+          "close": 272.44,
+          "value": 4981648105.05
+        },
+        {
+          "name": "Fortinet (FTNT)",
+          "change_pct": 11.68,
+          "close": 165.11,
+          "value": 1265096765.63
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "Biotechnology",
+      "industry": "Technology Hardware, Storage & Peripherals",
       "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Moderna (MRNA)",
-          "change_pct": 5.93,
-          "close": 252.67,
-          "value": 2280641599.36
+          "name": "Sandisk (SNDK)",
+          "change_pct": 11.72,
+          "close": 100.63,
+          "value": 13176916298.9
+        },
+        {
+          "name": "Dell Technologies (DELL)",
+          "change_pct": 5.74,
+          "close": 377.66,
+          "value": 2386484169.58
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-02",
-    "collected_at": "2026-12-03T06:54:39+09:00",
+    "as_of": "2026-12-03",
+    "collected_at": "2026-12-04T05:47:46+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,

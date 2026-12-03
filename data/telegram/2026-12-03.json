@@ -1,0 +1,505 @@
+{
+ "report_date": "2026-12-03",
+ "market": "us",
+ "collected_utc": "2026-12-03T20:52:08+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-01T22:42:22+00:00",
+  "kwusa": "2026-12-01T22:57:52+00:00",
+  "lim_econ": "2026-12-02T02:15:50+00:00",
+  "d_ticker": "2026-12-02T14:29:55+00:00",
+  "aethersemiconductor": "2026-12-02T15:14:08+00:00",
+  "FastStockNews": "2026-12-02T12:37:11+00:00",
+  "FastStockNewsUSA": "2026-12-02T15:45:09+00:00",
+  "insidertracking": "2026-12-02T13:18:08+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-01T22:42:22+00:00",
+   "last_id": 3019,
+   "last_dt": "2026-12-02T22:47:57+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-01T22:57:52+00:00",
+   "last_id": 61843,
+   "last_dt": "2026-12-03T12:25:33+00:00",
+   "read": 5
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-02T02:15:50+00:00",
+   "last_id": 2154,
+   "last_dt": "2026-12-02T22:38:37+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-02T14:29:55+00:00",
+   "last_id": 4307,
+   "last_dt": "2026-12-03T10:12:30+00:00",
+   "read": 11
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-02T15:14:08+00:00",
+   "last_id": 27420,
+   "last_dt": "2026-12-03T13:59:30+00:00",
+   "read": 25
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-02T12:37:11+00:00",
+   "last_id": 128938,
+   "last_dt": "2026-12-03T17:08:45+00:00",
+   "read": 78
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-02T15:45:09+00:00",
+   "last_id": 25062,
+   "last_dt": "2026-12-03T17:08:35+00:00",
+   "read": 41
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-02T13:18:08+00:00",
+   "last_id": 70868,
+   "last_dt": "2026-12-03T12:41:50+00:00",
+   "read": 84
+  }
+ },
+ "items": [
+  {
+   "id": "kwusa/61839",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-02T22:14:11+00:00",
+   "url": "https://t.me/kwusa/61839",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "세일스포스는 FY27 3분기 매출 116.3억 달러로 컨센서스를 웃돌았고, 비GAAP EPS도 4.14달러로 시장 기대를 넘었다고 발표했다. 다만 EPS에는 전략적 투자 이익이 0.47달러 반영됐다. 그럼에도 4분기 매출과 EPS 가이던스가 컨센서스에 못 미쳐 시간외 주가가 10.20% 급락 중이다. 시장에서는 실적 호조보다 가이던스 부진이 더 크게 작용했다는 해석이 나온다. 한편 250억 달러 규모 자사주 매입을 마쳐 발행주식 수가 14% 줄었다는 점과, AI 에이전트 작업량 AWU가 직전 분기 대비 증가했다는 점도 함께 전해졌다."
+  },
+  {
+   "id": "kwusa/61840",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-02T22:23:32+00:00",
+   "url": "https://t.me/kwusa/61840",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "요약이 아닌 답 「죄송하지만」"
+  },
+  {
+   "id": "lim_econ/2154",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-02T22:38:37+00:00",
+   "url": "https://t.me/lim_econ/2154",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "미국 상무장관은 엔비디아 반도체의 중국 유입 문제로 17일 상원 은행위원회에 비공개 선서 증언을 할 예정이며, 첨단 반도체 수출통제가 느슨하게 집행됐다는 비판이 이어지고 있다. 엔화는 장중 161엔대 중반까지 밀려 일본 당국의 개입 가능성이 거론되는 가운데 미일 재무장관 화상회담도 예정돼 있다. 미국 MMF 자산은 사상 처음 8조5000억달러를 넘어섰으나 연간 증가율은 과거보다 낮다는 점이 짚였고, 러시아 미사일의 NATO 인근 폴란드 낙하를 두고 동맹국 대응 방식에 이견이 있다는 소식도 전해졌다. 아울러 헤지펀드가 각국 국채시장의 핵심 수요자로 떠올랐지만 지원 의무가 없어 위험선호가 약해지면 수요가 급감할 수 있다는 우려가 제기됐다."
+  },
+  {
+   "id": "aethersemiconductor/27395",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-02T22:44:52+00:00",
+   "url": "https://t.me/aethersemiconductor/27395",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-12-02",
+   "summary_ko": "메타가 구글과 블랙스톤의 합작 AI 클라우드 기업 크럭스 AI로부터 2027년 공급 예정 용량 500MW의 약 75%에 해당하는 375MW 규모의 TPU 컴퓨팅 용량을 임차하는 방안을 협상 중이라고 전해졌다. 구글 클라우드와도 수백억 달러 규모의 TPU 임대를 추진 중이며, 두 계약 모두 5년 장기 임대가 논의되고 있으나 세부 조건은 바뀔 수 있다는 점이 함께 언급됐다. 크럭스 AI는 예상보다 강한 컴퓨팅 수요를 근거로 은행들에 대출 한도를 기존 220억 달러에서 290억 달러로 늘려 달라고 요청한 것으로 나타났다. 이러한 흐름은 AI 인프라 수요가 계속 커지고 있다는 신호로 읽힐 수 있다는 시각이 있다."
+  },
+  {
+   "id": "hedgecat0301/3019",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-02T22:47:57+00:00",
+   "url": "https://t.me/hedgecat0301/3019",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 미국 AI주 숨고르기와 젠슨황 청문회 경계감이 국내 반도체·IT하드웨어의 차익실현 압력으로 이어져 오늘 국내 증시가 하락 출발할 것으로 내다봤다. 다만 중국의 AI칩 밀수 수사에서 엔비디아가 직접 대상이 아니라는 점과 기존 우회 수출 규제가 이미 시행 중인 점을 들어, 글로벌 AI 인프라 수요를 위축시킬 정도의 규제 강화 가능성은 낮다고 판단했다. 코스피가 5거래일간 약 14% 오르며 단기 물량 소화 국면에 들어섰다고 보고, 이익과 밸류에이션 측면에서 반도체 비중 유지는 유효하되 건설·화학·소프트웨어·운송 등 반등폭이 제한적이었던 업종을 단기 관심군으로 고려할 것을 제시했다."
+  },
+  {
+   "id": "kwusa/61841",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-02T23:01:35+00:00",
+   "url": "https://t.me/kwusa/61841",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "필자는 12월 2일 종가 기준 미국 증시가 지수별로 엇갈렸다고 정리했다. S&P500은 -0.04%, 나스닥은 -0.45%, 다우는 0.63%를 기록했으며, 반도체 및 장비 업종(-2.43%)과 필라델피아 반도체 지수(-2.59%)의 약세가 나스닥 하락에 영향을 준 것으로 짚었다. 반면 제약, 음식료, 통신 업종은 상대적으로 강했고, 팩터별로는 모멘텀과 하이 베타의 수익률이 두드러졌다. 엔비디아 관련 뉴스도 주요 이슈로 함께 소개했다."
+  },
+  {
+   "id": "kwusa/61842",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-02T23:02:14+00:00",
+   "url": "https://t.me/kwusa/61842",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김진영",
+   "source": null,
+   "summary_ko": "키움 글로벌 ETF 김진영 애널리스트는 12월 2일 종가 기준 미국 시장이 기술주 약세와 방어주 강세로 엇갈렸다고 진단했다. 필자는 QQQ가 0.56% 하락한 반면 헬스케어(XLV)와 유틸리티(XLU)가 강세를 보인 점에 주목했다. 같은 날 출시된 신규 ETF로는 메모리·광통신 등 AI 인프라 테마 상품과 2배 레버리지, 커버드콜 상품 등이 소개됐다. 필자는 레버리지 상품은 일간 수익률 기준이라 보유 기간이 길어지면 누적 수익률이 배수와 달라질 수 있다는 점을 짚었다."
+  },
+  {
+   "id": "aethersemiconductor/27402",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T00:43:26+00:00",
+   "url": "https://t.me/aethersemiconductor/27402",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "테슬라가 FSD용 차세대 차량 칩 'AI4.5' 개발을 취소했다는 소식이 디인포메이션 보도를 통해 전해졌다. 보도에 따르면 저전력 메모리로 바꾸는 과정에서 데이터 전송 속도 문제가 불거졌고, 메모리 가격 상승까지 겹치며 계획 용량도 32GB에서 24GB로 줄었다. 이에 대안으로 AI5·AI6의 차량용 저전력 버전이 검토되고 있으나, 안전장치와 주행거리 문제가 남아 있다는 시각이 제시됐다. 후속 칩이 정해지기 전까지 AI4 생산을 이어가야 하는 만큼, 기존 공급 부담과 차량 간 호환성 문제도 불확실하다는 의견이다."
+  },
+  {
+   "id": "d_ticker/4297",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T00:50:01+00:00",
+   "url": "https://t.me/d_ticker/4297",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "라피더스가 AI 칩 2nm 양산 시점을 2028년 이후로 늦춘다는 소식이 있었던 가운데, 자동차·로봇용 칩을 위한 공정설계키트(PDK)는 2027년 초에 제공하고 2027년 하반기부터 소량 양산을 시작한다는 계획이 전해졌다. 글쓴이는 AI 데이터센터용 칩은 회로 구조가 복잡해 PDK 제공 시점을 2028년경으로 미뤘다고 짚었다. 아울러 일본 경제산업성이 라피더스 지원을 위해 5,500억 엔 규모의 신규 정부대출 보증 한도 프로그램을 검토 중이라고 밝혔으며, 이는 누적 3조 엔에 이르는 보조금·출자에 더해지는 재정 지원이라는 시각이 제시됐다."
+  },
+  {
+   "id": "d_ticker/4298",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T00:55:19+00:00",
+   "url": "https://t.me/d_ticker/4298",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-12-02",
+   "summary_ko": "코어위브가 6년 만기 43억 달러 규모의 담보대출 신디케이션을 모건스탠리와 MUFG를 통해 개시했으며, 금리는 기준금리에 3.25%포인트를 더한 수준에 액면가 대비 1.0~1.5% 할인된 조건이라고 전해졌다. 조달 자금은 조지아주에 건설 중인 달튼 데이터센터에 들어갈 엔비디아 GPU 구매에 쓰인다. 회사채 금리 17%보다 낮은 조건이고, 본사가 아닌 특수목적법인을 세워 메타의 컴퓨팅 자원을 담보로 삼는 구조라는 점도 함께 소개됐다. 이 글쓴이는 해당 조달 건에 80억 달러의 수요가 몰린 만큼 이번 건에 한정된 현상인지는 불확실하지만 자금조달 여력은 양호하다고 보는 시각을 밝혔다."
+  },
+  {
+   "id": "d_ticker/4299",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T01:03:07+00:00",
+   "url": "https://t.me/d_ticker/4299",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 AI 기업들이 미국의 수출 통제가 강화되자 엔비디아의 데스크톱 GPU인 RTX Pro 5000과 워크스테이션용 RTX Pro 6000을 대량 주문하고 있다는 소식이 전해졌다. 해당 제품은 미국 수출 규정을 준수하는 것으로 알려졌다. 원문은 중국 기업들이 RTX Pro 5500을 1000만 개 이상 주문했고, 엔비디아가 향후 1~2년간 600만 개를 생산할 계획이며, 개당 예상 가격 $11,000 기준으로 600만 개면 $66B에 이른다고 전했다. 다만 엔비디아가 RTX Pro 전용 서버 랙 개발을 보류했다는 점에서, 중국 기업들이 GPU를 따로 구매해 서버와 랙을 직접 구축해야 할 것이라는 시각도 함께 제시됐다."
+  },
+  {
+   "id": "d_ticker/4300",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T01:07:03+00:00",
+   "url": "https://t.me/d_ticker/4300",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 AI 개발사들이 앤스로픽과 오픈AI의 상업 모델 출력을 무단으로 증류해 자체 모델을 키워 왔으나, 차단이 강화되자 이제 구글 제미나이 4 네온과 카본이 새로운 표적이 되고 있다는 소식이다. 구글은 중국 내 클라우드에서 제미나이 API를 제공하지 않지만, 중국 기업들이 VPN으로 우회해 워크스페이스 계정으로 제미나이 앱에 접속하는 방식이 쓰일 수 있다고 전해졌다. 구글 딥마인드는 증류 시도로 의심되는 트래픽 급증을 포착해 의심 계정을 정지하고 추가 방지 조치를 준비 중이라고 밝혔다. 이를 두고 구글의 보안 체계가 앤스로픽과 오픈AI보다 촘촘해 대응이 빠른 것으로 보인다는 시각이 제시됐다."
+  },
+  {
+   "id": "FastStockNewsUSA/25024",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-03T01:08:29+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25024",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 AI 개발사들이 앤스로픽과 오픈AI의 상업 모델 출력을 무단으로 활용하는 증류 방식으로 자체 모델을 키워온 가운데, 증류 차단이 강화되자 구글의 제미나이 4 네온과 카본이 새로운 표적이 되고 있다는 보도다. 구글은 중국 내 클라우드에서 제미나이 API를 제공하지 않지만, VPN으로 우회해 워크스페이스 계정으로 제미나이 앱에 접속하는 사례가 있다고 전해졌다. 구글 딥마인드는 증류 시도로 의심되는 트래픽 급증을 포착해 의심 계정을 정지하고 추가 방지 조치를 준비 중이라고 밝혔다. 이러한 대응이 앤스로픽과 오픈AI보다 엄격한 보안 체계 덕분에 신속하게 이뤄지고 있는 것으로 보인다는 시각도 제시됐다."
+  },
+  {
+   "id": "FastStockNewsUSA/25025",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-03T01:20:54+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25025",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 인구조사국 자료에 따르면 2026년 10월 미국 데이터센터 건설 지출이 연 환산 1,052억 달러로 사상 처음 1,000억 달러를 넘었다. 전월 대비 8%, 전년 동월 대비 94% 증가한 수치로, 블룸버그 집계상 데이터센터를 제외한 나머지 건설 지출은 전월 대비 1.4% 늘었지만 전년 대비로는 3.5% 줄었다. 이를 두고 AI 인프라 투자가 미국 경제성장의 핵심 동력으로 자리 잡았다는 시각이 나오는 가운데, 블룸버그 이코노미스트 앤드류 사처는 헤드라인 수치 이면에 AI 인프라 외 건설 업계가 여전히 부진하다는 현실이 가려져 있다는 의견을 밝혔다."
+  },
+  {
+   "id": "aethersemiconductor/27410",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T07:02:55+00:00",
+   "url": "https://t.me/aethersemiconductor/27410",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "세일즈포스의 F3Q27 매출은 116.3억 달러로 JPM과 컨센서스 추정치를 웃돌았고, 유기적 고정환율 성장률은 약 8%로 직전 분기보다 높아져 하반기 재가속 약속을 지킨 것으로 평가됐다. 다만 FCF는 ASR 재원 부채의 이자 지급 영향으로 컨센서스를 밑돌았다. F4Q 매출 가이던스는 인수 효과 소멸과 환율 부담으로 컨센서스보다 낮지만, 가이던스 상단을 달성하면 하반기 가속 약속을 지킬 여지가 있다는 시각이다. JPM은 환율 역풍을 반영해 추정치를 소폭 낮추고 목표주가를 260달러로 조정했으며 비중확대 의견을 유지했다."
+  },
+  {
+   "id": "aethersemiconductor/27411",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T07:30:22+00:00",
+   "url": "https://t.me/aethersemiconductor/27411",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "바클레이스는 양자 해독 위협이 여러 해에 걸친 보안 전환 주기를 만든다고 본다. 실제 해독은 20~30년 뒤일 수 있어도 전환은 이미 시작됐으므로, 양자 보안이 양자 컴퓨팅보다 먼저 투자 기회가 될 수 있다는 시각이다. 위협은 RSA와 타원곡선 같은 공개키 암호에 집중되며, 소프트웨어 방식인 양자내성암호가 주된 전환 경로가 되고 양자키분배는 고보안 용도에 한정될 것이라는 의견이다. 2035년까지 누적 전환 비용은 250억~1,670억 달러로 추정된다."
+  },
+  {
+   "id": "d_ticker/4307",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T10:12:30+00:00",
+   "url": "https://t.me/d_ticker/4307",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "파이브빌로우(FIVE)는 3분기 동일매장매출이 전년 대비 15.9% 늘었다고 밝혔고, 이는 가이던스 8~10%를 웃도는 수치다. 말랑이 스퀴시 장난감은 이 성장률에 4~6%p를 보탰는데, 2분기의 1~3%p보다 기여가 커진 것이다. 경영진은 말랑이 열풍으로 방문객 수가 크게 늘었고 재방문율이 높은 이 고객들이 다른 상품도 폭넓게 산다는 점에 주목했다. 다만 4분기에는 전체 매출 규모가 커지고 연말 선물 수요가 중심이 되면서 말랑이의 역할이 상대적으로 줄어들 것이라는 시각을 내놓았다."
+  },
+  {
+   "id": "insidertracking/70862",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-03T11:39:47+00:00",
+   "url": "https://t.me/insidertracking/70862",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아 최고법률책임자 팀 테터의 비공개 의회 증언이 공개되면서, 중국 밀반입과 수출 규제 준수 문제를 둘러싸고 젠슨 황 CEO의 전날 설명과 상충하는 내용이 드러났다는 시각이 제기됐다. 하원의원들은 테터가 솔직하게 답한 반면 젠슨 황은 '모른다'거나 '기억나지 않는다'는 답변을 반복해 구체적 해명을 피했다고 평가했다. 특히 의원들은 젠슨 황이 연인 관계였다고 언급된 앨리스 황의 채용을 테터가 요청했다는 점과 젠슨 황이 이를 증언에서 언급하지 않았다는 점에 놀라움을 나타냈다. 메가스피드를 블랙리스트에서 제외하지 않은 이유와 규제 준수 검증 절차의 적정성에 대해서도 의문이 남았다는 견해가 전해졌다."
+  },
+  {
+   "id": "FastStockNewsUSA/25040",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-03T12:11:24+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25040",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "비트코인이 NSA의 \"즉각적인 위협은 없다\"는 발표에도 투자자를 안심시키지 못했다는 소식이 전해졌다. 새로운 인공지능 기술이 인터넷 보안 체계의 일부를 위협한다는 점이 알려지자 여러 기업이 시스템 업그레이드를 서둘러야 한다고 촉구했고, 비트코인은 약 11% 하락해 2년 이상 만에 최저 수준인 52,900달러 부근까지 밀렸다. 글쓴이는 비트코인 보안에 문제가 있다는 증거는 아직 없지만 달라진 것은 시점일 수 있으며, 시장은 누가 먼저 위험에 노출될지 알 수 없는 상황을 특히 꺼린다는 시각을 제시했다. 반면 클라우드플레어, 크라우드스트라이크, 팔로알토 네트웍스 등 보안 솔루션 기업은 큰 폭으로 올랐다고 전했다. 아울러 세일즈포스가 실망스러운 전망으로 약 10% 하락하는 등 월스트리트 선물도 약세를 보이는 가운데, 이날 실업 수치 발표와 엔화 관련 일본-미국 통화 일정 등이 주목된다는 의견이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25041",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-03T12:16:16+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25041",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "목요일 미국 국채 수익률은 소폭 하락했으나, 10년물은 금요일 비농업 고용지표와 다음 주 연준 금리 결정을 앞둔 기대감 속에 5%를 웃도는 수준을 유지했다. 10년물 수익률은 2bp 내린 5.056%, 단기 금리 기대와 연동되는 2년물은 1bp 내린 4.851%, 지정학·거시 변수에 민감한 30년물은 2bp 내린 5.403%를 기록했다. 글쓴이는 이를 두고 금리 인하 기대와 주요 지표 발표를 앞둔 관망세가 반영된 흐름이라는 시각을 내놓았다."
+  },
+  {
+   "id": "kwusa/61843",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-03T12:25:33+00:00",
+   "url": "https://t.me/kwusa/61843",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "2026년 12월 3일 목요일자 뉴욕증시 장전 시황 글이지만, 원문에는 제목과 해시태그, 링크만 있고 본문이 없다. 해시태그로 젠슨 황 관련 상원 청문회, 반도체 수출 규제, 미중 갈등이 언급된 것으로 보이나, 구체적인 시장 내용이나 글쓴이의 시각은 확인할 수 없다."
+  },
+  {
+   "id": "insidertracking/70863",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-03T12:30:04+00:00",
+   "url": "https://t.me/insidertracking/70863",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "12월 3일 브리핑은 미국 사이버보안 기관이 AI 발전에 따른 암호기술 위험을 경고하며 포스트퀀텀 암호체계 전환을 권고했다고 전했다. 다만 현재 기존 암호체계에 즉각적인 위협은 없다는 것이 기관의 판단이다. 미국 의회에서는 NVIDIA의 중국 수출통제 준수 여부를 둘러싼 조사가 확대되는 흐름이다. 유럽에서는 ECB 위원들이 12월 금리 인상 가능성을 언급했다는 시각이 제시됐다. 중동에서는 후티의 리야드 미사일 요격 과정에서 파편으로 부상자가 발생했다는 소식이 담겼다."
+  },
+  {
+   "id": "insidertracking/70864",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-03T12:32:40+00:00",
+   "url": "https://t.me/insidertracking/70864",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 기업들의 섹터별 소식을 모은 이 글은 양자내성암호 전환 촉구, 반도체 수출 규제, 위성 발사 계약, 드론 수주, 제약 승인, 식품 인수 등 여러 사안을 전한다. 특히 AI 발전이 기존 암호 체계를 위협할 수 있다는 우려가 여러 기업의 전환 요구로 이어졌다는 시각이 두드러진다. 엔비디아 칩의 중국 위성 AI 학습 활용 보도와 테슬라 AI 반도체 계획 변경 보도도 함께 담겼으나, 유통 경로나 실제 적용 범위는 확인되지 않았다고 정리된다."
+  },
+  {
+   "id": "insidertracking/70865",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-03T12:33:23+00:00",
+   "url": "https://t.me/insidertracking/70865",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "빌드어베어 워크숍은 3분기 매출과 조정 EPS가 모두 예상치를 밑돌았고 연간 매출 가이던스도 하향했다는 소식이 전해졌다. 소비 환경 악화와 내부 문제가 실적 부진의 원인으로 제시됐으며, 4분기 사업 동향 약화를 이유로 한 하향이라는 시각이 담겼다. 반면 크로거는 매출과 조정 EPS, 조정 FIFO 영업이익이 예상을 웃돌았고 연간 조정 EPS와 영업이익 가이던스를 올렸으며 20억 달러 규모의 자사주 매입도 승인했다. 달러 제너럴은 매출과 동일점포 매출 성장률이 예상에 못 미쳤지만 순이익과 EPS는 예상을 넘었고, 연간 가이던스 역시 소폭 상향됐다는 평가가 함께 전해졌다."
+  },
+  {
+   "id": "insidertracking/70866",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-03T12:35:44+00:00",
+   "url": "https://t.me/insidertracking/70866",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "빌드어베어 워크숍(BBW)의 2026년 3분기 실적은 매출 1억1,250만 달러로 예상치 1억1,740만 달러를 밑돌았고, 조정 EPS도 0.27달러로 예상 0.42달러에 못 미쳤다는 소식이 전해졌다. 전년 대비로는 매출이 8.3% 줄었고 조정 EPS는 56% 감소했으며, 세전이익은 460만 달러로 57% 줄었다. 조정 EBITDA 역시 840만 달러로 예상 1,110만 달러를 하회했다. 이에 따라 프리마켓에서 주가가 23% 하락했다는 전언이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25046",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-03T12:45:19+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25046",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아 주가가 3.3% 하락해 151.51달러까지 밀렸는데, 젠슨 황 CEO가 일부 칩이 중국으로 전용된 사실을 인정했다는 의원들의 발언과 워싱턴의 조사 강화가 원인으로 지목됐다. 글쓴이는 AI 관련 매출 호조가 이런 규제 리스크에 가려졌다고 보며, 투자자들이 12월 3일 상원 청문회에서 수출 통제와 규정 준수에 관한 명확한 정보를 기다리고 있다는 시각을 제시했다. 또한 150달러 선을 하향 돌파하면 반도체와 AI 관련 종목 전반에 하락 압력이 커질 수 있다는 의견을 덧붙였다."
+  },
+  {
+   "id": "aethersemiconductor/27418",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T13:49:08+00:00",
+   "url": "https://t.me/aethersemiconductor/27418",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "번스타인은 딥시크가 화웨이 칩 기반 추론 성능 최적화를 발표한 것을 중국에서 추론용 CUDA 해자가 사라졌음을 보여 주는 신호로 평가했다. 중국이 CUDA 모델을 국산 칩에 옮기는 단계를 넘어 자국 생태계 중심의 독립적인 스택을 쌓고 있다는 시각이다. 중국 내 하드웨어 가격을 기준으로 하면 화웨이 랙의 수익성이 GB200보다 높다는 분석도 제시했다. 학습은 CUDA에 남은 마지막 해자로 꼽히지만 화웨이 네트워킹 아키텍처와 2027년 상반기 신모델을 계기로 이마저 약해질 것이라는 의견이다. 번스타인은 이 흐름을 바탕으로 Cambricon 등 중국 반도체 종목에 Outperform 의견을 냈다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-03",
+  "collected_at": "2026-12-04T05:54:03+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 27,
+  "summarized": 26,
+  "summary_failed": 1,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

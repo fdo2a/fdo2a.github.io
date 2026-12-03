@@ -1,11 +1,11 @@
 {
-  "report_date": "2026-12-02",
-  "macro_date": "2026-12-01",
+  "report_date": "2026-12-03",
+  "macro_date": "2026-12-02",
   "horizon": "3-6개월",
   "scores": {
-    "growth_score": 0.125,
+    "growth_score": 0.179,
     "inflation_score": 0.85,
-    "growth_diffusion": 0.611,
+    "growth_diffusion": 0.667,
     "inflation_diffusion": 0.833
   },
   "implied": {
@@ -13,8 +13,288 @@
     "inflation": 1,
     "name": "비용압박"
   },
-  "new_releases": [],
-  "headline_releases": [],
+  "new_releases": [
+    "Initial Jobless Claims",
+    "Initial Claims 4-wk MA",
+    "Continuing Jobless Claims",
+    "Durable Goods Orders MoM",
+    "Factory Orders MoM"
+  ],
+  "headline_releases": [
+    {
+      "key": "factory-orders",
+      "label": "공장주문",
+      "tier": 2,
+      "agency": "Census",
+      "url": "https://www.census.gov/manufacturing/m3/prel/pdf/s-i-o.pdf",
+      "role": "scored",
+      "primary": "Factory Orders MoM",
+      "max_abs_z": 1.164,
+      "indicators": [
+        {
+          "name": "Durable Goods Orders MoM",
+          "axis": "Activity",
+          "actual": 0.24,
+          "previous": 2.02,
+          "ref_period": "2026-10-01",
+          "momentum_z": 0.793,
+          "fred_id": "DGORDER",
+          "transform": "mom_pct",
+          "units": "%"
+        },
+        {
+          "name": "Factory Orders MoM",
+          "axis": "Activity",
+          "actual": 1.01,
+          "previous": 2.05,
+          "ref_period": "2026-10-01",
+          "momentum_z": 1.164,
+          "fred_id": "AMTMNO",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [
+        {
+          "label": "출하",
+          "fred_id": "AMTMVS",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "출하"
+          ],
+          "actual": 1.2,
+          "cite_values": [
+            1.2
+          ],
+          "cite_forms": [
+            [
+              1.2,
+              ""
+            ]
+          ],
+          "text_value": 1.2,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "재고",
+          "fred_id": "AMTMTI",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "재고"
+          ],
+          "actual": 0.4,
+          "cite_values": [
+            0.4
+          ],
+          "cite_forms": [
+            [
+              0.4,
+              ""
+            ]
+          ],
+          "text_value": 0.4,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "미충족 주문",
+          "fred_id": "AMTMUO",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "미충족",
+            "수주잔고",
+            "미처리 주문"
+          ],
+          "actual": 0.8,
+          "cite_values": [
+            0.8
+          ],
+          "cite_forms": [
+            [
+              0.8,
+              ""
+            ]
+          ],
+          "text_value": 0.8,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "내구재 주문(수정)",
+          "fred_id": "DGORDER",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "내구재"
+          ],
+          "actual": 0.2,
+          "cite_values": [
+            0.2
+          ],
+          "cite_forms": [
+            [
+              0.2,
+              ""
+            ]
+          ],
+          "text_value": 0.2,
+          "ref_period": "2026-10-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-03",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "출하",
+            "fred_id": "AMTMVS",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 1.1641960056110845,
+            "text_ok": true,
+            "text_value": 1.2
+          },
+          {
+            "label": "재고",
+            "fred_id": "AMTMTI",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 0.43159575774947,
+            "text_ok": true,
+            "text_value": 0.4
+          },
+          {
+            "label": "미충족 주문",
+            "fred_id": "AMTMUO",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 0.8118969031923662,
+            "text_ok": true,
+            "text_value": 0.8
+          },
+          {
+            "label": "내구재 주문(수정)",
+            "fred_id": "DGORDER",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 0.23871314540693245,
+            "text_ok": true,
+            "text_value": 0.2
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    },
+    {
+      "key": "claims",
+      "label": "신규 실업수당 청구",
+      "tier": 2,
+      "agency": "DOL",
+      "url": "https://www.dol.gov/ui/data.pdf",
+      "role": "scored",
+      "primary": "Continuing Jobless Claims",
+      "max_abs_z": 0.657,
+      "indicators": [
+        {
+          "name": "Initial Jobless Claims",
+          "axis": "Labor",
+          "actual": 181000.0,
+          "previous": 191000.0,
+          "ref_period": "2026-11-28",
+          "momentum_z": -0.141,
+          "fred_id": "ICSA",
+          "transform": "level",
+          "units": ""
+        },
+        {
+          "name": "Initial Claims 4-wk MA",
+          "axis": "Labor",
+          "actual": 194000.0,
+          "previous": 196500.0,
+          "ref_period": "2026-11-28",
+          "momentum_z": -0.186,
+          "fred_id": "IC4WSA",
+          "transform": "level",
+          "units": ""
+        },
+        {
+          "name": "Continuing Jobless Claims",
+          "axis": "Labor",
+          "actual": 1730000.0,
+          "previous": 1686000.0,
+          "ref_period": "2026-11-21",
+          "momentum_z": 0.657,
+          "fred_id": "CCSA",
+          "transform": "level",
+          "units": ""
+        }
+      ],
+      "components": [],
+      "anatomy": {
+        "release_date": "2026-12-03",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "계절조정 전 청구",
+            "fred_id": "ICNSA",
+            "transform": "level",
+            "unit": "건",
+            "round_ok": true,
+            "reason": "not_in_text",
+            "observation": "2026-11-21",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 214399.0,
+            "text_ok": false
+          },
+          {
+            "label": "보험 실업률",
+            "fred_id": "IURSA",
+            "transform": "level",
+            "unit": "%",
+            "round_ok": false,
+            "reason": "not_published_on_release_date",
+            "observation": "2026-11-14",
+            "since": "2026-11-25",
+            "text_ok": false
+          }
+        ]
+      },
+      "anatomy_status": "text",
+      "anatomy_reason": "components_short"
+    }
+  ],
   "anatomy_gaps": [],
   "stale": false,
   "abbreviated": true,
@@ -33,11 +313,11 @@
     "inflation_label": "재가속",
     "name": "비용압박",
     "since": "2026-11-10",
-    "days_held": 17,
-    "thesis": "비용압박 유지(11월 10일부터, 16일째). 12월 1일 10월 JOLTS 구인(7,739K, 예상 7.4M 상회)과 10월 건설지출(+1.65%)이 새로 나왔지만 성장 점수 0.125(보합)와 물가 점수 0.85(재가속, 8개 중 6개 가용 지표 기준)가 현재 국면을 그대로 가리킨다. 다음 점검은 12월 4일 11월 고용보고서와 12월 10일 11월 CPI다."
+    "days_held": 18,
+    "thesis": "비용압박 유지(11월 10일부터, 17일째). 12월 2일은 FRED 기준 새 발표가 없어 국면을 움직일 수 없다(점수 밖 ADP 11월 민간고용 76K는 예상 근처). 성장 점수 0.125(보합)와 물가 점수 0.85(재가속, 8개 중 6개 가용 지표 기준)가 현재 국면을 그대로 가리킨다. 다음 점검은 12월 4일 11월 고용보고서와 12월 10일 11월 CPI다."
   },
   "regime_change_allowed": false,
-  "regime_block": "no_new_release",
+  "regime_block": "scores_agree",
   "allowed_regimes": [
     [
       0,
@@ -49,11 +329,11 @@
     "timing": "9월 16일 FOMC가 25bp 인상했고 10월 28일은 10대2로 동결했다. 다음 추가 25bp 인상 시점은 12월 9일 FOMC로 본다. 11월 25일 10월 근원 PCE 전년비가 3.3%(BEA 반올림, ING가 전한 예상 3.2%)로 예상을 웃돈 뒤 CME FedWatch 12월 인상 확률이 98%(Investing.com)·97.8%로 보도됐다.",
     "prob_pct": null,
     "prob_status": "unverified",
-    "prob_note": "12월 1일 CME FedWatch 값은 확인하지 못했다. 마지막 보도치는 11월 25일 98%(Investing.com)·97.8%로 관측 시각이 확인되지 않았다(웹에서 확인된 최신 측정은 Trading Economics 11월 17일 12월 인상 90% 초과).",
-    "thesis": "12월 인상이 중심이라는 판단을 유지한다. 12월 1일 2년물이 9.6bp(16:00 ET 컷) 올라 11월 25일 대비 19.5bp 높고 5년물이 가장 많이 올랐지만, 같은 상품의 확률 변화가 11월 25일 이후 확인되지 않아 시점은 그대로다. 물가 판단은 가용 지표(8개 중 6개) 기준이다.",
+    "prob_note": "12월 2일 CME FedWatch 값은 확인하지 못했다. 마지막 보도치는 11월 25일 98%(Investing.com)·97.8%로 관측 시각이 확인되지 않았다(웹에서 확인된 최신 측정은 Trading Economics 11월 17일 12월 인상 90% 초과).",
+    "thesis": "12월 인상이 중심이라는 판단을 유지한다. 12월 2일 2년물이 2.3bp(16:00 ET 컷) 올라 4.868%로 11월 25일 대비 21.8bp 높고 다시 5년물이 가장 많이 올랐지만, 같은 상품의 확률 변화가 11월 25일 이후 확인되지 않아 시점은 그대로다. 연준은 12월 10일까지 회의 전 발언 자제 기간이다. 물가 판단은 가용 지표(8개 중 6개) 기준이다.",
     "falsifier": "12월 9일 FOMC 전까지 연준 성명이나 의장 발언이 추가 인상 여지를 닫으면 12월 인상 중심 판단을 철회한다. 12월 4일 11월 고용보고서에서 비농업 고용이 감소로 돌아서고 실업률이 10월 4.1%보다 오르면 12월 인상 중심 판단을 수정한다.",
-    "change_allowed": false,
-    "change_block": "no_new_release"
+    "change_allowed": true,
+    "change_block": null
   },
   "transmission": {
     "equities": {
@@ -62,9 +342,11 @@
       "channel": "성장 점수는 3분기 GDP 상향에도 보합 범위이고 물가는 가용 지표 기준 재가속이라, 이익 성장 기대가 밸류에이션을 받치는 힘과 높은 실질금리·인상 경로의 할인율 압박이 맞선다. 10월 실질 소비 보합이 4분기 둔화 쪽 근거를 더해 방향성 베팅의 근거가 어느 쪽으로도 충분하지 않다.",
       "confirm": "ISM 제조업 PMI 재가속(50 상회 지속) 또는 10Y가 4.5% 하회",
       "since": "2026-08-17",
-      "days_held": 78,
+      "days_held": 79,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "bonds": {
@@ -73,9 +355,11 @@
       "channel": "물가 재가속(가용 지표 기준)과 12월 인상이 사실상 가격에 들어가 완화 재개 기대는 여전히 멀지만, 30년물이 11월 20일부터 5거래일 5.4% 아래에 머물러 미리 정한 중립 복귀 조건을 채웠다. 장기물 하락의 일부가 위험 회피 수요였다는 단서가 있어 우호까지는 올리지 않는다.",
       "confirm": "30Y가 5.4%를 다시 넘어 5거래일 머물면 비우호 복귀, 30Y가 5.05% 하회하거나 근원 CPI 전월비가 0.2% 이하로 내려오면 우호",
       "since": "2026-11-27",
-      "days_held": 4,
+      "days_held": 5,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "fx": {
@@ -84,9 +368,11 @@
       "channel": "물가 둔화가 실질금리 차를 좁혀 달러를 약하게 한다는 경로가 물가 재가속과 12월 인상 경로로 막혔다. 미국 정책금리 경로가 위로 옮겨 가 달러 강세 쪽을 받치지만, 금리차 자체와 다른 중앙은행 경로는 재지 않았고 달러 레벨도 이미 높아 우호까지는 올리지 않는다.",
       "confirm": "DXY 20일 -3% 이상 하락 또는 FedWatch 인하 확률 재등장 시 비우호, 12월 50bp 인상 확률 50% 상회 시 우호",
       "since": "2026-11-10",
-      "days_held": 17,
+      "days_held": 18,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "energy": {
@@ -95,9 +381,11 @@
       "channel": "지정학 리스크 프리미엄은 3-6개월 구조축이 아니라 이벤트성 변수라, 수급 펀더멘털(OPEC+ 증산 여력 vs 이란 리스크)이 상쇄된다. 구조적으로는 중립이지만 이벤트 리스크가 계속 겹칠 경우 이 판단을 다시 열어야 한다.",
       "confirm": "호르무즈 통항과 공급 차질 지속 여부, 운송 정상화 확인",
       "since": "2026-08-17",
-      "days_held": 78,
+      "days_held": 79,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "metals": {
@@ -106,9 +394,11 @@
       "channel": "물가 재가속과 인상 경로가 실질금리 하락 기대를 늦춰 금 보유비용 하락 경로가 약해졌다. 지정학·재정 헤지 수요가 남아 비우호까지는 내리지 않는다.",
       "confirm": "10Y 실질금리(TIPS) 추가 하락 또는 금 20일 수익률 +15% 상회",
       "since": "2026-11-10",
-      "days_held": 17,
+      "days_held": 18,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "memory": {
@@ -117,7 +407,7 @@
       "channel": "소비축 부진과 무관하게 기업 AI 데이터센터 투자 사이클이 D램·낸드 수급을 견인하는 독립적 성장경로다. 반도체 업종 전반의 단기 위험회피 흐름과는 별개로 이 구조는 유지된다.",
       "confirm": "Micron 등 주요업체의 FY 가이던스 상향 지속 또는 DRAM 현물가 추세",
       "since": "2026-08-17",
-      "days_held": 78,
+      "days_held": 79,
       "allowed_directions": [
         0,
         1
@@ -129,16 +419,18 @@
       "channel": "캐펙스 사이클 자체는 구조적으로 우호적이지만, 장기금리 레벨이 높은 구간의 할인율 압박과 발주자의 자금 조달 부담이 이를 상쇄한다. 10월 28~29일 알파벳·아마존의 현금흐름 악화에 이어 11월 10일 소프트뱅크의 발전설비 선급금 손상(37억 달러)과 조달 재검토가 고객 쪽 부담을 더했다.",
       "confirm": "30Y가 5.4% 상회로 추가 상승하는지 또는 하이퍼스케일러 4분기 capex 가이던스",
       "since": "2026-08-17",
-      "days_held": 78,
+      "days_held": 79,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     }
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-02",
-    "collected_at": "2026-12-03T06:54:42+09:00",
+    "as_of": "2026-12-03",
+    "collected_at": "2026-12-04T05:47:51+09:00",
     "source": "macro_metrics.json + macro.json",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -172,5 +464,5 @@
       }
     }
   },
-  "collection_run": "46978900945-1"
+  "collection_run": "47199236828-1"
 }
