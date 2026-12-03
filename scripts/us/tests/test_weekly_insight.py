@@ -278,3 +278,18 @@ def test_the_basket_label_counts_its_members():
     ai.update(basket_pct=2.0, basket_excess_pct=1.5)
     html = I._t_performance(_agg(memory=mem, ai_infra=ai))
     assert '메모리 6종목 바스켓' in html and 'AI 인프라 5종목 바스켓' in html
+
+
+def test_a_late_weekly_gets_the_same_late_line_as_the_daily():
+    """늦은 글(2026-12-03, 주간 설계 v1.4 §2.7(3)) — meta.late·published 면 본문 맨 위에 일간과 같은 한 줄."""
+    from scripts.common import post_shell as S
+    diag = I.build(_agg(), _snap(), {'events': []}, [])
+    meta = {'title': 'T', 'summary': 'S', 'late': True, 'published': '2026-12-08'}
+    assert S.late_note_errors(meta, _agg()['end_date']) == []
+    html = I.assemble(_body(), meta, diag, _agg())
+    line = '<p class="caption late-note" data-late="2026-12-08">늦게 올린 글 · 2026년 12월 8일</p>'
+    assert html.count('data-late=') == 1 and html.index(line) < html.index('<h1>')
+    assert 'data-late=' not in I.assemble(_body(), {'title': 'T', 'summary': 'S'}, diag, _agg())
+    assert S.late_note_errors({'late': True}, '2026-11-27')
+    assert S.late_note_errors({'late': True, 'published': '2026-11-27'}, '2026-11-27')    # 그 주 끝 뒤여야
+    assert S.late_note_errors({'late': 'yes', 'published': '2026-12-08'}, '2026-11-27')

@@ -87,7 +87,12 @@ def main():
                         'judged': out.get('judged'),
                         'neutral_share': out.get('neutral_share')}, key='key')
 
-    out['rollup'] = rollup(read_jsonl(path), spans=spans)
+    # 롤업은 **이 집계 키 이하의 행**으로만 잰다(2026-12-03 주간 늦은 글 — 주간 설계 v1.4 §2.7(3)). 지난 주를 늦게 내면
+    # 이력에 뒤 주 행이 이미 있어 「최근 4주」에 섞인다. 제때 런에는 뒤 행이 없어 값이 같다.
+    rows = read_jsonl(path)
+    if out.get('key'):
+        rows = [r for r in rows if (r.get('key') or '') <= out['key']]
+    out['rollup'] = rollup(rows, spans=spans)
     out['rollup_unit'] = '주'
 
     with open(args.out, 'w', encoding='utf-8') as fh:

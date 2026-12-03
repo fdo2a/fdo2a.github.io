@@ -100,3 +100,27 @@ def test_an_unreadable_ledger_makes_the_week_undecidable_without_crashing(tmp_pa
     reg = json.load(open(out))['regime']
     assert reg['verdict'] == '판정불가' and reg['note'] == '새 발표 기록을 읽지 못했다'
     assert reg['growth']['note'] == '새 발표 기록을 읽지 못했다'
+
+
+def test_a_late_week_rollup_ignores_later_weeks(tmp_path):
+    """늦은 글(2026-12-03) — W47 을 W49 뒤에 내도 「최근 4주」에 W48·W49 행이 섞이지 않는다."""
+    d = str(tmp_path)
+    _w(os.path.join(d, 'market_holidays.json'), {'us': {'dates': [], 'valid_through': '2027-12-31'}})
+    os.makedirs(os.path.join(d, 'history'))
+    open(os.path.join(d, 'history', 'macro.jsonl'), 'w').close()
+    with open(os.path.join(d, 'history', 'period_scorecard.jsonl'), 'w') as fh:
+        for key, w in (('2026-W45', 1.0), ('2026-W46', 1.0), ('2026-W48', -5.0), ('2026-W49', -5.0)):
+            fh.write(json.dumps({'key': key, 'span': 'weekly', 'weighted': w}) + '\n')
+    agg = os.path.join(d, 'w47.json')
+    _w(agg, {'key': '2026-W47', 'span': 'weekly', 'start_date': '2026-11-16', 'end_date': '2026-11-20'})
+    out = os.path.join(d, 'period_scorecard.json')
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'build_scorecard.py'), '--agg', agg,
+                        '--datadir', d, '--out', out], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    got = json.load(open(out))
+    keys = [json.loads(x)['key'] for x in open(os.path.join(d, 'history', 'period_scorecard.jsonl'))]
+    assert '2026-W47' in keys                                        # 이력 행은 붙는다
+    w47 = next(json.loads(x) for x in open(os.path.join(d, 'history', 'period_scorecard.jsonl'))
+               if json.loads(x)['key'] == '2026-W47')
+    assert got['rollup']['all']['periods'] == (3 if w47.get('weighted') is not None else 2)
+    assert all(v['weighted'] is None or v['weighted'] > -1 for v in got['rollup'].values())

@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 from japan import core as C  # noqa: E402
 from japan import news as JN  # noqa: E402
 from japan import render as R  # noqa: E402
+from scripts.common.post_shell import late_note_errors  # noqa: E402
 from us.news_expand import expand  # noqa: E402
 from us.news_summary import usable_summary  # noqa: E402
 
@@ -119,11 +120,12 @@ def cmd_assemble(args):
     for k in ('title', 'summary'):
         if not str(meta.get(k, '')).strip():
             errs.append(f'meta.json 에 {k} 가 없다')
+    d = _load(f'japan/data/{args.key}.json')
+    errs += [f'meta.json {e}' for e in late_note_errors(meta, d['end_date'])]   # 늦은 글(2026-12-03)
     if errs:
         for e in errs:
             print(f'  - {e}')
         return 1
-    d = _load(f'japan/data/{args.key}.json')
     news_path = Path(f'japan/data/{args.key}.news.json')
     rows = _load(news_path) if news_path.exists() else []
     # 「이번 주 뉴스」 자리표시를 수집 요약으로 채운다 — 후보는 게재 자격(digest) 행만

@@ -668,6 +668,7 @@ def assemble(body, meta, diag, agg):
         return m.group(0).replace('<section', f'<section id="read-{n}"', 1)
 
     body = _SEC.sub(_id, body)
+    body = S.late_note(meta) + body        # 늦은 글이면 맨 위 한 줄(2026-12-03) — cmd_assemble 이 꼴을 먼저 본다
     # 「빠른 이동」 목차는 apply_readability.py(reading-map-v1)가 넣는다. 여기서도 만들면 두 번 나온다.
     key, start, end = agg.get('key'), agg['start_date'], agg['end_date']
     url = f'https://fdo2a.github.io/weekly/{key}.html'

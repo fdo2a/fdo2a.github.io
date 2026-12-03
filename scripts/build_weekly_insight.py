@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT))
 from us import fomc_official as F  # noqa: E402
 from us import weekly_insight as I  # noqa: E402
+from scripts.common.post_shell import late_note_errors  # noqa: E402
 
 
 from common.jsonfile import load_json_path as _load  # noqa: E402 — 공용 JSON 읽기(2026-11-22)
@@ -70,6 +71,7 @@ def cmd_assemble(args):
         errs.append('meta.json next_events 는 목록이어야 한다')
         events = []
     errs += [f'meta.json {e}' for e in I.merge_next(diag.get('next_week') or [], events, diag['end_date'])[1]]
+    errs += [f'meta.json {e}' for e in late_note_errors(meta, agg['end_date'])]   # 늦은 글(2026-12-03)
     if errs:
         for e in errs:
             print(f'  - {e}')

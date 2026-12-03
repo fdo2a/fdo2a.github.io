@@ -85,3 +85,64 @@ def test_cli_without_a_collection_commit_says_why(tmp_path):
                        cwd=repo, capture_output=True, text=True)
     assert r.returncode == 1 and r.stdout == '' and '2026-11-20' in r.stderr
     assert not (tmp_path / 'ws' / 'market_data.json').exists()
+
+
+# ── 주간 늦은 글 — 날짜 없는 파일만 그 주 끝 판으로(2026-12-03, 주간 설계 v1.4 + 「받아」 (다)) ──────────
+
+def _weekly_repo(tmp_path):
+    """C = 11/27 수집(kr_flows·calendar 가 그 주 판). 그 뒤 12/03 수집이 날짜 없는 파일을 덮어썼다."""
+    repo = tmp_path / 'w'
+    repo.mkdir()
+    _git(repo, 'init', '-q')
+
+    def put(files, msg):
+        for rel, text in files.items():
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            (repo / rel).write_text(text)
+        _git(repo, 'add', '-A')
+        _git(repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', msg)
+        return _git(repo, 'rev-parse', 'HEAD')
+    c = put({'data/market_data.json': '{"report_date": "2026-11-27"}', 'data/calendar.json': '{"week": "W48"}',
+             'kr/data/kr_market_data.json': '{"report_date": "2026-11-27"}',
+             'kr/data/kr_flows.json': '{"latest_date": "2026-11-27"}', 'kr/data/kr_econ.json': '{"same": 1}',
+             'kr/data/weekly/2026-W48.json': '{"v": "고치기 전"}', 'data/history/market.jsonl': '{"d": 1}\n'},
+            'data 2026-11-27')
+    put({'data/market_data.json': '{"report_date": "2026-12-03"}', 'data/calendar.json': '{"week": "W49"}',
+         'kr/data/kr_market_data.json': '{"report_date": "2026-12-03"}',
+         'kr/data/kr_flows.json': '{"latest_date": "2026-12-03"}', 'kr/data/weekly/2026-W48.json': '{"v": "고친 집계"}',
+         'data/history/market.jsonl': '{"d": 1}\n{"d": 2}\n', 'kr/data/new_since.json': '{}'}, 'data 2026-12-03')
+    return repo, c
+
+
+def test_pin_restores_only_the_dateless_files_that_changed_since_the_week_end(tmp_path):
+    repo, c = _weekly_repo(tmp_path)
+    git = lambda *args: subprocess.run(['git', *args], cwd=repo, capture_output=True, text=True)
+    got = lw.pin(c, ['data', 'kr/data'], git)
+    assert got == ['data/calendar.json', 'data/market_data.json', 'kr/data/kr_flows.json',
+                   'kr/data/kr_market_data.json']
+    assert json.loads((repo / 'kr/data/kr_flows.json').read_text()) == {'latest_date': '2026-11-27'}
+    assert json.loads((repo / 'data/calendar.json').read_text()) == {'week': 'W48'}
+    # 키 이름 파일·하위 폴더(원장)는 HEAD 판 그대로 — 고친 집계로 나간다
+    assert json.loads((repo / 'kr/data/weekly/2026-W48.json').read_text()) == {'v': '고친 집계'}
+    assert (repo / 'data/history/market.jsonl').read_text().count('\n') == 2
+    assert (repo / 'kr/data/new_since.json').exists()               # C 에 없는 파일은 지우지 않는다
+    _git(repo, 'checkout', 'HEAD', '--', *got)                       # 커밋 전 되돌리기
+    assert _git(repo, 'status', '--porcelain') == ''
+
+
+def test_find_reads_the_kr_report_date_for_the_kr_week_end(tmp_path):
+    repo, c = _weekly_repo(tmp_path)
+    git = lambda *args: subprocess.run(['git', *args], cwd=repo, capture_output=True, text=True)
+    assert lw.find_commit('2026-11-27', 'HEAD', git, path='kr/data/kr_market_data.json') == c
+    assert lw.find_commit('2026-11-26', 'HEAD', git, path='kr/data/kr_market_data.json') is None
+
+
+def test_cli_find_and_pin(tmp_path, monkeypatch, capsys):
+    repo, c = _weekly_repo(tmp_path)
+    monkeypatch.chdir(repo)
+    assert lw.main(['find', '--date', '2026-11-27', '--file', 'kr/data/kr_market_data.json']) == 0
+    assert capsys.readouterr().out.strip() == c
+    assert lw.main(['find', '--date', '2026-11-20']) == 1
+    capsys.readouterr()
+    assert lw.main(['pin', '--commit', c, '--dir', 'kr/data']) == 0
+    assert capsys.readouterr().out.split() == ['kr/data/kr_flows.json', 'kr/data/kr_market_data.json']

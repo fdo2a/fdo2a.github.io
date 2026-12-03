@@ -754,3 +754,16 @@ def test_a_queued_official_row_is_checked_by_date_only():
     rows, notes = F._requeue([off, dict(off, guid='o2', published='2026-10-15T09:00:00+09:00')], '2026-10-16')
     assert [r['guid'] for r in rows] == ['o1'] and rows[0]['category'] == 'insight'   # 허용 목록·제목 분류 밖
     assert len(notes) == 1 and '날짜' in notes[0]
+
+
+def test_a_late_japan_weekly_gets_the_late_line_and_still_passes_the_gate():
+    """늦은 글(2026-12-03, 주간 설계 v1.4 §2.7(3)) — 일간과 같은 한 줄을 머리 카드 앞에 단다. 일본 게이트가 막지 않는다."""
+    root = Path(__file__).resolve().parents[3]
+    d = json.loads((root / 'japan/data/2026-W48.json').read_text(encoding='utf-8'))      # 실제 W48 진단
+    body = _html().replace('<body data-register="da">', '').replace('</body>', '')
+    html = R.assemble(body, {'title': '제목', 'summary': '요약', 'late': True, 'published': '2026-12-08'}, d)
+    assert html.count('data-late="2026-12-08"') == 1
+    assert html.index('늦게 올린 글 · 2026년 12월 8일') < html.index('<h1>')
+    plain = R.assemble(body, {'title': '제목', 'summary': '요약'}, d)
+    assert 'data-late=' not in plain
+    assert G.check(html, d, [], []) == G.check(plain, d, [], [])

@@ -243,6 +243,30 @@ def validate(market, date, meta, body):
     return errors
 
 
+def late_note_errors(meta, after):
+    """주간 조립기(US 인사이트·일본 주간) 공용 — 늦은 글(2026-12-03, 주간 설계 v1.4 §2.7(3)). `after` = 그 주 끝 날짜.
+    meta.late 가 없거나 false 면 빈 목록. 일간 `validate` 의 같은 규칙과 같은 문장."""
+    late = (meta or {}).get('late', False)
+    if late is False:
+        return []
+    pub = (meta or {}).get('published')
+    try:
+        ok = late is True and _date.fromisoformat(pub).isoformat() == pub and pub > after
+    except (TypeError, ValueError):
+        ok = False
+    return [] if ok else [f'meta.late 는 true 와 함께 published(올린 날짜 KST, YYYY-MM-DD, 그 주 끝 뒤)가 있어야 한다 '
+                          f'(late={late!r}, published={pub!r})']
+
+
+def late_note(meta):
+    """늦은 글이면 본문 맨 위에 다는 한 줄(일간 `render` 와 같은 꼴), 아니면 ''. `late_note_errors` 를 먼저 본다."""
+    if (meta or {}).get('late') is not True:
+        return ''
+    pub = _date.fromisoformat(meta['published'])
+    return (f'<p class="caption late-note" data-late="{meta["published"]}">늦게 올린 글 · '
+            f'{pub.year}년 {pub.month}월 {pub.day}일</p>')
+
+
 def render(market, date, meta, body):
     """The complete document. Call `validate` first; this does not re-check."""
     cfg = MARKETS[market]
