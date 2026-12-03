@@ -364,7 +364,7 @@ def verify_generated(html, snap):
             v.append(f'생성 문장 data-gen="{kind}" 이 {sec} 절의 바로 아래에 있지 않다(부모 {parent or "없음"})')
             continue
         ok.append(frag)
-    where = {t: sec for sec, names in R.table_placeholders(True, True).items() for t in names}
+    where = {t: sec for sec, names in R.table_placeholders(True, True, True).items() for t in names}
     for name, frag in R.render_tables(snap).items():
         if not frag:
             continue

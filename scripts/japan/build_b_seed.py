@@ -87,7 +87,7 @@ def repo_values(root, hol, days):
     """레포가 아는 값 {(세션, 필드): 값} — 발행본·적격 후보·다음 세션 분모. History 와 같은 읽기 규칙."""
     h = B.History(root, '9999-12-31', None, hol, seed={})
     out = {}
-    fields = ['topix', 'nikkei'] + [f'jgb.{t}' for t in RT.TENORS]
+    fields = ['topix', 'nikkei'] + [f'jgb.{t}' for t in RT.CORE]   # 씨앗은 네 만기 그대로(20·40년 씨앗은 만들지 않는다)
     for s in days:
         for f in fields:
             v, src = h.value(s, f)

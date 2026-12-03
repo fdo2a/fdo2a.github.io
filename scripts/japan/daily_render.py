@@ -181,6 +181,8 @@ def render_tables(d):
             out['contrib'] = _t_contrib(d)
         if PF.has_perf(d):                  # 업종 기간 막대가 있는 스냅샷만 — 빈 조각이면 자리만 지운다
             out['perf'] = _t_perf(d)
+        if RT.has_six(d):                   # 여섯 만기 판만 금리 곡선 — 빈 조각이면 자리만 지운다
+            out['jgbcurve'] = _t_jgbcurve(d)
         return out
     return {'indices': _t_indices(d), 'sectors': _t_sectors(d), 'jgb': _t_jgb(d), 'fx': _t_fx(d),
             'macro': _t_macro(d), 'next': _t_next(d)}
@@ -240,9 +242,14 @@ def _t_sectors_v2(d):
 def _t_jgb_v2(d):
     rows = []
     has_b = B.has_b(d)
-    for t in RT.TENORS:
+    six = RT.has_six(d)                 # 여섯 만기 판(2026-12-03~)만 20·40년 줄 — 옛 판은 네 만기 그대로(바이트 같음)
+    gap = []
+    for t in (RT.TENORS if six else RT.CORE):
         r = (d.get('jgb') or {}).get(t)
         if not r:
+            if six:
+                gap.append(t)
+                rows.append([f'JGB {t[:-1]}년', '—', '—', '—'] + (['—'] * len(B.BP_N) if has_b else []))
             continue
         rows.append([f'JGB {t[:-1]}년', _num(r['value'], 3, '%'),
                      _c(r.get('chg_bp'), 'bp', 1, invert=True), _e(day_ko(r['period']))]
@@ -268,7 +275,120 @@ def _t_jgb_v2(d):
     if has_b:
         head += [f'{n}거래일 변화' for n in B.BP_N]
         cap += B_JGB_CAPTION
+    if gap:
+        cap += f' {"·".join(f"{t[:-1]}년" for t in gap)}은 확인하지 못해 비웠다.'
     return _table(head, rows, cap)
+
+
+# ── 금리 곡선 그림(2026-12-03) — `daily_rates.has_six` 판만. 미국 일간 곡선과 같은 모양(오늘 실선 · 1주 전 점선) ──
+# 그림 파일이 아니라 페이지 안 SVG — 일본 수집 환경에 그림 도구가 없고, 그림 속 글자를 게이트가 그대로 본다.
+# 글자는 표와 같은 함수 출력이다: 금리 `_num(value, 3, '%')`, 1주 bp `_b_cell(.., 'b.jgb.{t}.chg5', ..)`.
+JGBC_CSS = ('\n.jgbc { margin: 14px 0 4px; max-width: 680px; }\n'
+            '.jgbc svg { display: block; width: 100%; height: auto; }\n')
+# 좁은 그림(420) 하나를 넓혀 쓴다 — 휴대폰(≈350px)에서 글자가 0.83배, 데스크톱(680px 상한)에서 1.6배(미국 PNG 와 비슷)
+JGBC_W, JGBC_H = 420, 262
+_JGBC_BLUE, _JGBC_AMBER, _JGBC_INK, _JGBC_MUTED, _JGBC_GRID = '#0064FF', '#D97706', '#191F28', '#8B95A1', '#F2F4F6'
+
+
+def jgbcurve_points(d):
+    """-> (오늘 [(만기, 값, 글자)], 1주 전 [(만기, 값, bp 글자)] | None, 1주 전 날짜 | None, 빠진 만기).
+    1주 전 선은 그려진 모든 만기에 current 5거래일 변화(같은 끝점 날짜)가 있을 때만 — 일부만 긋지 않는다."""
+    jgb = d.get('jgb') or {}
+    today = [(t, jgb[t]['value'], _num(jgb[t]['value'], 3, '%')) for t in RT.TENORS
+             if isinstance(jgb.get(t), dict) and jgb[t].get('value') is not None]
+    gone = [t for t in RT.TENORS if t not in {x[0] for x in today}]
+    week, dates = [], set()
+    for t, _, _ in today:
+        it = B.get(d, f'b.jgb.{t}.chg5')
+        ends = (it or {}).get('ends') or []
+        if not it or not ends or ends[0].get('value') is None:
+            week = None
+            break
+        dates.add(ends[0]['date'])
+        week.append((t, ends[0]['value'], _b_cell(d, f'b.jgb.{t}.chg5', 'bp', 1, invert=True, color=False)))
+    if week is not None and len(dates) != 1:
+        week = None
+    return today, week, (dates.pop() if week else None), gone
+
+
+def _tick(span):
+    for step in (0.05, 0.1, 0.2, 0.25, 0.5, 1.0):
+        if span / step <= 6:
+            return step
+    return 1.0
+
+
+def _t_jgbcurve(d):
+    today, week, wdate, gone = jgbcurve_points(d)
+    if len(today) < 4:
+        return ''
+    vals = [v for _, v, _ in today] + ([v for _, v, _ in week] if week else [])
+    lo, hi = min(vals), max(vals)
+    pad = max((hi - lo) * 0.14, 0.05)
+    lo, hi = lo - pad, hi + pad * 1.4             # 위쪽은 금리 글자 자리
+    left, right, top, bottom = 44, JGBC_W - 30, 40, JGBC_H - 30
+    first = left + 18                             # 첫 점 아래 bp 글자가 눈금 글자와 겹치지 않게
+    step = (right - first) / (len(today) - 1)
+    xs = [first + i * step for i in range(len(today))]
+
+    def y(v):
+        return bottom - (v - lo) / (hi - lo) * (bottom - top)
+
+    parts = []
+    tick = _tick(hi - lo)
+    g = (int(lo / tick) + 1) * tick
+    while g < hi:
+        parts.append(f'<line x1="{left}" y1="{y(g):.1f}" x2="{JGBC_W - 8}" y2="{y(g):.1f}" stroke="{_JGBC_GRID}"/>'
+                     f'<text x="{left - 6}" y="{y(g) + 3.5:.1f}" text-anchor="end" font-size="9.5" '
+                     f'fill="{_JGBC_MUTED}">{g:.2f}%</text>')
+        g += tick
+    for x, (t, _, _) in zip(xs, today):
+        parts.append(f'<text x="{x:.1f}" y="{JGBC_H - 10}" text-anchor="middle" font-size="11" font-weight="600" '
+                     f'fill="#4E5968">{t[:-1]}년</text>')
+    if week:
+        pts = ' '.join(f'{x:.1f},{y(v):.1f}' for x, (_, v, _) in zip(xs, week))
+        parts.append(f'<polyline points="{pts}" fill="none" stroke="{_JGBC_AMBER}" stroke-width="1.6" '
+                     f'stroke-dasharray="5 3"/>')
+        for x, (_, v, _) in zip(xs, week):
+            parts.append(f'<circle cx="{x:.1f}" cy="{y(v):.1f}" r="3" fill="#fff" stroke="{_JGBC_AMBER}" '
+                         f'stroke-width="1.6"/>')
+    pts = ' '.join(f'{x:.1f},{y(v):.1f}' for x, (_, v, _) in zip(xs, today))
+    parts.append(f'<polyline points="{pts}" fill="none" stroke="{_JGBC_BLUE}" stroke-width="2.2"/>')
+    for i, (x, (_, v, text)) in enumerate(zip(xs, today)):
+        parts.append(f'<circle cx="{x:.1f}" cy="{y(v):.1f}" r="3.8" fill="{_JGBC_BLUE}" stroke="#fff" stroke-width="1.5"/>'
+                     f'<text x="{x:.1f}" y="{y(v) - 9:.1f}" text-anchor="middle" font-size="11" font-weight="700" '
+                     f'fill="{_JGBC_INK}">{text}</text>')
+        if week:
+            low = max(y(v), y(week[i][1]))
+            parts.append(f'<text x="{x:.1f}" y="{low + 16:.1f}" text-anchor="middle" font-size="9.5" '
+                         f'fill="{_JGBC_MUTED}">{week[i][2]}</text>')
+    t_day = (d.get('jgb') or {})[today[0][0]]['period']
+    parts.append(f'<line x1="{left}" y1="12" x2="{left + 18}" y2="12" stroke="{_JGBC_BLUE}" stroke-width="2.2"/>'
+                 f'<text x="{left + 23}" y="15.5" font-size="10.5" font-weight="700" fill="#4E5968">{_md(t_day)}</text>')
+    if week:
+        parts.append(f'<line x1="{left + 90}" y1="12" x2="{left + 108}" y2="12" stroke="{_JGBC_AMBER}" '
+                     f'stroke-width="1.6" stroke-dasharray="5 3"/><text x="{left + 113}" y="15.5" font-size="10.5" '
+                     f'fill="{_JGBC_MUTED}">{_md(wdate)}(5거래일 전)</text>')
+    label = '일본 국채 금리 곡선' + (f' — {_md(t_day)}과 1주 전 {_md(wdate)}' if week else f' — {_md(t_day)}')
+    svg = (f'<svg viewBox="0 0 {JGBC_W} {JGBC_H}" role="img" aria-label="{_e(label)}" '
+           f'font-family="Pretendard, \'Apple SD Gothic Neo\', sans-serif">' + ''.join(parts) + '</svg>')
+    return f'<div class="jgbc">{svg}</div><p class="caption">{jgbcurve_caption(d, today, week, wdate, gone)}</p>'
+
+
+def jgbcurve_caption(d, today, week, wdate, gone):
+    t_day = (d.get('jgb') or {})[today[0][0]]['period']
+    src = jgb_source(d)
+    if src == 'naver':
+        cap = f'금리 곡선 — 네이버증권 지표물 도쿄 마감 호가, 실선은 {day_ko(t_day)}'
+    else:
+        cap = f'금리 곡선 — 재무성 커브, 실선은 {day_ko(t_day)} 값(오늘 값이 아니다)'
+    if week:
+        cap += f', 점선은 5거래일 전 {day_ko(wdate)}. 점 아래 숫자는 5거래일 변화(bp).'
+    else:
+        cap += '. 1주 전과 비교할 수 있는 값이 없어 오늘 곡선만 그렸다.'
+    if gone:
+        cap += f' {"·".join(f"{t[:-1]}년" for t in gone)}은 확인하지 못해 그리지 않았다.'
+    return cap
 
 
 # ── 닛케이를 움직인 업종·종목(2026-12-02) — `daily_contrib.is_on` 인 스냅샷에서만 ──────────────────────
@@ -430,6 +550,7 @@ B_GEN_PLACEHOLDERS = {'equity': ('usual',)}      # B 가 있는 스냅샷만(`da
 C_PLACEHOLDERS = {'equity': ('contrib',)}        # 기여도 날만(`daily_contrib.is_on`) — 코드 표 자리
 C_GEN_PLACEHOLDERS = {'equity': ('contrib',)}    # 기여도 날만 — 생성 문장 자리
 P_PLACEHOLDERS = {'equity': ('perf',)}           # 업종 기간 막대가 있는 스냅샷만(`daily_perf.has_perf`)
+J_PLACEHOLDERS = {'bonds': ('jgbcurve',)}       # 여섯 만기 판만(`daily_rates.has_six`) — 금리 곡선 그림 자리
 _TOKEN = re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][\w-]*)((?:"[^"]*"|\'[^\']*\'|[^>"\'])*)>', re.S)
 _RAW = re.compile(r'(?is)<(script|style)\b')
 
@@ -480,7 +601,7 @@ def open_tokens(html):
     return {start: (stack[-1][1] if stack else None) for kind, _, start, _, stack in walk(html) if kind == 'open'}
 
 
-def validate_v2(body, b=False, c=False, p=False):
+def validate_v2(body, b=False, c=False, p=False, j=False):
     """2판 본문의 구조 — 자리표시자는 그 절 <section> 의 바로 아래 자식, 맨 바깥은 <section> 만,
     숨기는 속성·style·script·data-gen 금지(11회차 (b)2·12회차). 오류 목록."""
     errs = []
@@ -509,7 +630,7 @@ def validate_v2(body, b=False, c=False, p=False):
             wanted[f'<!--G:{n}-->'] = sec
     for tag in sorted(set(re.findall(r'<!--G:[^>]*?-->', body)) - set(wanted)):
         errs.append(f'{tag} 는 오늘 쓸 수 없는 생성 문장 자리다 — 진단의 「생성 문장」 줄에 나온 것만 둔다')
-    for sec, names in table_placeholders(c, p).items():
+    for sec, names in table_placeholders(c, p, j).items():
         for n in names:
             wanted[f'<!--T:{n}-->'] = sec
     comments = [(body[a:b], stack) for kind, _, a, b, stack in walk(body) if kind == 'comment']
@@ -529,12 +650,14 @@ def validate_v2(body, b=False, c=False, p=False):
     return list(dict.fromkeys(errs))
 
 
-def table_placeholders(c=False, p=False):
-    """그날 본문에 둘 코드 표 자리 — 기여도 날이면 주식 절에 `contrib`, 막대가 있는 날이면 `perf` 가 더해진다."""
-    if not c and not p:
+def table_placeholders(c=False, p=False, j=False):
+    """그날 본문에 둘 코드 표 자리 — 기여도 날이면 주식 절에 `contrib`, 막대가 있는 날이면 `perf`,
+    여섯 만기 판이면 채권 절에 `jgbcurve` 가 더해진다."""
+    if not c and not p and not j:
         return PLACEHOLDERS
     out = dict(PLACEHOLDERS)
-    for extra in ((C_PLACEHOLDERS,) if c else ()) + ((P_PLACEHOLDERS,) if p else ()):
+    for extra in (((C_PLACEHOLDERS,) if c else ()) + ((P_PLACEHOLDERS,) if p else ())
+                  + ((J_PLACEHOLDERS,) if j else ())):
         for sec, names in extra.items():
             out[sec] = out.get(sec, ()) + names
     return out
@@ -544,7 +667,7 @@ def _plain_text(fragment):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', fragment)).strip()
 
 
-def validate_body(body, want, schema=None, b=False, c=False, p=False):
+def validate_body(body, want, schema=None, b=False, c=False, p=False, j=False):
     errs = []
     low = body.lower()
     for tag in ('<!doctype', '<html', '<head', '<body'):
@@ -571,7 +694,7 @@ def validate_body(body, want, schema=None, b=False, c=False, p=False):
             errs.append('data-section="views" 절에 data-tg-section 표식이 없다 — '
                         '<section class="card" data-section="views" data-tg-section>')
     inner = dict(found)
-    for sec, phs in table_placeholders(c, p).items():
+    for sec, phs in table_placeholders(c, p, j).items():
         for ph in phs:
             tag = f'<!--T:{ph}-->'
             n = body.count(tag)
@@ -580,7 +703,7 @@ def validate_body(body, want, schema=None, b=False, c=False, p=False):
             elif sec in inner and tag not in inner[sec]:
                 errs.append(f'{tag} 가 {sec} 절 밖에 있다')
     if schema == FX.SCHEMA:
-        errs += [e for e in validate_v2(body, b=b, c=c, p=p) if e not in errs]
+        errs += [e for e in validate_v2(body, b=b, c=c, p=p, j=j) if e not in errs]
         errs += [e for e in _v2_section_opens(body) if e not in errs]
     return errs
 
@@ -670,6 +793,8 @@ def assemble(body, meta, d):
     # 막대가 실린 날만 막대 조판을 더한다 — 없는 날(옛 글·실을 기간 없음)의 조립본은 바이트 그대로
     if v2 and PF.has_perf(d) and render_tables(d).get('perf'):
         cb_css += PERF_CSS
+    if v2 and RT.has_six(d) and render_tables(d).get('jgbcurve'):
+        cb_css += JGBC_CSS
     url = f'https://fdo2a.github.io/japan/daily/{s}.html'
     title, summary = S.escape(meta['title'].strip()), S.escape(meta['summary'].strip())
     wd = S.WEEKDAYS[date.fromisoformat(s).weekday()]

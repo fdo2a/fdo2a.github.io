@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 from japan import daily_b as B  # noqa: E402
 from japan import daily_contrib as CB  # noqa: E402
 from japan import daily_perf as PF  # noqa: E402
+from japan import daily_rates as RT  # noqa: E402
 from japan import daily_render as R  # noqa: E402
 from us.news_expand import expand  # noqa: E402
 
@@ -216,6 +217,14 @@ def cmd_diag(args):
                   '업종 이름과 그 업종의 막대 값·등락률을 한 문장에 쓰지 않는다(막대가 말한다)')
             for line in (d.get('facts') or {}).get('p_diag') or []:
                 print(f'  ! {line}')
+        if RT.has_six(d):
+            today, week, _, gone = R.jgbcurve_points(d)
+            extra = (d.get('fetch_status') or {}).get('jgb_naver_extra') or {}
+            print(f'금리 곡선 — {len(today)}개 만기' + (', 1주 전 선 있음' if week else ', 1주 전 선 없음(오늘 곡선만)')
+                  + ' — 채권 절 바로 아래, <!--T:jgb--> 뒤에 <!--T:jgbcurve--> 자리를 하나 더 둔다. '
+                  '곡선의 금리·bp 를 본문에 옮겨 쓰지 않는다(표와 그림이 말한다)')
+            for t, why in extra.items():
+                print(f'  ! {t} 비움 — {why}')
         miss = ((d.get('calendar') or {}).get('coverage') or {}).get('today_missing') or []
         if miss:
             print(f'일정표 미확인 계열: {"·".join(miss)} — 「오늘 발표가 없다」를 쓰지 않는다(캡션이 말한다)')
@@ -251,7 +260,7 @@ def cmd_assemble(args):
     except BojInputError as e:
         boj, errs = False, [f'일본은행: {e}']
     errs += R.validate_body(body, R.order(d['calendar'].get('event_day'), boj=boj), schema=d.get('schema'),
-                            b=B.has_b(d), c=CB.is_on(d), p=PF.has_perf(d))
+                            b=B.has_b(d), c=CB.is_on(d), p=PF.has_perf(d), j=RT.has_six(d))
     for k in ('title', 'summary'):
         if not str(meta.get(k, '')).strip():
             errs.append(f'meta.json 에 {k} 가 없다')

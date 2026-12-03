@@ -21,13 +21,25 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 from us import naver_yields as NY
 
-TENORS = ('2Y', '5Y', '10Y', '30Y')
-NAVER_CODES = {'2Y': 'JP2YT=RR', '5Y': 'JP5YT=RR', '10Y': 'JP10YT=RR', '30Y': 'JP30YT=RR'}
+# 여섯 만기(2026-12-03 사용자 「여섯 만기로」). CORE 는 2026-10-29 부터의 전부-아니면-전무 묶음 그대로이고, EXTRA(20·40년)는
+# CORE 가 네이버로 통과한 날에만 만기별로 같은 검사를 따로 건다 — 실패한 만기만 빠지고 블록을 MOF 로 내리지 않는다
+# (60일 실측: 20Y 사슬 끊김 10/21, 40Y 15:09 스탬프 9/18 — 묶으면 폴백일이 7 → 9). 빠진 EXTRA 를 MOF 로 채우지 않는다.
+CORE = ('2Y', '5Y', '10Y', '30Y')
+EXTRA = ('20Y', '40Y')
+TENORS = ('2Y', '5Y', '10Y', '20Y', '30Y', '40Y')       # 표시 순서
+NAVER_CODES = {'2Y': 'JP2YT=RR', '5Y': 'JP5YT=RR', '10Y': 'JP10YT=RR', '20Y': 'JP20YT=RR',
+               '30Y': 'JP30YT=RR', '40Y': 'JP40YT=RR'}
 NAVER_CLOSE_FROM = '15:10'   # JST. 행 스탬프가 이보다 이르면 장중 행이다(실측 마감 240건 15:14~15:30)
 NAVER_CHAIN_TOL = 5          # 1/10000 %p 단위 정수. 세션 종가 − 네이버 등락 = 직전 행 종가(4자리 반올림 폭 ±0.0005)
 NAVER_READY = '17:45'        # JST. 2시간 지연 + 15:30 마감 + 여유 — 이 전 수집은 채택하지 않는다
 NAVER_MOF_MAX_BP = 15.0      # 직전 세션 수준 차 상한 — 넘으면 코드 매핑을 의심한다(정상 차 ≤7.5bp)
+NAVER_MOF_MAX_BP_BY = {'40Y': 25.0}   # 40Y 정상 차가 크다(59일 실측 최대 13.2bp·평균 8.0) — 40↔30 오매핑은 못 잡는다(알던 한계)
 CALL_MAX_LAG = 3          # 거래일. 2026-10-27 실측: 10/26 세션에 10/22 까지(2거래일)
+
+
+def has_six(d):
+    """이 스냅샷이 여섯 만기를 시도한 판인가(`jgb_tenors`, 2026-12-03~). 옛 판은 네 만기 출력 그대로."""
+    return '20Y' in ((d or {}).get('jgb_tenors') or ())
 
 
 def _finite(v):
@@ -111,7 +123,7 @@ def naver_ready(session, fetched_jst):
     return day > session or (day == session and hm >= NAVER_READY)
 
 
-def mof_check(series, mof_rows, prev_session, tenors=TENORS):
+def mof_check(series, mof_rows, prev_session, tenors=CORE):
     """네이버 직전 세션 수준을 MOF 같은 날 행과 대조 -> 'ok' / 'mismatch: …' / 'skip: …'.
 
     정의가 달라 정상 차가 ≤7.5bp 다 — 15bp 는 만기 매핑이 틀린 경우만 잡는다.
@@ -143,34 +155,66 @@ def _raw_on(payload, day):
     return out
 
 
-def jgb_naver(payloads, session, prev_session, fetched_jst, mof_rows=None, tenors=TENORS, raw=None):
+def _tenor_why(payload, t, session, prev_session):
+    """한 만기의 네이버 행 검사 — 통과면 None, 아니면 사유. CORE·EXTRA 가 같은 검사를 쓴다."""
+    if isinstance(payload, dict) and payload.get('error'):
+        return f'네이버 {t} 요청 실패 — {payload["error"]}'
+    for day in (session, prev_session):
+        got = _rows_on(payload, day)
+        if len(got) != 1 or not _finite(got[0][1]):
+            return f'네이버 {t} {day} 행 {len(got)}개(유한값 하나여야 한다)'
+    # 직전 세션 행도 마감 행이어야 한다 — 장중 값이 분모면 bp 가 틀린다(재검토 6차 #1)
+    for day in (session, prev_session):
+        hm = _rows_on(payload, day)[0][0]
+        if hm < NAVER_CLOSE_FROM:
+            return f'네이버 {t} {day} 행 {hm} — 도쿄 마감 전'
+    # 사슬: 네이버가 직전 행을 기준 종가로 쓰고 있는가. 끊기면 지표물 교체일(새 종목 오늘 − 옛 종목 어제는
+    # 가짜 움직임)이거나 직전 행이 마감값이 아니다 — 60일 실측 236쌍 중 6쌍(재검토 7차 #1)
+    _, now_v, fluct = _rows_on(payload, session)[0]
+    prev_v = _rows_on(payload, prev_session)[0][1]
+    # 정수 단위로 — 부동소수점이 경계값 0.0005 를 0.000500000000000167 로 만든다(재검토 8차 #1)
+    if not _finite(fluct) or abs(round((now_v - fluct - prev_v) * 10000, 6)) > NAVER_CHAIN_TOL:
+        return f'네이버 {t} 등락 사슬 불일치({now_v} − {fluct} ≠ {prev_v}) — 지표물 교체 의심'
+    return None
+
+
+def _row(payload, t, session, prev_session, raw):
+    v, p = _rows_on(payload, session)[0][1], _rows_on(payload, prev_session)[0][1]
+    if raw is not None:
+        raw[t] = (_raw_on(payload, session)[0], _raw_on(payload, prev_session)[0])
+    return {'value': round(v, 3), 'period': session, 'prev_period': prev_session,
+            'chg_bp': round((v - p) * 100, 1), 'unit': '%', 'source': 'naver'}
+
+
+def _extra_mof_why(t, prev_v, mof_rows, prev_session):
+    row = next((r for r in mof_rows or [] if r.get('date') == prev_session), None)
+    if not row or not _finite(row.get(t)):
+        return None                       # 대조할 MOF 값이 없으면 CORE 와 같이 건너뛴다(skip)
+    lim = NAVER_MOF_MAX_BP_BY.get(t, NAVER_MOF_MAX_BP)
+    if abs(prev_v - row[t]) * 100 > lim:
+        return f'MOF 대조 {t} 네이버 {prev_v} vs MOF {row[t]}(상한 {lim:.0f}bp)'
+    return None
+
+
+def jgb_naver(payloads, session, prev_session, fetched_jst, mof_rows=None, tenors=CORE, raw=None,
+              extra=EXTRA, extra_why=None):
     """네이버 `marketIndex/prices` 응답(만기별) -> (블록, 사유, MOF 대조).
 
-    전부-아니면-전무다. 블록이 None 이면 사유가 있고 호출부가 MOF 로 내려간다:
+    `tenors`(CORE)는 전부-아니면-전무다. 블록이 None 이면 사유가 있고 호출부가 MOF 로 내려간다:
     수집이 마감 확정 전 · 세션/직전 세션 행이 만기마다 정확히 하나의 유한값이 아님 ·
     세션 행이 도쿄 마감 전 스탬프 · 직전 공통일이 달력의 직전 세션이 아님(한 날이 통째로
     빠지면 2세션 변화가 「전일」로 찍힌다 — `build_curve` 의 공백 검사는 그걸 못 본다) ·
     MOF 대조 불일치.
+
+    CORE 가 통과하면 `extra`(20·40년)를 만기마다 같은 검사 + MOF 대조(`NAVER_MOF_MAX_BP_BY`)로 따로 본다 —
+    통과한 만기만 블록에 들어가고(표시 순서 `TENORS`), 실패한 만기는 `extra_why[만기] = 사유` 로 남는다.
     """
     if not naver_ready(session, fetched_jst):
         return None, f'수집 {fetched_jst[1]} JST — 네이버 마감 확정({NAVER_READY}) 전', None
     for t in tenors:
-        for day in (session, prev_session):
-            got = _rows_on((payloads or {}).get(t), day)
-            if len(got) != 1 or not _finite(got[0][1]):
-                return None, f'네이버 {t} {day} 행 {len(got)}개(유한값 하나여야 한다)', None
-        # 직전 세션 행도 마감 행이어야 한다 — 장중 값이 분모면 bp 가 틀린다(재검토 6차 #1)
-        for day in (session, prev_session):
-            hm = _rows_on(payloads[t], day)[0][0]
-            if hm < NAVER_CLOSE_FROM:
-                return None, f'네이버 {t} {day} 행 {hm} — 도쿄 마감 전', None
-        # 사슬: 네이버가 직전 행을 기준 종가로 쓰고 있는가. 끊기면 지표물 교체일(새 종목 오늘 − 옛 종목 어제는
-        # 가짜 움직임)이거나 직전 행이 마감값이 아니다 — 60일 실측 236쌍 중 6쌍(재검토 7차 #1)
-        _, now_v, fluct = _rows_on(payloads[t], session)[0]
-        prev_v = _rows_on(payloads[t], prev_session)[0][1]
-        # 정수 단위로 — 부동소수점이 경계값 0.0005 를 0.000500000000000167 로 만든다(재검토 8차 #1)
-        if not _finite(fluct) or abs(round((now_v - fluct - prev_v) * 10000, 6)) > NAVER_CHAIN_TOL:
-            return None, f'네이버 {t} 등락 사슬 불일치({now_v} − {fluct} ≠ {prev_v}) — 지표물 교체 의심', None
+        why = _tenor_why((payloads or {}).get(t), t, session, prev_session)
+        if why:
+            return None, why, None
     # 날짜는 JST 로 옮긴 같은 행에서 — `parse_prices` 의 문자열 날짜와 섞지 않는다
     series = {t: sorted((d, v) for d, _, v, _ in _jst_rows(payloads[t]) if _finite(v)) for t in tenors}
     shared = NY.shared_dates(series)
@@ -182,14 +226,18 @@ def jgb_naver(payloads, session, prev_session, fetched_jst, mof_rows=None, tenor
     check = mof_check(series, mof_rows, prev_session, tenors)
     if check.startswith('mismatch'):
         return None, f'MOF 대조 {check}', check
-    out = {}
-    for t in tenors:
-        v, p = dict(series[t])[session], dict(series[t])[prev_session]
-        out[t] = {'value': round(v, 3), 'period': session, 'prev_period': prev_session,
-                  'chg_bp': round((v - p) * 100, 1), 'unit': '%', 'source': 'naver'}
-        if raw is not None:
-            raw[t] = (_raw_on(payloads[t], session)[0], _raw_on(payloads[t], prev_session)[0])
-    return out, None, check
+    rows = {t: _row(payloads[t], t, session, prev_session, raw) for t in tenors}
+    for t in extra:
+        p = (payloads or {}).get(t)
+        why = (f'네이버 {t} 응답 없음' if p is None else _tenor_why(p, t, session, prev_session))
+        if not why:
+            why = _extra_mof_why(t, _rows_on(p, prev_session)[0][1], mof_rows, prev_session)
+        if why:
+            if extra_why is not None:
+                extra_why[t] = why
+            continue
+        rows[t] = _row(p, t, session, prev_session, raw)
+    return {t: rows[t] for t in TENORS if t in rows}, None, check
 
 
 # ── 금리 스프레드 (v2, 2026-11-19) ──────────────────────────────────────

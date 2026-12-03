@@ -183,8 +183,9 @@ def _jgb_status(jgb):
     """실린 블록이 완전할 때만 ok — 결측 만기·bp 결측을 상태에 남긴다(codex 설계 검토 #4)."""
     if 'why' in jgb:
         return jgb['why']
-    gaps = [t for t in RT.TENORS if not jgb.get(t)] + [f'{t} bp' for t in RT.TENORS
-                                                        if jgb.get(t) and jgb[t].get('chg_bp') is None]
+    # CORE 네 만기만 「결측」으로 센다 — 20·40년 실패는 `jgb_naver_extra` 에 따로 남는다(2026-12-03)
+    gaps = [t for t in RT.CORE if not jgb.get(t)] + [f'{t} bp' for t in RT.CORE
+                                                      if jgb.get(t) and jgb[t].get('chg_bp') is None]
     return 'ok' if not gaps else f'결측 {",".join(gaps)}'
 
 
@@ -200,11 +201,14 @@ def _rates(fetch, session, prev, status, holidays=(), now=None, raw=None):
     fetched = (jst.date().isoformat(), jst.strftime('%H:%M'))
     try:
         # 네이버 당일 1순위, MOF 는 대조 겸 폴백 — 출처를 섞지 않는다
-        got_raw = {}
-        jgb, why, check = RT.jgb_naver(fetch.naver_bonds(), session, prev, fetched, mof, raw=got_raw)
+        got_raw, extra_why = {}, {}
+        jgb, why, check = RT.jgb_naver(fetch.naver_bonds(), session, prev, fetched, mof, raw=got_raw,
+                                       extra_why=extra_why)
     except Exception as e:
-        jgb, why, check = None, _why(e), None
+        jgb, why, check, extra_why = None, _why(e), None, {}
     status['jgb_naver'] = 'ok' if jgb else why
+    if jgb and extra_why:
+        status['jgb_naver_extra'] = extra_why
     if check:
         status['jgb_mof_check'] = check
     if jgb and raw is not None:
@@ -458,7 +462,8 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
         'indices': {'nikkei': nikkei}, 'stocks': stocks,
         'movers': CB.movers(session, contrib) if CB.is_on({'contrib': contrib}) else MOV.build(session, rows),
         'contrib': contrib,
-        'jgb': jgb, 'jgb_recollect': recollect, 'call_rate': call, 'fx': _fx(fetch, session, prev, status),
+        'jgb': jgb, 'jgb_tenors': list(RT.TENORS), 'jgb_recollect': recollect,
+        'call_rate': call, 'fx': _fx(fetch, session, prev, status),
         'macro': macro, 'macro_periods': periods,
         'calendar': {'version': CAL.version(cal), 'today': today,
                      'event_day': CAL.event_day(cal, session), 'upcoming': CAL.upcoming(cal, session),
@@ -595,7 +600,12 @@ class Live:
         out = {}
         for tenor, code in RT.NAVER_CODES.items():
             url = f'{NAVER_PRICES}?category=bond&reutersCode={quote(code, safe="")}&page=1&pageSize=10'
-            out[tenor] = json.loads(WS.http_get(url, self.ctx))
+            try:
+                out[tenor] = json.loads(WS.http_get(url, self.ctx))
+            except Exception as e:
+                if tenor in RT.CORE:
+                    raise           # CORE 는 전부-아니면-전무 — 호출부가 MOF 로 내린다
+                out[tenor] = {'error': _why(e)}   # 20·40년만 그 만기의 사유로(블록은 내리지 않는다)
         return out
 
     def _boj_get(self, path):

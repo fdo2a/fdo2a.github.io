@@ -95,7 +95,7 @@ def _payload(prev, now, stamp='15:25:40', extra=()):
 
 
 def _payloads(**over):
-    return {t: over.get(t) or _payload(*LEVELS[t]) for t in R.TENORS}
+    return {t: over.get(t) or _payload(*LEVELS[t]) for t in R.CORE}
 
 
 MOF = [{'date': P, '2Y': 1.888, '5Y': 2.246, '10Y': 2.829, '30Y': 3.895}]
@@ -123,7 +123,7 @@ def test_naver_intraday_stamp_rejected():
 def test_naver_missing_prev_day_in_all_tenors_rejected():
     # 네 만기 모두 직전 세션이 빠지면 build_curve 의 공백 검사는 못 본다(codex 설계 검토 #1)
     drop = {t: {'result': [r for r in _payload(*LEVELS[t])['result'] if not r['localTradedAt'].startswith(P)]}
-            for t in R.TENORS}
+            for t in R.CORE}
     got, why, _ = R.jgb_naver(drop, S, P, READY, MOF)
     assert got is None and P in why
 
@@ -150,7 +150,8 @@ def test_naver_mof_check_skip_is_recorded():
 
 
 def test_naver_codes_fixed_to_tenors():
-    assert R.NAVER_CODES == {'2Y': 'JP2YT=RR', '5Y': 'JP5YT=RR', '10Y': 'JP10YT=RR', '30Y': 'JP30YT=RR'}
+    assert R.NAVER_CODES == {'2Y': 'JP2YT=RR', '5Y': 'JP5YT=RR', '10Y': 'JP10YT=RR', '20Y': 'JP20YT=RR',
+                             '30Y': 'JP30YT=RR', '40Y': 'JP40YT=RR'}
 
 
 def test_mof_fallback_needs_exact_previous_bond_day():
@@ -167,10 +168,10 @@ def test_prev_business_skips_weekend_and_holiday():
 
 def test_naver_stamp_parsed_to_jst():
     # 다른 오프셋의 직전 행은 JST 날짜로 옮겨야 한다 — 23:25 -04:00 은 JST 다음 날 12:25(구현 검토 #5)
-    moved = {t: _payload(*LEVELS[t]) for t in R.TENORS}
+    moved = {t: _payload(*LEVELS[t]) for t in R.CORE}
     moved['10Y']['result'][1]['localTradedAt'] = '2026-10-27T23:25:00-04:00'
     assert R.jgb_naver(moved, S, P, READY, MOF)[0] is None
-    bad = {t: _payload(*LEVELS[t]) for t in R.TENORS}
+    bad = {t: _payload(*LEVELS[t]) for t in R.CORE}
     bad['2Y']['result'][0]['localTradedAt'] = f'{S}T99:99:00+09:00'
     got, why, _ = R.jgb_naver(bad, S, P, READY, MOF)
     assert got is None and '2Y' in why
@@ -211,3 +212,82 @@ def test_naver_chain_tolerance_boundary():
         p['result'][0]['fluctuations'] = fluct
         got = R.jgb_naver(_payloads(**{'10Y': p}), S, P, READY, None)[0]
         assert (got is not None) == ok, fluct
+
+
+# --- 여섯 만기 (2026-12-03): CORE 네 만기는 그대로 전부-아니면-전무, 20·40년은 만기별로 덧붙인다 -------------
+LV6 = dict(LEVELS, **{'20Y': (3.640, 3.692), '40Y': (4.150, 4.203)})
+MOF6 = [dict(MOF[0], **{'20Y': 3.645, '40Y': 4.088})]      # 40Y 정상 차 ≈ 6bp(실측 최대 13.2)
+
+
+def _six(**over):
+    return {t: over.get(t) or _payload(*LV6[t]) for t in R.TENORS}
+
+
+def test_six_tenor_constants():
+    assert R.TENORS == ('2Y', '5Y', '10Y', '20Y', '30Y', '40Y')
+    assert R.CORE == ('2Y', '5Y', '10Y', '30Y') and R.EXTRA == ('20Y', '40Y')
+    assert R.NAVER_CODES['20Y'] == 'JP20YT=RR' and R.NAVER_CODES['40Y'] == 'JP40YT=RR'
+    assert R.has_six({'jgb_tenors': list(R.TENORS)}) and not R.has_six({}) and not R.has_six({'jgb_tenors': None})
+
+
+def test_six_tenors_all_ok():
+    why6 = {}
+    got, why, check = R.jgb_naver(_six(), S, P, READY, MOF6, extra_why=why6)
+    assert why is None and check == 'ok' and why6 == {}
+    assert list(got) == list(R.TENORS)
+    assert got['40Y'] == {'value': 4.203, 'period': S, 'prev_period': P, 'chg_bp': 5.3, 'unit': '%', 'source': 'naver'}
+
+
+def _core_only():
+    return R.jgb_naver(_payloads(), S, P, READY, MOF6)[0]
+
+
+def test_extra_chain_break_drops_only_that_tenor():
+    """실측 10/21 20Y 사슬 끊김 — 20Y 만 빠지고 CORE 는 그것이 없을 때와 같다."""
+    bad = _payload(3.64, 3.692)
+    bad['result'][0]['fluctuations'] = '0.0100'
+    why6, raw = {}, {}
+    got, why, _ = R.jgb_naver(_six(**{'20Y': bad}), S, P, READY, MOF6, raw=raw, extra_why=why6)
+    assert why is None and '20Y' not in got and '사슬' in why6['20Y']
+    assert {t: got[t] for t in R.CORE} == _core_only() and '20Y' not in raw and set(raw) == set(R.CORE) | {'40Y'}
+
+
+def test_extra_early_stamp_dropped():
+    """실측 9/18 40Y 15:09 스탬프."""
+    why6 = {}
+    got, _, _ = R.jgb_naver(_six(**{'40Y': _payload(4.15, 4.203, stamp='15:09:00')}), S, P, READY, MOF6,
+                            extra_why=why6)
+    assert '40Y' not in got and '마감 전' in why6['40Y'] and '20Y' in got
+
+
+def test_extra_request_error_dropped():
+    why6 = {}
+    got, why, _ = R.jgb_naver(_six(**{'40Y': {'error': 'HTTP Error 500'}}), S, P, READY, MOF6, extra_why=why6)
+    assert why is None and '40Y' not in got and 'HTTP Error 500' in why6['40Y']
+    missing = {t: v for t, v in _six().items() if t != '20Y'}
+    got, _, _ = R.jgb_naver(missing, S, P, READY, MOF6, extra_why=why6)
+    assert '20Y' not in got and '20Y' in why6
+
+
+def test_extra_mof_limit_per_tenor():
+    ok = [dict(MOF6[0], **{'40Y': round(4.150 - 0.132, 3)})]         # 실측 최대 13.2bp 는 통과
+    assert '40Y' in R.jgb_naver(_six(), S, P, READY, ok)[0]
+    why6 = {}
+    bad = [dict(MOF6[0], **{'40Y': round(4.150 - 0.26, 3)})]
+    got, why, check = R.jgb_naver(_six(), S, P, READY, bad, extra_why=why6)
+    assert why is None and check == 'ok' and '40Y' not in got and 'MOF' in why6['40Y']
+    bad20 = [dict(MOF6[0], **{'20Y': round(3.640 - 0.16, 3)})]          # 20Y 는 15bp 그대로
+    assert '20Y' not in R.jgb_naver(_six(), S, P, READY, bad20)[0]
+
+
+def test_core_failure_still_falls_back_whole_block():
+    got, why, _ = R.jgb_naver(_six(**{'10Y': _payload(2.788, 2.825, stamp='14:30:00')}), S, P, READY, MOF6)
+    assert got is None and '10Y' in why
+
+
+def test_mof_fallback_carries_six_tenors():
+    rows = [{'date': '2026-10-26', '2Y': 1.87, '5Y': 2.23, '10Y': 2.81, '20Y': 3.60, '30Y': 3.85, '40Y': 4.05},
+            dict(MOF6[0])]
+    got = R.jgb_block(rows, P, holidays=())
+    assert list(k for k in got if got[k]) == list(R.TENORS)
+    assert got['40Y']['chg_bp'] == 3.8 and got['40Y']['source'] == 'mof'

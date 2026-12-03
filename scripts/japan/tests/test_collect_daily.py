@@ -254,3 +254,20 @@ def test_macro_single_series_failure_is_fetch_failed():
     items, _ = C._macro(Partial(), today, None, status)
     assert [i['status'] for i in items] == ['fetch_failed', 'fetch_failed']
     assert status['macro'] == 'ok' and 'macro_cgpi' in status
+
+
+def test_six_tenors_collected_and_extra_failure_recorded(tmp_path):
+    """여섯 만기(2026-12-03): 20·40년 하나가 실패해도 CORE 는 네이버 그대로, 사유는 jgb_naver_extra 에."""
+    nav = _naver()
+    for t, (prev, now) in {'20Y': (3.640, 3.692), '40Y': (4.150, 4.203)}.items():
+        nav[t] = {'result': [{'localTradedAt': f'{S}T15:28:00+09:00', 'closePrice': str(now),
+                              'fluctuations': f'{now - prev:.4f}'},
+                             {'localTradedAt': f'{P}T15:27:00+09:00', 'closePrice': str(prev)}]}
+    snap = C.collect(S, P, Fake(naver=nav), LATE, root=str(tmp_path), calendar=CAL)
+    assert snap['jgb_tenors'] == list(C.RT.TENORS) and list(snap['jgb']) == list(C.RT.TENORS)
+    assert 'jgb_naver_extra' not in snap['fetch_status'] and snap['fetch_status']['jgb'] == 'ok'
+    nav['40Y'] = {'error': 'HTTP Error 500'}
+    snap2 = C.collect(S, P, Fake(naver=nav), LATE, root=str(tmp_path / 'b'), calendar=CAL)
+    assert '40Y' not in snap2['jgb'] and 'HTTP Error 500' in snap2['fetch_status']['jgb_naver_extra']['40Y']
+    assert {t: snap2['jgb'][t] for t in C.RT.CORE} == {t: snap['jgb'][t] for t in C.RT.CORE}
+    assert snap2['fetch_status']['jgb'] == 'ok' and snap2['fetch_status']['jgb_naver'] == 'ok'
