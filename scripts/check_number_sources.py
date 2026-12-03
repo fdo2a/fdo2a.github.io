@@ -9,6 +9,8 @@
   python3 scripts/check_number_sources.py --market kr --date D --html <W>/kr_brief_D.html --datadir kr/data --repo . \
           [--tg <W>/telegram.json] [--cycle <CYCLE_ID>] [--first <W>/numsrc_first.html] \
           [--removed <W>/removed.json] [--json]
+  python3 scripts/check_number_sources.py --market us-weekly --key <KEY> --html weekly_<KEY>.html [--repo .] \
+          [--first weekly_<KEY>.first.html] [--removed weekly_<KEY>.removed.json] [--json]
 
 처음 2주는 **아무것도 막지 않는다**(config/prepub_gates.json `required: false`). 확인 불가 숫자는 실패가 아니라 기록에
 싣는 집계다 — 그래서 위반 줄을 내지 않고 `sources` 로만 낸다. 「확인 불가 0」은 「오류 0」이 아니다.
@@ -25,6 +27,10 @@ Exit 0 = 분류 끝(칸 합 == 총수) / 2 = 입력을 읽지 못함·칸 합이
 (config/number_fill.json `markets.kr`)·표 네 개 대조(`kr.number_audit` 의 칸이 T)를 쓴다. 막는 판은 `numsrc.KR_FILL_EFFECTIVE`
 이후 글(지금은 꺼져 있다 — 세기만 한다). KR 의 `--datadir` 는 레포 `kr/data` 라 첫 판·`removed.json` 은 작업 공간에서 받는다.
 「당일 잠정」 수급 칸은 그 문단에 코드가 찍은 표지가 없으면 「당일 잠정 표지 없음」 위반(기준일 없음과 같은 갈래).
+**US 주간 인사이트(`--market us-weekly --key <KEY>`, 2026-12-01)**: 날짜는 집계 end_date, 칸은 `scripts/us/weekly_facts.py`
+(`wa:` 집계·`wi:` 진단·`wl:` 원장), 조립기 표·캡션은 코드 표. 서술 구역은 모두 warn 이고 막는 것은 사고 난 꼴(바스켓 값을
+일부 종목에·칸 없는 연속 거래일·칸 없는 날짜 하루 등락, `scripts/us/weekly_rules.py`)과 칸 대조다. 스위치
+`numsrc.WEEKLY_FILL_EFFECTIVE` 전에는 그 꼴을 「켜면 막을 것」으로 세기만 하고 막지 않는다. 「경고:」 줄은 막지 않는다.
 로직 `scripts/us/number_sources.py`·`scripts/common/numsrc.py`·`scripts/us/facts.py`·`scripts/kr/facts.py`.
 """
 import argparse
@@ -35,16 +41,18 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.dirname(HERE))      # US 주간 조립기(`scripts.common…`)를 부르는 모듈이 레포 뿌리를 쓴다
 
 from common import numsrc as S  # noqa: E402
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--market', choices=('us', 'us-news', 'kr'), required=True)
-    ap.add_argument('--date', required=True)
+    ap.add_argument('--market', choices=('us', 'us-news', 'kr', 'us-weekly'), required=True)
+    ap.add_argument('--date')
+    ap.add_argument('--key', help='US 주간 기간 키(2026-W49) — 날짜는 집계 end_date')
     ap.add_argument('--html', required=True)
-    ap.add_argument('--datadir', required=True)
+    ap.add_argument('--datadir')
     ap.add_argument('--repo', default='.')
     ap.add_argument('--tg')
     ap.add_argument('--cycle')
@@ -57,6 +65,19 @@ def main(argv=None):
     ap.add_argument('--fill-effective', help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     eff = a.effective or S.EFFECTIVE
+    if a.market == 'us-weekly':
+        from us import weekly_facts as WF
+        if not a.key or a.date:
+            print('FATAL: us-weekly 는 --key 만 받는다(날짜는 집계 end_date)', file=sys.stderr)
+            return 2
+        a.datadir = a.datadir or os.path.join(a.repo, 'data')
+        a.date = WF.end_date(a.datadir, a.key)
+        if a.date is None:
+            print(f'FATAL: 집계 weekly/{a.key}.json 을 읽지 못했다', file=sys.stderr)
+            return 2
+    elif not a.date or not a.datadir or a.key:
+        print('FATAL: --date·--datadir 가 있어야 한다(--key 는 us-weekly 만)', file=sys.stderr)
+        return 2
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', a.date):
         print('FATAL: --date 는 YYYY-MM-DD', file=sys.stderr)
         return 2
@@ -78,7 +99,7 @@ def main(argv=None):
             except OSError:
                 first = None
         inp = U.Inputs(a.market, a.date, os.path.abspath(a.datadir), os.path.abspath(a.repo), tg=a.tg, cycle=a.cycle,
-                       fill_effective=a.fill_effective)
+                       fill_effective=a.fill_effective, key=a.key)
         removed = S.load_removed(a.removed or os.path.join(a.datadir, 'removed.json')) \
             if inp.blocking and not a.correction else []
         res = U.result(inp, html, None if a.correction else first, removed, correction=a.correction)
@@ -108,6 +129,13 @@ def main(argv=None):
     print('  수정 이력: ' + ('확인 불가 — ' + res['history_why'] if h == 'unverifiable' else
                           f"첫 판 확인 불가 {h['first_unknown']} → 고쳐서 확인 {h['fixed']} · 문장째 사라짐 {h['gone']} · "
                           f"그대로 {h['still']} · 이력 확인 불가 {h['ambiguous']}"))
+    wk = res.get('weekly')
+    if wk:
+        if not res.get('blocking'):
+            for v in wk['would_block']:
+                print(f'켜면 막을 것: {v}')
+        for w in wk['warnings']:
+            print(f'경고: {w}')
     if res.get('blocking'):
         rm = res.get('removal')
         if rm:

@@ -53,8 +53,9 @@ def _try(path):
 class Inputs:
     """한 번 읽어 첫 판·최종본 분류가 같은 입력을 쓴다."""
 
-    def __init__(self, market, date, datadir, repo, tg=None, cycle=None, ledger=None, fill_effective=None):
+    def __init__(self, market, date, datadir, repo, tg=None, cycle=None, ledger=None, fill_effective=None, key=None):
         self.market, self.date, self.datadir, self.repo = market, date, datadir, repo
+        self.key = key
         # 막는 판(설계 「숫자는 코드가 채운다」) — US 일간·KR 마감브리프·US 뉴스 글, 각 시장 스위치(`numsrc.fill_effective`)
         # 이후 글만. 그 전 글은 지금 판정 그대로
         sw = S.fill_effective(market)
@@ -94,6 +95,18 @@ class Inputs:
             lq = _try(os.path.join(datadir, 'liquidity', 'liquidity.json'))
             if lq is not None:
                 self.data['liquidity'] = lq
+        elif market == 'us-weekly':
+            # US 주간 인사이트(2026-12-01) — 날짜는 집계 end_date, 자료는 레포 data 의 집계·진단·원장(`us/weekly_facts.py`).
+            # 조립기 표·캡션을 「코드 표」로 가르려고 집계·진단을 여기서 읽는다 — 없거나 다른 주면 판정하지 않는다
+            from us import weekly_facts as WF
+            if not key:
+                raise S.InputError('us-weekly 는 --key 가 있어야 한다')
+            wb = WF.Book(datadir, key)
+            if wb.agg() is None or wb.agg().get('key') != key:
+                raise S.InputError(f'주간 집계 weekly/{key}.json 이 없거나 다른 주다')
+            if wb.date != date:
+                raise S.InputError(f'집계 end_date {wb.date} 가 글 날짜 {date} 와 다르다')
+            self.agg, self.insight = wb.agg(), wb.insight()
         elif market == 'kr':
             # 표 네 개 대조(`kr.number_audit`)와 같은 입력 — check_numbers --market kr 이 읽는 그 판
             from kr import number_audit as K
@@ -115,6 +128,8 @@ class Inputs:
 
     def cycle_of(self, html):
         """(cycle id | None, 못 쓰는 이유). 일간은 글 속성, 뉴스 글은 같은 날 커밋된 일간의 그 속성."""
+        if self.market == 'us-weekly':
+            return None, '주간 글은 cycle 칸을 쓰지 않는다'
         if self.market in ('us', 'kr'):
             m = re.search(r'data-research-cycle="([^"]+)"', html)
             cyc = m.group(1) if m else None
@@ -172,6 +187,9 @@ class Classifier:
         if inp.market == 'kr':
             from kr import facts as KF
             self.book = KF.Book(inp.datadir, inp.date, inp.ledger, None)
+        elif inp.market == 'us-weekly':
+            from us import weekly_facts as WF
+            self.book = WF.Book(inp.datadir, inp.key, agg=inp.agg, insight=inp.insight)
         else:
             self.book = F.Book(inp.datadir, inp.date, inp.ledger, None)
         self.detail = {k: 0 for k in ('dv', 'lvl', 'abs_refs', 'stale_refs', 'invalid_refs', 'article_common',
@@ -188,7 +206,9 @@ class Classifier:
         self.news_slots = self.blocking and inp.market == 'us-news'
         self.book.news_slots = self.news_slots
         self._titles, self._rows = {}, {}
-        if self.blocking:
+        self.generated = set()           # US 주간 — 조립기 표·캡션 노드(글자가 그대로면 코드 표)
+        self.per_block, self.doc = [], None
+        if self.blocking or inp.market == 'us-weekly':
             from us import zones as Z
             try:
                 self.zones = Z.load(market=inp.market)
@@ -197,6 +217,9 @@ class Classifier:
 
     def run(self):
         doc, kinds = self._parse()
+        self.doc = doc
+        if self.inp.market == 'us-weekly':
+            self.generated = _generated_nodes(doc, self.html, self.inp.insight, self.inp.agg)
         blocks = S.blocks_of(doc.stream)
         items, marker_q = [], {}
         per_block = []
@@ -205,6 +228,7 @@ class Classifier:
             if getattr(self.inp, 'blocking', False):
                 qs = sorted(qs + S.korean_quantities(b.text), key=lambda q: q.start)
             per_block.append((b, qs))
+            self.per_block = per_block
             for q in qs:
                 for st in S.markers_over(b, q):
                     for m in st:
@@ -382,6 +406,8 @@ class Classifier:
             self.detail['zone_note'] += 1
             return 'excluded', 'zone_note'
         in_table = bool(segs) and all(kinds.get(s.kind[0]) == 'T' for s in segs)
+        if self.generated and segs and all(any(id(n) in self.generated for n in st) for st in stacks):
+            return 'table', ''           # US 주간 조립기 표·캡션(period_gate 와 같은 글자 대조) — 코드가 만든 숫자
         # 표식이 있으면 표 대조(T)보다 **먼저** 표식을 본다(codex 구현 1회 #2·#3·#6) — 표 칸이 맞았다고 깨진 표식
         # (개수·겹침·경계)이나 없는 칸을 가리키는 표식이 「표 대조」로 묻히지 않게. 맞는 표식이 표 칸에 있으면 T 다
         # (표 칸 대조가 더 강한 확인 — 표식 쪽 내역은 세지 않는다). 단 어림선(`|lvl`)은 표 칸에서도 배타 칸 level 로
@@ -700,7 +726,13 @@ def result(inp, html, first_html=None, removed=(), correction=False):
         want = 'news' if inp.market == 'us-news' else 'posts'
         # canonical 경로의 시장 — KR 은 /kr/posts/, US 일간은 /posts/ (같은 날 다른 시장 글을 첫 판으로 받지 않는다)
         kr_path = bool(re.search(r'<link\s+rel="canonical"\s+href="[^"]*/kr/posts/', first_html))
-        if (path_kind, d) != (want, inp.date) or kr_path != (inp.market == 'kr'):
+        if inp.market == 'us-weekly':
+            # US 주간은 /weekly/<KEY>.html (KR 주간 /kr/weekly/ 는 아니다)
+            href = _canonical_href(first_html) or ''
+            other = not re.search(r'/weekly/' + re.escape(inp.key or '') + r'\.html$', href) or '/kr/weekly/' in href
+        else:
+            other = (path_kind, d) != (want, inp.date) or kr_path != (inp.market == 'kr')
+        if other:
             why_hist = '첫 판이 이 글의 날짜·시장이 아니다'
         else:
             try:
@@ -713,13 +745,21 @@ def result(inp, html, first_html=None, removed=(), correction=False):
     else:
         why_hist = '첫 판이 없다'
     extra = {}
+    weekly = None
+    if inp.market == 'us-weekly':
+        # 사고 난 꼴(B·D·E)과 알림 — 스위치 전에는 세기만 한다(would_block). A 는 아래 violations 의 칸 대조
+        from us import weekly_rules as WR
+        weekly = WR.check(c, inp.agg)
+        extra['weekly'] = {'would_block': weekly['block'], 'warnings': weekly['warn']}
     if c.blocking:
         viols, removal = violations(items, c, None if correction else first_items, () if correction else removed)
+        if weekly is not None:
+            viols += weekly['block']
         # 막는 판의 발행 경로에서 첫 판을 못 쓰면 지운 숫자를 따라갈 수 없다 — 「unverifiable」로 통과시키지 않고 멈춘다
         # (2026-11-28, KR 설계 §11.2 를 US 에도). 발행 경로(run_gates)는 늘 --first 를 넘긴다
         if not correction and first_items is None:
             viols.append(f'첫 판 확인 불가 — {why_hist}')
-        extra = {'blocking': True, 'violations': viols, 'removal': removal,
+        extra = {**extra, 'blocking': True, 'violations': viols, 'removal': removal,
                  'declared_set': c.declared_set[:40],
                  'fills': [it.detail['fill'] for it in items if it.detail.get('fill')],
                  'zones': _zone_counts(items)}
@@ -736,6 +776,33 @@ def result(inp, html, first_html=None, removed=(), correction=False):
         'history': hist, 'history_why': why_hist, 'first_sha256': first_sha,
         'cycle': c.cycle, 'cycle_why': c.cycle_why,
     }
+
+
+def _canonical_href(html):
+    m = re.search(r'<link\s+rel="canonical"\s+href="([^"]*)"', html or '')
+    return m.group(1) if m else None
+
+
+def _generated_nodes(doc, html, insight, agg):
+    """US 주간 — 조립기(`weekly_insight.render_tables`)가 만든 표·캡션과 **글자까지 같은** 노드의 id. period_gate 의
+    `_strip_generated_tables` 와 같은 대조(보이는 글, 공백 하나로)다. 작성자가 따로 넣은 표는 그대로 칸 없는 숫자다."""
+    if not isinstance(insight, dict) or not isinstance(agg, dict):
+        return set()
+    from us.post_check import body_text
+    from us.weekly_insight import render_tables
+
+    def norm(fragment):
+        return re.sub(r'\s+', ' ', body_text(fragment)).strip()
+    want = set()
+    for frag in render_tables(insight, agg).values():
+        want |= {norm(t) for t in re.findall(r'<table\b.*?</table>', frag, re.S)}
+        want |= {norm(t) for t in re.findall(r'<p class="caption">.*?</p>', frag, re.S)}
+    out = set()
+    for n in doc.nodes:
+        if n.tag == 'table' or (n.tag == 'p' and 'caption' in n.attrs.get('class', '').split()):
+            if n.end is not None and norm(html[n.start:n.end]) in want:
+                out.add(id(n))
+    return out
 
 
 def _zone_counts(items):

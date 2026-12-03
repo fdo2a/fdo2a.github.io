@@ -104,6 +104,17 @@ python3 scripts/build_weekly_insight.py assemble --key <KEY> \
 
 **위임한 것은 다시 읽지 않는다.** 서브에이전트는 **동기**(`run_in_background: false`)로 부르고, 기다리는 동안 아무것도 열지 않는다. 에이전트 정의 파일(`.claude/agents/*.md`), 그 에이전트가 읽을 데이터 파일, 직전 발행본은 오케스트레이터가 읽지 않는다 — **경로만 넘기고**, 돌아온 산출물과 게이트 출력만 본다. 폴백으로 general-purpose 에이전트를 쓸 때도 정의 파일 본문을 붙여 넣지 말고 「이 파일을 먼저 Read 하라」고 경로를 준다. (2026-09-22 KR 실행이 에이전트를 백그라운드로 띄워 두고 지시문 35 KB·데이터 12개·직전 발행본을 다시 읽다가 5시간 한도로 죽었다.)
 
+**숫자 칸(2026-12-01 「숫자는 코드가 채운다」 US 주간 — 스위치 `numsrc.WEEKLY_FILL_EFFECTIVE` 꺼짐).** 조립 직후, 발행 게이트 전에:
+
+```bash
+[ -e weekly_<KEY>.first.html ] || cp weekly_<KEY>.html weekly_<KEY>.first.html   # 첫 판 — 다시 조립해도 처음 판
+python3 scripts/fill_numbers.py --market us-weekly --key <KEY> --html weekly_<KEY>.html --report weekly_<KEY>.fill_report.json
+python3 scripts/check_number_sources.py --market us-weekly --key <KEY> --html weekly_<KEY>.html \
+  --first weekly_<KEY>.first.html --removed weekly_<KEY>.removed.json
+```
+
+**꺼진 동안 이 둘은 막지 않는다** — 채우기는 글을 바꾸지 않고 0 으로 끝나고, 숫자 출처 검사는 집계·「켜면 막을 것」·「경고:」 줄만 낸다. exit 가 0 이 아니어도 출력을 최종 보고에 옮기고 다음 게이트로 간다(writer 에게 돌려주지 않는다). 켜는 커밋이 이 문단을 바꾼다 — 그 뒤에는 위반이 나오면 목록을 writer 에게 돌려주고 본문을 고쳐 **조립부터** 다시 한다(첫 판 복사는 건너뛴다, 채우기는 두 번 돌려도 같다). 지운 숫자와 **숫자를 둔 채 문장을 고쳐 쓴 숫자**는 `weekly_<KEY>.removed.json` 에 `[{number, sentence, reason}]` 로 적는다 — 삭제 추적은 문장 단위라 문장을 고치면 남은 숫자도 「문장 고쳐 씀」이다(검사 출력의 「removed 에 적을 것」 줄을 그대로 옮긴다). 칸은 본문에만 단다 — 제목·설명은 period_gate 몫.
+
 **발행 게이트:**
 
 ```bash

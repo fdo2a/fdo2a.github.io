@@ -16,6 +16,7 @@ import html as _html
 import math
 import re
 from datetime import date, timedelta
+from decimal import ROUND_HALF_UP, Decimal
 
 from scripts.common import post_shell as S
 from scripts.common import signcolor
@@ -551,9 +552,36 @@ def _t_performance(agg):
     return body + '<p class="caption">종가와 주간 등락은 그 주 발행본에 실린 종가로 계산했다.</p>'
 
 
-def _t_daily(diag):
+# 일별 기록 종가의 반올림을 한 번으로(2026-12-01 「숫자는 코드가 채운다」 US 주간) — 이 키부터 집계 원값에서 half-up 한 번.
+# 그 전 주는 진단의 3자리 값을 다시 찍던 옛 꼴 그대로다(W46 달러지수 101.675003 → 101.675 → 「101.67」). 옛 글을
+# 다시 검사하면 period_gate 가 이 표를 다시 그려 글자 그대로 대조하므로, 옛 주를 새 꼴로 그리면 판정이 바뀐다.
+DAILY_ROUND_FROM = '2026-W49'
+
+
+def _daily_level(c, unit, raw):
+    """종가 칸 글자. raw = 집계 일별 계열의 원값(새 꼴), None 이면 옛 꼴(진단의 3자리 값을 다시 찍는다)."""
+    if raw is None:
+        return f"{c['level']:.3f}%" if unit == 'bp' else f"{c['level']:,.2f}"
+    q = Decimal(repr(raw)).quantize(Decimal('0.001') if unit == 'bp' else Decimal('0.01'), rounding=ROUND_HALF_UP)
+    return f'{q:.3f}%' if unit == 'bp' else f'{q:,.2f}'
+
+
+def _daily_raw(agg):
+    """(날짜, 이름표) → 집계 일별 계열 원값 — 새 꼴 키(DAILY_ROUND_FROM 이후)만. 아니면 None."""
+    if not isinstance(agg, dict) or not isinstance(agg.get('key'), str) or agg['key'] < DAILY_ROUND_FROM:
+        return None
+    out = {}
+    for key, label, _ in _DAILY_SERIES:
+        for row in (agg.get('series') or {}).get(key) or []:
+            if isinstance(row, (list, tuple)) and len(row) == 2 and isinstance(row[1], (int, float)):
+                out[(row[0], label)] = row[1]
+    return out
+
+
+def _t_daily(diag, agg=None):
     """일별 기록 — 자산군마다 표 하나."""
     out = []
+    raw = _daily_raw(agg)
     groups = (('주식', 'S&P 500'), ('채권', '10년물'), ('환율', '달러지수'), ('원자재', 'WTI'))
     for klass, label in groups:
         unit = next(u for _, lab, u in _DAILY_SERIES if lab == label)
@@ -562,7 +590,9 @@ def _t_daily(diag):
             c = r.get(label)
             if not c:
                 continue
-            lvl = f"{c['level']:.3f}%" if unit == 'bp' else f"{c['level']:,.2f}"
+            if raw is not None and (r['date'], label) not in raw:
+                raise ValueError(f'일별 기록 {r["date"]} {label} 의 원값이 집계 계열에 없다')
+            lvl = _daily_level(c, unit, None if raw is None else raw[(r['date'], label)])
             chg = _c(c['chg'], unit, 1 if unit == 'bp' else 2, invert=unit == 'bp')
             if c.get('since'):
                 _, m, d = c['since'].split('-')
@@ -576,7 +606,7 @@ def _t_daily(diag):
 def render_tables(diag, agg):
     return {'anomalies': _t_anomalies(diag), 'regime': _t_regime(diag),
             'positioning': _t_positioning(diag), 'fed': _t_fed(diag), 'next': _t_next(diag),
-            'performance': _t_performance(agg), 'daily': _t_daily(diag)}
+            'performance': _t_performance(agg), 'daily': _t_daily(diag, agg)}
 
 
 # ── 조립 ─────────────────────────────────────────────────────────────────────

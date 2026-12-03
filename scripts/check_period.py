@@ -22,6 +22,30 @@ from us.period_gate import check  # noqa: E402
 from common.jsonfile import load_json_if_exists as load  # noqa: E402 — 공용 JSON 읽기(2026-11-22)
 
 
+def weekly_slots(html, agg, insight, agg_path):
+    """US 주간 글의 칸(`data-ref`)을 숫자 출처 검사와 같은 풀이기(`us/weekly_facts.py`)로 다시 푼다 — 칸이 없으면 None
+    (판정은 칸 이전과 같다). 원장은 집계 옆 `history/market.jsonl`(`--agg data/weekly/<KEY>.json` → `data`)."""
+    import html as _html
+    import re
+    refs = re.findall(r'<span\b[^>]*\bdata-ref="([^"]*)"', html)
+    if not refs:
+        return None
+    from us import weekly_facts as WF
+    from us.facts import Miss
+    datadir = os.path.dirname(os.path.dirname(os.path.abspath(agg_path)))
+    book = WF.Book(datadir, agg.get('key'), agg=agg, insight=insight)
+    out = {'values': [], 'errors': []}
+    for ref in refs:
+        name = _html.unescape(ref).split('|')[0].strip()
+        try:
+            f = book.resolve(name)
+        except Miss as e:
+            out['errors'].append(f'칸 「{name}」 을 풀지 못했다({e.kind} — {e.msg}) — 그 숫자는 출처가 없다')
+            continue
+        out['values'].append(f.value)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--html', required=True)
@@ -92,8 +116,9 @@ def main():
             if os.path.exists(path):
                 with open(path, encoding='utf-8') as fh:
                     post_texts[post['date']] = fh.read()
+    slots = weekly_slots(html, agg, insight, args.agg) if insight is not None else None
     violations = check(html, agg, load(args.scorecard), recap, args.span,
-                       research_summary=research_summary, insight=insight, post_texts=post_texts)
+                       research_summary=research_summary, insight=insight, post_texts=post_texts, slots=slots)
     if args.market == 'kr':
         # KR 은 노출 등급을 본문에 쓰지 않는다 — 원장에만(2026-10-04, scripts/kr/grade_talk.py).
         from kr import grade_talk

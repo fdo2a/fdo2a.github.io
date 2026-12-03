@@ -30,7 +30,11 @@ KR_FILL_EFFECTIVE = '2099-12-31'
 # 켜는 일은 한 커밋에 셋 — 이 날짜, config/prepub_gates.json us-news 의 check_number_sources `required: true`,
 # US 뉴스 루틴의 채우기 단계(`fill_numbers.py --market us-news`). 켜기 전에 사용자에게 알린다.
 NEWS_FILL_EFFECTIVE = '2099-12-31'
-FILL_SWITCH = {'us': 'FILL_EFFECTIVE', 'kr': 'KR_FILL_EFFECTIVE', 'us-news': 'NEWS_FILL_EFFECTIVE'}
+# US 주간 인사이트의 같은 스위치(2026-12-01 「숫자는 코드가 채운다」 US 주간 — 날짜는 집계 end_date). 끈 채 올린다.
+# 켜는 커밋에 함께: 이 날짜, 작성자 지시문(period-report-writer 의 칸 쓰는 법), WEEKLY_ORCHESTRATOR STEP 4 의 「막지 않는다」 풀기.
+WEEKLY_FILL_EFFECTIVE = '2099-12-31'
+FILL_SWITCH = {'us': 'FILL_EFFECTIVE', 'kr': 'KR_FILL_EFFECTIVE', 'us-news': 'NEWS_FILL_EFFECTIVE',
+               'us-weekly': 'WEEKLY_FILL_EFFECTIVE'}
 
 
 def fill_effective(market):

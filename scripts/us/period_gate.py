@@ -188,6 +188,10 @@ def _check_provenance(text, agg):
                 window = re.split(r'[,·。]|\.(?=\s|$)',
                                   text[m.end():m.end() + _NEAR])[0]
                 hit = _UNIT.search(window)
+                # US 주간 칸(`data-ref`) 자리 — 그 숫자는 칸 풀이기가 맞춰 본다(이름 바로 뒤 첫 수치가 칸이면 건너뛴다)
+                slot = window.find(SLOT_MARK)
+                if slot >= 0 and (not hit or slot < hit.start()):
+                    continue
                 if not hit:
                     continue
                 raw = abs(float(hit.group(1).replace(',', '')))
@@ -208,6 +212,14 @@ def _check_provenance(text, agg):
 
 
 _TABLE_RE = re.compile(r'<table\b.*?</table>', re.S)
+# US 주간 칸 자리 표시(이름-수치 검사용 글에서 칸 숫자를 이 글자로 바꾼다 — 사용자 글에 나올 수 없는 사용 영역 문자)
+SLOT_MARK = '\ue000'
+_SLOT_SPAN = re.compile(r'(<span\b[^>]*\bdata-ref="[^"]*"[^>]*>)(.*?)(</span>)', re.S)
+
+
+def mark_slots(html):
+    """칸 span 안 글을 자리 표시로 — 이름-수치 검사가 칸 숫자를 「그 항목의 값」으로 읽지 않게(칸 값은 풀이기가 본다)."""
+    return _SLOT_SPAN.sub(lambda m: m.group(1) + SLOT_MARK + m.group(3), html)
 
 
 def _strip_generated_tables(html, insight, agg):
@@ -224,7 +236,10 @@ def _strip_generated_tables(html, insight, agg):
     return _TABLE_RE.sub(lambda m: ' ' if norm(m.group(0)) in expected else m.group(0), html)
 
 
-def check(html, agg, scorecard, recap, span, research_summary=None, insight=None, post_texts=None):
+def check(html, agg, scorecard, recap, span, research_summary=None, insight=None, post_texts=None, slots=None):
+    """`slots` = US 주간 칸 풀이 결과 {'values': [칸 값], 'errors': [못 푼 칸 줄]} — 칸이 하나도 없는 글은 None 이고
+    판정은 칸 이전과 같다(2026-12-01 숫자는 코드가 채운다 US 주간). 칸 값은 허용 집합에 더하고, 이름-수치 검사는 칸 자리를
+    건너뛴다. 쓴 글자가 아니라 **풀이기 값**을 더한다 — 칸을 단 틀린 숫자가 허용되지 않게."""
     # Caller derives this object from the verified ledger, never an author-edited
     # JSON. Only the exact generated block gets its own numeric provenance.
     if research_summary is not None:
@@ -321,6 +336,10 @@ def check(html, agg, scorecard, recap, span, research_summary=None, insight=None
     for post in ((recap or {}).get('posts') or []):
         allowed |= _numbers(post.get('figures') or [])
     allowed |= {str(y) for y in range(2020, 2036)}
+    if slots:
+        for val in slots.get('values') or []:
+            _add(allowed, val)
+        v += list(slots.get('errors') or [])
 
     united = _united_numbers(html)
     for n in sorted(_html_numbers(html) - allowed):
@@ -339,13 +358,17 @@ def check(html, agg, scorecard, recap, span, research_summary=None, insight=None
     # 인사이트 형식의 표는 조립기가 집계·진단에서 만든다 — 작성자가 옮긴 숫자가 아니다. 표 안에서는
     # 「이름 바로 뒤 수치」가 다른 행·다른 기간의 값이라(부록 일별 기록의 WTI 일간 등락) 이 검사가
     # 오탐한다. 산문에만 건다. 수치 자체의 출처 대조(허용 집합)는 표에도 그대로 걸린다.
-    prov_text = body_text(_strip_generated_tables(html, insight, agg)) \
-        if insight is not None else text
+    prov_html = mark_slots(html) if slots else html
+    prov_text = body_text(_strip_generated_tables(prov_html, insight, agg)) \
+        if insight is not None else body_text(prov_html)
     v += _check_provenance(prov_text, agg)
 
     if insight is not None:
         from us.weekly_insight_gate import check as insight_check
         v += insight_check(html, insight, post_texts=post_texts)
+        # C 날짜·요일 짝(2026-12-01, W37 「월요일인 2026-09-08」) — US 주간만, 스위치와 무관하게
+        from us.weekly_rules import weekday_violations
+        v += weekday_violations(text, agg.get('end_date') or '')
 
     ru = (scorecard or {}).get('rollup') or {}
     if any((ru.get(k) or {}).get('insufficient') for k in ru):

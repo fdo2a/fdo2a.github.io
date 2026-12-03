@@ -5,6 +5,8 @@
           [--meta <W>/morning_brief_D.meta.json] [--report <W>/fill_report.json]
   python3 scripts/fill_numbers.py --market kr --date D --html <W>/kr_brief_D.html --datadir kr/data --repo . \\
           [--meta <W>/kr_brief_D.meta.json] --report <W>/fill_report.json
+  python3 scripts/fill_numbers.py --market us-weekly --key <KEY> --html weekly_<KEY>.html [--repo .] \
+          [--report weekly_<KEY>.fill_report.json]
 
 순서: 작성(render_post) → **fill_numbers** → apply_readability → apply_colors → run_gates check → 위반이면 수리 → 처음부터.
 글을 제자리에서 덮어쓰고(두 번 돌려도 같다) `fill_report.json` 에 칸마다 이름표·자산·관측일·상태·쓴 글자·채운 글자를 쓴다.
@@ -13,8 +15,9 @@
 첫 수급 칸 뒤에 「(당일 잠정)」을 코드가 찍는다(표 칸 안은 찍지 않는다). KR 은 `--datadir` 가 레포 `kr/data` 라
 `--report` 를 작업 공간으로 준다(기본값은 글 옆).
 Exit 0 = 되돌릴 것 없음 / 1 = 되돌릴 것 있음(목록을 찍는다, 글은 맞는 칸만 채운 채 저장) / 2 = 입력 오류.
-적용일(US `common.numsrc.FILL_EFFECTIVE`, KR `KR_FILL_EFFECTIVE`, US 뉴스 `NEWS_FILL_EFFECTIVE` — 따로 켠다) 전 글은
-아무것도 바꾸지 않고 0.
+적용일(US `common.numsrc.FILL_EFFECTIVE`, KR `KR_FILL_EFFECTIVE`, US 뉴스 `NEWS_FILL_EFFECTIVE`, US 주간
+`WEEKLY_FILL_EFFECTIVE` — 따로 켠다) 전 글은 아무것도 바꾸지 않고 0. US 주간은 `--key` 만 받는다 — 날짜는 집계
+`data/weekly/<KEY>.json` 의 end_date, 자료는 레포 `data`(집계·진단·원장, `us/weekly_facts.py`).
 로직 scripts/us/fill.py, 구역 config/number_fill.json.
 """
 import argparse
@@ -25,21 +28,36 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.dirname(HERE))      # US 주간 조립기(`scripts.common…`)를 부르는 모듈이 레포 뿌리를 쓴다
 
 from common import numsrc as S  # noqa: E402
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--market', choices=('us', 'kr', 'us-news'), required=True)
-    ap.add_argument('--date', required=True)
+    ap.add_argument('--market', choices=('us', 'kr', 'us-news', 'us-weekly'), required=True)
+    ap.add_argument('--date')
+    ap.add_argument('--key', help='US 주간 기간 키(2026-W49) — 날짜는 집계 end_date')
     ap.add_argument('--html', required=True)
-    ap.add_argument('--datadir', required=True)
+    ap.add_argument('--datadir')
     ap.add_argument('--repo', default='.')
     ap.add_argument('--meta')
     ap.add_argument('--report')
     ap.add_argument('--effective', help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if a.market == 'us-weekly':
+        from us import weekly_facts as WF
+        if not a.key or a.date:
+            print('FATAL: us-weekly 는 --key 만 받는다(날짜는 집계 end_date)', file=sys.stderr)
+            return 2
+        a.datadir = a.datadir or os.path.join(a.repo, 'data')
+        a.date = WF.end_date(a.datadir, a.key)
+        if a.date is None:
+            print(f'FATAL: 집계 weekly/{a.key}.json 을 읽지 못했다', file=sys.stderr)
+            return 2
+    elif not a.date or not a.datadir or a.key:
+        print('FATAL: --date·--datadir 가 있어야 한다(--key 는 us-weekly 만)', file=sys.stderr)
+        return 2
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', a.date):
         print('FATAL: --date 는 YYYY-MM-DD', file=sys.stderr)
         return 2
@@ -56,14 +74,15 @@ def main(argv=None):
         if a.meta:
             with open(a.meta, encoding='utf-8') as fh:
                 meta = json.load(fh)
-        mdf = 'kr_market_data.json' if a.market == 'kr' else 'market_data.json'
-        with open(os.path.join(a.datadir, mdf), encoding='utf-8') as fh:
-            md = json.load(fh)
-        if md.get('report_date') != a.date:
-            print(f'FATAL: {mdf} report_date {md.get("report_date")} 가 글 날짜 {a.date} 와 다르다', file=sys.stderr)
-            return 2
+        if a.market != 'us-weekly':
+            mdf = 'kr_market_data.json' if a.market == 'kr' else 'market_data.json'
+            with open(os.path.join(a.datadir, mdf), encoding='utf-8') as fh:
+                md = json.load(fh)
+            if md.get('report_date') != a.date:
+                print(f'FATAL: {mdf} report_date {md.get("report_date")} 가 글 날짜 {a.date} 와 다르다', file=sys.stderr)
+                return 2
         new, rep = FL.fill(html, os.path.abspath(a.datadir), a.date, os.path.abspath(a.repo), meta=meta,
-                           market=a.market)
+                           market=a.market, key=a.key)
     except (OSError, ValueError, S.InputError, Z.ConfigError) as e:
         print(f'FATAL: {e}', file=sys.stderr)
         return 2

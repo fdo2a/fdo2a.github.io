@@ -233,13 +233,16 @@ def blocking(kind, mode):
     return kind in ALWAYS or (kind == '칸 없음' and mode == 'block')
 
 
-def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=None, market='us'):
-    """→ (새 html, 보고서 사전). 문제(되돌릴 것)는 보고서 `problems`."""
+def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=None, market='us', key=None):
+    """→ (새 html, 보고서 사전). 문제(되돌릴 것)는 보고서 `problems`. US 주간(`us-weekly`)은 `key` 로 칸을 푼다."""
     from us import number_sources as U
     from us import zones as Z
     terms = U.fixed_terms() if terms is None else terms
     zones = Z.load(market=market) if zones is None else zones
-    if market == 'kr':
+    if market == 'us-weekly':
+        from us import weekly_facts as WF
+        book = WF.Book(datadir, key)
+    elif market == 'kr':
         from kr import facts as KF
         book = KF.Book(datadir, date, ledger if ledger is not None else KF.load_ledger(repo), _cycle(html))
     else:
@@ -304,7 +307,8 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
         slots.append(slot)
     out.append(html[pos:])
     new = ''.join(out)
-    new, head = _fill_head(new, meta, book, terms, date)
+    # US 주간은 칸을 본문에만 단다 — 제목·설명은 period_gate 몫(설계 v5 배선). 머리를 건드리지 않는다
+    new, head = (new, []) if market == 'us-weekly' else _fill_head(new, meta, book, terms, date)
     hz, hmode = Z.zone_of(zones, '')
     for h in head:
         h.update(zone=hz, mode=hmode)
