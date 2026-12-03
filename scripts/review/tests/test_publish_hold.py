@@ -317,7 +317,7 @@ def test_the_text_comes_only_from_closed_tables(tmp_path, rec):
 def test_the_reason_table_is_exactly_the_eighteen_codes():
     assert set(W.HOLD_REASON) == set(P.NOT_RUN) | set(P.HOLD_CODES) and len(W.HOLD_REASON) == 18
     assert set(W.HOLD_NEXT_TEXT) == set(P.NEXT_VALUES)
-    assert W.HOLD_SECTIONS == ('us', 'us-news', 'kr', 'kr-news')   # us-news 11/28, KR 일간·뉴스 11/30
+    assert W.HOLD_SECTIONS == ('us', 'us-news', 'kr', 'kr-news', 'jp')   # us-news 11/28, KR 일간·뉴스 11/30, 일본 일간 12/03
 
 
 def test_the_kst_overflow_is_an_unknown_time_not_a_crash(tmp_path):
@@ -542,7 +542,8 @@ def test_broken_hold_fields_do_not_reset_the_state_branch(world):          # noq
 def test_the_mac_summary_names_hold_keys():
     assert W._key_label(KEY) == 'US 일간 11/10 글 막힘'
     assert W._key_label('hold:kr:2026-11-10') == 'KR 일간 11/10 글 막힘'          # KR 일간도 세운다(2026-11-30)
-    for k in ('hold:jp:2026-11-10', 'hold:us:2026-11-31', 'hold:us:x', 'hold:us:2026-11-10:1'):
+    assert W._key_label('hold:jp:2026-11-10') == '일본 일간 11/10 글 막힘'        # 일본 일간도 세운다(2026-12-03)
+    for k in ('hold:jpd:2026-11-10', 'hold:us:2026-11-31', 'hold:us:x', 'hold:us:2026-11-10:1'):
         assert W._key_label(k) == '알 수 없는 항목'
     st = W.new_state('x')
     W.add_event(st, 'missing', KEY, '본문', at(11, 11, 8), extra='held|x|1')
@@ -1005,3 +1006,29 @@ def test_kr_news_is_a_label_but_not_a_record_target_path():
 
 def _re_us_hold(key):
     return re.fullmatch(r'hold:us:(\d{4}-\d{2}-\d{2})', key)
+
+
+# ── 일본 일간(2026-12-03, 일본 설계 v1.5 §2.7-4) ─────────────────────────────────────────────
+
+def test_a_jp_daily_hold_makes_its_own_event_and_closes_when_the_post_lands(tmp_path):
+    """세운 일본 일간 — 「[글 막힘] 일본 일간 M/D」. 글이 올라가면(japan/daily — WATCH_PATHS 밖) 닫힌다."""
+    repo = F.init(tmp_path)
+    st = base_state(repo)
+    put_kr(repo, 'jp', hold_rec('recovery_needed', 'person', attempt=1))
+    run(st, repo, at(11, 11, 8))
+    (ev,) = holds(st)
+    assert ev['key'] == f'hold:jp:{D}' and ev['kind'] == 'missing'
+    assert ev['text'].startswith('[글 막힘] 일본 일간 11/10 · ')
+    assert not _re_us_hold(ev['key'])                                 # Worker HOLD_KEY_RE(^hold:us:) 밖 — 글자 그대로
+    F.write(repo, f'japan/daily/{D}.html', '<p>일본</p>')
+    F.write(repo, f'reviews/prepublish/jp/{D}.json', P._dumps({'section': 'jp', 'date': D, 'state': 'reviewed'}))
+    F.commit(repo, f'Add JP daily [{D}]')
+    run(st, repo, at(11, 11, 9))
+    assert [e['status'] for e in holds(st)] == ['cancelled'] and st['holds'][f'hold:jp:{D}']['live'] is False
+    assert 'japan/daily' not in W.WATCH_PATHS and 'japan/daily' in W.HOLD_EXTRA_PATHS
+
+
+def test_jp_daily_is_a_label_but_not_a_record_target_path():
+    """`_PATH`·`TARGETS` 에 jp 가 없다 — 일본 일간 글마다 「기록 없음」 경보·미발행 감시가 생기지 않는다."""
+    assert V.post_path('jp', D) == f'japan/daily/{D}.html' and V.LABEL['jp'] == '일본 일간'
+    assert V.target_of(f'japan/daily/{D}.html') is None and 'jp' not in V.TARGETS
