@@ -248,3 +248,29 @@ def test_a_japanese_edition_page_never_reaches_the_queue(repo):
     seen = {p['path'] for key in ('pending', 'expired', 'typography', 'unavailable') for p in got[key]}
     assert 'posts/2026-11-13.html' in seen
     assert not any(p.startswith('ja/') for p in seen), seen
+
+
+def _prepub_record(text):
+    import hashlib
+    return json.dumps({'section': 'us', 'date': '2026-12-02', 'state': 'reviewed', 'facts_done': True,
+                       'final_sha256': hashlib.sha256(text.encode()).hexdigest()})
+
+
+def test_a_us_daily_the_prepub_review_read_is_not_queued(repo):
+    """발행 전 검토를 마친 바로 그 판 — 발행 뒤 검토가 다시 읽지 않고, 꼬리에 덮였다고 남긴다(2026-12-04)."""
+    write(repo, 'reviews/prepublish/us/2026-12-02.json', _prepub_record(EDITED))
+    publish(repo, 'posts/2026-12-02.html', EDITED, 'publish')
+    got = json.loads(run(repo, 'pending', '--json').stdout)
+    assert got['pending'] == [] and [p['path'] for p in got['prepub_covered']] == ['posts/2026-12-02.html']
+    hook = run(repo, 'pending', '--hook').stdout
+    assert '발행 전 검토로 덮인 1건(US 일간)' in hook, hook
+
+
+def test_an_edit_after_the_prepub_review_is_queued(repo):
+    """발행 뒤 고친 판은 발행 전 검토가 읽지 않았다 — 기록이 있어도 대기열로."""
+    write(repo, 'reviews/prepublish/us/2026-12-02.json', _prepub_record(EDITED))
+    publish(repo, 'posts/2026-12-02.html', EDITED, 'publish')
+    publish(repo, 'posts/2026-12-02.html', EDITED.replace('내렸다', '크게 내렸다'), 'fix')
+    got = json.loads(run(repo, 'pending', '--json').stdout)
+    assert [p['path'] for p in got['pending']] == ['posts/2026-12-02.html']
+    assert got['prepub_covered'] == []

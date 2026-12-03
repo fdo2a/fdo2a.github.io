@@ -82,6 +82,7 @@ try:
     from review.queue import baselines, classify, is_watched  # noqa: E402
     from review.queue import mark as mark_entry  # noqa: E402
     from review.queue import seed, union_pending  # noqa: E402
+    from review import prepub_cover  # noqa: E402
     from review.runner import (CLAUDE_BLOCK_HORIZON_HOURS,  # noqa: E402
                                DAILY_CAP, HUMAN, KST, LIMIT, RESHIPPED,
                                ROUND_CAP, TIMEOUT, UNKNOWN, accept_draft,
@@ -459,14 +460,25 @@ def _merge(left, right):
     return todo, typo, unavailable
 
 
-def survey(root, want_fetch, ledger=None):
-    """(미검토, 조판, 판정불가, 기준 설명, 낡았는지) — 발행된 판과 작업 폴더를 둘 다 본다."""
+def _record_ref(root):
+    """발행 전 기록을 읽을 판 — 공개판(origin/main), 모르면 HEAD."""
+    return 'origin/main' if rev_parse(root, 'origin/main') else 'HEAD'
+
+
+def survey(root, want_fetch, ledger=None, covered_out=None):
+    """(미검토, 조판, 판정불가, 기준 설명, 낡았는지) — 발행된 판과 작업 폴더를 둘 다 본다.
+
+    발행 전 검토로 덮인 판(`review.prepub_cover`)은 미검토·판정불가에서 뺀다 — 뺀 것은 `covered_out` 에.
+    """
     published, work, basis, stale, blobs = trees(root, want_fetch)
     if ledger is None:
         ledger = load_ledger(root)
     blobs.prefetch(_needed_shas(ledger, (published, work)))
     todo, typo, unavailable = _merge(classify(ledger, published, blobs.equivalent),
                                      classify(ledger, work, blobs.equivalent))
+    ref = _record_ref(root)
+    todo = prepub_cover.drop_covered(root, ref, todo, covered_out)
+    unavailable = prepub_cover.drop_covered(root, ref, unavailable, covered_out)
     return todo, typo, unavailable, basis, stale, published, work
 
 
@@ -533,8 +545,9 @@ def runner_note(root, queue):
 def cmd_pending(args):
     try:
         root = repo_root()
+        covered = []
         todo, typo, unavailable, basis, stale, published, _ = survey(
-            root, want_fetch=not args.no_fetch)
+            root, want_fetch=not args.no_fetch, covered_out=covered)
     except Exception as exc:  # noqa: BLE001 — 훅에서 조용히 죽는 것이 최악이다
         msg = f'[검토 게이트] 확인 실패 — {type(exc).__name__}: {exc}'
         # 큐를 못 읽어도 러너 경보(코드 불일치 등)는 따로 보여야 한다(codex 설계 검토 #7).
@@ -550,6 +563,8 @@ def cmd_pending(args):
     queue, expired = _split_expired(root, whole, published)
     gone = (f' 만료 {len(expired)}건은 세지 않았다(발행 뒤 기한 경과 — '
             f'`review_gate.py pending` 꼬리에 목록).') if expired else ''
+    if covered:
+        gone += f' 발행 전 검토로 덮인 {len(covered)}건(US 일간)은 세지 않았다.'
 
     if args.json:
         # 'pending' = 지금 볼 것(만료 제외), 'expired' = 기한이 지나 세지 않은 신규.
@@ -557,7 +572,8 @@ def cmd_pending(args):
                           'pending': [p.__dict__ for p in queue],
                           'expired': [p.__dict__ for p in expired],
                           'typography': [p.__dict__ for p in typo],
-                          'unavailable': [p.__dict__ for p in unavailable]},
+                          'unavailable': [p.__dict__ for p in unavailable],
+                          'prepub_covered': [p.__dict__ for p in covered]},
                          ensure_ascii=False))
         return 0 if (args.hook or not queue) else 1
 
@@ -582,6 +598,10 @@ def cmd_pending(args):
         for p in queue:
             print(f'  - [{p.section}] {p.path} @ {p.sha[:7]} — {p.reason}')
     # 조용히 사라지지 않게 꼬리에 남긴다.
+    if covered:
+        print(f'  발행 전 검토로 덮인 {len(covered)}건 — 그 판 그대로라 발행 뒤 검토를 하지 않는다:')
+        for p in covered:
+            print(f'    - [{p.section}] {p.path} @ {p.sha[:7]}')
     if typo:
         print('  ' + TYPO_NOTE % len(typo))
     if expired:
@@ -1475,7 +1495,8 @@ def _published_queue(root, oid):
         ledger = {'reviewed': {}}
     blobs = Blobs(root)
     blobs.prefetch(_needed_shas(ledger, (published,)))
-    return classify(ledger, published, blobs.equivalent).pending, published
+    # 발행 전 검토로 덮인 판은 자동 검토·정정이 다시 읽지 않는다 — 기록도 같은 고정판(oid)에서 읽는다
+    return prepub_cover.drop_covered(root, oid, classify(ledger, published, blobs.equivalent).pending), published
 
 
 def _correct_ready(root, args, state, errs):

@@ -23,7 +23,9 @@
       → reviews/prepublish/<section>/<date>.json (발행 커밋에 함께 넣는다). **facts-done 이 없거나 올릴 파일이 판정을 마친
       판(또는 봉인한 판)과 다르면 exit 10** — 쓰지 않는다.
   prepub_review.py check-fixes --fixes WS/news_fixes.json --news WS/news/D.json --html H
-      뉴스 글(us-news·kr-news)만 — 받아들인 요약 정정이 작업 공간 요약과 글 두 쪽에 다 들어갔나. exit 0 이어야 facts-done.
+      뉴스 글(us-news·kr-news) — 받아들인 요약 정정이 작업 공간 요약과 글 두 쪽에 다 들어갔나. exit 0 이어야 facts-done.
+  prepub_review.py check-fixes --fixes DIR/facts_fixes.jsonl --html H
+      US 일간 — 받아들인 정정의 틀린 글자가 글 어디에도(제목·설명·본문) 남지 않았나. exit 0 이어야 facts-done.
       KR 뉴스의 --news 는 <NEWSDATA>/news/D.json(브리프 발행 커밋에서 꺼낸 판).
   prepub_review.py hold --dir DIR --section us|kr --date D [--state …] [--html H] [--push]
       글을 세운다 — 닫힌 칸만 든 보류 기록을 쓰고, 잠금을 어떻게 놓을지 마지막 줄로 알린다:
@@ -36,6 +38,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -609,15 +612,26 @@ def _squeeze(text):
     return re.sub(r'\s+', '', text or '')
 
 
-def cmd_check_fixes(a):
-    """받아들인 요약 정정이 요약과 글 **두 쪽에** 다 들어갔나(설계 news_prepub v1.3 §2.6) — 뉴스 글의 facts-done 앞.
+def _whole_post_text(raw):
+    """독자가 읽는 글자 전부 — 본문, `<title>`, 공유·검색에 뜨는 `<meta content>`. 스타일·스크립트는 뺀다. 공백 없이."""
+    import html as _html
+    metas = re.findall(r'<meta\b[^>]*\bcontent\s*=\s*"([^"]*)"', raw, re.I)
+    body = re.sub(r'<(style|script)\b.*?</\1\s*>', ' ', raw, flags=re.S | re.I)
+    body = re.sub(r'<[^>]+>', ' ', body)
+    return _squeeze(_html.unescape(' '.join([body, *metas])))
 
-    `--fixes` 는 한 줄에 하나 `{"guid", "wrong", "right"}`(루틴이 요약에서 온 오류를 받아들일 때마다 적는다). 줄마다
-    작업 공간 요약(`summary_ko`, 그 guid)과 글의 `data-news="<guid>"` 블록 둘 다에 틀린 글자가 없고 맞는 글자가 있어야 한다.
-    블록을 뺀 기사는 요약만 본다. 글자는 공백을 뺀 채 견준다 — 블록 글자를 `check_news` 와 같은 읽기(`news_gate._read`,
-    출처 줄 `.sub` 제외)로 모으기 때문이다. 파일이 없으면 받아들인 정정이 없다. 어긋나거나 읽을 수 없는 줄 → exit 10.
+
+def cmd_check_fixes(a):
+    """받아들인 정정이 같은 주장을 한 **모든 자리에** 들어갔나 — facts-done 앞.
+
+    `--fixes` 는 한 줄에 하나. 두 꼴이 있다.
+    - `{"guid", "wrong", "right"}` — 뉴스 글(us-news·kr-news, 설계 news_prepub v1.3 §2.6). 작업 공간 요약(`summary_ko`, 그
+      guid)과 글의 `data-news="<guid>"` 블록 둘 다에 틀린 글자가 없고 맞는 글자가 있어야 한다. 블록을 뺀 기사는 요약만
+      본다. 블록 글자는 `check_news` 와 같은 읽기(`news_gate._read`, 출처 줄 `.sub` 제외)로 모은다. `--news` 가 있어야 한다.
+    - `{"wrong", "right"}`(guid 없음) — US 일간(2026-12-04). 글 전체(제목·`<meta>` 설명·본문)에 틀린 글자가 **한 곳도**
+      없고 맞는 글자가 있어야 한다. 11/30 글이 「2년물만」 지적을 제목에서만 고치고 리드·전략 코멘트 두 곳에 남겼다.
+    글자는 공백을 뺀 채 견준다. 파일이 없으면 받아들인 정정이 없다. 어긋나거나 읽을 수 없는 줄 → exit 10.
     """
-    from us import news_gate
     rows = []
     if os.path.isfile(a.fixes):
         with open(a.fixes, encoding='utf-8') as fh:
@@ -626,27 +640,40 @@ def cmd_check_fixes(a):
                     continue
                 try:
                     row = json.loads(line)
-                    if not (isinstance(row, dict) and all(isinstance(row.get(k), str) for k in ('guid', 'wrong', 'right'))):
-                        raise ValueError('guid·wrong·right 문자열이 아니다')
+                    keys = ('guid', 'wrong', 'right') if isinstance(row, dict) and 'guid' in row else ('wrong', 'right')
+                    if not (isinstance(row, dict) and all(isinstance(row.get(k), str) for k in keys)):
+                        raise ValueError(' · '.join(keys) + ' 문자열이 아니다')
+                    if 'guid' in row and not a.news:
+                        raise ValueError('guid 줄인데 --news 가 없다')
                 except ValueError as exc:
                     print(f'prepub: fallback fixes_unreadable line {n} — {str(exc)[:80]}')
                     return FALLBACK
                 rows.append((n, row))
+    items, blocks = [], []
     try:
-        with open(a.news, encoding='utf-8') as fh:
-            items = (json.load(fh) or {}).get('items') or []
         with open(a.html, encoding='utf-8') as fh:
-            blocks = [it for it in news_gate._read(fh.read()).items if it.get('guid')]
+            raw = fh.read()
+        if a.news:
+            from us import news_gate
+            with open(a.news, encoding='utf-8') as fh:
+                items = (json.load(fh) or {}).get('items') or []
+            blocks = [it for it in news_gate._read(raw).items if it.get('guid')]
     except (OSError, ValueError, AttributeError) as exc:
         print(f'prepub: fallback fixes_unreadable — {str(exc)[:120]}')
         return FALLBACK
+    whole = _whole_post_text(raw)
     summary = {}
     for it in items:                                 # news_gate.check 의 known 과 같다 — 같은 guid 는 첫 기사
         if isinstance(it, dict) and isinstance(it.get('guid'), str):
             summary.setdefault(it['guid'], it.get('summary_ko') or '')
     bad = []
     for n, row in rows:
-        wrong, right, guid = _squeeze(row['wrong']), _squeeze(row['right']), row['guid']
+        wrong, right, guid = _squeeze(row['wrong']), _squeeze(row['right']), row.get('guid')
+        if guid is None:
+            left = whole.count(wrong) if wrong else 0
+            if not wrong or left or not right or right not in whole:
+                bad.append(f'line {n} — post: ' + (f'틀린 글자가 {left}곳에 남았다' if left else '맞는 글자가 없다'))
+            continue
         if guid not in summary:
             bad.append(f'line {n} guid {guid[:40]} — 작업 공간 요약에 없는 기사')
             continue
@@ -779,9 +806,9 @@ def main(argv=None):
     p.add_argument('--html', default=None, help='지금 고치던 판 — 판정을 시작한 글이면 비공개 레포에 함께 둔다')
     p.add_argument('--push', action='store_true', help='보류 기록 한 파일만 든 커밋을 origin/main 위에 지어 민다')
     p = sub.add_parser('check-fixes')
-    p.add_argument('--fixes', required=True, help='<ws>/news_fixes.json — 한 줄에 {"guid","wrong","right"} 하나')
-    p.add_argument('--news', required=True, help='작업 공간 news/<D>.json(고친 요약)')
-    p.add_argument('--html', required=True, help='판정을 마친 뉴스 글')
+    p.add_argument('--fixes', required=True, help='한 줄에 {"guid","wrong","right"}(뉴스) 또는 {"wrong","right"}(US 일간) 하나')
+    p.add_argument('--news', help='뉴스 글만 — 작업 공간 news/<D>.json(고친 요약)')
+    p.add_argument('--html', required=True, help='판정을 마친 글')
     p = sub.add_parser('seal')
     p.add_argument('--dir', required=True)
     p.add_argument('--html', required=True)

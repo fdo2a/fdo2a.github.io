@@ -48,12 +48,18 @@ STYLE_CLOSE·ORCHESTRATOR STEP 3 이 「발행 중단」·「커밋하지 않고
 | codex 가 본문·근거를 잘못 읽었다 / 판단이 갈리는 해석 | 고치지 않는다(rejected) |
 
 고칠 것이 있으면 `bash scripts/ci/run_lock.sh renew "$(cat /tmp/us-lock-key)" fixing` 뒤 **작성자를 다시 불러** 그 지적과
-근거 값만 넘겨 해당 문단만 고치게 한다(STEP 2 의 게이트 실패 수리와 같은 방식, `.body.html` → `render_post.py`). 그 뒤
+근거 값만 넘겨 고치게 한다(STEP 2 의 게이트 실패 수리와 같은 방식, `.body.html` → `render_post.py`). **같은 주장을 한
+자리를 모두 고친다** — 지적이 가리킨 문단만이 아니라 제목·머리 카드·리드·전략 코멘트·`<meta>` 설명·각 절 첫 문단까지
+(11/30 글은 「2년물만」을 제목에서만 고치고 리드·전략 코멘트에 남겼다). 받아들인 지적마다 틀린 글자를 한 줄씩
+`$PREPUB_DIR/facts_fixes.jsonl` 에 `{"wrong": "<글에 있던 틀린 주장의 핵심 글자>", "right": "<고친 글자>"}` 로 적는다 —
+`wrong` 은 맞는 문장에 나오지 않을 만큼 길게, 자리마다 다르게 썼으면 꼴마다 한 줄. 그 뒤
 STEP 2 의 발행 게이트와 가독성·문체 체인을 **전부 다시** 돈다. 작성자가 실패하거나 다시 돈 게이트가 끝내 통과하지
 못하면 → §5 `--state recovery_needed`. 지적을 전부 가른 뒤(고칠 것이 없어도) 그 판으로
-`python3 scripts/prepub_review.py facts-done --dir "$PREPUB_DIR" --html "$H" --applied <고친 수> --rejected <기각 수>` — exit 10 이면 → §5.
+`python3 scripts/prepub_review.py check-fixes --fixes "$PREPUB_DIR/facts_fixes.jsonl" --html "$H"` — 틀린 글자가 남은
+자리는 작성자에게 고치게 하고 게이트를 다시 돈 뒤 다시 대조한다. 그래도 exit 10 이면 → §5 `--state recovery_needed`.
+exit 0 이면 `python3 scripts/prepub_review.py facts-done --dir "$PREPUB_DIR" --html "$H" --applied <고친 수> --rejected <기각 수>` — exit 10 이면 → §5.
 **판정 뒤에 작성자가 글을 다시 고치면**(STEP 3 최종 검증 기록 exit 1 의 수리, 커밋 직전 가드의 다시 쓰기) 그 판에서 받아들인
-지적이 그대로 반영돼 있는지 다시 대조하고 `facts-done` 을 **다시 찍는다**(빠졌으면 다시 고치거나 §5). 다시 찍지 않은 판은
+지적이 그대로 반영돼 있는지 `check-fixes` 로 다시 대조하고 `facts-done` 을 **다시 찍는다**(빠졌으면 다시 고치거나 §5). 다시 찍지 않은 판은
 `record` 가 받지 않는다.
 codex 지적을 그대로
 받아쓰지 않는다 — 이 확인이 유일한 판정이다. **codex 답의 문장을 공개 파일(발행본·커밋 메시지·기록)에 옮겨 적지 않는다** —
