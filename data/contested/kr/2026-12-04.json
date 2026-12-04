@@ -5,9 +5,9 @@
  "report_date": "2026-12-04",
  "status": "error",
  "reason": "fetch_incomplete",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-04T11:55:25+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-04T12:11:52+00:00",
  "cutoff_at": "2026-12-04T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 545,
+  "harvest": 537,
   "candidates": 1,
   "articles": [
    6
@@ -33,24 +33,24 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "discovery": "truncated",
   "hosts": {
    "kmib": "ok",
-   "edaily": "ok",
    "aju": "ok",
+   "edaily": "ok",
    "herald": "ok",
    "etoday": "ok",
    "mk": "ok"
   },
   "notes": [
-   "discover:545"
+   "discover:537"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 19863,
-   "out": 4400
+   "in": 19847,
+   "out": 4585
   }
  },
  "event": {
@@ -58,5 +58,5 @@
   "query": "OECD 내년 성장률",
   "trigger": []
  },
- "content_hash": "6a16f7d0ab6e51d2"
+ "content_hash": "9e24ba79ddc36356"
 }
