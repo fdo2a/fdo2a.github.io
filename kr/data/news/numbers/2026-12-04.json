@@ -4,7 +4,7 @@
  "items": [
   {
    "guid": "011-0004689636",
-   "summary_sha": "74bb117f9a2a90380359f77d35fcbf198354518f8dea5e4471a1f973c7d1faab",
+   "summary_sha": "25f1a161309b6086af2b0c3d0ac5db4401854fb3dea89cd5f944503fbd10f798",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -46,7 +46,7 @@
   },
   {
    "guid": "001-0016481819",
-   "summary_sha": "8be618763950896f3cd61bd6abe34a887395ec4b5521c4012ed773703185b064",
+   "summary_sha": "b54fada221074d68333347edffa54c31c708766363482f1da729981f0f319bfd",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -88,7 +88,7 @@
   },
   {
    "guid": "422-0000933160",
-   "summary_sha": "8d656c136e447bb3a6963233bf9819fefa3b7a644f3a328a41b3b247a0b557c1",
+   "summary_sha": "0371f2cbd4d96ef69350a27aecd09d013ab37f7708a567e6566038e3d4fdafb0",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -115,7 +115,7 @@
   },
   {
    "guid": "666-0000135204",
-   "summary_sha": "1367bdfe292398b1790963e8706a910cf9cd441291ada80798fcb5dd269e70d3",
+   "summary_sha": "fcc02ebca52c00eff182307fac1a2f76a6c61b58a1c8aba5acf462fae94c27bc",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -196,13 +196,15 @@
    ],
    "n": 15,
    "summary_check": {
-    "status": "ok",
-    "missing": []
+    "status": "mismatch",
+    "missing": [
+     "0건"
+    ]
    }
   },
   {
    "guid": "119-0003162898",
-   "summary_sha": "72b7e9f43e10866ade6739839c665604610aac8d6b93fef84cacff5cd5c0f28b",
+   "summary_sha": "c1e33fb922179401c7765591eafa093b4bc31de45026d86ed5e47cc9ebf7464b",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -254,7 +256,7 @@
   },
   {
    "guid": "009-0005773392",
-   "summary_sha": "c9f87b78de662969ff4b3d6a548847e79d010750bfc35d6f3a0cdd9b730f5553",
+   "summary_sha": "3c3ac07cfa3b8d834dc5d6438804f26bce438d1c812d98bf8ff812dfc942ef76",
    "title_numbers": [
     [
      3.0,
@@ -457,7 +459,7 @@
   },
   {
    "guid": "215-0001274958",
-   "summary_sha": "fb7c63dcb33412a869e198451bc86006279e844281ed955c2dfc49c4bbed150a",
+   "summary_sha": "ececb126c46346dc70f1dcd617db5202e55c941d4b1ff29eb5d9d005d942976d",
    "title_numbers": [
     [
      5.0,
@@ -580,7 +582,7 @@
   },
   {
    "guid": "018-0006420534",
-   "summary_sha": "ec3f282a6135ceaf5b244e701ac9b98c13a49d32c39862d77721e92f3f1bfc32",
+   "summary_sha": "dce024e4c3e75ad114f0b481fb36c55247325b87b5ef6b0a58005f9e95327485",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -857,7 +859,7 @@
   },
   {
    "guid": "009-0005773245",
-   "summary_sha": "d8a92d1b2f8f410d8f4df159d7c0f20ad4a5a2d406133ab42b877a7c0885b65d",
+   "summary_sha": "a4c2beab9b79cf31f56baa94a9c3fd0841d64762eebac637aaf65d42fe222dff",
    "title_numbers": [
     [
      50000.0,
@@ -960,7 +962,7 @@
   },
   {
    "guid": "366-0001209342",
-   "summary_sha": "004159a533f6cef33178dd7b3b8754f9a26553b109ad645f11246fc5230fc1c1",
+   "summary_sha": "5d27c428b430921380b4910bdf172c8daf05d9a0cef1feafd62b1defc405e236",
    "title_numbers": [
     [
      800.0,
@@ -1078,7 +1080,7 @@
   },
   {
    "guid": "215-0001275055",
-   "summary_sha": "228ed192683d3a7f40d3bfdf636a1fea3307a799b7581f895d1ce4e0daf01bfd",
+   "summary_sha": "2bcdabb190960f4d882a29ca25b1898c9816ddb94f6f008449babb4290912371",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -1215,7 +1217,7 @@
   },
   {
    "guid": "138-0002251015",
-   "summary_sha": "c97baabebedd75b82f6c53dc52a26aaed2854346313e42b9b94197f1d6994b48",
+   "summary_sha": "573ae7312de7b3b8848c1ee7ea8eed3053200d349f5747af85701139ea25c18c",
    "title_numbers": [
     [
      2028.0,
@@ -1373,7 +1375,7 @@
   },
   {
    "guid": "009-0005773280",
-   "summary_sha": "9a9e7e3de379a41190ffdf37c26b4a5d11939d2e1f663f416d7c77e46d1efce7",
+   "summary_sha": "4c9a5e4b6326700475c33e1125f66cebaa032ab2be7db64d03cfd2f13adfd6b8",
    "title_numbers": [
     [
      210000.0,
@@ -1606,7 +1608,7 @@
   },
   {
    "guid": "215-0001274974",
-   "summary_sha": "663528a241212b85cfd71ee0807eb89cd4c6f599e0f64697d09d0a6c9271313a",
+   "summary_sha": "c494763637d81aab67294d9a921f55f061542196135b19a60bb6042f7a41874f",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -1828,7 +1830,7 @@
   },
   {
    "guid": "009-0005773541",
-   "summary_sha": "6bd0891c3b028147bf799ead8bae4fb6a1276e3d20222e047d2f3ae3574b5f90",
+   "summary_sha": "cedada49ec1d5d2b42d1392b07db6485e9f0ff700624376db68b9ad056a91ba4",
    "title_numbers": [
     [
      4.0,
@@ -1916,7 +1918,7 @@
   },
   {
    "guid": "015-0005362189",
-   "summary_sha": "574017e38f0eecd41e40dbf4586e3d245701a9c7ddaf0201baab5b7d96e79880",
+   "summary_sha": "d9cf4c6d324ef4100a0be9df278c17ef10ddbd71ae4569ccc37046447c0522c5",
    "title_numbers": [
     [
      3.0,
@@ -2004,7 +2006,7 @@
   },
   {
    "guid": "009-0005773635",
-   "summary_sha": "f1f16eaabe5a070a48dcd5c9cf05b2981697ff7db720b14711de1f6322bd3f8f",
+   "summary_sha": "ea285680823eb0425ad97e18cd900df5f31110c62675f4f58145ef3a717a02f0",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -2065,28 +2067,12 @@
    }
   },
   {
-   "guid": "422-0000933153",
-   "summary_sha": "da400cba7e6540dce2e879d8abcbac0eec3667157d921aab269f9d2531018879",
-   "title_numbers": [
-    [
-     3.0,
-     "num",
-     null
-    ]
-   ],
+   "guid": "001-0016481665",
+   "summary_sha": "1bfc4ae4c0273a8f1428c8551ed95c8bf03de4fba085b9eb53d834c107d0a997",
+   "title_numbers": [],
    "body_numbers": [
     [
-     1.0,
-     "num",
-     null
-    ],
-    [
      2.0,
-     "num",
-     null
-    ],
-    [
-     3.0,
      "num",
      null
     ],
@@ -2096,12 +2082,27 @@
      null
     ],
     [
-     7.0,
+     5.0,
+     "num",
+     null
+    ],
+    [
+     6.0,
+     "num",
+     null
+    ],
+    [
+     12.0,
+     "num",
+     null
+    ],
+    [
+     18.0,
      "num",
      null
     ]
    ],
-   "n": 5,
+   "n": 6,
    "summary_check": {
     "status": "ok",
     "missing": []

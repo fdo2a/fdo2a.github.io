@@ -11,13 +11,13 @@
   },
   "us_futures_during_kr": {
     "ES": {
-      "pct": -0.84,
+      "pct": -0.87,
       "bars": 14,
       "first_t": "09:00",
       "last_t": "15:30"
     },
     "NQ": {
-      "pct": -1.95,
+      "pct": -2.03,
       "bars": 14,
       "first_t": "09:00",
       "last_t": "15:30"
@@ -52,7 +52,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-04",
-    "collected_at": "2026-12-05T01:45:14+09:00",
+    "collected_at": "2026-12-05T02:19:59+09:00",
     "source": "yfinance + data/market_data.json",
     "response": "ok",
     "required_ok": true,
