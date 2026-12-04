@@ -13,7 +13,7 @@ model: sonnet
 
 | 파일 | 쓰임 |
 |---|---|
-| `japan/data/daily/candidate/<S>.json` | 스냅샷 전부(`schema: 2`). `indices.nikkei`(일경 공식 종가·직전 세션 대비), `facts`(TOPIX·TOPIX-17 업종지수·금리 스프레드 — **읽기만 한다. 숫자를 옮기지도 `data-ref` 로 가리키지도 않는다**, 아래 「코드가 쓰는 문장」), `movers.groups`(움직인 종목 묶음), `jgb`(2·5·10·30년, 여섯 만기 판(`jgb_tenors`)은 20·40년도 — 만기별 `source` — `naver` 면 **당일 도쿄 마감**, `mof` 면 **직전 세션 값**(네이버 폴백). 어느 쪽이든 `period` 가 기준일), `call_rate`(BOJ 최신 관측일 `period`), `fx`(16:30 JST 컷, 직전 세션 같은 컷 대비), `macro`(그날 공표 — `released`/`pending`/`event`), `calendar.upcoming` |
+| `japan/data/daily/candidate/<S>.json` | 스냅샷 전부(`schema: 2`). `indices.nikkei`(일경 공식 종가·직전 세션 대비), `facts`(TOPIX·TOPIX-17 업종지수·금리 스프레드 — **읽기만 한다. 숫자를 옮기지도 `data-ref` 로 가리키지도 않는다**, 아래 「코드가 쓰는 문장」), `movers.groups`(움직인 종목 묶음), `jgb`(2·5·10·30년, 여섯 만기 판(`jgb_tenors`)은 20·40년도 — 만기별 `source` — `naver` 면 **당일 도쿄 마감**, `mof` 면 **직전 세션 값**(네이버 폴백). 어느 쪽이든 `period` 가 기준일), `call_rate`(BOJ 최신 관측일 `period`), `fx`(16:30 JST 컷, 직전 세션 같은 컷 대비), `macro`(그날 공표 — `released`/`pending`/`fetch_failed`/`event`), `macro_board`(매일 싣는 매크로 지표 표 10줄 — **읽기만 한다**, 아래 「매크로 지표 표」), `calendar.upcoming` |
 | `japan/data/news/daily/<S>.json` | 16:30 JST 컷까지의 경제 뉴스 요약(갈래 macro·policy·industry·market). 뉴스 절의 **유일한 후보**다. 움직인 종목의 원인 문장 출처 — 기여도 날이 아니면 유일한 출처, 기여도 날이면 아래 종목 근거와 함께 |
 | `japan/data/news/daily/stocks/<S>.json` (기여도 날, `diag` 가 「종목 근거 N건」 과 경로를 줬을 때만) | 기여 묶음 종목의 「왜」 근거 — 항목마다 `code`(종목)·`summary_ko`(이유만, 숫자 없음). **그 종목이 든 묶음 문단에서만** 인용한다 |
 | 오케스트레이터가 준 `diag` 출력 | **절 순서**(이벤트일이면 매크로가 둘째), 기준일, 실패한 비-코어 원천 |
@@ -35,7 +35,7 @@ model: sonnet
 | `equity` | 주식 | `<!--G:topix-->` `<!--G:sectors-->` (진단에 「평소와의 차이(B)」 줄이 있는 날만 `<!--G:usual-->`, 「닛케이 기여도 — 합계 …」 줄이 있는 날만 `<!--G:contrib-->` 와 `<!--T:contrib-->` — 「닛케이 기여도 없음」 날에는 두지 않는다) `<!--T:indices-->` `<!--T:sectors-->` (진단에 「업종 기간 막대 —」 줄이 있는 날만 `<!--T:sectors-->` 바로 뒤에 `<!--T:perf-->`) | 생성 문장 바로 뒤에 그 뜻을 이름 없이 해석한다. 막대는 기간별 강약의 흐름만 말로 풀고(예: 한 달 사이 약했던 업종이 이번 주에 되돌렸다), 업종 이름과 그 업종의 막대 값·등락률을 한 문장에 쓰지 않는다. 시장 전체 → 업종 → 종목 순서로. 움직인 종목은 묶음마다 `<p data-mover="gN">` 한 문단 |
 | `bonds` | 채권 | `<!--G:curve-->` `<!--T:jgb-->` (+ 진단에 「금리 곡선」 줄이 있으면 `<!--T:jgb-->` 뒤 `<!--T:jgbcurve-->`) | JGB 가 `mof`(직전 세션)면 날짜와 함께, `naver`(당일)면 날짜 없이 써도 된다. 2년(정책 기대)과 초장기 20·30·40년(재정·수급) 중 무엇이 움직였나 — 구간 간 차이는 생성 문장이, 곡선 모양은 그림이 말한다(곡선의 금리·bp 를 옮겨 쓰지 않는다). 비운 만기(진단 `!` 줄)는 쓰지 않는다 |
 | `yen` | 엔화 | `<!--T:fx-->` | 16:30 JST 기준. 엔 방향과 수출주·은행주의 연결 |
-| `macro` | 매크로 | `<!--T:macro-->` | 그날 공표된 지표·BOJ 이벤트. 없으면 한 문단으로 접는다 |
+| `macro` | 매크로 | `<!--T:macro-->` | 그날 공표된 지표·BOJ 이벤트. 없으면 한 문단으로 접는다. 표 판에서는 표가 매일 10개 지표의 최근 값·직전·추세를 보여 준다 — 본문은 오늘 나온 것과 그 뜻만 |
 | `news` | 일본 경제 뉴스 | 자리표시 | 아래 |
 | `next` | 향후 확인 일정 | `<!--T:next-->` | 일정 하나 이상을 「이렇게 나오면 무엇이 달라진다」로 |
 
@@ -52,8 +52,9 @@ model: sonnet
 ### 핵심 값은 `data-ref` 로 묶는다
 
 닛케이 종가·등락, JGB 금리·변화, 콜금리, 환율 수준을 산문에 쓸 때는 스냅샷 필드 경로로 묶는다:
-`<span data-ref="indices.nikkei.value">62,189.65</span>`, `<span data-ref="indices.nikkei.chg_pct">-0.8%</span>`, `<span data-ref="jgb.10Y.value">2.837%</span>`, `<span data-ref="jgb.10Y.chg_bp">7.7bp</span>`, `<span data-ref="call_rate.value">1.227%</span>`, `<span data-ref="fx.usdjpy.value">157.07</span>`, `<span data-ref="fx.krw_per_100jpy.value">839.6</span>`, 매크로는 `macro.<순번>.value`·`macro.<순번>.yoy`.
+`<span data-ref="indices.nikkei.value">62,189.65</span>`, `<span data-ref="indices.nikkei.chg_pct">-0.8%</span>`, `<span data-ref="jgb.10Y.value">2.837%</span>`, `<span data-ref="jgb.10Y.chg_bp">7.7bp</span>`, `<span data-ref="call_rate.value">1.227%</span>`, `<span data-ref="fx.usdjpy.value">157.07</span>`, `<span data-ref="fx.krw_per_100jpy.value">839.6</span>`, 매크로는 `macro.<순번>.value`·`macro.<순번>.yoy`(표 판은 아래 「매크로 지표 표」).
 - 묶은 값은 스냅샷과 같은 숫자(반올림만 허용), 단위는 필드에 맞게(JGB·콜 `%`, 변화 `bp`, 등락 `%`, 달러/엔 `엔`, 100엔당 원 `원`, 지수형 매크로는 단위 없음) — span 바로 뒤에 붙인 단위도 검사한다. 방향은 말로 쓴다(「7.7bp 내렸다」). `+`·`-` 를 쓰면 스냅샷 부호와 같아야 한다.
+- **매크로 지표 표(진단에 「매크로 지표 표 —」 줄이 있는 날, 2026-12-04)**: 매크로 절에서는 오늘 발표된 항목(`released`)의 값과 그 직전 값만 숫자로 쓴다 — `macro.<i>.value`·`macro.<i>.prev_value` 로 묶는다(「9월 <span data-ref="macro.3.prev_value">2.1</span>%에서 10월 <span data-ref="macro.3.value">2.2</span>%로」). `.yoy` 는 없다. 값의 뜻은 표와 같다(물가·돈은 전년 대비, 실업률, 광공업생산은 전월 대비, 단칸 DI 는 단위 없이). 표의 다른 줄(오늘 발표가 아닌 지표)·추세 평균·「오늘 발표분 미반영」 줄의 옛 값은 숫자로 옮기지 않는다 — 표가 말한다. `macro_board` 를 `data-ref` 로 가리키지 않는다. 단칸 값을 쓰는 문단에는 「12월 조사」 처럼 조사 달을 쓴다.
 - 매크로 값은 `status` 가 `released` 인 항목만 묶어 쓴다. `pending` 은 「발표 예정·시계열 미반영」, `fetch_failed` 는 「시계열 조회 실패」 라고만 쓴다(발표됐는지 모른다).
 - 기준일이 세션과 다른 값(JGB·콜·매크로 기간)은 **같은 문단에 그 날짜**를 쓴다 — 「10월 23일 기준 JGB 10년은 …」. 게이트는 **문장 단위**로 본다 — 콜이 든 문장에는 「오늘」 을 쓰지 않고, JGB 가 `mof`(폴백)인 날에는 JGB·국채가 든 **문단**에 「오늘」 을 쓰지 않는다(「JGB와 오늘 증시」 도 막히니 문단을 나눈다). `naver` 면 제한 없다. 일본 주간(재무성 커브)과 같은 날 수치가 수 bp 다를 수 있다 — 두 수치를 비교하는 문장은 쓰지 않는다.
 - 묶지 않은 채 핵심 값을 쓰면 게이트가 막는다. 그 밖의 숫자도 스냅샷에 있는 값만(`facts` 는 빼고).

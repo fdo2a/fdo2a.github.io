@@ -80,7 +80,11 @@ def test_series_table_covers_calendar_series():
     here = os.path.dirname(os.path.abspath(__file__))
     cal = C.load(os.path.join(here, '..', '..', '..', 'japan', 'data', 'calendar_daily.json'))
     for e in cal['events']:
-        assert e['series'] is None or e['series'] in M.SERIES
+        # 표 판(2026-12-04)부터 BOJ 밖 계열(CPI·실업률·광공업·단칸)도 표 줄로 펼친다 — daily_board.EXPAND
+        from japan import daily_board as MB
+        assert e['series'] is None or e['series'] in M.SERIES or e['series'] in MB.EXPAND
+        if e['series']:
+            assert e['series'] == e['cov']
         if e['series']:
             assert re.fullmatch(r'\d{4}-\d{2}|\d{4}Q\d', e.get('period') or '')
     assert R  # 같은 패키지 — boj_values 의 모양을 쓴다

@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from common import weekly_sources as WS  # noqa: E402
 from japan import daily_b as BD  # noqa: E402
+from japan import daily_board as MB  # noqa: E402
 from japan import daily_calendar as CAL  # noqa: E402
 from japan import daily_contrib as CB  # noqa: E402
 from japan import daily_facts as JF  # noqa: E402
@@ -52,6 +53,9 @@ REFILL_MAX = 10          # spark 가 일봉을 빠뜨린 종목만 chart 로 다
 JPX_LISTING = 'https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsx'
 SECTOR17_PATH = os.path.join('japan', 'data', 'daily', 'jpx_sector17.json')
 BOJ_API = 'https://www.stat-search.boj.or.jp/api/v1'
+ESTAT_FILE = 'https://www.e-stat.go.jp/stat-search/file-download'
+ESTAT_REQUEST_SEC = 30
+ESTAT_GAP_SEC = 1.0
 NAVER_PRICES = 'https://m.stock.naver.com/front-api/marketIndex/prices'
 JST = timezone(timedelta(hours=9))
 BOJ_SERIES_CACHE = os.path.join(DAILY_DIR, 'boj_series.json')
@@ -229,11 +233,9 @@ def _rates(fetch, session, prev, status, holidays=(), now=None, raw=None):
     return jgb, call, not RT.naver_ready(session, fetched)
 
 
-def _macro(fetch, events_today, prev_snap, status):
-    # 조회에 실패한 시계열의 발표 행은 pending(「시계열 미반영」)이 아니라 fetch_failed 다 — 발표됐는지 모른다.
-    # 코드 목록이 실패해도 일정 행은 남긴다(비우면 렌더러가 「오늘 일정에 발표 없음」으로 읽는다).
+def _boj_macro(fetch, status):
+    """BOJ 4계열(기업물가·서비스가격·M2·본원통화) — 실패한 계열은 `failed` 에, 사유는 status 에."""
     values, failed = {}, set()
-    prev_periods = dict((prev_snap or {}).get('macro_periods') or {})
     try:
         codes = fetch.boj_codes()
     except Exception as e:
@@ -250,14 +252,62 @@ def _macro(fetch, events_today, prev_snap, status):
     if codes is not None:
         failed |= set(MAC.SERIES) - set(codes)
         status.setdefault('macro', 'ok')
-    items = MAC.macro_items(events_today, values, events_today[0]['date'] if events_today else None,
-                            prev_periods) if events_today else []
-    for it in items:
-        if it['status'] == 'pending' and it.get('series') in failed:
-            it['status'] = 'fetch_failed'
-    periods = dict(prev_periods)
+    return values, failed
+
+
+_BOJ_ROWS = (('cgpi', 'cgpi'), ('sppi', 'sppi'), ('money_stock', 'm2'), ('monetary_base', 'base'))
+
+
+def _board(fetch, cal, session, values, status):
+    """매크로 지표 표 10줄(2026-12-04) — 원천 하나가 실패하면 그 원천의 줄만 failed, 사유는
+    `fetch_status.macro_board[줄 id]`. 발행을 막지 않는다."""
+    src, err = {}, {}
+    for key, rid in _BOJ_ROWS:
+        if key in values:
+            src[rid] = MB.yoy(values[key]['points'])
+        else:
+            err[rid] = status.get(f'macro_{key}') or (status.get('macro') if status.get('macro') != 'ok' else None) \
+                or '일본은행 시계열을 받지 못했다'
+    try:
+        got = RT.boj_values(fetch.boj(*MB.TANKAN))
+        src['tankan'] = got[0]['points'] if got else []
+    except Exception as e:
+        err['tankan'] = _why(e)
+    for cov, (sid, kind, name) in MB.ESTAT.items():
+        ids = MB.EXPAND[cov]
+        try:
+            fname, raw = fetch.estat(sid, kind)
+            if fname != name:
+                raise ValueError(f'받은 파일 이름 {fname!r} 이 기대({name})와 다르다')
+            if cov in ('cpi_national', 'cpi_tokyo'):
+                got = MB.cpi_yoy_csv(raw)
+                part = {'cpi_core': got['core'], 'cpi_corecore': got['corecore'], 'tokyo_core': got['core']}
+                for rid in ids:
+                    src[rid] = part[rid]
+            elif cov == 'labour_force':
+                src['unemp'] = MB.unemp_xlsx(raw)
+            else:
+                src['iip'] = MB.iip_xlsx(raw)
+        except Exception as e:
+            for rid in ids:
+                err[rid] = _why(e)
+    board = MB.build_board(src, err, cal, session)
+    bad = {r['id']: r['why'] for r in board if r['status'] == 'failed'}
+    if bad:
+        status['macro_board'] = bad
+    return board
+
+
+def _macro(fetch, cal, events_today, session, prev_snap, status):
+    # 조회에 실패한 원천의 발표 행은 pending(「시계열 미반영」)이 아니라 fetch_failed 다 — 발표됐는지 모른다.
+    # 코드 목록이 실패해도 일정 행은 남긴다(비우면 렌더러가 「오늘 일정에 발표 없음」으로 읽는다).
+    # 표 판(2026-12-04)부터 작성자가 묶는 `macro` 항목은 표 줄에서 펼친다(`daily_board.board_items`).
+    values, _ = _boj_macro(fetch, status)
+    board = _board(fetch, cal, session, values, status)
+    items = MB.board_items(events_today, board, session)
+    periods = dict((prev_snap or {}).get('macro_periods') or {})
     periods.update(MAC.latest_periods(values))
-    return items, periods
+    return items, periods, board
 
 
 class _Budget:
@@ -451,7 +501,7 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
     for seg, c in curve.items():
         status[f'curve_{seg}'] = 'ok' if c['status'] != 'invalid' else c['why']
     today = CAL.today_events(cal, session)
-    macro, periods = _macro(fetch, today, prev_snap, status)
+    macro, periods, board = _macro(fetch, cal, today, session, prev_snap, status)
     snap = {
         'schema': JF.SCHEMA,
         'session': session, 'prev_session': prev, 'cut': CUT,
@@ -464,7 +514,7 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
         'contrib': contrib,
         'jgb': jgb, 'jgb_tenors': list(RT.TENORS), 'jgb_recollect': recollect,
         'call_rate': call, 'fx': _fx(fetch, session, prev, status),
-        'macro': macro, 'macro_periods': periods,
+        'macro': macro, 'macro_periods': periods, 'macro_board': board,
         'calendar': {'version': CAL.version(cal), 'today': today,
                      'event_day': CAL.event_day(cal, session), 'upcoming': CAL.upcoming(cal, session),
                      'coverage': CAL.coverage(cal, session)},
@@ -615,8 +665,30 @@ class Live:
         return json.loads(WS.http_get(f'{BOJ_API}/{path}', self.ctx))
 
     def boj(self, db, code):
-        start = (datetime.now(timezone.utc) - timedelta(days=430)).strftime('%Y%m')
+        # 25개월 — 표의 전년비 여섯 달(최근 3 + 그 앞 3)과 그 1년 전 값까지(2026-12-04, 전 430일)
+        now = datetime.now(timezone.utc)
+        y, m = divmod(now.year * 12 + now.month - 1 - 25, 12)
+        # 분기 DB(단칸 `CO`)는 시작일도 분기 꼴 YYYY0Q 다 — 월(202411)을 주면 400(12/04 실측)
+        start = f'{y}{m // 3 + 1:02d}' if db == 'CO' else f'{y}{m + 1:02d}'
         return self._boj_get(f'getDataCode?format=json&lang=en&db={db}&code={code}&startDate={start}')
+
+    def estat(self, stat_inf_id, file_kind):
+        """e-Stat 키 없는 파일 받기 → (content-disposition 파일 이름, 바이트). 요청 사이 1초(2026-12-04)."""
+        import time
+        import urllib.request
+        from email.message import Message
+        wait = getattr(self, '_estat_at', 0) + ESTAT_GAP_SEC - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        req = urllib.request.Request(f'{ESTAT_FILE}?statInfId={stat_inf_id}&fileKind={file_kind}',
+                                     headers={'User-Agent': WS.UA})
+        try:
+            with urllib.request.urlopen(req, context=self.ctx, timeout=ESTAT_REQUEST_SEC) as r:
+                msg = Message()
+                msg['content-disposition'] = r.headers.get('content-disposition') or ''
+                return msg.get_filename(), r.read()
+        finally:
+            self._estat_at = time.monotonic()
 
     def boj_codes(self):
         """시리즈 코드는 이름으로 찾되 7일 동안 캐시한다 — 메타데이터는 DB 하나에 수만 행이다."""

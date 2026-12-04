@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT))
 from japan import daily_b as B  # noqa: E402
+from japan import daily_board as MB  # noqa: E402
 from japan import daily_contrib as CB  # noqa: E402
 from japan import daily_perf as PF  # noqa: E402
 from japan import daily_rates as RT  # noqa: E402
@@ -225,6 +226,15 @@ def cmd_diag(args):
                   '곡선의 금리·bp 를 본문에 옮겨 쓰지 않는다(표와 그림이 말한다)')
             for t, why in extra.items():
                 print(f'  ! {t} 비움 — {why}')
+        if MB.has_board(d):
+            board = d['macro_board']
+            rel = [f'macro.{i} {m["name_ko"]}' for i, m in enumerate(d.get('macro') or []) if m['status'] == 'released']
+            print(f'매크로 지표 표 — {len(board)}줄(매일 싣는다). 오늘 발표로 숫자를 쓸 수 있는 항목: '
+                  + ('·'.join(rel) if rel else '없음') + ' — value·prev_value 만 묶고, 표의 다른 줄 값은 옮겨 쓰지 않는다')
+            for r in board:
+                if r['status'] != 'ok':
+                    print(f'  ! {r["name_ko"]}: {"확인 못 함" if r["status"] == "failed" else "오늘 발표분 미반영"}'
+                          f' — {r["why"]}')
         miss = ((d.get('calendar') or {}).get('coverage') or {}).get('today_missing') or []
         if miss:
             print(f'일정표 미확인 계열: {"·".join(miss)} — 「오늘 발표가 없다」를 쓰지 않는다(캡션이 말한다)')

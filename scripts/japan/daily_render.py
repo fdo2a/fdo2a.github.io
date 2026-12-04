@@ -9,6 +9,7 @@ import re
 from datetime import date
 
 from japan import daily_b as B
+from japan import daily_board as MB
 from japan import daily_calendar as CAL
 from japan import daily_contrib as CB
 from japan import daily_facts as FX
@@ -508,11 +509,54 @@ def _join(*parts):
     return ' '.join(p for p in parts if p)
 
 
+def board_period(p):
+    """표 판 기간 — 월간 '2026-10' → '10월', 분기(단칸) '2026Q4' → '12월 조사'."""
+    m = re.fullmatch(r'(\d{4})Q([1-4])', p or '')
+    return f'{int(m.group(2)) * 3}월 조사' if m else day_ko(p)
+
+
+def _bv(v, unit):
+    if v is None:
+        return '—'
+    return f'{v:.1f}%' if unit == '%' else f'{v:d}'
+
+
+def _t_board(d, miss):
+    """매크로 지표 표(2026-12-04) — 발표가 없는 날에도 10줄. 묶음(물가·고용…)은 머리 줄, 오늘 발표 줄은 발표일 칸에 「오늘」."""
+    head = ['지표', '기간', '값', '직전', '3개월 평균(앞→최근)', '발표일']
+    body, last = [], None
+    for r in d['macro_board']:
+        if r['group'] != last:
+            body.append(f'<tr class="grp"><td colspan="{len(head)}"><strong>{_e(r["group"])}</strong></td></tr>')
+            last = r['group']
+        if r['status'] == 'failed':
+            cells = [_e(r['name_ko']), '—', '확인 못 함', '—', '—', '—']
+        else:
+            val = _bv(r['value'], r['unit']) + (' (오늘 발표분 미반영)' if r['status'] == 'pending' else '')
+            trend = ('—' if r['avg_recent'] is None
+                     else f'{_bv(r["avg_prior"], r["unit"])} → {_bv(r["avg_recent"], r["unit"])}')
+            when = '오늘' if r['today'] else (day_ko(r['released_on']) if r['released_on'] else '—')
+            cells = [_e(r['name_ko']), _e(board_period(r['period'])), val, _bv(r['prev_value'], r['unit']), trend, when]
+        body.append('<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>')
+    today = (d.get('calendar') or {}).get('today') or []
+    other = [e['name_ko'] for e in today
+             if (e.get('kind') == 'meeting' or (e.get('kind') == 'release' and e.get('series') not in MB.EXPAND))]
+    note = _join('물가·돈은 전년 대비, 실업률은 계절조정, 광공업생산은 계절조정 지수의 전월 대비, 단칸은 업황이 '
+                 '「좋다」−「나쁘다」 응답 비율(%포인트). 시장 예상치는 싣지 않는다.',
+                 ('오늘 표 밖 일정: ' + '·'.join(_e(n) for n in other) + '.') if other else '',
+                 _missing_caption(miss))
+    th = ''.join(f'<th>{_e(h)}</th>' for h in head)
+    return (f'<div class="tbl-scroll"><table><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+            f'<p class="caption">{note}</p>')
+
+
 def _t_macro_v2(d):
     """부재는 코드 캡션만 말한다(§7): 그날 행이 0 이고 미확인 계열이 없을 때만 「없다」."""
     cal = d.get('calendar') or {}
     miss = (cal.get('coverage') or {}).get('today_missing')
     miss = list(CAL.REQUIRED_NAMES.values()) if miss is None else miss
+    if MB.has_board(d):                # 표 판(2026-12-04~) — 옛 판은 아래 그대로(바이트 같음)
+        return _t_board(d, miss)
     if d.get('macro'):
         table = _t_macro(d)            # 행이 있으면 옛 표 그대로 — 캡션 끝에 미확인 계열만 덧붙인다
         head, sep, cap = table.rpartition('<p class="caption">')
@@ -762,6 +806,10 @@ def _v2_number_sections(body):
 
 
 def _credits(d):
+    if FX.is_v2(d) and MB.has_board(d):
+        return (f'닛케이 225 종가는 일본경제신문사, TOPIX·업종지수는 일본거래소그룹(JPX), {JGB_CREDIT[jgb_source(d)]}, '
+                '콜금리·기업물가·서비스가격·통화 지표·단칸은 일본은행, 소비자물가·실업률은 총무성, '
+                '광공업생산은 경제산업성(e-Stat), 종목·환율은 거래소 체결가(yfinance) 기준이다.')
     if FX.is_v2(d):
         return (f'닛케이 225 종가는 일본경제신문사, TOPIX·업종지수는 일본거래소그룹(JPX), {JGB_CREDIT[jgb_source(d)]}, '
                 '콜금리·지표는 일본은행, 종목·환율은 거래소 체결가(yfinance) 기준이다.')

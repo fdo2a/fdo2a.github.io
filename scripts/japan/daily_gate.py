@@ -25,6 +25,7 @@ from common import movers as CM
 from common import telegram_gate as TG
 from common.numbers import strip_comments
 from japan import daily_b as B
+from japan import daily_board as MB
 from japan import daily_contrib as CBN
 from japan import daily_facts as FX
 from japan import daily_index as IX
@@ -134,6 +135,9 @@ def _allowed_units(path, snap=None):
 
 def _date_forms(period):
     out = {period, R.day_ko(period)}
+    q = re.fullmatch(r'\d{4}Q([1-4])', period or '')
+    if q:                                  # 단칸 같은 분기 — 「4분기」 또는 조사 달 「12월 조사」(2026-12-04)
+        out |= {f'{q.group(1)}분기', f'{int(q.group(1)) * 3}월 조사'}
     if re.fullmatch(r'\d{4}-\d{2}-\d{2}', period or ''):
         y, m, d = period.split('-')
         out.add(f'{int(m)}/{int(d)}')
@@ -167,6 +171,10 @@ def _check_refs(paras, snap, session, exact=False):
             path, inner = m.group(1), m.group(2)
             value = resolve(snap, path)
             text = _plain(inner)
+            if (path.startswith('macro.') and MB.has_board(snap)
+                    and path.split('.')[2:] not in (['value'], ['prev_value'])):
+                v.append(f'data-ref="{path}" — 표 판의 매크로는 값과 직전 값(value·prev_value)만 묶는다')
+                continue
             if not _finite(value):
                 v.append(f'data-ref="{path}" 는 스냅샷에 값이 없다 — 「{text}」')
                 continue
@@ -238,7 +246,7 @@ def _check_unbound(paras, snap):
 _META_KEYS = {'version', 'ran_at', 'scheduled_at', 'published', 'fetched_at', 'bar_start', 'bar_end',
               'why', 'fetch_status', 'source', 'news_file', 'code', 'basis', 'tz', 'cut', 'checked_at',
               'resolved_at', 'time_jst', 'period', 'prev_period', 'date', 'session', 'prev_session',
-              'released', 'name', 'reasons', 'universe', 'jgb_recollect'}
+              'released', 'name', 'reasons', 'universe', 'jgb_recollect', 'board_id'}
 
 
 def _data_only(obj):
@@ -325,7 +333,11 @@ def _without_v2(snap):
         if isinstance(o, list):
             return [strip(v) for v in o]
         return o
-    return strip({k: v for k, v in snap.items() if k != 'contrib'})
+    out = strip({k: v for k, v in snap.items() if k not in ('contrib', 'macro_board')})
+    if MB.has_board(snap):
+        # 표 판(2026-12-04): 표 값은 허용 숫자가 아니다 — 오늘 발표(released) 항목의 값·직전 값만 남는다
+        out['macro'] = [m for m in out.get('macro') or [] if m.get('status') == 'released']
+    return out
 
 
 def verify_generated(html, snap):
@@ -470,6 +482,8 @@ def _check_v2_prose(html, snap, news, exempt, verified, invented):
         parts = m.group(1).split('.')
         if parts[0] in ('facts', 'curve') or 'denom' in parts:
             v.append(f'data-ref="{m.group(1)}" — TOPIX·업종·스프레드·분모 숫자는 작성자가 인용하지 않는다(생성 문장이 말한다)')
+        elif parts[0] == 'macro_board':
+            v.append(f'data-ref="{m.group(1)}" — 매크로 지표 표 전용 값이다(오늘 발표 값은 macro.<i> 로 묶는다)')
     texts, pieces, outside_news = _writer_texts(html, news, exempt, verified)
     for sent in texts:
         why = _banned(sent)
@@ -677,7 +691,7 @@ def _b_path_unit(path, snap):
         return '%'
     if head in ('jgb', 'call_rate') and last == 'value':
         return '%'
-    if head == 'macro' and last == 'value':
+    if head == 'macro' and (last == 'value' or (last == 'prev_value' and MB.has_board(snap))):
         unit = ((resolve(snap, '.'.join(path.split('.')[:2])) or {}).get('unit') or '')
         return '%' if '%' in unit else ''
     return ''

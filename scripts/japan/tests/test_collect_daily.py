@@ -233,11 +233,12 @@ def test_macro_rows_survive_boj_code_failure():
              {'date': S, 'name_ko': 'BOJ 10월 회의 의견 요약', 'kind': 'release', 'series': None},
              {'date': S, 'name_ko': 'BOJ 금융정책결정회의', 'kind': 'meeting', 'series': None}]
     status = {}
-    items, periods = C._macro(Boom(), today, {'macro_periods': {'cgpi': '2026-09'}}, status)
+    items, periods, board = C._macro(Boom(), CAL, today, S, {'macro_periods': {'cgpi': '2026-09'}}, status)
     assert status['macro'] != 'ok'
-    assert [(i['name_ko'], i['status']) for i in items] == [('기업물가지수(10월)', 'fetch_failed'),
+    assert [(i['name_ko'], i['status']) for i in items] == [('기업물가', 'fetch_failed'),
                                                             ('BOJ 10월 회의 의견 요약', 'event')]
     assert periods == {'cgpi': '2026-09'}
+    assert status['macro_board']['cgpi'] == status['macro'] and len(board) == 10
 
 
 def test_macro_single_series_failure_is_fetch_failed():
@@ -251,9 +252,11 @@ def test_macro_single_series_failure_is_fetch_failed():
     today = [{'date': S, 'name_ko': '기업물가지수(10월)', 'kind': 'release', 'series': 'cgpi', 'period': '2026-10'},
              {'date': S, 'name_ko': '통화량 M2(10월)', 'kind': 'release', 'series': 'money_stock', 'period': '2026-10'}]
     status = {}
-    items, _ = C._macro(Partial(), today, None, status)
+    items, _, _ = C._macro(Partial(), CAL, today, S, None, status)
     assert [i['status'] for i in items] == ['fetch_failed', 'fetch_failed']
     assert status['macro'] == 'ok' and 'macro_cgpi' in status
+    assert status['macro_board']['cgpi'] == status['macro_cgpi']
+    assert status['macro_board']['m2'] == '일본은행 시계열을 받지 못했다'
 
 
 def test_six_tenors_collected_and_extra_failure_recorded(tmp_path):
@@ -271,3 +274,56 @@ def test_six_tenors_collected_and_extra_failure_recorded(tmp_path):
     assert '40Y' not in snap2['jgb'] and 'HTTP Error 500' in snap2['fetch_status']['jgb_naver_extra']['40Y']
     assert {t: snap2['jgb'][t] for t in C.RT.CORE} == {t: snap['jgb'][t] for t in C.RT.CORE}
     assert snap2['fetch_status']['jgb'] == 'ok' and snap2['fetch_status']['jgb_naver'] == 'ok'
+
+
+def _board_fake():
+    """매크로 표(2026-12-04) — e-Stat 네 파일과 BOJ 다섯 계열을 합성 자료로."""
+    from common import xlsx_lite as X
+    head = '類・品目,総合,生鮮食品を除く総合,生鮮食品及びエネルギーを除く総合'
+    cpi = (head + '\n202609,2.9,2.1,2.4\n202610,3.0,2.2,2.2\n').encode('cp932')
+    lf = X.build({'季節調整値': [['年月', '', '', '', 'x'] + [''] * 14 + ['完全失業率（％）'],
+                                 ['2026', '2月', '', '', '1'] + [''] * 14 + [2.6],
+                                 ['', '9月', '', '', '1'] + [''] * 14 + [2.4],
+                                 ['', '10月', '', '', '1'] + [''] * 14 + [2.4]]})
+    iip = X.build({'生産': [['品目番号', '品目名称', 'w', '202609', 'p 202610'],
+                            ['1000000000', '鉱工業', '1', 103.9, 102.2]]})
+    files = {'000040482953': ('zmy2025s.csv', cpi), '000040482975': ('tmy2025s.csv', cpi),
+             '000031831358': ('lt01-a10.xlsx', lf), '000040172363': ('wrong.xlsx', iip)}
+
+    class F(Fake):
+        def estat(self, sid, kind):
+            self.calls.append(('estat', sid))
+            return files[sid]
+
+        def boj(self, db, code):
+            if db == 'CO':
+                return {'RESULTSET': [{'SERIES_CODE': code, 'FREQUENCY': 'QUARTERLY', 'UNIT': '% points',
+                                       'VALUES': {'SURVEY_DATES': [202602, 202603], 'VALUES': [22, 24]}}]}
+            if code == 'STRDCLUCON':
+                return super().boj(db, code)
+            return {'RESULTSET': [{'SERIES_CODE': code, 'FREQUENCY': 'MONTHLY', 'UNIT': 'CY2020 average=100',
+                                   'VALUES': {'SURVEY_DATES': [202509, 202609], 'VALUES': [100.0, 102.04]}}]}
+    return F()
+
+
+def test_board_rows_in_snapshot_and_file_name_mismatch_fails_only_that_row(tmp_path):
+    snap = C.collect(S, P, _board_fake(), LATE, root=str(tmp_path), calendar=CAL)
+    rows = {r['id']: r for r in snap['macro_board']}
+    assert [r['id'] for r in snap['macro_board']][:3] == ['cpi_core', 'cpi_corecore', 'tokyo_core']
+    assert (rows['cpi_core']['value'], rows['cpi_corecore']['prev_value']) == (2.2, 2.4)
+    assert rows['unemp']['period'] == '2026-10' and rows['unemp']['value'] == 2.4
+    assert (rows['tankan']['period'], rows['tankan']['value'], rows['tankan']['unit']) == ('2026Q3', 24, '')
+    assert rows['cgpi']['value'] == 2.0
+    assert rows['iip']['status'] == 'failed' and 'wrong.xlsx' in rows['iip']['why']
+    assert snap['fetch_status']['macro_board'] == {'iip': rows['iip']['why']}
+
+
+def test_live_boj_start_is_quarterly_for_tankan_db():
+    """단칸(`CO`)은 분기 DB — 시작일이 월 꼴이면 BOJ 가 400 을 준다(2026-12-04 실측)."""
+    import re as _re
+    live = C.Live.__new__(C.Live)
+    seen = []
+    live._boj_get = seen.append
+    live.boj('CO', 'TK99F1000601GCQ01000')
+    live.boj('PR01', 'X')
+    assert _re.search(r'startDate=\d{4}0[1-4]$', seen[0]) and _re.search(r'startDate=\d{4}(0[1-9]|1[0-2])$', seen[1])
