@@ -1,0 +1,62 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-04",
+ "status": "error",
+ "reason": "fetch_incomplete",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-04T11:06:13+00:00",
+ "cutoff_at": "2026-12-04T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "fe21722ee978a03b8bd6e48e5656b9b01d37586e",
+  "sha256": "9abff5cafb39e83bec807419bfeb09154cadfb98fe0fe8d025e54fb564c56e5b",
+  "extra": {
+   "kr_econ.json": "e534ba84a444f8a1a2f316cb58fbb2aad9041320fedffab6854baf4ef9262afe",
+   "kr_flows.json": "e3e8580f5e880681b97fccd381a6004475f7272e9a6cdc04fce5213323e7e666",
+   "kr_session.json": "a38738e582ccca07d6fa0b64c58685284884fb12f3e294d0884d87b8ee9aa9d2"
+  }
+ },
+ "counts": {
+  "harvest": 559,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "kmib": "ok",
+   "aju": "ok",
+   "edaily": "ok",
+   "herald": "ok",
+   "etoday": "ok",
+   "mk": "ok"
+  },
+  "notes": [
+   "discover:559"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 19927,
+   "out": 4880
+  }
+ },
+ "event": {
+  "topic_ko": "OECD 12월 경제전망: 한국 성장률 상향과 물가·금리 경로",
+  "query": "OECD 내년 성장률",
+  "trigger": []
+ },
+ "content_hash": "05119948513efadd"
+}
