@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-03",
  "status": "none",
- "reason": "topic_too_long",
- "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-03T23:16:09+00:00",
- "cutoff_at": "2026-12-03T23:16:09+00:00",
+ "reason": "analysis_unverified",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-04T06:56:33+00:00",
+ "cutoff_at": "2026-12-04T06:56:33+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "cdfb224a8ed5ab1c87b7ef55419276c81ecd35cab0ba4d9f3ee677ad9ca28b26"
  },
  "counts": {
-  "harvest": 210,
+  "harvest": 214,
   "candidates": 1,
   "articles": [
    6
@@ -29,25 +29,69 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 5,
   "tokens": {
-   "in": 35111,
-   "out": 11352
+   "in": 58006,
+   "out": 13486
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
-   "aljazeera.com": "short",
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "throttled"
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "8/8",
+   "pairs": "4/4",
+   "obs": "6/6"
+  },
+  "verified": {
+   "pairs": 2,
+   "claims": 4,
+   "obs": 6,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "edges[1]",
+    "edges[2]",
+    "memo[1]",
+    "memo[2]",
+    "structure",
+    "worry.moderate[0]"
+   ],
+   "outcome": "skipped_ratio",
+   "remaining": [
+    "structure:dangling",
+    "edges[0]:dangling",
+    "edges[1]:dangling",
+    "edges[2]:unverified",
+    "edges[2]:dangling",
+    "memo[1]:dangling",
+    "memo[2]:dangling",
+    "worry.moderate[0]:dangling"
+   ]
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "젠슨 황 상원 청문회: 수출통제 준수, 증언 신빙성, 트럼프 지지 여부",
+  "query": "huang jensen hearing",
   "trigger": []
  },
- "content_hash": "9eb092073204f715"
+ "problems": [
+  "structure:dangling",
+  "edges[0]:dangling",
+  "edges[1]:dangling",
+  "edges[2]:unverified",
+  "edges[2]:dangling",
+  "memo[1]:dangling",
+  "memo[2]:dangling",
+  "worry.moderate[0]:dangling"
+ ],
+ "content_hash": "3282426cdc66d060"
 }
