@@ -13,11 +13,11 @@
   },
   "ust10y": {
    "label": "미 국채 10년",
-   "value": 4.85,
-   "asof": "2026-11-25",
-   "chg_1w_bp": -7.0,
+   "value": 4.936,
+   "asof": "2026-11-27",
+   "chg_1w_bp": 0.4,
    "chg_4w_bp": -9.0,
-   "pctile_1y": 80
+   "pctile_1y": 82
   },
   "jgb2y": {
    "label": "JGB 2년",
@@ -29,14 +29,14 @@
   },
   "usjp2y": {
    "label": "미·일 2년 금리차",
-   "value": 2.849,
-   "asof": "2026-11-25",
-   "asof_us": "2026-11-25",
+   "value": 2.947,
+   "asof": "2026-11-27",
+   "asof_us": "2026-11-27",
    "asof_jp": "2026-11-27",
-   "asof_gap_days": 2,
-   "chg_1w_bp": 4.5,
+   "asof_gap_days": 0,
+   "chg_1w_bp": 13.9,
    "chg_4w_bp": 16.4,
-   "pctile_1y": 92
+   "pctile_1y": 98
   },
   "usdjpy": {
    "value": 159.564,
