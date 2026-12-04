@@ -1,0 +1,52 @@
+{
+ "section": "us",
+ "date": "2026-12-04",
+ "request_id": "us-2026-12-04-8e11496e7353",
+ "draft_sha": "a2468d4c528cbab0bccb2c2c3b938b102c2dd970",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 4,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 6,
+ "facts_rejected": 2,
+ "style_applied": 1,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-04T22:30:12Z",
+ "facts_done": true,
+ "final_sha256": "80d898b5117b719319c79830a3a63914bede9bb1f88bd554bb2ee4f7b1369c64",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "candidate"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
