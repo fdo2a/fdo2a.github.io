@@ -1,88 +1,8 @@
 {
- "report_date": "2026-12-03",
+ "report_date": "2026-12-04",
  "effective": "2026-11-06T17:30:00-05:00",
  "h41": {
-  "candidates": [
-   {
-    "release_date": "2026-12-03",
-    "week_ended": "2026-12-02",
-    "wednesday": "2026-12-02",
-    "url": "https://www.federalreserve.gov/releases/h41/20261203/",
-    "rows": {
-     "reserves": {
-      "avg": 2905422,
-      "chg_wk": -58245,
-      "chg_yr": 47138,
-      "wed": 2911233
-     },
-     "tga": {
-      "avg": 962700,
-      "chg_wk": 60662,
-      "chg_yr": 25533,
-      "wed": 944665
-     },
-     "rrp_others": {
-      "avg": 434,
-      "chg_wk": 68,
-      "chg_yr": -4748,
-      "wed": 876
-     },
-     "rrp_foreign": {
-      "avg": 333963,
-      "chg_wk": 14297,
-      "chg_yr": -2161,
-      "wed": 333263
-     },
-     "treasuries": {
-      "avg": 4593742,
-      "chg_wk": 4010,
-      "chg_yr": 403551,
-      "wed": 4596870
-     },
-     "mbs": {
-      "avg": 1869590,
-      "chg_wk": -9962,
-      "chg_yr": -184075,
-      "wed": 1869590
-     }
-    },
-    "late": false,
-    "flags": {
-     "rows": {
-      "reserves": {
-       "wed_chg": -17426,
-       "z": -0.26,
-       "big": false
-      },
-      "tga": {
-       "wed_chg": 21102,
-       "z": 0.3,
-       "big": false
-      },
-      "rrp_others": {
-       "wed_chg": 576,
-       "z": 0.17,
-       "big": false
-      },
-      "rrp_foreign": {
-       "wed_chg": 6435
-      },
-      "treasuries": {
-       "wed_chg": 3872
-      },
-      "mbs": {
-       "wed_chg": 0
-      }
-     },
-     "window": {
-      "first": "2025-11-19",
-      "last": "2026-11-25",
-      "n": 52
-     },
-     "prior_mismatch": []
-    }
-   }
-  ],
+  "candidates": [],
   "pool": [
    "2026-11-12",
    "2026-11-19",
@@ -113,14 +33,15 @@
   "h41": [
    "2026-11-12",
    "2026-11-19",
-   "2026-11-27"
+   "2026-11-27",
+   "2026-12-03"
   ],
   "qra": []
  },
  "notes": [],
- "today": true,
- "run_id": "47322728593-1",
- "generated": "2026-12-04 20:11 KST",
+ "today": false,
+ "run_id": "47432596812-1",
+ "generated": "2026-12-05 07:02 KST",
  "checked": {
   "h41": false,
   "qra": false
@@ -135,12 +56,12 @@
  "status": "complete",
  "collect": {
   "status": "ok",
-  "as_of": "2026-12-03",
-  "collected_at": "2026-12-04T20:11:15+09:00",
+  "as_of": "2026-12-04",
+  "collected_at": "2026-12-05T07:02:07+09:00",
   "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
   "response": "ok",
   "required_ok": true,
   "missing": [],
-  "empty": "has_data"
+  "empty": "confirmed_none"
  }
 }

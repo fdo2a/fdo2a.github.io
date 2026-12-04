@@ -1,10 +1,57 @@
 {
-  "report_date": "2026-12-03",
+  "report_date": "2026-12-04",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
+      "industry": "Semiconductors",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Nvidia (NVDA)",
+          "change_pct": -7.81,
+          "close": 138.81,
+          "value": 45655295861.75
+        },
+        {
+          "name": "Advanced Micro Devices (AMD)",
+          "change_pct": -8.01,
+          "close": 451.14,
+          "value": 15461109218.88
+        },
+        {
+          "name": "Broadcom (AVGO)",
+          "change_pct": -7.82,
+          "close": 317.18,
+          "value": 8545474146.79
+        },
+        {
+          "name": "Intel (INTC)",
+          "change_pct": -7.22,
+          "close": 58.51,
+          "value": 6343505870.7
+        },
+        {
+          "name": "Marvell Technology (MRVL)",
+          "change_pct": -5.91,
+          "close": 151.91,
+          "value": 4320782918.2
+        },
+        {
+          "name": "NXP Semiconductors (NXPI)",
+          "change_pct": -6.35,
+          "close": 268.6,
+          "value": 1608467086.15
+        }
+      ]
+    },
+    {
+      "id": "g2",
       "industry": "Systems Software",
       "direction": "down",
       "reasons": [
@@ -13,113 +60,77 @@
       "members": [
         {
           "name": "Microsoft (MSFT)",
-          "change_pct": -1.98,
-          "close": 467.11,
-          "value": 9335666239.67
-        }
-      ]
-    },
-    {
-      "id": "g2",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "down",
-      "reasons": [
-        "지수 기여 하위"
-      ],
-      "members": [
-        {
-          "name": "Apple Inc. (AAPL)",
-          "change_pct": -1.17,
-          "close": 346.85,
-          "value": 11407016742.28
+          "change_pct": -3.66,
+          "close": 450.0,
+          "value": 12527630550.0
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "Semiconductors",
+      "industry": "Pharmaceuticals",
       "direction": "up",
       "reasons": [
-        "지수 기여 상위",
-        "이상 등락"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Advanced Micro Devices (AMD)",
-          "change_pct": 7.14,
-          "close": 490.43,
-          "value": 13678421574.25
-        },
-        {
-          "name": "Micron Technology (MU)",
-          "change_pct": 5.78,
-          "close": 761.1,
-          "value": 25855815135.71
-        },
-        {
-          "name": "NXP Semiconductors (NXPI)",
-          "change_pct": 8.85,
-          "close": 286.82,
-          "value": 1488295537.47
+          "name": "Lilly (Eli) (LLY)",
+          "change_pct": 2.38,
+          "close": 1424.07,
+          "value": 4140369443.24
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "Systems Software",
+      "industry": "Multi-Sector Holdings",
       "direction": "up",
       "reasons": [
-        "지수 기여 상위",
-        "이상 등락"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Palo Alto Networks (PANW)",
-          "change_pct": 14.17,
-          "close": 461.91,
-          "value": 8972997678.01
-        },
-        {
-          "name": "CrowdStrike (CRWD)",
-          "change_pct": 13.53,
-          "close": 271.62,
-          "value": 6004782001.85
-        },
-        {
-          "name": "Fortinet (FTNT)",
-          "change_pct": 11.32,
-          "close": 164.58,
-          "value": 1724145365.74
+          "name": "Berkshire Hathaway (BRK.B)",
+          "change_pct": 1.3,
+          "close": 581.95,
+          "value": 2287006516.87
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "up",
+      "industry": "Semiconductor Materials & Equipment",
+      "direction": "down",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Sandisk (SNDK)",
-          "change_pct": 12.27,
-          "close": 101.12,
-          "value": 14451004380.99
+          "name": "Applied Materials (AMAT)",
+          "change_pct": -6.53,
+          "close": 321.6,
+          "value": 2204258984.23
         },
         {
-          "name": "Dell Technologies (DELL)",
-          "change_pct": 5.33,
-          "close": 376.18,
-          "value": 2731969954.99
+          "name": "Lam Research (LRCX)",
+          "change_pct": -6.85,
+          "close": 196.5,
+          "value": 2112315264.0
+        },
+        {
+          "name": "KLA Corporation (KLAC)",
+          "change_pct": -5.6,
+          "close": 145.65,
+          "value": 2026680922.17
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-03",
-    "collected_at": "2026-12-04T06:44:43+09:00",
+    "as_of": "2026-12-04",
+    "collected_at": "2026-12-05T06:55:23+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
