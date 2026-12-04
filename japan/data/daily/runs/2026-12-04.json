@@ -1,0 +1,37 @@
+{
+ "run_id": "jpd-2026-12-04-1796381011-3313",
+ "session": "2026-12-04",
+ "input_commit": "e2b9023b038e88b27f6f2885cee0fa03755802c9",
+ "html_sha256": "e6645cbd3892708c34d9117ffe28240c114729011e0f8a0e60dd8d8667708d89",
+ "snapshot_sha256": "5a7b3f422453066be2116a398c61c8d12c7255961ea2429f1fa457c98a169937",
+ "news_sha256": "1afe77b38ddf9834a290135c630dc57ef45095629835f1a39a57fc9b2a217eca",
+ "telegram_sha256": "d393b0712c1d612e7a09da1066d08df3067f496f11e7ad3098604dcc444da11f",
+ "stock_news_sha256": "07f128a1c618c57211c583c50abb6ab023611ff0d5bfe2bc2691f6b120f2dd84",
+ "title": "일본 증시 마감 — AI·반도체주가 되돌리며 닛케이 크게 반락, 엔은 개입 경계 구간에서 제자리",
+ "summary": "미국 오픈AI 매출 보도에 반도체 대형주가 밀려 닛케이가 연속 상승을 멈췄지만, 엔은 개입 경계 구간에서 거의 움직이지 않았다.",
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "finished_at": "2026-12-04T10:47:50.856823+00:00",
+ "published_at": "2026-12-04T10:47:55.598446+00:00"
+}

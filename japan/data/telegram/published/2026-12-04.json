@@ -1,0 +1,82 @@
+{
+ "report_date": "2026-12-04",
+ "market": "jp",
+ "collected_utc": "2026-12-04T10:42:38+00:00",
+ "window": {
+  "floor": "2026-12-03T16:30:00+09:00",
+  "ceiling": "2026-12-04T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27416",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T12:15:49+00:00",
+   "url": "https://t.me/aethersemiconductor/27416",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "모건스탠리 시라카와 애널리스트는 철강과 비철을 In-Line, 전선을 Attractive로 제시했다. 철강은 재고와 출하 사이클상 정체 국면에 있다는 시각이다. 전선은 2026년도 들어 주가가 TOPIX보다 약 40% 밀리고 밸류에이션이 조정을 받은 점이 짚였다. 비철에서 JX금속은 Equal-weight가 유지됐고 상대 주가는 미쓰이금속 다음으로 부진했다. 다만 이번 자료에는 JX금속의 실적 전망과 목표주가가 없고, 모건스탠리가 최근 12개월 동안 이 회사 증권 공모의 주간사를 맡았다고 공시했다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27442",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-04T07:26:13+00:00",
+   "url": "https://t.me/aethersemiconductor/27442",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "키옥시아가 보통주 최대 4억 주를 최대 2.2조 엔까지 자사주 매입하기로 결정했다는 소식이다. 매입 기간은 12월 21일부터 2027년 3월 31일까지이며, 원문은 이번 매입 규모가 시가총액의 14% 수준으로 추정된다고 전한다. 회사는 설비투자, 연구개발, 인적자본, 인수합병 등 미래 지출을 뺀 초과 현금의 100%를 주주에게 돌려주는 정책에 따라 이번 결정을 내렸다고 한다. 이는 향후 주주환원 여력이 충분하다는 시각을 뒷받침하는 근거로 읽힌다는 의견이다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27443",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-04T07:26:23+00:00",
+   "url": "https://t.me/aethersemiconductor/27443",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "키옥시아가 보통주 최대 4억 주, 금액으로는 최대 2.2조 엔 규모의 자사주매입을 12월 21일부터 2027년 3월 31일까지 진행하기로 결정했다는 소식이 전해졌다. 이 매입 규모는 시가총액의 14% 수준으로 추정된다는 설명이 붙었다. 회사는 CAPEX, R&D, 인적자본, M&A 등 미래 지출을 뺀 초과 현금의 100%를 주주환원에 쓰는 정책에 따른 결정이라고 밝힌 것으로 보인다. 이 소식에 주가는 10,900엔까지 올랐다. 이번 매입이 주주가치를 높일 것이라는 시각이 반영된 움직임으로 읽힌다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 45,
+  "outside": 19,
+  "chatter": 2,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 21,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 3,
+  "summarized": 3,
+  "news_use": 3
+ },
+ "usable": true
+}
