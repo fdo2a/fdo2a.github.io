@@ -1,12 +1,43 @@
 {
  "section": "kr",
  "date": "2026-12-04",
- "request_id": "kr-2026-12-04-61163bc42545",
- "state": "limit",
- "reason": "codex 사용 한도",
- "hold": true,
- "recorded_at": "2026-12-04T09:26:02Z",
- "attempt": 0,
- "last_counted": null,
- "next": "retry"
+ "request_id": "kr-2026-12-04-fffe3d0d793c",
+ "draft_sha": "854b0c6af61ac2aad968d8b6235f59d694a09229",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 1,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 7,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "가격에 넣었는지는 알 수 없다"
+  }
+ ],
+ "recorded_at": "2026-12-04T20:54:32Z",
+ "facts_done": true,
+ "final_sha256": "d38867481dbdbbec68675f80bad3d78f10d01d271bbc4117fe2bbab43432ce37",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "두 설명은 12월 7일~11일 다섯 거래일",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
