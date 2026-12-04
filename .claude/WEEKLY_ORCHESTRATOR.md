@@ -195,7 +195,7 @@ exit 10 이면 KR 글이 「선 글」이다(부호와 `$KRW_DIR` 를 적어 둔
 ## STEP 6 — 목록·sitemap·커밋
 
 **글 옮기기와 검토 기록은 목록보다 먼저다**(2026-12-03). 4-R·5-R 을 통과한 글마다 옮기고 기록한다 — `record` 가 exit 10 이면
-옮긴 파일을 지우고(`rm weekly/<KEY>.html`) 그 글도 「선 글」(부호 없음)이다. 아래 `update_archives.py` 는 기록이 exit 0 인 글만 부른다.
+옮긴 파일을 제자리로 되돌리고(`mv weekly/<KEY>.html weekly_<KEY>.html` — 세우기가 이 판을 자료로 올린다) 그 글도 「선 글」(부호 없음)이다. 아래 `update_archives.py` 는 기록이 exit 0 인 글만 부른다.
 
 ```bash
 mv weekly_<KEY>.html weekly/<KEY>.html

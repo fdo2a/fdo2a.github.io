@@ -111,6 +111,7 @@ def test_weekly_order_review_before_move_and_holds_after_push():
     assert s6.index('record --dir "$USW_DIR"') < s6.index('update_archives.py --kind weekly')
     assert s6.index('record --dir "$KRW_DIR"') < s6.index('update_archives.py --kind kr-weekly')
     assert s6.index('commit → push') < s6.index('hold --dir "$USW_DIR"') and 'git add -A` 금지' in s6
+    assert 'rm weekly/' not in s6 and 'mv weekly/<KEY>.html weekly_<KEY>.html' in s6     # 세우기가 올릴 판을 지우지 않는다
     assert 'reviews/prepublish/us-weekly/' in s6 and 'reviews/prepublish/kr-weekly/' in s6
 
 
@@ -130,9 +131,12 @@ def test_japan_review_then_publish_then_late():
     assert s35.index('submit --section jp-weekly') < s35.index('wait --dir') < s35.index('split --review') \
         < s35.index('facts-done --dir') < s35.index('hold --dir')
     s4 = _sec(doc, '## STEP 4', '## 늦은 글')
+    assert '`japan_<KEY>.html` 로 되돌리고' in s4
     assert s4.index('record --dir "$JPW_DIR"') < s4.index('japan/posts.json') and 'reviews/prepublish/jp-weekly/' in s4
     late = _sec(doc, '## 늦은 글', None)
-    assert late.index('git rev-list -1 --before=') < late.index('pin --commit "$CJ" --dir japan/data')
+    # 늦은 글은 STEP 1 에서 고정한다 — WD 는 STEP 3.5 보다 먼저 그 블록에서 정해야 한다(빈 WD 면 오늘 판이 고정된다)
+    assert late.index('WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)') < late.index('git rev-list -1 --before=') \
+        < late.index('pin --commit "$CJ" --dir japan/data')
     assert 'xargs git checkout HEAD -- < "$LW/pinned.txt"' in late and '"late": true' in late
 
 

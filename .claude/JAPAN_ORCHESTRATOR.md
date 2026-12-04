@@ -79,7 +79,7 @@ PushNotification `[일본 주간 막힘] <KEY> · <reason> · 다음: …`.
 
 ## STEP 4 — 발행
 
-커밋 직전에는 작업 중 변경이 있으니 `pull` 하지 않고 `git fetch -q origin main` 을 먼저 하고 — **실패하면 확인할 수 없으니 커밋하지 않고 끝낸다** — 성공했을 때만 `git cat-file -e origin/main:japan/posts/<KEY>.html` 로 본다. 있으면 다른 런이 발행한 것이니 커밋하지 않고 끝낸다. 아니면 `japan/posts/<KEY>.html` 로 옮기고 검토 기록을 남긴다 — exit 10 이면 옮긴 파일을 지우고 STEP 3.5 의 세우기로 간다(부호 없음):
+커밋 직전에는 작업 중 변경이 있으니 `pull` 하지 않고 `git fetch -q origin main` 을 먼저 하고 — **실패하면 확인할 수 없으니 커밋하지 않고 끝낸다** — 성공했을 때만 `git cat-file -e origin/main:japan/posts/<KEY>.html` 로 본다. 있으면 다른 런이 발행한 것이니 커밋하지 않고 끝낸다. 아니면 `japan/posts/<KEY>.html` 로 옮기고 검토 기록을 남긴다 — exit 10 이면 옮긴 파일을 `japan_<KEY>.html` 로 되돌리고(세우기가 이 판을 자료로 올린다) STEP 3.5 의 세우기로 간다(부호 없음):
 
 ```bash
 python3 scripts/prepub_review.py record --dir "$JPW_DIR" --html japan/posts/<KEY>.html --section jp-weekly --date "$WD"
@@ -95,6 +95,7 @@ python3 scripts/prepub_review.py record --dir "$JPW_DIR" --html japan/posts/<KEY
 2. **STEP 1** — 스냅샷이 `STALE` 이면 워크플로를 띄우지 않고 잠금을 풀고 보고한다. `READY` 면 `diag` 앞에서 일정표를 그 금요일 판으로 갈아 놓는다:
 
 ```bash
+WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)
 LW=$(mktemp -d /tmp/japan-late.XXXXXX)
 CJ=$(git rev-list -1 --before="${WD}T23:59:59+09:00" origin/main)
 python3 scripts/ci/late_workspace.py pin --commit "$CJ" --dir japan/data > "$LW/pinned.txt"
