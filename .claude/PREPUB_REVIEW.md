@@ -285,7 +285,7 @@ KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`k
 - **날짜 칸은 그 주 ISO 금요일** `WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)` — 기록 `reviews/prepublish/<섹션>/$WD.json`,
   요청 ID `<섹션>-$WD-…`. 글 경로는 `WD` 의 ISO 주로 되짚는다. `--notes`·`--data-commit` 은 쓰지 않는다.
 - **근거는 묶음에 싣는다** — `submit` 이 이 런이 만든 파일(recap·진단·스코어카드·KR 집계·`kr_flows.json`)은 작업 공간 판을,
-  나머지(원장·일간 글·지난주 집계)는 HEAD 와 바이트가 같을 때만 싣는다. 다르거나 없으면 exit 10 → 세운다. STEP 5 가
+  나머지(원장·일간 글·지난주 집계)는 HEAD 와 바이트가 같을 때만 싣는다. 다르거나 없으면 exit 10 → §5 로 세운다. STEP 5 가
   `kr/period.py --refinalize` 로 다시 만든 KR 집계는 그대로 받는다. US 진단의 `next_events`(작성자 meta 에서 옮긴 칸)는 묶음에서 뺀다.
 - **판정 표시를 달지 않는다** — 기다리는 동안과 고치는 동안 9분마다 표시 없는 `renew`. 죽으면 재시도가 처음부터 다시 쓰고 다시 검토한다.
 - **판정**(2): 근거는 작업 공간의 같은 파일이다(일간 글은 `posts/`·`kr/posts/` 그대로).
@@ -303,9 +303,9 @@ KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`k
   `check_number_sources.py` 를 그 STEP 의 인자 그대로 다시 돈다.
   작성자 호출은 글마다 2번까지(수정 1 + 게이트 되돌림 1, `model: "opus"`), 넘으면 `recovery_needed`. 고친 뒤 다시 제출하지 않는다.
 - **문체(3)는 고치지 않는다** — 기록만.
-- **세우기 — US·KR 은 발행 push 뒤로 미룬다**(§5-2: `hold --push` 뒤 그 클론은 커밋하지 않는다). exit 10 이 난 글은 「선 글」로
+- **세우기 — US·KR 은 발행 push 뒤로 미룬다**(§5-2: `hold --push` 뒤 그 클론은 커밋하지 않는다). exit 10 이 난 글은 §5 의 「선 글」로
   적어 두고(부호와 작업 폴더) 옮기지 않은 채 다음 STEP 으로 간다. STEP 6 이 통과한 글을 커밋·push 한 **뒤** 선 글마다 `hold --push`,
-  잠금은 한 번(어느 줄이든 `lock=hold:<부호>` 면 `hold weekly-<KEY> <부호>`, 전부 `lock=release` 면 `release`). 일본은 exit 10 에서 곧바로 세운다.
+  잠금은 한 번(어느 줄이든 `lock=hold:<부호>` 면 `hold weekly-<KEY> <부호>`, 전부 `lock=release` 면 `release`). 일본은 exit 10 이면 곧바로 §5 로 세운다.
 - PushNotification `[US 주간 막힘]`·`[KR 주간 막힘]`·`[일본 주간 막힘] <KEY> · <reason> · 다음: …`. 세운 주는 재시도 판정이 `HOLD`,
   루틴의 `acquire` 는 exit 6 — 고친 코드 push 가 풀거나(`resume_on_fix.py`, 주당 3번) 사람이 `unhold`. 지난 2주 안의 주는 풀린 뒤
   재시도가 `LATE <KEY>` 로 그 주 자료로 낸다(두 지시문 「늦은 글」). 사람이 풀 때 지우는 기록은 `reviews/prepublish/<섹션>/$WD.json`.
