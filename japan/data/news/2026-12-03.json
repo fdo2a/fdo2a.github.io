@@ -46,18 +46,6 @@
       "summary_model": "claude-haiku-5-5"
     },
     {
-      "guid": "ee50312b32784e7219eb7c732cc4037b79a768f1",
-      "url": "https://finance.yahoo.co.jp/news/detail/ee50312b32784e7219eb7c732cc4037b79a768f1",
-      "title": "午前のドル160円後半、介入警戒ゾーンで上値重い 日米財務相会談に注目",
-      "source": "ロイター",
-      "published": "2026-12-03T12:37:07+09:00",
-      "category": "policy",
-      "feed": "bus_all",
-      "body_chars": 625,
-      "body_file": "07-policy.txt",
-      "summary_note": "가나·한자 「ントラル」"
-    },
-    {
       "guid": "ed72f39569861a75301d90cacaa42e9661abc745",
       "url": "https://finance.yahoo.co.jp/news/detail/ed72f39569861a75301d90cacaa42e9661abc745",
       "title": "片山財務相、現段階で内容「話せない」 ベセント長官と近くオンライン会談",
@@ -81,6 +69,19 @@
       "body_chars": 360,
       "body_file": "09-policy.txt",
       "summary_ko": "Synspective(스페이스타그, 증권코드 290A)의 주가는 870엔으로 13엔 올라 이틀째 상승세를 이어갔다. 회사는 2일 장 마감 후 우주항공연구개발기구(JAXA)가 추진하는 우주전략기금 2기 보조금의 교부 결정 통지를 받았다고 발표했다. 대상은 주파수 스캔 SAR로 고해상도·광역 소형 SAR 위성을 궤도에서 실증하는 사업으로, 보조 대상 경비의 100%가 지원된다. 이번 교부 결정액은 간접경비를 포함해 12억 9939만 7000엔이며, 실시 기간 전체의 지원 상한액은 간접경비 포함 37억 6831만 8000엔이다. 보조사업 기간은 2029년 3월 말까지이고, 3년차를 목표로 단계 게이트 평가가 실시된다. 보조금은 사업 진척에 따라 영업외수익으로 계상될 예정이다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "ee50312b32784e7219eb7c732cc4037b79a768f1",
+      "url": "https://finance.yahoo.co.jp/news/detail/ee50312b32784e7219eb7c732cc4037b79a768f1",
+      "title": "午前のドル160円後半、介入警戒ゾーンで上値重い 日米財務相会談に注目",
+      "source": "ロイター",
+      "published": "2026-12-03T12:37:07+09:00",
+      "category": "policy",
+      "feed": "bus_all",
+      "body_chars": 625,
+      "body_file": "01-policy.txt",
+      "summary_ko": "도쿄 외환시장에서 3일 오전 달러·엔 환율은 160엔대 후반에서 상단이 무거운 흐름을 보였다. 전날 161엔대까지 오른 상승 속도가 예상보다 빨랐다는 평가가 나온다. 외환 당국의 개입 경계 구간에 들어서면서 시장은 가타야마 사쓰키 재무상과 베선트 미국 재무장관의 회담을 앞두고 일본 당국의 개입 의지를 살피는 중이다. 옵션 시장에서는 엔고보다 엔저에 대비하는 쪽으로 포지션이 기울었다. 센트럴탄시의 도미나가 다카유키 부장은 달러가 160엔을 넘어서며 개입 경계 구간에 들어섰고, 이 수준 위에서는 오를수록 개입 이슈가 부담으로 작용할 것으로 예상했다고 말했다. 그는 미국 재무장관과의 협의 단계가 예상보다 빨랐다며 엔화 약세에 대한 정부의 경계감이 드러났다고 평가했다.",
       "summary_model": "claude-haiku-5-5"
     },
     {
@@ -230,7 +231,7 @@
   "lists_covered": true,
   "lists_settled": true,
   "official_ok": true,
-  "attempts": 1,
+  "attempts": 2,
   "settled_why": null,
   "retry": []
 }
