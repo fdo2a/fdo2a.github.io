@@ -16,7 +16,7 @@ python3 -c "import sys,json;sys.path.insert(0,'scripts');from us.period import w
 
 이 값이 `<KEY>`(예: `2026-W35`)다. **날짜 산술로 도출하지 않는다** — 2026-07-13 중복 생성 직전까지 갔던 버그와 같은 부류다.
 
-**선점 잠금과 부분 발행 이어받기**(2026-09-27 — 한도 뒤 재시도 루틴이 뜬다. 2026-11-19 부터는 Actions 재시도 관문이 토 18시-일 06시 KST 에 판정해 `DUE` 일 때만 깨우고, 일 05:30 KST 안전망이 한 번 더 있다). `bash scripts/ci/run_lock.sh acquire weekly-<KEY> 240` — exit 3 이면 다른 런이 작성 중이니 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **STEP 4·5 의 작성자를 부르기 직전과 돌아온 직후, STEP 6 커밋 직전에 `bash scripts/ci/run_lock.sh renew weekly-<KEY>`** 를 한다 — exit 3 이면 잠금을 잃은 것이니(갱신 없이 240분이 지나 재시도가 넘겨받았다) 커밋하지 않고 끝낸다. 쓰지 않고 끝나는 경로에서는 `release weekly-<KEY>` 로 풀고 끝낸다. **release 는 ref 를 지우지 않고 `released` 표시 커밋으로 바꾼다**(클라우드는 ref 삭제 push 를 거부한다 — 2026-10-20). release 가 **exit 4·5 면 잠금이 남아 재시도 루틴이 stale 까지 BUSY 로 막힌다** — 이 가드가 평소 알리지 않고 끝나는 경로라도 release 출력을 붙여 PushNotification 으로 보고한다. exit 0 은 풀렸거나 이미 남의 것이다.
+**선점 잠금과 부분 발행 이어받기**(2026-09-27 — 한도 뒤 재시도 루틴이 뜬다. 2026-11-19 부터는 Actions 재시도 관문이 토 18시-일 06시 KST 에 판정해 `DUE` 일 때만 깨우고, 일 05:30 KST 안전망이 한 번 더 있다). `bash scripts/ci/run_lock.sh acquire weekly-<KEY> 240` — exit 3 이면 다른 런이 작성 중이니 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **exit 6 이면 발행 전 검토가 세운 주다**(2026-12-03) — 「held」만 보고하고 끝낸다(고친 코드 push 나 사람이 푼다, PREPUB_REVIEW §9). 잡았으면 `WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)` — 발행 전 검토의 날짜 칸(그 주 금요일)이다. **STEP 4·5 의 작성자를 부르기 직전과 돌아온 직후, STEP 6 커밋 직전에 `bash scripts/ci/run_lock.sh renew weekly-<KEY>`** 를 한다 — exit 3 이면 잠금을 잃은 것이니(갱신 없이 240분이 지나 재시도가 넘겨받았다) 커밋하지 않고 끝낸다. 쓰지 않고 끝나는 경로에서는 `release weekly-<KEY>` 로 풀고 끝낸다. **release 는 ref 를 지우지 않고 `released` 표시 커밋으로 바꾼다**(클라우드는 ref 삭제 push 를 거부한다 — 2026-10-20). release 가 **exit 4·5 면 잠금이 남아 재시도 루틴이 stale 까지 BUSY 로 막힌다** — 이 가드가 평소 알리지 않고 끝나는 경로라도 release 출력을 붙여 PushNotification 으로 보고한다. exit 0 은 풀렸거나 이미 남의 것이다.
 
 **먼저 데이터가 밀렸는지 본다** — 금요일 수집이 실패해 `report_date` 가 지난주에 머물면 지난주 키가 나와 아래 가드가 「already published」로 끝낸다. 그러니 가드보다 먼저 `python3 scripts/ci/routine_due.py week-key`(휴장일 달력으로 정한 이번 주 키)를 `<KEY>` 와 맞대고, **다르면** 발행하지 않고 그 사실을 PushNotification 으로 알린 뒤(잠금을 풀고) 끝낸다. 이번 주 집계가 아예 없어도 이것으로 잡힌다. 재시도 판정(`routine_due.py weekly`)은 달력으로 이번 주 키를 정하므로 계속 미발행으로 본다.
 
@@ -27,7 +27,7 @@ python3 -c "import sys,json;sys.path.insert(0,'scripts');from us.period import w
 - STEP 6 커밋 직전에는 작업 중인 변경이 있으니 `pull` 하지 않고 `git fetch -q origin main` 을 먼저 하고 — **실패하면 확인할 수 없으니 커밋하지 않고 끝낸다** — 성공했을 때만 `git cat-file -e origin/main:<그 글 경로>` 로 확인한다. 그 사이 생긴 쪽은 커밋에서 뺀다. push 가 거절되면 `git pull --rebase` 하고, `weekly.json`·`kr/weekly.json`·`sitemap.xml` 충돌은 원격 판을 받은 뒤 STEP 6 의 `update_archives.py` 를 이 키로 다시 돌려 `git rebase --continue` 한다. 글 파일 자체가 충돌하면 다른 런이 발행한 것이니 `git rebase --abort` 하고 끝낸다.
 
 
-**수동 복구 — 키를 손으로 준다(로컬 수동 실행 전용, 루틴은 쓰지 않는다).** 주 키가 넘어간 뒤(월 17:00 NY) 지난 주를 내야 할 때다 — 재시도 게이트가 `held` 로 빨갛게 끝났거나 STEP 1 이 WAIT 를 알린 주. `<KEY>` 를 그 주로 직접 정하고 위의 `report_date` 한 줄과 `week-key` 대조 **둘만** 건너뛴다. 잠금부터 나머지는 그대로이고 STEP 1 의 `weekly-ready <KEY>` 가 관문이다(뒤 단계는 모두 키·집계를 인자로 받는다). `WAIT` 가 「달력이 … 에서 끝난다」면 `data/market_holidays.json` 을 거래소 공지로 채워 **main 에 올린 뒤** 다시 한다(판정은 원격 판 달력을 먼저 읽는다). 「집계 끝 ≠ 마지막 거래일」이면 수집이 빠진 것이라 원장·집계를 먼저 고쳐야 한다 — 이 절차의 범위 밖이다.
+**수동 복구 — 키를 손으로 준다(로컬 수동 실행 전용, 루틴은 쓰지 않는다).** 지난 2주 안의 빠진 주는 재시도 루틴이 맨 끝 「늦은 글」 절로 낸다 — 이 절은 그 창을 넘긴 주다. 세워져 있으면 `bash scripts/ci/run_lock.sh unhold weekly-<KEY>` 를 먼저 한다. 주 키가 넘어간 뒤(월 17:00 NY) 지난 주를 내야 할 때다 — 재시도 게이트가 `held` 로 빨갛게 끝났거나 STEP 1 이 WAIT 를 알린 주. `<KEY>` 를 그 주로 직접 정하고 위의 `report_date` 한 줄과 `week-key` 대조 **둘만** 건너뛴다. 잠금부터 나머지는 그대로이고 STEP 1 의 `weekly-ready <KEY>` 가 관문이다(뒤 단계는 모두 키·집계를 인자로 받는다). `WAIT` 가 「달력이 … 에서 끝난다」면 `data/market_holidays.json` 을 거래소 공지로 채워 **main 에 올린 뒤** 다시 한다(판정은 원격 판 달력을 먼저 읽는다). 「집계 끝 ≠ 마지막 거래일」이면 수집이 빠진 것이라 원장·집계를 먼저 고쳐야 한다 — 이 절차의 범위 밖이다.
 
 ## STEP 1 — 집계 파일 확인
 
@@ -137,7 +137,28 @@ python3 scripts/check_style.py $(pwd)/weekly_<KEY>.html
 
 **STEP 4-b — 윤문은 루틴에서 하지 않는다 (2026-10-01), 번역투는 작성자가 마감에서 고친다 (2026-10-22).** Claude 윤문(humanize-korean)은 부르지 않고, 발행 뒤 로컬 러너의 codex 문체 몫은 **2026-11-06 부터 지적만 남긴다**(`review_gate.STYLE_REWRITE`, 옛 수정 경로 러너 동작 `docs/superpowers/specs/2026-10-01-period-codex-style-pass.md`). 번역투는 writer 지시문의 「번역투 점검 — 마감의 첫 단계」가 고친다(`scripts/scan_translationese.py`) — 오케스트레이터는 대신 고치지 않는다. 위 게이트를 다 통과한 판으로 `python3 scripts/scan_translationese.py <html> | tail -1` 을 돌려 남은 개수를 최종 보고에 옮긴다(발행을 막지 않는다). 설계: `docs/superpowers/specs/2026-10-22-pre-publish-translationese.md`.
 
-통과하면 `weekly/<KEY>.html`로 옮긴다.
+통과하면 아래 4-R 로 간다 — 글을 `weekly/<KEY>.html` 로 옮기는 것은 STEP 6 이다.
+
+## STEP 4-R — US 발행 전 codex 검토 (2026-12-03, PREPUB_REVIEW §1-3·§9)
+
+검토를 끝내지 못한 글은 발행하지 않는다. 판정은 §2·§9 의 표대로 이 루틴이 한다(근거는 작업 공간의 같은 파일).
+
+```bash
+USW_DIR=$(mktemp -d /tmp/prepub-usw.XXXXXX)
+python3 scripts/prepub_review.py submit --section us-weekly --date "$WD" --html weekly_<KEY>.html --out "$USW_DIR"
+python3 scripts/prepub_review.py wait --dir "$USW_DIR" --minutes 9
+python3 scripts/prepub_review.py split --review "$USW_DIR/review.md" --html weekly_<KEY>.html --section us-weekly --date "$WD" --out "$USW_DIR"
+```
+
+`wait` 는 exit 11 인 동안 되풀이하고 사이마다 `bash scripts/ci/run_lock.sh renew weekly-<KEY>`. 고칠 것이 있으면 §9 의 표대로(작성자 2번까지,
+숫자 칸 규칙 그대로) 고치고 STEP 4 의 조립·숫자 칸·게이트를 그 순서로 다시 돈 뒤, 고칠 것이 없어도 판정을 마치면:
+
+```bash
+python3 scripts/prepub_review.py facts-done --dir "$USW_DIR" --html weekly_<KEY>.html --applied "$APPLIED" --rejected "$REJECTED"
+```
+
+**어느 명령이든 exit 10 이면 US 글은 「선 글」이다** — 부호(`split` 의 exit 10 은 `stale_html`, 수정·게이트 실패·「집계·코드」 지적은
+`recovery_needed`, 그 밖은 없음)와 `$USW_DIR` 를 적어 두고 글을 옮기지 않은 채 STEP 5 로 간다. 여기서 `hold` 하지 않는다(STEP 6 이 발행 push 뒤에 한다).
 
 ## STEP 5 — KR 주간 정리
 
@@ -156,10 +177,34 @@ python3 scripts/check_number_sources.py --market kr-weekly --key <KEY> --html kr
 
 **발행 게이트 `check_period.py --market kr` 는 스위치와 무관하게 집계 주간 등락을 지수 원장으로 검산한다**(2026-12-03, W42 발행본 사고). 「집계 주간 등락이 원장과 다르다」가 나오면 writer 에게 돌려주지 않는다 — `python3 scripts/kr/period.py --refinalize <KEY>` 로 집계를 다시 만들고(수집 없음, 그 주 `_sessions` + 지금 원장), **다시 만든 `kr/data/weekly/<KEY>.json` 을 발행 커밋에 넣는다**. 바뀐 지수 값이 본문·성과표·제목에 있으면 writer 에게 새 값으로 고치게 한 뒤 게이트를 처음부터 다시 돈다. 「원장을 읽지 못해」가 나오면 발행하지 않고 알린다.
 
+## STEP 5-R — KR 발행 전 codex 검토 (2026-12-03, PREPUB_REVIEW §9)
+
+STEP 4-R 과 같다. 다시 만든 집계(`--refinalize`)는 그 판 그대로 근거에 실린다 — 손대지 않는다. KR 은 조립기가 없어 수정은 같은
+작성자가 `kr_weekly_<KEY>.html` 의 그 문단만 고치고, 숫자 칸과 STEP 5 게이트를 다시 돈다.
+
+```bash
+KRW_DIR=$(mktemp -d /tmp/prepub-krw.XXXXXX)
+python3 scripts/prepub_review.py submit --section kr-weekly --date "$WD" --html kr_weekly_<KEY>.html --out "$KRW_DIR"
+python3 scripts/prepub_review.py wait --dir "$KRW_DIR" --minutes 9
+python3 scripts/prepub_review.py split --review "$KRW_DIR/review.md" --html kr_weekly_<KEY>.html --section kr-weekly --date "$WD" --out "$KRW_DIR"
+python3 scripts/prepub_review.py facts-done --dir "$KRW_DIR" --html kr_weekly_<KEY>.html --applied "$APPLIED" --rejected "$REJECTED"
+```
+
+exit 10 이면 KR 글이 「선 글」이다(부호와 `$KRW_DIR` 를 적어 둔다) — 옮기지 않고 STEP 6 으로 간다.
+
 ## STEP 6 — 목록·sitemap·커밋
 
-**목록에는 주 키(2026-W39)가 아니라 날짜를 보인다**(`--label`, 2026-09-26 사용자 지시 — 「W39 라고 하면 언제인지 알 수 없다」). 제목(`<title>`)에도 주 키 대신 「2026년 9월 21일~25일」 꼴을 쓴다.
+**글 옮기기와 검토 기록은 목록보다 먼저다**(2026-12-03). 4-R·5-R 을 통과한 글마다 옮기고 기록한다 — `record` 가 exit 10 이면
+옮긴 파일을 지우고(`rm weekly/<KEY>.html`) 그 글도 「선 글」(부호 없음)이다. 아래 `update_archives.py` 는 기록이 exit 0 인 글만 부른다.
 
+```bash
+mv weekly_<KEY>.html weekly/<KEY>.html
+python3 scripts/prepub_review.py record --dir "$USW_DIR" --html weekly/<KEY>.html --section us-weekly --date "$WD"
+mv kr_weekly_<KEY>.html kr/weekly/<KEY>.html
+python3 scripts/prepub_review.py record --dir "$KRW_DIR" --html kr/weekly/<KEY>.html --section kr-weekly --date "$WD"
+```
+
+**목록에는 주 키(2026-W39)가 아니라 날짜를 보인다**(`--label`, 2026-09-26 사용자 지시 — 「W39 라고 하면 언제인지 알 수 없다」). 제목(`<title>`)에도 주 키 대신 「2026년 9월 21일~25일」 꼴을 쓴다.
 
 ```bash
 LABEL=$(python3 -c "import sys;sys.path.insert(0,'.');from scripts.common.datelabel import range_ko;import json;a=json.load(open('data/weekly/<KEY>.json'));print(range_ko(a['start_date'],a['end_date']))")
@@ -168,7 +213,22 @@ KLABEL=$(python3 -c "import sys;sys.path.insert(0,'.');from scripts.common.datel
 python3 scripts/update_archives.py --kind kr-weekly --key <KEY> --title "<제목>" --headline "<헤드라인>" --label "$KLABEL"
 ```
 
-`git add` → commit → push. push가 403이면 Claude GitHub App이 **Installed** 상태인지 확인한다(Authorized만으로는 안 된다).
+**통과한 글이 없으면 커밋하지 않는다.** 커밋은 경로로 적는다(`git add -A` 금지 — 선 글의 산출물이 실리지 않게):
+US 가 나가면 `weekly/<KEY>.html weekly.json recap_us.json data/weekly_ext/<KEY>.insight.json reviews/prepublish/us-weekly/$WD.json`,
+KR 이 나가면 `kr/weekly/<KEY>.html kr/weekly.json recap_kr.json kr/data/weekly/<KEY>.json reviews/prepublish/kr-weekly/$WD.json`
+(집계는 STEP 5 가 다시 만들었을 때만 바뀐다), 어느 쪽이든 나가면 `sitemap.xml data/period_scorecard.json data/history/period_scorecard.jsonl`.
+그다음 commit → push. push가 403이면 Claude GitHub App이 **Installed** 상태인지 확인한다(Authorized만으로는 안 된다).
+
+**선 글은 push 가 끝난 뒤에 세운다**(PREPUB_REVIEW §5-2 — `hold --push` 뒤에는 이 클론에서 커밋하지 않는다). 선 글마다:
+
+```bash
+python3 scripts/prepub_review.py hold --dir "$USW_DIR" --section us-weekly --date "$WD" --state recovery_needed --html weekly_<KEY>.html --push
+python3 scripts/prepub_review.py hold --dir "$KRW_DIR" --section kr-weekly --date "$WD" --state recovery_needed --html kr_weekly_<KEY>.html --push
+```
+
+`--state` 는 4-R·5-R 에서 적어 둔 부호를 쓰고 없으면 뺀다. 잠금은 **한 번**: 어느 줄이든 `lock=hold:<부호>` 면
+`bash scripts/ci/run_lock.sh hold weekly-<KEY> <부호>`, 전부 `lock=release` 면 `bash scripts/ci/run_lock.sh release weekly-<KEY>`.
+선 글이 없으면 평소대로 release. 알림은 PREPUB_REVIEW §9(`[US 주간 막힘]`·`[KR 주간 막힘]`).
 
 ## STEP 7 — 알림
 
@@ -177,3 +237,33 @@ PushNotification으로 2편의 URL을 보낸다.
 ---
 
 **이 파이프라인이 하지 않는 것**: 웹 검색, 시세 수집, 에디터 노트, Notion 발행.
+
+## 늦은 글 — 재시도 루틴의 `LATE <KEY>` (2026-12-03)
+
+재시도 루틴 Step 1 의 `routine_due.py weekly` 줄이 `LATE <KEY> 미발행: …` 면 이 절로 온다 — 주 키가 넘어간 빠진 주(지난 2주)를
+**그 주 자료로** 낸다. 위 STEP 을 그대로 밟되 바뀌는 것만:
+
+1. **STEP 0** — `<KEY>` 는 그 줄에서 받는다. `report_date` 한 줄과 `week-key` 대조를 건너뛴다. 잠금·`WD`·「하나만 있으면」은 그대로.
+2. **그 주 끝 판으로 갈아 놓기** — STEP 1 의 `READY` 뒤, STEP 1-b 앞에서. `<END_US>`·`<END_KR>` 는 두 집계의 `end_date`.
+
+```bash
+LW=$(mktemp -d /tmp/weekly-late.XXXXXX)
+C=$(python3 scripts/ci/late_workspace.py find --date <END_US> --ref origin/main)
+CK=$(python3 scripts/ci/late_workspace.py find --date <END_KR> --file kr/data/kr_market_data.json --ref origin/main)
+python3 scripts/ci/late_workspace.py pin --commit "$C" --dir data > "$LW/pinned.txt"
+python3 scripts/ci/late_workspace.py pin --commit "$CK" --dir kr/data >> "$LW/pinned.txt"
+```
+
+   날짜 없이 매일 덮어쓰는 파일(`data/calendar.json`·`kr/data/kr_flows.json` 등)만 그 주 끝 판이 된다 — 집계·일간 글·원장처럼
+   이름에 키·날짜가 있거나 `history/` 아래인 파일은 HEAD 판이 정본이다. `find` 가 exit 1·2 면 잠금을 풀고 보고하고 끝낸다.
+3. **STEP 1-b** — 스냅샷이 `STALE` 이면 워크플로를 띄우지 않고 잠금을 풀고 보고한다.
+4. **AS_OF** — 연구 복기의 `<AS_OF>` 는 오늘이 아니라 그 주 본 런 시각 `<WD 다음 날>T15:00:00+09:00` 이다(뒤 주의 기록이 섞이지 않게).
+   `summary`·`render`·`check_period`·`check_research check` 에 같은 값.
+5. **작성자에게** — 「늦은 글. 웹 검색 없음」. US meta.json 에 `"late": true, "published": "<오늘 KST YYYY-MM-DD>"` 를 넣게 한다(조립이
+   글 머리에 「늦게 올린 글」 한 줄을 단다). KR 은 조립기가 없어 작성자가 머리 카드 바로 앞에
+   `<p class="caption late-note" data-late="<오늘>">늦게 올린 글 · <Y>년 <M>월 <D>일</p>` 한 줄을 쓴다 —
+   `grep -c 'data-late=' kr_weekly_<KEY>.html` 이 1 이 아니면 작성자에게 돌려준다.
+6. **STEP 4-R·5-R** — 그대로(`--date "$WD"` 가 같은 기록 파일을 잇는다).
+7. **STEP 6** — 커밋 전에 갈아 놓은 파일을 되돌린다: `xargs git checkout HEAD -- < "$LW/pinned.txt"`(목록이 비었으면 건너뛴다).
+   `data/period_scorecard.json` 은 커밋 목록에서 뺀다(현재 주 것이 main 에 있다 — 이력 행 `period_scorecard.jsonl` 만 올린다).
+8. **STEP 7** — 알림 첫 줄 「늦은 글 <KEY>」.

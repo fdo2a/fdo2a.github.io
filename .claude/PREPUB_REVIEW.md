@@ -270,3 +270,43 @@ KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`k
   STEP 4 를 하지 않는다. 세운 세션은 STEP 0 의 `HOLD`(또는 `acquire` exit 6)에서 끝나고, 고친 코드 push 가 풀거나 사람이
   `unhold` 한다 — 세션이 06:00 JST 에 넘어가면 그날 글은 없다. 사람이 풀 때 지우는 기록은 `reviews/prepublish/jp/<S>.json`.
 - **보고**: `발행 전 검토 — <reviewed|fallback 이유> · 정확성 지적 n(반영 n·기각 n) · 문체 후보 n(기록만) · 요약 오류 n(guid)`.
+
+## 9. 주간 3종 (WEEKLY_ORCHESTRATOR STEP 4-R·5-R·6, JAPAN_ORCHESTRATOR STEP 3.5, 2026-12-03)
+
+위 1-5 를 섹션 `us-weekly`·`kr-weekly`·`jp-weekly` 로 하되 아래만 다르다. 명령 전체는 두 지시문에 있다.
+설계: `../plans/attachments/2026-11-17-prepub-all/weekly_prepub_design_v1.md` v1.4 + 12/03 「받아」(로컬).
+
+| 글 | 섹션 | 작업 폴더 | 초안 | 발행 | 잠금 | 자리 |
+|---|---|---|---|---|---|---|
+| US | `us-weekly` | `USW_DIR=$(mktemp -d /tmp/prepub-usw.XXXXXX)` | `weekly_<KEY>.html` | `weekly/<KEY>.html` | `weekly-<KEY>` | STEP 4 끝 4-R |
+| KR | `kr-weekly` | `KRW_DIR=$(mktemp -d /tmp/prepub-krw.XXXXXX)` | `kr_weekly_<KEY>.html` | `kr/weekly/<KEY>.html` | `weekly-<KEY>` | STEP 5 끝 5-R |
+| 일본 | `jp-weekly` | `JPW_DIR=$(mktemp -d /tmp/prepub-jpw.XXXXXX)` | `japan_<KEY>.html` | `japan/posts/<KEY>.html` | `japan-<KEY>` | STEP 3.5 |
+
+- **날짜 칸은 그 주 ISO 금요일** `WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)` — 기록 `reviews/prepublish/<섹션>/$WD.json`,
+  요청 ID `<섹션>-$WD-…`. 글 경로는 `WD` 의 ISO 주로 되짚는다. `--notes`·`--data-commit` 은 쓰지 않는다.
+- **근거는 묶음에 싣는다** — `submit` 이 이 런이 만든 파일(recap·진단·스코어카드·KR 집계·`kr_flows.json`)은 작업 공간 판을,
+  나머지(원장·일간 글·지난주 집계)는 HEAD 와 바이트가 같을 때만 싣는다. 다르거나 없으면 exit 10 → 세운다. STEP 5 가
+  `kr/period.py --refinalize` 로 다시 만든 KR 집계는 그대로 받는다. US 진단의 `next_events`(작성자 meta 에서 옮긴 칸)는 묶음에서 뺀다.
+- **판정 표시를 달지 않는다** — 기다리는 동안과 고치는 동안 9분마다 표시 없는 `renew`. 죽으면 재시도가 처음부터 다시 쓰고 다시 검토한다.
+- **판정**(2): 근거는 작업 공간의 같은 파일이다(일간 글은 `posts/`·`kr/posts/` 그대로).
+
+| 지적이 가리키는 곳 | 받아들였을 때 |
+|---|---|
+| 작성자 산문(US) | 작성자가 `.body.html` 의 그 문단만 → 조립 → 숫자 칸 → `check_period` → 가독성·문체 셋 |
+| 작성자 산문(KR) | 같은 작성자가 `kr_weekly_<KEY>.html` 의 그 문단만 → 숫자 칸 → STEP 5 게이트 전부 |
+| 작성자 산문(일본) | `japan-report-writer` 가 그 문단만 → 조립 → STEP 3 게이트 넷 |
+| 일본 「이번 주 뉴스」 요약 문단 | 작성자가 그 기사 자리표시를 뺀다(마지막 하나면 다른 후보로). 뉴스 파일은 고치지 않는다 — 보고에 guid |
+| 집계·코드가 쓴 표·라벨(「집계·코드」) | 고칠 길이 없다 → `--state recovery_needed` 로 세운다(코드·집계를 고친 push 가 푼다) |
+
+  **숫자 칸 규칙은 검토 수정에도 그대로다** — 첫 판(`*.first.html`)은 다시 복사하지 않고, 숫자가 든 문장을 지우거나 다시 쓰면
+  `*.removed.json` 에 `{number, sentence, reason: "발행 전 검토 수정"}` 을 **더한다**(앞 기록을 지우지 않는다). 그 뒤 `fill_numbers.py`·
+  `check_number_sources.py` 를 그 STEP 의 인자 그대로 다시 돈다.
+  작성자 호출은 글마다 2번까지(수정 1 + 게이트 되돌림 1, `model: "opus"`), 넘으면 `recovery_needed`. 고친 뒤 다시 제출하지 않는다.
+- **문체(3)는 고치지 않는다** — 기록만.
+- **세우기 — US·KR 은 발행 push 뒤로 미룬다**(§5-2: `hold --push` 뒤 그 클론은 커밋하지 않는다). exit 10 이 난 글은 「선 글」로
+  적어 두고(부호와 작업 폴더) 옮기지 않은 채 다음 STEP 으로 간다. STEP 6 이 통과한 글을 커밋·push 한 **뒤** 선 글마다 `hold --push`,
+  잠금은 한 번(어느 줄이든 `lock=hold:<부호>` 면 `hold weekly-<KEY> <부호>`, 전부 `lock=release` 면 `release`). 일본은 exit 10 에서 곧바로 세운다.
+- PushNotification `[US 주간 막힘]`·`[KR 주간 막힘]`·`[일본 주간 막힘] <KEY> · <reason> · 다음: …`. 세운 주는 재시도 판정이 `HOLD`,
+  루틴의 `acquire` 는 exit 6 — 고친 코드 push 가 풀거나(`resume_on_fix.py`, 주당 3번) 사람이 `unhold`. 지난 2주 안의 주는 풀린 뒤
+  재시도가 `LATE <KEY>` 로 그 주 자료로 낸다(두 지시문 「늦은 글」). 사람이 풀 때 지우는 기록은 `reviews/prepublish/<섹션>/$WD.json`.
+- **보고**: 글마다 `발행 전 검토 — <reviewed|fallback 이유> · 정확성 지적 n(반영 n·기각 n) · 집계·코드 n · 문체 후보 n(기록만)`.

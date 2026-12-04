@@ -10,7 +10,7 @@ python3 scripts/ci/routine_due.py japan-key    # → <KEY> <그 주 금요일> <
 
 첫 값이 `<KEY>`(오늘보다 앞선 마지막 금요일이 속한 ISO 주), 둘째가 스냅샷 종료일인 그 금요일, 셋째가 MOF 게시일이다. 날짜 산술로 다시 만들지 않는다. `japan/posts/<KEY>.html` 이 이미 있으면 끝낸다 — **이 가드는 수집 뒤에 둔다**(STEP 1 이 끝난 다음 다시 확인).
 
-**선점 잠금 — 다른 파일을 읽기 전에.** `bash scripts/ci/run_lock.sh acquire japan-<KEY> 240` — exit 3 이면 다른 런이 작성 중이니 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). STEP 2 작성자를 부르기 직전과 돌아온 직후, STEP 4 커밋 직전에 `bash scripts/ci/run_lock.sh renew japan-<KEY>` — exit 3 이면 잠금을 잃었으니 커밋하지 않고 끝낸다. 쓰지 않고 끝나는 경로(가드·수집 실패)에서는 `bash scripts/ci/run_lock.sh release japan-<KEY>` 로 풀고 끝낸다. **release 는 ref 를 지우지 않고 `released` 표시 커밋으로 바꾼다**(클라우드는 ref 삭제 push 를 거부한다 — 2026-10-20). release 가 **exit 4·5 면 잠금이 남아 재시도 루틴이 stale 까지 BUSY 로 막힌다** — 이 가드가 평소 알리지 않고 끝나는 경로라도 release 출력을 붙여 PushNotification 으로 보고한다. exit 0 은 풀렸거나 이미 남의 것이다.
+**선점 잠금 — 다른 파일을 읽기 전에.** `bash scripts/ci/run_lock.sh acquire japan-<KEY> 240` — exit 3 이면 다른 런이 작성 중이니 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **exit 6 이면 발행 전 검토가 세운 주다**(2026-12-03) — 「held」만 보고하고 끝낸다(PREPUB_REVIEW §9). 재시도 판정이 `HOLD` 면 이 런은 뜨지 않는다. 재시도 루틴 Step 1 의 줄이 `LATE <KEY> …` 면 맨 끝 「늦은 글」 절로 간다. STEP 2 작성자를 부르기 직전과 돌아온 직후, STEP 4 커밋 직전에 `bash scripts/ci/run_lock.sh renew japan-<KEY>` — exit 3 이면 잠금을 잃었으니 커밋하지 않고 끝낸다. 쓰지 않고 끝나는 경로(가드·수집 실패)에서는 `bash scripts/ci/run_lock.sh release japan-<KEY>` 로 풀고 끝낸다. **release 는 ref 를 지우지 않고 `released` 표시 커밋으로 바꾼다**(클라우드는 ref 삭제 push 를 거부한다 — 2026-10-20). release 가 **exit 4·5 면 잠금이 남아 재시도 루틴이 stale 까지 BUSY 로 막힌다** — 이 가드가 평소 알리지 않고 끝나는 경로라도 release 출력을 붙여 PushNotification 으로 보고한다. exit 0 은 풀렸거나 이미 남의 것이다.
 
 ## STEP 1 — 스냅샷과 진단
 
@@ -48,6 +48,59 @@ python3 scripts/check_style.py $(pwd)/japan_<KEY>.html
 
 위반은 목록 그대로 writer 에게 돌려준다. `check_japan.py` 의 `! 경고` 줄은 발행을 막지 않는다 — exit 0 이면 writer 를 다시 부르지 않고 다음 게이트로 가며 경고 줄은 최종 보고에 옮긴다. 위반으로 writer 에게 돌려보낼 때만 경고 줄을 함께 붙인다. 윤문은 루틴에서 하지 않는다(2026-10-01). 발행 뒤 codex 문체 몫은 2026-11-06 부터 지적만 남기고 공개판을 바꾸지 않는다(`review_gate.STYLE_REWRITE`). 번역투는 writer 가 마감에서 고친다(2026-10-22, `scripts/scan_translationese.py`) — 게이트를 다 통과한 판으로 `python3 scripts/scan_translationese.py <html> | tail -1` 을 돌려 남은 개수를 최종 보고에 옮긴다. US 주간 STEP 4-b 참고.
 
+## STEP 3.5 — 발행 전 codex 검토 (2026-12-03, PREPUB_REVIEW §1-3·§9)
+
+검토를 끝내지 못한 글은 발행하지 않는다. 판정은 §2·§9 의 표대로 이 루틴이 한다.
+
+```bash
+WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)
+JPW_DIR=$(mktemp -d /tmp/prepub-jpw.XXXXXX)
+python3 scripts/prepub_review.py submit --section jp-weekly --date "$WD" --html japan_<KEY>.html --out "$JPW_DIR"
+python3 scripts/prepub_review.py wait --dir "$JPW_DIR" --minutes 9
+python3 scripts/prepub_review.py split --review "$JPW_DIR/review.md" --html japan_<KEY>.html --section jp-weekly --date "$WD" --out "$JPW_DIR"
+```
+
+`wait` 는 exit 11 인 동안 되풀이하고 사이마다 `bash scripts/ci/run_lock.sh renew japan-<KEY>`. 고칠 것이 있으면 작성자(`model: "opus"`,
+2번까지)가 그 문단만 → STEP 2 조립 → STEP 3 게이트 넷. 판정을 마치면:
+
+```bash
+python3 scripts/prepub_review.py facts-done --dir "$JPW_DIR" --html japan_<KEY>.html --applied "$APPLIED" --rejected "$REJECTED"
+```
+
+**어느 명령이든 exit 10 이면 곧바로 세우고 끝낸다**(일본은 같은 커밋에 다른 글이 없다):
+
+```bash
+python3 scripts/prepub_review.py hold --dir "$JPW_DIR" --section jp-weekly --date "$WD" --state recovery_needed --html japan_<KEY>.html --push
+```
+
+`--state` 는 `split` 의 exit 10 이면 `stale_html`, 수정·게이트 실패·「집계·코드」 지적이면 `recovery_needed`, 그 밖은 뺀다.
+`lock=hold:<부호>` 면 `bash scripts/ci/run_lock.sh hold japan-<KEY> <부호>`, `lock=release` 면 `bash scripts/ci/run_lock.sh release japan-<KEY>`.
+PushNotification `[일본 주간 막힘] <KEY> · <reason> · 다음: …`.
+
 ## STEP 4 — 발행
 
-커밋 직전에는 작업 중 변경이 있으니 `pull` 하지 않고 `git fetch -q origin main` 을 먼저 하고 — **실패하면 확인할 수 없으니 커밋하지 않고 끝낸다** — 성공했을 때만 `git cat-file -e origin/main:japan/posts/<KEY>.html` 로 본다. 있으면 다른 런이 발행한 것이니 커밋하지 않고 끝낸다. 아니면 `japan/posts/<KEY>.html` 로 옮기고 `japan/posts.json` 맨 앞에 `{key, title, headline, start_date, end_date}` 를 넣는다. 진단·뉴스 파일과 함께 **한 커밋**으로(스냅샷은 Actions 가 커밋했다 — 넣지 않는다) `bash scripts/ci/push_with_retry.sh`. PushNotification 으로 URL 을 보낸다.
+커밋 직전에는 작업 중 변경이 있으니 `pull` 하지 않고 `git fetch -q origin main` 을 먼저 하고 — **실패하면 확인할 수 없으니 커밋하지 않고 끝낸다** — 성공했을 때만 `git cat-file -e origin/main:japan/posts/<KEY>.html` 로 본다. 있으면 다른 런이 발행한 것이니 커밋하지 않고 끝낸다. 아니면 `japan/posts/<KEY>.html` 로 옮기고 검토 기록을 남긴다 — exit 10 이면 옮긴 파일을 지우고 STEP 3.5 의 세우기로 간다(부호 없음):
+
+```bash
+python3 scripts/prepub_review.py record --dir "$JPW_DIR" --html japan/posts/<KEY>.html --section jp-weekly --date "$WD"
+```
+
+`japan/posts.json` 맨 앞에 `{key, title, headline, start_date, end_date}` 를 넣는다. 진단·뉴스 파일·`reviews/prepublish/jp-weekly/$WD.json` 과 함께 **한 커밋**으로(스냅샷은 Actions 가 커밋했다 — 넣지 않는다) `bash scripts/ci/push_with_retry.sh`. PushNotification 으로 URL 을 보낸다.
+
+## 늦은 글 — 재시도 루틴의 `LATE <KEY>` (2026-12-03)
+
+지난 2주 안의 빠진 주를 그 주 자료로 낸다. 위 STEP 을 그대로 밟되 바뀌는 것만:
+
+1. **STEP 0** — `<KEY>` 는 그 줄에서 받는다(`japan-key` 를 쓰지 않는다). 그 주 금요일 = `WD`. 잠금은 `japan-<KEY>` 그대로.
+2. **STEP 1** — 스냅샷이 `STALE` 이면 워크플로를 띄우지 않고 잠금을 풀고 보고한다. `READY` 면 `diag` 앞에서 일정표를 그 금요일 판으로 갈아 놓는다:
+
+```bash
+LW=$(mktemp -d /tmp/japan-late.XXXXXX)
+CJ=$(git rev-list -1 --before="${WD}T23:59:59+09:00" origin/main)
+python3 scripts/ci/late_workspace.py pin --commit "$CJ" --dir japan/data > "$LW/pinned.txt"
+```
+
+   `japan/data/` 바로 아래의 날짜 없는 파일(`calendar.json` 등 손으로 채우는 누적 일정표)만 그 판이 된다 — 진단·뉴스처럼 키·날짜가
+   이름에 있는 파일은 HEAD 판이다.
+3. **STEP 2** — 작성자에게 「늦은 글」, meta.json 에 `"late": true, "published": "<오늘 KST YYYY-MM-DD>"`(조립이 머리에 「늦게 올린 글」 한 줄).
+4. **STEP 4** — 커밋 전에 `xargs git checkout HEAD -- < "$LW/pinned.txt"`(목록이 비었으면 건너뛴다). 알림 첫 줄 「늦은 글 <KEY>」.
