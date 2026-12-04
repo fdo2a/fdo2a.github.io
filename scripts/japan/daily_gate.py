@@ -444,12 +444,9 @@ def _news_writer_pieces(sec_html, news):
     return pieces, outside
 
 
-def _check_v2_prose(html, snap, news, exempt, verified, invented):
-    v = []
-    for m in _BAD_REF.finditer(html):
-        parts = m.group(1).split('.')
-        if parts[0] in ('facts', 'curve') or 'denom' in parts:
-            v.append(f'data-ref="{m.group(1)}" — TOPIX·업종·스프레드·분모 숫자는 작성자가 인용하지 않는다(생성 문장이 말한다)')
+def _writer_texts(html, news, exempt, verified):
+    """작성자 글 → (문장 목록, 뉴스 기사 블록 조각, 뉴스 절의 블록 밖 글). 범위: 본문(견해 절·코드 출력·읽기 지도·
+    뉴스 절 제외) + 뉴스 절의 블록 밖 글 + `<title>`·meta description. `_check_v2_prose` 와 만기 순서 검사가 같이 쓴다."""
     start = html.find('<div class="container">')
     end = html.find('<footer class="disclaimer">')
     region = html[start:end] if start != -1 and end > start else html
@@ -464,6 +461,16 @@ def _check_v2_prose(html, snap, news, exempt, verified, invented):
         pieces, outside_news = _news_writer_pieces(news_sec.group(0), news)
         region = region.replace(news_sec.group(0), ' ', 1)
     texts = _units(region) + _units(outside_news) + [u for t in _head_texts(html) for u in _units(t)]
+    return texts, pieces, outside_news
+
+
+def _check_v2_prose(html, snap, news, exempt, verified, invented):
+    v = []
+    for m in _BAD_REF.finditer(html):
+        parts = m.group(1).split('.')
+        if parts[0] in ('facts', 'curve') or 'denom' in parts:
+            v.append(f'data-ref="{m.group(1)}" — TOPIX·업종·스프레드·분모 숫자는 작성자가 인용하지 않는다(생성 문장이 말한다)')
+    texts, pieces, outside_news = _writer_texts(html, news, exempt, verified)
     for sent in texts:
         why = _banned(sent)
         if why:
@@ -488,6 +495,107 @@ def _check_v2_prose(html, snap, news, exempt, verified, invented):
         for n in sorted(_figures_of(text) - own):
             v.append(f'뉴스 블록의 제목·연결 문장에 그 기사 수집 필드에 없는 수치 {n} 이 있다')
     return v
+
+
+# 만기 순서 문장(2026-12-04, number-sources spec §22) — 11/05 「만기가 길수록 더 내렸다」 는 5년 −5.7 이 10년 −5.0 보다
+# 더 내린 날이었다. 키워드 뒤 **첫** 방향 말이 주장이다(「올랐고 길수록 더 올랐다」). 「덜·적게」 가 끼면 판정하지 않는다.
+_ORDER_KEY = re.compile(r'(?:만기가\s*)?(길수록|짧을수록|장기물일수록|단기물일수록)')
+_ORDER_UP = re.compile(r'올랐|올라|오른|오르|상승')
+_ORDER_DN = re.compile(r'내렸|내려|내린|내리|하락|떨어')
+_ORDER_LESS = re.compile(r'덜|적게')
+_ORDER_SUBJ = re.compile(r'만기|금리|JGB|국채|수익률|년물')     # 「길수록·짧을수록」 은 금리 문장일 때만
+_TENOR_KEY = re.compile(r'(\d+)Y')
+
+
+def _jgb_changes(snap):
+    """[(년, chg_bp)] — 있는 만기만, 숫자 순서. 여섯 만기 경로에서 20·40년이 빠진 날은 빠진 채로."""
+    out = []
+    for k, row in ((snap or {}).get('jgb') or {}).items():
+        m = _TENOR_KEY.fullmatch(str(k))
+        if m and isinstance(row, dict) and _finite(row.get('chg_bp')):
+            out.append((int(m.group(1)), row['chg_bp']))
+    return sorted(out)
+
+
+def _order_claim(sent):
+    """문장 → (긴 쪽인가, +1 오름 / −1 내림) 또는 None(순서 주장이 아니거나 판정하지 않는 꼴)."""
+    k = _ORDER_KEY.search(sent)
+    if not k or (k.group(1) in ('길수록', '짧을수록') and not _ORDER_SUBJ.search(sent)):
+        return None
+    rest = sent[k.end():]
+    up, dn = _ORDER_UP.search(rest), _ORDER_DN.search(rest)
+    if not up and not dn:
+        return None
+    verb = up if (up and (not dn or up.start() < dn.start())) else dn
+    if _ORDER_LESS.search(rest[:verb.start()]):
+        return None
+    return k.group(1) in ('길수록', '장기물일수록'), (1 if verb is up else -1)
+
+
+def _check_jgb_order(html, snap, news, exempt, verified):
+    """「(만기가) 길수록/짧을수록/장기물일수록/단기물일수록 + 올랐·내렸」 — 그날 만기 chg_bp 가 그 방향으로 단조
+    (소수 첫째 자리 동률 허용)이고 주장이 가리키는 끝 만기의 부호가 동사와 같을 때만 통과. 모든 스냅샷 판에 적용."""
+    v = []
+    texts = _writer_texts(html, news, exempt, verified)[0]
+    rows = _jgb_changes(snap)
+    shown = '·'.join(f'{y}년 {c:+.1f}' for y, c in rows) + 'bp'
+    for sent in texts:
+        claim = _order_claim(sent)
+        if claim is None:
+            continue
+        longer, d = claim
+        if len(rows) < 2:
+            v.append(f'만기 순서 문장을 확인할 만기 값이 둘 미만이다(스냅샷 jgb): 「{sent[:50]}」')
+            continue
+        seq = [round(d * c, 1) for _, c in rows]          # 주장 방향으로 클수록 「더」
+        if not longer:
+            seq = seq[::-1]                               # 짧은 쪽이 「더」 — 긴 만기에서 짧은 만기로
+        end = seq[-1]
+        if any(b < a for a, b in zip(seq, seq[1:])) or not end > 0:
+            v.append(f'만기 순서 문장이 그날 JGB 변화와 맞지 않는다({shown}): 「{sent[:50]}」')
+    return v
+
+
+# 「표본…가장」 + 종목(알림만, 2026-12-04) — 10/30 「도쿄전력이 6.97% 내려 표본에서 낙폭이 가장 컸다」(무라타제작소 −7.72%).
+_RANK_MIN = re.compile(r'(?:낙폭|하락률|하락 폭|하락폭)이?\s*가장\s*(?:컸|큰|크)|가장\s*(?:크게|많이)\s*(?:내렸|내린|하락|떨어)')
+_RANK_MAX = re.compile(r'(?:상승률|상승 폭|상승폭|오름폭)이?\s*가장\s*(?:컸|큰|크|높)|가장\s*(?:크게|많이)\s*(?:올랐|오른|상승|뛰)')
+_RANK_ABS = re.compile(r'가장\s*(?:크게|많이)\s*움직')
+
+
+def _pct(x):
+    return f'{x:+.2f}'.rstrip('0').rstrip('.') + '%'
+
+
+def _sample_rank_warnings(html, snap, news, exempt, verified):
+    """「표본」 과 「가장」 이 든 문장의 종목(「표본」 앞 마지막 표본 종목 이름, 긴 이름 먼저)이 그날 표본(`stocks`)의
+    최대(올랐)·최소(낙폭·내렸)·절댓값 최대(움직였다)가 아니면 경고 문구. 막지 않는다."""
+    st = [(x['name'], x['chg_pct']) for x in (snap or {}).get('stocks') or []
+          if isinstance(x, dict) and x.get('name') and _finite(x.get('chg_pct'))]
+    if not st:
+        return []
+    by = dict(st)
+    names = sorted(by, key=len, reverse=True)
+    name_re = re.compile('|'.join(re.escape(n) for n in names))
+    out = []
+    for sent in _writer_texts(html, news, exempt, verified)[0]:
+        at = sent.find('표본')
+        if at == -1 or '가장' not in sent[at:]:
+            continue
+        tail = sent[at:]
+        kind = ('abs' if _RANK_ABS.search(tail) else 'min' if _RANK_MIN.search(tail)
+                else 'max' if _RANK_MAX.search(tail) else None)
+        hits = [m.group(0) for m in name_re.finditer(sent[:at])]
+        if kind is None or not hits:
+            continue
+        name = hits[-1]
+        key = {'max': lambda x: x[1], 'min': lambda x: -x[1], 'abs': lambda x: abs(x[1])}[kind]
+        top = max(st, key=key)
+        if round(key((name, by[name])), 2) >= round(key(top), 2):
+            continue
+        word = {'max': '크게 오른', 'min': '크게 내린', 'abs': '크게 움직인'}[kind]
+        out.append(f'{name}({_pct(by[name])})은 그날 표본에서 가장 {word} 종목이 아니다 — 가장 {word} 종목은 '
+                   f'{top[0]}({_pct(top[1])}): 「{sent[:60]}」')
+    return list(dict.fromkeys(out))
 
 
 def _check_boj(html, boj, session, invented):
@@ -711,12 +819,13 @@ def _member_pairs(group):
     return out
 
 
-def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None, stocks=None):
+def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None, stocks=None, warn=None):
     """`tg` = 쓸 수 있는(`usable`) 텔레그램 파일 내용 또는 None, `pairs` 는 (id, 문단, 요약)을 받는다.
     `boj` = `build_japan_daily.boj_state` 결과(None 이면 실을 이벤트 없음 — 일본은행 절이 있으면 막힌다).
     `stocks` = 기여 묶음 종목 근거 파일(`build_japan_daily.stock_news_path`) 내용 또는 None.
     기여도 날(`daily_contrib.is_on`): 이동 문단은 일간 뉴스 또는 **그 묶음 종목의** 근거 기사를 인용할 수 있고, 숫자는 그 묶음
-    종목 값만(기사 숫자 없음), 인용이 없으면 「확인된 재료」, 「지수 기여」 는 이동 문단 안에서만."""
+    종목 값만(기사 숫자 없음), 인용이 없으면 「확인된 재료」, 「지수 기여」 는 이동 문단 안에서만.
+    `warn` = 막지 않는 알림 문구를 받을 목록(「표본…가장」 종목 순위, 2026-12-04) — 반환하는 위반 목록에는 넣지 않는다."""
     v = []
     boj = boj or {'due': [], 'diff': None, 'outlook_diff': None}
     boj_secs = [m.group(0) for m in _SEC.finditer(html) if m.group(1) == 'boj']
@@ -835,6 +944,9 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
     if v2:
         v += _invented(' '.join(_head_texts(html)))      # <title>·meta description 도 작성자 글이다
         v += _check_v2_prose(html, snap, news, exempt, verified + boj_secs, _invented)
+    v += _check_jgb_order(html, snap, news, exempt, verified + boj_secs)
+    if warn is not None:
+        warn += _sample_rank_warnings(html, snap, news, exempt, verified + boj_secs)
     if has_b:
         v += _check_b_numbers(html, snap, news, exempt, verified + boj_secs, contrib_day=contrib_day)
     if v2 and PF.has_perf(snap):
