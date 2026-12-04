@@ -1,0 +1,6908 @@
+{
+ "schema": 2,
+ "session": "2026-12-04",
+ "prev_session": "2026-12-03",
+ "cut": "16:30",
+ "scheduled_at": "workflow_dispatch",
+ "ran_at": "2026-12-04T10:39:49.464701+00:00",
+ "complete": true,
+ "fetch_status": {
+  "nikkei_csv": "ok",
+  "nikkei": "ok",
+  "contrib": "ok",
+  "topix": "ok",
+  "sectors": "ok",
+  "jgb_naver": "네이버 10Y 등락 사슬 불일치(2.749 − -0.043 ≠ 2.755) — 지표물 교체 의심",
+  "jgb": "ok",
+  "call_rate": "ok",
+  "curve_s2s10": "ok",
+  "curve_s10s30": "ok",
+  "macro": "ok",
+  "fx": "ok"
+ },
+ "indices": {
+  "nikkei": {
+   "value": 59944.73,
+   "ok": true,
+   "why": null,
+   "denom": {
+    "date": "2026-12-03",
+    "value": 61609.9,
+    "source": "nikkei_official"
+   },
+   "chg_pct": -2.7,
+   "source": "Nikkei Inc. official close"
+  }
+ },
+ "stocks": [
+  {
+   "code": "7203",
+   "name": "도요타",
+   "value": 3474.0,
+   "chg_pct": 0.78
+  },
+  {
+   "code": "7267",
+   "name": "혼다",
+   "value": 1834.0,
+   "chg_pct": 0.71
+  },
+  {
+   "code": "6902",
+   "name": "덴소",
+   "value": 1977.0,
+   "chg_pct": -0.05
+  },
+  {
+   "code": "6758",
+   "name": "소니그룹",
+   "value": 4247.0,
+   "chg_pct": -2.12
+  },
+  {
+   "code": "6501",
+   "name": "히타치",
+   "value": 5682.0,
+   "chg_pct": -1.49
+  },
+  {
+   "code": "6861",
+   "name": "키엔스",
+   "value": 15400.0,
+   "chg_pct": -3.48
+  },
+  {
+   "code": "8035",
+   "name": "도쿄일렉트론",
+   "value": 8536.0,
+   "chg_pct": -6.91
+  },
+  {
+   "code": "6857",
+   "name": "어드밴테스트",
+   "value": 27950.0,
+   "chg_pct": -5.83
+  },
+  {
+   "code": "6981",
+   "name": "무라타제작소",
+   "value": 5618.0,
+   "chg_pct": -4.97
+  },
+  {
+   "code": "6503",
+   "name": "미쓰비시전기",
+   "value": 5009.0,
+   "chg_pct": -1.75
+  },
+  {
+   "code": "7741",
+   "name": "HOYA",
+   "value": 25515.0,
+   "chg_pct": -1.22
+  },
+  {
+   "code": "8306",
+   "name": "미쓰비시UFJ",
+   "value": 3271.0,
+   "chg_pct": -2.47
+  },
+  {
+   "code": "8316",
+   "name": "스미토모미쓰이FG",
+   "value": 3125.0,
+   "chg_pct": -2.5
+  },
+  {
+   "code": "8411",
+   "name": "미즈호FG",
+   "value": 8000.0,
+   "chg_pct": -3.19
+  },
+  {
+   "code": "8766",
+   "name": "도쿄해상",
+   "value": 605.1,
+   "chg_pct": 0.03
+  },
+  {
+   "code": "9983",
+   "name": "패스트리테일링",
+   "value": 78890.0,
+   "chg_pct": -0.14
+  },
+  {
+   "code": "9984",
+   "name": "소프트뱅크그룹",
+   "value": 3169.0,
+   "chg_pct": -7.04
+  },
+  {
+   "code": "9432",
+   "name": "NTT",
+   "value": 173.5,
+   "chg_pct": 2.3
+  },
+  {
+   "code": "9433",
+   "name": "KDDI",
+   "value": 2802.0,
+   "chg_pct": -0.59
+  },
+  {
+   "code": "9434",
+   "name": "소프트뱅크",
+   "value": 240.8,
+   "chg_pct": 1.3
+  },
+  {
+   "code": "7974",
+   "name": "닌텐도",
+   "value": 8641.0,
+   "chg_pct": 1.14
+  },
+  {
+   "code": "6098",
+   "name": "리쿠르트",
+   "value": 16980.0,
+   "chg_pct": -1.74
+  },
+  {
+   "code": "4661",
+   "name": "오리엔탈랜드",
+   "value": 3775.0,
+   "chg_pct": -0.16
+  },
+  {
+   "code": "8058",
+   "name": "미쓰비시상사",
+   "value": 5335.0,
+   "chg_pct": -1.6
+  },
+  {
+   "code": "8031",
+   "name": "미쓰이물산",
+   "value": 4770.0,
+   "chg_pct": -0.52
+  },
+  {
+   "code": "8001",
+   "name": "이토추상사",
+   "value": 2356.0,
+   "chg_pct": -0.19
+  },
+  {
+   "code": "4063",
+   "name": "신에쓰화학",
+   "value": 5979.0,
+   "chg_pct": -3.35
+  },
+  {
+   "code": "4452",
+   "name": "가오",
+   "value": 4236.0,
+   "chg_pct": 0.21
+  },
+  {
+   "code": "4568",
+   "name": "다이이치산쿄",
+   "value": 2941.5,
+   "chg_pct": 2.15
+  },
+  {
+   "code": "4502",
+   "name": "다케다약품",
+   "value": 7394.0,
+   "chg_pct": -0.26
+  },
+  {
+   "code": "4519",
+   "name": "주가이제약",
+   "value": 7454.0,
+   "chg_pct": 0.26
+  },
+  {
+   "code": "6954",
+   "name": "화낙",
+   "value": 5526.0,
+   "chg_pct": -4.13
+  },
+  {
+   "code": "6367",
+   "name": "다이킨공업",
+   "value": 24300.0,
+   "chg_pct": 0.0
+  },
+  {
+   "code": "7011",
+   "name": "미쓰비시중공업",
+   "value": 3037.0,
+   "chg_pct": -2.32
+  },
+  {
+   "code": "6146",
+   "name": "디스코",
+   "value": 45760.0,
+   "chg_pct": -6.42
+  },
+  {
+   "code": "8801",
+   "name": "미쓰이부동산",
+   "value": 1503.5,
+   "chg_pct": -1.25
+  },
+  {
+   "code": "8802",
+   "name": "미쓰비시지쇼",
+   "value": 3983.0,
+   "chg_pct": -2.19
+  },
+  {
+   "code": "5401",
+   "name": "일본제철",
+   "value": 683.7,
+   "chg_pct": -1.44
+  },
+  {
+   "code": "1605",
+   "name": "INPEX",
+   "value": 3460.0,
+   "chg_pct": -1.2
+  },
+  {
+   "code": "9020",
+   "name": "JR동일본",
+   "value": 3981.0,
+   "chg_pct": 0.18
+  },
+  {
+   "code": "9501",
+   "name": "도쿄전력",
+   "value": 421.8,
+   "chg_pct": -6.99
+  },
+  {
+   "code": "2914",
+   "name": "JT",
+   "value": 6088.0,
+   "chg_pct": -0.51
+  },
+  {
+   "code": "1925",
+   "name": "다이와하우스",
+   "value": 2304.5,
+   "chg_pct": -0.37
+  }
+ ],
+ "movers": {
+  "report_date": "2026-12-04",
+  "universe": "닛케이 225",
+  "threshold_pct": null,
+  "basis": "contrib",
+  "groups": [
+   {
+    "id": "g1",
+    "industry": "전기·정밀",
+    "direction": "down",
+    "reasons": [
+     "지수 기여 하위"
+    ],
+    "members": [
+     {
+      "name": "어드밴테스트",
+      "change_pct": -5.83,
+      "close": 27950.0,
+      "code": "6857",
+      "contrib": -373.24
+     },
+     {
+      "name": "도쿄일렉트론",
+      "change_pct": -6.91,
+      "close": 8536.0,
+      "code": "8035",
+      "contrib": -320.59
+     }
+    ]
+   },
+   {
+    "id": "g2",
+    "industry": "정보통신·서비스",
+    "direction": "down",
+    "reasons": [
+     "지수 기여 하위"
+    ],
+    "members": [
+     {
+      "name": "소프트뱅크그룹",
+      "change_pct": -7.04,
+      "close": 3169.0,
+      "code": "9984",
+      "contrib": -194.17
+     }
+    ]
+   },
+   {
+    "id": "g3",
+    "industry": "정보통신·서비스",
+    "direction": "up",
+    "reasons": [
+     "지수 기여 상위"
+    ],
+    "members": [
+     {
+      "name": "코나미그룹",
+      "change_pct": 1.41,
+      "close": 30900.0,
+      "code": "9766",
+      "contrib": 14.5
+     },
+     {
+      "name": "노무라종합연구소",
+      "change_pct": 3.93,
+      "close": 7223.0,
+      "code": "4307",
+      "contrib": 9.2
+     }
+    ]
+   }
+  ]
+ },
+ "contrib": {
+  "ok": true,
+  "why": null,
+  "weights_date": "2026-11-30",
+  "weights_rolled": true,
+  "index_prev": 61609.9,
+  "index": 59944.73,
+  "index_change": -1665.17,
+  "sum": -1665.17,
+  "stocks": [
+   {
+    "code": "9766",
+    "name_ja": "コナミグループ",
+    "name_ko": "코나미그룹",
+    "sector17": 10,
+    "close": 30900.0,
+    "prev_close": 30470.0,
+    "chg_pct": 1.41,
+    "contrib": 14.4958
+   },
+   {
+    "code": "4307",
+    "name_ja": "野村総合研究所",
+    "name_ko": "노무라종합연구소",
+    "sector17": 10,
+    "close": 7223.0,
+    "prev_close": 6950.0,
+    "chg_pct": 3.93,
+    "contrib": 9.2036
+   },
+   {
+    "code": "4704",
+    "name_ja": "トレンドマイクロ",
+    "name_ko": "트렌드마이크로",
+    "sector17": 10,
+    "close": 8238.0,
+    "prev_close": 8001.0,
+    "chg_pct": 2.96,
+    "contrib": 7.989
+   },
+   {
+    "code": "6532",
+    "name_ja": "ベイカレント",
+    "name_ko": "베이커런트",
+    "sector17": 10,
+    "close": 14765.0,
+    "prev_close": 14560.0,
+    "chg_pct": 1.41,
+    "contrib": 6.9109
+   },
+   {
+    "code": "6702",
+    "name_ja": "富士通",
+    "name_ko": "후지쓰",
+    "sector17": 9,
+    "close": 3931.0,
+    "prev_close": 3731.0,
+    "chg_pct": 5.36,
+    "contrib": 6.742
+   },
+   {
+    "code": "4568",
+    "name_ja": "第一三共",
+    "name_ko": "다이이치산쿄",
+    "sector17": 5,
+    "close": 2941.5,
+    "prev_close": 2879.5,
+    "chg_pct": 2.15,
+    "contrib": 6.2697
+   },
+   {
+    "code": "4578",
+    "name_ja": "大塚ホールディングス",
+    "name_ko": "오쓰카홀딩스",
+    "sector17": 5,
+    "close": 13315.0,
+    "prev_close": 13135.0,
+    "chg_pct": 1.37,
+    "contrib": 6.0678
+   },
+   {
+    "code": "4507",
+    "name_ja": "塩野義製薬",
+    "name_ko": "시오노기제약",
+    "sector17": 5,
+    "close": 3441.0,
+    "prev_close": 3386.0,
+    "chg_pct": 1.62,
+    "contrib": 5.5618
+   },
+   {
+    "code": "9735",
+    "name_ja": "セコム",
+    "name_ko": "세콤",
+    "sector17": 10,
+    "close": 7787.0,
+    "prev_close": 7707.0,
+    "chg_pct": 1.04,
+    "contrib": 5.3935
+   },
+   {
+    "code": "7203",
+    "name_ja": "トヨタ自動車",
+    "name_ko": "도요타",
+    "sector17": 6,
+    "close": 3474.0,
+    "prev_close": 3447.0,
+    "chg_pct": 0.78,
+    "contrib": 4.5508
+   },
+   {
+    "code": "4901",
+    "name_ja": "富士フイルムホールディングス",
+    "name_ko": "후지필름",
+    "sector17": 4,
+    "close": 3942.0,
+    "prev_close": 3900.0,
+    "chg_pct": 1.08,
+    "contrib": 4.2475
+   },
+   {
+    "code": "7974",
+    "name_ja": "任天堂",
+    "name_ko": "닌텐도",
+    "sector17": 10,
+    "close": 8641.0,
+    "prev_close": 8544.0,
+    "chg_pct": 1.14,
+    "contrib": 3.2701
+   },
+   {
+    "code": "4543",
+    "name_ja": "テルモ",
+    "name_ko": "테루모",
+    "sector17": 9,
+    "close": 2529.0,
+    "prev_close": 2517.5,
+    "chg_pct": 0.46,
+    "contrib": 3.1013
+   },
+   {
+    "code": "3697",
+    "name_ja": "ＳＨＩＦＴ",
+    "name_ko": "SHIFT",
+    "sector17": 10,
+    "close": 1272.0,
+    "prev_close": 1182.0,
+    "chg_pct": 7.61,
+    "contrib": 3.0347
+   },
+   {
+    "code": "2502",
+    "name_ja": "アサヒグループホールディングス",
+    "name_ko": "아사히그룹",
+    "sector17": 1,
+    "close": 1827.5,
+    "prev_close": 1801.5,
+    "chg_pct": 1.44,
+    "contrib": 2.6297
+   },
+   {
+    "code": "7267",
+    "name_ja": "本田技研工業",
+    "name_ko": "혼다",
+    "sector17": 6,
+    "close": 1834.0,
+    "prev_close": 1821.0,
+    "chg_pct": 0.71,
+    "contrib": 2.6294
+   },
+   {
+    "code": "2801",
+    "name_ja": "キッコーマン",
+    "name_ko": "깃코만",
+    "sector17": 1,
+    "close": 1778.0,
+    "prev_close": 1762.5,
+    "chg_pct": 0.88,
+    "contrib": 2.6124
+   },
+   {
+    "code": "8630",
+    "name_ja": "ＳＯＭＰＯホールディングス",
+    "name_ko": "SOMPO홀딩스",
+    "sector17": 16,
+    "close": 7367.0,
+    "prev_close": 7238.0,
+    "chg_pct": 1.78,
+    "contrib": 2.6091
+   },
+   {
+    "code": "6701",
+    "name_ja": "日本電気",
+    "name_ko": "NEC",
+    "sector17": 9,
+    "close": 5179.0,
+    "prev_close": 5052.0,
+    "chg_pct": 2.51,
+    "contrib": 2.1406
+   },
+   {
+    "code": "9064",
+    "name_ja": "ヤマトホールディングス",
+    "name_ko": "야마토홀딩스",
+    "sector17": 12,
+    "close": 2360.0,
+    "prev_close": 2302.0,
+    "chg_pct": 2.52,
+    "contrib": 1.9559
+   },
+   {
+    "code": "4519",
+    "name_ja": "中外製薬",
+    "name_ko": "주가이제약",
+    "sector17": 5,
+    "close": 7454.0,
+    "prev_close": 7435.0,
+    "chg_pct": 0.26,
+    "contrib": 1.9215
+   },
+   {
+    "code": "2501",
+    "name_ja": "サッポロビール",
+    "name_ko": "삿포로맥주",
+    "sector17": 1,
+    "close": 2187.5,
+    "prev_close": 2138.0,
+    "chg_pct": 2.32,
+    "contrib": 1.6681
+   },
+   {
+    "code": "7951",
+    "name_ja": "ヤマハ",
+    "name_ko": "야마하",
+    "sector17": 10,
+    "close": 1334.5,
+    "prev_close": 1318.5,
+    "chg_pct": 1.21,
+    "contrib": 1.6179
+   },
+   {
+    "code": "9432",
+    "name_ja": "ＮＴＴ",
+    "name_ko": "NTT",
+    "sector17": 10,
+    "close": 173.5,
+    "prev_close": 169.6,
+    "chg_pct": 2.3,
+    "contrib": 1.3142
+   },
+   {
+    "code": "2871",
+    "name_ja": "ニチレイ",
+    "name_ko": "니치레이",
+    "sector17": 1,
+    "close": 2336.0,
+    "prev_close": 2303.0,
+    "chg_pct": 1.43,
+    "contrib": 1.1121
+   },
+   {
+    "code": "9434",
+    "name_ja": "ソフトバンク",
+    "name_ko": "소프트뱅크",
+    "sector17": 10,
+    "close": 240.8,
+    "prev_close": 237.7,
+    "chg_pct": 1.3,
+    "contrib": 1.0447
+   },
+   {
+    "code": "2503",
+    "name_ja": "キリンホールディングス",
+    "name_ko": "기린홀딩스",
+    "sector17": 1,
+    "close": 3207.0,
+    "prev_close": 3178.0,
+    "chg_pct": 0.91,
+    "contrib": 0.9774
+   },
+   {
+    "code": "2002",
+    "name_ja": "日清製粉グループ本社",
+    "name_ko": "닛신제분그룹",
+    "sector17": 1,
+    "close": 2446.0,
+    "prev_close": 2423.5,
+    "chg_pct": 0.93,
+    "contrib": 0.7586
+   },
+   {
+    "code": "8725",
+    "name_ja": "ＭＳ＆ＡＤインシュアランスグループホールディングス",
+    "name_ko": "MS&AD",
+    "sector17": 16,
+    "close": 5454.0,
+    "prev_close": 5430.0,
+    "chg_pct": 0.44,
+    "contrib": 0.7283
+   },
+   {
+    "code": "2269",
+    "name_ja": "明治ホールディングス",
+    "name_ko": "메이지홀딩스",
+    "sector17": 1,
+    "close": 4776.0,
+    "prev_close": 4725.0,
+    "chg_pct": 1.08,
+    "contrib": 0.688
+   },
+   {
+    "code": "7751",
+    "name_ja": "キヤノン",
+    "name_ko": "캐논",
+    "sector17": 9,
+    "close": 5092.0,
+    "prev_close": 5079.0,
+    "chg_pct": 0.26,
+    "contrib": 0.6574
+   },
+   {
+    "code": "4452",
+    "name_ja": "花王",
+    "name_ko": "가오",
+    "sector17": 4,
+    "close": 4236.0,
+    "prev_close": 4227.0,
+    "chg_pct": 0.21,
+    "contrib": 0.6068
+   },
+   {
+    "code": "9697",
+    "name_ja": "カプコン",
+    "name_ko": "캡콤",
+    "sector17": 10,
+    "close": 4359.0,
+    "prev_close": 4347.0,
+    "chg_pct": 0.28,
+    "contrib": 0.4045
+   },
+   {
+    "code": "9602",
+    "name_ja": "東宝",
+    "name_ko": "도호",
+    "sector17": 10,
+    "close": 1920.0,
+    "prev_close": 1896.5,
+    "chg_pct": 1.24,
+    "contrib": 0.3962
+   },
+   {
+    "code": "9007",
+    "name_ja": "小田急電鉄",
+    "name_ko": "오다큐전철",
+    "sector17": 12,
+    "close": 1772.0,
+    "prev_close": 1750.0,
+    "chg_pct": 1.26,
+    "contrib": 0.3712
+   },
+   {
+    "code": "9008",
+    "name_ja": "京王電鉄",
+    "name_ko": "게이오전철",
+    "sector17": 12,
+    "close": 729.2,
+    "prev_close": 719.2,
+    "chg_pct": 1.39,
+    "contrib": 0.3369
+   },
+   {
+    "code": "2282",
+    "name_ja": "日本ハム",
+    "name_ko": "닛폰햄",
+    "sector17": 1,
+    "close": 2050.0,
+    "prev_close": 2044.0,
+    "chg_pct": 0.29,
+    "contrib": 0.3034
+   },
+   {
+    "code": "3861",
+    "name_ja": "王子ホールディングス",
+    "name_ko": "오지홀딩스",
+    "sector17": 4,
+    "close": 840.5,
+    "prev_close": 834.1,
+    "chg_pct": 0.77,
+    "contrib": 0.2156
+   },
+   {
+    "code": "9005",
+    "name_ja": "東急",
+    "name_ko": "도큐",
+    "sector17": 12,
+    "close": 1548.5,
+    "prev_close": 1538.0,
+    "chg_pct": 0.68,
+    "contrib": 0.1769
+   },
+   {
+    "code": "1332",
+    "name_ja": "ニッスイ",
+    "name_ko": "닛스이",
+    "sector17": 1,
+    "close": 1105.0,
+    "prev_close": 1100.0,
+    "chg_pct": 0.45,
+    "contrib": 0.1686
+   },
+   {
+    "code": "9201",
+    "name_ja": "日本航空",
+    "name_ko": "일본항공",
+    "sector17": 12,
+    "close": 3525.0,
+    "prev_close": 3520.0,
+    "chg_pct": 0.14,
+    "contrib": 0.1685
+   },
+   {
+    "code": "8766",
+    "name_ja": "東京海上ホールディングス",
+    "name_ko": "도쿄해상",
+    "sector17": 16,
+    "close": 605.1,
+    "prev_close": 604.9,
+    "chg_pct": 0.03,
+    "contrib": 0.1517
+   },
+   {
+    "code": "6753",
+    "name_ja": "シャープ",
+    "name_ko": "샤프",
+    "sector17": 9,
+    "close": 432.0,
+    "prev_close": 428.0,
+    "chg_pct": 0.93,
+    "contrib": 0.1351
+   },
+   {
+    "code": "9020",
+    "name_ja": "東日本旅客鉄道",
+    "name_ko": "JR동일본",
+    "sector17": 12,
+    "close": 3981.0,
+    "prev_close": 3974.0,
+    "chg_pct": 0.18,
+    "contrib": 0.0708
+   },
+   {
+    "code": "2432",
+    "name_ja": "ディー・エヌ・エー",
+    "name_ko": "DeNA",
+    "sector17": 10,
+    "close": 2626.0,
+    "prev_close": 2624.0,
+    "chg_pct": 0.08,
+    "contrib": 0.0202
+   },
+   {
+    "code": "7270",
+    "name_ja": "ＳＵＢＡＲＵ",
+    "name_ko": "스바루",
+    "sector17": 6,
+    "close": 2799.0,
+    "prev_close": 2798.5,
+    "chg_pct": 0.02,
+    "contrib": 0.0169
+   },
+   {
+    "code": "9022",
+    "name_ja": "東海旅客鉄道",
+    "name_ko": "JR도카이",
+    "sector17": 12,
+    "close": 4391.0,
+    "prev_close": 4390.0,
+    "chg_pct": 0.02,
+    "contrib": 0.0169
+   },
+   {
+    "code": "9202",
+    "name_ja": "ＡＮＡホールディングス",
+    "name_ko": "ANA홀딩스",
+    "sector17": 12,
+    "close": 3252.0,
+    "prev_close": 3249.0,
+    "chg_pct": 0.09,
+    "contrib": 0.0101
+   },
+   {
+    "code": "9532",
+    "name_ja": "大阪瓦斯",
+    "name_ko": "오사카가스",
+    "sector17": 11,
+    "close": 6244.0,
+    "prev_close": 6243.0,
+    "chg_pct": 0.02,
+    "contrib": 0.0067
+   },
+   {
+    "code": "6367",
+    "name_ja": "ダイキン工業",
+    "name_ko": "다이킨공업",
+    "sector17": 8,
+    "close": 24300.0,
+    "prev_close": 24300.0,
+    "chg_pct": 0.0,
+    "contrib": 0.0
+   },
+   {
+    "code": "7211",
+    "name_ja": "三菱自動車工業",
+    "name_ko": "미쓰비시자동차",
+    "sector17": 6,
+    "close": 282.3,
+    "prev_close": 286.0,
+    "chg_pct": -1.29,
+    "contrib": -0.0125
+   },
+   {
+    "code": "6471",
+    "name_ja": "日本精工",
+    "name_ko": "닛폰세이코",
+    "sector17": 8,
+    "close": 977.1,
+    "prev_close": 977.7,
+    "chg_pct": -0.06,
+    "contrib": -0.0202
+   },
+   {
+    "code": "7261",
+    "name_ja": "マツダ",
+    "name_ko": "마쓰다",
+    "sector17": 6,
+    "close": 1034.5,
+    "prev_close": 1039.0,
+    "chg_pct": -0.43,
+    "contrib": -0.0303
+   },
+   {
+    "code": "7532",
+    "name_ja": "パン・パシフィック・インターナショナルホールディングス",
+    "name_ko": "PPIH",
+    "sector17": 14,
+    "close": 792.4,
+    "prev_close": 794.0,
+    "chg_pct": -0.2,
+    "contrib": -0.054
+   },
+   {
+    "code": "4689",
+    "name_ja": "ＬＩＮＥヤフー",
+    "name_ko": "LINE야후",
+    "sector17": 10,
+    "close": 517.1,
+    "prev_close": 521.3,
+    "chg_pct": -0.81,
+    "contrib": -0.0564
+   },
+   {
+    "code": "5411",
+    "name_ja": "ＪＦＥホールディングス",
+    "name_ko": "JFE홀딩스",
+    "sector17": 7,
+    "close": 1843.0,
+    "prev_close": 1862.0,
+    "chg_pct": -1.02,
+    "contrib": -0.0639
+   },
+   {
+    "code": "5406",
+    "name_ja": "神戸製鋼所",
+    "name_ko": "고베제강",
+    "sector17": 7,
+    "close": 1957.0,
+    "prev_close": 1976.5,
+    "chg_pct": -0.99,
+    "contrib": -0.0659
+   },
+   {
+    "code": "1808",
+    "name_ja": "長谷工コーポレーション",
+    "name_ko": "하세코",
+    "sector17": 3,
+    "close": 2530.5,
+    "prev_close": 2540.5,
+    "chg_pct": -0.39,
+    "contrib": -0.0675
+   },
+   {
+    "code": "9503",
+    "name_ja": "関西電力",
+    "name_ko": "간사이전력",
+    "sector17": 11,
+    "close": 2734.0,
+    "prev_close": 2761.5,
+    "chg_pct": -1.0,
+    "contrib": -0.0929
+   },
+   {
+    "code": "4324",
+    "name_ja": "電通グループ",
+    "name_ko": "덴쓰그룹",
+    "sector17": 10,
+    "close": 3589.0,
+    "prev_close": 3592.0,
+    "chg_pct": -0.08,
+    "contrib": -0.1011
+   },
+   {
+    "code": "9021",
+    "name_ja": "西日本旅客鉄道",
+    "name_ko": "JR서일본",
+    "sector17": 12,
+    "close": 3192.0,
+    "prev_close": 3207.0,
+    "chg_pct": -0.47,
+    "contrib": -0.1011
+   },
+   {
+    "code": "9501",
+    "name_ja": "東京電力ホールディングス",
+    "name_ko": "도쿄전력",
+    "sector17": 11,
+    "close": 421.8,
+    "prev_close": 453.5,
+    "chg_pct": -6.99,
+    "contrib": -0.1052
+   },
+   {
+    "code": "9502",
+    "name_ja": "中部電力",
+    "name_ko": "주부전력",
+    "sector17": 11,
+    "close": 2537.5,
+    "prev_close": 2575.5,
+    "chg_pct": -1.48,
+    "contrib": -0.1277
+   },
+   {
+    "code": "6902",
+    "name_ja": "デンソー",
+    "name_ko": "덴소",
+    "sector17": 6,
+    "close": 1977.0,
+    "prev_close": 1978.0,
+    "chg_pct": -0.05,
+    "contrib": -0.1348
+   },
+   {
+    "code": "6472",
+    "name_ja": "ＮＴＮ",
+    "name_ko": "NTN",
+    "sector17": 8,
+    "close": 329.2,
+    "prev_close": 333.8,
+    "chg_pct": -1.38,
+    "contrib": -0.1549
+   },
+   {
+    "code": "5401",
+    "name_ja": "日本製鉄",
+    "name_ko": "일본제철",
+    "sector17": 7,
+    "close": 683.7,
+    "prev_close": 693.7,
+    "chg_pct": -1.44,
+    "contrib": -0.1683
+   },
+   {
+    "code": "9001",
+    "name_ja": "東武鉄道",
+    "name_ko": "도부철도",
+    "sector17": 12,
+    "close": 2840.5,
+    "prev_close": 2867.0,
+    "chg_pct": -0.92,
+    "contrib": -0.1785
+   },
+   {
+    "code": "4208",
+    "name_ja": "ＵＢＥ",
+    "name_ko": "UBE",
+    "sector17": 4,
+    "close": 3340.0,
+    "prev_close": 3394.0,
+    "chg_pct": -1.59,
+    "contrib": -0.1825
+   },
+   {
+    "code": "9531",
+    "name_ja": "東京瓦斯",
+    "name_ko": "도쿄가스",
+    "sector17": 11,
+    "close": 7234.0,
+    "prev_close": 7262.0,
+    "chg_pct": -0.39,
+    "contrib": -0.1888
+   },
+   {
+    "code": "8308",
+    "name_ja": "りそなホールディングス",
+    "name_ko": "리소나홀딩스",
+    "sector17": 15,
+    "close": 2094.0,
+    "prev_close": 2152.5,
+    "chg_pct": -2.72,
+    "contrib": -0.1965
+   },
+   {
+    "code": "3086",
+    "name_ja": "Ｊ．フロントリテイリング",
+    "name_ko": "J.프런트리테일링",
+    "sector17": 14,
+    "close": 3171.0,
+    "prev_close": 3183.0,
+    "chg_pct": -0.38,
+    "contrib": -0.2023
+   },
+   {
+    "code": "4661",
+    "name_ja": "オリエンタルランド",
+    "name_ko": "오리엔탈랜드",
+    "sector17": 10,
+    "close": 3775.0,
+    "prev_close": 3781.0,
+    "chg_pct": -0.16,
+    "contrib": -0.2023
+   },
+   {
+    "code": "5233",
+    "name_ja": "太平洋セメント",
+    "name_ko": "다이헤이요시멘트",
+    "sector17": 3,
+    "close": 3874.0,
+    "prev_close": 3941.0,
+    "chg_pct": -1.7,
+    "contrib": -0.2261
+   },
+   {
+    "code": "8304",
+    "name_ja": "あおぞら銀行",
+    "name_ko": "아오조라은행",
+    "sector17": 15,
+    "close": 2897.5,
+    "prev_close": 2971.0,
+    "chg_pct": -2.47,
+    "contrib": -0.2477
+   },
+   {
+    "code": "3092",
+    "name_ja": "ＺＯＺＯ",
+    "name_ko": "ZOZO",
+    "sector17": 14,
+    "close": 1163.0,
+    "prev_close": 1165.5,
+    "chg_pct": -0.21,
+    "contrib": -0.2528
+   },
+   {
+    "code": "3401",
+    "name_ja": "帝人",
+    "name_ko": "데이진",
+    "sector17": 4,
+    "close": 1779.0,
+    "prev_close": 1817.5,
+    "chg_pct": -2.12,
+    "contrib": -0.2599
+   },
+   {
+    "code": "4151",
+    "name_ja": "協和キリン",
+    "name_ko": "교와기린",
+    "sector17": 5,
+    "close": 2706.0,
+    "prev_close": 2714.5,
+    "chg_pct": -0.31,
+    "contrib": -0.2866
+   },
+   {
+    "code": "8267",
+    "name_ja": "イオン",
+    "name_ko": "이온",
+    "sector17": 14,
+    "close": 1170.0,
+    "prev_close": 1173.0,
+    "chg_pct": -0.26,
+    "contrib": -0.3034
+   },
+   {
+    "code": "7752",
+    "name_ja": "リコー",
+    "name_ko": "리코",
+    "sector17": 9,
+    "close": 1637.5,
+    "prev_close": 1647.5,
+    "chg_pct": -0.61,
+    "contrib": -0.337
+   },
+   {
+    "code": "7202",
+    "name_ja": "いすゞ自動車",
+    "name_ko": "이스즈자동차",
+    "sector17": 6,
+    "close": 2058.0,
+    "prev_close": 2078.5,
+    "chg_pct": -0.99,
+    "contrib": -0.3453
+   },
+   {
+    "code": "9009",
+    "name_ja": "京成電鉄",
+    "name_ko": "게이세이전철",
+    "sector17": 12,
+    "close": 1616.5,
+    "prev_close": 1623.5,
+    "chg_pct": -0.43,
+    "contrib": -0.3539
+   },
+   {
+    "code": "7201",
+    "name_ja": "日産自動車",
+    "name_ko": "닛산자동차",
+    "sector17": 6,
+    "close": 241.0,
+    "prev_close": 252.0,
+    "chg_pct": -4.37,
+    "contrib": -0.3697
+   },
+   {
+    "code": "2768",
+    "name_ja": "双日",
+    "name_ko": "소지쓰",
+    "sector17": 13,
+    "close": 5017.0,
+    "prev_close": 5130.0,
+    "chg_pct": -2.2,
+    "contrib": -0.3805
+   },
+   {
+    "code": "4751",
+    "name_ja": "サイバーエージェント",
+    "name_ko": "사이버에이전트",
+    "sector17": 10,
+    "close": 1326.0,
+    "prev_close": 1341.0,
+    "chg_pct": -1.12,
+    "contrib": -0.4046
+   },
+   {
+    "code": "7733",
+    "name_ja": "オリンパス",
+    "name_ko": "올림푸스",
+    "sector17": 9,
+    "close": 2001.0,
+    "prev_close": 2004.0,
+    "chg_pct": -0.15,
+    "contrib": -0.4046
+   },
+   {
+    "code": "3289",
+    "name_ja": "東急不動産ホールディングス",
+    "name_ko": "도큐부동산",
+    "sector17": 17,
+    "close": 1164.5,
+    "prev_close": 1178.5,
+    "chg_pct": -1.19,
+    "contrib": -0.4722
+   },
+   {
+    "code": "8750",
+    "name_ja": "第一ライフグループ",
+    "name_ko": "다이이치생명",
+    "sector17": 16,
+    "close": 1816.0,
+    "prev_close": 1855.5,
+    "chg_pct": -2.13,
+    "contrib": -0.532
+   },
+   {
+    "code": "4061",
+    "name_ja": "デンカ",
+    "name_ko": "덴카",
+    "sector17": 4,
+    "close": 2819.5,
+    "prev_close": 2903.0,
+    "chg_pct": -2.88,
+    "contrib": -0.5632
+   },
+   {
+    "code": "4183",
+    "name_ja": "三井化学",
+    "name_ko": "미쓰이화학",
+    "sector17": 4,
+    "close": 1698.0,
+    "prev_close": 1740.0,
+    "chg_pct": -2.41,
+    "contrib": -0.5659
+   },
+   {
+    "code": "1605",
+    "name_ja": "ＩＮＰＥＸ",
+    "name_ko": "INPEX",
+    "sector17": 2,
+    "close": 3460.0,
+    "prev_close": 3502.0,
+    "chg_pct": -1.2,
+    "contrib": -0.5662
+   },
+   {
+    "code": "1925",
+    "name_ja": "大和ハウス工業",
+    "name_ko": "다이와하우스",
+    "sector17": 3,
+    "close": 2304.5,
+    "prev_close": 2313.0,
+    "chg_pct": -0.37,
+    "contrib": -0.5732
+   },
+   {
+    "code": "7012",
+    "name_ja": "川崎重工業",
+    "name_ko": "가와사키중공업",
+    "sector17": 6,
+    "close": 1771.5,
+    "prev_close": 1806.0,
+    "chg_pct": -1.91,
+    "contrib": -0.582
+   },
+   {
+    "code": "9107",
+    "name_ja": "川崎汽船",
+    "name_ko": "가와사키기선",
+    "sector17": 12,
+    "close": 3261.0,
+    "prev_close": 3281.0,
+    "chg_pct": -0.61,
+    "contrib": -0.6069
+   },
+   {
+    "code": "4005",
+    "name_ja": "住友化学",
+    "name_ko": "스미토모화학",
+    "sector17": 4,
+    "close": 471.0,
+    "prev_close": 489.5,
+    "chg_pct": -3.78,
+    "contrib": -0.6238
+   },
+   {
+    "code": "9101",
+    "name_ja": "日本郵船",
+    "name_ko": "닛폰유센",
+    "sector17": 12,
+    "close": 6923.0,
+    "prev_close": 6985.0,
+    "chg_pct": -0.89,
+    "contrib": -0.6271
+   },
+   {
+    "code": "4502",
+    "name_ja": "武田薬品工業",
+    "name_ko": "다케다약품",
+    "sector17": 5,
+    "close": 7394.0,
+    "prev_close": 7413.0,
+    "chg_pct": -0.26,
+    "contrib": -0.6405
+   },
+   {
+    "code": "1721",
+    "name_ja": "コムシスホールディングス",
+    "name_ko": "콤시스홀딩스",
+    "sector17": 3,
+    "close": 5749.0,
+    "prev_close": 5768.0,
+    "chg_pct": -0.33,
+    "contrib": -0.6406
+   },
+   {
+    "code": "5711",
+    "name_ja": "三菱マテリアル",
+    "name_ko": "미쓰비시머티리얼",
+    "sector17": 7,
+    "close": 3869.0,
+    "prev_close": 4066.0,
+    "chg_pct": -4.85,
+    "contrib": -0.6634
+   },
+   {
+    "code": "4755",
+    "name_ja": "楽天グループ",
+    "name_ko": "라쿠텐그룹",
+    "sector17": 10,
+    "close": 520.0,
+    "prev_close": 540.0,
+    "chg_pct": -3.7,
+    "contrib": -0.675
+   },
+   {
+    "code": "9147",
+    "name_ja": "ＮＩＰＰＯＮＥＸＰＲＥＳＳホールディングス",
+    "name_ko": "NIPPON EXPRESS",
+    "sector17": 12,
+    "close": 5915.0,
+    "prev_close": 5983.0,
+    "chg_pct": -1.14,
+    "contrib": -0.6878
+   },
+   {
+    "code": "8804",
+    "name_ja": "東京建物",
+    "name_ko": "도쿄다테모노",
+    "sector17": 17,
+    "close": 3292.0,
+    "prev_close": 3335.0,
+    "chg_pct": -1.29,
+    "contrib": -0.7248
+   },
+   {
+    "code": "5108",
+    "name_ja": "ブリヂストン",
+    "name_ko": "브리지스톤",
+    "sector17": 6,
+    "close": 4367.0,
+    "prev_close": 4378.0,
+    "chg_pct": -0.25,
+    "contrib": -0.7416
+   },
+   {
+    "code": "8001",
+    "name_ja": "伊藤忠商事",
+    "name_ko": "이토추상사",
+    "sector17": 13,
+    "close": 2356.0,
+    "prev_close": 2360.5,
+    "chg_pct": -0.19,
+    "contrib": -0.7585
+   },
+   {
+    "code": "3405",
+    "name_ja": "クラレ",
+    "name_ko": "구라레",
+    "sector17": 4,
+    "close": 1788.0,
+    "prev_close": 1810.5,
+    "chg_pct": -1.24,
+    "contrib": -0.7589
+   },
+   {
+    "code": "4188",
+    "name_ja": "三菱ケミカルグループ",
+    "name_ko": "미쓰비시케미컬",
+    "sector17": 4,
+    "close": 1102.5,
+    "prev_close": 1148.5,
+    "chg_pct": -4.01,
+    "contrib": -0.7758
+   },
+   {
+    "code": "1928",
+    "name_ja": "積水ハウス",
+    "name_ko": "세키스이하우스",
+    "sector17": 3,
+    "close": 3376.0,
+    "prev_close": 3400.0,
+    "chg_pct": -0.71,
+    "contrib": -0.809
+   },
+   {
+    "code": "9104",
+    "name_ja": "商船三井",
+    "name_ko": "쇼센미쓰이",
+    "sector17": 12,
+    "close": 6898.0,
+    "prev_close": 6980.0,
+    "chg_pct": -1.17,
+    "contrib": -0.8291
+   },
+   {
+    "code": "3436",
+    "name_ja": "ＳＵＭＣＯ",
+    "name_ko": "섬코",
+    "sector17": 3,
+    "close": 2246.0,
+    "prev_close": 2496.0,
+    "chg_pct": -10.02,
+    "contrib": -0.8403
+   },
+   {
+    "code": "7453",
+    "name_ja": "良品計画",
+    "name_ko": "료힌케이카쿠",
+    "sector17": 14,
+    "close": 4699.0,
+    "prev_close": 4712.0,
+    "chg_pct": -0.28,
+    "contrib": -0.8765
+   },
+   {
+    "code": "8411",
+    "name_ja": "みずほフィナンシャルグループ",
+    "name_ko": "미즈호FG",
+    "sector17": 15,
+    "close": 8000.0,
+    "prev_close": 8264.0,
+    "chg_pct": -3.19,
+    "contrib": -0.8908
+   },
+   {
+    "code": "4385",
+    "name_ja": "メルカリ",
+    "name_ko": "메루카리",
+    "sector17": 10,
+    "close": 3365.0,
+    "prev_close": 3392.0,
+    "chg_pct": -0.8,
+    "contrib": -0.9103
+   },
+   {
+    "code": "4042",
+    "name_ja": "東ソー",
+    "name_ko": "도소",
+    "sector17": 4,
+    "close": 2483.0,
+    "prev_close": 2537.5,
+    "chg_pct": -2.15,
+    "contrib": -0.9192
+   },
+   {
+    "code": "5020",
+    "name_ja": "ＥＮＥＯＳホールディングス",
+    "name_ko": "ENEOS",
+    "sector17": 2,
+    "close": 1239.0,
+    "prev_close": 1267.0,
+    "chg_pct": -2.21,
+    "contrib": -0.9442
+   },
+   {
+    "code": "4043",
+    "name_ja": "トクヤマ",
+    "name_ko": "도쿠야마",
+    "sector17": 4,
+    "close": 3615.0,
+    "prev_close": 3766.0,
+    "chg_pct": -4.01,
+    "contrib": -1.0181
+   },
+   {
+    "code": "5019",
+    "name_ja": "出光興産",
+    "name_ko": "이데미쓰코산",
+    "sector17": 2,
+    "close": 1220.0,
+    "prev_close": 1235.5,
+    "chg_pct": -1.25,
+    "contrib": -1.0447
+   },
+   {
+    "code": "2914",
+    "name_ja": "日本たばこ産業",
+    "name_ko": "JT",
+    "sector17": 1,
+    "close": 6088.0,
+    "prev_close": 6119.0,
+    "chg_pct": -0.51,
+    "contrib": -1.045
+   },
+   {
+    "code": "7013",
+    "name_ja": "ＩＨＩ",
+    "name_ko": "IHI",
+    "sector17": 8,
+    "close": 2561.0,
+    "prev_close": 2609.5,
+    "chg_pct": -1.86,
+    "contrib": -1.1443
+   },
+   {
+    "code": "5201",
+    "name_ja": "ＡＧＣ",
+    "name_ko": "AGC",
+    "sector17": 3,
+    "close": 4862.0,
+    "prev_close": 5042.0,
+    "chg_pct": -3.57,
+    "contrib": -1.2135
+   },
+   {
+    "code": "7912",
+    "name_ja": "大日本印刷",
+    "name_ko": "다이닛폰인쇄",
+    "sector17": 10,
+    "close": 2606.0,
+    "prev_close": 2642.0,
+    "chg_pct": -1.36,
+    "contrib": -1.2136
+   },
+   {
+    "code": "8795",
+    "name_ja": "Ｔ＆Ｄホールディングス",
+    "name_ko": "T&D홀딩스",
+    "sector17": 16,
+    "close": 4901.0,
+    "prev_close": 5085.0,
+    "chg_pct": -3.62,
+    "contrib": -1.2413
+   },
+   {
+    "code": "6326",
+    "name_ja": "クボタ",
+    "name_ko": "구보타",
+    "sector17": 8,
+    "close": 2470.5,
+    "prev_close": 2507.5,
+    "chg_pct": -1.48,
+    "contrib": -1.2476
+   },
+   {
+    "code": "7731",
+    "name_ja": "ニコン",
+    "name_ko": "니콘",
+    "sector17": 9,
+    "close": 1605.0,
+    "prev_close": 1642.0,
+    "chg_pct": -2.25,
+    "contrib": -1.2479
+   },
+   {
+    "code": "6302",
+    "name_ja": "住友重機械工業",
+    "name_ko": "스미토모중기계",
+    "sector17": 8,
+    "close": 5050.0,
+    "prev_close": 5247.0,
+    "chg_pct": -3.75,
+    "contrib": -1.3276
+   },
+   {
+    "code": "8354",
+    "name_ja": "ふくおかフィナンシャルグループ",
+    "name_ko": "후쿠오카FG",
+    "sector17": 15,
+    "close": 6529.0,
+    "prev_close": 6729.0,
+    "chg_pct": -2.97,
+    "contrib": -1.3485
+   },
+   {
+    "code": "8252",
+    "name_ja": "丸井グループ",
+    "name_ko": "마루이그룹",
+    "sector17": 14,
+    "close": 2790.5,
+    "prev_close": 2831.5,
+    "chg_pct": -1.45,
+    "contrib": -1.382
+   },
+   {
+    "code": "6178",
+    "name_ja": "日本郵政",
+    "name_ko": "일본우정",
+    "sector17": 10,
+    "close": 2384.0,
+    "prev_close": 2426.5,
+    "chg_pct": -1.75,
+    "contrib": -1.4323
+   },
+   {
+    "code": "3402",
+    "name_ja": "東レ",
+    "name_ko": "도레이",
+    "sector17": 4,
+    "close": 1477.0,
+    "prev_close": 1520.0,
+    "chg_pct": -2.83,
+    "contrib": -1.4503
+   },
+   {
+    "code": "4506",
+    "name_ja": "住友ファーマ",
+    "name_ko": "스미토모파마",
+    "sector17": 5,
+    "close": 1965.5,
+    "prev_close": 2009.0,
+    "chg_pct": -2.17,
+    "contrib": -1.4662
+   },
+   {
+    "code": "6770",
+    "name_ja": "アルプスアルパイン",
+    "name_ko": "알프스알파인",
+    "sector17": 9,
+    "close": 1896.5,
+    "prev_close": 1940.5,
+    "chg_pct": -2.27,
+    "contrib": -1.4837
+   },
+   {
+    "code": "8309",
+    "name_ja": "三井住友トラストグループ",
+    "name_ko": "미쓰이스미토모트러스트",
+    "sector17": 15,
+    "close": 1686.5,
+    "prev_close": 1742.0,
+    "chg_pct": -3.19,
+    "contrib": -1.4968
+   },
+   {
+    "code": "8604",
+    "name_ja": "野村ホールディングス",
+    "name_ko": "노무라홀딩스",
+    "sector17": 16,
+    "close": 1424.5,
+    "prev_close": 1472.5,
+    "chg_pct": -3.26,
+    "contrib": -1.6172
+   },
+   {
+    "code": "8316",
+    "name_ja": "三井住友フィナンシャルグループ",
+    "name_ko": "스미토모미쓰이FG",
+    "sector17": 15,
+    "close": 3125.0,
+    "prev_close": 3205.0,
+    "chg_pct": -2.5,
+    "contrib": -1.6185
+   },
+   {
+    "code": "5631",
+    "name_ja": "日本製鋼所",
+    "name_ko": "닛폰세이코쇼",
+    "sector17": 8,
+    "close": 5069.0,
+    "prev_close": 5310.0,
+    "chg_pct": -4.54,
+    "contrib": -1.626
+   },
+   {
+    "code": "4911",
+    "name_ja": "資生堂",
+    "name_ko": "시세이도",
+    "sector17": 4,
+    "close": 4352.0,
+    "prev_close": 4401.0,
+    "chg_pct": -1.11,
+    "contrib": -1.6516
+   },
+   {
+    "code": "8031",
+    "name_ja": "三井物産",
+    "name_ko": "미쓰이물산",
+    "sector17": 13,
+    "close": 4770.0,
+    "prev_close": 4795.0,
+    "chg_pct": -0.52,
+    "contrib": -1.6855
+   },
+   {
+    "code": "2413",
+    "name_ja": "エムスリー",
+    "name_ko": "엠스리",
+    "sector17": 10,
+    "close": 1688.5,
+    "prev_close": 1709.5,
+    "chg_pct": -1.23,
+    "contrib": -1.6993
+   },
+   {
+    "code": "8233",
+    "name_ja": "高島屋",
+    "name_ko": "다카시마야",
+    "sector17": 14,
+    "close": 2093.0,
+    "prev_close": 2144.5,
+    "chg_pct": -2.4,
+    "contrib": -1.7362
+   },
+   {
+    "code": "6841",
+    "name_ja": "横河電機",
+    "name_ko": "요코가와전기",
+    "sector17": 9,
+    "close": 4374.0,
+    "prev_close": 4426.0,
+    "chg_pct": -1.17,
+    "contrib": -1.7532
+   },
+   {
+    "code": "5301",
+    "name_ja": "東海カーボン",
+    "name_ko": "도카이카본",
+    "sector17": 3,
+    "close": 1551.0,
+    "prev_close": 1604.5,
+    "chg_pct": -3.33,
+    "contrib": -1.8035
+   },
+   {
+    "code": "7186",
+    "name_ja": "横浜フィナンシャルグループ",
+    "name_ko": "요코하마FG",
+    "sector17": 15,
+    "close": 1609.5,
+    "prev_close": 1663.0,
+    "chg_pct": -3.22,
+    "contrib": -1.8042
+   },
+   {
+    "code": "4523",
+    "name_ja": "エーザイ",
+    "name_ko": "에자이",
+    "sector17": 5,
+    "close": 5599.0,
+    "prev_close": 5654.0,
+    "chg_pct": -0.97,
+    "contrib": -1.854
+   },
+   {
+    "code": "5714",
+    "name_ja": "ＤＯＷＡホールディングス",
+    "name_ko": "DOWA홀딩스",
+    "sector17": 7,
+    "close": 7843.0,
+    "prev_close": 8120.0,
+    "chg_pct": -3.41,
+    "contrib": -1.8674
+   },
+   {
+    "code": "3407",
+    "name_ja": "旭化成",
+    "name_ko": "아사히카세이",
+    "sector17": 4,
+    "close": 1664.5,
+    "prev_close": 1721.0,
+    "chg_pct": -3.28,
+    "contrib": -1.9054
+   },
+   {
+    "code": "8801",
+    "name_ja": "三井不動産",
+    "name_ko": "미쓰이부동산",
+    "sector17": 17,
+    "close": 1503.5,
+    "prev_close": 1522.5,
+    "chg_pct": -1.25,
+    "contrib": -1.9214
+   },
+   {
+    "code": "8002",
+    "name_ja": "丸紅",
+    "name_ko": "마루베니",
+    "sector17": 13,
+    "close": 4781.0,
+    "prev_close": 4838.0,
+    "chg_pct": -1.18,
+    "contrib": -1.9218
+   },
+   {
+    "code": "6103",
+    "name_ja": "オークマ",
+    "name_ko": "오쿠마",
+    "sector17": 8,
+    "close": 4000.0,
+    "prev_close": 4145.0,
+    "chg_pct": -3.5,
+    "contrib": -1.9541
+   },
+   {
+    "code": "5214",
+    "name_ja": "日本電気硝子",
+    "name_ko": "닛폰덴키가라스",
+    "sector17": 3,
+    "close": 4860.0,
+    "prev_close": 5067.0,
+    "chg_pct": -4.09,
+    "contrib": -2.0933
+   },
+   {
+    "code": "1803",
+    "name_ja": "清水建設",
+    "name_ko": "시미즈건설",
+    "sector17": 3,
+    "close": 2221.0,
+    "prev_close": 2284.5,
+    "chg_pct": -2.78,
+    "contrib": -2.1406
+   },
+   {
+    "code": "4503",
+    "name_ja": "アステラス製薬",
+    "name_ko": "아스텔라스제약",
+    "sector17": 5,
+    "close": 2977.0,
+    "prev_close": 2990.0,
+    "chg_pct": -0.43,
+    "contrib": -2.1911
+   },
+   {
+    "code": "9843",
+    "name_ja": "ニトリホールディングス",
+    "name_ko": "니토리",
+    "sector17": 14,
+    "close": 3647.0,
+    "prev_close": 3674.0,
+    "chg_pct": -0.73,
+    "contrib": -2.2753
+   },
+   {
+    "code": "6473",
+    "name_ja": "ジェイテクト",
+    "name_ko": "제이텍트",
+    "sector17": 6,
+    "close": 2003.0,
+    "prev_close": 2071.0,
+    "chg_pct": -3.28,
+    "contrib": -2.2917
+   },
+   {
+    "code": "8601",
+    "name_ja": "大和証券グループ本社",
+    "name_ko": "다이와증권그룹",
+    "sector17": 16,
+    "close": 1703.5,
+    "prev_close": 1771.5,
+    "chg_pct": -3.84,
+    "contrib": -2.2921
+   },
+   {
+    "code": "5101",
+    "name_ja": "横浜ゴム",
+    "name_ko": "요코하마고무",
+    "sector17": 6,
+    "close": 6992.0,
+    "prev_close": 7128.0,
+    "chg_pct": -1.91,
+    "contrib": -2.2922
+   },
+   {
+    "code": "8253",
+    "name_ja": "クレディセゾン",
+    "name_ko": "크레디세존",
+    "sector17": 16,
+    "close": 4714.0,
+    "prev_close": 4783.0,
+    "chg_pct": -1.44,
+    "contrib": -2.3262
+   },
+   {
+    "code": "1802",
+    "name_ja": "大林組",
+    "name_ko": "오바야시구미",
+    "sector17": 3,
+    "close": 3459.0,
+    "prev_close": 3529.0,
+    "chg_pct": -1.98,
+    "contrib": -2.3596
+   },
+   {
+    "code": "7011",
+    "name_ja": "三菱重工業",
+    "name_ko": "미쓰비시중공업",
+    "sector17": 8,
+    "close": 3037.0,
+    "prev_close": 3109.0,
+    "chg_pct": -2.32,
+    "contrib": -2.4266
+   },
+   {
+    "code": "3659",
+    "name_ja": "ネクソン",
+    "name_ko": "넥슨",
+    "sector17": 10,
+    "close": 3236.0,
+    "prev_close": 3274.0,
+    "chg_pct": -1.16,
+    "contrib": -2.5619
+   },
+   {
+    "code": "1801",
+    "name_ja": "大成建設",
+    "name_ko": "다이세이건설",
+    "sector17": 3,
+    "close": 11490.0,
+    "prev_close": 11870.0,
+    "chg_pct": -3.2,
+    "contrib": -2.5627
+   },
+   {
+    "code": "8697",
+    "name_ja": "日本取引所グループ",
+    "name_ko": "일본거래소그룹",
+    "sector17": 16,
+    "close": 2256.5,
+    "prev_close": 2297.5,
+    "chg_pct": -1.78,
+    "contrib": -2.764
+   },
+   {
+    "code": "8306",
+    "name_ja": "三菱ＵＦＪフィナンシャル・グループ",
+    "name_ko": "미쓰비시UFJ",
+    "sector17": 15,
+    "close": 3271.0,
+    "prev_close": 3354.0,
+    "chg_pct": -2.47,
+    "contrib": -2.7977
+   },
+   {
+    "code": "6526",
+    "name_ja": "ソシオネクスト",
+    "name_ko": "소시오넥스트",
+    "sector17": 9,
+    "close": 1744.5,
+    "prev_close": 1829.5,
+    "chg_pct": -4.65,
+    "contrib": -2.8662
+   },
+   {
+    "code": "1963",
+    "name_ja": "日揮ホールディングス",
+    "name_ko": "닛키홀딩스",
+    "sector17": 3,
+    "close": 2077.0,
+    "prev_close": 2162.5,
+    "chg_pct": -3.95,
+    "contrib": -2.8816
+   },
+   {
+    "code": "7272",
+    "name_ja": "ヤマハ発動機",
+    "name_ko": "야마하발동기",
+    "sector17": 6,
+    "close": 1816.0,
+    "prev_close": 1844.5,
+    "chg_pct": -1.55,
+    "contrib": -2.8818
+   },
+   {
+    "code": "6501",
+    "name_ja": "日立製作所",
+    "name_ko": "히타치",
+    "sector17": 9,
+    "close": 5682.0,
+    "prev_close": 5768.0,
+    "chg_pct": -1.49,
+    "contrib": -2.899
+   },
+   {
+    "code": "6503",
+    "name_ja": "三菱電機",
+    "name_ko": "미쓰비시전기",
+    "sector17": 9,
+    "close": 5009.0,
+    "prev_close": 5098.0,
+    "chg_pct": -1.75,
+    "contrib": -3.0
+   },
+   {
+    "code": "8802",
+    "name_ja": "三菱地所",
+    "name_ko": "미쓰비시지쇼",
+    "sector17": 17,
+    "close": 3983.0,
+    "prev_close": 4072.0,
+    "chg_pct": -2.19,
+    "contrib": -3.0005
+   },
+   {
+    "code": "1812",
+    "name_ja": "鹿島建設",
+    "name_ko": "가지마건설",
+    "sector17": 3,
+    "close": 4707.0,
+    "prev_close": 4888.0,
+    "chg_pct": -3.7,
+    "contrib": -3.0507
+   },
+   {
+    "code": "3382",
+    "name_ja": "セブン＆アイ・ホールディングス",
+    "name_ko": "세븐앤아이",
+    "sector17": 14,
+    "close": 2216.0,
+    "prev_close": 2248.5,
+    "chg_pct": -1.45,
+    "contrib": -3.2865
+   },
+   {
+    "code": "7911",
+    "name_ja": "ＴＯＰＰＡＮホールディングス",
+    "name_ko": "TOPPAN",
+    "sector17": 10,
+    "close": 1840.0,
+    "prev_close": 1939.5,
+    "chg_pct": -5.13,
+    "contrib": -3.3546
+   },
+   {
+    "code": "6504",
+    "name_ja": "富士電機",
+    "name_ko": "후지전기",
+    "sector17": 9,
+    "close": 11435.0,
+    "prev_close": 11945.0,
+    "chg_pct": -4.27,
+    "contrib": -3.4398
+   },
+   {
+    "code": "8331",
+    "name_ja": "千葉銀行",
+    "name_ko": "지바은행",
+    "sector17": 15,
+    "close": 2389.0,
+    "prev_close": 2497.0,
+    "chg_pct": -4.33,
+    "contrib": -3.6419
+   },
+   {
+    "code": "6724",
+    "name_ja": "セイコーエプソン",
+    "name_ko": "세이코엡손",
+    "sector17": 9,
+    "close": 2872.0,
+    "prev_close": 2929.0,
+    "chg_pct": -1.95,
+    "contrib": -3.8435
+   },
+   {
+    "code": "5831",
+    "name_ja": "しずおかフィナンシャルグループ",
+    "name_ko": "시즈오카FG",
+    "sector17": 15,
+    "close": 2976.5,
+    "prev_close": 3097.0,
+    "chg_pct": -3.89,
+    "contrib": -4.0624
+   },
+   {
+    "code": "6305",
+    "name_ja": "日立建機",
+    "name_ko": "히타치건기",
+    "sector17": 8,
+    "close": 4972.0,
+    "prev_close": 5095.0,
+    "chg_pct": -2.41,
+    "contrib": -4.1463
+   },
+   {
+    "code": "3099",
+    "name_ja": "三越伊勢丹ホールディングス",
+    "name_ko": "미쓰코시이세탄",
+    "sector17": 14,
+    "close": 1830.5,
+    "prev_close": 1892.0,
+    "chg_pct": -3.25,
+    "contrib": -4.1472
+   },
+   {
+    "code": "6113",
+    "name_ja": "アマダ",
+    "name_ko": "아마다",
+    "sector17": 8,
+    "close": 2349.0,
+    "prev_close": 2473.0,
+    "chg_pct": -5.01,
+    "contrib": -4.1798
+   },
+   {
+    "code": "5332",
+    "name_ja": "ＴＯＴＯ",
+    "name_ko": "TOTO",
+    "sector17": 3,
+    "close": 5394.0,
+    "prev_close": 5658.0,
+    "chg_pct": -4.67,
+    "contrib": -4.45
+   },
+   {
+    "code": "6479",
+    "name_ja": "ミネベアミツミ",
+    "name_ko": "미네베아미쓰미",
+    "sector17": 9,
+    "close": 2830.0,
+    "prev_close": 2968.5,
+    "chg_pct": -4.67,
+    "contrib": -4.6697
+   },
+   {
+    "code": "5706",
+    "name_ja": "三井金属",
+    "name_ko": "미쓰이금속",
+    "sector17": 7,
+    "close": 1282.5,
+    "prev_close": 1424.5,
+    "chg_pct": -9.97,
+    "contrib": -4.7891
+   },
+   {
+    "code": "6723",
+    "name_ja": "ルネサスエレクトロニクス",
+    "name_ko": "르네사스",
+    "sector17": 9,
+    "close": 2809.5,
+    "prev_close": 2958.5,
+    "chg_pct": -5.04,
+    "contrib": -5.0212
+   },
+   {
+    "code": "4004",
+    "name_ja": "レゾナック・ホールディングス",
+    "name_ko": "레조낙",
+    "sector17": 4,
+    "close": 14060.0,
+    "prev_close": 15620.0,
+    "chg_pct": -9.99,
+    "contrib": -5.2579
+   },
+   {
+    "code": "8053",
+    "name_ja": "住友商事",
+    "name_ko": "스미토모상사",
+    "sector17": 13,
+    "close": 1648.0,
+    "prev_close": 1687.0,
+    "chg_pct": -2.31,
+    "contrib": -5.2586
+   },
+   {
+    "code": "8591",
+    "name_ja": "オリックス",
+    "name_ko": "오릭스",
+    "sector17": 16,
+    "close": 5458.0,
+    "prev_close": 5614.0,
+    "chg_pct": -2.78,
+    "contrib": -5.2591
+   },
+   {
+    "code": "7741",
+    "name_ja": "ＨＯＹＡ",
+    "name_ko": "HOYA",
+    "sector17": 9,
+    "close": 25515.0,
+    "prev_close": 25830.0,
+    "chg_pct": -1.22,
+    "contrib": -5.3092
+   },
+   {
+    "code": "8830",
+    "name_ja": "住友不動産",
+    "name_ko": "스미토모부동산",
+    "sector17": 17,
+    "close": 3455.0,
+    "prev_close": 3534.0,
+    "chg_pct": -2.24,
+    "contrib": -5.3258
+   },
+   {
+    "code": "6301",
+    "name_ja": "小松製作所",
+    "name_ko": "고마쓰",
+    "sector17": 8,
+    "close": 6045.0,
+    "prev_close": 6203.0,
+    "chg_pct": -2.55,
+    "contrib": -5.3267
+   },
+   {
+    "code": "6752",
+    "name_ja": "パナソニックホールディングス",
+    "name_ko": "파나소닉",
+    "sector17": 9,
+    "close": 3169.0,
+    "prev_close": 3335.0,
+    "chg_pct": -4.98,
+    "contrib": -5.5948
+   },
+   {
+    "code": "5801",
+    "name_ja": "古河電気工業",
+    "name_ko": "후루카와전기",
+    "sector17": 7,
+    "close": 2107.5,
+    "prev_close": 2273.5,
+    "chg_pct": -7.3,
+    "contrib": -5.5965
+   },
+   {
+    "code": "5713",
+    "name_ja": "住友金属鉱山",
+    "name_ko": "스미토모금속광산",
+    "sector17": 7,
+    "close": 6273.0,
+    "prev_close": 6622.0,
+    "chg_pct": -5.27,
+    "contrib": -5.8837
+   },
+   {
+    "code": "6963",
+    "name_ja": "ローム",
+    "name_ko": "롬",
+    "sector17": 9,
+    "close": 3010.0,
+    "prev_close": 3188.0,
+    "chg_pct": -5.58,
+    "contrib": -5.9987
+   },
+   {
+    "code": "7269",
+    "name_ja": "スズキ",
+    "name_ko": "스즈키",
+    "sector17": 6,
+    "close": 2137.0,
+    "prev_close": 2183.5,
+    "chg_pct": -2.13,
+    "contrib": -6.2698
+   },
+   {
+    "code": "5016",
+    "name_ja": "ＪＸ金属",
+    "name_ko": "JX금속",
+    "sector17": 7,
+    "close": 2033.0,
+    "prev_close": 2223.0,
+    "chg_pct": -8.55,
+    "contrib": -6.4047
+   },
+   {
+    "code": "5802",
+    "name_ja": "住友電気工業",
+    "name_ko": "스미토모전기",
+    "sector17": 7,
+    "close": 1543.5,
+    "prev_close": 1592.5,
+    "chg_pct": -3.08,
+    "contrib": -6.6065
+   },
+   {
+    "code": "6645",
+    "name_ja": "オムロン",
+    "name_ko": "오므론",
+    "sector17": 9,
+    "close": 4831.0,
+    "prev_close": 5028.0,
+    "chg_pct": -3.92,
+    "contrib": -6.6404
+   },
+   {
+    "code": "9433",
+    "name_ja": "ＫＤＤＩ",
+    "name_ko": "KDDI",
+    "sector17": 10,
+    "close": 2802.0,
+    "prev_close": 2818.5,
+    "chg_pct": -0.59,
+    "contrib": -6.6747
+   },
+   {
+    "code": "6506",
+    "name_ja": "安川電機",
+    "name_ko": "야스카와전기",
+    "sector17": 9,
+    "close": 3675.0,
+    "prev_close": 3893.0,
+    "chg_pct": -5.6,
+    "contrib": -7.3487
+   },
+   {
+    "code": "5333",
+    "name_ja": "ＮＧＫ",
+    "name_ko": "NGK",
+    "sector17": 3,
+    "close": 4642.0,
+    "prev_close": 4876.0,
+    "chg_pct": -4.8,
+    "contrib": -7.8877
+   },
+   {
+    "code": "6361",
+    "name_ja": "荏原製作所",
+    "name_ko": "에바라",
+    "sector17": 8,
+    "close": 3630.0,
+    "prev_close": 3874.0,
+    "chg_pct": -6.3,
+    "contrib": -8.2256
+   },
+   {
+    "code": "2802",
+    "name_ja": "味の素",
+    "name_ko": "아지노모토",
+    "sector17": 1,
+    "close": 4344.0,
+    "prev_close": 4470.0,
+    "chg_pct": -2.82,
+    "contrib": -8.4948
+   },
+   {
+    "code": "8058",
+    "name_ja": "三菱商事",
+    "name_ko": "미쓰비시상사",
+    "sector17": 13,
+    "close": 5335.0,
+    "prev_close": 5422.0,
+    "chg_pct": -1.6,
+    "contrib": -8.7982
+   },
+   {
+    "code": "9983",
+    "name_ja": "ファーストリテイリング",
+    "name_ko": "패스트리테일링",
+    "sector17": 14,
+    "close": 78890.0,
+    "prev_close": 79000.0,
+    "chg_pct": -0.14,
+    "contrib": -8.8996
+   },
+   {
+    "code": "6273",
+    "name_ja": "ＳＭＣ",
+    "name_ko": "SMC",
+    "sector17": 8,
+    "close": 60990.0,
+    "prev_close": 63650.0,
+    "chg_pct": -4.18,
+    "contrib": -8.9661
+   },
+   {
+    "code": "6861",
+    "name_ja": "キーエンス",
+    "name_ko": "키엔스",
+    "sector17": 9,
+    "close": 15400.0,
+    "prev_close": 15955.0,
+    "chg_pct": -3.48,
+    "contrib": -9.3539
+   },
+   {
+    "code": "7832",
+    "name_ja": "バンダイナムコホールディングス",
+    "name_ko": "반다이남코",
+    "sector17": 10,
+    "close": 7135.0,
+    "prev_close": 7228.0,
+    "chg_pct": -1.29,
+    "contrib": -9.4053
+   },
+   {
+    "code": "4021",
+    "name_ja": "日産化学",
+    "name_ko": "닛산화학",
+    "sector17": 4,
+    "close": 6623.0,
+    "prev_close": 6933.0,
+    "chg_pct": -4.47,
+    "contrib": -10.4516
+   },
+   {
+    "code": "6758",
+    "name_ja": "ソニーグループ",
+    "name_ko": "소니그룹",
+    "sector17": 9,
+    "close": 4247.0,
+    "prev_close": 4339.0,
+    "chg_pct": -2.12,
+    "contrib": -15.5069
+   },
+   {
+    "code": "6988",
+    "name_ja": "日東電工",
+    "name_ko": "닛토덴코",
+    "sector17": 4,
+    "close": 3718.0,
+    "prev_close": 3825.0,
+    "chg_pct": -2.8,
+    "contrib": -18.0353
+   },
+   {
+    "code": "7735",
+    "name_ja": "ＳＣＲＥＥＮホールディングス",
+    "name_ko": "SCREEN홀딩스",
+    "sector17": 9,
+    "close": 7718.0,
+    "prev_close": 8399.0,
+    "chg_pct": -8.11,
+    "contrib": -18.3662
+   },
+   {
+    "code": "6976",
+    "name_ja": "太陽誘電",
+    "name_ko": "다이요유덴",
+    "sector17": 9,
+    "close": 7506.0,
+    "prev_close": 8073.0,
+    "chg_pct": -7.02,
+    "contrib": -19.1159
+   },
+   {
+    "code": "6146",
+    "name_ja": "ディスコ",
+    "name_ko": "디스코",
+    "sector17": 8,
+    "close": 45760.0,
+    "prev_close": 48900.0,
+    "chg_pct": -6.42,
+    "contrib": -21.1682
+   },
+   {
+    "code": "6525",
+    "name_ja": "ＫＯＫＵＳＡＩＥＬＥＣＴＲＩＣ",
+    "name_ko": "고쿠사이일렉트릭",
+    "sector17": 9,
+    "close": 5117.0,
+    "prev_close": 5764.0,
+    "chg_pct": -11.22,
+    "contrib": -21.81
+   },
+   {
+    "code": "8015",
+    "name_ja": "豊田通商",
+    "name_ko": "도요타통상",
+    "sector17": 13,
+    "close": 6300.0,
+    "prev_close": 6520.0,
+    "chg_pct": -3.37,
+    "contrib": -22.2487
+   },
+   {
+    "code": "6971",
+    "name_ja": "京セラ",
+    "name_ko": "교세라",
+    "sector17": 9,
+    "close": 2917.0,
+    "prev_close": 3003.0,
+    "chg_pct": -2.86,
+    "contrib": -23.1929
+   },
+   {
+    "code": "6981",
+    "name_ja": "村田製作所",
+    "name_ko": "무라타제작소",
+    "sector17": 9,
+    "close": 5618.0,
+    "prev_close": 5912.0,
+    "chg_pct": -4.97,
+    "contrib": -23.7863
+   },
+   {
+    "code": "5803",
+    "name_ja": "フジクラ",
+    "name_ko": "후지쿠라",
+    "sector17": 7,
+    "close": 2468.0,
+    "prev_close": 2597.5,
+    "chg_pct": -4.99,
+    "contrib": -26.1939
+   },
+   {
+    "code": "6920",
+    "name_ja": "レーザーテック",
+    "name_ko": "레이저테크",
+    "sector17": 9,
+    "close": 36940.0,
+    "prev_close": 39090.0,
+    "chg_pct": -5.5,
+    "contrib": -28.9916
+   },
+   {
+    "code": "6098",
+    "name_ja": "リクルートホールディングス",
+    "name_ko": "리쿠르트",
+    "sector17": 10,
+    "close": 16980.0,
+    "prev_close": 17280.0,
+    "chg_pct": -1.74,
+    "contrib": -30.3394
+   },
+   {
+    "code": "4063",
+    "name_ja": "信越化学工業",
+    "name_ko": "신에쓰화학",
+    "sector17": 4,
+    "close": 5979.0,
+    "prev_close": 6186.0,
+    "chg_pct": -3.35,
+    "contrib": -34.89
+   },
+   {
+    "code": "6954",
+    "name_ja": "ファナック",
+    "name_ko": "화낙",
+    "sector17": 9,
+    "close": 5526.0,
+    "prev_close": 5764.0,
+    "chg_pct": -4.13,
+    "contrib": -40.1151
+   },
+   {
+    "code": "285A",
+    "name_ja": "キオクシアホールディングス",
+    "name_ko": "기옥시아",
+    "sector17": 9,
+    "close": 9743.0,
+    "prev_close": 10370.0,
+    "chg_pct": -6.05,
+    "contrib": -44.3873
+   },
+   {
+    "code": "4062",
+    "name_ja": "イビデン",
+    "name_ko": "이비덴",
+    "sector17": 9,
+    "close": 6052.0,
+    "prev_close": 6537.0,
+    "chg_pct": -7.42,
+    "contrib": -65.3961
+   },
+   {
+    "code": "6762",
+    "name_ja": "ＴＤＫ",
+    "name_ko": "TDK",
+    "sector17": 9,
+    "close": 2468.5,
+    "prev_close": 2631.0,
+    "chg_pct": -6.18,
+    "contrib": -82.171
+   },
+   {
+    "code": "9984",
+    "name_ja": "ソフトバンクグループ",
+    "name_ko": "소프트뱅크그룹",
+    "sector17": 10,
+    "close": 3169.0,
+    "prev_close": 3409.0,
+    "chg_pct": -7.04,
+    "contrib": -194.1742
+   },
+   {
+    "code": "8035",
+    "name_ja": "東京エレクトロン",
+    "name_ko": "도쿄일렉트론",
+    "sector17": 9,
+    "close": 8536.0,
+    "prev_close": 9170.0,
+    "chg_pct": -6.91,
+    "contrib": -320.5886
+   },
+   {
+    "code": "6857",
+    "name_ja": "アドバンテスト",
+    "name_ko": "어드밴테스트",
+    "sector17": 9,
+    "close": 27950.0,
+    "prev_close": 29680.0,
+    "chg_pct": -5.83,
+    "contrib": -373.2429
+   }
+  ],
+  "sectors": [
+   {
+    "sector17": 5,
+    "contrib": 13.3825,
+    "n": 9
+   },
+   {
+    "sector17": 1,
+    "contrib": 1.3785,
+    "n": 11
+   },
+   {
+    "sector17": 12,
+    "contrib": -0.2772,
+    "n": 15
+   },
+   {
+    "sector17": 11,
+    "contrib": -0.5079,
+    "n": 5
+   },
+   {
+    "sector17": 2,
+    "contrib": -2.5551,
+    "n": 3
+   },
+   {
+    "sector17": 6,
+    "contrib": -8.7548,
+    "n": 14
+   },
+   {
+    "sector17": 17,
+    "contrib": -11.4447,
+    "n": 5
+   },
+   {
+    "sector17": 16,
+    "contrib": -12.5428,
+    "n": 10
+   },
+   {
+    "sector17": 15,
+    "contrib": -18.1049,
+    "n": 10
+   },
+   {
+    "sector17": 14,
+    "contrib": -23.4159,
+    "n": 11
+   },
+   {
+    "sector17": 3,
+    "contrib": -33.5997,
+    "n": 16
+   },
+   {
+    "sector17": 13,
+    "contrib": -41.0517,
+    "n": 7
+   },
+   {
+    "sector17": 7,
+    "contrib": -58.3036,
+    "n": 11
+   },
+   {
+    "sector17": 8,
+    "contrib": -61.9141,
+    "n": 15
+   },
+   {
+    "sector17": 4,
+    "contrib": -74.2396,
+    "n": 19
+   },
+   {
+    "sector17": 10,
+    "contrib": -198.1098,
+    "n": 28
+   },
+   {
+    "sector17": 9,
+    "contrib": -1135.1062,
+    "n": 36
+   }
+  ],
+  "names_missing": []
+ },
+ "jgb": {
+  "2Y": {
+   "value": 1.862,
+   "period": "2026-12-03",
+   "prev_period": "2026-12-02",
+   "chg_bp": 1.1,
+   "unit": "%",
+   "source": "mof"
+  },
+  "5Y": {
+   "value": 2.193,
+   "period": "2026-12-03",
+   "prev_period": "2026-12-02",
+   "chg_bp": 2.3,
+   "unit": "%",
+   "source": "mof"
+  },
+  "10Y": {
+   "value": 2.81,
+   "period": "2026-12-03",
+   "prev_period": "2026-12-02",
+   "chg_bp": 2.7,
+   "unit": "%",
+   "source": "mof"
+  },
+  "20Y": {
+   "value": 3.726,
+   "period": "2026-12-03",
+   "prev_period": "2026-12-02",
+   "chg_bp": 4.3,
+   "unit": "%",
+   "source": "mof"
+  },
+  "30Y": {
+   "value": 4.039,
+   "period": "2026-12-03",
+   "prev_period": "2026-12-02",
+   "chg_bp": 4.3,
+   "unit": "%",
+   "source": "mof"
+  },
+  "40Y": {
+   "value": 4.112,
+   "period": "2026-12-03",
+   "prev_period": "2026-12-02",
+   "chg_bp": 2.8,
+   "unit": "%",
+   "source": "mof"
+  }
+ },
+ "jgb_tenors": [
+  "2Y",
+  "5Y",
+  "10Y",
+  "20Y",
+  "30Y",
+  "40Y"
+ ],
+ "jgb_recollect": false,
+ "call_rate": {
+  "value": 1.227,
+  "period": "2026-12-02",
+  "unit": "%",
+  "code": "STRDCLUCON"
+ },
+ "fx": {
+  "usdjpy": {
+   "value": 160.913,
+   "bar_start": "2026-12-04T16:25:00+09:00",
+   "bar_end": "2026-12-04T16:30:00+09:00",
+   "tz": "Asia/Tokyo",
+   "basis": "bar_end_1630_jst",
+   "label": "USD/JPY",
+   "multiplier": 1,
+   "prev_value": 160.857,
+   "prev_period": "2026-12-03",
+   "chg_pct": 0.03
+  },
+  "eurjpy": {
+   "value": 173.808,
+   "bar_start": "2026-12-04T16:25:00+09:00",
+   "bar_end": "2026-12-04T16:30:00+09:00",
+   "tz": "Asia/Tokyo",
+   "basis": "bar_end_1630_jst",
+   "label": "EUR/JPY",
+   "multiplier": 1,
+   "prev_value": 174.132,
+   "prev_period": "2026-12-03",
+   "chg_pct": -0.19
+  },
+  "krw_per_100jpy": {
+   "value": 820.7,
+   "bar_start": "2026-12-04T16:25:00+09:00",
+   "bar_end": "2026-12-04T16:30:00+09:00",
+   "tz": "Asia/Tokyo",
+   "basis": "bar_end_1630_jst",
+   "label": "100엔당 원",
+   "multiplier": 100,
+   "prev_value": 819.5,
+   "prev_period": "2026-12-03",
+   "chg_pct": 0.15
+  }
+ },
+ "macro": [],
+ "macro_periods": {
+  "cgpi": "2026-10",
+  "sppi": "2026-10",
+  "money_stock": "2026-10",
+  "monetary_base": "2026-11"
+ },
+ "macro_board": [
+  {
+   "id": "cpi_core",
+   "group": "물가",
+   "name_ko": "전국 CPI 근원(신선식품 제외)",
+   "period": "2026-10",
+   "value": 2.2,
+   "prev_period": "2026-09",
+   "prev_value": 2.1,
+   "avg_prior": 1.6,
+   "avg_recent": 2.0,
+   "unit": "%",
+   "released_on": "2026-11-20",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "cpi_corecore",
+   "group": "물가",
+   "name_ko": "전국 CPI 근원근원(신선식품·에너지 제외)",
+   "period": "2026-10",
+   "value": 2.2,
+   "prev_period": "2026-09",
+   "prev_value": 2.4,
+   "avg_prior": 1.8,
+   "avg_recent": 2.2,
+   "unit": "%",
+   "released_on": "2026-11-20",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "tokyo_core",
+   "group": "물가",
+   "name_ko": "도쿄 CPI 근원(신선식품 제외)",
+   "period": "2026-11",
+   "value": 2.9,
+   "prev_period": "2026-10",
+   "prev_value": 2.6,
+   "avg_prior": 1.7,
+   "avg_recent": 2.7,
+   "unit": "%",
+   "released_on": "2026-11-27",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "cgpi",
+   "group": "물가",
+   "name_ko": "기업물가",
+   "period": "2026-10",
+   "value": 7.1,
+   "prev_period": "2026-09",
+   "prev_value": 6.8,
+   "avg_prior": 7.3,
+   "avg_recent": 7.2,
+   "unit": "%",
+   "released_on": "2026-11-12",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "sppi",
+   "group": "물가",
+   "name_ko": "기업 서비스가격",
+   "period": "2026-10",
+   "value": 4.2,
+   "prev_period": "2026-09",
+   "prev_value": 3.8,
+   "avg_prior": 3.6,
+   "avg_recent": 3.8,
+   "unit": "%",
+   "released_on": "2026-11-25",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "unemp",
+   "group": "고용",
+   "name_ko": "실업률",
+   "period": "2026-10",
+   "value": 2.4,
+   "prev_period": "2026-09",
+   "prev_value": 2.4,
+   "avg_prior": 2.5,
+   "avg_recent": 2.4,
+   "unit": "%",
+   "released_on": "2026-12-01",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "iip",
+   "group": "생산",
+   "name_ko": "광공업생산(전월 대비)",
+   "period": "2026-10",
+   "value": -1.6,
+   "prev_period": "2026-09",
+   "prev_value": 2.0,
+   "avg_prior": 0.6,
+   "avg_recent": -0.7,
+   "unit": "%",
+   "released_on": "2026-11-30",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "tankan",
+   "group": "기업 심리",
+   "name_ko": "단칸 대기업 제조업 업황 DI",
+   "period": "2026Q3",
+   "value": 24,
+   "prev_period": "2026Q2",
+   "prev_value": 22,
+   "avg_prior": null,
+   "avg_recent": null,
+   "unit": "",
+   "released_on": null,
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "m2",
+   "group": "돈",
+   "name_ko": "M2(평잔)",
+   "period": "2026-10",
+   "value": 1.7,
+   "prev_period": "2026-09",
+   "prev_value": 1.9,
+   "avg_prior": 2.3,
+   "avg_recent": 1.9,
+   "unit": "%",
+   "released_on": "2026-11-11",
+   "today": false,
+   "status": "ok",
+   "why": null
+  },
+  {
+   "id": "base",
+   "group": "돈",
+   "name_ko": "본원통화(평잔)",
+   "period": "2026-11",
+   "value": -13.4,
+   "prev_period": "2026-10",
+   "prev_value": -13.6,
+   "avg_prior": -14.4,
+   "avg_recent": -14.1,
+   "unit": "%",
+   "released_on": "2026-12-02",
+   "today": false,
+   "status": "ok",
+   "why": null
+  }
+ ],
+ "calendar": {
+  "version": "e16b1fadd2f4",
+  "today": [],
+  "event_day": [],
+  "upcoming": [
+   {
+    "date": "2026-12-08",
+    "time_jst": "08:30",
+    "name_ko": "매월근로통계 속보(10월)",
+    "kind": "release",
+    "tier": "minor",
+    "series": null,
+    "source": "https://www.e-stat.go.jp/release-calendar",
+    "checked_at": "2026-11-13",
+    "cov": "wages"
+   },
+   {
+    "date": "2026-12-08",
+    "time_jst": "08:30",
+    "name_ko": "가계조사 가계수지편(10월)",
+    "kind": "release",
+    "tier": "minor",
+    "series": null,
+    "source": "https://www.e-stat.go.jp/release-calendar/statistics/00200561",
+    "checked_at": "2026-11-19",
+    "cov": "household"
+   },
+   {
+    "date": "2026-12-08",
+    "time_jst": "08:50",
+    "name_ko": "GDP 2차 속보(7-9월기)",
+    "kind": "release",
+    "tier": "minor",
+    "series": null,
+    "source": "https://www.esri.cao.go.jp/jp/sna/kouhyou/kouhyou_top.html",
+    "checked_at": "2026-11-13",
+    "cov": "gdp"
+   },
+   {
+    "date": "2026-12-08",
+    "time_jst": "08:50",
+    "name_ko": "무역통계 속보(11월 상중순)",
+    "kind": "release",
+    "tier": "minor",
+    "series": null,
+    "source": "https://www.customs.go.jp/toukei/calendar/calend.htm",
+    "checked_at": "2026-11-19",
+    "cov": "trade"
+   },
+   {
+    "date": "2026-12-09",
+    "time_jst": "08:50",
+    "name_ko": "통화량 M2·M3(11월)",
+    "kind": "release",
+    "tier": "minor",
+    "series": "money_stock",
+    "source": "https://www.boj.or.jp/en/about/calendar/index.htm",
+    "checked_at": "2026-11-13",
+    "period": "2026-11",
+    "cov": "money_stock"
+   },
+   {
+    "date": "2026-12-10",
+    "time_jst": "08:50",
+    "name_ko": "기업물가지수(11월)",
+    "kind": "release",
+    "tier": "minor",
+    "series": "cgpi",
+    "source": "https://www.boj.or.jp/en/about/calendar/index.htm",
+    "checked_at": "2026-11-13",
+    "period": "2026-11",
+    "cov": "cgpi"
+   },
+   {
+    "date": "2026-12-14",
+    "time_jst": "08:50",
+    "name_ko": "단칸(12월 조사)",
+    "kind": "release",
+    "tier": "minor",
+    "series": "tankan",
+    "source": "https://www.boj.or.jp/en/statistics/outline/tkohyos.xlsx",
+    "checked_at": "2026-11-13",
+    "period": "2026Q4",
+    "cov": "tankan"
+   },
+   {
+    "date": "2026-12-16",
+    "time_jst": "08:50",
+    "name_ko": "무역통계 속보(11월)",
+    "kind": "release",
+    "tier": "minor",
+    "series": null,
+    "source": "https://www.customs.go.jp/toukei/calendar/calend.htm",
+    "checked_at": "2026-11-19",
+    "cov": "trade"
+   },
+   {
+    "date": "2026-12-16",
+    "time_jst": "08:50",
+    "name_ko": "기계수주(10월 실적)",
+    "kind": "release",
+    "tier": "minor",
+    "series": null,
+    "source": "https://www.esri.cao.go.jp/jp/stat/stat-schedule.html",
+    "checked_at": "2026-11-19",
+    "cov": "machinery_orders"
+   },
+   {
+    "date": "2026-12-17",
+    "time_jst": null,
+    "name_ko": "BOJ 금융정책결정회의(12월 17-18일)",
+    "kind": "meeting",
+    "tier": "major",
+    "series": null,
+    "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+    "checked_at": "2026-11-13",
+    "cov": "boj_policy"
+   },
+   {
+    "date": "2026-12-18",
+    "time_jst": null,
+    "name_ko": "BOJ 금융정책 결정문",
+    "kind": "release",
+    "tier": "major",
+    "series": null,
+    "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+    "checked_at": "2026-11-13",
+    "cov": "boj_policy"
+   },
+   {
+    "date": "2026-12-18",
+    "time_jst": "08:30",
+    "name_ko": "전국 소비자물가지수(11월)",
+    "kind": "release",
+    "tier": "minor",
+    "series": "cpi_national",
+    "source": "https://www.stat.go.jp/english/data/cpi/1582.html",
+    "checked_at": "2026-11-13",
+    "period": "2026-11",
+    "cov": "cpi_national"
+   }
+  ],
+  "coverage": {
+   "today_missing": [],
+   "upcoming_missing": []
+  }
+ },
+ "news_file": "japan/data/news/daily/2026-12-04.json",
+ "facts": {
+  "items": [
+   {
+    "field_id": "topix.close",
+    "observation_date": "2026-12-04",
+    "value": 3916.37,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "topix.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -1.73,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 3985.45,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17Food.close",
+    "observation_date": "2026-12-04",
+    "value": 494.83,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17Food.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": 0.21,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": 1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 493.77,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17Energy.close",
+    "observation_date": "2026-12-04",
+    "value": 331.33,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17Energy.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -1.71,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 337.11,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17BuildingMaterial.close",
+    "observation_date": "2026-12-04",
+    "value": 481.45,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17BuildingMaterial.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -2.47,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 493.62,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17MaterialChemistry.close",
+    "observation_date": "2026-12-04",
+    "value": 406.33,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17MaterialChemistry.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -2.16,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 415.28,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17nostrum.close",
+    "observation_date": "2026-12-04",
+    "value": 363.68,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17nostrum.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": 0.23,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": 1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 362.84,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17CarTransport.close",
+    "observation_date": "2026-12-04",
+    "value": 394.21,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17CarTransport.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": 0.05,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": 1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 394.01,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17SteelNonferrous.close",
+    "observation_date": "2026-12-04",
+    "value": 507.44,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17SteelNonferrous.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -3.94,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 528.25,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17Machine.close",
+    "observation_date": "2026-12-04",
+    "value": 817.35,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17Machine.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -2.96,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 842.27,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17ElectricalPrecision.close",
+    "observation_date": "2026-12-04",
+    "value": 577.99,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17ElectricalPrecision.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -3.23,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 597.31,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17InformationService.close",
+    "observation_date": "2026-12-04",
+    "value": 484.65,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17InformationService.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -0.6,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 487.59,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17ElectricPowerGas.close",
+    "observation_date": "2026-12-04",
+    "value": 121.2,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17ElectricPowerGas.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -1.02,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 122.45,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17TransportationLogistics.close",
+    "observation_date": "2026-12-04",
+    "value": 251.21,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17TransportationLogistics.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -0.06,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 251.35,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17TradingWholesale.close",
+    "observation_date": "2026-12-04",
+    "value": 1487.72,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17TradingWholesale.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -1.06,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 1503.65,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17Retail.close",
+    "observation_date": "2026-12-04",
+    "value": 429.82,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17Retail.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": 0.0,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": 1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 429.81,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17Bank.close",
+    "observation_date": "2026-12-04",
+    "value": 436.05,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17Bank.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -2.82,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 448.7,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17Finance.close",
+    "observation_date": "2026-12-04",
+    "value": 436.11,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17Finance.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -1.08,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 440.86,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.Topix17RealEstate.close",
+    "observation_date": "2026-12-04",
+    "value": 520.58,
+    "unit": "index",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.Topix17RealEstate.chg_pct",
+    "observation_date": "2026-12-04",
+    "value": -1.42,
+    "unit": "%",
+    "source_id": "jpx:price3",
+    "status": "current",
+    "prev_observation_date": "2026-12-03",
+    "direction": -1,
+    "denom": {
+     "date": "2026-12-03",
+     "value": 528.08,
+     "source_id": "jpx:price3.1"
+    }
+   },
+   {
+    "field_id": "sector.breadth.up",
+    "observation_date": "2026-12-04",
+    "value": 4,
+    "unit": "count",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.breadth.down",
+    "observation_date": "2026-12-04",
+    "value": 13,
+    "unit": "count",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "sector.breadth.flat",
+    "observation_date": "2026-12-04",
+    "value": 0,
+    "unit": "count",
+    "source_id": "jpx:price3",
+    "status": "current"
+   },
+   {
+    "field_id": "jgb.2Y.yield",
+    "observation_date": "2026-12-03",
+    "value": 1.862,
+    "unit": "%",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "jgb.2Y.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 1.1,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "jgb.5Y.yield",
+    "observation_date": "2026-12-03",
+    "value": 2.193,
+    "unit": "%",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "jgb.5Y.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 2.3,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "jgb.10Y.yield",
+    "observation_date": "2026-12-03",
+    "value": 2.81,
+    "unit": "%",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "jgb.10Y.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 2.7,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "jgb.20Y.yield",
+    "observation_date": "2026-12-03",
+    "value": 3.726,
+    "unit": "%",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "jgb.20Y.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 4.3,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "jgb.30Y.yield",
+    "observation_date": "2026-12-03",
+    "value": 4.039,
+    "unit": "%",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "jgb.30Y.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 4.3,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "jgb.40Y.yield",
+    "observation_date": "2026-12-03",
+    "value": 4.112,
+    "unit": "%",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "jgb.40Y.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 2.8,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "curve.s2s10.spread_bp",
+    "observation_date": "2026-12-03",
+    "value": 94.8,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "curve.s2s10.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 1.6,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "curve.s10s30.spread_bp",
+    "observation_date": "2026-12-03",
+    "value": 122.9,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale"
+   },
+   {
+    "field_id": "curve.s10s30.chg_bp",
+    "observation_date": "2026-12-03",
+    "value": 1.6,
+    "unit": "bp",
+    "source_id": "mof:jgb",
+    "status": "stale",
+    "prev_observation_date": "2026-12-02",
+    "direction": 1
+   },
+   {
+    "field_id": "b.topix.ret5",
+    "observation_date": "2026-12-04",
+    "value": 2.65,
+    "unit": "%",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.topix.ret20",
+    "observation_date": "2026-12-04",
+    "value": -0.61,
+    "unit": "%",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-05",
+      "value": 3940.39,
+      "from": "seed"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.topix.ret60",
+    "observation_date": "2026-12-04",
+    "value": -4.53,
+    "unit": "%",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-09-03",
+      "value": 4102.04,
+      "from": "seed"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.topix.usual",
+    "observation_date": "2026-12-04",
+    "value": 1.2,
+    "unit": "배",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 3895.38,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-05",
+      "value": 3940.39,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-06",
+      "value": 3707.99,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-09",
+      "value": 3818.16,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-10",
+      "value": 3893.71,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-11",
+      "value": 3929.39,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-12",
+      "value": 3937.33,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-13",
+      "value": 3941.57,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-16",
+      "value": 3901.37,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-17",
+      "value": 3840.02,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-18",
+      "value": 3824.0,
+      "from": "seed"
+     },
+     {
+      "date": "2026-11-19",
+      "value": 3822.47,
+      "from": "denom:2026-11-20"
+     },
+     {
+      "date": "2026-11-20",
+      "value": 3674.22,
+      "from": "candidate"
+     },
+     {
+      "date": "2026-11-24",
+      "value": 3764.88,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-25",
+      "value": 3746.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-26",
+      "value": 3750.4,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-30",
+      "value": 3878.66,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-01",
+      "value": 3905.01,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-02",
+      "value": 3917.1,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-03",
+      "value": 3985.45,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.nikkei.ret5",
+    "observation_date": "2026-12-04",
+    "value": 2.1,
+    "unit": "%",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 58711.11,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 59944.73,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.nikkei.ret20",
+    "observation_date": "2026-12-04",
+    "value": -1.86,
+    "unit": "%",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-05",
+      "value": 61077.9,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 59944.73,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.nikkei.ret60",
+    "observation_date": "2026-12-04",
+    "value": -6.65,
+    "unit": "%",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-09-03",
+      "value": 64214.48,
+      "from": "seed"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 59944.73,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.nikkei.usual",
+    "observation_date": "2026-12-04",
+    "value": 1.4,
+    "unit": "배",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 62188.63,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-05",
+      "value": 61077.9,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-06",
+      "value": 57434.77,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-09",
+      "value": 58775.5,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-10",
+      "value": 60459.58,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-11",
+      "value": 61248.59,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-12",
+      "value": 60819.36,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-13",
+      "value": 61142.35,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-16",
+      "value": 59662.02,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-17",
+      "value": 58860.43,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-18",
+      "value": 59024.28,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-19",
+      "value": 59444.21,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-20",
+      "value": 56436.65,
+      "from": "candidate"
+     },
+     {
+      "date": "2026-11-24",
+      "value": 58644.63,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-25",
+      "value": 57011.62,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-26",
+      "value": 57499.16,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 58711.11,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-11-30",
+      "value": 60070.75,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-01",
+      "value": 60355.85,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-02",
+      "value": 60632.73,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-03",
+      "value": 61609.9,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 59944.73,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17Food.rel5",
+    "observation_date": "2026-12-04",
+    "value": 0.74,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 478.61,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 494.83,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17Food.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17Food.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17Energy.rel5",
+    "observation_date": "2026-12-04",
+    "value": -0.82,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 325.37,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 331.33,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17Energy.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17Energy.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17BuildingMaterial.rel5",
+    "observation_date": "2026-12-04",
+    "value": -0.2,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 469.95,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 481.45,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17BuildingMaterial.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17BuildingMaterial.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17MaterialChemistry.rel5",
+    "observation_date": "2026-12-04",
+    "value": 1.1,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 391.65,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 406.33,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17MaterialChemistry.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17MaterialChemistry.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17nostrum.rel5",
+    "observation_date": "2026-12-04",
+    "value": -1.26,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 358.69,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 363.68,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17nostrum.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17nostrum.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17CarTransport.rel5",
+    "observation_date": "2026-12-04",
+    "value": -0.8,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 387.05,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 394.21,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17CarTransport.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17CarTransport.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17SteelNonferrous.rel5",
+    "observation_date": "2026-12-04",
+    "value": 3.13,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 479.69,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 507.44,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17SteelNonferrous.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17SteelNonferrous.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17Machine.rel5",
+    "observation_date": "2026-12-04",
+    "value": 1.96,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 781.3,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 817.35,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17Machine.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17Machine.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17ElectricalPrecision.rel5",
+    "observation_date": "2026-12-04",
+    "value": 2.71,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 548.58,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 577.99,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17ElectricalPrecision.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17ElectricalPrecision.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17InformationService.rel5",
+    "observation_date": "2026-12-04",
+    "value": -1.38,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 478.57,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 484.65,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17InformationService.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17InformationService.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17ElectricPowerGas.rel5",
+    "observation_date": "2026-12-04",
+    "value": 2.01,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 115.8,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 121.2,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17ElectricPowerGas.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17ElectricPowerGas.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17TransportationLogistics.rel5",
+    "observation_date": "2026-12-04",
+    "value": -1.53,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 248.42,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 251.21,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17TransportationLogistics.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17TransportationLogistics.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17TradingWholesale.rel5",
+    "observation_date": "2026-12-04",
+    "value": 0.17,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 1446.9,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 1487.72,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17TradingWholesale.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17TradingWholesale.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17Retail.rel5",
+    "observation_date": "2026-12-04",
+    "value": -5.43,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 442.12,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 429.82,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17Retail.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17Retail.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17Bank.rel5",
+    "observation_date": "2026-12-04",
+    "value": -0.71,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 427.74,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.05,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17Bank.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17Bank.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17Finance.rel5",
+    "observation_date": "2026-12-04",
+    "value": -1.68,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 431.9,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.11,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17Finance.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17Finance.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.sector.Topix17RealEstate.rel5",
+    "observation_date": "2026-12-04",
+    "value": -4.63,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 531.1,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 520.58,
+      "from": "today"
+     },
+     {
+      "date": "2026-11-27",
+      "value": 3815.2,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 3916.37,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "b.sector.Topix17RealEstate.rel20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-11-05)"
+   },
+   {
+    "field_id": "b.sector.Topix17RealEstate.rel60",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "%p",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-09-03)"
+   },
+   {
+    "field_id": "b.jgb.2Y.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.2Y.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.5Y.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.5Y.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.10Y.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.10Y.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.20Y.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.20Y.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.30Y.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.30Y.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.40Y.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.jgb.40Y.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.curve.s2s10.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.curve.s2s10.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.curve.s10s30.chg5",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "b.curve.s10s30.chg20",
+    "observation_date": "2026-12-04",
+    "value": null,
+    "unit": "bp",
+    "source_id": "b",
+    "status": "invalid",
+    "why": "끝점 없음(2026-12-04)"
+   },
+   {
+    "field_id": "p.sector.Topix17Food.1d",
+    "observation_date": "2026-12-04",
+    "value": 0.21,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 493.77,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 494.83,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Energy.1d",
+    "observation_date": "2026-12-04",
+    "value": -1.71,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 337.11,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 331.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17BuildingMaterial.1d",
+    "observation_date": "2026-12-04",
+    "value": -2.47,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 493.62,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 481.45,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17MaterialChemistry.1d",
+    "observation_date": "2026-12-04",
+    "value": -2.16,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 415.28,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 406.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17nostrum.1d",
+    "observation_date": "2026-12-04",
+    "value": 0.23,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 362.84,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 363.68,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17CarTransport.1d",
+    "observation_date": "2026-12-04",
+    "value": 0.05,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 394.01,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 394.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17SteelNonferrous.1d",
+    "observation_date": "2026-12-04",
+    "value": -3.94,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 528.25,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 507.44,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Machine.1d",
+    "observation_date": "2026-12-04",
+    "value": -2.96,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 842.27,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 817.35,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricalPrecision.1d",
+    "observation_date": "2026-12-04",
+    "value": -3.23,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 597.31,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 577.99,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17InformationService.1d",
+    "observation_date": "2026-12-04",
+    "value": -0.6,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 487.59,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 484.65,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricPowerGas.1d",
+    "observation_date": "2026-12-04",
+    "value": -1.02,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 122.45,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 121.2,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TransportationLogistics.1d",
+    "observation_date": "2026-12-04",
+    "value": -0.06,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 251.35,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 251.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TradingWholesale.1d",
+    "observation_date": "2026-12-04",
+    "value": -1.06,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 1503.65,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 1487.72,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Retail.1d",
+    "observation_date": "2026-12-04",
+    "value": 0.0,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 429.81,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 429.82,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Bank.1d",
+    "observation_date": "2026-12-04",
+    "value": -2.82,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 448.7,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.05,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Finance.1d",
+    "observation_date": "2026-12-04",
+    "value": -1.08,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 440.86,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.11,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17RealEstate.1d",
+    "observation_date": "2026-12-04",
+    "value": -1.42,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-12-03",
+      "value": 528.08,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 520.58,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Food.1w",
+    "observation_date": "2026-12-04",
+    "value": 3.39,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 478.61,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 494.83,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Energy.1w",
+    "observation_date": "2026-12-04",
+    "value": 1.83,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 325.37,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 331.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17BuildingMaterial.1w",
+    "observation_date": "2026-12-04",
+    "value": 2.45,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 469.95,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 481.45,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17MaterialChemistry.1w",
+    "observation_date": "2026-12-04",
+    "value": 3.75,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 391.65,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 406.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17nostrum.1w",
+    "observation_date": "2026-12-04",
+    "value": 1.39,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 358.69,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 363.68,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17CarTransport.1w",
+    "observation_date": "2026-12-04",
+    "value": 1.85,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 387.05,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 394.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17SteelNonferrous.1w",
+    "observation_date": "2026-12-04",
+    "value": 5.78,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 479.69,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 507.44,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Machine.1w",
+    "observation_date": "2026-12-04",
+    "value": 4.61,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 781.3,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 817.35,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricalPrecision.1w",
+    "observation_date": "2026-12-04",
+    "value": 5.36,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 548.58,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 577.99,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17InformationService.1w",
+    "observation_date": "2026-12-04",
+    "value": 1.27,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 478.57,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 484.65,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricPowerGas.1w",
+    "observation_date": "2026-12-04",
+    "value": 4.66,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 115.8,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 121.2,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TransportationLogistics.1w",
+    "observation_date": "2026-12-04",
+    "value": 1.12,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 248.42,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 251.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TradingWholesale.1w",
+    "observation_date": "2026-12-04",
+    "value": 2.82,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 1446.9,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 1487.72,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Retail.1w",
+    "observation_date": "2026-12-04",
+    "value": -2.78,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 442.12,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 429.82,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Bank.1w",
+    "observation_date": "2026-12-04",
+    "value": 1.94,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 427.74,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.05,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Finance.1w",
+    "observation_date": "2026-12-04",
+    "value": 0.97,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 431.9,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.11,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17RealEstate.1w",
+    "observation_date": "2026-12-04",
+    "value": -1.98,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-27",
+      "value": 531.1,
+      "from": "snapshot"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 520.58,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Food.1m",
+    "observation_date": "2026-12-04",
+    "value": -3.27,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 511.56,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 494.83,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Energy.1m",
+    "observation_date": "2026-12-04",
+    "value": -9.99,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 368.11,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 331.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17BuildingMaterial.1m",
+    "observation_date": "2026-12-04",
+    "value": 1.79,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 472.99,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 481.45,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17MaterialChemistry.1m",
+    "observation_date": "2026-12-04",
+    "value": 4.78,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 387.81,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 406.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17nostrum.1m",
+    "observation_date": "2026-12-04",
+    "value": 10.5,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 329.12,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 363.68,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17CarTransport.1m",
+    "observation_date": "2026-12-04",
+    "value": 8.0,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 365.01,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 394.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17SteelNonferrous.1m",
+    "observation_date": "2026-12-04",
+    "value": -13.03,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 583.45,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 507.44,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Machine.1m",
+    "observation_date": "2026-12-04",
+    "value": -1.63,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 830.91,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 817.35,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricalPrecision.1m",
+    "observation_date": "2026-12-04",
+    "value": -0.3,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 579.72,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 577.99,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17InformationService.1m",
+    "observation_date": "2026-12-04",
+    "value": -0.71,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 488.1,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 484.65,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricPowerGas.1m",
+    "observation_date": "2026-12-04",
+    "value": 3.08,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 117.58,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 121.2,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TransportationLogistics.1m",
+    "observation_date": "2026-12-04",
+    "value": 0.8,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 249.21,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 251.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TradingWholesale.1m",
+    "observation_date": "2026-12-04",
+    "value": 0.81,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 1475.76,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 1487.72,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Retail.1m",
+    "observation_date": "2026-12-04",
+    "value": 3.18,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 416.57,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 429.82,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Bank.1m",
+    "observation_date": "2026-12-04",
+    "value": -1.58,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 443.04,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.05,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Finance.1m",
+    "observation_date": "2026-12-04",
+    "value": 1.63,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 429.1,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.11,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17RealEstate.1m",
+    "observation_date": "2026-12-04",
+    "value": -1.55,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-11-04",
+      "value": 528.77,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 520.58,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Food.6m",
+    "observation_date": "2026-12-04",
+    "value": 10.14,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 449.29,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 494.83,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Energy.6m",
+    "observation_date": "2026-12-04",
+    "value": -5.68,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 351.29,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 331.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17BuildingMaterial.6m",
+    "observation_date": "2026-12-04",
+    "value": -10.78,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 539.65,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 481.45,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17MaterialChemistry.6m",
+    "observation_date": "2026-12-04",
+    "value": 0.15,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 405.71,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 406.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17nostrum.6m",
+    "observation_date": "2026-12-04",
+    "value": 27.11,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 286.12,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 363.68,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17CarTransport.6m",
+    "observation_date": "2026-12-04",
+    "value": 14.47,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 344.39,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 394.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17SteelNonferrous.6m",
+    "observation_date": "2026-12-04",
+    "value": -36.91,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 804.26,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 507.44,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Machine.6m",
+    "observation_date": "2026-12-04",
+    "value": -16.49,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 978.74,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 817.35,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricalPrecision.6m",
+    "observation_date": "2026-12-04",
+    "value": -13.59,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 668.88,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 577.99,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17InformationService.6m",
+    "observation_date": "2026-12-04",
+    "value": 7.96,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 448.93,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 484.65,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricPowerGas.6m",
+    "observation_date": "2026-12-04",
+    "value": 10.45,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 109.73,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 121.2,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TransportationLogistics.6m",
+    "observation_date": "2026-12-04",
+    "value": 15.26,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 217.95,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 251.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TradingWholesale.6m",
+    "observation_date": "2026-12-04",
+    "value": 5.91,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 1404.76,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 1487.72,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Retail.6m",
+    "observation_date": "2026-12-04",
+    "value": 11.14,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 386.75,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 429.82,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Bank.6m",
+    "observation_date": "2026-12-04",
+    "value": 1.23,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 430.74,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.05,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Finance.6m",
+    "observation_date": "2026-12-04",
+    "value": 13.59,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 383.92,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.11,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17RealEstate.6m",
+    "observation_date": "2026-12-04",
+    "value": 1.44,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2026-06-05",
+      "value": 513.19,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 520.58,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Food.1y",
+    "observation_date": "2026-12-04",
+    "value": 16.01,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 426.54,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 494.83,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Energy.1y",
+    "observation_date": "2026-12-04",
+    "value": 9.26,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 303.24,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 331.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17BuildingMaterial.1y",
+    "observation_date": "2026-12-04",
+    "value": 1.36,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 475.01,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 481.45,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17MaterialChemistry.1y",
+    "observation_date": "2026-12-04",
+    "value": 23.01,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 330.32,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 406.33,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17nostrum.1y",
+    "observation_date": "2026-12-04",
+    "value": 22.8,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 296.16,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 363.68,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17CarTransport.1y",
+    "observation_date": "2026-12-04",
+    "value": 7.12,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 368.01,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 394.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17SteelNonferrous.1y",
+    "observation_date": "2026-12-04",
+    "value": 1.61,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 499.38,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 507.44,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Machine.1y",
+    "observation_date": "2026-12-04",
+    "value": -3.08,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 843.36,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 817.35,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricalPrecision.1y",
+    "observation_date": "2026-12-04",
+    "value": 16.25,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 497.18,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 577.99,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17InformationService.1y",
+    "observation_date": "2026-12-04",
+    "value": 9.66,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 441.95,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 484.65,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17ElectricPowerGas.1y",
+    "observation_date": "2026-12-04",
+    "value": 11.03,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 109.16,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 121.2,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TransportationLogistics.1y",
+    "observation_date": "2026-12-04",
+    "value": 12.99,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 222.33,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 251.21,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17TradingWholesale.1y",
+    "observation_date": "2026-12-04",
+    "value": 23.34,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 1206.16,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 1487.72,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Retail.1y",
+    "observation_date": "2026-12-04",
+    "value": 6.98,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 401.79,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 429.82,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Bank.1y",
+    "observation_date": "2026-12-04",
+    "value": 33.07,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 327.69,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.05,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17Finance.1y",
+    "observation_date": "2026-12-04",
+    "value": 34.79,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": 1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 323.55,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 436.11,
+      "from": "today"
+     }
+    ]
+   },
+   {
+    "field_id": "p.sector.Topix17RealEstate.1y",
+    "observation_date": "2026-12-04",
+    "value": -3.15,
+    "unit": "%",
+    "source_id": "p",
+    "status": "current",
+    "direction": -1,
+    "ends": [
+     {
+      "date": "2025-12-04",
+      "value": 537.5,
+      "from": "kabutore"
+     },
+     {
+      "date": "2026-12-04",
+      "value": 520.58,
+      "from": "today"
+     }
+    ]
+   }
+  ],
+  "evidence": {
+   "topix": {
+    "slots": [
+     {
+      "slot": "",
+      "jpx_time": "202612041659",
+      "last_modified": "2026-12-04T07:59:30+00:00",
+      "sha256": "20236f82ea11042e5ae2663ee68e4d99fffc5871289f68719c5b08b679b5a6b3"
+     },
+     {
+      "slot": ".1",
+      "jpx_time": "202612031659",
+      "last_modified": "2026-12-04T00:00:32+00:00",
+      "sha256": "5f5923ba7c6e881ab386a84307a0c075d3841d69e39d50104f022a42a1e43d0c"
+     }
+    ],
+    "xcheck": {
+     "via": "naver:basic",
+     "close": 3916.37,
+     "prev_close": 3985.45,
+     "traded_at": "2026-12-04T15:30:02+09:00"
+    }
+   },
+   "sectors": {
+    "slots": [
+     {
+      "slot": "",
+      "jpx_time": "202612041659",
+      "last_modified": "2026-12-04T07:59:30+00:00",
+      "sha256": "20236f82ea11042e5ae2663ee68e4d99fffc5871289f68719c5b08b679b5a6b3"
+     },
+     {
+      "slot": ".1",
+      "jpx_time": "202612031659",
+      "last_modified": "2026-12-04T00:00:32+00:00",
+      "sha256": "5f5923ba7c6e881ab386a84307a0c075d3841d69e39d50104f022a42a1e43d0c"
+     }
+    ]
+   }
+  },
+  "blocks": {
+   "topix": "current",
+   "sectors": "current",
+   "curve": {
+    "s2s10": "stale",
+    "s10s30": "stale"
+   }
+  },
+  "b_diag": [],
+  "p_diag": [
+   "kabutore 대조 통과 — 공식 종가와 겹치는 10거래일 × 17업종 같음"
+  ]
+ }
+}
