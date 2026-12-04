@@ -272,8 +272,7 @@ def test_table_wraps_every_number_with_its_ref():
     assert '<span data-ref="ml:rows.unrate.prev">4.30%</span>' in html
     assert '<span data-ref="ml:rows.unrate.benchmark">4.20%</span>' in html
     assert '<span data-ref="ml:rows.unrate.gap">+0.20%p</span>' in html
-    assert '<span data-ref="ml:rows.effr.value">3.89%</span>' in html
-    assert '관측 12월 1일' in html                        # 일간 행
+    assert 'ml:rows.effr' not in html                    # 표 밖 행(2026-12-04) — 값은 json 에 남는다
     assert '수집 12월 3일' in html                        # 비일간 행, 발표일 모름
     # null 행은 「—」 이고 표식이 없다
     assert 'data-ref="ml:rows.core_pce_3m' not in html
@@ -327,8 +326,9 @@ def test_ff_horizon_stale_bar_is_null_and_missing():
 def test_fedpath_table_has_horizon_rows():
     html = L.render_tables(_horizon_lens())
     frag = html.split('<!--T:lens-fedpath-->')[1].split('<!--/T:lens-fedpath-->')[0]
-    assert '<span data-ref="ml:rows.ff_implied_3m.value">4.40%</span>' in frag
+    assert '<span data-ref="ml:rows.ff_implied_6m.value">4.60%</span>' in frag
     assert '<span data-ref="ml:rows.ff_gap_6m.value">+73bp</span>' in frag  # 72.5 → 반올림 위로
+    assert 'ml:rows.ff_implied_3m' not in frag                              # 3개월물은 표 밖(json 에는 있다)
 
 
 def test_released_at_only_from_calendar_release_rows():
@@ -349,3 +349,21 @@ def test_null_value_row_carries_no_other_numbers():
     r = lens['rows']['real_ahe_yoy']
     assert all(r[f] is None for f in L.FIELDS)
     assert 'ml:rows.real_ahe_yoy' not in L.render_tables(lens)
+
+
+# ── 표에 싣는 행만(2026-12-04 사용자 「꼭 다 볼 필요는 없는 것들은 글에서 빼. 대신 수집은 해서」) ──
+
+def test_hidden_rows_are_collected_but_not_in_the_table():
+    lens = _lens_for_table()
+    r = lens['rows']
+    assert r['effr']['value'] == 3.89 and r['effr']['in_table'] is False      # 모은다
+    assert r['unrate']['in_table'] is True
+    html = L.render_tables(lens)
+    shown = set(re.findall(r'data-lens-row="([a-z0-9_]+)"', html))
+    assert shown == L.TABLE_KEYS                                               # 표는 이 행들만, 빈 행도 자리는 지킨다
+    assert all(k in r for k in L.META)                                         # json 은 65행 전부
+
+
+def test_every_ring_keeps_at_least_one_table_row():
+    for ring in L.RINGS:
+        assert any(L.META[k][1] == ring for k in L.TABLE_KEYS), ring

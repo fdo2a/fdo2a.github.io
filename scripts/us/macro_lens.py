@@ -105,6 +105,18 @@ META = {
     'ovx': ('원유 변동성(OVX)', 'priced', 'energy', 'index', 'daily', 'Cboe(야후)'),
 }
 
+# 표에 싣는 행(2026-12-04 사용자 「꼭 다 볼 필요는 없는 것들은 글에서 빼. 대신 수집은 해서 레포트를
+# 만드는데는 활용하고」). 고리마다 결론을 따라가는 데 필요한 3-7행만 독자에게 보인다. 나머지는 그대로 모아
+# `macro_lens.json` 에 남고(`in_table: false`) 작성자가 근거로 읽는다 — `ml:` 칸도 그대로 유효하다.
+TABLE_KEYS = frozenset({
+    'core_pce_3m', 'core_pce_yoy', 'supercore_pce_3m', 'infl_exp_1y',
+    'unrate', 'payroll_3m', 'vu_ratio', 'eci_wages_yoy',
+    'gdpnow', 'saving_rate', 'mortgage30',
+    'real_policy_rate', 'policy_vs_rstar', 'ccc_oas', 'nfci', 'sloos_ci_large',
+    'ff_post_m1', 'ff_gap_m1', 'ff_implied_6m', 'ff_gap_6m',
+    'vix', 'spy_trailing_pe', 'move', 'spread_de_2y', 'spread_jp_2y', 'wti_m1_m6', 'gvz',
+})
+
 # 값 자체가 차이라 늘 부호를 찍는 행(차이·변화 필드는 kind 와 무관하게 늘 부호)
 SIGNED_VALUE = frozenset({'policy_vs_rstar', 'payroll_3m', 'ff_gap_m1', 'ff_gap_m2', 'ff_gap_3m', 'ff_gap_6m', 'ust2_minus_effr',
                           'wti_m1_m6', 'spread_de_2y', 'spread_gb_2y', 'spread_jp_2y', 'spread_de_10y',
@@ -411,7 +423,7 @@ def make_row(key, *, report_date, value=None, prev=None, benchmark=None, gap=Non
         # 값이 없는 행은 missing 에 올라 칸 전체가 무효다 — 직전·변화만 찍히면 표가 무효 칸을 싣는다
         prev = benchmark = gap = chg_1w = chg_1m = pctile = None
     obs = observed_at if observed_at and observed_at <= report_date else report_date
-    return {'label_ko': label, 'ring': ring, 'asset': asset, 'kind': kind,
+    return {'label_ko': label, 'ring': ring, 'asset': asset, 'kind': kind, 'in_table': key in TABLE_KEYS,
             'value': _r(value, nd), 'prev': _r(prev, nd), 'benchmark': _r(benchmark, nd), 'gap': _r(gap, nd),
             'chg_1w': _r(chg_1w, nd), 'chg_1m': _r(chg_1m, nd), 'pctile': _r(pctile, 1),
             'freq': freq, 'observed_at': obs,
@@ -958,14 +970,14 @@ def _when(row, collected_kst):
 
 
 def render_tables(lens):
-    """고리마다 `<!--T:lens-<ring>-->…<!--/T:lens-<ring>-->` 조각. 작성자는 그대로 끼운다."""
+    """고리마다 `<!--T:lens-<ring>-->…<!--/T:lens-<ring>-->` 조각. 작성자는 그대로 끼운다. `TABLE_KEYS` 행만."""
     collected = (lens.get('fomc') or {}).get('as_of_kst') or lens['report_date']
     head = ''.join(f'<th>{h}</th>' for h in HEAD)
     out = []
     for ring in RINGS:
         trs = []
         for key, row in lens['rows'].items():
-            if row['ring'] != ring:
+            if row['ring'] != ring or key not in TABLE_KEYS:
                 continue
             cells = (_html.escape(row['label_ko']), cell(key, row, 'value'),
                      _html.escape(row['ref_period']) if row.get('ref_period') else '—',
