@@ -1207,16 +1207,16 @@
     "japan/data/news/daily/2026-12-01.json": "2a402e27abf26ad55634d80bedaa1a98da283387",
     "japan/data/news/daily/2026-12-02.json": "8f9b0471576bacc6be3dd9e82c725d811344ed76",
     "japan/data/news/daily/2026-12-03.json": "99501ebd9d384618aec8592b3064009b75336cb6",
-    "link:posts/2026-12-03.html": "0",
+    "link:posts/2026-12-03.html": "1",
     "list:news.json": "0038ba8f8d9a417c"
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "d2a37b43b37cec8c3e1d5d69b663524aa133c522",
    "status": "published",
    "text_hash": "15c0b4a15f12c0ec",
-   "updated": "2026-12-05T23:51:38+09:00"
+   "updated": "2026-12-06T00:26:35+09:00"
   },
   "news/2026-12-04.html": {
    "deps": {
@@ -1873,13 +1873,13 @@
     "japan/data/news/daily/2026-12-03.json": "99501ebd9d384618aec8592b3064009b75336cb6",
     "list:posts.json": "6cc83277e6e4718b"
    },
-   "reason": "하루 검토 상한",
+   "reason": "",
    "renderer": "r3",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "d77a8800720e13c6ec2cc7df473846ae93234ba9",
-   "status": "pending",
+   "status": "published",
    "text_hash": "3833a6af0443847a",
-   "updated": "2026-12-04T23:19:44+09:00"
+   "updated": "2026-12-06T00:26:35+09:00"
   },
   "posts/2026-12-04.html": {
    "deps": {
