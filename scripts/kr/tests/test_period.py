@@ -98,8 +98,49 @@ def test_finalize_sums_top_value_across_sessions():
     a = upsert_session(a, {"date": "2026-08-21", "flows": {},
                            "top_value": {"삼성전자": 50, "SK하이닉스": 300}})
     r = finalize(a, {})
-    assert r["top_value"][0] == {"name": "SK하이닉스", "value": 300}
-    assert r["top_value"][1] == {"name": "삼성전자", "value": 150}
+    # 매일 「상위 10」 목록에 든 날만 더한 값이다 — 든 날 수를 함께 내고, 모든 날 든 이름만 full(2026-12-05 W49 보류).
+    assert r["top_value_days"] == 2
+    assert r["top_value"][0] == {"name": "삼성전자", "value": 150, "sessions": 2, "full": True}
+    assert r["top_value"][1] == {"name": "SK하이닉스", "value": 300, "sessions": 1, "full": False}
+
+
+def test_finalize_top_value_full_rows_first_then_partial():
+    """2일치 합이 5일치 합 사이에 끼어 순위처럼 읽히던 W49 결함 — 모든 날 든 이름(정확한 한 주 합)이 먼저,
+    일부 날만 든 이름은 그 뒤에 둔다. 모든 날 든 무리는 금액 순, 나머지는 든 날이 많은 순·같으면 이름순 —
+    일부 날 합의 크기가 행 순서로 드러나지 않게 한다(2026-12-05 codex 구현 검토 3회차 제안)."""
+    a = _agg()
+    a = upsert_session(a, {"date": "2026-08-19", "flows": {}, "top_value": {"A": 10, "E": 20, "B": 900, "D": 700}})
+    a = upsert_session(a, {"date": "2026-08-20", "flows": {}, "top_value": {"A": 10, "E": 20, "C": 5}})
+    a = upsert_session(a, {"date": "2026-08-21", "flows": {}, "top_value": {"A": 10, "E": 20, "C": 5}})
+    r = finalize(a, {})
+    assert [x["name"] for x in r["top_value"]] == ["E", "A", "C", "B", "D"]
+    assert [x["full"] for x in r["top_value"]] == [True, True, False, False, False]
+    assert [x["sessions"] for x in r["top_value"]] == [3, 3, 2, 1, 1]
+
+
+def test_finalize_top_value_missing_list_day_means_no_full_row():
+    """목록이 빠진 날이 있으면 어느 이름도 한 주 합이 아니다 — full 의 분모는 세션 수(W37: 5일 중 3일만 목록,
+    2026-12-05 codex 구현 검토). `top_value_days` 는 목록이 있는 날 수로 따로 낸다(캡션의 「M일 중 N일」)."""
+    a = _agg()
+    a = upsert_session(a, {"date": "2026-08-20", "flows": {}, "top_value": {}})
+    a = upsert_session(a, {"date": "2026-08-21", "flows": {}, "top_value": {"A": 10}})
+    r = finalize(a, {})
+    assert r["sessions"] == 2
+    assert r["top_value_days"] == 1
+    assert r["top_value"] == [{"name": "A", "value": 10, "sessions": 1, "full": False}]
+
+
+def test_finalize_top_value_w37_has_no_full_row():
+    """실제 W37 세션 원장(5세션 중 목록 3일)으로 — 3일 모두 든 이름도 full 이 아니다."""
+    import json, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, '..', '..', '..', 'kr', 'data', 'weekly', '2026-W37.json')
+    with open(path, encoding='utf-8') as fh:
+        old = json.load(fh)
+    r = finalize({'span': 'weekly', 'key': '2026-W37', 'sessions': old['_sessions']}, {})
+    assert r["sessions"] == 5 and r["top_value_days"] == 3
+    assert r["top_value"] and not any(x["full"] for x in r["top_value"])
+    assert max(x["sessions"] for x in r["top_value"]) == 3
 
 
 def test_finalize_sets_boundaries_from_session_dates():
@@ -132,3 +173,18 @@ def test_partial_market_day_is_not_counted_as_fully_confirmed():
     assert r["flows_sessions"] == 1                       # 둘 다 확정된 날만
     assert r["flows_sessions_by_market"] == {"KOSPI": 2, "KOSDAQ": 1}
     assert any("시장별 확정 일수가 다르다" in m for m in r["missing"])
+
+
+def test_finalize_top_value_bundle_never_full():
+    """ETF 묶음(테마·단일종목 레버리지/인버스)은 날마다 묶인 상품이 달라(W49 반도체 테마 ETF 12/1 29종·12/3 28종)
+    모든 날 나와도 한 주 합이 아니다 — full 이 아니고 bundle 로 표시한다(2026-12-05 codex 구현 검토 2회차)."""
+    a = _agg()
+    for d in ("2026-08-20", "2026-08-21"):
+        a = upsert_session(a, {"date": d, "flows": {}, "top_value": {
+            "반도체 테마 ETF": 500, "SK하이닉스 레버리지": 300, "반도체 테마 ETF (인버스)": 100, "삼성전자": 50}})
+    r = finalize(a, {})
+    rows = {x["name"]: x for x in r["top_value"]}
+    assert rows["삼성전자"]["full"] is True and "bundle" not in rows["삼성전자"]
+    for n in ("반도체 테마 ETF", "SK하이닉스 레버리지", "반도체 테마 ETF (인버스)"):
+        assert rows[n]["full"] is False and rows[n]["bundle"] is True and rows[n]["sessions"] == 2
+    assert r["top_value"][0]["name"] == "삼성전자"

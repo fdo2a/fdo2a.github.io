@@ -424,70 +424,107 @@
       "rank": 78
     }
   },
+  "top_value_days": 5,
   "top_value": [
     {
       "name": "SK하이닉스",
-      "value": 30602209
+      "value": 30602209,
+      "sessions": 5,
+      "full": true
     },
     {
       "name": "삼성전자",
-      "value": 18705470
-    },
-    {
-      "name": "반도체 테마 ETF",
-      "value": 10049098
+      "value": 18705470,
+      "sessions": 5,
+      "full": true
     },
     {
       "name": "삼성전기",
-      "value": 5845107
+      "value": 5845107,
+      "sessions": 5,
+      "full": true
     },
     {
       "name": "삼성전자우",
-      "value": 3464020
+      "value": 3464020,
+      "sessions": 5,
+      "full": true
     },
     {
       "name": "SK스퀘어",
-      "value": 2955339
+      "value": 2955339,
+      "sessions": 5,
+      "full": true
+    },
+    {
+      "name": "반도체 테마 ETF",
+      "value": 10049098,
+      "sessions": 5,
+      "full": false,
+      "bundle": true
     },
     {
       "name": "KODEX CD금리액티브(합성)",
-      "value": 1356176
-    },
-    {
-      "name": "LG씨엔에스",
-      "value": 989740
+      "value": 1356176,
+      "sessions": 4,
+      "full": false
     },
     {
       "name": "SK하이닉스 레버리지",
-      "value": 979998
+      "value": 979998,
+      "sessions": 3,
+      "full": false,
+      "bundle": true
     },
     {
       "name": "삼성SDI",
-      "value": 743152
+      "value": 743152,
+      "sessions": 3,
+      "full": false
     },
     {
-      "name": "대원전선",
-      "value": 676319
+      "name": "LG씨엔에스",
+      "value": 989740,
+      "sessions": 2,
+      "full": false
     },
     {
       "name": "SK하이닉스 인버스",
-      "value": 587151
+      "value": 587151,
+      "sessions": 2,
+      "full": false,
+      "bundle": true
     },
     {
-      "name": "대한전선",
-      "value": 396259
-    },
-    {
-      "name": "전력·에너지 테마 ETF",
-      "value": 371684
+      "name": "대원전선",
+      "value": 676319,
+      "sessions": 2,
+      "full": false
     },
     {
       "name": "KB금융",
-      "value": 302386
+      "value": 302386,
+      "sessions": 1,
+      "full": false
+    },
+    {
+      "name": "대한전선",
+      "value": 396259,
+      "sessions": 1,
+      "full": false
+    },
+    {
+      "name": "전력·에너지 테마 ETF",
+      "value": 371684,
+      "sessions": 1,
+      "full": false,
+      "bundle": true
     },
     {
       "name": "하나금융지주",
-      "value": 249046
+      "value": 249046,
+      "sessions": 1,
+      "full": false
     }
   ],
   "indices": {

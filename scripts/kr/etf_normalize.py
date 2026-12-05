@@ -14,6 +14,8 @@
 섹터 ETF를 빼버리는 선택지도 있었지만, Naver가 업종 단위 거래대금을 안 주기 때문에
 리포트에서 업종별 **자금량**이 드러나는 곳이 여기뿐이라 유지 쪽으로 결정했다.
 """
+import re
+
 from common.movers import UNIVERSE_TOP_N
 
 
@@ -121,6 +123,16 @@ def dropped_products(rows: list, top_n: int = 8) -> list:
         out.append({"name": r["name"], "kind": c["kind"], "direction": c["direction"],
                     "value": r.get("value") or 0, "volume": r.get("volume")})
     return sorted(out, key=lambda x: -x["value"])[:top_n]
+
+
+_BUNDLE_LABEL = re.compile(r"^.+ (테마 ETF( \(인버스\))?|레버리지|인버스)$")
+
+
+def is_bundle_label(label) -> bool:
+    """`normalize_top_value` 가 여러 상품을 묶어 붙인 이름인가 — 「<테마> 테마 ETF[ (인버스)]」「<기초자산> 레버리지|인버스」.
+    묶음은 날마다 들어간 상품이 달라(2026-12-01 반도체 테마 ETF 29종, 12-03 28종) 주간 합이 고정된 상품의 한 주 합이
+    아니다 — `kr.period.finalize` 가 이걸로 full 에서 뺀다(2026-12-05). 이름 모양을 바꾸면 이 식도 같이 바꾼다."""
+    return isinstance(label, str) and bool(_BUNDLE_LABEL.match(label))
 
 
 def normalize_top_value(rows: list, top_n: int = 10) -> list:

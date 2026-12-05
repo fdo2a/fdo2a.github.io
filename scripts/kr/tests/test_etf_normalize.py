@@ -215,3 +215,13 @@ def test_krx_changes_use_the_report_date_bar_even_when_a_later_bar_exists():
                          ("2026-09-28", 290000.0)]}
     assert krx_changes(cands, closes, "2026-09-23")[0]["change_pct"] == 3.25
 
+
+
+def test_is_bundle_label_matches_only_labels_normalize_makes():
+    from kr.etf_normalize import is_bundle_label, normalize_top_value
+    rows = [{"name": "KODEX 반도체", "value": 10}, {"name": "TIGER 반도체TOP10", "value": 10},
+            {"name": "KODEX SK하이닉스단일종목레버리지", "value": 5}, {"name": "삼성전자", "value": 50}]
+    for g in normalize_top_value(rows, top_n=10):
+        assert is_bundle_label(g["label"]) == (len(g["members"]) > 1 or g["kind"] == "single_stock_lev"), g
+    assert not is_bundle_label("삼성전자") and not is_bundle_label("KODEX CD금리액티브(합성)")
+    assert is_bundle_label("반도체 테마 ETF (인버스)") and is_bundle_label("SK하이닉스 인버스")

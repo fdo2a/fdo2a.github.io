@@ -179,12 +179,34 @@ def finalize(agg, index_closes):
         rows[n]['rank'] = i
     out['industry'] = rows
 
-    tv = {}
+    # 세션 원장에는 그날 「거래대금 상위 10」 목록만 있다 — 목록 밖이었던 날의 거래대금은 없다. 그래서 합은
+    # 「상위 10에 든 날만 더한 값」이고, 그 주 모든 거래일에 든 이름(full)만 정확한 한 주 합이다. 2일치 합이
+    # 5일치 합 사이에 끼어 한 주 순위처럼 읽히지 않게 full 을 먼저, 일부 날만 든 이름을 뒤에 둔다
+    # (2026-12-05 W49 발행 전 검토가 세움 — W48 에이피알 4,824억원은 이틀치였다). full 의 분모는 목록이 있는
+    # 날 수가 아니라 세션 수다 — W37 은 5일 중 3일만 목록이 있어 3일치 합이 한 주 합으로 보였을 것이다(codex).
+    tv, tv_n, tv_days = {}, {}, 0
     for d in dates:
-        for name, val in (sess[d].get('top_value') or {}).items():
+        day = sess[d].get('top_value') or {}
+        if day:
+            tv_days += 1
+        for name, val in day.items():
             tv[name] = tv.get(name, 0) + (val or 0)
-    out['top_value'] = [{'name': n, 'value': v}
-                        for n, v in sorted(tv.items(), key=lambda x: -x[1])]
+            tv_n[name] = tv_n.get(name, 0) + 1
+    out['top_value_days'] = tv_days
+    # ETF 묶음(테마·단일종목 레버리지/인버스)은 날마다 묶인 상품이 달라 모든 날 나와도 한 주 합이 아니다
+    # (W49 반도체 테마 ETF 12/1 29종·12/3 28종, codex 2회차) — full 에서 빼고 bundle 로 표시한다.
+    from kr.etf_normalize import is_bundle_label
+    rows = []
+    for n, v in tv.items():
+        bundle = is_bundle_label(n)
+        row = {'name': n, 'value': v, 'sessions': tv_n[n], 'full': tv_n[n] == len(dates) and not bundle}
+        if bundle:
+            row['bundle'] = True
+        rows.append(row)
+    # full 무리는 한 주 합이 큰 순. 나머지는 든 날이 많은 순·같으면 이름순 — 일부 날 합의 크기를 행 순서로
+    # 드러내지 않는다(캡션이 「순서를 매기지 않았다」고 쓴다, codex 3회차).
+    out['top_value'] = sorted(rows, key=lambda r: (0, -r['value'], r['name']) if r['full']
+                              else (1, -r['sessions'], r['name']))
 
     idx = {}
     if dates and not (index_closes or {}):

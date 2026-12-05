@@ -233,7 +233,18 @@ def test_refinalize_rebuilds_w42_from_its_sessions_and_the_fixed_ledger(tmp_path
                         '--datadir', str(d)], capture_output=True, text=True, cwd=REPO)
     assert r.returncode == 0, r.stdout + r.stderr
     assert 'KOSPI -14.4565%' in r.stdout and 'KOSDAQ -10.9261%' in r.stdout
-    assert (d / 'weekly' / '2026-W42.json').read_text(encoding='utf-8') == show(HEAD, 'kr/data/weekly/2026-W42.json')
+    assert _old_tv_shape(json.loads((d / 'weekly' / '2026-W42.json').read_text(encoding='utf-8'))) == \
+        json.loads(show(HEAD, 'kr/data/weekly/2026-W42.json'))
+
+
+def _old_tv_shape(agg):
+    """2026-12-05 부터 거래대금 행에 든 날 수(`sessions`·`full`·묶음이면 `bundle`)와 `top_value_days` 가 붙고 순서가 「모든 날 든 이름
+    먼저」로 바뀌었다. 그 밖의 칸은 그대로여야 한다 — 새 칸을 걷고 옛 순서(금액 순)로 되돌려 옛 파일과 맞춘다."""
+    out = dict(agg)
+    out.pop('top_value_days', None)
+    out['top_value'] = sorted(({'name': r['name'], 'value': r['value']} for r in agg['top_value']),
+                              key=lambda r: -r['value'])
+    return out
 
 
 @pytest.mark.parametrize('w', sorted(PUB))
@@ -244,7 +255,8 @@ def test_refinalize_is_byte_identical_on_head_weeks(w, tmp_path):
     led = tmp_path / 'kr_market.jsonl'
     led.write_text(show(HEAD, 'kr/data/history/kr_market.jsonl'), encoding='utf-8')
     got = KP.refinalize(str(path), str(led))
-    assert json.dumps(got, ensure_ascii=False, indent=2) == show(HEAD, f'kr/data/weekly/{key}.json').rstrip('\n')
+    assert _old_tv_shape(got) == json.loads(show(HEAD, f'kr/data/weekly/{key}.json'))
+    assert all(r['full'] == (r['sessions'] == got['sessions'] and not r.get('bundle')) for r in got['top_value'])
 
 
 def test_refinalize_refuses_a_held_week(tmp_path):
