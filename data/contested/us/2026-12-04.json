@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-04",
  "status": "none",
- "reason": "analysis_unverified",
+ "reason": "topic_too_long",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-05T09:28:14+00:00",
- "cutoff_at": "2026-12-05T09:28:14+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-05T10:33:07+00:00",
+ "cutoff_at": "2026-12-05T10:33:07+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,89 +21,35 @@
   "sha256": "3ffb8a2424c2eb91426fccf22a478668e4ed55ffdd3586d2de228e03495f41f6"
  },
  "counts": {
-  "harvest": 205,
+  "harvest": 207,
   "candidates": 2,
   "articles": [
-   1,
+   2,
    6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 37878,
-   "out": 11530
+   "in": 24253,
+   "out": 10702
   },
   "discovery": "throttled",
   "hosts": {
    "aljazeera.com": "ok",
+   "politico.eu": "ok",
    "cnbc.com": "ok",
-   "theguardian.com": "ok"
+   "theguardian.com": "ok",
+   "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
-  "grounded": {
-   "claims": "4/4",
-   "pairs": "2/2",
-   "obs": "6/6"
-  },
-  "verified": {
-   "pairs": 1,
-   "claims": 2,
-   "obs": 5,
-   "strict_pairs": 0,
-   "same_statistic_dropped": 0,
-   "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[0]",
-    "edges[1]",
-    "edges[2]",
-    "memo[0]",
-    "memo[1]",
-    "memo[2]",
-    "structure",
-    "variables[2]",
-    "worry.moderate[0]",
-    "worry.unlikely[0]"
-   ],
-   "outcome": "skipped_threshold",
-   "remaining": [
-    "structure:dangling",
-    "variables[2]:dangling",
-    "edges[0]:unverified",
-    "edges[1]:dangling",
-    "edges[2]:unverified",
-    "edges[2]:dangling",
-    "memo[0]:dangling",
-    "memo[1]:dangling",
-    "memo[2]:unverified",
-    "worry.moderate[0]:unverified",
-    "worry.moderate[0]:dangling",
-    "worry.unlikely[0]:dangling"
-   ]
-  }
+  "gdelt": "throttled"
  },
  "event": {
-  "topic_ko": "젠슨 황 스캔들: 트럼프 엄호가 계속될지와 국가안보 문제를 보는 시각",
-  "query": "huang jensen hearing",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "structure:dangling",
-  "variables[2]:dangling",
-  "edges[0]:unverified",
-  "edges[1]:dangling",
-  "edges[2]:unverified",
-  "edges[2]:dangling",
-  "memo[0]:dangling",
-  "memo[1]:dangling",
-  "memo[2]:unverified",
-  "worry.moderate[0]:unverified",
-  "worry.moderate[0]:dangling",
-  "worry.unlikely[0]:dangling"
- ],
- "content_hash": "6d67fee2c856b7ef"
+ "content_hash": "70a2b4dc0a586ac4"
 }
