@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-04",
+ "status": "none",
+ "reason": "analysis_unverified",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-05T07:18:18+00:00",
+ "cutoff_at": "2026-12-05T07:18:18+00:00",
+ "model": {
+  "pick": "sonnet",
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "503893274fb86bb23d7cfdd6306f0674fe8473e7",
+  "sha256": "3ffb8a2424c2eb91426fccf22a478668e4ed55ffdd3586d2de228e03495f41f6"
+ },
+ "counts": {
+  "harvest": 208,
+  "candidates": 3,
+  "articles": [
+   1,
+   2,
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 41800,
+   "out": 11991
+  },
+  "discovery": "throttled",
+  "hosts": {
+   "aljazeera.com": "short",
+   "cnbc.com": "ok",
+   "theguardian.com": "ok",
+   "bbc.co.uk": "ok"
+  },
+  "notes": [],
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "5/5",
+   "pairs": "2/2",
+   "obs": "7/7"
+  },
+  "verified": {
+   "pairs": 2,
+   "claims": 4,
+   "obs": 7,
+   "strict_pairs": 1,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "edges[1]",
+    "edges[2]",
+    "memo[1]",
+    "memo[2]",
+    "variables[2]",
+    "worry.most[0]"
+   ],
+   "outcome": "skipped_ratio",
+   "remaining": [
+    "variables[2]:unverified",
+    "edges[0]:unverified",
+    "edges[1]:unverified",
+    "edges[2]:unverified",
+    "memo[1]:unverified",
+    "memo[2]:unverified",
+    "worry.most[0]:dangling"
+   ]
+  }
+ },
+ "event": {
+  "topic_ko": "젠슨 황 스캔들: 트럼프의 엄호와 초당적 의회 조사의 충돌",
+  "query": "huang jensen hearing",
+  "trigger": []
+ },
+ "problems": [
+  "variables[2]:unverified",
+  "edges[0]:unverified",
+  "edges[1]:unverified",
+  "edges[2]:unverified",
+  "memo[1]:unverified",
+  "memo[2]:unverified",
+  "worry.most[0]:dangling"
+ ],
+ "content_hash": "62980c79a73d9c3d"
+}
