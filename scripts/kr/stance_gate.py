@@ -1,4 +1,7 @@
-"""§2 전략 코멘트 게이트 — 판단이 원장과 같은 말을 하는가.
+"""§2 판단 게이트 — 판단이 원장과 같은 말을 하는가.
+
+2026-12-07 거래일부터(또는 새 제목이 있는 글) §2 는 「시장 판단 및 전략」 한 섹션이다(v3,
+`check_layout_v3`) — 아래 대조는 그대로, 보는 자리가 그 섹션의 펼친 본문으로 바뀌었다.
 
 2026-09-22 사용자 지시로 §2 가 네 문단에서 여섯으로 늘었다. 늘린 이유는 서식을 하나
 더 채우려는 게 아니라, **판단을 다음 날이 검산할 수 있게 만들려는 것**이다. 그래서
@@ -22,6 +25,7 @@ import re
 
 from fund.gate import _Doc, _hidden   # 숨김·주석·엔티티를 브라우저처럼 — 펀드 게이트와 같은 규칙
 from common.hidden import fragment_hidden, unsure_note
+from common import judgment as J
 from kr import grade_talk
 
 ORDER = ("event", "gap", "meaning", "action", "invalidation", "review")   # 옛 배치(v1)
@@ -35,6 +39,11 @@ LEARNING = "시장 판단과 복기"
 SCHEDULE = "향후 확인 일정"
 NEWS = "오늘의 뉴스"
 LAYOUT_V2_FROM = "2026-10-20"
+# 2026-12-04 배치(v3) — 「전략 코멘트」와 「시장 판단과 복기」를 「시장 판단 및 전략」 하나로 합쳤다
+# (두 섹션이 같은 현상·가설·조건을 되풀이했다, 12/03 글). 게이트가 보는 두 문단 — 판단을 바꿀 조건
+# (invalidation)과 어제 판정(review) — 은 새 섹션의 펼친 본문에 있다. 새·옛 계약은 common/judgment 가
+# 고른다: 새 제목이 있으면 새 계약, 그 거래일(J.REQUIRED_FROM)부터는 의무.
+SECTION_V3 = J.TITLE
 # 표의 첫 칸은 독자가 달력에 옮길 수 있는 시점이어야 한다 — 「곧」「다음에」는 일정이 아니다.
 _WHEN = re.compile(r"\d{1,2}월|\d{1,2}/\d{1,2}|\d{4}-\d{2}|이달|다음 달|다음 주|이번 주|월말|연내|연말|"
                    r"분기|실적 발표|일정 미확정|마감|개장")
@@ -99,12 +108,19 @@ def parse_day(value):
         return None
 
 
-def layout(html_doc: str, report_date=None) -> str:
-    """'v1'(§2 여섯 문단) 또는 'v2'(§2 다섯 + 복기 첫 문단 review).
+def layout(html_doc: str, report_date=None, post_date=None) -> str:
+    """'v1'(§2 여섯 문단) · 'v2'(§2 다섯 + 복기 첫 문단 review) · 'v3'(「시장 판단 및 전략」 한 섹션).
 
-    적용일부터는 **날짜가 정한다** — 작성자가 옛 배치로 돌아가 review 를 §2 에 남기면 막힌다.
-    그 전 글은 생김새로 고른다: 정정 러너가 옛 글을 다시 검사해도 새 계약으로 막지 않는다.
+    v3 는 `common.judgment` 가 고른다 — 글에 새 제목이 있거나 글의 거래일(`post_date`, 파일 이름의
+    날짜)이 J.REQUIRED_FROM 이후면 v3(새 제목이 없으면 check 가 「없다」로 막는다). `post_date` 가
+    없으면 생김새(새 제목)만 본다 — 수집 파일 `report_date` 는 옛 글 재검사 때 덮어쓴 값이라 쓰지 않는다
+    (`check_weight.py` 와 같은 규칙).
+    v1/v2 는 2026-10-20 날짜 분기 그대로 — 적용일부터는 **날짜가 정한다**(작성자가 옛 배치로 돌아가
+    review 를 §2 에 남기면 막힌다). 그 전 글은 생김새로 고른다: 정정 러너가 옛 글을 다시 검사해도
+    새 계약으로 막지 않는다.
     """
+    if J.layout(html_doc, post_date) != "old":
+        return "v3"
     if report_date:
         day = parse_day(report_date)
         # 형식이 틀린 날짜는 새 계약으로 — 문자열 비교로는 「2026-10-19junk」가 옛 배치를 골랐다
@@ -198,31 +214,7 @@ def check_layout_v2(html_doc: str) -> tuple:
             if first is not seen[0]:
                 v.append(f"「{LEARNING}」: review 문단이 첫 문단이 아니다 — 어제 판단이 어떻게 됐는지를 "
                          "먼저 말하고 열린 가설을 잇는다")
-    sched_h, sched = _one_section(doc, SCHEDULE, v, "이 없다 — 다음 확인 일정은 표 한 장으로 모은다")
-    if sched is not None:
-        tables = [n for n in doc.nodes if n.tag == "table" and _owned(doc, n, sched_h, sched) and not _hidden(n)]
-        rows = []
-        if tables:
-            t = tables[0]
-            for tr in (n for n in doc.nodes if n.tag == "tr" and any(x is t for x in n.ancestors())):
-                if any(a.tag == "thead" for a in tr.ancestors()):
-                    continue
-                cells = [n for n in doc.nodes if n.tag in ("td", "th") and n.parent is tr]
-                if not cells or all(c.tag == "th" for c in cells):
-                    continue                    # thead 없이 쓴 머리 행
-                rows.append([c.plain() for c in cells])
-        if not rows:
-            v.append(f"「{SCHEDULE}」: 표 본문 행이 없다 — `시점 | 확인할 것 | 가르는 판단` 표(<table>)로 쓴다")
-        elif not 2 <= len(rows) <= 6:
-            v.append(f"「{SCHEDULE}」: 본문 행이 {len(rows)}개다 — 2~6행(가장 가까운 결정적 확인부터)")
-        for cells in rows:
-            if len(cells) != 3:
-                v.append(f"「{SCHEDULE}」: 「{cells[0]}」 행이 {len(cells)}칸이다 — 세 칸(시점·확인할 것·가르는 판단)")
-            elif not all(cells):
-                v.append(f"「{SCHEDULE}」: 「{cells[0]}」 행에 빈 칸이 있다")
-            if not cells[0] or not _WHEN.search(cells[0]):
-                v.append(f"「{SCHEDULE}」: 첫 칸 「{cells[0]}」이 시점이 아니다 — 날짜·「이달 말」·"
-                         "「일정 미확정」처럼 쓴다")
+    sched = _check_schedule(doc, v)
     # 공용 판정(common.hidden) — 두 섹션·그 조상·그 안. 위 읽기(_hidden·plain)는 옛 판정식 그대로 둔다
     # (넓히면 숨긴 앞 문단이 빠져 뒤 문단이 첫 문단으로 올라선다, codex 설계 검토 2026-11-19 #3)
     for title, sec in ((LEARNING, learn), (SCHEDULE, sched)):
@@ -245,6 +237,110 @@ def check_layout_v2(html_doc: str) -> tuple:
         if sched.start < learn.end or between:
             v.append(f"「{SCHEDULE}」은 「{LEARNING}」 바로 뒤에 둔다")
     return v, review
+
+
+def _owned_ledes(doc, head, sec, key):
+    """(보이는 것, 숨은 것) — `head` 제목이 거느린 `<p data-lede="key">` 문단."""
+    mine = [n for n in doc.nodes if n.tag == "p" and n.attrs.get("data-lede") == key
+            and _owned(doc, n, head, sec)]
+    return [n for n in mine if not _hidden(n)], [n for n in mine if _hidden(n)]
+
+
+def _check_schedule(doc, v):
+    """「향후 확인 일정」 표 — v2·v3 같은 계약(시점·확인할 것·가르는 판단 2~6행)."""
+    sched_h, sched = _one_section(doc, SCHEDULE, v, "이 없다 — 다음 확인 일정은 표 한 장으로 모은다")
+    if sched is None:
+        return None
+    tables = [n for n in doc.nodes if n.tag == "table" and _owned(doc, n, sched_h, sched) and not _hidden(n)]
+    rows = []
+    if tables:
+        t = tables[0]
+        for tr in (n for n in doc.nodes if n.tag == "tr" and any(x is t for x in n.ancestors())):
+            if any(a.tag == "thead" for a in tr.ancestors()):
+                continue
+            cells = [n for n in doc.nodes if n.tag in ("td", "th") and n.parent is tr]
+            if not cells or all(c.tag == "th" for c in cells):
+                continue                    # thead 없이 쓴 머리 행
+            rows.append([c.plain() for c in cells])
+    if not rows:
+        v.append(f"「{SCHEDULE}」: 표 본문 행이 없다 — `시점 | 확인할 것 | 가르는 판단` 표(<table>)로 쓴다")
+    elif not 2 <= len(rows) <= 6:
+        v.append(f"「{SCHEDULE}」: 본문 행이 {len(rows)}개다 — 2~6행(가장 가까운 결정적 확인부터)")
+    for cells in rows:
+        if len(cells) != 3:
+            v.append(f"「{SCHEDULE}」: 「{cells[0]}」 행이 {len(cells)}칸이다 — 세 칸(시점·확인할 것·가르는 판단)")
+        elif not all(cells):
+            v.append(f"「{SCHEDULE}」: 「{cells[0]}」 행에 빈 칸이 있다")
+        if not cells[0] or not _WHEN.search(cells[0]):
+            v.append(f"「{SCHEDULE}」: 첫 칸 「{cells[0]}」이 시점이 아니다 — 날짜·「이달 말」·"
+                     "「일정 미확정」처럼 쓴다")
+    return sched
+
+
+def check_layout_v3(html_doc: str) -> tuple:
+    """(위반, review 본문, invalidation 본문). 「시장 판단 및 전략」 한 섹션 배치(2026-12-04).
+
+    v2 와 같은 파서·같은 힘으로 읽는다(숨김·접힘·주석·중복 속성). 바뀐 것은 셋이다 — review 는
+    새 섹션 안 펼친 본문이면 자리를 묻지 않는다(「섹션 첫 문단」 조건 없음), invalidation 도 같은
+    섹션 펼친 본문에서 읽는다(접힌 「판단 기록」 안의 문단은 독자가 보지 않으니 받지 않는다),
+    「향후 확인 일정」은 정책·정치 촉매 뒤 제자리라 「복기 바로 뒤」 조건이 없다. 옛 두 섹션이
+    남으면 막는다 — 같은 판단을 두 곳에서 되풀이한 것이 이 배치를 만든 이유다.
+    """
+    v = []
+    doc = _Doc(html_doc, "data-no-block")
+    for title in (SECTION_V3, SCHEDULE):
+        for h, sec in _headed(doc, title):
+            if sec is None:
+                continue
+            scope = [n for n in doc.nodes if any(a is sec for a in n.ancestors())]
+            if any(n.dup for n in scope + list(sec.ancestors())):
+                v.append(f"「{title}」: 같은 속성이 두 번 붙은 요소가 있다 — 브라우저와 해석이 갈린다")
+    for old in (J.OLD_TOP, J.OLD_REVIEW):
+        if _headed(doc, old):
+            v.append(f"「{old}」 섹션이 남아 있다 — {J.REQUIRED_FROM} 배치부터 판단과 어제 판정은 "
+                     f"「{SECTION_V3}」 한 섹션에 쓴다")
+    head, sec = _one_section(doc, SECTION_V3, v, "을 찾지 못했다")
+    review = invalidation = ""
+    if sec is not None:
+        first = next((n for n in doc.nodes if n.tag == "h2" and not _hidden(n)), None)
+        if first is not None and first is not head:
+            v.append(f"「{SECTION_V3}」은 헤드라인 바로 뒤 첫 섹션이다 — 앞에 「{_norm(''.join(first.raw))}」 "
+                     "섹션이 있다")
+        seen, hid = _owned_ledes(doc, head, sec, "review")
+        if hid:
+            v.append(f"「{SECTION_V3}」: review 문단이 독자에게 보이지 않는다(숨김·접힘) — 접힌 판단 기록 "
+                     "밖 펼친 본문 문단으로 쓴다")
+        if not seen:
+            v.append(f"「{SECTION_V3}」: data-lede=\"review\" 문단이 없다 — 어제 판단의 판정을 "
+                     "이 섹션 펼친 본문(재평가 자리)에 쓴다")
+        elif len(seen) > 1:
+            v.append(f"「{SECTION_V3}」: review 문단이 {len(seen)}개다 — 어제 판단의 판정은 문단 하나로")
+        else:
+            review = seen[0].plain()
+        seen, hid = _owned_ledes(doc, head, sec, "invalidation")
+        if hid:
+            v.append(f"「{SECTION_V3}」: invalidation 문단이 독자에게 보이지 않는다(숨김·접힘) — 펼친 "
+                     "본문 문단으로 쓴다")
+        if not seen:
+            v.append(f"「{SECTION_V3}」: data-lede=\"invalidation\" 문단이 없다 — 판단을 바꿀 조건을 "
+                     "전략적 시사점 끝 펼친 본문에 쓴다")
+        invalidation = " ".join(n.plain() for n in seen)
+    sched = _check_schedule(doc, v)
+    for title, s_ in ((SECTION_V3, sec), (SCHEDULE, sched)):
+        if s_ is None:
+            continue
+        core = [n.tag for n in doc.nodes if n.core_hidden and (any(a is s_ for a in n.ancestors()) or any(a is n for a in s_.ancestors()))]
+        if core:
+            v.append(f"「{title}」: 섹션이나 그 안·바깥 요소가 숨겨져 있다(<{core[0]}> 등 {len(core)}곳) — "
+                     f"독자가 보지 못하는 판단은 싣지 않는다{unsure_note(html_doc)}")
+    news = _headed(doc, NEWS)
+    news_sec = news[0][1] if news and news[0][1] is not None else None
+    if news_sec is not None:
+        for t, s_ in ((SECTION_V3, sec), (SCHEDULE, sched)):
+            if s_ is not None and s_.start > news_sec.start:
+                v.append(f"「{t}」은 「{NEWS}」보다 앞에 둔다 — "
+                         "판단과 확인 일정이 본문, 뉴스는 참고 자료다")
+    return v, review, invalidation
 
 
 def hidden_ledes(html_doc: str, title: str = SECTION) -> list:
@@ -357,7 +453,7 @@ def liquidity_index(top_value, index_etf) -> dict:
     return out
 
 
-def check_expression(stance: dict, liquidity: dict) -> list:
+def check_expression(stance: dict, liquidity: dict, where: str = "§2 action") -> list:
     """실행 조건이 댄 상품과 거래대금이 수집된 값과 맞는가.
 
     구성종목으로 묶인 줄은 라벨이 합계라, 구성종목 이름을 대면 그 종목의 몫이 아니라
@@ -370,15 +466,15 @@ def check_expression(stance: dict, liquidity: dict) -> list:
         return []                       # 거래대금 자료가 결측인 날은 대조하지 않는다
     name = exp["instrument"].strip()
     if name not in liquidity:
-        return [f"§2 action: 상품 「{name}」이 거래대금 자료에 없다 — "
+        return [f"{where}: 상품 「{name}」이 거래대금 자료에 없다 — "
                 "kr_top_value·kr_index_etf 에 있는 이름으로 댄다"]
     try:
         given = float(exp.get("value"))
     except (TypeError, ValueError):
-        return [f"§2 action: 「{name}」의 거래대금이 수가 아니다"]
+        return [f"{where}: 「{name}」의 거래대금이 수가 아니다"]
     actual = float(liquidity[name])
     if abs(given - actual) > 0.5:
-        return [f"§2 action: 「{name}」 거래대금이 원장 {given:,.0f} 인데 "
+        return [f"{where}: 「{name}」 거래대금이 원장 {given:,.0f} 인데 "
                 f"수집값은 {actual:,.0f} 이다 — 수집된 값을 그대로 옮긴다"]
     return []
 
@@ -405,14 +501,55 @@ def news_split_violations(html_doc: str, report_date=None) -> list:
     return v
 
 
+def _level_violation(stance, text, where):
+    level = ((stance or {}).get("invalidation") or {}).get("level")
+    if level is None:
+        return []
+    try:
+        level = float(level)
+    except (TypeError, ValueError):
+        return ["원장 invalidation.level 이 수가 아니다"]
+    if level not in numbers(text):
+        return [f"{where} invalidation: 원장 레벨 {level:,.0f} 이 산문에 없다 — 둘이 갈리면 검산이 안 된다"]
+    return []
+
+
+def _check_v3(html_doc, stance, stance_eval, liquidity, report_date):
+    """「시장 판단 및 전략」 배치 — 옛 v2 와 같은 대조(레벨·판정·근거·상품·등급 말투·뉴스 분리)를
+    새 섹션의 두 문단에 그대로 건다. event·gap·meaning·action 표식은 의무가 아니다(있어도 된다)."""
+    where = f"「{SECTION_V3}」"
+    v, review, invalidation = check_layout_v3(html_doc)
+    if review and not _SENTENCE.search(review):
+        v.append(f"{where} review: 문장이 없다 — 자리만 채웠다")
+    v += grade_talk.violations(html_doc, exempt_news=True)
+    v += news_split_violations(html_doc, report_date)
+    if invalidation:
+        v += _level_violation(stance, invalidation, where)
+    v += check_expression(stance, liquidity or {}, where)
+    verdict = (stance_eval or {}).get("verdict")
+    if verdict and review:
+        if not any(cue in review for cue in VERDICT_CUES.get(verdict, ())):
+            v.append(f"{where} review: 어제 판정이 「{verdict}」인데 산문이 그것을 말하지 않는다")
+        else:
+            v += _basis_violation(where, review, stance_eval)
+    return v
+
+
 def check(html_doc: str, stance: dict, stance_eval: dict, liquidity=None,
-          report_date=None) -> list:
+          report_date=None, post_date=None) -> list:
+    """`report_date` = 수집 날짜(10/20 배치·뉴스 분리), `post_date` = 글의 거래일(파일 이름 날짜 —
+    새 섹션 의무, 없으면 생김새만)."""
+    lay = layout(html_doc, report_date, post_date)
+    if lay == "v3":
+        if not J.has_new(html_doc):
+            return [J.missing_message()]
+        return _check_v3(html_doc, stance, stance_eval, liquidity, report_date)
     seg = section_slice(html_doc)
     if seg is None:
         return [f"섹션 「{SECTION}」을 찾지 못했다"]
     got = marked(seg)
     keys = [k for k, _ in got]
-    v2 = layout(html_doc, report_date) == "v2"
+    v2 = lay == "v2"
     order = ORDER_V2 if v2 else ORDER
     v = [f"§2: data-lede=\"{k}\" 문단이 없다" for k in order if k not in keys]
     if v:
@@ -443,15 +580,7 @@ def check(html_doc: str, stance: dict, stance_eval: dict, liquidity=None,
     v += grade_talk.violations(html_doc, exempt_news=True)
     v += news_split_violations(html_doc, report_date)
 
-    level = ((stance or {}).get("invalidation") or {}).get("level")
-    if level is not None:
-        try:
-            level = float(level)
-        except (TypeError, ValueError):
-            v.append("원장 invalidation.level 이 수가 아니다")
-            level = None
-    if level is not None and level not in numbers(body.get("invalidation", "")):
-        v.append(f"§2 invalidation: 원장 레벨 {level:,.0f} 이 산문에 없다 — 둘이 갈리면 검산이 안 된다")
+    v += _level_violation(stance, body.get("invalidation", ""), "§2")
 
     v += check_expression(stance, liquidity or {})
 

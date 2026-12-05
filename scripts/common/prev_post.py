@@ -1,4 +1,5 @@
 """직전 발행본에서 작성자가 쓰는 부분만 잘라 준다 — 복기 절·전략 코멘트 lede·제목·(KR) 향후 확인 일정.
+2026-12-07 부터는 「시장 판단 및 전략」 섹션 전체(data-research-cycle)가 복기 절과 lede 자리를 대신한다.
 
 작성자는 직전 발행본 전체(US ~105 KB, KR ~68 KB)를 읽어 왔다. 지시된 쓰임은 TRADER_LEARNING 「Research handoff」
 1 하나다 — 직전 글의 학습 질문·시험 조건·기한(「learning block only, not the editor's personal note」). 고르는 글과
@@ -103,7 +104,10 @@ def digest(html, market):
         return 'full', html
     notes = [(s, e) for _, raw, s, e in els if _attr(raw, 'data-editor-note')]
     want = [(s, e) for name, _, s, e in els if name == 'h1'][:1]
-    want.extend((s, e) for _, raw, s, e in els if _attr(raw, 'data-lede') or _attr(raw, 'data-learning'))
+    # 2026-12-07 「시장 판단 및 전략」 — 섹션째(data-research-cycle) 넘긴다. 옛 글은 그 섹션에 data-learning 도
+    # 있어 이미 실렸다(같은 조각).
+    want.extend((s, e) for _, raw, s, e in els
+                if _attr(raw, 'data-lede') or _attr(raw, 'data-learning') or _attr(raw, 'data-research-cycle'))
     if market == 'kr':
         for name, raw, s, e in els:
             if name == 'h2' and _is_schedule(html[s + len(raw):e]):
@@ -151,7 +155,7 @@ def run(market, date, repo, out):
             state, body = digest(_git(repo, 'show', '%s:%s' % (commit, path)).decode('utf-8', 'replace'), market)
     except (RuntimeError, OSError) as exc:
         return 2, 'prev_post: error %s' % str(exc).replace('\n', ' ')[:200]
-    note = {'ok': '직전 발행본에서 코드가 잘라 낸 조각(제목·전략 코멘트 lede·복기 절·KR 향후 확인 일정) — 글자 그대로다',
+    note = {'ok': '직전 발행본에서 코드가 잘라 낸 조각(제목·판단 섹션·KR 향후 확인 일정) — 글자 그대로다',
             'full': '조각을 자르지 못해 커밋된 글 전체를 싣는다',
             'bootstrap': '직전 글이 없거나 복기 절이 없다 — bootstrap, 이전 질문을 지어내지 않는다'}[state]
     head = '<!-- prev_post: %s · path %s · date %s · commit %s · blob %s · %s -->\n' % (

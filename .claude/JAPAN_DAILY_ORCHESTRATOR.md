@@ -42,22 +42,44 @@ python3 scripts/ci/jpd_clean_start.py --key "$KEY" --session "$S"
 
 `diag` 가 절 순서(이벤트일이면 매크로가 둘째), 기준일이 다른 값(JGB 는 네이버 당일 또는 MOF 폴백 직전 세션, 콜 BOJ 최신 관측일), 뉴스 후보 수, 실패한 비-코어 원천을 알려 준다. 그대로 작성자에게 넘긴다. `--root $D/root` 에는 발행본이 없어 `diag` 의 「직전 일간」 은 늘 「없음」 으로 찍힌다 — 직전 일간 경로는 레포의 `japan/daily/$P.html` 이 있으면 그것을 직접 넘긴다(읽기만 한다).
 
-**일본은행 절(2026-11-27)** — 입력 고정(4)이 같은 커밋의 `japan/data/boj/`(일정 파일 — 없으면 고정 실패, 수집 결과·원문)와 발행본 장부 `japan/data/boj/covered.json`(같은 커밋의 `japan/daily/*.html` 가운데 S 앞 날짜 글의 `data-cb-event`)을 `$D/root` 에 꺼낸다. `diag` 의 「일본은행:」 줄이 **「실을 이벤트 N건」일 때만** 그 줄들과 원문 경로(`$D/root/japan/data/boj/<key>.txt`)를 작성자에게 넘긴다 — 절 순서도 diag 가 찍은 대로(전략 코멘트 바로 뒤 `boj`). 「실을 이벤트 없음」이면 넘기지 않고 그날 글에는 그 절이 없다. `! 일본은행: …` 로 diag 가 1 이면(장부·원문 파일 없음) 발행하지 않고 위 5 의 미발행 처리. 「! 예정된 … 원문을 못 받았다」 줄은 최종 보고에 옮긴다(발행은 막지 않는다). 이 파일 때문에 수집을 다시 띄우지 않는다. 규칙: writer 스펙 「일본은행 절」, 설계 `docs/superpowers/specs/2026-11-27-central-bank-events.md`.
+**일본은행 절(2026-11-27)** — 입력 고정(4)이 같은 커밋의 `japan/data/boj/`(일정 파일 — 없으면 고정 실패, 수집 결과·원문)와 발행본 장부 `japan/data/boj/covered.json`(같은 커밋의 `japan/daily/*.html` 가운데 S 앞 날짜 글의 `data-cb-event`)을 `$D/root` 에 꺼낸다. `diag` 의 「일본은행:」 줄이 **「실을 이벤트 N건」일 때만** 그 줄들과 원문 경로(`$D/root/japan/data/boj/<key>.txt`)를 작성자에게 넘긴다 — 절 순서도 diag 가 찍은 대로(comment 절 바로 뒤 `boj`). 「실을 이벤트 없음」이면 넘기지 않고 그날 글에는 그 절이 없다. `! 일본은행: …` 로 diag 가 1 이면(장부·원문 파일 없음) 발행하지 않고 위 5 의 미발행 처리. 「! 예정된 … 원문을 못 받았다」 줄은 최종 보고에 옮긴다(발행은 막지 않는다). 이 파일 때문에 수집을 다시 띄우지 않는다. 규칙: writer 스펙 「일본은행 절」, 설계 `docs/superpowers/specs/2026-11-27-central-bank-events.md`.
 
 **닛케이 기여도·종목 근거(2026-12-02)** — 수집기가 닛케이 225 기여도(`contrib`)를 계산한 날은 `diag` 에 「닛케이 기여도 — 합계 …」 줄이 찍히고 움직인 종목이 기여 묶음이 된다. 그 줄을 그대로 작성자에게 넘기고, 같은 줄의 「종목 근거 N건」 이 N ≥ 1 이면 그 경로(`$D/root/japan/data/news/daily/stocks/<S>.json`)도 넘긴다. 「닛케이 기여도 없음 — …」 이면 지금까지처럼 43종목 표본이다(발행은 막지 않는다 — 사유는 최종 보고에 옮긴다). 이 파일 때문에 수집을 다시 띄우지 않는다. 설계: `docs/superpowers/specs/2026-12-02-japan-daily-contrib.md`.
 
 **견해·의견 후보(2026-11-15)** — 같은 워크플로가 수집 끝에 `japan/data/telegram/<S>.json` 을 만든다(비차단, 실패해도 일간은 그대로 간다). `diag` 의 `견해·의견 후보 N건` 줄이 **N ≥ 1 일 때만** 그 줄의 파일 경로(`$D/root/…`)를 작성자에게 넘긴다. `견해·의견: 없음(…)` 이거나 0건이면 넘기지 않고, 그날 글에는 그 절이 없다. 이 파일 때문에 수집을 다시 띄우지 않는다. **입력 고정 뒤로는 발행 커밋을 만들 때까지 `git pull` 하지 않는다** — 게이트와 발행 단계는 고정한 사본(또는 없음)만 읽고, 발행기는 그 해시가 검증 기록과 같을 때만 쓴다. 그사이 레포의 후보가 다시 수집돼도 이 실행은 고정한 사본으로 발행한다. 설계: `docs/superpowers/specs/2026-11-15-telegram-japan-daily.md`.
 
+## STEP 1.5 — 리서치 인계 (「시장 판단 및 전략」, `diag` 에 「판단 절:」 줄이 있는 세션만 — 2026-12-07 세션부터)
+
+`diag` 에 「판단 절:」 줄이 없으면(그 전 세션) 이 STEP 을 건너뛴다 — 원장을 읽지도 쓰지도 않는다. 있으면 작성자를 부르기 전에 한다. 규칙은 `.claude/TRADER_LEARNING.md` 「Research handoff」(시장 역할 「Japan」 — 엔·JGB·일본은행 기대와 닛케이·업종의 연결)와 `.claude/RESEARCH_WORKFLOW.md`, 입력 꼴은 `research/README.md` 다. 웹 검색은 하지 않는다 — 근거는 `$D/root/` 사본뿐이다.
+
+**원장은 이 실행의 산출물이다.** 입력 고정(STEP 1 의 4)이 고정 커밋의 `research/jp/`(원장·evidence — 없으면 빈 원장)를 `$D/root/research/jp/` 에 꺼냈다. **덧붙이기는 그 사본에만** 한다 — 레포의 `research/jp` 는 발행기(STEP 4-1)만 쓴다. 기록 입력 JSON 은 `$D/` 에 둔다.
+
+1. **직전 판단의 조건은 원장에서 읽는다** — `$D/root/research/jp/ledger.jsonl` 에서 아직 열린 가설(마지막 review 가 없거나 `open`)의 `support`·`invalidation`·`deadline`. 직전 글의 문장에서 조건을 베끼지 않는다(글에는 기준 수치가 없다). 원장이 비어 있으면 첫 세션 — **bootstrap**: 복기 없이, 직전 질문을 지어내지 않는다.
+2. 열린 가설마다 오늘 스냅샷으로 판정할 수 있으면 review(`direction`·`mechanism` 은 따로, `status`, `rationale`), 아니면 cycle 의 `unresolved` 에 이유.
+3. 새 가설 **0-2개** — 그날 자료의 실질적인 움직임이나 무반응에서. 근거(`sources`)는 `$D/root/japan/data/daily/candidate/<S>.json`(`published_at`·`observed_at` = 스냅샷 `ran_at`, `data_cutoff` 는 그 이후·지금 이전), 일간 뉴스 사본을 쓰면 그 파일. 수치 문턱은 원장의 `support`·`invalidation` 에만 쓴다.
+4. cycle id `jp-<S>-cycle` — 같은 세션 가설 전부 `candidate_ids`, 같은 세션 review 전부 `reviewed_ids`, 나머지 열린 가설은 `unresolved`. 순서대로 덧붙이고 검증한다:
+
+```bash
+python3 scripts/research_ledger.py template --kind hypothesis --market jp > $D/jp_hyp1.json   # review·cycle 도 --kind 로
+python3 scripts/research_ledger.py append --input $D/jp_hyp1.json --root $D/root/research/jp
+python3 scripts/research_ledger.py append --input $D/jp_cycle.json --root $D/root/research/jp
+python3 scripts/research_ledger.py validate --root $D/root/research/jp
+```
+
+5. 작성자에게 넘긴다: cycle id, 그 cycle 의 가설 id 전부(candidate·review 한 가설·unresolved)와 가설마다 쉬운 말의 상태·조건(낱말과 날짜로 — 「11월 27일 종가 위에서 마감하면」), 수치 문턱은 넘기지 않는다.
+
+append·validate 가 실패하면 고쳐 다시 덧붙인다(같은 id·같은 입력은 그대로 돌아온다, 다른 입력은 새 id). 고칠 수 없으면 발행하지 않는다 — STEP 1 의 5 와 같은 미발행 처리. 작성자가 쓴 뒤 cycle 을 바꿔야 하면 새 id 로 cycle 을 다시 덧붙인다 — 조립은 세션의 **마지막** cycle 을 단다. 시작 가드(STEP 0)는 실패한 발행이 남긴 `research/jp/ledger.jsonl`·`research/jp/evidence/*` 도 발행 산출물로 되돌린다.
+
 ## STEP 2 — 작성과 조립
 
-`japan-daily-writer` 를 **동기**로, Agent 호출에 `model: "sonnet"` 을 적어 부른다. 넘기는 것: 세션 `S`, `diag` 출력 전문, 스냅샷·뉴스 파일 경로(`$D/root/…` 사본), 직전 일간 경로(있으면), **본문·meta 를 쓸 경로 `$D/jpd_$S.body.html`·`$D/jpd_$S.meta.json`**. 오케스트레이터는 데이터·지시문을 다시 읽지 않는다. 작성자 마감의 점검(번역투 포함)은 작성자가 한다 — 오케스트레이터는 대신 고치지 않는다.
+`japan-daily-writer` 를 **동기**로, Agent 호출에 `model: "sonnet"` 을 적어 부른다. 넘기는 것: 세션 `S`, `diag` 출력 전문, 스냅샷·뉴스 파일 경로(`$D/root/…` 사본), 직전 일간 경로(있으면), (STEP 1.5 를 한 날) 리서치 인계 5 의 cycle id·가설 목록, **본문·meta 를 쓸 경로 `$D/jpd_$S.body.html`·`$D/jpd_$S.meta.json`**. 오케스트레이터는 데이터·지시문을 다시 읽지 않는다. 작성자 마감의 점검(번역투 포함)은 작성자가 한다 — 오케스트레이터는 대신 고치지 않는다.
 
 ```bash
 python3 scripts/build_japan_daily.py assemble --session $S --root $D/root \
   --body $D/jpd_$S.body.html --meta $D/jpd_$S.meta.json --out $D/jpd_$S.html
 ```
 
-실패 목록이 나오면 그대로 작성자에게 돌려준다. 조립은 시작할 때 이 실행의 앞 판 통과 기록(`$D/gates.json`)과 조립본을 지우고, 실패하면 그 목록을 `$D/gates.log` 에 남긴다 — 앞 판이 게이트를 통과했어도 새 판을 조립한 뒤에는 래퍼를 다시 통과해야 발행할 수 있다.
+「시장 판단 및 전략」 날은 조립이 `$D/root/research/jp` 에서 세션 S 의 마지막 cycle 을 읽어 comment 여는 태그에 `data-research-cycle` 을 단다 — S 의 cycle 이 없으면 조립이 실패한다(「연구 원장: …」 — 작성자 탓이 아니니 예산을 쓰지 않고 STEP 1.5 로 돌아간다). 실패 목록이 나오면 그대로 작성자에게 돌려준다. 조립은 시작할 때 이 실행의 앞 판 통과 기록(`$D/gates.json`)과 조립본을 지우고, 실패하면 그 목록을 `$D/gates.log` 에 남긴다 — 앞 판이 게이트를 통과했어도 새 판을 조립한 뒤에는 래퍼를 다시 통과해야 발행할 수 있다.
 
 **작성자 호출 예산과 막힘 승격(2026-10-27)** — 조립 실패와 STEP 3 게이트 위반이 **같은 예산**을 쓴다: 첫 작성 1번 + 되돌려 고치기 최대 3번, 합계 4번. **4번째 판도 조립이나 게이트를 넘지 못하면 발행하지 않는다** — `gates.json` 이 없으니 발행기도 쓰지 않는다(exit 4). 잠금을 풀고 「<S> 일본 일간 미발행 — 작성자 4회 실패」와 마지막 위반 목록(`$D/gates.log`)을 PushNotification 으로 보낸다. 오케스트레이터가 문단·문장을 지우거나 고쳐 써서 내보내는 길은 없다. 첫 작성과 첫 고치기는 `model: "sonnet"`, **두 번째 고치기부터는 `model: "opus"`** 로 부르고 그 세션 안에서는 Sonnet 으로 돌아가지 않는다. 위반 문구가 바뀌어도 예산은 다시 세지 않는다. 승격하지 않고 바로 STEP 3 의 미발행 처리로 가는 경우: 원천 데이터 부족(`diag` 의 코어 결측), 파일 경로·도구 실패, 잠금. 설계: `docs/superpowers/specs/2026-10-27-model-routing.md`.
 
@@ -68,6 +90,8 @@ python3 scripts/jp_daily_gates.py --run-dir $D --session $S
 ```
 
 이 래퍼가 `$D/jpd_$S.html` 에 다섯 게이트를 순서대로 돌린다 — `apply_readability.py`(조판, 글을 고쳐 쓴다) → `check_japan_daily.py --root $D/root` → `check_news.py --datadir $D/root/japan/data --market jp-daily` → `check_readability.py --strict` → `check_style.py`. **전부 exit 0 일 때만** `$D/gates.json`(run_id·세션·조립본과 입력 사본의 해시·`<title>`·요약·게이트별 exit·`verdict: pass`)을 한 번에 쓴다. 하나라도 실패하면 exit 1, `gates.json` 은 없고(있던 것도 지운다) 위반은 출력과 `$D/gates.log` 에 남는다. 게이트를 하나씩 손으로 돌려 통과시킨 판은 발행할 수 없다 — 발행기는 이 기록만 본다. 견해 파일이 있어도 `usable: true` 가 아니면 `telegram_sha256` 은 `null` 이고 그날은 고정 파일을 만들지 않는다.
+
+**연구 원장(「시장 판단 및 전략」 날)** — `check_japan_daily.py` 가 `$D/root/research/jp` 로 cycle 을 대조한다(comment 절 제목, cycle 의 가설 id 전부가 그 절의 `data-hypothesis` 문단, cycle 밖 id 없음, comment 절 밖 `data-hypothesis` 없음, cycle 뒤 jp 기록 없음). 래퍼는 게이트 전후 원장 사본을 견주고, 고정 커밋의 원장이 사본의 앞머리이고 검증을 통과할 때만 `gates.json` 에 `research_sha256`·`research_evidence` 를 적는다. 사본 원장을 손으로 고치지 않는다 — 앞머리가 아니게 되면 래퍼가 실패한다.
 
 **「증권사 견해·시장 의견」 절은 일간을 붙잡지 않는다(2026-11-15).** 위반 문구가 `data-tg`·그 절·「텔레그램 요약과 겹친다」를 가리키면: **첫 되돌림에 한해** 그 회차의 다른 위반과 함께 작성자에게 돌려준다. 그 뒤에도 남았거나 나중 회차에 새로 나오면 작성자를 부르지 않고 `python3 scripts/tg_news.py strip --html $D/jpd_$S.html` 로 **절 전체**만 뺀 뒤 래퍼를 처음부터 다시 돌린다(조립이 그 절 때문에 실패하면 같은 명령을 `$D/jpd_$S.body.html` 에 쓰고 다시 조립). strip 으로 사라지지 않는 것(절 밖에 남은 `data-tg`, 작성자 산문 속 채널 이름·요약과 겹치는 문장)은 보통의 산문 위반이다 — 아래 예산으로 돌려준다. 게이트를 다 통과하면 `check_japan_daily.py` 가 찍은 「문단 / 요약」 짝(래퍼 출력)을 읽는다 — 뜻이 요약과 다르거나 요약에 없는 평가·전망을 덧붙인 문단이 있으면 **지우지 않고** 그 짝을 작성자 예산 안에서 돌려준다(예산이 남지 않았으면 절 전체 strip 뒤 래퍼를 다시). 문단 하나를 골라 지우는 자동 삭제는 하지 않는다(2026-11-19).
 
@@ -118,6 +142,8 @@ python3 scripts/prepub_review.py hold --dir "$PREPUB_DIR" --section jp --date "$
 
 **발행기는 완료된 검증에만 묶이고, 커밋에는 발행기가 적은 경로만 들어간다(2026-11-19).** 이 STEP 에서 어느 줄이든 실패해 push 없이 끝나면 「중단 경로」다: `python3 scripts/ci/jpd_clean_start.py --key "$KEY" --session "$S"`(잠금을 쥔 채 발행 산출물만 `origin/main` 으로 되돌린다) → 잠금 release → 출력을 PushNotification. 최종 회차(STEP 1-5 의 조건)면 「<S> 일본 일간 미발행」 경보로 보낸다. 가드가 exit 3 이면 되돌리지 못한 것이니 그 출력도 함께 붙인다.
 
+연구 원장(2026-12-04): `gates.json` 에 `research_sha256` 이 있으면 발행기가 그 해시의 사본 원장과 새 evidence 를 `research/jp/` 에 쓴다(바뀐 것만 manifest 에 — 아래 `git add` 가 함께 올린다). 레포 원장이 사본의 앞머리가 아니면 exit 4. `verify-head` 도 HEAD 의 원장·evidence 를 기록과 견준다.
+
 1. `python3 scripts/publish_japan_daily.py --run-dir $D --run-id $RUN_ID` — **제목·요약 인자는 없다.** 쓰기 전에 `$D/gates.json` 이 이 `run_id` 의 통과 기록인지, `$D` 의 조립본과 `$D/root` 의 후보·뉴스·견해 사본 해시가 기록과 같은지, 조립본의 `<title>`·description 이 기록과 같은지, **발행 전 검토 기록 `$D/prepub_record.json`(STEP 3.5-3)이 이 판(`final_sha256` = `gates.json` 의 `html_sha256`, `section: jp`·`date: S`·`state: reviewed`·`facts_done`)의 것인지** 본다. 통과하면 그 바이트를 옮긴다: 글 `japan/daily/<S>.html`, 발행 스냅샷 `japan/data/daily/<S>.json`(후보 사본 + `published`), 발행 기록 `japan/data/daily/runs/<S>.json`, (`telegram_sha256` 이 있을 때만) 견해 고정 파일 `japan/data/telegram/published/<S>.json`, 발행 전 검토 기록 `reviews/prepublish/jp/<S>.json`, 이력, `japan/daily.json`(검증된 제목·요약), sitemap. 실제로 바뀐 경로는 `$D/manifest.txt`, 옮긴 것의 해시는 `$D/publish.json`.
    - exit 2 = 이미 발행된 세션이거나 후보가 발행할 수 없는 상태(2판 아님·`complete` 거짓) — 아무것도 쓰지 않았다. 잠금을 풀고 끝낸다.
    - **exit 4 = 검증 기록(또는 발행 전 검토 기록)이 없거나 어긋났다** — 아무것도 쓰지 않았다. 잠금을 풀고 출력을 PushNotification 으로 보낸다. 다시 게이트를 돌려 같은 실행에서 이어 붙이지 않는다(재시도 회차가 새 `run_id` 로 처음부터).
@@ -137,3 +163,4 @@ python3 scripts/prepub_review.py hold --dir "$PREPUB_DIR" --section jp --date "$
 - 실행 하나 = `run_id` 하나 = 실행 폴더 하나. 실패한 실행의 폴더·`gates.json`·초안은 다음 실행이 읽지 않는다. 손으로 `git add japan/…` 처럼 폴더째 올리지 않는다.
 - 발행 뒤 사실 오류는 review-gate(수동)로 고친다. 이 루틴은 발행된 세션을 다시 쓰지 않는다.
 - 일본은행 API 크레디트는 조립이 꼬리에 넣는다 — 지우지 않는다.
+- 연구 원장 `research/jp` 는 리서치 인계가 실행 폴더 사본에만 덧붙이고 발행기만 레포에 쓴다. 레포의 원장을 손으로 고치거나 지우지 않는다(덧붙이기만 한다).

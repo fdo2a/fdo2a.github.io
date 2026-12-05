@@ -25,13 +25,14 @@ def template(kind, market):
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
-    t=commands.add_parser('template');t.add_argument('--kind',choices=['hypothesis','review','cycle'],required=True);t.add_argument('--market',choices=['us','kr'],required=True)
+    t=commands.add_parser('template');t.add_argument('--kind',choices=['hypothesis','review','cycle'],required=True);t.add_argument('--market',choices=['us','kr','jp'],required=True)
     a=commands.add_parser('append');a.add_argument('--input',type=Path,required=True);a.add_argument('--root',type=Path,required=True)
     v=commands.add_parser('validate');v.add_argument('--root',type=Path,required=True)
-    s=commands.add_parser('summary');s.add_argument('--root',type=Path,required=True);s.add_argument('--market',choices=['us','kr'],required=True)
+    s=commands.add_parser('summary');s.add_argument('--root',type=Path,required=True);s.add_argument('--market',choices=['us','kr','jp'],required=True)
     for key in ['start','end','as-of']:s.add_argument('--'+key,required=True)
     s.add_argument('--out',type=Path)
-    # 늦은 글(2026-11-27, ORCHESTRATOR 「늦은 글」) — append 할 cycle 한 줄을 찍는다(원장은 건드리지 않는다)
+    # 늦은 글(2026-11-27, ORCHESTRATOR 「늦은 글」) — append 할 cycle 한 줄을 찍는다(원장은 건드리지 않는다).
+    # 일본(jp)은 보충 발행이 없어 늦은 글도 없다 — choices 에 넣지 않는다
     l=commands.add_parser('late-cycle');l.add_argument('--root',type=Path,required=True);l.add_argument('--market',choices=['us','kr'],required=True);l.add_argument('--date',required=True);l.add_argument('--out',type=Path)
     args=parser.parse_args(argv)
     try:

@@ -583,11 +583,20 @@ class Classifier:
         self.declared.append(S.clip(q.raw, 20))
         return 'excluded', 'enum'
 
+    def _new_judgment(self):
+        if not hasattr(self, '_has_new'):
+            from common import judgment
+            self._has_new = judgment.has_new(self.html)
+        return self._has_new
+
     def _set(self, q, stack):
         """작성자가 정한 문턱(「30년물이 5.05%를 밑돌면」) — 조건 문단(US `data-falsifier`·`data-macro-group`,
-        KR `data-lede="invalidation"`·`data-hypothesis` 행) 안에서만.
+        새 「시장 판단 및 전략」이 있는 US 글과 KR 은 `data-lede="invalidation"`·`data-hypothesis` 자리도) 안에서만.
         대조하지 않는다(자료 값이 아니다) — 목록을 기록에 싣는다."""
         cond = any('data-falsifier' in n.attrs or 'data-macro-group' in n.attrs for n in stack)
+        if self.inp.market == 'us' and not cond and self._new_judgment():
+            # 2026-12-07 「시장 판단 및 전략」 — 조건 문단(`data-lede="invalidation"`)·재평가 문단(`data-hypothesis`)
+            cond = any(n.attrs.get('data-lede') == 'invalidation' or 'data-hypothesis' in n.attrs for n in stack)
         if self.inp.market == 'kr':
             # KR 의 조건 자리(설계 KR §3) — 무효화 문단(`data-lede="invalidation"`)·열린 가설 표의 행(`data-hypothesis`)
             cond = any(n.attrs.get('data-lede') == 'invalidation' or 'data-hypothesis' in n.attrs for n in stack)

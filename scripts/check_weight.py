@@ -11,6 +11,7 @@ Exit 2 = 미완료(2026-11-17): 시장 데이터(또는 US macro_eval.json)가 �
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +30,8 @@ def main():
     ap.add_argument('--html', required=True)
     ap.add_argument('--datadir', default='data')
     ap.add_argument('--market', choices=('us', 'kr'), default='us')
+    ap.add_argument('--date', help='글의 거래일 YYYY-MM-DD — 없으면 --html 파일 이름의 날짜(새 섹션 의무 판정, '
+                    '수집 파일 report_date 는 쓰지 않는다: 옛 글 재검사 때 덮어쓴 값이다)')
     ap.add_argument('--allow-missing-eval', action='store_true',
                     help='macro_eval.json 없이 검사한다 — 옛 발행본 점검용')
     args = ap.parse_args()
@@ -59,8 +62,10 @@ def main():
         print(f'FATAL: {MARKET_FILE[args.market]}을 읽지 못했다 — 미완료, 수집을 다시 돌린다', file=sys.stderr)
         sys.exit(2)
 
+    day_m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(args.html))
+    date = args.date or (day_m.group(1) if day_m else None)
     violations = check(doc, market=args.market, market_data=market_data,
-                       macro_eval=macro_eval)
+                       macro_eval=macro_eval, date=date)
     # 경고는 발행을 막지 않는다(2026-10-13) — 위반과 함께 찍되 종료 코드는 위반만 정한다.
     # 분량은 매번 찍는다 — 1주 비교(10/13~10/19)를 루틴 로그와 발행본으로 다시 셀 수 있게.
     n = narrative(doc, market=args.market)

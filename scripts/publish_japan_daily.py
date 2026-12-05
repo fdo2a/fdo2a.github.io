@@ -24,6 +24,10 @@
 `check-staged`·`verify-head` 는 4 다. 실행 폴더는 저장소와 같은 장치여야 한다(아니면 4, 아무것도 쓰지 않는다).
 커밋은 하지 않는다.
 
+연구 원장(2026-12-04): `gates.json` 에 `research_sha256` 이 있으면 그 해시의 사본 원장(`D/root/research/jp/ledger.jsonl`)과
+`research_evidence` 의 새 evidence 를 `research/jp/` 에 쓴다(바뀐 것만 manifest·`written` 에). 레포 원장이 사본의 앞머리가
+아니면 4. `verify-head` 도 같은 해시를 HEAD 에서 견준다.
+
 `check-staged`: `git diff --cached --name-only` 가 manifest 와 정확히 같아야 0, 아니면 4.
 `verify-head`: **HEAD 커밋에서** 꺼낸 글·발행 스냅샷·발행 기록·견해 고정 파일·발행 전 검토 기록·이 세션 뉴스 파일·목록 항목·이력 행·
 sitemap 을 기록과 견준다. 목록·이력·sitemap 은 **부모 커밋의 판에 이 세션 변경만 더한 바이트**와 같아야 한다
@@ -207,6 +211,33 @@ def verified_prepub_record(run_dir, g, s):
     return raw
 
 
+# 연구 원장(2026-12-04) — 래퍼가 검증한 사본 바이트를 그대로 레포에 쓴다. 원장은 이 발행기만 쓴다.
+RESEARCH_LEDGER = 'research/jp/ledger.jsonl'
+RESEARCH_EVIDENCE = 'research/jp/evidence/'
+
+
+def verified_research(root, run_dir, g):
+    """-> {경로: 바이트} — `gates.json` 의 `research_sha256`·`research_evidence` 와 같은 사본 바이트. 옛 기록(키 없음)·
+    원장 없는 실행은 빈 dict. 레포의 지금 원장이 사본의 앞머리가 아니면(그사이 다른 기록이 들어왔다) Mismatch."""
+    want = g.get('research_sha256')
+    if want is None:
+        return {}
+    base = os.path.join(run_dir, 'root')
+    led = _read(os.path.join(base, RESEARCH_LEDGER))
+    if led is None or sha256(led) != want:
+        raise Mismatch('검증 뒤 바뀌었다: 연구 원장 사본')
+    now = _read(os.path.join(root, RESEARCH_LEDGER)) or b''
+    if led[:len(now)] != now:
+        raise Mismatch('레포의 연구 원장이 사본 원장의 앞머리가 아니다 — 원장은 덧붙이기만 한다')
+    out = {RESEARCH_LEDGER: led}
+    for name in g.get('research_evidence') or []:
+        b = _read(os.path.join(base, RESEARCH_EVIDENCE + name))
+        if b is None or sha256(b) != name:
+            raise Mismatch(f'검증 뒤 바뀌었다: evidence {name[:12]}')
+        out[RESEARCH_EVIDENCE + name] = b
+    return out
+
+
 def _same_device(a, b):
     return os.stat(a).st_dev == os.stat(b).st_dev
 
@@ -249,6 +280,7 @@ def publish_run(root, run_dir, run_id):
                                   datetime.date.today().isoformat()).encode('utf-8')}
     if pin_b is not None:
         out[p['pin']] = pin_b
+    out.update(verified_research(root, run_dir, g))
     changed = [rel for rel, b in out.items() if _read(os.path.join(root, rel)) != b]
     if not _same_device(root, run_dir):
         raise Mismatch(f'실행 폴더 {run_dir} 가 저장소와 다른 장치에 있다 — 산출물을 한 번에 바꿔 넣을 수 없다')
@@ -337,6 +369,9 @@ def verify_head(root, run_dir, remote='origin'):
             p['runs']: pub.get('runs_sha256'), p['pin']: pub.get('telegram_pin_sha256'),
             p['prepub']: pub.get('prepub_record_sha256'),
             p['news']: g.get('news_sha256'), p['stocks']: g.get('stock_news_sha256')}
+    if g.get('research_sha256') is not None:        # 연구 원장(2026-12-04) — 기록에 있을 때만 대조한다
+        want.update({RESEARCH_LEDGER: g['research_sha256']},
+                    **{RESEARCH_EVIDENCE + n: n for n in g.get('research_evidence') or []})
     blobs = {}
     for rel, h in want.items():
         b = blobs[rel] = _head_blob(root, rel)

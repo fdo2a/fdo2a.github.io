@@ -646,12 +646,12 @@ def inject_reading_map(html: str) -> str:
         return out
 
     # 층 머리(`common/post_parts.py`, 2026-11-02 부터 셸이 넣는다)가 있으면 빠른 이동은 층을 가리킨다.
-    # 첫 칸은 판단이 있는 전략 코멘트 — 1층에는 머리가 없다.
+    # 첫 칸은 판단이 있는 전략 코멘트(2026-12-07 부터 「시장 판단 및 전략」) — 1층에는 머리가 없다.
     live = _blank_inert(out)
     layer_heads = re.findall(r'<div class="part-head" id="(part-\d)" data-part="\d">([^<]+)</div>', live)
     # 주석 밖의 실제 섹션에서 id 를 읽는다 — 주석 속 사본이 같은 id 를 써도 끌려가지 않는다(codex 재검토 #2).
     found = re.search(r'<section\b[^>]*\bid="([^"]+)"[^>]*>(?:(?!</section>).)*?'
-                      r'<h2\b[^>]*>\s*전략 코멘트\s*</h2>', live, re.S)
+                      r'<h2\b[^>]*>\s*(?:전략 코멘트|시장 판단 및 전략)\s*</h2>', live, re.S)
     strategy = found.group(1) if found else None
     if layer_heads and strategy:
         links = [("요약·판단", strategy)] + [(label, pid) for pid, label in layer_heads]
@@ -665,9 +665,14 @@ def inject_reading_map(html: str) -> str:
         ("종목·섹터", r"(?:주목 섹터|특징주|업종·섹터|메모리)"),
         ("뉴스", r"^오늘의 뉴스$"),
     ]
+    if any(label == "시장 판단 및 전략" for label, _ in sections):
+        wanted[0] = ("판단·전략", r"^시장 판단 및 전략$")
     # KR 2026-10-20 배치: 판단과 확인 일정이 본문, 뉴스는 맨 뒤 참고 자료 — 다섯 자리에 복기를 넣는다
     if any(label == "향후 확인 일정" for label, _ in sections):
-        wanted[-1] = ("복기·일정", r"^시장 판단과 복기$")
+        if any(label == "시장 판단 및 전략" for label, _ in sections):
+            wanted[-1] = ("확인 일정", r"^향후 확인 일정$")   # 새 섹션 — 복기 절이 없다
+        else:
+            wanted[-1] = ("복기·일정", r"^시장 판단과 복기$")
     links, used = [], set()
     for short, pattern in wanted:
         for label, sid in sections:
@@ -733,7 +738,7 @@ def move_strategy_first(html: str) -> str:
         return html
     strategy = re.search(
         r'<section\b[^>]*>(?:(?!</section>).)*?<h2\b[^>]*>\s*'
-        r'(?:전략 코멘트|Buy-side 종합 해석)\s*</h2>.*?</section>',
+        r'(?:전략 코멘트|Buy-side 종합 해석|시장 판단 및 전략)\s*</h2>.*?</section>',
         html,
         re.S | re.I,
     )

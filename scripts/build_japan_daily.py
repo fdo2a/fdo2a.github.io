@@ -135,14 +135,14 @@ def boj_state(root, session):
             'missing': missing, 'schedule': schedule}
 
 
-def boj_lines(state, root):
-    """진단 출력 줄 — 작성자에게 넘긴다."""
+def boj_lines(state, root, first='전략 코멘트'):
+    """진단 출력 줄 — 작성자에게 넘긴다. `first` = 그 세션의 첫 절(`comment`) 제목(`R.titles`)."""
     out = []
     base = Path(root) / 'japan' / 'data' / 'boj'
     if not state['due']:
         out.append('일본은행: 실을 이벤트 없음 — 「일본은행」 절을 쓰지 않는다')
     else:
-        out.append(f'일본은행: 실을 이벤트 {len(state["due"])}건 — 전략 코멘트 바로 뒤에 '
+        out.append(f'일본은행: 실을 이벤트 {len(state["due"])}건 — {first} 바로 뒤에 '
                    '<section class="card" data-section="boj"> 절을 연다')
         for e in state['due']:
             where = ('원문 없음 — 인용·수치·아이디어 금지, 결정 사실만 기사 귀속으로' if not e.get('sources')
@@ -157,6 +157,23 @@ def boj_lines(state, root):
     return out
 
 
+# ── 연구 원장(2026-12-04, 「시장 판단 및 전략」) ───────────────────────────────────────
+def research_root(root):
+    """일본 연구 원장 — 실행에서는 `--pin` 이 꺼낸 사본 `$D/root/research/jp`(리서치 인계가 여기에만 덧붙인다)."""
+    return Path(root) / 'research' / 'jp'
+
+
+def session_cycle(root, session):
+    """세션의 마지막 jp cycle id. 원장이 깨졌거나 그 세션 cycle 이 없으면 ValueError — 조립하지 않는다."""
+    from common.research_ledger import read_records
+    recs = read_records(research_root(root))
+    cyc = [r for r in recs if r['type'] == 'cycle' and r['market'] == 'jp' and r['report_date'] == session]
+    if not cyc:
+        raise ValueError(f'{research_root(root)} 에 세션 {session} 의 cycle 이 없다 — 리서치 인계가 '
+                         '`research_ledger.py append --root <사본>/research/jp` 로 덧붙인 뒤 조립한다')
+    return cyc[-1]['id']
+
+
 def cmd_diag(args):
     d = _load(snapshot_path(args.root, args.session))
     try:
@@ -168,6 +185,9 @@ def cmd_diag(args):
     news = _load(news_path(args.root, args.session)) if news_path(args.root, args.session).exists() else {}
     print(f'{args.session} complete={d["complete"]} 직전 세션={d["prev_session"]}')
     print('절 순서: ' + ' → '.join(want))
+    if R.J.required(args.session):
+        print(f'판단 절: comment 의 <h2> 는 「{R.titles(args.session)["comment"]}」 — 열린 판단마다 comment 절 안에 '
+              '<p data-hypothesis="id">, 조립 전에 리서치 인계가 사본 원장(research/jp)에 이 세션 cycle 을 덧붙인다')
     if d['calendar'].get('event_day'):
         print('이벤트일: ' + ', '.join(e['name_ko'] for e in d['calendar']['event_day']))
     jgb = [f'{t} {r["period"]}' for t, r in (d.get('jgb') or {}).items() if isinstance(r, dict) and r]
@@ -185,7 +205,7 @@ def cmd_diag(args):
     bad = {k: v for k, v in d.get('fetch_status', {}).items() if v != 'ok'}
     for k, v in bad.items():
         print(f'  ! {k}: {v}')
-    for line in boj_lines(boj, args.root):
+    for line in boj_lines(boj, args.root, R.titles(args.session)['comment']):
         print(line)
     prev = Path(args.root) / 'japan' / 'daily' / f'{d["prev_session"]}.html'
     print(f'직전 일간: {prev if prev.exists() else "없음(첫 회)"}')
@@ -274,6 +294,15 @@ def cmd_assemble(args):
     for k in ('title', 'summary'):
         if not str(meta.get(k, '')).strip():
             errs.append(f'meta.json 에 {k} 가 없다')
+    # 「시장 판단 및 전략」(2026-12-04): 그 계약의 글이면 사본 원장에서 이 세션 cycle 을 읽어 comment 여는 태그에 단다
+    cycle, layout = None, R.judgment_layout(body, args.session)
+    if layout == 'missing':
+        errs.append(R.J.missing_message('comment 절: '))
+    if layout != 'old':
+        try:
+            cycle = session_cycle(args.root, args.session)
+        except ValueError as e:
+            errs.append(f'연구 원장: {e}')
     if not errs:
         np = news_path(args.root, args.session)
         body, errs = expand(body, _load(np) if np.exists() else {'items': []})
@@ -284,7 +313,7 @@ def cmd_assemble(args):
             invalidate(str(run_dir), '조립 실패', errs)
         return 1
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(R.assemble(body, meta, d), encoding='utf-8')
+    Path(args.out).write_text(R.assemble(body, meta, d, cycle=cycle), encoding='utf-8')
     print(f'{args.out} 조립 완료')
     return 0
 

@@ -1207,7 +1207,8 @@ def _blob_text(root, sha):
 
 
 def _wanted(name):
-    return name.endswith(SNAPSHOT_SUFFIXES) or name in STYLE_REFS
+    # 연구 원장의 evidence 는 확장자가 없다(내용 해시 이름, 2026-12-04 일본 일간) — research/ 는 걸러내지 않는다
+    return name.endswith(SNAPSHOT_SUFFIXES) or name in STYLE_REFS or name.startswith('research/')
 
 
 def snapshot(root, oid, paths, dest, everything=False):

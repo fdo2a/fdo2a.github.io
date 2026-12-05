@@ -1,6 +1,6 @@
 # Research ledger
 
-Internal research evidence for **new** US/KR reports. No historical post edits, fictitious hypotheses, seeded results, trade execution, or automatic claims of proven edge. A missing ledger is a valid empty bootstrap. `ledger.jsonl` and `evidence/` are created only when a real record is appended. Commit both together after review; `.lock` is merely a local advisory lock, not evidence.
+Internal research evidence for **new** US/KR reports and the Japan daily (`jp`, sessions from 2026-12-07). No historical post edits, fictitious hypotheses, seeded results, trade execution, or automatic claims of proven edge. A missing ledger is a valid empty bootstrap. `ledger.jsonl` and `evidence/` are created only when a real record is appended. Commit both together after review; `.lock` is merely a local advisory lock, not evidence.
 
 ## Commands (from site/)
 
@@ -12,7 +12,7 @@ python3 scripts/research_ledger.py validate --root research/us
 python3 scripts/research_ledger.py summary --root research/us --market us --start 2026-09-01 --end 2026-09-20 --as-of 2026-09-20T23:00:00+09:00 --out /tmp/research-summary.json
 ```
 
-`template --kind review` and `template --kind cycle` expose the other input shapes. `--root` is required: use `research/us` for US and `research/kr` for KR (keep markets in their designated roots). `append` uses the actual UTC clock; there is no CLI clock override. `--as-of` is a read cutoff, not a way to backdate records. Library: `append_record(root, payload, now=None)`, `read_records(root)`, `summarize(root, market, start, end, as_of)`; `now` is for deterministic tests only. Errors return CLI exit 1; validation never silently skips bad lines.
+`template --kind review` and `template --kind cycle` expose the other input shapes. `--root` is required: use `research/us` for US, `research/kr` for KR and `research/jp` for Japan (keep markets in their designated roots). **Japan is a run output**: the Japan daily routine appends only to the run copy `$D/root/research/jp`, and only `publish_japan_daily.py` writes `research/jp` in the repo (it must stay a byte prefix of the copy). `late-cycle` is US/KR only — the Japan daily has no late posts. `append` uses the actual UTC clock; there is no CLI clock override. `--as-of` is a read cutoff, not a way to backdate records. Library: `append_record(root, payload, now=None)`, `read_records(root)`, `summarize(root, market, start, end, as_of)`; `now` is for deterministic tests only. Errors return CLI exit 1; validation never silently skips bad lines.
 
 ## Input schema
 
@@ -22,8 +22,8 @@ All records are flat JSON objects. Unknown top-level keys are rejected. Required
 |---|---|
 | `id` | Unique nonempty stable ID chosen by author; retrying identical input and source bytes returns the original record; changed input or evidence bytes under the same ID fails |
 | `type` | `hypothesis`, `review`, or `cycle` |
-| `market` | `us` or `kr` |
-| `report_date` | ISO calendar date, no later than recording date in the market timezone (New York / Seoul) |
+| `market` | `us`, `kr` or `jp` |
+| `report_date` | ISO calendar date, no later than recording date in the market timezone (New York / Seoul / Tokyo) |
 | `data_cutoff` | Timezone-qualified ISO timestamp, no later than recording time |
 | `sources` | List of `{id,path,provenance,published_at,observed_at}`; hypothesis/review require at least one |
 

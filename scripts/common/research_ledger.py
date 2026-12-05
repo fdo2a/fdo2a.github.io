@@ -12,6 +12,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 AUTO = {'recorded_at', 'prospective', 'previous_hash', 'input_hash', 'hash'}
+# 시장별 시간대 — report_date 는 그 시장 달력의 날짜다. jp(2026-12-04): 일본 일간 「시장 판단 및 전략」.
+ZONES = {'us': 'America/New_York', 'kr': 'Asia/Seoul', 'jp': 'Asia/Tokyo'}
 
 
 def canonical(value):
@@ -94,10 +96,10 @@ def validate(record, prior):
     if set(record)-fields: raise ValueError(f'Unknown record fields: {set(record)-fields}')
     require_text(record,'id','report_date')
     report_date=date.fromisoformat(record['report_date'])
-    choice(record,'market',{'us','kr'})
+    choice(record,'market',set(ZONES))
     choice(record,'type',{'hypothesis','review','cycle'})
     now=timestamp(record['recorded_at']);cutoff=timestamp(record['data_cutoff'])
-    market_zone=ZoneInfo('America/New_York' if record['market']=='us' else 'Asia/Seoul')
+    market_zone=ZoneInfo(ZONES[record['market']])
     if report_date>now.astimezone(market_zone).date():raise ValueError('Future report date')
     if cutoff>now: raise ValueError('Cutoff cannot exceed recording time')
     if prior and now<timestamp(prior[-1]['recorded_at']): raise ValueError('Recording time regressed')
@@ -184,9 +186,13 @@ def validate(record, prior):
 def _read_records_unlocked(root):
     root=Path(root);path=root/'ledger.jsonl'
     if not path.exists():return []
+    return _parse_lines(root,path.read_text(encoding='utf-8').splitlines())
+
+
+def _parse_lines(root,lines):
     records=[];previous='';seen=set()
     try:
-        for line in path.read_text(encoding='utf-8').splitlines():
+        for line in lines:
             record=json.loads(line)
             if record['id'] in seen:raise ValueError('Duplicate id in ledger')
             if record['previous_hash']!=previous or digest({k:v for k,v in record.items() if k!='hash'})!=record['hash']: raise ValueError('Ledger hash chain mismatch')
@@ -207,6 +213,27 @@ def read_records(root):
     with (root/'.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_SH)
         return _read_records_unlocked(root)
+
+
+def read_records_prefix(root,sha256):
+    """원장 앞머리 가운데 바이트 해시가 `sha256` 인 것만 읽는다(줄 경계에서) — 발행된 글의 재검사(2026-12-04).
+
+    원장은 덧붙이기만 하므로 발행 때의 원장은 지금 원장의 앞머리다. 정정 커밋에서 꺼낸 원장에는 뒤 세션 기록이
+    붙어 있어 cycle 이 stale 로 보인다 — 발행 기록(`japan/data/daily/runs/<S>.json` 의 `research_sha256`)이 가리킨
+    앞머리까지만 본다. 맞는 앞머리가 없으면 ValueError."""
+    root=Path(root);path=root/'ledger.jsonl'
+    if not path.exists():raise ValueError(f'원장 {path} 이 없다 — 발행 기록의 원장 앞머리를 찾을 수 없다')
+    with (root/'.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_SH)
+        data=path.read_bytes()
+        end=0
+        while True:
+            if hashlib.sha256(data[:end]).hexdigest()==sha256:
+                return _parse_lines(root,data[:end].decode('utf-8').splitlines())
+            nxt=data.find(b'\n',end)
+            if nxt<0:break
+            end=nxt+1
+    raise ValueError(f'원장 {path} 에 해시가 {sha256[:12]} 인 앞머리가 없다 — 발행 때의 원장이 아니다')
 
 
 def append_record(root,payload,now=None):
@@ -258,6 +285,8 @@ def late_cycle(records, market, report_date, cutoff=None):
 
     「그날 열려 있던」은 `validate` 의 cycle 규칙과 같다: report_date 가 그날 이하인 가설 중, report_date 가 그날
     이하인 마지막 복기가 open 이거나 복기가 없는 것. 그날 기록이 이미 있으면(그날 글이 원장을 썼다) 늦은 cycle 이 아니다."""
+    if market == 'jp':
+        raise ValueError('일본 일간에는 늦은 글이 없다(보충 발행 없음) — 늦은 글 cycle 을 쓰지 않는다')
     if any(r['market'] == market and r['report_date'] == report_date for r in records):
         raise ValueError(f'{report_date} 기록이 이미 원장에 있다 — 늦은 글 cycle 로 쓰지 않는다')
     day = date.fromisoformat(report_date)
@@ -270,7 +299,7 @@ def late_cycle(records, market, report_date, cutoff=None):
         if latest is None or latest['status'] == 'open':
             unresolved.append({'hypothesis_id': h['id'], 'reason': LATE_REASON})
     close = datetime.combine(day, datetime.min.time().replace(hour=16),
-                             ZoneInfo('America/New_York' if market == 'us' else 'Asia/Seoul'))
+                             ZoneInfo(ZONES[market]))
     return dict(id=f'{market}-{report_date}-late-cycle', type='cycle', market=market, report_date=report_date,
                 data_cutoff=cutoff or close.astimezone(timezone.utc).isoformat(), sources=[],
                 central_questions=['늦은 글 — 그날 자료로 쓴 시황, 열린 가설은 그날 상태 그대로'],
@@ -279,7 +308,7 @@ def late_cycle(records, market, report_date, cutoff=None):
 
 
 def summarize(root,market,start,end,as_of):
-    if market not in {'us','kr'}:raise ValueError('Invalid market')
+    if market not in ZONES:raise ValueError('Invalid market')
     start_date=date.fromisoformat(start);end_date=date.fromisoformat(end);cutoff=timestamp(as_of)
     if start_date>end_date or end_date>cutoff.date():raise ValueError('Invalid summary interval')
     records=[r for r in read_records(root) if r['market']==market and timestamp(r['recorded_at'])<=cutoff]

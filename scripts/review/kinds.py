@@ -57,10 +57,12 @@ def publish_day(path):
 def optional_evidence(section, key):
     """있으면 함께 꺼내는 근거 — 없어도 그 글은 검토 대상이다(「근거 없음」 판정은 `evidence` 만 본다).
     일본 일간: 발행 단계가 발행 커밋에 고정한 텔레그램 요약(2026-11-15). 견해·의견 절이 없는 날이나
-    쓸 수 있는 파일이 없던 날, 이 기능 이전의 글에는 없다."""
+    쓸 수 있는 파일이 없던 날, 이 기능 이전의 글에는 없다.
+    연구 원장 `research/jp`(폴더째 — 원장·evidence)와 발행 기록 `japan/data/daily/runs/<S>.json`(2026-12-04,
+    「시장 판단 및 전략」): 재검사(`check_japan_daily.py --root`)가 원장을 발행 기록의 `research_sha256` 앞머리까지 읽는다."""
     market, span = PERIOD[section]
     if market == 'jp' and span == 'daily':
-        return (f'japan/data/telegram/published/{key}.json',)
+        return (f'japan/data/telegram/published/{key}.json', 'research/jp', f'japan/data/daily/runs/{key}.json')
     return ()
 
 

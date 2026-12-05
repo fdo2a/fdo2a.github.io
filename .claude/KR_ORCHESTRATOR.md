@@ -46,7 +46,7 @@
 
 **운용자 대상 시황·리서치:** STEP 1 시작 전에 `.claude/DESK_REPORT.md`를 읽고 그 문서의 Handoff를 수행한다. 기존 시황·수급·뉴스 자료를 유지하면서 `research_notes.md`에 `운용 판단 브리핑`을 추가한다. 작성자에게 이 절과 해당 문서 경로를 반드시 넘긴다. STEP 2 초안 뒤에 그 문서의 Editorial acceptance를 수행한다. 실제 보유·운용제약이 주어지지 않았으면 자산별 조건부 판단으로 쓰며, 새 거래 아이디어가 없는 날도 정상 발행한다.
 
-**리서치 인계:** `.claude/TRADER_LEARNING.md`를 반드시 읽고 Research handoff를 수행한다. 수집·작성 담당에게 해당 문서 경로, 직전 발행본 요약 파일 경로, `research_notes.md`의 `학습·복기` 절을 전달한다. STEP 2 초안 뒤에 그 문서의 Editorial check를 수행하고, 위반 문단을 수정한 뒤 기존 발행 게이트를 통과시킨다. 요약 파일은 STEP 1 전에 레포 클론 루트에서 `python3 scripts/prev_post_digest.py --market kr --date [YYYY-MM-DD] --repo . --out <워크스페이스 루트>/prev_post.html` 로 만든다 — 커밋된 직전 글에서 코드가 제목·전략 코멘트·복기 절(KR 은 향후 확인 일정까지)만 글자 그대로 잘라 낸 것이라 글 전체(60-110 KB)를 읽히지 않는다. 마지막 줄이 `prev_post: bootstrap` 이면 bootstrap 이다. **exit 0 이 아니면(`prev_post: error`) 요약 파일 대신 지금까지처럼 직전 발행본 경로(없으면 bootstrap)를 전달하고** 그 줄을 최종 보고에 옮긴다.
+**리서치 인계:** `.claude/TRADER_LEARNING.md`를 반드시 읽고 Research handoff를 수행한다. 수집·작성 담당에게 해당 문서 경로, 직전 발행본 요약 파일 경로, `research_notes.md`의 `학습·복기` 절을 전달한다. STEP 2 초안 뒤에 그 문서의 Editorial check를 수행하고, 위반 문단을 수정한 뒤 기존 발행 게이트를 통과시킨다. 요약 파일은 STEP 1 전에 레포 클론 루트에서 `python3 scripts/prev_post_digest.py --market kr --date [YYYY-MM-DD] --repo . --out <워크스페이스 루트>/prev_post.html` 로 만든다 — 커밋된 직전 글에서 코드가 제목·「시장 판단 및 전략」 섹션 통째·향후 확인 일정(2026-12-07 전 글은 전략 코멘트·복기 절)만 글자 그대로 잘라 낸 것이라 글 전체(60-110 KB)를 읽히지 않는다. **요약은 서술만 준다 — 직전 판단의 확인 조건은 연구 원장(`research/kr`)에서 그 글의 cycle id(`data-research-cycle`)로 찾고(같은 날 cycle 이 둘이면 글이 가리킨 쪽), KR 무효화 레벨은 `kr/data/kr_stance.json` 에서 읽는다.** 본문은 조건을 줄여 쓰므로 직전 글에서 베끼면 채점이 어긋난다. 마지막 줄이 `prev_post: bootstrap` 이면 bootstrap 이다. **exit 0 이 아니면(`prev_post: error`) 요약 파일 대신 지금까지처럼 직전 발행본 경로(없으면 bootstrap)를 전달하고** 그 줄을 최종 보고에 옮긴다.
 
 **앞으로 작성하는 보고서:** `.claude/RESEARCH_WORKFLOW.md`를 읽고 증거 → 가설·복기 기록 → 당일 cycle 순서로 진행한다. 원장은 `research/kr`, 원장·증거 파일을 새 발행본과 함께 커밋한다. 기존 발행본은 이 변경의 대상이 아니다. 작성자에게 cycle ID와 모든 미해결 가설을 전달하고, 초안이 아래 검사를 통과해야 한다. 새 자료가 추가되면 cycle도 다시 기록한다.
 
@@ -71,7 +71,7 @@ python3 scripts/check_research.py check --span daily --html <새 초안> --root 
 
 **텔레그램(2026-11-06)** — 작성자를 부르기 직전에 한 번, 어느 경로로 왔든 같은 방법으로: `W=<워크스페이스 루트>; rm -f $W/kr_telegram.json; C=$(git -C <repo> rev-parse --verify HEAD) && [ -n "$C" ] && git -C <repo> show "$C:kr/data/kr_market_data.json" | cmp -s - <repo>/kr/data/kr_market_data.json && { git -C <repo> show "$C:kr/data/telegram/<DATE>.json" > $W/kr_telegram.json 2>/dev/null || rm -f $W/kr_telegram.json; }`. 작성자가 읽는 `kr/data/kr_market_data.json` 이 그 커밋의 것과 **바이트까지 같을 때만** 쓴다(로컬 `collect_kr_data.py` 폴백이면 텔레그램 없음). `report_date` 가 `<DATE>` 가 아니면 지운다(다른 날짜로 대체 금지). 이 스냅샷 경로를 작성자 프롬프트에 **명시**하고 게이트도 같은 파일을 쓴다. `stats` 한 줄을 최종 보고에 옮긴다. 규칙: `.claude/agents/kr-report-writer.md` 「텔레그램 견해·의견」.
 
-Agent 도구로 `kr-report-writer` 동기 실행. 프롬프트: report_date, kr/data 입력 목록(**kr_flows_intraday.json/.png·kr_program.json·kr_technical.json 포함**), research_notes.md, 산출 파일명 `kr_brief_[YYYY-MM-DD].html`(작성자는 `.body.html`·`.meta.json` 만 쓰고 `scripts/render_post.py --market kr` 로 합친다 — head·CSS·상단 바·nav 는 셸이 만든다), 그리고 **writer 스펙의 섹션 순서를 그대로 따르라**는 지시(전략 코멘트는 헤드라인 바로 다음, 테마 섹션 없음, 장중 수급·프로그램 매매는 수급 서브블록, 기술적 분석은 일봉 차트 바로 아래). Agent 미지원 시 general-purpose 에이전트에게 `.claude/agents/kr-report-writer.md` 를 먼저 Read 하라고 경로를 주어 위임하거나 직접 수행(폴백).
+Agent 도구로 `kr-report-writer` 동기 실행. 프롬프트: report_date, kr/data 입력 목록(**kr_flows_intraday.json/.png·kr_program.json·kr_technical.json 포함**), research_notes.md, 산출 파일명 `kr_brief_[YYYY-MM-DD].html`(작성자는 `.body.html`·`.meta.json` 만 쓰고 `scripts/render_post.py --market kr` 로 합친다 — head·CSS·상단 바·nav 는 셸이 만든다), 그리고 **writer 스펙의 섹션 순서를 그대로 따르라**는 지시(「시장 판단 및 전략」은 헤드라인 바로 다음 — 옛 「전략 코멘트」·「시장 판단과 복기」는 쓰지 않는다, 테마 섹션 없음, 장중 수급·프로그램 매매는 수급 서브블록, 기술적 분석은 일봉 차트 바로 아래). Agent 미지원 시 general-purpose 에이전트에게 `.claude/agents/kr-report-writer.md` 를 먼저 Read 하라고 경로를 주어 위임하거나 직접 수행(폴백).
 
 **2026-11-06 부터 아래 쟁점 분석 문단과 게이트 목록의 `check_news.py`·`check_contested.py` 는 마감브리프에 돌리지 않는다** — 둘 다 STEP 3.5 뉴스 글로 옮겼다. 작성자에게도 §12·12-b 를 쓰지 말라고 넘긴다(writer 스펙). 브리프에 뉴스·쟁점 표식이 남으면 `check_kr_stance.py` 가 막는다. 2026-11-05 까지의 글(정정)은 아래 그대로다.
 
@@ -104,9 +104,9 @@ python3 scripts/run_gates.py check --market kr --date <DATE> --html <kr_brief �
 
 **실행 목록은 `config/prepub_gates.json` 하나다**(2026-11-08) — 위 한 줄이 목록의 검사기를 전부 돌리고 검사기마다 `== 이름 [필수|참고] 상태` 와 출력 원문을 찍는다. exit 1 = 필수 검사가 실패했거나 **판정 불가**(통과가 아니다). `check_news`·`check_contested` 는 2026-11-06 부터 목록의 `disabled` 에 있다 — 따로 돌리지 않는다. 표 숫자는 `check_numbers` 결과로 기록되고, 문장 수치 수기 대조((c))는 자동 기록 대상이 아니다.
 
-- `check_weight.py` 의 KR 계약: 필수 섹션 비어 있음 금지, §2 문단 순서(2026-10-20 부터 다섯 — 어제 판단의 판정은 「시장 판단과 복기」 첫 문단, 배치는 `check_kr_stance.py` 가 발행일로 고른다), 가격 섹션의 스탠스 등급 어휘 금지. **절대 글자 수 하한은 2026-10-13 폐지** — 「경고:」 줄(시황군 < 판단군 — 분량 경고는 2026-11-21 뺐다)은 발행을 막지 않으며, 그것을 맞추려고 초안을 늘리거나 줄이지 않는다(`STYLE_EXEMPLARS.md` §11).
+- `check_weight.py` 의 KR 계약: 필수 섹션 비어 있음 금지, §2 「시장 판단 및 전략」 뼈대(머리 문단 `narrative` 첫 문단·주제 블록 `data-topic` 하나 이상·시사점 `implication` 뒤 조건 `invalidation`, 펼친 본문), 가격 섹션의 스탠스 등급 어휘 금지. 새·옛 계약은 글의 거래일(파일 이름 날짜)과 새 제목으로 고른다(`scripts/common/judgment.py` — 2026-12-07 부터 의무, 그 전 글은 옛 §2 다섯 문단). **절대 글자 수 하한은 2026-10-13 폐지** — 「경고:」 줄(시황군 < 판단군 — 분량 경고는 2026-11-21 뺐다)은 발행을 막지 않으며, 그것을 맞추려고 초안을 늘리거나 줄이지 않는다(`STYLE_EXEMPLARS.md` §11).
 - `check_fund.py` — `kr/data/kr_fund_view.json` 의 `status` 가 `ok`·`partial` 이고 날짜가 오늘이면 「아시아 세션 유닛 관측」 섹션이 있어야 하고, 그 밖에는 없어야 한다. 블록(`kr_fund_view.html`)은 그대로 넣는다.
-- `check_kr_stance.py` 는 비-코어가 아니다 — 원장이 틀어지면 다음 회차의 복기가 통째로 거짓이 된다.
+- `check_kr_stance.py` 는 비-코어가 아니다 — 원장이 틀어지면 다음 회차의 복기가 통째로 거짓이 된다. 새 배치에서는 §2 펼친 본문의 `invalidation` 문단(레벨 = 원장)과 `review` 문단(어제 판정·근거, 하나뿐), 옛 두 섹션이 남지 않았는지, 「향후 확인 일정」 표를 본다.
 - `check_bok.py` — 「한국은행 금통위」 칸. 실을 이벤트가 없는 날 칸이 있거나, 있는 날 칸이 없으면 막는다. 인용은 `kr/data/bok/<key>.txt` 와 글자 대조(공백 무시). exit 2 는 미완료(일정 파일·원문 파일·장부) — 작성자에게 넘기지 말고 보고한다.
 
 **가독성·문체 = 초안 수리 루프 (실패로 루틴을 끝내지 않는다)**

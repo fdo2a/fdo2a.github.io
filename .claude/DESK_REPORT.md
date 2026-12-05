@@ -48,7 +48,7 @@ the report feeds it:
 |---|---|---|
 | 1 Macro scorecard | growth, inflation, policy, liquidity; cross-asset (real rates, credit, FX, commodities, sentiment) | 매크로 section; liquidity and risk signals on the fund board |
 | 2 Market regime | bull / range / short-term bear / long-term bear | fund board (price-based, says so) |
-| 3 Trend-unit candidates | which themes' price case strengthened or weakened, and why | fund board ranks; 전략 코멘트; 주목 섹터·종목 named against the theme they bear on |
+| 3 Trend-unit candidates | which themes' price case strengthened or weakened, and why | fund board ranks; 시장 판단 및 전략; 주목 섹터·종목 named against the theme they bear on |
 | 4 Stock selection | factor screens inside the reference index | **not covered** — do not imitate it |
 | 5 Risk / rotation | volatility, VaR, correlation, what would end an idea | fund board risk columns; invalidation paragraphs |
 | KR session | KRW, cash-sleeve reference rates, Asian-hours observations on US candidates | KR 「아시아 세션 유닛 관측」 and 환율·금리 |
@@ -69,21 +69,34 @@ all the old sections. The four functions below are not four mandatory new cards.
 | Existing location | Editorial responsibility |
 |---|---|
 | Headline | The defining market development and why it matters; no invented portfolio impact |
-| 전략 코멘트 | The current decision brief, before the detailed tables |
+| 시장 판단 및 전략 | The decision brief, before the detailed tables: the day's narrative, 1-3 topic blocks that interpret each topic and reassess the prior judgments about it, then the strategic implication and what would change it |
 | 오늘의 장 and asset/flow/news/macro/industry sections | The session record and evidence behind that brief, including material facts outside its central thesis |
-| 시장 판단과 복기 | What changed in prior hypotheses, what remains unresolved, and the next distinguishing observation |
 | 향후 확인 일정 (KR, 2026-10-20) | One table of dated checks and which judgment each decides — the only place the full list appears |
 
-From 2026-11-02 the shell labels these as layers (오늘 확인된 것 / 해석 / 판단과 복기 or 복기와 확인 일정 / KR 참고 자료); the judgment stays first and writers keep the section order.
+**From trading date 2026-12-07 「시장 판단 및 전략」 replaces 「전략 코멘트」 and
+「시장 판단과 복기」** (US, KR and Japan dailies; user instruction 2026-12-04 — the two
+sections repeated the same moves, hypotheses and test conditions, and the review read
+like a hypothesis-testing log). Organise by what is analysed, not by function: the
+rates reading and the review of an old rates judgment sit in one block. The daily
+report is for understanding the market (analyst voice, the key numbers, the
+limitations that matter); the research ledger is for scoring judgments (every
+condition, method and score). Structure, voice, the phrase table and the exemplar:
+`STYLE_EXEMPLARS.md` §14. Older posts keep the two sections.
 
-KR reorders these (2026-10-20): judgment, evidence, 복기 and the schedule first; daily chart,
+From 2026-11-02 the shell labels these as layers (오늘 확인된 것 / 해석 / US 유닛 점검 or KR 확인 일정 / KR 참고 자료; posts with the old sections: 판단과 복기 or 복기와 확인 일정); the judgment stays first and writers keep the section order.
+
+KR reorders these (2026-10-20): judgment, evidence and the schedule first; daily chart,
 technical levels and news last as reference material. The KR order is in `kr-report-writer.md`.
 
-In `전략 코멘트`, retain four connected paragraphs (US; KR has five — `kr-report-writer.md` §2) and the existing `data-lede`
-order. `event`: the consequential development. `meaning`: the interpretation and
-its relation to observed expectations, including any evidence gap. `action`: the
-conditional investment implication and horizon; observation, waiting for evidence
-or no new idea are valid outcomes. `invalidation`: what would change our view.
+In 「시장 판단 및 전략」 the five thinking steps — narrative, interpretation,
+reassessment of prior judgments, investment implication, forward view — are the
+order of writing, not visible subheadings. The gate-held markers are
+`data-lede="narrative"` (first), `data-topic` blocks, `data-lede="implication"` and a
+visible `data-lede="invalidation"` (KR adds the `review` verdict; `kr-report-writer.md`).
+The implication says what the market is pricing, where its expectation and our view
+differ, and whether the existing view stands; observation, waiting for evidence or
+no new idea are valid outcomes. Before 2026-12-07, `전략 코멘트` kept four connected
+paragraphs `event` → `meaning` → `action` → `invalidation` (KR five).
 These are paragraph functions, not repeated visible labels. Expansion/maintenance/
 reduction may describe a conditional exposure choice only when its reference is
 explicit; do not require such a declaration every day or imply a position exists.

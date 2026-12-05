@@ -46,6 +46,18 @@ def outputs(session):
             f'reviews/prepublish/jp/{session}.json'}
 
 
+# 연구 원장(2026-12-04) — 발행기가 쓰는 산출물이지만 세션 이름이 붙지 않는다. 원장은 덧붙이기만 하고 evidence 는 내용
+# 해시 이름이라 개수가 날마다 다르다 — 집합 대신 경로 판정(`is_output`)으로 더한다. 되돌리기 근거는 위 ⓓ 와 같다
+# (발행기가 쓰기 전에 남긴 `written` 해시).
+RESEARCH_LEDGER = 'research/jp/ledger.jsonl'
+RESEARCH_EVIDENCE = 'research/jp/evidence/'
+
+
+def is_output(session, rel):
+    """실패한 발행이 남길 수 있는 경로인가 — `outputs(session)` 과 연구 원장·evidence."""
+    return rel in outputs(session) or rel == RESEARCH_LEDGER or rel.startswith(RESEARCH_EVIDENCE)
+
+
 class Refuse(Exception):
     pass
 
@@ -110,8 +122,9 @@ def _ahead_problems(root, base, allowed):
             bad.append(f'{c[:10]} 제목 「{subject}」 이 「{PREFIX}」 로 시작하지 않는다')
         raw = _git(root, 'diff-tree', '--no-commit-id', '-r', '--name-only', '-z', '--no-renames', c).stdout
         files = {p for p in raw.decode('utf-8', 'surrogateescape').split('\0') if p}
-        if files - allowed:
-            bad.append(f'{c[:10]} 이 발행 산출물 밖을 건드린다: ' + ', '.join(sorted(files - allowed)))
+        out = {f for f in files if not allowed(f)}
+        if out:
+            bad.append(f'{c[:10]} 이 발행 산출물 밖을 건드린다: ' + ', '.join(sorted(out)))
     return bad
 
 
@@ -173,9 +186,9 @@ def start(root, key, session, remote='origin'):
         raise Refuse('진행 중인 git 작업이 있다: ' + ', '.join(busy))
     _git(root, 'fetch', '-q', remote, f'+refs/heads/main:refs/remotes/{remote}/main')
     base = f'refs/remotes/{remote}/main'
-    allowed = outputs(session)
+    allowed = lambda rel: is_output(session, rel)  # noqa: E731
     changed, untracked = dirt(root)
-    outside = sorted(changed - allowed)
+    outside = sorted(p for p in changed if not allowed(p))
     if outside:
         raise Refuse('발행 산출물 밖에 변경·미추적 파일이 있다 — 사람의 작업일 수 있어 건드리지 않는다: '
                      + ', '.join(outside))
@@ -193,7 +206,7 @@ def start(root, key, session, remote='origin'):
     if bad:
         raise Refuse('앞선 로컬 커밋이 실패한 발행이 아니다: ' + ' / '.join(bad))
     raw = _git(root, 'diff', '--name-only', '-z', '--no-renames', base, 'HEAD').stdout
-    touched = (changed | {x for x in raw.decode('utf-8', 'surrogateescape').split('\0') if x}) & allowed
+    touched = {p for p in changed | {x for x in raw.decode('utf-8', 'surrogateescape').split('\0') if x} if allowed(p)}
     recs = _records(root, session)
     if not recs:
         raise Refuse(f'이 세션의 실패한 발행 기록(_workspace/jpd/jpd-{session}-*/publish.json)이 없다 — '
@@ -207,7 +220,7 @@ def start(root, key, session, remote='origin'):
     else:
         raise Refuse('되돌릴 변경이 실패한 발행 기록과 맞지 않는다 — 사람의 편집일 수 있다. ' + why)
     _git(root, 'reset', '-q', '--hard', base)
-    for rel in sorted(untracked & allowed):
+    for rel in sorted(p for p in untracked if allowed(p)):
         p = os.path.join(root, rel)
         if os.path.isfile(p):
             os.remove(p)

@@ -754,3 +754,24 @@ def test_cli_correction_flag(w18, tmp_path):
     assert r.returncode == 1 and '위반: 첫 판 확인 불가' in r.stdout
     r = subprocess.run(base + ['--correction'], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_check_set_threshold_in_new_judgment_invalidation(w18):
+    # 2026-12-07 「시장 판단 및 전략」 — 조건 문단(data-lede="invalidation")의 문턱 선언은 유효하다
+    cond = '<p data-lede="invalidation">2년물이 <span data-nx="set">5.5bp</span> 넘게 오르면 틀린다.</p>'
+    res = check(w18, D18, page(section('시장 판단 및 전략', cond), D18))
+    assert res['violations'] == [] and res['declared_set'] == ['5.5bp']
+    # 옛 글(새 섹션 없음)은 그대로 — 전략 코멘트의 invalidation 문단은 조건 자리가 아니다
+    res = check(w18, D18, page(section('전략 코멘트', cond), D18))
+    assert res['declared_set'] == []
+
+
+def test_check_set_threshold_outside_condition_paragraph_is_invalid_in_new_layout(w18):
+    # 새 섹션이 있는 글이어도 다른 섹션의 평범한 문단·새 섹션의 조건 아닌 문단에 쓴 문턱 선언은 유효하지 않다
+    cond = '<p data-lede="invalidation">2년물이 <span data-nx="set">5.5bp</span> 넘게 오르면 틀린다.</p>'
+    plain = '<p>S&amp;P 500이 <span data-nx="set">7,300</span>을 밑돌면 다시 본다.</p>'
+    lede = '<p data-lede="narrative">금리가 <span data-nx="set">4.25%</span>를 넘으면 본다.</p>'
+    res = check(w18, D18, page(section('시장 판단 및 전략', lede + cond) + section('주식', plain), D18))
+    assert res['declared_set'] == ['5.5bp']
+    # 막는 구역(주식)의 것은 위반으로 서고, 새 섹션 머리 문단의 것은 선언 목록에 못 든다(구역이 아직 막는 판이 아니다)
+    assert [v.split(' [')[0] for v in res['violations']] == ['선언 무효'] and '7,300' in res['violations'][0]

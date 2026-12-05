@@ -2,7 +2,7 @@
 
 작성자는 절 산문만 쓰고 표는 여기서 만든다. 본문 계약: 머리 카드(h1 하나) 뒤에 `data-section` 절을
 `order(event_day)` 순서로, 표 자리에 `<!--T:이름-->`. 순서는 코드가 정한다 — 그날 major 결과 공표가
-있으면 매크로 절이 전략 코멘트 바로 다음으로 온다(사용자 결정: A 배치 + C 규칙).
+있으면 매크로 절이 첫 절(`comment` — 전략 코멘트, 2026-12-07 세션부터 「시장 판단 및 전략」) 바로 다음으로 온다(사용자 결정: A 배치 + C 규칙).
 값마다 기준일이 다르다 — JGB 는 직전 세션, 콜은 BOJ 최신 관측일, 엔은 16:30 JST 컷. 표가 그 날짜를 단다.
 """
 import re
@@ -16,6 +16,7 @@ from japan import daily_facts as FX
 from japan import daily_index as IX
 from japan import daily_perf as PF
 from japan import daily_rates as RT
+from scripts.common import judgment as J      # 「시장 판단 및 전략」 적용일(2026-12-04) — 이 한 경로로만 읽는다
 from scripts.common import post_shell as S
 from scripts.common.hidden import VOID            # 빈 요소 목록은 숨김 판정 공용 모듈과 하나다
 from scripts.common import signcolor
@@ -39,6 +40,19 @@ CB_CSS = ('\n.cb-quote { border-left: 3px solid #0064FF; background: #F7F9FC; bo
           '.cb-quote .caption { margin: 0; }\n'
           '.cb-idea { border: 1px solid #E5E8EB; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }\n'
           '.cb-idea [data-invalidation] { margin-bottom: 0; color: #6B7684; }\n')
+
+
+def judgment_layout(html, session):
+    """'new' | 'old' | 'missing' — `comment` 절이 「시장 판단 및 전략」 계약을 따르는가(2026-12-04, `common/judgment.py`).
+    그 제목 `<h2>` 이 있으면 날짜와 상관없이 새 계약, 적용일(`J.REQUIRED_FROM`) 이후 세션은 의무. 옛 글은 'old'."""
+    return J.layout(html, session)
+
+
+def titles(session):
+    """그 세션의 절 제목 — 적용일 이후 세션은 `comment` 가 「시장 판단 및 전략」. 옛 세션은 `TITLES` 그대로."""
+    return dict(TITLES, comment=J.TITLE) if J.required(session) else TITLES
+
+
 _VIEWS_OPEN = re.compile(r'<section\b[^>]*\bdata-section="views"[^>]*>')
 PLACEHOLDERS = {'equity': ('indices', 'sectors'), 'bonds': ('jgb',), 'yen': ('fx',),
                 'macro': ('macro',), 'next': ('next',)}
@@ -600,9 +614,16 @@ _RAW = re.compile(r'(?is)<(script|style)\b')
 
 
 def section_tag_re(name):
-    """생성 요소·코드 표의 부모로 허용하는 절 여는 태그. 조립(`assemble`)과 조판이 붙이는 `id="read-N"` 만 허용."""
+    """생성 요소·코드 표의 부모로 허용하는 절 여는 태그. 조립(`assemble`)과 조판이 붙이는 `id="read-N"` 만 허용.
+    `comment` 는 조립이 붙인 연구 원장 cycle 표식(`data-research-cycle`, 2026-12-04)도 받는다."""
+    cyc = r'(?: data-research-cycle="' + CYCLE_ID + '")?' if name == 'comment' else ''
     return re.compile(r'<section(?: id="read-\d+")? class="card" data-section="' + re.escape(name)
-                      + r'"(?: id="read-\d+")?>')
+                      + '"' + cyc + r'(?: id="read-\d+")?>')
+
+
+# 원장 cycle id 의 글자 — 조립이 여는 태그에 그대로 싣는다. 이 꼴이 아니면 조립하지 않는다(멈추고 알린다).
+CYCLE_ID = r'[A-Za-z0-9][A-Za-z0-9._:-]*'
+
 
 
 def walk(html):
@@ -785,12 +806,16 @@ def _v2_section_opens(body):
     return errs
 
 
-def _v2_number_sections(body):
+def _v2_number_sections(body, cycle=None):
     """2판 조립: 절 여는 태그를 정해진 꼴로 다시 쓰며 번호를 매긴다. 꼴이 다르면 조립하지 않는다 —
-    `validate_body` 를 거치지 않은 호출에서도 태그 꼬리가 본문 글자로 남지 않는다(codex 수정 검토 2회 #5)."""
+    `validate_body` 를 거치지 않은 호출에서도 태그 꼬리가 본문 글자로 남지 않는다(codex 수정 검토 2회 #5).
+    `cycle` = 그 세션의 연구 원장 cycle id(「시장 판단 및 전략」 글, 2026-12-04) — `comment` 여는 태그에만 단다.
+    작성자 본문의 태그 꼴은 그대로다(작성자는 이 속성을 쓰지 않는다)."""
     errs = _v2_section_opens(body)
     if errs:
         raise ValueError('; '.join(errs))
+    if cycle is not None and not re.fullmatch(CYCLE_ID, cycle):
+        raise ValueError(f'원장 cycle id 「{cycle[:60]}」 가 여는 태그에 실을 수 있는 꼴이 아니다')
     n = 0
 
     def _open(m):
@@ -800,9 +825,14 @@ def _v2_number_sections(body):
             return m.group(0)
         n += 1
         tg = ' data-tg-section' if name == 'views' else ''
+        if name == 'comment' and cycle is not None:
+            tg = f' data-research-cycle="{cycle}"'
         return f'<section id="read-{n}" class="card" data-section="{name}"{tg}>'
 
-    return _ANY_SEC_OPEN.sub(_open, body)
+    out = _ANY_SEC_OPEN.sub(_open, body)
+    if cycle is not None and f'data-research-cycle="{cycle}"' not in out:
+        raise ValueError('comment 절이 없어 원장 cycle 표식을 달 곳이 없다')
+    return out
 
 
 def _credits(d):
@@ -817,10 +847,14 @@ def _credits(d):
             '업종·종목·환율은 거래소 체결가(yfinance) 기준이다.')
 
 
-def assemble(body, meta, d):
+def assemble(body, meta, d, cycle=None):
+    """`cycle` = 「시장 판단 및 전략」 글의 원장 cycle id(`build_japan_daily.assemble` 이 사본 원장에서 읽는다).
+    None 이면 옛 조립 그대로 — 바이트가 같다."""
     v2 = FX.is_v2(d)
+    if cycle is not None and not v2:
+        raise ValueError('원장 cycle 표식은 2판 스냅샷에만 단다')
     if v2:
-        body = _v2_number_sections(body)   # 생성 조각을 끼우기 전 — 다시 쓰는 것은 작성자 본문의 태그뿐이다
+        body = _v2_number_sections(body, cycle)   # 생성 조각을 끼우기 전 — 다시 쓰는 것은 작성자 본문의 태그뿐이다
     for name, frag in render_tables(d).items():
         body = body.replace(f'<!--T:{name}-->', frag)
     if v2:

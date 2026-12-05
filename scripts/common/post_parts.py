@@ -34,6 +34,13 @@ LAYERS = {
     ),
 }
 
+# Posts carrying the merged 「시장 판단 및 전략」 (scripts/common/judgment.py) — it sits in layer 1
+# next to the headline, so layer 4 keeps only what is left there. Old posts keep LAYERS.
+LAYERS_NEW = {
+    'us': LAYERS['us'][:2] + ((4, '유닛 점검', ('트렌드 유닛 점검',)),),
+    'kr': LAYERS['kr'][:2] + ((4, '확인 일정', ('향후 확인 일정',)),) + LAYERS['kr'][3:],
+}
+
 CLASS = 'part-head'
 _INERT = re.compile(r'<!--.*?-->|<(script|style|template|textarea)\b[^>]*>.*?</\1\s*>', re.S | re.I)
 _SECTION_TAG = re.compile(r'<(/?)section\b[^>]*>', re.I)
@@ -76,8 +83,14 @@ def _title(raw):
     return re.sub(r'\s+', ' ', _html.unescape(_TAG.sub('', raw))).strip()
 
 
-def layer_of(market, title):
-    for layer, _, titles in LAYERS.get(market, ()):
+def _layers(market, body=None):
+    from . import judgment
+    table = LAYERS_NEW if body is not None and judgment.has_new(body) else LAYERS
+    return table.get(market, ())
+
+
+def layer_of(market, title, body=None):
+    for layer, _, titles in _layers(market, body):
         if any(title == t or title.startswith(t + ' ') for t in titles):
             return layer
     return None
@@ -97,10 +110,10 @@ def mark(body, market):
     a section placed out of order joins the layer already open rather than reopening one."""
     if f'class="{CLASS}"' in _blank(body) or market not in LAYERS:
         return body
-    labels = {layer: label for layer, label, _ in LAYERS[market]}
+    labels = {layer: label for layer, label, _ in _layers(market, body)}
     out, at, current = [], 0, 1
     for start, _, title in top_sections(body):
-        layer = layer_of(market, title)
+        layer = layer_of(market, title, body)
         if layer is not None and layer > current:
             out.append(body[at:start])
             out.append(head(layer, labels[layer]))

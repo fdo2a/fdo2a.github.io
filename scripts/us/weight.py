@@ -6,6 +6,7 @@
 """
 import html as _html
 import re
+from common import judgment as J
 from common.numbers import TAG_RE
 
 # 주석·속성값 안의 `>` 까지 한 토큰으로 읽는다 — 정본은 common/numbers.py
@@ -120,9 +121,18 @@ def warnings(html_doc, market='us'):
     return out
 
 
+def _groups(html_doc, market):
+    """새 섹션(「시장 판단 및 전략」, 2026-12-04)이 있는 글은 판단군의 「전략 코멘트」 자리를 그것으로 센다."""
+    groups = SECTION_GROUPS[market]
+    if not J.has_new(html_doc):
+        return groups
+    return {'recap': groups['recap'],
+            'judgment': tuple(J.TITLE if t == J.OLD_TOP else t for t in groups['judgment'])}
+
+
 def measure(html_doc, market='us'):
     """{'sections', 'recap', 'judgment', 'ratio', 'missing'}."""
-    groups = SECTION_GROUPS[market]
+    groups = _groups(html_doc, market)
     sections, missing = {}, []
     for group in ('recap', 'judgment'):
         for title in groups[group]:
@@ -352,8 +362,40 @@ def check_position_vocab(html_doc, market='us'):
     return v
 
 
-def check_lede(html_doc, market='us'):
-    """§2가 사건 → 의미 → 행동 → 무효화 순인가(KR 은 기대 차이·복기를 더한 여섯)."""
+_DETAILS = re.compile(r'<details\b.*?</details\s*>', re.S | re.I)
+
+# 새 섹션의 표식 계약(2026-12-04): 머리 문단(narrative)이 첫 표식 문단, 주제 블록(data-topic) 하나 이상,
+# 시사점(implication) 뒤 판단을 바꿀 조건(invalidation) — 접힌 판단 기록 밖 펼친 본문이어야 한다.
+# KR 의 어제 판정(review)은 kr/stance_gate 가 따로 본다 — 여기서는 순서에 넣지 않는다.
+NEW_LEDES = ('narrative', 'implication', 'invalidation')
+
+
+def check_judgment(html_doc, market='us'):
+    """새 섹션 「시장 판단 및 전략」의 뼈대."""
+    seg = section_slice(html_doc, J.TITLE)
+    if seg is None:
+        return [J.missing_message()]
+    v = []
+    for old in (J.OLD_TOP, J.OLD_REVIEW):
+        if section_slice(html_doc, old) is not None:
+            v.append(f'「{J.TITLE}」 글에 옛 섹션 「{old}」이 남아 있다 — 두 섹션은 하나로 합쳤다')
+    body = _DETAILS.sub(' ', seg)
+    got = [k for k, _ in _marked(body, 'data-lede') if k in NEW_LEDES]
+    v += [f'「{J.TITLE}」: data-lede="{k}" 문단이 펼친 본문에 없다' for k in NEW_LEDES if k not in got]
+    if not v and [k for k in got if k in NEW_LEDES][:1] != ['narrative']:
+        v.append(f'「{J.TITLE}」: 첫 표식 문단이 머리 문단(data-lede="narrative")이어야 한다')
+    if 'implication' in got and 'invalidation' in got and got.index('invalidation') < got.index('implication'):
+        v.append(f'「{J.TITLE}」: 판단을 바꿀 조건(invalidation)은 시사점(implication) 뒤에 둔다')
+    if not re.search(r'<div\b[^>]*\bdata-topic\b', body):
+        v.append(f'「{J.TITLE}」: 주제 블록(<div data-topic>)이 하나도 없다 — 그날 중요한 주제를 1-3개 쓴다')
+    return v
+
+
+def check_lede(html_doc, market='us', date=None):
+    """§2가 사건 → 의미 → 행동 → 무효화 순인가(KR 은 기대 차이·복기를 더한 여섯).
+    새 섹션이 있거나 그 날짜가 새 섹션을 요구하면 새 뼈대를 본다(common/judgment)."""
+    if J.layout(html_doc, date) != 'old':
+        return check_judgment(html_doc, market)
     order = LEDE_ORDERS[market]
     seg = section_slice(html_doc, '전략 코멘트')
     if seg is None:
@@ -368,7 +410,7 @@ def check_lede(html_doc, market='us'):
     return v
 
 
-def check(html_doc, market='us', market_data=None, macro_eval=None):
+def check(html_doc, market='us', market_data=None, macro_eval=None, date=None):
     """모든 검사를 돌려 위반 문자열 리스트를 낸다. 빈 리스트면 발행 가능."""
     abbreviated = bool((macro_eval or {}).get('abbreviated'))
     pc = (market_data or {}).get('price_context') or {}
@@ -377,7 +419,7 @@ def check(html_doc, market='us', market_data=None, macro_eval=None):
     v += check_standing(html_doc, pc, market)
     v += check_cause(html_doc, pc, market)
     v += check_position_vocab(html_doc, market)
-    v += check_lede(html_doc, market)
+    v += check_lede(html_doc, market, date)
     if market == 'us':
         v += check_macro_prices(html_doc)
     return v

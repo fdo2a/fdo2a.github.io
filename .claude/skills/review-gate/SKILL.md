@@ -204,6 +204,8 @@ python3 scripts/review_gate.py mark posts/2026-08-22.html --findings 3
 
 KR 발행본이면 `--datadir kr/data --market kr`로 바꾼다.
 
+일본 일간(`japan/daily/<S>.html`)은 `check_session.py` 대신, 근거를 발행 커밋에서 꺼내(3절 스냅샷의 경로를 `g._period_evidence(root, c, item)` 로 — 그 커밋에 없는 경로를 넘기면 `git archive` 가 통째로 실패한다. 연구 원장 `research/jp` 와 발행 기록 `japan/data/daily/runs/<S>.json` 이 여기 든다) `python3 scripts/check_japan_daily.py --html japan/daily/<S>.html --session <S> --root /tmp/snap` 을 돌린다. 2026-12-07 세션부터는 이것이 연구 원장 대조(발행 기록의 해시까지만 읽는다 — 「연구 원장 …」 줄)를 겸한다. 「일본은행 절을 판정할 수 없다 — … covered.json 이 없다」 한 줄은 11/27 부터 있던 한계(장부는 실행 때만 만들어진다)라 정정 사유가 아니다 — 그 줄을 빼고 나머지 위반을 읽는다.
+
 **시황 게이트를 여기서 다시 도는 이유**: 루틴이 발행할 때 이미 한 번 돌지만, 그때는
 그날 데이터로 돌았다. 여기서는 **커밋된 데이터와 공개된 글**을 맞대 본다 — 발행 후에
 데이터가 다시 커밋됐거나(수집 재실행), 4단계에서 손으로 고치며 「오늘의 장」 문단의

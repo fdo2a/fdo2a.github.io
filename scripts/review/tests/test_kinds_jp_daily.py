@@ -56,14 +56,16 @@ def test_jp_daily_telegram_pin_is_optional_evidence(monkeypatch):
     import review_gate
     key = '2026-10-26'
     pin = f'japan/data/telegram/published/{key}.json'
-    assert kinds.optional_evidence('japan/daily', key) == (pin,)
+    assert kinds.optional_evidence('japan/daily', key)[0] == pin
     assert pin not in kinds.evidence('japan/daily', key)
     for section, k in (('weekly', '2026-W43'), ('kr/weekly', '2026-W43'), ('japan/posts', '2026-W43')):
         assert kinds.optional_evidence(section, k) == ()
     item = collections.namedtuple('Item', 'section path')('japan/daily', f'japan/daily/{key}.html')
     monkeypatch.setattr(review_gate, 'rev_parse', lambda root, ref: 'sha')
-    assert review_gate._period_evidence('.', 'c0ffee', item) == kinds.evidence('japan/daily', key) + (pin,)
-    monkeypatch.setattr(review_gate, 'rev_parse', lambda root, ref: None if 'telegram' in ref else 'sha')
+    assert review_gate._period_evidence('.', 'c0ffee', item) == (kinds.evidence('japan/daily', key)
+                                                                  + kinds.optional_evidence('japan/daily', key))
+    monkeypatch.setattr(review_gate, 'rev_parse', lambda root, ref: 'sha' if ref.split(':', 1)[1]
+                        in kinds.evidence('japan/daily', key) else None)
     have = review_gate._period_evidence('.', 'c0ffee', item)
     assert have == kinds.evidence('japan/daily', key)
     assert [p for p in kinds.evidence('japan/daily', key) if p not in have] == []      # nothing "missing"
@@ -99,7 +101,7 @@ def test_pin_travels_from_the_publish_commit_to_the_gate_rerun(tmp_path, capsys)
     git('commit', '-qm', f'Add JP daily [{S}]')
     item = collections.namedtuple('Item', 'section path')('japan/daily', f'japan/daily/{S}.html')
     have = review_gate._period_evidence(str(root), 'HEAD', item)
-    assert have == kinds.evidence('japan/daily', S) + kinds.optional_evidence('japan/daily', S)
+    assert have == kinds.evidence('japan/daily', S) + kinds.optional_evidence('japan/daily', S)[:1]   # 원장·발행 기록 없는 옛 글
     ev = tmp_path / 'ev'
     ev.mkdir()
     assert review_gate.snapshot(str(root), 'HEAD', (item.path, *have), str(ev), everything=True)

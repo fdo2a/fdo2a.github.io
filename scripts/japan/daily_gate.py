@@ -24,6 +24,7 @@ from common import cb_quote as CBQ
 from common import movers as CM
 from common import telegram_gate as TG
 from common.numbers import strip_comments
+from common import research_gate as RG
 from japan import daily_b as B
 from japan import daily_board as MB
 from japan import daily_contrib as CBN
@@ -41,6 +42,7 @@ _SEC = re.compile(r'<section\b[^>]*\bdata-section="([a-z]+)"[^>]*>(.*?)</section
 _P = re.compile(r'<p\b(?![^>]*class="caption")([^>]*)>(.*?)</p>', re.S)
 _TABLE = re.compile(r'<table\b.*?</table>', re.S)
 _TAG = re.compile(r'<[^>]+>')
+_H2 = re.compile(r'<h2\b[^>]*>(.*?)</h2>', re.S)
 _REF = re.compile(r'<span\b[^>]*\bdata-ref="([^"]+)"[^>]*>(.*?)</span>', re.S)
 _NUM = re.compile(r'-?\d[\d,]*(?:\.\d+)?')
 _TIME = re.compile(r'\b\d{1,2}:\d{2}\b')
@@ -833,7 +835,43 @@ def _member_pairs(group):
     return out
 
 
-def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None, stocks=None, warn=None):
+_HYP = re.compile(r'\bdata-hypothesis\b')
+_CYCLE_ATTR = re.compile(r'\bdata-research-cycle="([^"]*)"')
+
+
+def _check_judgment(html, session, research):
+    """「시장 판단 및 전략」(2026-12-04) — `comment` 절의 제목, 원장 cycle 대조(`research_gate.check_daily`, 시장 jp),
+    comment 절 밖의 `data-hypothesis`. 가설 문단의 숫자·문체는 다른 문단과 같은 검사를 받는다(예외 없음).
+    `research` = {'records': [...]} 또는 {'error': 이유} 또는 None(읽지 않았다)."""
+    layout = R.judgment_layout(html, session)
+    if layout == 'old':
+        return []
+    if layout == 'missing':
+        return [R.J.missing_message('comment 절: ')]
+    v = []
+    doc = strip_comments(html)
+    secs = [m for m in _SEC.finditer(doc) if m.group(1) == 'comment']
+    if len(secs) != 1:
+        return ['comment 절이 하나가 아니다 — 「시장 판단 및 전략」 절을 찾을 수 없다']
+    sec = secs[0]
+    h2 = _H2.search(sec.group(2))
+    if not h2 or _plain(h2.group(1)) != R.J.TITLE:
+        v.append(f'comment 절의 제목(<h2>)이 「{R.J.TITLE}」 가 아니다: 「{_plain(h2.group(1)) if h2 else "없음"}」')
+    outside = len(_HYP.findall(doc[:sec.start()])) + len(_HYP.findall(doc[sec.end():]))
+    if outside:
+        v.append(f'data-hypothesis 가 comment 절 밖에 {outside}번 있다 — 판단 문단은 「{R.J.TITLE}」 절 안에만 쓴다')
+    cyc = _CYCLE_ATTR.search(doc[sec.start():sec.start() + sec.group(0).index('>') + 1])
+    if research is None or 'error' in research:
+        v.append('연구 원장을 읽지 못해 판단 문단을 대조할 수 없다'
+                 + (f' — {research["error"]}' if research else ''))
+    elif not cyc:
+        v.append('comment 절 여는 태그에 원장 cycle 표식(data-research-cycle)이 없다 — 조립이 사본 원장에서 단다')
+    else:
+        v += [f'연구 원장 대조: {e}' for e in RG.check_daily(html, research['records'], cyc.group(1), 'jp', session)]
+    return v
+
+
+def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None, stocks=None, research=None, warn=None):
     """`tg` = 쓸 수 있는(`usable`) 텔레그램 파일 내용 또는 None, `pairs` 는 (id, 문단, 요약)을 받는다.
     `boj` = `build_japan_daily.boj_state` 결과(None 이면 실을 이벤트 없음 — 일본은행 절이 있으면 막힌다).
     `stocks` = 기여 묶음 종목 근거 파일(`build_japan_daily.stock_news_path`) 내용 또는 None.
@@ -997,6 +1035,7 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
                 v.append(f'움직인 종목 문단에 원인 근거가 없다 — data-cite="guid" 를 달거나 「확인된 재료 없음」: 「{t[:40]}」')
             v += _invented(inner)
     v += _check_boj(html, boj, session, _invented)
+    v += _check_judgment(html, session, research)
     v += CM.check(html, snap.get('movers'), session)
     low = body_text(html).lower()
     for word in BANNED_LABELS:

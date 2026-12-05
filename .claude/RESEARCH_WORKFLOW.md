@@ -66,7 +66,7 @@ research root. Commands use paths relative to the repo or absolute paths.
 1. Read and validate `R`; a missing ledger bootstraps empty. Read all open hypotheses
    and their original deadlines/conditions. Preserve unresolved hypotheses rather
    than silently replacing yesterday's question with a new one.
-2. Use `template --kind hypothesis|review|cycle --market us|kr` to prepare JSON.
+2. Use `template --kind hypothesis|review|cycle --market us|kr|jp` to prepare JSON.
    Register zero to two new hypotheses. Set `test_start_at` to the start of the predicted observation window and `deadline` to its end. Only `recorded_at < test_start_at <= deadline` is prospective; a future deadline alone does not make an already observed event a forecast. With zero, record
    the actual no-candidate reason in the cycle. Append reviews for changed evidence;
    for every other open question provide an `unresolved` reason. Do not manufacture
@@ -84,19 +84,26 @@ python3 scripts/research_ledger.py validate --root <R>
    referring to the old ID in its explanation. Resubmitting identical input is a
    retry, not a new forecast. Append-only records from failed publication attempts
    remain research history; they are not claims that a report was published.
-4. In `시장 판단과 복기`, retain `data-learning="daily"` and add
-   `data-research-cycle="<cycle-id>"` to the same section. Mark each candidate,
-   reviewed or unresolved hypothesis discussion with `data-hypothesis="<id>"` on
-   its paragraph. `reviewed_ids` in JSON contains review IDs; HTML uses the referenced
-   hypothesis ID. Give unchanged open items a short continuation, not a fresh essay.
-   With no candidate, explain the actual reason and the central question. Research
-   stages/filenames/field names are not reader-facing labels.
+4. From trading date 2026-12-07 (or any post that already carries it) the markers go
+   on 「시장 판단 및 전략」 (`STYLE_EXEMPLARS.md` §14): `data-research-cycle="<cycle-id>"`
+   on that `<section>` (US/KR writers write it; in the Japan daily assembly adds it to
+   the `comment` tag from the pinned ledger copy and rejects a hand-written one) —
+   **no `data-learning` on the section**, so its numbers stay checked. Mark each paragraph that reviews or opens a hypothesis with
+   `data-hypothesis="<id>"`. US/KR end the section with `<details data-learning="daily">`
+   「판단 기록」, one `<tr data-hypothesis>` per hypothesis of the cycle (all of them;
+   `check_research` wants every id present and none outside the cycle). Japan has no
+   folded record — every hypothesis is a writer `<p data-hypothesis>`. Older posts keep
+   the old place: `data-learning="daily"` and the cycle id on 「시장 판단과 복기」.
+   `reviewed_ids` in JSON contains review IDs; HTML uses the referenced hypothesis ID.
+   Give unchanged open items a short continuation (US/KR: the table row alone), not a
+   fresh essay. With no candidate, explain the actual reason and the central question.
+   Research stages/filenames/field names are not reader-facing labels.
 5. Preserve the new draft before structural editing, then compare it with the edited
    draft. This comparison never reads or changes an old published post:
 
 ```sh
 python3 scripts/check_research.py compare --before <draft-before.html> --after <draft-after.html> --out <editorial-review.json>
-python3 scripts/check_research.py check --span daily --html <draft-after.html> --root <R> --market <us-or-kr> --date <D> --cycle <cycle-id>
+python3 scripts/check_research.py check --span daily --html <draft-after.html> --root <R> --market <us-kr-or-jp> --date <D> --cycle <cycle-id>
 ```
 
    Read the repeated sentences/internal-note hits, then manually confirm that each
@@ -104,6 +111,9 @@ python3 scripts/check_research.py check --span daily --html <draft-after.html> -
    are supported. The metrics are advisory; they cannot judge semantic repetition
    or guarantee good prose. Preserve numbers/qualifiers through existing source
    checks. Run the research check again on the final HTML.
+   Japan daily: `check_japan_daily.py` runs this cycle check inside the daily gate on
+   the assembled post — the standalone command needs the assembled HTML (the body has
+   no cycle tag yet) and `--root $D/root/research/jp`.
 6. Publish only after the existing gates and research check pass. Commit the ledger
    and `evidence/` for that market alongside the new post. Do not commit `.lock` or
    scratch files. A research-data error requires correction; lack of an investment

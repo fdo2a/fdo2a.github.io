@@ -15,6 +15,10 @@
         → 통과 기록을 지우고 이유를 `D/gates.log` 에 쓴다(작성자에게 되돌릴 때). 조립(`build_japan_daily.py assemble
           --out $D/…`)도 시작할 때 같은 일을 하고, 실패하면 그 목록을 로그에 남긴다.
 
+연구 원장(2026-12-04): `--pin` 이 고정 커밋의 `research/jp/` 를 `D/root/research/jp/` 에 꺼낸다(`files` 밖). 리서치 인계가
+그 사본에만 덧붙이고, 래퍼는 게이트 전후 사본 바이트를 견주고 고정 커밋 원장이 사본의 앞머리·`validate` 통과일 때만
+`gates.json` 에 `research_sha256`(사본 원장, 없으면 null)·`research_evidence`(새 evidence 이름)를 적는다.
+
 `telegram_sha256` 은 게이트가 실제로 채택한 견해 바이트에만 붙는다(`build_japan_daily.telegram_problem` 이 유일한
 스위치) — `usable: false`·깨진 파일은 `null` 이고 발행기는 그날 고정 파일을 만들지 않는다.
 """
@@ -124,6 +128,78 @@ def boj_blobs(root, commit, session):
     return out
 
 
+# ── 연구 원장(2026-12-04, 「시장 판단 및 전략」) ─────────────────────────────────────────
+# 원장은 고정 입력이 아니라 **이 실행의 산출물**이다 — `--pin` 이 고정 커밋의 `research/jp/` 를 `D/root/research/jp/` 에
+# 꺼내고(없으면 빈 원장), 리서치 인계가 그 사본에만 덧붙이고, 발행기가 그 바이트를 레포에 쓴다. 그래서 `inputs.json` 의
+# `files`(`_moved` 대상)에 넣지 않고 따로 `research` 에 고정 커밋의 원장 해시·길이와 evidence 목록만 적는다.
+RESEARCH = 'research/jp'
+RESEARCH_LEDGER = f'{RESEARCH}/ledger.jsonl'
+RESEARCH_EVIDENCE = f'{RESEARCH}/evidence/'
+
+
+def research_blobs(root, commit):
+    """고정 커밋의 `research/jp/` 파일 바이트(원장·evidence). 없으면 빈 dict."""
+    r = subprocess.run(['git', '-C', root, 'ls-tree', '-r', '--name-only', '-z', commit, '--', RESEARCH],
+                       capture_output=True)
+    if r.returncode:
+        raise GateError(f'{commit[:10]}:{RESEARCH} 를 읽지 못했다')
+    return {rel: _blob(root, commit, rel) for rel in r.stdout.decode('utf-8').split('\0') if rel}
+
+
+def research_copy(run_dir):
+    """-> {상대 경로: 바이트} — `D/root/research/jp` 의 원장·evidence. 읽기 잠금 파일(`.lock`)만 뺀다.
+    그 밖의 이름이 있으면 GateError(원장이 쓰지 않는 파일 — 멈추고 알린다)."""
+    base = os.path.join(run_dir, 'root', RESEARCH)
+    out = {}
+    for dirpath, _, names in os.walk(base):
+        for n in names:
+            rel = os.path.relpath(os.path.join(dirpath, n), os.path.join(run_dir, 'root')).replace(os.sep, '/')
+            if rel == f'{RESEARCH}/.lock':
+                continue
+            if rel != RESEARCH_LEDGER and not (rel.startswith(RESEARCH_EVIDENCE)
+                                               and re.fullmatch(r'[0-9a-f]{64}', rel[len(RESEARCH_EVIDENCE):])):
+                raise GateError(f'원장 사본에 원장이 쓰지 않는 파일이 있다: {rel}')
+            out[rel] = _read(os.path.join(dirpath, n))
+    return out
+
+
+def research_record(blobs):
+    """`inputs.json` 의 `research` — 고정 커밋 원장의 해시·길이와 evidence 이름."""
+    led = blobs.get(RESEARCH_LEDGER)
+    return {'ledger_sha256': sha256(led) if led is not None else None, 'ledger_bytes': len(led or b''),
+            'evidence': sorted(rel[len(RESEARCH_EVIDENCE):] for rel in blobs if rel.startswith(RESEARCH_EVIDENCE))}
+
+
+def research_problems(run_dir, rec):
+    """-> (문제 목록, 사본 원장 해시|None, 새 evidence 이름 목록). 고정 커밋 원장이 사본의 앞머리이고, 고정 커밋의
+    evidence 가 그대로 있고, evidence 이름 = 내용 해시이고, 원장 검증(`read_records`)이 통과해야 문제 없음."""
+    pinned = rec.get('research') or {'ledger_sha256': None, 'ledger_bytes': 0, 'evidence': []}
+    try:
+        copy = research_copy(run_dir)
+    except GateError as e:
+        return [str(e)], None, []
+    bad = []
+    led = copy.get(RESEARCH_LEDGER)
+    if pinned['ledger_sha256'] is not None and (
+            led is None or sha256(led[:pinned['ledger_bytes']]) != pinned['ledger_sha256']):
+        bad.append('고정 커밋의 원장이 사본 원장의 앞머리가 아니다 — 원장은 덧붙이기만 한다')
+    ev = {rel[len(RESEARCH_EVIDENCE):]: b for rel, b in copy.items() if rel.startswith(RESEARCH_EVIDENCE)}
+    for name in pinned['evidence']:
+        if name not in ev:
+            bad.append(f'고정 커밋의 evidence {name[:12]} 가 사본에서 사라졌다')
+    for name, b in ev.items():
+        if sha256(b) != name:
+            bad.append(f'evidence {name[:12]} 의 내용 해시가 이름과 다르다')
+    if led is not None and not bad:
+        from scripts.common.research_ledger import read_records
+        try:
+            read_records(os.path.join(run_dir, 'root', RESEARCH))
+        except ValueError as e:
+            bad.append(f'사본 원장 검증 실패: {e}')
+    new = sorted(set(ev) - set(pinned['evidence']))
+    return bad, (sha256(led) if led is not None else None), new
+
+
 def pin(root, run_dir, session):
     """HEAD 의 입력을 D/root 에 한 번 꺼낸다 -> inputs 기록."""
     run_id = check_run_id(run_dir, session)
@@ -140,8 +216,15 @@ def pin(root, run_dir, session):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, 'wb') as fh:
             fh.write(b)
+    research = research_blobs(root, commit)
+    for rel, b in research.items():
+        p = os.path.join(run_dir, 'root', rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'wb') as fh:
+            fh.write(b)
     rec = {'run_id': run_id, 'session': session, 'input_commit': commit,
            'files': {rel: (sha256(b) if b is not None else None) for rel, b in blobs.items()}}
+    rec['research'] = research_record(research)
     _write_atomic(os.path.join(run_dir, 'inputs.json'), rec)
     return rec
 
@@ -244,6 +327,10 @@ def run_gates(run_dir, session, commands=None):
     html = html_path(run_dir, session)
     if not os.path.exists(html):
         return fail(f'조립본 {html} 이 없다')
+    bad, _, _ = research_problems(run_dir, rec)
+    if bad:
+        return fail('연구 원장 사본: ' + ' / '.join(bad))
+    research_before = research_copy(run_dir)
     cmds = (commands or gate_commands)(run_dir, session, html)
     results, before = [], None
     for i, (name, argv) in enumerate(cmds):
@@ -268,12 +355,21 @@ def run_gates(run_dir, session, commands=None):
     title, summary = title_summary(page.decode('utf-8'))
     if not title or not summary:
         return fail('조립본에 <title> 이나 meta description 이 없다')
+    # 게이트는 원장을 읽기만 한다 — 전후 바이트가 같아야 하고, 그 바이트가 고정 커밋 원장 + 덧붙임일 때만 기록한다
+    try:
+        same = research_copy(run_dir) == research_before
+    except GateError:
+        same = False
+    bad, research_sha, research_new = research_problems(run_dir, rec)
+    if not same or bad:
+        return fail('게이트를 도는 사이 원장 사본이 바뀌었거나 검증에 실패했다' + (': ' + ' / '.join(bad) if bad else ''))
     rel = inputs(session)
     _write_atomic(out, {
         'run_id': run_id, 'session': session, 'input_commit': rec.get('input_commit'),
         'html_sha256': sha256(page), 'snapshot_sha256': pinned[rel[0]], 'news_sha256': pinned[rel[1]],
         'telegram_sha256': adopted_telegram(run_dir, session), 'stock_news_sha256': pinned[rel[3]],
         'title': title, 'summary': summary,
+        'research_sha256': research_sha, 'research_evidence': research_new,
         'gates': results, 'verdict': 'pass',
         'finished_at': datetime.datetime.now(datetime.timezone.utc).isoformat()})
     log.append(f'다섯 게이트 통과 — {out}')

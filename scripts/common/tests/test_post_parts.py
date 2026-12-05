@@ -171,3 +171,28 @@ def test_commented_strategy_with_a_reused_id_is_ignored():
             + _sec('오늘의 장') + _sec('매크로'))
     out = R.inject_reading_map('<div class="doc">' + P.mark(body, 'us') + '</div>')
     assert re.search(r'<nav class="reading-map".*?href="#([^"]+)"', out, re.S).group(1) == 'real'
+
+
+def test_new_judgment_section_changes_layer_four_labels():
+    # 2026-12-07 「시장 판단 및 전략」 — 1층에 있고, 4층에는 남은 것만
+    us = (HEADLINE + _sec('시장 판단 및 전략') + _sec('오늘의 장') + _sec('매크로') + _sec('트렌드 유닛 점검'))
+    assert P.parts(P.mark(us, 'us')) == [('part-2', '오늘 확인된 것'), ('part-3', '해석'), ('part-4', '유닛 점검')]
+    kr = (HEADLINE + _sec('시장 판단 및 전략') + _sec('오늘의 장') + _sec('정책·정치 촉매')
+          + _sec('향후 확인 일정') + _sec('일봉 차트'))
+    assert P.parts(P.mark(kr, 'kr')) == [('part-2', '오늘 확인된 것'), ('part-3', '해석'),
+                                         ('part-4', '확인 일정'), ('part-5', '참고 자료')]
+    # 옛 글은 옛 이름
+    old = HEADLINE + _sec('전략 코멘트') + _sec('오늘의 장') + _sec('시장 판단과 복기')
+    assert P.parts(P.mark(old, 'us'))[-1] == ('part-4', '판단과 복기')
+
+
+def test_reading_map_points_at_the_new_section():
+    body = (HEADLINE + _sec('오늘의 장') + _sec('시장 판단 및 전략') + _sec('매크로'))
+    out = R.inject_reading_map(P.mark(body, 'us'))
+    sid = re.search(r'<section\b[^>]*\bid="([^"]+)"[^>]*>\s*<h2>시장 판단 및 전략', out).group(1)
+    assert f'<a href="#{sid}">요약·판단</a>' in out
+    # 층 머리가 없는 글(옛 경로) — 첫 칸 이름이 바뀐다
+    out = R.inject_reading_map(body)
+    assert f'>판단·전략</a>' in out
+    moved = R.move_strategy_first(out)
+    assert moved.index('시장 판단 및 전략') < moved.index('<h2>오늘의 장')

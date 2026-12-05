@@ -16,7 +16,7 @@ def main(argv=None):
     for name in ('render', 'check'):
         p = commands.add_parser(name)
         p.add_argument('--root', type=Path, default=Path('research'))
-        p.add_argument('--market', choices=('us', 'kr'), required=True)
+        p.add_argument('--market', choices=('us', 'kr', 'jp'), required=True)
         p.add_argument('--start')
         p.add_argument('--end')
         p.add_argument('--as-of')

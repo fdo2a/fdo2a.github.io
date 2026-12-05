@@ -28,9 +28,14 @@ Add `학습·복기` to `research_notes.md` before handing it to the writer:
 
 1. **Previous question.** Read the latest committed same-market daily post whose
    filename date is strictly earlier than `report_date` (`posts/` for US,
-   `kr/posts/` for KR). Record its path, date, learning question, original test
-   condition and deadline. Use its learning block only, not the editor's personal
-   note. If it has no learning block, bootstrap; do not invent a previous question.
+   `kr/posts/` for KR, `japan/daily/` for Japan). Record its path, date and its
+   `data-research-cycle` id. **Take each prior question's test condition, base value
+   and deadline from the research ledger record of that cycle, not from the post's
+   prose** — from 2026-12-07 the post shows only the key criterion and the
+   limitations that matter; the full condition lives in the ledger. Use the judgment
+   section only, not the editor's personal note. If the post has no cycle id (or no
+   learning block before the merge), bootstrap; do not invent a previous question.
+   KR invalidation levels come from `kr_stance.json` as before.
 2. **Material question.** Choose a material move or a useful non-reaction in today's data.
    Record the observation, one explanatory hypothesis, a plausible alternative
    where supported, and the evidence that could distinguish them. An unknown
@@ -73,6 +78,13 @@ the writer uses the handoff and does not start a second research pass.
   Use them as observations only when canonical inputs exist. Do not replace
   missing bond flow with equity flow or FX hedging costs with spot FX.
 
+- **Japan:** the Tokyo close read against the preceding completed US session and
+  the Bank of Japan path. Separate yen moves driven by the rate gap from domestic
+  policy repricing (JGB curve, BOJ meeting dates). The daily ledger is
+  `research/jp` (market `jp`, Asia/Tokyo sessions, no late cycle); hypotheses use
+  only the day's `data-ref` numbers — thresholds are written in words and dates,
+  since the Japan number gate has no ledger alias.
+
 Cross-market references use only sessions completed before this report's data
 cutoff. An older other-market post must carry its actual date; no later report or
 event outcome may be used to make an earlier prediction look informed.
@@ -109,41 +121,56 @@ calculations belong in the handoff and appear in prose only when they resolve a
 material question. When a report shows one, put inputs, formula and result inside
 `<details data-provenance><summary>계산 근거</summary>…</details>` (at most two, 600
 characters each); code, filenames and ledger vocabulary (원장·회차·판정불가·가설 등록)
-never appear in captions or prose — `check_style.py` blocks them in US/KR reports. Strategy comments give the current interpretation, conditional
-investment relevance and falsifier; the closing section reviews prior reasoning.
+never appear in captions or prose — `check_style.py` blocks them in US/KR reports.
 
-Append one `<section class="card" data-learning="daily">` with the heading
-`시장 판단과 복기` after the existing final content section and before the disclaimer.
-**KR from 2026-10-20**: this section goes right after 「정책·정치 촉매」 (before the reference
-block and news), opens with the `<p data-lede="review">` verdict paragraph, and is followed
-by the 「향후 확인 일정」 table — `kr-report-writer.md` §13·§13-b. **KR from 2026-11-02** the day's
-research cycle's hypotheses — every one, open or closed today — after the review paragraph are one table, `data-hypothesis` on each `<tr>`, with prose
-below only for new views, changed status and caveats that decide the reading (§13); the
-"connected prose" rule below applies to that prose.
-The legacy `data-learning` attribute is retained for compatibility. Add the cycle
-and hypothesis attributes from `RESEARCH_WORKFLOW.md`. Use connected prose:
+**From trading date 2026-12-07 the interpretation and the review are one section,
+「시장 판단 및 전략」** (US, KR and Japan dailies; a post that already carries it
+follows this contract on any earlier date — `scripts/common/judgment.py`). It
+replaces 「전략 코멘트」 and 「시장 판단과 복기」; posts before that date keep the two
+sections and the old contract. Structure, voice and markers: `STYLE_EXEMPLARS.md` §14.
+The reader-facing rules this file adds:
 
-- Compare the prior hypothesis, original observation window and condition with new
-  evidence. Link its original issue with its actual date; distinguish support,
-  weakening and undecidable outcomes. Direction alone does not prove mechanism.
-- Explain changes to the interpretation and the strongest unresolved alternative.
-  Do not repeat the opening's complete market summary or reprint an entire idea.
-  For a view opened today, the strategy comment carries the reasoning; this section
-  gives only its starting value, how it will be measured (same base date, window and
-  comparators as the ledger `support`, worded identically in both places) and what
-  would leave it undecided (STYLE_EXEMPLARS §11-1, §11-8).
-- Retain every open ledger question and its next distinguishing observation or
-  original deadline. Unchanged items can be brief. Include today's closed failures
-  and reviewed nonexecution; a bootstrap honestly has no prior view to evaluate.
+- **Organise by topic, not by function.** A prior hypothesis is reviewed inside the
+  topic block whose market it explains, and only when it bears on today's reading
+  or yields a new implication. Explain what the review changed in our understanding,
+  not only whether it hit.
+- **Price-direction hit is not causal proof.** Say both when they differ (「방향은
+  맞혔지만 오른 이유에 대한 설명은 고쳐야 한다」); distinguish support, weakening and
+  undecidable outcomes, and name the strongest unresolved alternative.
+- **The body keeps the key criterion and the limitations that change the reading**
+  (mixed closing times, an ETF that is not a pure proxy). Every hold condition,
+  threshold method and scoring detail stays in the ledger.
+- **The folded record carries the whole cycle (US/KR).** At the end of the section a
+  `<details data-learning="daily"><summary>판단 기록</summary>` table lists every
+  hypothesis of the day's research cycle, open or closed today, one
+  `<tr data-hypothesis>` each, with its starting value, criterion (worded as the
+  ledger `support`/`invalidation`) and deadline. Unchanged items can be one row and
+  no prose. A bootstrap honestly has no prior view to evaluate. Japan has no folded
+  record: every hypothesis of its cycle is a writer `<p data-hypothesis>`, in a topic
+  block or under the closing check.
+- **The strategic implication carries the judgment**: what is priced in, where the
+  market's expectation and our view differ, whether the existing view stands, and a
+  visible `data-lede="invalidation"` paragraph naming what would change it.
 
-Definitions and methodology are subordinate to the decision question. Calculations
-still require the research handoff and aligned canonical inputs. No invented
-portfolio, customer flow, hedge ratio, VaR or compulsory risk-limit number.
+Add the cycle and hypothesis attributes from `RESEARCH_WORKFLOW.md` (Japan: the
+writer adds `data-hypothesis` only — assembly tags the `comment` section with the
+cycle and rejects a hand-written `data-research-cycle`; where this section and
+`agents/japan-daily-writer.md` differ, the Japan file is the contract — no
+expectation-versus-view comparison, no threshold numbers). Definitions
+and methodology are subordinate to the decision question. Calculations still require
+the research handoff and aligned canonical inputs. No invented portfolio, customer
+flow, hedge ratio, VaR or compulsory risk-limit number.
+
+Before 2026-12-07 (old posts, re-renders, the review gate): strategy comments give
+the interpretation, conditional relevance and falsifier; the closing
+`<section class="card" data-learning="daily">` 「시장 판단과 복기」 reviews prior
+reasoning (KR from 2026-10-20 after 「정책·정치 촉매」 with `data-lede="review"` and the
+cycle table, `kr-report-writer.md`).
 
 ## Editorial check before publishing
 
 After drafting and again after prose editing, apply `DESK_REPORT.md`'s acceptance
-checks. Verify the review block and cycle markers; previous question/date/condition
+checks. Verify the judgment section and cycle markers; previous question/date/condition
 accurate or genuine bootstrap; calculations reproducible with aligned inputs;
 causal uncertainty preserved; unresolved questions carried; no future information;
 market numbers from canonical collected inputs. Review causal claims throughout
