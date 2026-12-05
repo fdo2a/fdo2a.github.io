@@ -63,13 +63,15 @@ def test_every_published_post_still_passes_both_gates(session):
     """발행본 16편: 일간 게이트·뉴스 게이트 위반 0(변경 전 실측과 같다)."""
     import sys
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-    from build_japan_daily import load_telegram, news_path
+    from build_japan_daily import load_telegram, news_path, stock_news_path
     snap = _snap(session)
     with open(os.path.join(ROOT, 'japan', 'daily', f'{session}.html'), encoding='utf-8') as fh:
         html = fh.read()
     np = news_path(ROOT, session)
     news = json.loads(np.read_text(encoding='utf-8')) if np.exists() else None
     tg, _ = load_telegram(ROOT, session)
-    assert G.check(html, snap, session, filename=f'{session}.html', news=news, tg=tg, pairs=[]) == []
+    sp = stock_news_path(ROOT, session)
+    stocks = json.loads(sp.read_text(encoding='utf-8')) if sp.exists() else None
+    assert G.check(html, snap, session, filename=f'{session}.html', news=news, tg=tg, pairs=[], stocks=stocks) == []
     if news:
         assert NG.check(html, news, session) == []
