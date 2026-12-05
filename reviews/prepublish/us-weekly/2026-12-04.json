@@ -1,0 +1,45 @@
+{
+ "section": "us-weekly",
+ "date": "2026-12-04",
+ "request_id": "us-weekly-2026-12-04-e45542652ee0",
+ "draft_sha": "fd458f9fc65f76a56e1fd1294b91e0790240f310",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 3,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-05T13:27:45Z",
+ "facts_done": true,
+ "final_sha256": "3b1934dbf3014052b56f0d493100eb307b310da97ab4c6f03fe5e164e8fdbd24",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

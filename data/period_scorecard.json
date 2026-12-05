@@ -1,98 +1,98 @@
 {
-  "start_date": "2026-11-23",
-  "end_date": "2026-11-27",
-  "key": "2026-W48",
+  "start_date": "2026-11-30",
+  "end_date": "2026-12-04",
+  "key": "2026-W49",
   "assets": {
     "equities": {
       "grade": 0,
-      "realized": 5.6017,
+      "realized": -0.0058,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-11-23",
-          "to": "2026-11-27"
+          "from": "2026-11-30",
+          "to": "2026-12-04"
         }
       ]
     },
     "bonds": {
-      "grade": -1,
-      "realized": -0.4,
-      "verdict": "무판정",
+      "grade": 0,
+      "realized": -8.0,
+      "verdict": "중립",
       "segments": [
         {
-          "grade": -1,
-          "from": "2026-11-23",
-          "to": "2026-11-27"
+          "grade": 0,
+          "from": "2026-11-30",
+          "to": "2026-12-04"
         }
       ]
     },
     "fx": {
       "grade": 0,
-      "realized": 0.1492,
+      "realized": 0.8701,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-11-23",
-          "to": "2026-11-27"
+          "from": "2026-11-30",
+          "to": "2026-12-04"
         }
       ]
     },
     "energy": {
       "grade": 0,
-      "realized": -1.3695,
+      "realized": 0.5192,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-11-23",
-          "to": "2026-11-27"
+          "from": "2026-11-30",
+          "to": "2026-12-04"
         }
       ]
     },
     "metals": {
       "grade": 0,
-      "realized": 4.2144,
+      "realized": 3.7174,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-11-23",
-          "to": "2026-11-27"
+          "from": "2026-11-30",
+          "to": "2026-12-04"
         }
       ]
     },
     "memory": {
       "grade": 1,
-      "realized": 2.6722,
+      "realized": 6.2631,
       "verdict": "미스",
       "score": -1.0,
       "segments": [
         {
           "grade": 1,
-          "from": "2026-11-23",
-          "to": "2026-11-27"
+          "from": "2026-11-30",
+          "to": "2026-12-04"
         }
       ]
     },
     "ai_infra": {
       "grade": 0,
-      "realized": 6.1697,
+      "realized": 8.7065,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-11-23",
-          "to": "2026-11-27"
+          "from": "2026-11-30",
+          "to": "2026-12-04"
         }
       ]
     }
   },
   "judged": 1,
-  "neutral": 5,
+  "neutral": 6,
   "total": 7,
-  "neutral_share": 0.7143,
+  "neutral_share": 0.8571,
   "weighted": -1.0,
   "span": "weekly",
   "regime": {
@@ -102,87 +102,103 @@
       "growth": 0,
       "inflation": 1,
       "since": "2026-11-10",
-      "thesis": "비용압박 유지(11월 10일부터, 12일째). 11월 25일 PCE 물가·3분기 GDP 2차·내구재 주문·신규주택 판매·실업수당 청구 다섯 건이 새로 나왔다. 10월 근원 PCE 전년비 3.26%(9월 3.14%)가 물가 점수를 0.722에서 0.85(재가속, 8개 중 6개 가용 지표 기준)로 끌어올렸고, 3분기 GDP 4.3% 상향에도 성장 점수는 0.093(보합)이라 점수가 현재 국면을 가리킨다. 10월 실질 소비 보합과 소프트웨어 투자 측정 수정이 성장 상향의 질을 낮춘다. 다음 점검은 12월 4일 11월 고용보고서다."
+      "thesis": "비용압박 유지(11월 10일부터, 18일째). 12월 3일 신규 실업수당 청구·공장주문(내구재 수정 포함) 발표로 성장 점수는 0.179(보합)로 조금 올랐고 물가 점수 0.85(재가속, 8개 중 6개 가용 지표 기준)는 그대로라 두 점수가 현재 국면을 가리킨다. 신규 청구 감소는 거의 전부 추수감사절 주간 계절조정에서 나왔고, 공장주문 증가의 9할 가까이는 명목 비내구재였다. 다음 점검은 12월 4일 11월 고용보고서와 12월 10일 11월 CPI다."
     },
-    "days_expected": 4,
-    "days_scanned": 4,
+    "days_expected": 5,
+    "days_scanned": 5,
     "missing_days": [],
     "excluded_new": [],
     "prints": [
       {
+        "name": "Construction Spending MoM",
+        "label_ko": "건설지출",
+        "axis": "Activity",
+        "ref_period": "2026-10-01",
+        "date": "2026-12-01",
+        "trend": "개선"
+      },
+      {
+        "name": "JOLTS Job Openings",
+        "label_ko": "구인건수(JOLTS)",
+        "axis": "Labor",
+        "ref_period": "2026-10-01",
+        "date": "2026-12-01",
+        "trend": "개선"
+      },
+      {
         "name": "Continuing Jobless Claims",
         "label_ko": "계속 실업수당 청구",
         "axis": "Labor",
-        "ref_period": "2026-11-14",
-        "date": "2026-11-25",
+        "ref_period": "2026-11-21",
+        "date": "2026-12-03",
         "trend": "악화"
       },
       {
-        "name": "Core PCE YoY",
-        "label_ko": "근원 PCE 전년비",
-        "axis": "Inflation",
-        "ref_period": "2026-10-01",
-        "date": "2026-11-25",
-        "trend": "교착"
-      },
-      {
-        "name": "Durable Goods Orders MoM",
-        "label_ko": "내구재 주문",
+        "name": "Factory Orders MoM",
+        "label_ko": "공장주문",
         "axis": "Activity",
         "ref_period": "2026-10-01",
-        "date": "2026-11-25",
+        "date": "2026-12-03",
         "trend": "개선"
       },
       {
         "name": "Initial Claims 4-wk MA",
         "label_ko": "신규 청구 4주 평균",
         "axis": "Labor",
-        "ref_period": "2026-11-21",
-        "date": "2026-11-25",
-        "trend": "개선"
+        "ref_period": "2026-11-28",
+        "date": "2026-12-03",
+        "trend": "보합"
       },
       {
         "name": "Initial Jobless Claims",
         "label_ko": "신규 실업수당 청구",
         "axis": "Labor",
-        "ref_period": "2026-11-21",
-        "date": "2026-11-25",
+        "ref_period": "2026-11-28",
+        "date": "2026-12-03",
         "trend": "보합"
       },
       {
-        "name": "New Home Sales",
-        "label_ko": "신규주택 판매",
-        "axis": "Activity",
-        "ref_period": "2026-10-01",
-        "date": "2026-11-25",
-        "trend": "보합"
+        "name": "Avg Hourly Earnings MoM",
+        "label_ko": "시간당 임금",
+        "axis": "Labor",
+        "ref_period": "2026-11-01",
+        "date": "2026-12-04",
+        "trend": "개선"
       },
       {
-        "name": "PCE Price Index YoY",
-        "label_ko": "PCE 물가 전년비",
-        "axis": "Inflation",
-        "ref_period": "2026-10-01",
-        "date": "2026-11-25",
-        "trend": "교착"
+        "name": "Nonfarm Payrolls (chg)",
+        "label_ko": "비농업 고용",
+        "axis": "Labor",
+        "ref_period": "2026-11-01",
+        "date": "2026-12-04",
+        "trend": "악화"
+      },
+      {
+        "name": "Unemployment Rate",
+        "label_ko": "실업률",
+        "axis": "Labor",
+        "ref_period": "2026-11-01",
+        "date": "2026-12-04",
+        "trend": "보합"
       }
     ],
     "growth": {
       "verdict": "기준 보합",
       "note": "발표 직전 판단이 보합이라 맞고 틀림 대신 기울기만 잰다",
-      "total": 5,
+      "total": 9,
       "scored": 0,
       "agree": 0,
       "against": 0,
       "flat": 0,
-      "neutral_book": 5,
+      "neutral_book": 9,
       "no_book": 0,
       "no_trend": 0,
       "ratio": null,
       "pct": null,
       "lean": {
-        "up": 2,
-        "down": 1,
-        "flat": 2
+        "up": 4,
+        "down": 2,
+        "flat": 3
       },
       "stale": [],
       "uncertain": []
@@ -190,11 +206,11 @@
     "inflation": {
       "verdict": "판정불가",
       "note": "마지막 거래일까지 수집되지 않은 지표가 있다",
-      "total": 2,
-      "scored": 2,
+      "total": 0,
+      "scored": 0,
       "agree": 0,
       "against": 0,
-      "flat": 2,
+      "flat": 0,
       "neutral_book": 0,
       "no_book": 0,
       "no_trend": 0,
@@ -215,17 +231,17 @@
   "rollup": {
     "last_4": {
       "periods": 4,
-      "weighted": -0.625,
+      "weighted": -0.875,
       "insufficient": false
     },
     "last_12": {
       "periods": 12,
-      "weighted": -0.2528,
+      "weighted": -0.3195,
       "insufficient": false
     },
     "all": {
-      "periods": 12,
-      "weighted": -0.2528,
+      "periods": 13,
+      "weighted": -0.3103,
       "insufficient": false
     }
   },
