@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-04",
  "status": "none",
- "reason": "verify_rejected",
+ "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-05T08:23:12+00:00",
- "cutoff_at": "2026-12-05T08:23:12+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-05T09:28:14+00:00",
+ "cutoff_at": "2026-12-05T09:28:14+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,46 +21,89 @@
   "sha256": "3ffb8a2424c2eb91426fccf22a478668e4ed55ffdd3586d2de228e03495f41f6"
  },
  "counts": {
-  "harvest": 208,
+  "harvest": 205,
   "candidates": 2,
   "articles": [
-   2,
+   1,
    6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 37459,
-   "out": 11250
+   "in": 37878,
+   "out": 11530
   },
   "discovery": "throttled",
   "hosts": {
+   "aljazeera.com": "ok",
    "cnbc.com": "ok",
-   "theguardian.com": "ok",
-   "aljazeera.com": "ok"
+   "theguardian.com": "ok"
   },
   "notes": [],
   "gdelt": "throttled",
   "grounded": {
-   "claims": "5/5",
+   "claims": "4/4",
    "pairs": "2/2",
-   "obs": "7/7"
+   "obs": "6/6"
   },
   "verified": {
-   "pairs": 0,
-   "claims": 0,
-   "obs": 7,
+   "pairs": 1,
+   "claims": 2,
+   "obs": 5,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "edges[1]",
+    "edges[2]",
+    "memo[0]",
+    "memo[1]",
+    "memo[2]",
+    "structure",
+    "variables[2]",
+    "worry.moderate[0]",
+    "worry.unlikely[0]"
+   ],
+   "outcome": "skipped_threshold",
+   "remaining": [
+    "structure:dangling",
+    "variables[2]:dangling",
+    "edges[0]:unverified",
+    "edges[1]:dangling",
+    "edges[2]:unverified",
+    "edges[2]:dangling",
+    "memo[0]:dangling",
+    "memo[1]:dangling",
+    "memo[2]:unverified",
+    "worry.moderate[0]:unverified",
+    "worry.moderate[0]:dangling",
+    "worry.unlikely[0]:dangling"
+   ]
   }
  },
  "event": {
-  "topic_ko": "젠슨 황 스캔들: 트럼프 지지의 지속 여부와 국가안보 위협 판단",
+  "topic_ko": "젠슨 황 스캔들: 트럼프 엄호가 계속될지와 국가안보 문제를 보는 시각",
   "query": "huang jensen hearing",
   "trigger": []
  },
- "content_hash": "437ae330ff10cd34"
+ "problems": [
+  "structure:dangling",
+  "variables[2]:dangling",
+  "edges[0]:unverified",
+  "edges[1]:dangling",
+  "edges[2]:unverified",
+  "edges[2]:dangling",
+  "memo[0]:dangling",
+  "memo[1]:dangling",
+  "memo[2]:unverified",
+  "worry.moderate[0]:unverified",
+  "worry.moderate[0]:dangling",
+  "worry.unlikely[0]:dangling"
+ ],
+ "content_hash": "6d67fee2c856b7ef"
 }
