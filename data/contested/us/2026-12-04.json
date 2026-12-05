@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-04",
  "status": "none",
- "reason": "topic_too_long",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-05T10:33:07+00:00",
- "cutoff_at": "2026-12-05T10:33:07+00:00",
+ "reason": "analysis_unverified",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-05T11:39:34+00:00",
+ "cutoff_at": "2026-12-05T11:39:34+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,35 +21,61 @@
   "sha256": "3ffb8a2424c2eb91426fccf22a478668e4ed55ffdd3586d2de228e03495f41f6"
  },
  "counts": {
-  "harvest": 207,
-  "candidates": 2,
+  "harvest": 205,
+  "candidates": 1,
   "articles": [
-   2,
    6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 24253,
-   "out": 10702
+   "in": 42592,
+   "out": 9664
   },
   "discovery": "throttled",
   "hosts": {
-   "aljazeera.com": "ok",
-   "politico.eu": "ok",
    "cnbc.com": "ok",
    "theguardian.com": "ok",
+   "aljazeera.com": "ok",
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "throttled"
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "3/3",
+   "pairs": "1/1",
+   "obs": "7/7"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 7,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "worry.moderate[0]",
+    "worry.unlikely[0]"
+   ],
+   "outcome": "skipped_threshold",
+   "remaining": [
+    "worry.moderate[0]:unverified",
+    "worry.unlikely[0]:dangling"
+   ]
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "젠슨 황 스캔들: 트럼프 엄호의 지속 여부",
+  "query": "huang jensen hearing",
   "trigger": []
  },
- "content_hash": "70a2b4dc0a586ac4"
+ "problems": [
+  "worry.moderate[0]:unverified",
+  "worry.unlikely[0]:dangling"
+ ],
+ "content_hash": "0171b9c560da2210"
 }
