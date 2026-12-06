@@ -75,16 +75,18 @@ Rationale and history live in the documents each rule points to. Only the rule i
 
 ## Work routine — 7 steps per command (user instruction, 2026-09-04)
 
-**Triage first — "who notices if this is wrong?"** Light (typo, wording, lookup): just do it. Normal (existing-module behaviour change, reproduced bug): steps 4–6. Heavy (new judgment logic, gates, data contracts, published figures, costly to undo): all 7. Constant or model-ID swaps: TDD + full tests, no codex. Unsure → heavy.
+**Local development roles (2026-12-06): Codex designs, implements and fixes. Claude independently reviews through a read-only session.** In a Claude chat, return findings to the Codex implementer. Operational report roles follow each pipeline’s instructions until that pipeline has passed its private trial and been switched.
+
+**Triage first — "who notices if this is wrong?"** Light (typo, wording, lookup): just do it. Normal (existing-module behaviour change, reproduced bug): steps 4–6. Heavy (new judgment logic, gates, data contracts, published figures, costly to undo): all 7. Constant or model-ID swaps: TDD + full tests. Unsure → heavy.
 
 1. **Design** — write the spec. Keep it out of `site/` until it has passed review; it lives in the task's `../plans/` file (step 3), and the lasting rationale goes to `docs/superpowers/specs/` once settled.
-2. **Design review** — hand it to codex before implementing. **Read-only.** Run it directly with `-o` so the full answer lands in a file — `/usr/bin/timeout 1500 ~/.codex-pinned/bin/codex exec -s read-only -C <repo> -o <file> "<prompt>" < /dev/null` — not through `/codex:rescue`, which truncates long answers.
+2. **Design review** — have Claude review the brief and checkout before implementing. From the checkout, run `python3 scripts/ci/claude_review.py --out <result> < <brief>`. Supply the scope, acceptance criteria and known failure cases in the brief.
 3. **Update the task's file in `../plans/`** (one per task, index `../plan.md`; outside `site/` to stay out of publish commits). Record each point of feedback as **accepted / rejected / partially accepted in a table** — rejected ones with the reason.
 4. **Implement** — TDD is the default here.
-5. **Implementation review** — back to codex. This doubles as the pre-commit/pre-publish review.
-6. **Narrow fix** — within two or three files, pass the codex output through as-is and name only the items to fix.
+5. **Implementation review** — send the checkout and exact diff to the same read-only Claude command. Include the tests and their observed results. This is the development pre-commit review.
+6. **Narrow fix** — Codex checks each Claude finding against the evidence, then fixes accepted findings in place.
 7. **Broad fix** — when it touches gates, data contracts, or pipeline boundaries, **restructure the findings into a written fix plan** and work through it in stages.
 
-Two review points, because a wrong design wastes the whole implementation. **This is not asking for approval again.** Cloud routine sessions have no codex CLI, so it is a local-session rule. When the same problem fails twice in a local session, escalate per `../COLLABORATION.md` 「모델 고르기와 막힘 승격」 (a Fable sub-agent first); handing the write itself to codex is the step after that.
+The two review points are a local development rule. Scope repeated reviews to the same task and stage, and cap each stage at five reviews. If the same problem fails twice, bring the reproducer and remaining findings to the next Claude review. Codex remains responsible for changes and verification.
 
 **Routine-published posts get a post-hoc gate**: when the SessionStart hook reports pending items via `scripts/review_gate.py pending --hook`, report it and follow the `review-gate` skill (`.claude/REVIEW_GATE.md`). Ledger: `reviews/index.json`.
