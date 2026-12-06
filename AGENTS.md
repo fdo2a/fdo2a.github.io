@@ -75,7 +75,7 @@ Rationale and history live in the documents each rule points to. Only the rule i
 
 ## Work routine — 7 steps per command (user instruction, 2026-09-04)
 
-**Local development roles (2026-12-06): Codex designs, implements and fixes. Claude independently reviews through a read-only session.** In a Claude chat, return findings to the Codex implementer. Operational report roles follow each pipeline’s instructions until that pipeline has passed its private trial and been switched.
+**Local development roles (2026-12-06): Codex designs, implements and fixes. Claude independently reviews through a read-only session.** In a Claude chat, return findings to the Codex implementer. Use these assignments for development wherever older local notes name the opposite roles. Operational report roles follow each pipeline’s instructions until that pipeline has passed its private trial and been switched.
 
 **Triage first — "who notices if this is wrong?"** Light (typo, wording, lookup): just do it. Normal (existing-module behaviour change, reproduced bug): steps 4–6. Heavy (new judgment logic, gates, data contracts, published figures, costly to undo): all 7. Constant or model-ID swaps: TDD + full tests. Unsure → heavy.
 
