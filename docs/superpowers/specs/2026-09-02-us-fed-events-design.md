@@ -19,3 +19,7 @@
 - 로직 `scripts/us/fed_events.py`
 - 원문 수집 `scripts/collect_fed_events.py` → `data/fed/<key>.txt`
 - writer 사양 `.claude/agents/brief-report-writer.md` 「섹션 10. 연준 이벤트」
+
+## Lesson kept from local notes (2026-12-06)
+
+Review before commit found what 1,088 passing tests did not: the number-invention gate let 「하이일드 스프레드 467bp」 (10-year 4.67 ×100) through on a real post, and a second review after all first-round fixes found one more critical hole (an invented quote inside an upper-case `<BLOCKQUOTE>` vanished from the check only). A gate's builder shares its blind spots — ask the reviewer item by item whether each listed failure can get through, and do not stop after one round.

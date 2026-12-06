@@ -2,14 +2,12 @@
 
 Read `.claude/DESK_REPORT.md` first for the PM-facing market coverage and sales/research mandate. This document owns evidence discipline, calculation provenance and the closing review. `.claude/RESEARCH_WORKFLOW.md` owns the append-only record and publication checks. Keep existing market coverage and source/gate contracts.
 
-**KR reader, from 2026-09-22 (user instruction).** The KR evening brief writes for a
-hedge fund manager, not a trader aspirant; the desk supplies judgment material and
-the reader decides. That changes who the prose addresses, not the evidence rules
-below — hypothesis, plausible alternative, distinguishing evidence and the next
-test apply unchanged, and they now also carry the KR judgment ledger
-(`kr_stance.json`). The learning section stays. US is unchanged: its reader is
-still the individual named in `brief-report-writer.md`. Where this file says
-"trader aspirant", read "hedge fund manager" for KR only.
+**Reader.** US and KR both write for the fund PM defined in `.claude/DESK_REPORT.md`
+(KR from 2026-09-22, both markets from the 2026-10-06 user decision); the desk
+supplies judgment material and the reader decides. That changes who the prose
+addresses, not the evidence rules below — hypothesis, plausible alternative,
+distinguishing evidence and the next test apply unchanged, and they also carry the
+KR judgment ledger (`kr_stance.json`). The learning section stays.
 
 ## Activation — first publication on 2026-09-11 KST
 

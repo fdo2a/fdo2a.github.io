@@ -149,11 +149,11 @@ semantics when discussing evidence; do not import numbers from arbitrary ledger
 text into unrelated market prose.
 
 Run `check_period.py` with its normal arguments **plus**
-`--research-root <R> --research-as-of <AS_OF> --market <us-or-kr>` before and after
-humanization. It rebuilds the summary from the verified ledger and accepts its
-numbers only inside the exact generated section; the rest of the report retains
-normal price/number provenance. The generated section is excluded from prose
-humanization by the humanizer's marker rule. Also run:
+`--research-root <R> --research-as-of <AS_OF> --market <us-or-kr>` in the publish
+gate (there is no humanization pass — removed from routines 2026-10-01). It rebuilds
+the summary from the verified ledger and accepts its numbers only inside the exact
+generated section; the rest of the report retains normal price/number provenance.
+Also run:
 
 ```sh
 python3 scripts/check_research.py check --span weekly --html <draft.html> --root <R> --market <us-or-kr> --start <START> --end <END> --as-of <AS_OF>

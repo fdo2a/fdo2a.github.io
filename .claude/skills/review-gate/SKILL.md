@@ -103,7 +103,7 @@ blob을 이 저장소에서 못 찾았다(force-push 뒤 gc, 얕은 클론). ①
 
 ### 먼저 초안이 있는지 본다
 
-로컬 러너(`review_gate.py run`, launchd)가 us·kr 발행본의 초안을 미리 만들어 둔다.
+로컬 러너(`review_gate.py run`, launchd)가 us·kr 일간과 주간(weekly·kr/weekly)·일본(japan/posts·japan/daily) 발행본의 초안을 미리 만들어 둔다(`scripts/review/kinds.py`). Claude 자동 정정까지 하는 것은 us·kr 일간뿐이다.
 
 ```
 ls reviews/pending/          # <날짜>-<섹션>-<sha7>.md
@@ -111,8 +111,8 @@ ls reviews/pending/          # <날짜>-<섹션>-<sha7>.md
 
 **파일명의 sha7이 현재 큐의 SHA와 같을 때만 그 초안을 쓴다** (`review_gate.py pending`
 이 `경로 @ sha7 — 사유`로 판을 함께 낸다). 다르면 그 사이 글이
-바뀐 것이므로 **버리고** 아래대로 직접 돌린다. us·kr 밖(thesis·weekly·china)은
-언제나 직접 돌린다 — 러너가 읽지 않는다.
+바뀐 것이므로 **버리고** 아래대로 직접 돌린다. 러너가 다루지 않는 섹션(thesis 등)은
+언제나 직접 돌린다.
 
 **초안은 검토 완료가 아니다.** codex가 읽었다는 것뿐이고, 3단계(지적 검증)를 건너뛰거나
 초안이 있다는 이유로 `mark`하면 원장의 「읽었다」가 거짓이 된다. 원장은 **검증 담당 Claude가 근거와 함께 확인한**
@@ -124,7 +124,7 @@ ls reviews/pending/          # <날짜>-<섹션>-<sha7>.md
 
 ### 초안이 없으면 직접 돌린다
 
-한 번에 한 편. `/codex:rescue`로 아래 뼈대를 채워 보낸다. **읽기 전용임을 프롬프트에
+한 번에 한 편. 아래 뼈대를 채워 `/usr/bin/timeout 1500 ~/.codex-pinned/bin/codex exec -s read-only -C <repo> -o <file> "<prompt>" < /dev/null` 로 보낸다(`/codex:rescue` 는 긴 답을 자른다). **읽기 전용임을 프롬프트에
 명시**한다.
 
 > 읽기 전용으로 검토만 해 줘. 파일을 고치지 말고 지적만 목록으로 돌려줘.
@@ -267,7 +267,7 @@ git commit && git push
 
 검수는 승인이 날 때까지 반복하되, **같은 지적이 3회째 돌아오면 고치기를 멈추고** 지적과
 내 반박을 나란히 적어 사용자에게 올린다. 세 번 같은 말이 돌아온다는 건 대개 고칠 대상이
-본문이 아니라 **게이트나 계약**이라는 뜻이다.
+본문이 아니라 **게이트나 계약**이라는 뜻이다. 로컬 세션에서는 그 전에 재검토 3회째부터 Fable 서브에이전트가 남은 고리를 맡는다(`../COLLABORATION.md` 「codex 검토가 3회째로 가면 Fable 이 맡는다」) — 거기서도 같은 지적이 두 번 되풀이되면 여기서 멈춘다(이미 Fable 세션이면 넘기지 않는다).
 
 무인 경로에는 이게 러너에 박혀 있다 — `review/runner.py` 의 `ROUND_CAP`. **같은
 발행본**의 자동 정정이 3회 실패하면 더 부르지 않고 훅에 `[사람검토]` 로 띄운다.
@@ -283,7 +283,7 @@ git commit && git push
 
 ## 위임 — 막힌 문제를 codex에 넘길 때
 
-같은 문제에 2~3회 시도가 실패하면 넘긴다. 이때만 codex가 쓰기를 한다.
+같은 문제가 두 번 실패하면 먼저 `../COLLABORATION.md` 「모델 고르기와 막힘 승격」대로 Fable 서브에이전트에 한 번 넘기고, 그래도 막히면 codex 에 넘긴다. 이때만 codex가 쓰기를 한다.
 
 ```
 git worktree add .claude/worktrees/fix-<topic> -b fix/<topic>
@@ -310,3 +310,10 @@ git branch -d fix/<topic>
 이 절차의 결과(원장·초안·만료)는 매일 아침 텔레그램으로 사용자에게 간다 — `scripts/verify_digest.py`(launchd `com.fdo2a.verify-digest`). 원장 형식·분류 규칙·`check_numbers.py --json` 출력을 바꾸면 알림이 거짓을 말할 수 있다. When changing those: read `docs/superpowers/specs/2026-11-08-daily-verify-digest.md` before touching `scripts/review/digest.py`.
 
 발행 건별 알림(`scripts/verify_publish.py`, launchd `com.fdo2a.verify-publish` 5분)은 US·KR 일간의 발행 전 기록(`verification/<m>/<D>.json`)을 읽는다 — 기록 형식이나 `verification/record.py` 의 다이제스트를 바꾸면 맥의 짝 확인이 거짓 불일치를 낸다. When changing those: read `docs/superpowers/specs/2026-11-08-telegram-prepub-records.md` before touching `scripts/review/publish_watch.py` or `scripts/verification/repo_check.py`.
+
+## 알아 둘 함정 (2026-12-06 로컬 기록에서 옮김)
+
+- **발행본을 여러 편 고칠 때(소급)**: 고치기 전에 `review_gate.py pending --hook` 으로 미검토 수를 재고, 고친 뒤 다시 잰다. 숫자가 제자리로 돌아오지 않으면 범위를 줄이거나 변환을 `review/known_blocks.py`·`prose.transformed()` 에 등록한다 — 아니면 아카이브 전체가 미검토 큐로 쏟아진다.
+- **기간 리포트 검토에 recap 만 주면 오탐이 난다.** `recap_source` 는 발행본을 섹션 제목·짧게 자른 리드·수치 목록으로 줄인 것이라 원문 문장 대부분이 없다. 근거 목록에 일간 원문(`posts/*.html`·`kr/posts/*.html`)을 함께 넣고, 검증할 때도 원문을 연다. 반대로 주간본이 일간 원문에 없는 조건을 새로 만든 것은 진짜 지적이다.
+- **「러너 마지막 성공 N시간 전」이 러너 정지가 아닐 수 있다.** 먼저 `~/Library/Logs/fdo2a-review-runner.log` 의 「정정·푸시 완료」 줄과 `reviews/runner.json` 의 `errors` 를 본다. 러너 자동 대상은 `scripts/review/kinds.py` 의 섹션뿐이다 — news·kr/news·thesis 는 자동 검토가 없어 손으로 안 읽으면 만료로 쌓인다.
+- **근거는 발행 커밋에서 꺼내는 것이 정본이다.** 발행 커밋이 없어 `data/history/*.jsonl` 로 역산할 때 믿을 수 있는 것은 `indices` 와 날짜별 스냅샷(`portfolio`·`stance`·`macro`)뿐이다. `commodities`·`fx`(2026-10-12 이전 발행분), `yields` 의 2Y(`basis.yields` 가 `cut_1600_et` 가 아닌 행 — 네이버 종가인지 FRED 로 메운 값인지 행에 남지 않는다), 요인분해·장중·VIX 는 역산하면 오탐이 난다. 매크로 축 요약 바와 아래 표의 추세 열이 다른 것은 발행본 오류가 아니다.

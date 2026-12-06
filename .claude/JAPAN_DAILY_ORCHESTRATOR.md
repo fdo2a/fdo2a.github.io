@@ -12,7 +12,7 @@ KEY=$(bash scripts/ci/run_lock.sh key jp_daily)                 # jpd-<S>
 
 `DONE`·`BUSY`·`SKIP`·`HOLD` 면 그 한 줄만 보고하고 끝낸다(`SKIP` = 오늘 발행할 세션이 아니다 — 휴장일·주말, 보충 발행 없음. `HOLD` = 발행 전 검토(STEP 3.5)가 이 세션을 세워 두었다 — 사람이 `unhold` 하거나 고친 코드 push 가 풀기 전에는 쓰지 않는다, 2026-12-03).
 
-**KR 브리프가 올라온 뒤에 시작한다**(사용자 지시 2026-10-27 — 본 회차는 18:20 KST 에 깨어 기다린다). `DUE` 면 잠금 전에 `bash scripts/ci/wait_for_kr.sh` (Bash timeout 600000) — exit 0(`DONE` — KR 발행 완료, 한국 휴장일도 즉시 `DONE`. 또는 `HOLD` — KR 발행 전 검토가 KR 글을 세웠다, 풀릴 때까지 오지 않으니 기다리지 않는다)이면 진행, exit 2 면 같은 명령을 다시. **최대 8번(약 72분)** 까지 기다리고, 그래도 KR 이 없으면 기다리지 않고 진행한다(일본 일간을 KR 실패에 묶지 않는다). 재시도 회차(21:00)는 기다리지 않는다. 기다린 뒤에는 `routine_due.py jp_daily` 를 한 번 더 — 그사이 다른 런이 발행했으면 `DONE` 으로 끝난다.
+**KR 브리프가 올라온 뒤에 시작한다**(사용자 지시 2026-10-27 — 본 회차는 18:20 KST 에 깨어 기다린다). `DUE` 면 잠금 전에 `bash scripts/ci/wait_for_kr.sh` (Bash timeout 600000) — exit 0(`DONE` — KR 발행 완료, 한국 휴장일도 즉시 `DONE`. 또는 `HOLD` — KR 발행 전 검토가 KR 글을 세웠다, 풀릴 때까지 오지 않으니 기다리지 않는다)이면 진행, exit 2 면 같은 명령을 다시. **최대 8번(약 72분)** 까지 기다리고, 그래도 KR 이 없으면 기다리지 않고 진행한다(일본 일간을 KR 실패에 묶지 않는다). 세션 날 20:20 KST 이후에 시작한 회차(재시도 — Actions 재시도 관문은 그 시각부터 쏜다, `scripts/ci/retry_gate.py not_before`. 루틴 자체 05:30 KST 안전망도 여기에 든다)는 기다리지 않는다. 기다린 뒤에는 `routine_due.py jp_daily` 를 한 번 더 — 그사이 다른 런이 발행했으면 `DONE` 으로 끝난다.
 
 **세션 `S` 는 여기서 한 번 정하고 끝까지 그대로 쓴다** — 자정을 넘긴 재시도가 날짜 산술로 다시 만들면 다른 세션이 된다. `bash scripts/ci/run_lock.sh acquire "$KEY" 120` — exit 3 이면 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **exit 6 이면 발행 전 검토가 이 세션을 세워 두었다**(STEP 3.5 — 2026-12-03) — 아무것도 읽거나 쓰지 말고 「held」와 출력 줄만 보고하고 끝낸다(일본은 판정 표시를 달지 않으니 넘겨받는 길은 없다).
 

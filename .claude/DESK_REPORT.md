@@ -11,7 +11,7 @@ Keep the existing sections and coverage; change the orientation, not the structu
 This mandate applies to future reports only. Keep published reports unchanged.
 US and KR prose uses the `-다` register throughout (2026-09-24), including
 news summaries; the shell declares `<body data-register="da">` and `check_style.py`
-blocks mixed endings, rhetorical Q&A, workflow vocabulary and 「국채 급등」. Memory thesis pages follow the memory branch below and retain their deterministic generation/state contract.
+blocks mixed endings, workflow vocabulary and 「국채 급등·급락·폭등·폭락」 (rhetorical Q&A is a re-read hint, not a block — `site/AGENTS.md` rule 5). Memory thesis pages follow the memory branch below and retain their deterministic generation/state contract.
 
 ## Roles and scope
 

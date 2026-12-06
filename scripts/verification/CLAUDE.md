@@ -25,4 +25,6 @@
 - Post-publish rechecks (corrector, style pass, digest): `--recheck`, `--legacy-releases` and "original also exited 2" apply only to posts before `inputs.strict_from()` (= `EFFECTIVE`). **One rule decides it: `inputs.legacy_post(path)`** — the basename must be exactly `YYYY-MM-DD.html`; any other name gets no legacy verdict. Checkers call `inputs.legacy_recheck`; `review/corrector.py` and `review/style_pass.py` call the same function (fallback copies for an isolated checkout, tied by a test).
 - Not solved here: a routine can still edit the policy, data or gates (permission separation is a later stage). Warnings still do not block (no `auto_ok` yet). Do not write that publishing is proven safe.
 
+- **When a check blocks, do not loosen the block before the cause is known** (user, 2026-11-08). Call the stored record a "verification run history", never a "full reproduction" — workspace-only inputs keep only their hash.
+
 When changing this: read `docs/superpowers/specs/2026-11-17-input-health.md` before touching `inputs.py`, `record2.py`, `config/prepub_inputs.json` or a checker's exit codes, and run `scripts/verification/tests/test_input_mutations.py`.

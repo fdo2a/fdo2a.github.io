@@ -93,3 +93,8 @@
 **수선.** 분석 문제가 있고 임계(주목 ≥5 또는 쌍 ≥2)를 넘으면 실패 경로만 한 번 고쳐 쓰게 하고(`REPAIR_PROMPT`, 기사 본문 없이 살아남은 주장·관측치만), 고칠 경로 밖 노드가 바뀌었거나 var_id 순서·개수가 바뀌면 거부, 병합한 분석 **전체**를 한 번 다시 검증한다(쌍·주장 판정은 1차 고정). 실패 경로가 노드의 절반을 넘으면 하지 않는다(`REPAIR_MAX_RATIO`). 임계 미달이면 수선하지 않고 `analysis_unverified`(재시도)로 남긴다 — 영구 동결하지 않는다. `CONTESTED_REPAIR=0` 이면 끈다. 진단 `diagnostics.repair`.
 
 **남은 위험.** 전망 대 견해 쌍은 신빙성 「낮음·낮음」으로 나갈 수 있다 — strict_pairs 비율을 2주 본다. review-gate 는 쟁점 섹션을 떼고 보므로(`review_gate._drop_contested`) 사후 안전장치가 아니다 — 첫 ok 결과들은 JSON 과 섹션을 직접 읽어 확인한다.
+
+## Kept from local notes (2026-12-06)
+
+- **Naver search API moved to NAVER API HUB** (notice https://developers.naver.com/notice/article/32530 — new developer-centre sign-ups closed 2026-07-31, old keys end 2027-06-30; docs https://api.ncloud-docs.com/docs/naver-api-hub-search-news). Call `GET https://naverapihub.apigw.ntruss.com/search/v1/news` with headers `X-NCP-APIGW-API-KEY-ID` / `X-NCP-APIGW-API-KEY`; the old `openapi.naver.com` + `X-Naver-Client-*` answers 401 errorCode 024 「NID AUTH Result Invalid」. Key lengths 10 and 40 are normal. Check the migration notice before trusting a surviving developer-centre page.
+- **Zero publishes until 2026-11-04** had two causes: extraction called differing opinions "conflicts" while verification required claims that cannot both be true, and `prune()` discarded the whole analysis when any one node failed. Fixed 2026-11-04 (`question_ko`, `divergent`·`same_statistic`, one repair pass for failed nodes then re-verify the merged analysis).

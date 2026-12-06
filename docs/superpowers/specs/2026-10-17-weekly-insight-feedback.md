@@ -39,3 +39,8 @@ meta.json `next_events` 를 조립이 진단 파일 `next_events` 에 싣고, �
 ## 옛 발행본 재검사
 
 W39 통과. W40 은 새 「질문 절 네 날」, W41 은 그것과 피드백이 짚은 일정표 누락 셋(CPI·TSMC·은행 실적)에 걸린다 — 의도한 새 규칙이고, 발행 뒤 재검사는 원본과 같은 위반을 허용하므로 막히지 않는다. 표 머리·커브 라벨이 바뀌어 옛 표가 「생성 표」로 걷히지 않아도 이름-수치 오탐은 나지 않았다(W39~41 실측).
+
+## Lessons kept from local notes (2026-12-06)
+
+- A block on word-guessing (who owns 「○○ 실적」) kept producing false positives and bypasses through five codex rounds. Block only closed vocabularies (indicator names); anything that needs meaning goes to a warning.
+- Recommended example phrases get copied everywhere — the W42 repetition of 「맞는다·선다·갈린다·무게를 옮긴다」 came from our own model sentences. Before adding an example, ask whether it is fine repeated in every post.
