@@ -231,6 +231,9 @@ def draft(source, session, input_commit, out, model, timeout):
     brief = f"""일본 시장 일간 마감브리프 세션 {session} 비공개 시험이다.
 {WRITER_SPEC}와 그 지침이 요구하는 문체 자료, diag.txt를 읽는다.
 고정 근거는 inputs/ 아래에 있고 previous.html은 흐름 참고용이다. 필요한 JSON 항목만 추려 읽는다.
+기사 국문 요약을 쓰거나 뉴스로 고르기 전에 일본어 원제목과 같은 날 같은 사건의 제목을 대조한다.
+「목표를 밑도는 추세」는 진행 중인 전망이다. 이미 미달했다고 쓰지 않는다. 수집 요약이 시점이나
+종목 표기를 틀렸으면 그 자리표시는 빼고 정확한 근거를 쓴다. 근거가 없는 업종·금리의 인과는 만들지 않는다.
 현재 디렉터리에 {body}와 {meta} 두 파일을 쓰고 작성자 마감 점검 뒤 종료한다. 조립과 정량 검사는 별도 프로세스가 맡는다.
 """
     prompt = brief = f"{brief}\n{handoff}"
