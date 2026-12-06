@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Run Claude Code for a scoped read-only review. Read the brief from stdin."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+READ_TOOLS = 'Read,Glob,Grep'
+SETTINGS = {
+    'permissions': {'blockReadsOutsideWorkingDirectories': True},
+    'autoMemoryEnabled': False,
+}
+TIMEOUT = 1500
+
+
+class ReviewError(RuntimeError):
+    pass
+
+
+def review(root, prompt, *, model='sonnet', cli=None, timeout=TIMEOUT, run=subprocess.run):
+    """Return a nonempty Claude answer or raise. Log in with Claude Code first."""
+    env = {
+        key: value for key, value in os.environ.items()
+        if not key.startswith(('ANTHROPIC_', 'CLAUDE_CODE_USE_'))
+        and key not in {'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDECODE', 'GH_TOKEN', 'GITHUB_TOKEN'}
+    }
+    cli = cli or env.get('CLAUDE_BIN') or str(Path.home() / '.local/bin/claude')
+    command = [
+        cli, '-p', '--model', model, '--permission-mode', 'dontAsk',
+        '--tools', READ_TOOLS, '--allowedTools', READ_TOOLS,
+        '--setting-sources', '', '--settings', json.dumps(SETTINGS),
+        '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json',
+    ]
+    try:
+        completed = run(command, cwd=root, input=prompt, env=env, text=True,
+                        capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise ReviewError(f'Claude 검토가 {timeout}초 안에 끝나지 않았다') from exc
+    except OSError as exc:
+        raise ReviewError('Claude 검토 명령을 실행하지 못했다') from exc
+    if completed.returncode:
+        raise ReviewError(f'Claude 검토 명령 실패 (exit {completed.returncode})')
+    try:
+        response = json.loads(completed.stdout)
+    except ValueError as exc:
+        raise ReviewError('Claude 검토 응답이 JSON이 아니다') from exc
+    if isinstance(response, dict) and response.get('subtype') == 'success' and response.get('is_error') is False:
+        output = response.get('result')
+        if isinstance(output, str) and output.strip():
+            return output.strip()
+    raise ReviewError('Claude 검토 답변이 없거나 실행이 실패했다')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path.cwd())
+    parser.add_argument('--model', default='sonnet')
+    parser.add_argument('--timeout', type=int, default=TIMEOUT)
+    parser.add_argument('--out', type=Path)
+    args = parser.parse_args(argv)
+    brief = sys.stdin.read()
+    if not brief.strip():
+        parser.error('검토 요청을 표준 입력으로 넘겨야 한다')
+    try:
+        result = review(args.root.resolve(), brief, model=args.model, timeout=args.timeout)
+    except ReviewError as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    if args.out:
+        args.out.write_text(result + '\n', encoding='utf-8')
+    else:
+        print(result)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

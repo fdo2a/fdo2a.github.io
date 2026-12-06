@@ -71,10 +71,10 @@ def check_run_id(run_dir, session):
     return run_id
 
 
-def _commit(root):
-    r = subprocess.run(['git', '-C', root, 'rev-parse', '--verify', 'HEAD^{commit}'], capture_output=True, text=True)
+def _commit(root, revision='HEAD'):
+    r = subprocess.run(['git', '-C', root, 'rev-parse', '--verify', '--end-of-options', f'{revision}^{{commit}}'], capture_output=True, text=True)
     if r.returncode or not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', r.stdout.strip()):
-        raise GateError('HEAD 를 읽지 못했다')
+        raise GateError(f'입력 커밋을 읽지 못했다: {revision}')
     return r.stdout.strip()
 
 
@@ -200,12 +200,14 @@ def research_problems(run_dir, rec):
     return bad, (sha256(led) if led is not None else None), new
 
 
-def pin(root, run_dir, session):
-    """HEAD 의 입력을 D/root 에 한 번 꺼낸다 -> inputs 기록."""
+def pin(root, run_dir, session, *, input_commit=None):
+    """HEAD 또는 지정한 과거 커밋의 입력을 D/root 에 한 번 꺼낸다."""
     run_id = check_run_id(run_dir, session)
     if os.path.exists(run_dir):
         raise GateError(f'{run_dir} 이 이미 있다 — 실행마다 새 run_id 로 고정한다')
-    commit = _commit(root)
+    if input_commit is not None and not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', input_commit):
+        raise GateError('입력 커밋은 전체 SHA를 지정한다')
+    commit = _commit(root) if input_commit is None else _commit(root, input_commit)
     blobs = {rel: _blob(root, commit, rel) for rel in inputs(session)}
     blobs.update(boj_blobs(root, commit, session))
     os.makedirs(os.path.join(run_dir, 'root'))
