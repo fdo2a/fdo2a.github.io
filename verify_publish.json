@@ -828,7 +828,7 @@
  "format": "verify-publish/1",
  "holds": {
   "hold:kr-weekly:2026-12-04": {
-   "live": true,
+   "live": false,
    "n": 1,
    "sig": "recovery_needed|person"
   },
@@ -863,8 +863,8 @@
    "sig": "suspicious_output|retry"
   }
  },
- "last_ok": "2026-12-06T09:29:17.635843+09:00",
- "last_seen": "c1481aa82a3d465473719cd01cd09ed7d32fd0da",
+ "last_ok": "2026-12-06T14:12:20.323267+09:00",
+ "last_seen": "41013ee21203bc0f1b06c2127d4b83c710daa0cb",
  "posts": {
   "kr/posts/2026-11-09.html": {
    "first_seen": "d4d49cbce7898ba40ab343215acccd3d4c061e7d",
