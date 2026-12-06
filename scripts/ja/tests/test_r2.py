@@ -1,5 +1,6 @@
 """codex 구현 재검토 2회차 지적의 재현 시험."""
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -117,32 +118,36 @@ def test_adjudication_needs_every_flagged_occurrence_to_agree(tmp_path):
 
 # ── #4 자식 프로세스 하나마다 세고, 다음 호출 전에 상한을 본다 ─────────────
 
-def test_claude_call_reports_usage_through_the_hook(monkeypatch):
+def test_codex_translation_reports_usage_through_the_hook(monkeypatch):
     seen = []
     monkeypatch.setattr(T, "ON_CALL", lambda *a: seen.append(a))
     monkeypatch.setattr(T, "check_env", lambda env: None)
 
     def fake_run(args, **kw):
-        return subprocess.CompletedProcess(args, 0, stdout='{"subtype": "success", "structured_output": {"items": []},'
-                                           ' "usage": {"input_tokens": 7, "output_tokens": 3}}', stderr="")
-    T.call("p", {}, {}, "sonnet", run=fake_run)
+        assert args[1] == "exec" and "--json" in args
+        Path(args[args.index("-o") + 1]).write_text('{"items": []}', encoding="utf-8")
+        return subprocess.CompletedProcess(args, 0, stdout='{"type":"turn.completed",'
+                                           '"usage":{"input_tokens":7,"cached_input_tokens":4,"output_tokens":3}}',
+                                           stderr="")
+    T.call("p", {}, {}, "medium", run=fake_run)
     assert seen == [("before", "translate", None), ("after", "translate", {"input_tokens": 7, "output_tokens": 3})]
 
 
-def test_before_hook_can_stop_a_claude_call(monkeypatch):
+def test_before_hook_can_stop_a_codex_translation(monkeypatch):
     def stop(phase, kind, usage):
         raise T.CapReached("budget", "주간 토큰 예산")
     monkeypatch.setattr(T, "ON_CALL", stop)
     monkeypatch.setattr(T, "check_env", lambda env: None)
     with pytest.raises(T.CapReached):
-        T.call("p", {}, {}, "sonnet", run=lambda *a, **k: pytest.fail("불렀다"))
+        T.call("p", {}, {}, "medium", run=lambda *a, **k: pytest.fail("불렀다"))
 
 
-def test_codex_call_is_counted_even_when_it_fails(monkeypatch):
+def test_claude_review_is_counted_even_when_it_fails(monkeypatch):
     seen = []
     monkeypatch.setattr(T, "ON_CALL", lambda *a: seen.append(a[:2]))
 
     def fake_run(args, **kw):
+        assert args[1] == "-p" and "--json-schema" in args
         return subprocess.CompletedProcess(args, 1, stdout="", stderr="boom")
     with pytest.raises(RV.ReviewFailed):
         RV._call("p", run=fake_run, timeout=5)
@@ -150,7 +155,7 @@ def test_codex_call_is_counted_even_when_it_fails(monkeypatch):
 
 
 class ChunkyReview(FR):
-    """한 번 불리면 codex 를 n 번 띄우는 검토(실제 `review.review` 가 범위를 조각낼 때처럼)."""
+    """한 번 불리면 Claude를 n번 띄우는 검토(실제 `review.review` 가 범위를 조각낼 때처럼)."""
 
     def __init__(self, n):
         super().__init__()
@@ -300,9 +305,9 @@ def test_timeout_and_garbage_report_unknown_usage(monkeypatch):
     def slow(args, **kw):
         raise subprocess.TimeoutExpired(args, 1)
     with pytest.raises(T.ModelError):
-        T.call("p", {}, {}, "sonnet", run=slow)
+        T.call("p", {}, {}, "medium", run=slow)
     with pytest.raises(T.ModelError):
-        T.call("p", {}, {}, "sonnet", run=lambda a, **k: subprocess.CompletedProcess(a, 1, stdout="garbage", stderr=""))
+        T.call("p", {}, {}, "medium", run=lambda a, **k: subprocess.CompletedProcess(a, 1, stdout="garbage", stderr=""))
     assert [s for s in seen if s[0] == "after"] == [("after", "translate", None)] * 2
 
 
@@ -311,8 +316,8 @@ def test_limit_and_auth_answers_are_not_charged(monkeypatch):
     monkeypatch.setattr(T, "ON_CALL", lambda *a: seen.append(a))
     monkeypatch.setattr(T, "check_env", lambda env: None)
     with pytest.raises(T.AuthExpired):
-        T.call("p", {}, {}, "sonnet", run=lambda a, **k: subprocess.CompletedProcess(
-            a, 1, stdout="", stderr="Failed to authenticate. Run claude auth login"))
+        T.call("p", {}, {}, "medium", run=lambda a, **k: subprocess.CompletedProcess(
+            a, 1, stdout="", stderr="Failed to authenticate. Run codex login"))
     assert [s for s in seen if s[0] == "after"] == []
 
 
@@ -331,18 +336,22 @@ def test_unknown_usage_is_charged_generously(env):
 
 # ── #6 검토가 조각 중간에 멈춰도 끝낸 조각은 남는다 ────────────────────────
 
-def test_review_partial_rides_on_the_exception(monkeypatch):
+@pytest.mark.parametrize("failure", [
+    T.CapReached("review_cap", "하루 검토 상한"),
+    T.AuthExpired("Please run /login", provider="claude"),
+])
+def test_review_partial_rides_on_the_exception(monkeypatch, failure):
     n = {"calls": 0}
 
     def fake_call(prompt, **kw):
         n["calls"] += 1
         if n["calls"] == 2:
-            raise T.CapReached("review_cap", "하루 검토 상한")
-        return '{"findings": [], "reviewed_ids": [1]}'
+            raise failure
+        return {"findings": [], "reviewed_ids": [1]}
     monkeypatch.setattr(RV, "_call", fake_call)
     monkeypatch.setattr(RV, "chunks", lambda rows, limit=None: [[r] for r in rows])
     rows = [{"id": 1, "ko": "하나다.", "ja": "一つだ。"}, {"id": 2, "ko": "둘이다.", "ja": "二つだ。"}]
-    with pytest.raises(T.CapReached) as e:
+    with pytest.raises(type(failure)) as e:
         RV.review(rows, [1, 2])
     assert e.value.partial.reviewed == {1} and e.value.partial.calls == 1
 
@@ -461,7 +470,7 @@ def test_reviewed_ids_outside_the_asked_chunk_are_not_trusted(monkeypatch):
         n["calls"] += 1
         if n["calls"] == 2:
             raise T.CapReached("review_cap", "하루 검토 상한")
-        return '{"findings": [], "reviewed_ids": [1, 2]}'
+        return {"findings": [], "reviewed_ids": [1, 2]}
     monkeypatch.setattr(RV, "_call", fake_call)
     monkeypatch.setattr(RV, "chunks", lambda rows, limit=None: [[r] for r in rows])
     rows = [{"id": 1, "ko": "같은 문장이다.", "ja": "同じ文だ。"}, {"id": 2, "ko": "같은 문장이다.", "ja": "同じ文だ。"}]

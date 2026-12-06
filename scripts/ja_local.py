@@ -5,7 +5,7 @@
     python3 scripts/ja_local.py run [--dry-run]    # tick 한 번(사람이 직접)
     python3 scripts/ja_local.py status [--root <레포>]   # 원장 요약: 발행·보류·대기·갱신 대기 문구, 보류 이유, 브레이크
     python3 scripts/ja_local.py retry <path>       # 같은 입력으로 다시 하지 않는 글을 다음 tick 에 다시
-    python3 scripts/ja_local.py retry --auth       # `claude auth login` 뒤 — 로그인 만료 브레이크를 바로 푼다
+    python3 scripts/ja_local.py retry --auth       # 만료된 서비스에 다시 로그인한 뒤 — 로그인 만료 브레이크를 바로 푼다
     python3 scripts/ja_local.py build <path> --out <DIR> [--no-review] [--root <레포>]
 
 `run`: 런처는 이 파일을 **git 이 아닌 사본**(그 tick 의 origin/main 을 푼 임시 폴더)에서, 작업 폴더를 사람 폴더
@@ -181,7 +181,7 @@ def cmd_status(argv) -> int:
 def cmd_retry(argv) -> int:
     ap = argparse.ArgumentParser(prog="ja_local.py retry")
     ap.add_argument("path", nargs="?")
-    ap.add_argument("--auth", action="store_true", help="로그인 만료 브레이크를 푼다(`claude auth login` 뒤)")
+    ap.add_argument("--auth", action="store_true", help="로그인 만료 브레이크를 푼다(만료된 서비스에 다시 로그인한 뒤)")
     a = ap.parse_args(argv)
     if a.auth:
         done = runner.clear_auth(cache_dir())

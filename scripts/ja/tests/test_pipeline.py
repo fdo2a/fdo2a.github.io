@@ -63,9 +63,9 @@ class FT:
         self.calls, self.bad, self.names = [], bad or (lambda ko, n: None), list(names)
         self.limit_at, self.error_at = limit_at, error_at
 
-    def __call__(self, units, *, context, names, model, hints=None):
+    def __call__(self, units, *, context, names, effort, hints=None):
         n = len(self.calls)
-        self.calls.append({"kos": [u.ko for u in units], "model": model, "hints": hints or {},
+        self.calls.append({"kos": [u.ko for u in units], "effort": effort, "hints": hints or {},
                            "context": context, "names": names})
         if self.limit_at == n:
             raise LimitReached("You've hit your weekly limit")
@@ -266,7 +266,7 @@ def test_fix_loop_one_round(tmp_path):
     r = build(root, ft=ft, fr=fr)
     assert r.status == "ready" and r.rounds == 1
     fix = ft.calls[1]
-    assert fix["kos"] == ["달러/엔은 159.81엔이었다."] and fix["model"] == "sonnet"
+    assert fix["kos"] == ["달러/엔은 159.81엔이었다."] and fix["effort"] == "medium"
     h = list(fix["hints"].values())[0]
     assert h["suggestion"] == "ドル円は159.81円だった。" and "誤訳" in h["problem"]
     rows = fr.calls[1]["rows"]
@@ -275,22 +275,22 @@ def test_fix_loop_one_round(tmp_path):
     assert all(v["status"] == "reviewed" for v in r.sidecar["units"].values())
 
 
-def test_fix_loop_escalates_to_opus_then_held(tmp_path):
+def test_fix_loop_escalates_reasoning_then_held(tmp_path):
     root = make_root(tmp_path)
     ft, fr = FT(), FR(find=_find_on("159.81", "誤訳", {0, 1, 2}))
     r = build(root, ft=ft, fr=fr)
     assert r.status == "held" and "검토 지적" in r.reason and r.rounds == 2
-    assert [c["model"] for c in ft.calls[1:]] == ["sonnet", "opus"]
+    assert [c["effort"] for c in ft.calls[1:]] == ["medium", "high"]
     assert len(fr.calls) == 3
     assert "달러/엔은 159.81엔이었다." not in {v["ko"] for v in r.sidecar["units"].values()}
     assert r.detail["blocking"][0]["kind"] == "誤訳"
 
 
-def test_unnatural_twice_stays_on_sonnet(tmp_path):
+def test_unnatural_twice_stays_at_medium_effort(tmp_path):
     root = make_root(tmp_path)
     ft = FT()
     r = build(root, ft=ft, fr=FR(find=_find_on("159.81", "不自然", {0, 1})))
-    assert r.status == "ready" and [c["model"] for c in ft.calls[1:]] == ["sonnet", "sonnet"]
+    assert r.status == "ready" and [c["effort"] for c in ft.calls[1:]] == ["medium", "medium"]
 
 
 def test_preference_is_recorded_not_blocking(tmp_path):
@@ -551,7 +551,7 @@ def test_partial_on_exception_object_is_absorbed(tmp_path):
     # 실제 translate 는 한 묶음 안에서도 앞 호출의 결과를 partial 로 싣는다
     root = make_root(tmp_path)
 
-    def ft(units, *, context, names, model, hints=None):
+    def ft(units, *, context, names, effort, hints=None):
         part = TOut(texts={units[0].uid: fake_ja(units[0].ko)}, tokens={"in": 7, "out": 3}, calls=1)
         raise ModelError("timeout", partial=part)
     r = build(root, ft=ft, fr=no_call)

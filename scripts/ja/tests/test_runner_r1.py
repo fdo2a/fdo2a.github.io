@@ -296,7 +296,7 @@ class AuthOnce(FT):
         if self.n_auth > 0:
             self.n_auth -= 1
             self.calls.append({})
-            raise AuthExpired("Failed to authenticate. Run claude auth login")
+            raise AuthExpired("Failed to authenticate. Run codex login")
         return super().__call__(units, **k)
 
 
@@ -310,7 +310,7 @@ def test_auth_expiry_is_a_global_brake_then_one_trial(env):
     auth = json.loads((env["cache"] / "auth.json").read_text(encoding="utf-8"))
     assert R._parse_ts(auth["until"]) == NOW + timedelta(hours=6)
     last = json.loads((env["cache"] / "last.json").read_text(encoding="utf-8"))
-    assert "일본어판: 로그인 만료 — 터미널에서 `claude auth login`" in " ".join(R.summary({}, NOW, last))
+    assert "일본어판: 로그인 만료 — 터미널에서 `codex login`" in " ".join(R.summary({}, NOW, last))
     rep2, _ = run(env, ft=no_call, fr=no_call, now=NOW + timedelta(hours=3))
     assert any(b.startswith("로그인 만료") for b in rep2.brakes)
     ft3 = FT()
@@ -327,6 +327,25 @@ def test_auth_trial_failing_again_rearms(env):
     auth = json.loads((env["cache"] / "auth.json").read_text(encoding="utf-8"))
     assert R._parse_ts(auth["until"]) == NOW + timedelta(hours=13) and rep.model_pages == 1
     assert any(b.startswith("로그인 만료") for b in rep.brakes)
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_review_auth_stays_latched_until_claude_answers(env, legacy):
+    def claude_expired(*args, **kwargs):
+        raise AuthExpired("Please run /login", provider="claude")
+
+    rep, _ = run(env, fr=claude_expired)
+    auth_path = env["cache"] / "auth.json"
+    auth = json.loads(auth_path.read_text(encoding="utf-8"))
+    assert auth["provider"] == "claude" and rep.auth
+    if legacy:
+        auth.pop("provider")
+        auth_path.write_text(json.dumps(auth), encoding="utf-8")
+
+    retry_at = NOW + timedelta(hours=7)
+    rep, _ = run(env, ft=no_call, fr=FR(), now=retry_at)
+    assert rep.pages.get(PATH) == "published"
+    assert not rep.auth and not auth_path.exists()
 
 
 def test_retry_auth_clears_the_brake(env):

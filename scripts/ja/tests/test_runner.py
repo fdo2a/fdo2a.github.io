@@ -402,7 +402,7 @@ def test_review_failure_retried_three_times_a_day(env):
     for i in range(4):
         rep, _ = run(env, fr=fr, now=NOW + timedelta(minutes=30 * i))
     assert fr.calls == 3
-    assert remote_ledger(env)[PATH]["reason"] == "검토 실패(codex 응답)"
+    assert remote_ledger(env)[PATH]["reason"] == "검토 실패(Claude 응답)"
     run(env, fr=fr, now=NOW + timedelta(days=1))
     assert fr.calls == 4                                    # 다음 날 다시
 

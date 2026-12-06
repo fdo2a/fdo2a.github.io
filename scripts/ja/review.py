@@ -1,48 +1,27 @@
-"""검토 — codex(읽기 전용)가 일본어 번역을 원문과 대조한다.
+"""Claude가 일본어 번역을 원문과 대조하고 재검토와 최종 판정을 맡는다.
 
-호출: `~/.codex-pinned/bin/codex exec --sandbox read-only --skip-git-repo-check --ephemeral
--C <빈 임시 폴더> --output-schema <스키마> -o <마지막 메시지> -`(프롬프트와 자료는 stdin).
-`~/.local/bin/codex` 는 쓰지 않는다 — 모델 고정 래퍼가 `~/.codex-pinned` 다. 스키마·출력 파일은
-`-C` 폴더 밖에 둔다(codex 가 읽는 자리는 비어 있어야 한다).
-
-**검토 실패 ≠ 지적 없음.** 종료 코드 0, 마지막 메시지가 JSON(스키마 모양), `reviewed_ids ⊇ scope`,
-지적의 id 가 실제 단위, 종류가 셋 중 하나 — 하나라도 어긋나면 `ReviewFailed`. 한도는 `LimitReached`
-(`scripts/review/runner.py:is_limit_error`).
-
-차단하는 종류는 `誤訳`·`不自然`, `好み` 는 기록만(파이프라인이 정한다).
-scope 의 한글이 `SCOPE_CHARS` 자를 넘으면 scope 를 나눠 여러 번 부르되 매번 글 전체를 문맥으로 준다.
-
-**재검토에는 이력을 준다.** 단위 행에 `history`(그 단위가 앞서 받은 번역과 지적의 순서 목록)가 있으면
-앞 지적이 풀렸는지부터 판정하게 한다 — 2026-11-14 `news/2026-11-13.html` 에서 검토자가 자기 수정안을
-다음 회차에 다시 誤訳 으로 막았다(「高水準」→「高い伸び」→「高水準」).
-
-**관용 대응(`IDIOMS`)** 은 지시문에 그대로 들어간다. 일본 경제 보도의 관용 표현이 원문과 같은 사실을 말하면
-誤訳 이 아니다. 늘릴 때는 이 표에 한 줄을 더한다.
-
-**판정(`adjudicate`)** — 고치기 고리를 다 돈 뒤에도 막는 지적이 남은 단위만, 앞뒤 단위 하나씩만 문맥으로
-codex 를 한 번 더 부른다. 묻는 것은 하나: 후보 A(번역기의 마지막 번역)·B(검토자의 마지막 수정안) 가운데
-원문과 뜻이 같고 독자가 읽는 데 지장이 없는 것 — `A`/`B`/`both`/`neither`. 응답 검증은 `review` 와 같다.
+구독 CLI를 빈 임시 폴더에서 도구 없이 실행한다. 구조화 응답과 검토 범위를 검증하고,
+형식 오류는 ReviewFailed, 한도와 로그인 만료는 각각 LimitReached·AuthExpired로 돌려준다.
+scope를 나눌 때마다 글 전체를 문맥으로 준다. 재검토에는 앞선 번역과 지적 이력도 준다.
 """
 from __future__ import annotations
 
 import json
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
 
 from . import translate as _T
-from .translate import LimitReached, size
+from .translate import AuthExpired, LimitReached, size
 
 TIMEOUT = 1500
 SCOPE_CHARS = 12000
 KINDS = ("誤訳", "不自然", "好み")
 BLOCKING = ("誤訳", "不自然")
-# codex 자식 환경에서 지우는 과금 경로 — API 키로 돌면 구독 한도가 아니라 돈이 든다.
-BLOCKED_ENV = ("OPENAI_API_KEY", "CODEX_API_KEY", "AZURE_OPENAI_API_KEY")
-BLOCKED_ENV_PREFIXES = ("ANTHROPIC_",)
+MODEL = "sonnet"
+_SETTINGS = {"disableAllHooks": True, "autoMemoryEnabled": False}
 
 # 오역이 아닌 관용 대응 — (한국어 원문 꼴, 일본어 관용 꼴). 지시문에 그대로 들어간다.
 IDIOMS = (
@@ -131,16 +110,8 @@ class Out:
     calls: int = 0
 
 
-def codex_path() -> str:
-    return os.environ.get("JA_CODEX_BIN") or os.path.expanduser("~/.codex-pinned/bin/codex")
-
-
-def child_env(base=None) -> dict:
-    env = dict(os.environ if base is None else base)
-    for k in list(env):
-        if k in BLOCKED_ENV or k.startswith(BLOCKED_ENV_PREFIXES):
-            del env[k]
-    return env
+def cli_path() -> str:
+    return os.environ.get("CLAUDE_BIN") or os.path.expanduser("~/.local/bin/claude")
 
 
 def chunks(scope_units, limit=None) -> list:
@@ -156,25 +127,6 @@ def chunks(scope_units, limit=None) -> list:
     if cur:
         out.append(cur)
     return out
-
-
-_FENCE = re.compile(r"\A\s*```(?:json)?\s*\n(.*)\n```\s*\Z", re.S)
-
-
-def parse(text: str):
-    """마지막 메시지 → dict. 통째로 JSON 이거나, 통째로 ```json 울타리 하나일 때만."""
-    t = (text or "").strip()
-    try:
-        return json.loads(t)
-    except ValueError:
-        pass
-    m = _FENCE.match(t)
-    if m:
-        try:
-            return json.loads(m.group(1))
-        except ValueError:
-            pass
-    raise ReviewFailed(f"마지막 메시지가 JSON 이 아니다: {t[:200]!r}")
 
 
 def validate(obj, scope_ids, all_ids):
@@ -207,42 +159,50 @@ def validate(obj, scope_ids, all_ids):
     return out, reviewed & set(scope_ids)
 
 
-def _call(prompt, *, run, timeout, schema=None):
-    """codex 한 번 → 마지막 메시지 문자열."""
-    from scripts.review.runner import is_limit_error
+_AUTH = re.compile(r"Failed to authenticate|claude auth login|login reached its time limit|"
+                   r"OAuth token (?:has )?expired|Please run /login|Invalid API key|Not logged in", re.I)
+_ERROR_HEAD = re.compile(r"^\s*(?:ERROR:\s*)?")
 
-    work = tempfile.mkdtemp(prefix="ja-review-empty-")
-    meta = tempfile.mkdtemp(prefix="ja-review-io-")
-    try:
-        schema_path = os.path.join(meta, "schema.json")
-        last_path = os.path.join(meta, "last.txt")
-        with open(schema_path, "w", encoding="utf-8") as fh:
-            json.dump(SCHEMA if schema is None else schema, fh, ensure_ascii=False)
-        args = [codex_path(), "exec", "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral",
-                "-C", work, "--output-schema", schema_path, "-o", last_path, "-"]
+
+def _call(prompt, *, run, timeout, schema=None):
+    """Claude 한 번 → 구조화 출력."""
+    from scripts.review.runner import is_claude_limit
+
+    env = {k: v for k, v in os.environ.items() if not _T.blocked_env(k) and k != "CLAUDECODE"}
+    _T.check_env(env)
+    args = [cli_path(), "-p", "--model", MODEL, "--output-format", "json",
+            "--json-schema", json.dumps(SCHEMA if schema is None else schema),
+            "--tools", "", "--setting-sources", "", "--settings", json.dumps(_SETTINGS),
+            "--strict-mcp-config", "--no-session-persistence"]
+    with tempfile.TemporaryDirectory(prefix="ja-review-") as work:
         _T.hook("before", "review")
         try:
             try:
-                p = run(args, input=prompt, capture_output=True, text=True, timeout=timeout, env=child_env())
+                p = run(args, input=prompt, cwd=work, capture_output=True, text=True, timeout=timeout, env=env)
             finally:
-                _T.hook("after", "review")             # 실패한 호출도 codex 한도를 쓴다
-        except FileNotFoundError:
-            raise ReviewFailed(f"codex 가 없다 ({args[0]})")
-        except subprocess.TimeoutExpired:
-            raise ReviewFailed(f"codex 가 {timeout}초 안에 안 끝났다")
-        if p.returncode != 0:
-            if is_limit_error(p.returncode, p.stdout, p.stderr):
-                raise LimitReached((p.stderr or p.stdout or "").strip()[:300])
-            tail = ((p.stderr or "").strip() or (p.stdout or "").strip()).splitlines()[-1:]
-            raise ReviewFailed(f"codex exit {p.returncode}" + (f": {tail[0][:200]}" if tail else ""))
-        try:
-            with open(last_path, encoding="utf-8") as fh:
-                return fh.read()
-        except OSError:
-            raise ReviewFailed("마지막 메시지 파일이 없다")
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
-        shutil.rmtree(meta, ignore_errors=True)
+                _T.hook("after", "review")
+        except subprocess.TimeoutExpired as exc:
+            raise ReviewFailed(f"claude 가 {timeout}초 안에 안 끝났다") from exc
+        except OSError as exc:
+            raise ReviewFailed(f"claude 실행 실패 ({args[0]})") from exc
+    try:
+        out = json.loads(p.stdout or "")
+    except ValueError:
+        out = None
+    if (not p.returncode and isinstance(out, dict) and out.get("subtype") == "success"
+            and out.get("is_error") is False and isinstance(out.get("structured_output"), dict)):
+        return out["structured_output"]
+
+    diagnostic = str(out.get("result") or "") if isinstance(out, dict) else (p.stdout or "")
+    for msg in (p.stderr or "", diagnostic):
+        first = msg.strip().splitlines()[:1]
+        if first and is_claude_limit(f"claude exited {p.returncode or 1}: {_ERROR_HEAD.sub('', first[0])}"):
+            raise LimitReached(msg.strip()[:300])
+    for msg in (p.stderr or "", diagnostic):
+        if _AUTH.search(msg):
+            raise AuthExpired(msg.strip()[:300], provider="claude")
+    why = ((p.stderr or "").strip() or diagnostic.strip()).splitlines()[-1:]
+    raise ReviewFailed(f"claude 구조화 검토 실패 (exit {p.returncode})" + (f": {why[0][:200]}" if why else ""))
 
 
 def review(units, scope, *, run=subprocess.run, timeout=TIMEOUT) -> Out:
@@ -266,16 +226,16 @@ def review(units, scope, *, run=subprocess.run, timeout=TIMEOUT) -> Out:
         for ch in chunks([r for r in rows if r["id"] in set(scope_ids)]):
             ids = [r["id"] for r in ch]
             data = {"scope": ids, "units": rows}
-            text = _call(prompt + json.dumps(data, ensure_ascii=False, indent=0), run=run, timeout=timeout)
+            answer = _call(prompt + json.dumps(data, ensure_ascii=False, indent=0), run=run, timeout=timeout)
             out.calls += 1
-            found, reviewed = validate(parse(text), ids, all_ids)
+            found, reviewed = validate(answer, ids, all_ids)
             out.reviewed |= reviewed & set(scope_ids)
             for f in found:
                 k = (f.uid, f.kind, f.reason)
                 if k not in seen:
                     seen.add(k)
                     out.findings.append(f)
-    except (LimitReached, _T.CapReached) as e:
+    except (LimitReached, AuthExpired, _T.CapReached) as e:
         e.partial = out          # 끝낸 조각의 판정 — 다음에 그 조각부터 다시 하지 않게
         raise
     return out
@@ -361,7 +321,7 @@ def validate_verdicts(obj, items):
 
 
 def adjudicate(items, *, run=subprocess.run, timeout=TIMEOUT) -> AdjOut:
-    """items: [{id, ko, a, b?, history, before?, after?}] — 고리 뒤에도 막힌 단위만. codex 한 번."""
+    """items: [{id, ko, a, b?, history, before?, after?}] — 고리 뒤에도 막힌 단위만. Claude 한 번."""
     rows = []
     for it in items:
         row = {"id": it["id"], "ko": it["ko"], "a": it["a"]}
@@ -373,6 +333,6 @@ def adjudicate(items, *, run=subprocess.run, timeout=TIMEOUT) -> AdjOut:
         rows.append(row)
     if not rows:
         return AdjOut()
-    text = _call(build_adj_prompt() + json.dumps({"units": rows}, ensure_ascii=False, indent=0),
+    answer = _call(build_adj_prompt() + json.dumps({"units": rows}, ensure_ascii=False, indent=0),
                  run=run, timeout=timeout, schema=ADJ_SCHEMA)
-    return AdjOut(verdicts=validate_verdicts(parse(text), rows), calls=1)
+    return AdjOut(verdicts=validate_verdicts(answer, rows), calls=1)

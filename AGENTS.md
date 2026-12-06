@@ -41,6 +41,7 @@ Before you write new guidance, **decide where it goes.** `scripts/common/tests/t
 | Weekly | `.claude/WEEKLY_ORCHESTRATOR.md` | `.claude/agents/period-report-writer.md` |
 | Japan weekly | `.claude/JAPAN_ORCHESTRATOR.md` | `.claude/agents/japan-report-writer.md` |
 | Japan daily | `.claude/JAPAN_DAILY_ORCHESTRATOR.md` | `.claude/agents/japan-daily-writer.md` |
+| Japanese edition translations (US daily, US news, Japan daily) | `scripts/ja/CLAUDE.md` | `scripts/ja/translate.py`, `scripts/ja/review.py` |
 | Post-publish review | skill `review-gate` (`.claude/REVIEW_GATE.md`) | ledger `reviews/index.json` |
 
 

@@ -1,6 +1,7 @@
-"""translate — `claude -p` 호출 격리·묶음·문맥·응답 검증·한도. 가짜 run 으로만."""
+"""translate — Codex 호출 격리·묶음·문맥·응답 검증·한도. 가짜 run 으로만."""
 import json
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -13,10 +14,15 @@ class Proc:
 
 
 def ok(items, names=(), usage=None):
-    return Proc(json.dumps({"type": "result", "subtype": "success", "is_error": False,
-                            "structured_output": {"items": items, "unverified_names": list(names)},
-                            "usage": usage or {"input_tokens": 10, "cache_read_input_tokens": 5,
-                                               "output_tokens": 7}}))
+    p = Proc(json.dumps({"type": "turn.completed",
+                         "usage": usage or {"input_tokens": 15, "cached_input_tokens": 5,
+                                            "output_tokens": 7}}))
+    p.answer = {"items": items, "unverified_names": list(names)}
+    return p
+
+
+def error(message):
+    return Proc(stdout=json.dumps({"type": "turn.failed", "error": {"message": message}}), returncode=1)
 
 
 class Fake:
@@ -27,12 +33,17 @@ class Fake:
         self.script = list(script or [])
 
     def __call__(self, args, input=None, **kw):
-        payload = json.loads(input)
-        self.calls.append({"args": args, "payload": payload, "kw": kw})
+        payload = json.loads(input.rsplit("\n\n", 1)[1])
+        self.calls.append({"args": args, "payload": payload, "kw": kw, "files": list(kw["cwd"].iterdir()),
+                           "schema": json.loads(Path(args[args.index("--output-schema") + 1]).read_text())})
         if self.script:
             r = self.script.pop(0)
-            return r(payload) if callable(r) else r
-        return ok([{"id": u["id"], "ja": "JA:" + u["ko"]} for u in payload["units"]])
+            result = r(payload) if callable(r) else r
+        else:
+            result = ok([{"id": u["id"], "ja": "JA:" + u["ko"]} for u in payload["units"]])
+        if hasattr(result, "answer"):
+            Path(args[args.index("-o") + 1]).write_text(json.dumps(result.answer), encoding="utf-8")
+        return result
 
 
 def U(i, ko):
@@ -43,22 +54,24 @@ def test_call_isolation_and_env_scrub(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-live")
     monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://x")
     monkeypatch.setenv("CLAUDE_CODE_USE_BEDROCK", "1")
-    monkeypatch.setenv("CLAUDE_BIN", "/x/claude")
+    monkeypatch.setenv("JA_CODEX_BIN", "/x/codex")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     run = Fake()
     out = T.translate([U(0, "첫 문장이다.")], context=[], names={}, run=run)
     assert out.texts == {0: "JA:첫 문장이다."}
     a = run.calls[0]["args"]
-    assert a[:3] == ["/x/claude", "-p", T.PROMPT]
-    for flag in ("--output-format", "--json-schema", "--tools", "--setting-sources",
-                 "--strict-mcp-config", "--no-session-persistence"):
+    assert a[:2] == ["/x/codex", "exec"]
+    assert a[a.index("--sandbox") + 1] == "read-only"
+    for flag in ("--json", "--output-schema", "--ignore-user-config", "--ephemeral"):
         assert flag in a
-    assert a[a.index("--model") + 1] == "sonnet"
-    assert a[a.index("--tools") + 1] == "" and a[a.index("--setting-sources") + 1] == ""
-    assert json.loads(a[a.index("--json-schema") + 1]) == T.SCHEMA
-    env = run.calls[0]["kw"]["env"]
+    assert 'model_reasoning_effort="medium"' in a
+    call = run.calls[0]
+    assert call["schema"] == T.SCHEMA and call["files"] == []
+    assert not call["kw"]["cwd"].exists()
+    env = call["kw"]["env"]
     assert not [k for k in env if k.startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_"))]
-    assert env.get("CLAUDE_BIN") == "/x/claude"        # 다른 변수는 그대로
-    assert run.calls[0]["kw"]["timeout"] == T.CALL_TIMEOUT
+    assert "OPENAI_API_KEY" not in env and env["JA_CODEX_BIN"] == "/x/codex"
+    assert call["kw"]["timeout"] == T.CALL_TIMEOUT
 
 
 def test_refuses_when_billing_var_survives(monkeypatch):
@@ -165,14 +178,13 @@ def test_tokens_calls_and_names_merge():
     assert out.unverified_names == ["사쓰키", "준"]
 
 
-LIMIT = "You've hit your weekly limit · resets Nov 21 at 9am (Asia/Seoul)"
+LIMIT = "You've hit your usage limit. Try again in 2 hours."
 
 
 @pytest.mark.parametrize("proc", [
     Proc(stdout="", stderr=LIMIT, returncode=1),
-    Proc(stdout=json.dumps({"type": "result", "subtype": "success", "is_error": True, "result": LIMIT}),
-         returncode=1),
-    Proc(stdout=LIMIT, returncode=1),
+    error(LIMIT),
+    Proc(stdout=json.dumps({"type": "error", "message": LIMIT}), returncode=1),
 ])
 def test_limit(proc):
     with pytest.raises(T.LimitReached):
@@ -191,8 +203,8 @@ def test_other_failures_are_model_errors():
     with pytest.raises(T.ModelError):
         T.translate([U(0, "하나")], context=[], names={}, run=timeout)
     for proc in (Proc(stdout="not json", returncode=1),
-                 Proc(stdout=json.dumps({"subtype": "error_max_turns", "is_error": True, "result": "x"})),
-                 Proc(stdout=json.dumps({"subtype": "success", "is_error": False}))):
+                 error("provider unavailable"),
+                 Proc(stdout='{"type":"turn.completed"}')):
         with pytest.raises(T.ModelError):
             T.translate([U(0, "하나")], context=[], names={}, run=Fake([proc]))
 
@@ -200,48 +212,46 @@ def test_other_failures_are_model_errors():
 def test_accepts_unit_objects():
     from scripts.ja import extract as X
     doc = X.split("<p>첫 문장이다.</p><p>둘째.</p>")
-    out = T.translate(doc.units, context=[], names={}, model="opus", run=(run := Fake()))
+    out = T.translate(doc.units, context=[], names={}, effort="high", run=(run := Fake()))
     assert out.texts == {0: "JA:첫 문장이다.", 1: "JA:둘째."}
     a = run.calls[0]["args"]
-    assert a[a.index("--model") + 1] == "opus"
+    assert 'model_reasoning_effort="high"' in a
 
 
 # ── 1회차 codex 구현 검토 ─────────────────────────────────────────────────
 
-AUTH = "Failed to authenticate. API Error: 401 · Please run claude auth login"
+AUTH = "unexpected status 401 Unauthorized"
 
 
 @pytest.mark.parametrize("proc", [
-    Proc(stdout=json.dumps({"type": "result", "subtype": "success", "is_error": True, "result": AUTH}),
-         returncode=1),
-    Proc(stdout="", stderr="Your login reached its time limit. Run claude auth login", returncode=1),
+    error(AUTH),
+    Proc(stdout="", stderr="Not logged in. Run codex login.", returncode=1),
 ])
 def test_auth_expired_is_its_own_error(proc):
-    # B6 재현: `is_error: true` + 「Failed to authenticate … claude auth login」 → 일반 모델 오류가 아니다
     with pytest.raises(T.AuthExpired) as ei:
         T.translate([U(0, "하나")], context=[], names={}, run=Fake([proc]))
-    assert isinstance(ei.value, T.ModelError)
+    assert ei.value.provider == "codex"
 
 
 def test_limit_wins_over_auth_wording():
-    proc = Proc(stdout="", stderr=LIMIT + "\nclaude auth login", returncode=1)
+    proc = Proc(stdout="", stderr=LIMIT + "\ncodex login", returncode=1)
     with pytest.raises(T.LimitReached):
         T.translate([U(0, "하나")], context=[], names={}, run=Fake([proc]))
 
 
 def test_missing_binary_is_model_error_with_path(monkeypatch):
-    monkeypatch.setenv("CLAUDE_BIN", "/nope/claude")
+    monkeypatch.setenv("JA_CODEX_BIN", "/nope/codex")
 
     def gone(args, **kw):
         raise FileNotFoundError(args[0])
-    with pytest.raises(T.ModelError, match="/nope/claude"):
+    with pytest.raises(T.ModelError, match="/nope/codex"):
         T.translate([U(0, "하나")], context=[], names={}, run=gone)
 
 
 @pytest.mark.parametrize("fail", [
     Proc(stdout="", stderr=LIMIT, returncode=1),
     Proc(stdout="not json", returncode=1),
-    Proc(stdout=json.dumps({"subtype": "success", "is_error": True, "result": AUTH}), returncode=1),
+    error(AUTH),
 ])
 def test_partial_keeps_earlier_batches(fail):
     # A10/B1 재현: 첫 묶음 성공, 둘째 묶음에서 실패 → 앞 묶음의 번역·토큰·호출 수가 예외에 남는다
@@ -265,18 +275,3 @@ def test_prompt_does_not_push_gyakko_for_standing_alone():
     assert "逆行安" not in tail and "「突出して下落した」" in tail
     assert "反対に動いたと原文にあるときだけ" in T.PROMPT
     assert "「마감브리프」は「大引けブリーフ」" in T.PROMPT            # C5
-
-
-def test_monthly_spend_limit_reply_is_limit_not_model_error():
-    """2026-11-27 실제 응답 — subtype success·is_error 에 한도 문구. 한도로 봐야 브레이크가 풀릴 때 다시 한다."""
-    import json as _json
-    import subprocess as _sp
-    from scripts.ja import translate as T
-    msg = ("You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message"
-           " · your weekly limit resets 9am (Asia/Seoul)")
-
-    def run(args, **k):
-        return _sp.CompletedProcess(args, 1, stdout=_json.dumps({"type": "result", "subtype": "success",
-                                                                 "is_error": True, "result": msg}), stderr="")
-    with pytest.raises(T.LimitReached):
-        T.call("p", {}, {"type": "object"}, "sonnet", run=run)

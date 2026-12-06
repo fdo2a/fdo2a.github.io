@@ -36,7 +36,7 @@ budget. `ready` 에는 없다. 새 코드의 `reason` 은 짧은 고정 꼴 + �
 지적이 남은 단위만 **판정 한 번**(`review.adjudicate`, 주입한 `review` 함수의 `.adjudicate` 속성). 판정은
 A(번역기의 마지막 번역)·B(검토자의 마지막 수정안) 가운데 고른다 — `A`/`both` → A, `B` → B 가 기계 검사를
 통과하면 B, `neither` 또는 B 가 검사에 걸리면 보류. 판정 뒤에 다시 검토하지 않는다. 재검토에 싣는 행은
-고친 단위·이웃(범위)과 그 바로 앞뒤 단위뿐이다 — 정정 때마다 글 전체를 다시 실어 codex 한도를 쓰지 않게.
+고친 단위·이웃(범위)과 그 바로 앞뒤 단위뿐이다 — 정정 때마다 Claude에게 글 전체를 다시 보내지 않는다.
 `.adjudicate` 가 없는
 검토 함수(시험의 가짜, 모델 없는 조립)면 판정 없이 보류한다. 호출 수는 `calls["adjudicate"]`.
 
@@ -55,7 +55,7 @@ from pathlib import Path
 from . import assemble, gate, glossary, news, state
 from . import extract as X
 from .review import BLOCKING, ReviewFailed
-from .translate import AuthExpired, CapReached, LimitReached, ModelError, batches
+from .translate import DEFAULT_EFFORT, STRONG_EFFORT, AuthExpired, CapReached, LimitReached, ModelError, batches
 
 KO_BASE = "https://fdo2a.github.io/"
 
@@ -72,14 +72,14 @@ LIST_FIELDS = ("title", "headline", "label")
 class Config:
     ko_base: str = KO_BASE
     ja_base: str = assemble.JA_BASE
-    model: str = "sonnet"
-    strong_model: str = "opus"
+    effort: str = DEFAULT_EFFORT
+    strong_effort: str = STRONG_EFFORT
     gate_retries: int = 2           # 기계 검사에 걸린 단위의 재번역 횟수
     fix_rounds: int = 2             # 검토 지적 고치기 고리
     review: bool = True
     # 확인 안 된 인명으로 보류될 글도 검토까지는 돈다 — 사람이 이름을 더할 때 지적을 한꺼번에 본다.
     review_on_names_hold: bool = True
-    # 이 글에서 더 쓸 수 있는 claude 토큰(in+out). None 이면 보지 않는다 — 러너가 남은 주간 예산을 넣는다.
+    # 이 글에서 더 쓸 수 있는 Codex 토큰(in+out). None 이면 보지 않는다 — 러너가 남은 주간 예산을 넣는다.
     token_cap: int | None = None
 
 
@@ -277,10 +277,10 @@ class _Page:
     def _names(self):
         return {"terms": {**glossary.NAMES, **glossary.page_terms(self.roster_strong)}, "titles": list(self.titles)}
 
-    def translate_keys(self, keys, hints=None, model=None):
+    def translate_keys(self, keys, hints=None, effort=None):
         """키들을 번역해 기계 검사까지. 통과한 것은 cur 에, 남은 것은 gate_failed 에.
         묶음마다 따로 부른다 — 중간에 멈춰도 앞 묶음의 번역·토큰이 남고, 부르기 전마다 예산을 본다."""
-        model = model or self.cfg.model
+        effort = effort or self.cfg.effort
         hints = dict(hints or {})
         left = list(keys)
         for attempt in range(1 + self.cfg.gate_retries):
@@ -293,7 +293,7 @@ class _Page:
                 uh = {self.rep[k].uid: hints[k] for k in bkeys if k in hints}
                 try:
                     out = self.translate_fn(batch, context=self._context(set(left) - done),
-                                            names=self._names(), model=model, hints=uh or None)
+                                            names=self._names(), effort=effort, hints=uh or None)
                 except (LimitReached, ModelError, CapReached) as e:
                     part = getattr(e, "partial", None)
                     if part is not None:
@@ -428,7 +428,7 @@ class _Page:
         scope = [u.uid for u in self.units if u.uid in want]
         try:
             out = self.review_fn(rows, scope)
-        except (LimitReached, CapReached) as e:
+        except (LimitReached, AuthExpired, CapReached) as e:
             part = getattr(e, "partial", None)
             if part is not None and hasattr(part, "findings"):
                 self._take(part, t, scope)       # 끝낸 조각의 판정은 사이드카에 남긴다
@@ -489,7 +489,7 @@ class _Page:
         return pick
 
     def fix_loop(self, blocking):
-        # 키 → 검토마다 「誤訳 이 있었나」. 같은 단위가 두 번 연속 誤訳 이면 그 단위만 강한 모델.
+        # 키 → 검토마다 「誤訳 이 있었나」. 같은 단위가 두 번 연속 誤訳 이면 그 단위만 추론 강도를 높인다.
         history = {k: ["誤訳" in {f.kind for f in fs}] for k, fs in blocking.items()}
         for r in range(1, self.cfg.fix_rounds + 1):
             if not blocking:
@@ -500,9 +500,9 @@ class _Page:
                          "suggestion": fs[0].suggestion} for k, fs in blocking.items()}
             strong = [k for k in blocking if r >= 2 and history.get(k, [])[-2:] == [True, True]]
             normal = [k for k in blocking if k not in strong]
-            for keys, model in ((normal, self.cfg.model), (strong, self.cfg.strong_model)):
+            for keys, effort in ((normal, self.cfg.effort), (strong, self.cfg.strong_effort)):
                 if keys:
-                    self.translate_keys(keys, hints, model)
+                    self.translate_keys(keys, hints, effort)
             if any(k in self.gate_failed for k in blocking):
                 raise _Stop("held", "고친 번역이 기계 검사에 걸렸다: " + _gate_reason(self), "gate")
             fixed_keys = set(blocking)
@@ -707,6 +707,7 @@ def build_page(root, path, *, sidecar, translate, review, cfg=None, live=None) -
         return result("pending", reason=f"한도: {str(e)[:200]}")   # 러너가 여기서 재개 시각을 읽는다
     except AuthExpired as e:
         pg.detail["stop"] = "auth"
+        pg.detail["provider"] = e.provider
         pg.detail["error"] = str(e)[:300]
         return result("pending", reason="로그인 만료")
     except ModelError as e:
@@ -730,8 +731,8 @@ def text_hash_of(root, path):
 def real_translate():
     from . import translate as T
 
-    def call(units, *, context, names, model, hints=None):
-        return T.translate(units, context=context, names=names, model=model, hints=hints)
+    def call(units, *, context, names, effort, hints=None):
+        return T.translate(units, context=context, names=names, effort=effort, hints=hints)
     return call
 
 

@@ -1,4 +1,4 @@
-"""review — codex 호출 모양·검증(검토 실패 ≠ 지적 없음)·scope 나누기. 가짜 run 으로만."""
+"""review — Claude 호출 모양·검증(검토 실패 ≠ 지적 없음)·scope 나누기. 가짜 run 으로만."""
 import json
 import os
 import subprocess
@@ -6,7 +6,7 @@ import subprocess
 import pytest
 
 from scripts.ja import review as R
-from scripts.ja.translate import LimitReached
+from scripts.ja.translate import AuthExpired, LimitReached
 
 
 class Proc:
@@ -15,7 +15,7 @@ class Proc:
 
 
 class Fake:
-    """`-o` 파일에 답을 쓴다. answer(data) → dict|str|Proc."""
+    """Claude JSON 응답을 만든다. answer(data) → dict|str|Proc."""
 
     def __init__(self, answer=None):
         self.calls = []
@@ -24,15 +24,14 @@ class Fake:
     def __call__(self, args, input=None, **kw):
         i = input.index("입력:\n") + len("입력:\n")
         data = json.loads(input[i:])
-        work = args[args.index("-C") + 1]
+        work = kw["cwd"]
         self.calls.append({"args": args, "data": data, "kw": kw, "work_files": os.listdir(work), "prompt": input[:i],
-                           "schema": json.load(open(args[args.index("--output-schema") + 1]))})
+                           "schema": json.loads(args[args.index("--json-schema") + 1])})
         a = self.answer(data)
         if isinstance(a, Proc):
             return a
-        with open(args[args.index("-o") + 1], "w", encoding="utf-8") as fh:
-            fh.write(a if isinstance(a, str) else json.dumps(a, ensure_ascii=False))
-        return Proc()
+        return Proc(stdout=json.dumps({"type": "result", "subtype": "success", "is_error": False,
+                                       "structured_output": a}, ensure_ascii=False))
 
 
 UNITS = [{"id": i, "ko": f"{i}번 문장이다.", "ja": f"{i}番目の文だ。", "flags": []} for i in range(5)]
@@ -41,23 +40,22 @@ UNITS = [{"id": i, "ko": f"{i}번 문장이다.", "ja": f"{i}番目の文だ。"
 def test_call_shape_and_clean_workdir(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-x")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-y")
-    monkeypatch.delenv("JA_CODEX_BIN", raising=False)
+    monkeypatch.setenv("CLAUDE_BIN", "/example/claude")
+    monkeypatch.setenv("CLAUDE_CODE_USE_BEDROCK", "1")
     run = Fake()
     out = R.review(UNITS, [1, 2], run=run)
     assert out.findings == [] and out.reviewed == {1, 2} and out.calls == 1
     c = run.calls[0]
     a = c["args"]
-    assert a[0] == os.path.expanduser("~/.codex-pinned/bin/codex")
-    assert "/.local/bin/codex" not in a[0]
-    assert a[1:5] == ["exec", "--sandbox", "read-only", "--skip-git-repo-check"]
-    assert a[-1] == "-"
-    assert c["work_files"] == []                        # -C 는 빈 폴더
-    assert os.path.dirname(a[a.index("-o") + 1]) != a[a.index("-C") + 1]
+    assert a[:4] == ["/example/claude", "-p", "--model", "sonnet"]
+    assert a[a.index("--tools") + 1] == a[a.index("--setting-sources") + 1] == ""
+    assert "--strict-mcp-config" in a and "--no-session-persistence" in a
+    assert c["work_files"] == []
     assert c["schema"] == R.SCHEMA
     assert c["kw"]["timeout"] == R.TIMEOUT
-    assert "OPENAI_API_KEY" not in c["kw"]["env"] and "ANTHROPIC_API_KEY" not in c["kw"]["env"]
+    assert not {"OPENAI_API_KEY", "ANTHROPIC_API_KEY", "CLAUDE_CODE_USE_BEDROCK"} & c["kw"]["env"].keys()
     assert c["data"]["scope"] == [1, 2] and [u["id"] for u in c["data"]["units"]] == [0, 1, 2, 3, 4]
-    assert not os.path.exists(a[a.index("-C") + 1])     # 임시 폴더는 지운다
+    assert not os.path.exists(c["kw"]["cwd"])     # 임시 폴더는 지운다
 
 
 def test_schema_is_strict():
@@ -84,14 +82,6 @@ def test_findings_parsed():
     assert [(f.uid, f.kind, f.blocking) for f in out.findings] == [(1, "誤訳", True), (0, "好み", False)]
 
 
-def test_fenced_json_accepted_but_prose_is_not():
-    good = lambda d: "```json\n" + json.dumps({"findings": [], "reviewed_ids": d["scope"]}) + "\n```"
-    assert R.review(UNITS, [1], run=Fake(good)).reviewed == {1}
-    prose = lambda d: "검토 결과 문제없음 " + json.dumps({"findings": [], "reviewed_ids": d["scope"]})
-    with pytest.raises(R.ReviewFailed):
-        R.review(UNITS, [1], run=Fake(prose))
-
-
 @pytest.mark.parametrize("answer", [
     lambda d: {"findings": [], "reviewed_ids": [1]},                                   # scope 2 를 안 봤다
     lambda d: {"findings": [{"id": 99, "kind": "誤訳", "reason": "r", "suggestion": "s"}],
@@ -108,12 +98,12 @@ def test_review_failed_is_not_no_findings(answer):
         R.review(UNITS, [1, 2], run=Fake(answer))
 
 
-def test_missing_output_file_fails():
-    class NoFile(Fake):
-        def __call__(self, args, input=None, **kw):
-            return Proc()
+def test_result_text_cannot_replace_structured_review():
+    answer = {"findings": [], "reviewed_ids": [1]}
+    run = Fake(lambda d: Proc(stdout=json.dumps({"subtype": "success", "is_error": False,
+                                                "result": json.dumps(answer)})))
     with pytest.raises(R.ReviewFailed):
-        R.review(UNITS, [1], run=NoFile())
+        R.review(UNITS, [1], run=run)
 
 
 def test_timeout_and_missing_binary_fail():
@@ -131,6 +121,20 @@ def test_limit():
     lim = lambda d: Proc(returncode=1, stderr="ERROR: You've hit your usage limit. Try again at 7:47 PM.")
     with pytest.raises(LimitReached):
         R.review(UNITS, [1], run=Fake(lim))
+
+
+def test_monthly_spend_limit_from_claude_error_result():
+    message = "You've hit your monthly spend limit · your weekly limit resets 9am (Asia/Seoul)"
+    response = {"type": "result", "subtype": "success", "is_error": True, "result": message}
+    with pytest.raises(LimitReached, match="monthly spend limit"):
+        R.review(UNITS, [1], run=Fake(lambda d: Proc(stdout=json.dumps(response), returncode=1)))
+
+
+def test_claude_auth_expiry_is_distinct_from_a_review_error():
+    run = Fake(lambda d: Proc(returncode=1, stderr="Your login reached its time limit. Run claude auth login"))
+    with pytest.raises(AuthExpired) as error:
+        R.review(UNITS, [1], run=run)
+    assert error.value.provider == "claude"
 
 
 def test_large_scope_is_split_with_full_context(monkeypatch):
@@ -162,7 +166,7 @@ def test_idioms_in_prompt_and_extendable(monkeypatch):
     assert run.calls[0]["prompt"].count("過去最高") == 1
 
 
-def test_history_reaches_codex_input():
+def test_history_reaches_claude_input():
     units = [dict(u) for u in UNITS]
     units[1]["history"] = [{"ja": "前の訳", "findings": [{"kind": "誤訳", "reason": "r", "suggestion": "案"}]}]
     run = Fake()
@@ -178,28 +182,14 @@ ITEMS = [{"id": 3, "ko": "원문", "a": "訳A", "b": "訳B", "history": [{"ja": 
          {"id": 7, "ko": "원문2", "a": "訳C", "b": "訳C"}]                 # B 가 A 와 같으면 A 만
 
 
-class FakeAdj(Fake):
-    def __call__(self, args, input=None, **kw):
-        i = input.index("입력:\n") + len("입력:\n")
-        data = json.loads(input[i:])
-        self.calls.append({"args": args, "data": data, "kw": kw, "prompt": input[:i],
-                           "schema": json.load(open(args[args.index("--output-schema") + 1]))})
-        a = self.answer(data)
-        if isinstance(a, Proc):
-            return a
-        with open(args[args.index("-o") + 1], "w", encoding="utf-8") as fh:
-            fh.write(a if isinstance(a, str) else json.dumps(a, ensure_ascii=False))
-        return Proc()
-
-
 def test_adjudicate_shape_and_parse():
-    run = FakeAdj(lambda d: {"verdicts": [{"id": 3, "choice": "B", "reason": "r1"},
+    run = Fake(lambda d: {"verdicts": [{"id": 3, "choice": "B", "reason": "r1"},
                                           {"id": 7, "choice": "A", "reason": "r2"}]})
     out = R.adjudicate(ITEMS, run=run)
     assert out.calls == 1 and out.verdicts[3] == R.Verdict(3, "B", "r1") and out.verdicts[7].choice == "A"
     c = run.calls[0]
     assert c["schema"] == R.ADJ_SCHEMA
-    assert c["args"][1:5] == ["exec", "--sandbox", "read-only", "--skip-git-repo-check"]
+    assert c["args"][1] == "-p" and c["args"][c["args"].index("--tools") + 1] == ""
     rows = c["data"]["units"]
     assert rows[0]["b"] == "訳B" and "b" not in rows[1]
     assert rows[0]["before"] == {"ko": "앞", "ja": "前"} and "after" not in rows[0]
@@ -218,12 +208,12 @@ def test_adjudicate_shape_and_parse():
 ])
 def test_adjudicate_validation(answer):
     with pytest.raises(R.ReviewFailed):
-        R.adjudicate(ITEMS, run=FakeAdj(answer))
+        R.adjudicate(ITEMS, run=Fake(answer))
 
 
 def test_adjudicate_limit_and_empty():
     with pytest.raises(LimitReached):
-        R.adjudicate(ITEMS, run=FakeAdj(lambda d: Proc(returncode=1, stderr="ERROR: You've hit your usage limit.")))
+        R.adjudicate(ITEMS, run=Fake(lambda d: Proc(returncode=1, stderr="ERROR: You've hit your usage limit.")))
     assert R.adjudicate([], run=lambda *a, **k: pytest.fail("부르면 안 된다")).calls == 0
 
 

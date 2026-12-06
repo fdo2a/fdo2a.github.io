@@ -62,7 +62,7 @@ LINK = "link:"
 RETRY_PER_DAY = 3
 OWN_LIMIT_FALLBACK = timedelta(hours=5)
 AUTH_HOLD = timedelta(hours=6)
-# 사용량을 돌려주지 못한 claude 호출 하나에 잡는 토큰 — 실측한 가장 큰 호출(입력 약 2만·출력 약 1만)보다 크게.
+# 사용량을 돌려주지 못한 번역 호출에 잡는 토큰.
 UNKNOWN_CALL = {"in": 30_000, "out": 15_000}
 STALE_LAST = timedelta(hours=26)
 CHART_BACK_DAYS = 3          # 얕은 사본을 그날 - 3일까지 더 가져온다
@@ -97,7 +97,7 @@ class Cfg:
     start: date | None = None
     max_pages_per_tick: int = 2
     weekly_token_budget: int = 2_500_000
-    max_review_calls_per_day: int = 16    # codex 검토+판정, KST 날짜 — 한글 검토 러너와 한도를 나눈다
+    max_review_calls_per_day: int = 16    # Claude 검토+판정, KST 날짜
     windows_kst: tuple = ((10, 15), (23, 29))
     week_reset: tuple = (5, 9)       # (요일 월=0, 시) KST
     why: str = ""                    # 꺼진 까닭(깨진 설정 등)
@@ -206,7 +206,7 @@ CHECKS = {
     "limit.json": _ts_field("until"),
     "ko_limit.json": _ts_field("until"),
     "ko_missing.json": _ts_field("until"),
-    "auth.json": _ts_field("since", "until"),
+    "auth.json": lambda o: _ts_field("since", "until")(o) and o.get("provider", "claude") in ("codex", "claude"),
     "attempts.json": lambda o: all(isinstance(v, dict) and isinstance(v.get("fp"), str) and isinstance(v.get("code"), str)
                                    for v in o.values()),
     "review_calls.json": lambda o: all(isinstance(k, str) and _int(v, 0, 10**6) for k, v in o.items()),
@@ -582,7 +582,7 @@ def _ids(xs, n=5):
     return "·".join(f"#{x}" for x in xs[:n]) + (f" 외 {len(xs) - n}" if len(xs) > n else "")
 
 
-FIXED_REASON = {"review_failed": "검토 실패(codex 응답)", "missing_units": "번역이 빠진 단위", "limit": "한도",
+FIXED_REASON = {"review_failed": "검토 실패(Claude 응답)", "missing_units": "번역이 빠진 단위", "limit": "한도",
                 "model": "모델 오류", "auth": "로그인 만료", "budget": "주간 예산", "review_cap": "하루 검토 상한", "fixed": "고정 번역 지적",
                 "news_lang": "원문 언어 불확실", "news_malformed": "뉴스 항목 꼴", "error": "처리 오류"}
 
@@ -628,6 +628,7 @@ class Report:
     errors: list = field(default_factory=list)
     corrupt: list = field(default_factory=list)            # 깨진 기록 파일
     auth: str = ""                                         # 로그인 만료 걸쇠의 끝(있을 때)
+    auth_provider: str = ""
     signals: list = field(default_factory=list)            # 못 읽은 보조 신호
 
     def line(self) -> str:
@@ -648,7 +649,8 @@ class Report:
         return {"at": now.isoformat(timespec="seconds"), "skipped": self.skipped, "brakes": list(self.brakes),
                 "pages": dict(self.pages), "reasons": dict(self.reasons), "tokens": dict(self.tokens),
                 "model_pages": self.model_pages, "publish": self.publish, "errors": list(self.errors),
-                "corrupt": list(self.corrupt), "auth": self.auth, "signals": list(self.signals)}
+                "corrupt": list(self.corrupt), "auth": self.auth, "auth_provider": self.auth_provider,
+                "signals": list(self.signals)}
 
 
 class NeedModel(Exception):
@@ -691,7 +693,7 @@ class _Meter:
 
     def __init__(self, t):
         self.t = t
-        self.translated = False          # claude 가 한 번이라도 답했다 — 로그인은 살아 있다
+        self.answered = set()            # 로그인 시험에서 유효한 답을 받은 공급자
         self.tok = {"in": 0, "out": 0}   # 갈고리가 이미 적은 토큰 — 함수가 돌려준 합계에서 뺀다(두 번 세지 않게)
         self.rev = 0                     # 갈고리가 이미 센 검토 호출
 
@@ -716,7 +718,6 @@ class _Meter:
             else:
                 tok = {"in": 0, "out": 0}
                 T._add_usage(tok, usage)
-                self.translated = True
             self._tokens(tok)
             for k in tok:
                 self.tok[k] += tok[k]
@@ -747,7 +748,8 @@ class _Meter:
                     self._tokens(self._rest(e.partial.tokens, before))
                 raise
             self._tokens(self._rest(out.tokens, before))
-            self.translated = True
+            if out.calls:
+                self.answered.add("codex")
             return out
         return call
 
@@ -762,6 +764,8 @@ class _Meter:
                 add_review_calls(self.t.loc, self.t.now, max(0, 1 - (self.rev - before)))
                 raise
             add_review_calls(self.t.loc, self.t.now, max(0, out.calls - (self.rev - before)))
+            if out.calls:
+                self.answered.add("claude")
             return out
         return call
 
@@ -807,6 +811,7 @@ class _Tick:
         until = _parse_ts(a.get("until"))
         if until:
             self.rep.auth = until.isoformat()
+            self.rep.auth_provider = a.get("provider", "claude")  # 이전 기록은 Claude 번역기에서 생겼다
             if until > now:
                 out.append(f"로그인 만료({_hm(until)}까지)")
             else:
@@ -1114,8 +1119,11 @@ class _Tick:
             self.add_brake(f"일본어판 한도({_hm(until)}까지)")
         if code == "auth":
             until = self.now + AUTH_HOLD
-            self.loc.put("auth.json", {"since": self.now.isoformat(), "until": until.isoformat()})
+            provider = res.detail.get("provider", "claude")
+            self.loc.put("auth.json", {"since": self.now.isoformat(), "until": until.isoformat(),
+                                       "provider": provider})
             self.rep.auth = until.isoformat()
+            self.rep.auth_provider = provider
             self.add_brake(f"로그인 만료({_hm(until)}까지)")
         if code == "budget":
             self.add_brake("주간 토큰 예산")
@@ -1131,12 +1139,12 @@ class _Tick:
                 if res is None:                        # 진짜 모델에서는 생기지 않는다
                     self.rep.errors.append(f"{path}: NeedModel")
                 else:
+                    if (res.detail.get("stop") != "auth" and self.rep.auth_provider in meter.answered
+                            and self.loc.drop("auth.json")):
+                        self.rep.auth = self.rep.auth_provider = ""
                     self.settle(path, inp, res, "published")
         except Exception as e:  # noqa: BLE001
             self.crashed(path, inp, e, inp.source_blob, model=True)
-        if meter.translated and self.rep.auth and "auth.json" not in self.loc.bad:
-            if self.loc.drop("auth.json"):             # 시험한 한 편이 claude 답을 받았다 — 로그인이 살아 있다
-                self.rep.auth = ""
         if not was_live and self.live(path):
             self.made_live.add(path)
         if budget_used(self.loc, self.now, self.cfg) >= self.cfg.weekly_token_budget:
@@ -1254,7 +1262,8 @@ def summary(ledger, now, last=None, attempts=None) -> list:
         if last.get("corrupt"):
             out.append("일본어판: 기록 파일이 깨져 멈춤 — " + ", ".join(str(x)[:40] for x in last["corrupt"][:4]))
         if last.get("auth"):
-            out.append("일본어판: 로그인 만료 — 터미널에서 `claude auth login` 뒤 `ja_local.py retry --auth`")
+            login = "codex login" if last.get("auth_provider") == "codex" else "claude auth login"
+            out.append(f"일본어판: 로그인 만료 — 터미널에서 `{login}` 뒤 `ja_local.py retry --auth`")
 
     def human(p):
         return isinstance(att.get(p), dict) and att[p].get("code") in HUMAN
