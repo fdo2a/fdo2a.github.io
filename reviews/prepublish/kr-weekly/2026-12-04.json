@@ -1,12 +1,64 @@
 {
  "section": "kr-weekly",
  "date": "2026-12-04",
- "request_id": "kr-weekly-2026-12-04-571a42a65a06",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-05T13:28:13Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "kr-weekly-2026-12-04-43e671b2eb2b",
+ "draft_sha": "636def125da528a3f51d813750f81e92df1d82f8",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 4,
+ "style_candidates": 2,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 10,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "한국 쪽 가격을 외국인 비중 회복과 함께 읽을 근거"
+  }
+ ],
+ "recorded_at": "2026-12-06T05:11:56Z",
+ "facts_done": true,
+ "final_sha256": "729f419e9a6a7688af5c5ddc886acf2f8c1c2e54cd032be9e24123460b12a2d5",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "트리거 설계보다 해석이 틀린 경우다",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "반도체 약세는 이번 주 SK하이닉스가 지수를 크게 앞서면서",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
