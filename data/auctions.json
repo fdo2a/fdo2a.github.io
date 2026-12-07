@@ -1,22 +1,49 @@
 {
-  "report_date": "2026-12-04",
-  "generated": "2026-12-05 07:02 KST",
+  "report_date": "2026-12-07",
+  "generated": "2026-12-08 07:01 KST",
   "source": "TreasuryDirect TA_WS",
   "ok": true,
   "error": null,
   "complete": true,
   "pending": [],
-  "today": [],
-  "recent": [],
-  "next": [
+  "today": [
     {
       "date": "2026-12-07",
       "key": "nominal-3y",
+      "kind": "nominal",
+      "years": 3,
+      "reopening": false,
       "label_ko": "3년물",
+      "term": "3-Year",
+      "cusip": "91282CSB8",
       "offering_amt": 58000000000.0,
       "close_time_et": "01:00 PM",
-      "reopening": false
-    },
+      "bid_to_cover": 2.74,
+      "indirect_pct": 70.2,
+      "direct_pct": 21.9,
+      "dealer_pct": 7.9,
+      "high_yield": 4.819,
+      "n_hist": 6,
+      "avg6": {
+        "bid_to_cover": 2.64,
+        "indirect_pct": 61.8,
+        "direct_pct": 27.2,
+        "dealer_pct": 11.0
+      },
+      "prev_offering_amt": 58000000000.0,
+      "prev_date": "2026-11-09",
+      "btc_vs_avg": 0.1,
+      "dealer_vs_avg_pp": -3.1,
+      "indirect_vs_avg_pp": 8.4,
+      "insufficient": false,
+      "demand_ko": "수요 강함",
+      "tail_bp": null,
+      "tail_status": "no_wi_source",
+      "yield_ref": null
+    }
+  ],
+  "recent": [],
+  "next": [
     {
       "date": "2026-12-08",
       "key": "nominal-10y",
@@ -42,12 +69,12 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-04",
-    "collected_at": "2026-12-05T07:02:06+09:00",
+    "as_of": "2026-12-07",
+    "collected_at": "2026-12-08T07:01:50+09:00",
     "source": "TreasuryDirect TA_WS",
     "response": "ok",
     "required_ok": true,
     "missing": [],
-    "empty": "confirmed_none"
+    "empty": "has_data"
   }
 }
