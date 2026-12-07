@@ -1,0 +1,30 @@
+{
+ "section": "kr-news",
+ "date": "2026-12-07",
+ "request_id": "kr-news-2026-12-07-fa38dee5791e",
+ "draft_sha": "26aa20271f466cade4b54493856924383d158562",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 0,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 3,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-07T09:34:36Z",
+ "facts_done": true,
+ "final_sha256": "adaf1953de6f3757ec596e6c4e2565b4d1ece6b126407ed9ebd906cd99f43113",
+ "clarity": [],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
