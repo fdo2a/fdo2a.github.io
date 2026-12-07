@@ -1,0 +1,59 @@
+{
+ "section": "us",
+ "date": "2026-12-07",
+ "request_id": "us-2026-12-07-0746601ecb78",
+ "draft_sha": "daccd1c8cd1a4bd523f004ff43750f0f0beeb1a1",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 5,
+ "facts_rejected": 3,
+ "style_applied": 0,
+ "style_rejected": 1,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-07T22:33:39Z",
+ "facts_done": true,
+ "final_sha256": "104ff5035b8aa3ea4b21200265417105985794a8996c82a09de4b41c6a119b5a",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "수익화 속도가 인프라 확충을 앞질렀다는 이유로",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "반영 쪽에서는 선물이",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "생산·활동 축의 악화는 기존주택 판매와",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
