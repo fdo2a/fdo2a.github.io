@@ -1,0 +1,66 @@
+{
+ "report_date": "2026-12-07",
+ "market": "jp",
+ "collected_utc": "2026-12-07T09:43:18+00:00",
+ "window": {
+  "floor": "2026-12-04T16:30:00+09:00",
+  "ceiling": "2026-12-07T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27480",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-06T02:14:30+00:00",
+   "url": "https://t.me/aethersemiconductor/27480",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "키옥시아가 키타카미 시에 제출된 안건에 따라 향후 제조시설 확장을 위해 15.3헥타르의 부지를 추가로 매입한다는 소식이 전해졌다. 이는 3분기에 기존 부지의 세 번째 시설 준비에 착수한다는 발표에 이은 움직임이다. 이에 대해 메모리 생산능력 확장이 현재의 펀더멘털에 가장 큰 단일 리스크라는 시각이 제시됐고, K3는 2029년경에나 개발될 것으로 보여 추가 확장은 다음 10년대에 가시화된다는 의견도 나왔다. 엔비디아와 관련해서는 황 CEO가 상원 증언에서 중국 유출을 처음 인정하면서도 우회 수출업체에 고의로 판매한 적은 없다고 밝혔다. 이에 대해 행정부의 법적 조치 가능성은 매우 제한적이고 법 위반 판명 가능성은 더 낮다는 견해가 나왔다. 또 엔비디아가 일부 직원에게 4년이 아닌 2년에 걸쳐 베스팅되는 일회성 RSU를 지급한다는 블룸버그 보도에 대해, 직원 유지를 위해 보상을 높이겠다는 회사 의도가 그대로 반영된 것이라는 시각이 제시됐다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27506",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-07T04:37:34+00:00",
+   "url": "https://t.me/aethersemiconductor/27506",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "JP모건은 키옥시아가 최대 2.2조 엔 규모의 자사주 매입과 ADS 미국 상장을 위한 F-1 초안 제출을 발표한 데 대해, 매입 규모가 시장 기대의 상단이며 SK하이닉스의 전환사채 지분 전환이 매입 실행에 중대한 위협은 아니라는 시각을 내놓았다. 이 회사는 정례적인 자사주 매입이 이어질 가능성을 제기하면서 단기 주가 반응은 긍정적일 것으로 보고 비중확대 의견을 유지했다. 다만 SK하이닉스의 의결권 지분율이 자사주 매입으로 계속 올라갈 수 있어 중장기적으로는 주주 구성까지 고려한 환원 방식이 필요하다는 의견도 덧붙였다. 투자자들이 주목할 변수로는 3월 분기 가이던스와 2027년 NAND 가격 협상 결과가 꼽혔다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 86,
+  "outside": 21,
+  "chatter": 19,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 44,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 2,
+  "summarized": 2,
+  "news_use": 2
+ },
+ "usable": true
+}
