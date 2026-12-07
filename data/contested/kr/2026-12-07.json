@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-07",
+ "status": "none",
+ "reason": "topic_too_long",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-07T11:03:27+00:00",
+ "cutoff_at": "2026-12-07T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "9e5b65ca53b80b830638499264a34f0204a2602e",
+  "sha256": "acb55f2946e179f0fc044bf467f1c1001c29812b3dd170b1845052903f35be15",
+  "extra": {
+   "kr_econ.json": "c6e6b92c21e3a40efb37013ca8439cda496ee104fea8df30d63e41f96e391177",
+   "kr_flows.json": "2cf4979d9f17b1677fea97bb929b932985bdb566f3333b7f44c8aa719082e02f",
+   "kr_session.json": "c01ed9c2b6df398c66cd1074d9b336741426472d850d2ef308c136043c819b43"
+  }
+ },
+ "counts": {
+  "harvest": 615,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "mk": "fail:robots_unavailable",
+   "dt": "ok",
+   "khan": "ok",
+   "chosun": "short",
+   "kbs": "ok",
+   "edaily": "ok",
+   "dailian": "ok",
+   "hankook": "ok"
+  },
+  "notes": [
+   "discover:615"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 50100,
+   "out": 11928
+  }
+ },
+ "event": {
+  "topic_ko": "",
+  "query": "",
+  "trigger": []
+ },
+ "content_hash": "aa871fc729d91f30"
+}
