@@ -1,0 +1,45 @@
+{
+ "section": "kr",
+ "date": "2026-12-07",
+ "request_id": "kr-2026-12-07-3cf2565f2153",
+ "draft_sha": "450e55056890e01ee6e1502adf352d48e7711d8a",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": true,
+ "accuracy_findings": 2,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 1,
+ "style_dropped": 0,
+ "facts_applied": 5,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-07T09:29:25Z",
+ "facts_done": true,
+ "final_sha256": "786ce64551d741ac070b89444a59d19ce3f082af60e71ddc3d32e1861f95ad78",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "아시아 세션 유닛 관측",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
