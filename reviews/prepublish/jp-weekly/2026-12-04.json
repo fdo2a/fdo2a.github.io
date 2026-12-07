@@ -1,0 +1,52 @@
+{
+ "section": "jp-weekly",
+ "date": "2026-12-04",
+ "request_id": "jp-weekly-2026-12-04-111c5cbe0dab",
+ "draft_sha": "9084ce81b97a76110c35d13ed1df3e42f666586a",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-07T12:03:15Z",
+ "facts_done": true,
+ "final_sha256": "c7f8cda106030c7ee0948d267348bbc9242483da65c041788628031b277ca019",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "지금 엔화에는 당국이 위쪽을 막는 비대칭이 걸려 있다.",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "이 해석을 깨는 것은 FOMC 다.",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

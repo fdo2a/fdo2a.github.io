@@ -1,0 +1,311 @@
+{
+ "key": "2026-W49",
+ "start_date": "2026-11-30",
+ "end_date": "2026-12-04",
+ "core": {
+  "jgb10y": {
+   "label": "JGB 10년",
+   "value": 2.783,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 7.4,
+   "chg_4w_bp": 8.7,
+   "pctile_1y": 68
+  },
+  "ust10y": {
+   "label": "미 국채 10년",
+   "value": 5.016,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 8.0,
+   "chg_4w_bp": null,
+   "pctile_1y": 88,
+   "source": "us_weekly"
+  },
+  "jgb2y": {
+   "label": "JGB 2년",
+   "value": 1.852,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 9.1,
+   "chg_4w_bp": 12.0,
+   "pctile_1y": 84
+  },
+  "usjp2y": {
+   "label": "미·일 2년 금리차",
+   "value": 2.952,
+   "asof": "2026-12-04",
+   "asof_us": "2026-12-04",
+   "asof_jp": "2026-12-04",
+   "asof_gap_days": 0,
+   "chg_1w_bp": 0.5,
+   "chg_4w_bp": null,
+   "pctile_1y": 98,
+   "source": "us_weekly"
+  },
+  "usdjpy": {
+   "value": 160.678,
+   "asof": "2026-12-04",
+   "pct_1w": 0.7,
+   "pct_4w": 1.39
+  }
+ },
+ "curve": [
+  {
+   "label": "JGB 2년",
+   "value": 1.852,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 9.1,
+   "chg_4w_bp": 12.0,
+   "pctile_1y": 84
+  },
+  {
+   "label": "JGB 5년",
+   "value": 2.17,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 8.4,
+   "chg_4w_bp": 10.0,
+   "pctile_1y": 77
+  },
+  {
+   "label": "JGB 10년",
+   "value": 2.783,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 7.4,
+   "chg_4w_bp": 8.7,
+   "pctile_1y": 68
+  },
+  {
+   "label": "JGB 20년",
+   "value": 3.717,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 10.2,
+   "chg_4w_bp": 11.8,
+   "pctile_1y": 78
+  },
+  {
+   "label": "JGB 30년",
+   "value": 4.043,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 11.2,
+   "chg_4w_bp": 14.5,
+   "pctile_1y": 88
+  },
+  {
+   "label": "JGB 40년",
+   "value": 4.116,
+   "asof": "2026-12-04",
+   "chg_1w_bp": 8.9,
+   "chg_4w_bp": 19.1,
+   "pctile_1y": 96
+  }
+ ],
+ "curve_10s30s": {
+  "label": "JGB 10-30년 차",
+  "value": 1.26,
+  "asof": "2026-12-04",
+  "chg_1w_bp": 3.8,
+  "chg_4w_bp": 5.8,
+  "pctile_1y": 78
+ },
+ "flows": {
+  "week_start": "2026-11-22",
+  "week_end": "2026-11-28",
+  "res_foreign_ltdebt_net": -371,
+  "res_foreign_ltdebt_4w": -5533,
+  "net_selling_weeks_of_4": 3,
+  "nonres_jp_equity_net": -4684,
+  "nonres_jp_equity_4w": -13794,
+  "res_foreign_equity_net": 3055,
+  "unit": "억 엔",
+  "recent": [
+   {
+    "week_end": "2026-11-07",
+    "bonds": -5344,
+    "jp_equity": -1023
+   },
+   {
+    "week_end": "2026-11-14",
+    "bonds": -4358,
+    "jp_equity": -2380
+   },
+   {
+    "week_end": "2026-11-21",
+    "bonds": 4540,
+    "jp_equity": -5707
+   },
+   {
+    "week_end": "2026-11-28",
+    "bonds": -371,
+    "jp_equity": -4684
+   }
+  ],
+  "res_foreign_ltdebt_word": "순매도",
+  "res_foreign_ltdebt_4w_word": "순매도",
+  "nonres_jp_equity_word": "순매도"
+ },
+ "hedged": {
+  "approx": true,
+  "ust_10y": 5.08,
+  "bill_3m": 4.22,
+  "jgb_1y": 1.706,
+  "jgb_10y": 2.783,
+  "hedge_cost": 2.514,
+  "hedged_ust10": 2.566,
+  "gap_vs_jgb10": -0.217,
+  "asof": {
+   "ust": "2026-12-03",
+   "bill": "2026-12-03",
+   "jgb": "2026-12-04"
+  }
+ },
+ "positioning": {
+  "date": "2026-12-01",
+  "lev_net": -25512,
+  "lev_net_chg": -17830,
+  "pct_3y": 67,
+  "lev_net_chg_4w": -10695,
+  "nc_net": 90615
+ },
+ "equities": [
+  {
+   "name": "Nikkei 225",
+   "label": "닛케이 225",
+   "code": null,
+   "value": 59944.73,
+   "asof": "2026-12-04",
+   "pct_1w": 2.1,
+   "pct_4w": 4.37,
+   "rel_topix_4w": -1.45
+  },
+  {
+   "name": "TOPIX ETF",
+   "label": "TOPIX",
+   "code": "1306",
+   "value": 411.2,
+   "asof": "2026-12-04",
+   "pct_1w": 2.44,
+   "pct_4w": 5.82
+  },
+  {
+   "name": "TOPIX Banks ETF",
+   "label": "은행",
+   "code": "1615",
+   "value": 690.2,
+   "asof": "2026-12-04",
+   "pct_1w": 1.99,
+   "pct_4w": 1.54,
+   "rel_topix_4w": -4.28
+  },
+  {
+   "name": "J-REIT ETF",
+   "label": "REIT",
+   "code": "1343",
+   "value": 1749.0,
+   "asof": "2026-12-04",
+   "pct_1w": -1.77,
+   "pct_4w": -2.83,
+   "rel_topix_4w": -8.65
+  },
+  {
+   "name": "TOPIX Autos ETF",
+   "label": "자동차",
+   "code": "1622",
+   "value": 37290.0,
+   "asof": "2026-12-04",
+   "pct_1w": 1.19,
+   "pct_4w": 1.66,
+   "rel_topix_4w": -4.16
+  }
+ ],
+ "signals": {
+  "items": [
+   {
+    "key": "jgb2y_4w",
+    "label": "JGB 2년 4주 변화",
+    "value": 12.0,
+    "unit": "bp",
+    "threshold": 5.0,
+    "side": "A",
+    "why": "BOJ 정책 기대에 가장 민감하다. 오르면 추가 인상을 가격에 넣는 중"
+   },
+   {
+    "key": "usjp2y_4w",
+    "label": "미·일 2년 금리차 4주 변화",
+    "value": null,
+    "unit": "bp",
+    "threshold": -10.0,
+    "side": "보류",
+    "why": "좁혀지면(음수) 엔 캐리 매력이 줄어 인상 지속과 같은 방향"
+   },
+   {
+    "key": "usdjpy_4w",
+    "label": "엔·달러 4주 변화",
+    "value": 1.39,
+    "unit": "%",
+    "threshold": -1.5,
+    "side": "중립",
+    "why": "엔 강세(음수)가 인상 지속과 같은 방향"
+   },
+   {
+    "key": "banks_rel_4w",
+    "label": "은행주 − TOPIX 4주",
+    "value": -4.28,
+    "unit": "%p",
+    "threshold": 2.0,
+    "side": "B",
+    "why": "금리 수혜 업종이 앞서면 시장이 금리 상승 지속에 베팅"
+   },
+   {
+    "key": "yen_lev_4w",
+    "label": "엔 레버리지 순포지션 4주 변화",
+    "value": -10695,
+    "unit": "계약",
+    "threshold": 0.0,
+    "side": "B",
+    "why": "엔 매수 쪽으로 늘면 인상 지속 쪽"
+   }
+  ],
+  "tally": {
+   "A": 1,
+   "B": 2,
+   "중립": 1,
+   "보류": 1
+  }
+ },
+ "next_events": [
+  {
+   "date": "2026-12-08",
+   "time_jst": "08:30",
+   "name_ko": "매월근로통계 속보(10월)",
+   "source": "https://www.e-stat.go.jp/release-calendar",
+   "watch": "명목·실질 임금"
+  },
+  {
+   "date": "2026-12-08",
+   "time_jst": "08:50",
+   "name_ko": "GDP 2차 속보(7-9월기)",
+   "source": "https://www.esri.cao.go.jp/jp/sna/kouhyou/kouhyou_top.html",
+   "watch": "1차 속보 대비 수정 방향"
+  },
+  {
+   "date": "2026-12-14",
+   "time_jst": "08:50",
+   "name_ko": "단칸(12월 조사)",
+   "source": "https://www.boj.or.jp/en/statistics/outline/tkohyos.xlsx",
+   "watch": "대기업 제조업·비제조업 업황, 설비투자 계획, 기업 물가 전망"
+  },
+  {
+   "date": "2026-12-17",
+   "time_jst": null,
+   "name_ko": "BOJ 금융정책결정회의(12월 17-18일)",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "watch": "정책금리"
+  },
+  {
+   "date": "2026-12-18",
+   "time_jst": "08:30",
+   "name_ko": "전국 소비자물가지수(11월)",
+   "source": "https://www.stat.go.jp/english/data/cpi/1582.html",
+   "watch": "결정 당일 아침에 나오는 근원 물가"
+  }
+ ],
+ "fetch_status": {}
+}
