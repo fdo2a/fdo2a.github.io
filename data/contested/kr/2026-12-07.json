@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-07T11:37:08+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-07T11:53:44+00:00",
  "cutoff_at": "2026-12-07T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 603,
+  "harvest": 594,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "discovery": "truncated",
   "hosts": {
    "mk": "ok",
@@ -42,22 +42,22 @@
    "chosun": "short",
    "kbs": "ok",
    "edaily": "ok",
-   "dailian": "ok"
+   "nocut": "ok"
   },
   "notes": [
-   "discover:603"
+   "discover:594"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 17932,
-   "out": 6986
+   "in": 18666,
+   "out": 6912
   }
  },
  "event": {
   "topic_ko": "미국 301조 과잉생산 조사와 한국산 관세 15% 상한 유지 여부",
-  "query": "관세 25 박정성",
+  "query": "25 관세 박정성",
   "trigger": []
  },
- "content_hash": "e2b209dbf1cd64bf"
+ "content_hash": "d85585d7c81e86db"
 }
