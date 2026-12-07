@@ -390,6 +390,7 @@
     "data/news/2026-11-30.json": "6e9b7ae171c31c568fb184ac51e12cf08d56e154",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-16.json": "c897af0d3f835dbfcdf1332fae4416fca2d866a6",
     "japan/data/news/2026-11-17.json": "5e1709c43584c72692568164b03a1eaff503962c",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
@@ -415,11 +416,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 3,
+   "rounds": 4,
    "source_blob": "1859ac944844279b4cf32324c4c6d0c1a0196a22",
    "status": "published",
    "text_hash": "0ff80f0ca919ed29",
-   "updated": "2026-12-01T19:42:12+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "japan/daily/2026-12-01.html": {
    "deps": {
@@ -435,6 +436,7 @@
     "data/news/2026-12-01.json": "79e826be3a93f63af6f38a3dcbf7abd958a9c173",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-17.json": "5e1709c43584c72692568164b03a1eaff503962c",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
@@ -460,11 +462,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 3,
+   "rounds": 4,
    "source_blob": "8c31afcde8fa0b714570524defbe8e5759dd15f6",
    "status": "published",
    "text_hash": "55404e0068f8fb9c",
-   "updated": "2026-12-03T00:44:09+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "japan/daily/2026-12-02.html": {
    "deps": {
@@ -480,6 +482,7 @@
     "data/news/2026-12-02.json": "5d1da55435adb5cc7a7b7cc1d02726951ede81a2",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
     "japan/data/news/2026-11-20.json": "0866198119ece4062f149ed79f7473231785dbae",
@@ -505,11 +508,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 2,
+   "rounds": 3,
    "source_blob": "f9418b4a0efdd03775bc3727698b472070455eb8",
    "status": "published",
    "text_hash": "98410f9451302c55",
-   "updated": "2026-12-03T16:04:59+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "japan/daily/2026-12-03.html": {
    "deps": {
@@ -525,6 +528,7 @@
     "data/news/2026-12-03.json": "c6d7c8382d5c45a84a3a090b11d3cfcb165d5c24",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
     "japan/data/news/2026-11-20.json": "0866198119ece4062f149ed79f7473231785dbae",
     "japan/data/news/2026-11-23.json": "f4c0406abfb46be68470d8ed7f84276cc1f65656",
@@ -550,11 +554,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 5,
+   "rounds": 6,
    "source_blob": "0366c4d24165fee0675e2c33df410788a3eb9ae9",
    "status": "published",
    "text_hash": "a5d6350a911cbbfb",
-   "updated": "2026-12-04T14:36:44+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "japan/daily/2026-12-04.html": {
    "deps": {
@@ -1094,6 +1098,7 @@
     "data/news/2026-12-01.json": "79e826be3a93f63af6f38a3dcbf7abd958a9c173",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-17.json": "5e1709c43584c72692568164b03a1eaff503962c",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
@@ -1120,11 +1125,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "7312edef47f9e4cb2992507e983f8bc73db054e1",
    "status": "published",
    "text_hash": "b3fa9add21f75566",
-   "updated": "2026-12-04T00:44:26+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "news/2026-12-02.html": {
    "deps": {
@@ -1140,6 +1145,7 @@
     "data/news/2026-12-02.json": "5d1da55435adb5cc7a7b7cc1d02726951ede81a2",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
     "japan/data/news/2026-11-20.json": "0866198119ece4062f149ed79f7473231785dbae",
@@ -1166,11 +1172,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 2,
+   "rounds": 3,
    "source_blob": "d11b3487c49c318f84d25a22e56f9d99f8f20b11",
    "status": "published",
    "text_hash": "02cac58ca7af59d0",
-   "updated": "2026-12-04T00:44:26+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "news/2026-12-03.html": {
    "deps": {
@@ -1186,6 +1192,7 @@
     "data/news/2026-12-03.json": "c6d7c8382d5c45a84a3a090b11d3cfcb165d5c24",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
     "japan/data/news/2026-11-20.json": "0866198119ece4062f149ed79f7473231785dbae",
     "japan/data/news/2026-11-23.json": "f4c0406abfb46be68470d8ed7f84276cc1f65656",
@@ -1212,11 +1219,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 2,
+   "rounds": 3,
    "source_blob": "d2a37b43b37cec8c3e1d5d69b663524aa133c522",
    "status": "published",
    "text_hash": "15c0b4a15f12c0ec",
-   "updated": "2026-12-06T00:26:35+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "news/2026-12-04.html": {
    "deps": {
@@ -1712,6 +1719,7 @@
     "data/news/2026-11-30.json": "6e9b7ae171c31c568fb184ac51e12cf08d56e154",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-16.json": "c897af0d3f835dbfcdf1332fae4416fca2d866a6",
     "japan/data/news/2026-11-17.json": "5e1709c43584c72692568164b03a1eaff503962c",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
@@ -1737,11 +1745,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "e6719889cb72520a32e817cb4ef4245c4c9f348e",
    "status": "published",
    "text_hash": "5b48ca81822bd0f8",
-   "updated": "2026-12-02T01:14:55+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "posts/2026-12-01.html": {
    "deps": {
@@ -1758,6 +1766,7 @@
     "data/news/2026-12-01.json": "79e826be3a93f63af6f38a3dcbf7abd958a9c173",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-17.json": "5e1709c43584c72692568164b03a1eaff503962c",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
@@ -1783,11 +1792,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "f13ca468ffc3b94e14ff7e79fd5cb5678ca37234",
    "status": "published",
    "text_hash": "633789a487c85a53",
-   "updated": "2026-12-04T00:44:26+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "posts/2026-12-02.html": {
    "deps": {
@@ -1804,6 +1813,7 @@
     "data/news/2026-12-02.json": "5d1da55435adb5cc7a7b7cc1d02726951ede81a2",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-18.json": "92ace2655c18b572596f495f570a67ecc62bc231",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
     "japan/data/news/2026-11-20.json": "0866198119ece4062f149ed79f7473231785dbae",
@@ -1829,11 +1839,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 2,
+   "rounds": 3,
    "source_blob": "e92978583e67d471674495876e046b169974453c",
    "status": "published",
    "text_hash": "6c4ad3685dc020a3",
-   "updated": "2026-12-03T16:04:59+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "posts/2026-12-03.html": {
    "deps": {
@@ -1850,6 +1860,7 @@
     "data/news/2026-12-03.json": "c6d7c8382d5c45a84a3a090b11d3cfcb165d5c24",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-19.json": "9fb36dd623605c672d3d805f988a5233432ad9a9",
     "japan/data/news/2026-11-20.json": "0866198119ece4062f149ed79f7473231785dbae",
     "japan/data/news/2026-11-23.json": "f4c0406abfb46be68470d8ed7f84276cc1f65656",
@@ -1875,11 +1886,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 2,
+   "rounds": 3,
    "source_blob": "d77a8800720e13c6ec2cc7df473846ae93234ba9",
    "status": "published",
    "text_hash": "3833a6af0443847a",
-   "updated": "2026-12-06T00:26:35+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   },
   "posts/2026-12-04.html": {
    "deps": {
@@ -1896,6 +1907,7 @@
     "data/news/2026-12-04.json": "2af8f4668c0bed1b21232995b1072a9cafb29a0f",
     "japan/data/2026-W47.news.json": "d3e3b1ecf9333afe4a1eafa707be62616eb23db4",
     "japan/data/2026-W48.news.json": "5d0eeb9f4458247d56d8fc3c252e9824581adeda",
+    "japan/data/2026-W49.news.json": "fd4ca093ef1f99e1e679eb9f473c9be942fc4a19",
     "japan/data/news/2026-11-20.json": "0866198119ece4062f149ed79f7473231785dbae",
     "japan/data/news/2026-11-23.json": "f4c0406abfb46be68470d8ed7f84276cc1f65656",
     "japan/data/news/2026-11-24.json": "0df5f091948d40186ef5237c2891f06b94644cd6",
@@ -1921,11 +1933,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 2,
+   "rounds": 3,
    "source_blob": "01d0e6f7d14b68812eb39ebd570e648a58cc59f9",
    "status": "published",
    "text_hash": "3fd343a34f0e5408",
-   "updated": "2026-12-07T17:29:41+09:00"
+   "updated": "2026-12-07T21:05:04+09:00"
   }
  },
  "version": 1
