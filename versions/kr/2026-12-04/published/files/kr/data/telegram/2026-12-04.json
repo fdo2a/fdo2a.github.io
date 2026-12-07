@@ -1,0 +1,272 @@
+{
+ "report_date": "2026-12-04",
+ "market": "kr",
+ "collected_utc": "2026-12-04T09:12:35+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-02T22:47:57+00:00",
+  "kwusa": "2026-12-02T23:02:14+00:00",
+  "lim_econ": "2026-12-02T22:38:37+00:00",
+  "d_ticker": "2026-12-03T04:32:19+00:00",
+  "aethersemiconductor": "2026-12-03T07:30:22+00:00",
+  "FastStockNews": "2026-12-03T09:07:54+00:00",
+  "FastStockNewsUSA": "2026-12-03T08:49:06+00:00",
+  "insidertracking": "2026-12-03T09:55:07+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-02T22:47:57+00:00",
+   "last_id": 3020,
+   "last_dt": "2026-12-03T22:30:00+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-02T23:02:14+00:00",
+   "last_id": 61851,
+   "last_dt": "2026-12-04T08:39:19+00:00",
+   "read": 8
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-02T22:38:37+00:00",
+   "last_id": 2155,
+   "last_dt": "2026-12-03T22:48:48+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-03T04:32:19+00:00",
+   "last_id": 4315,
+   "last_dt": "2026-12-04T06:56:12+00:00",
+   "read": 9
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-03T07:30:22+00:00",
+   "last_id": 27443,
+   "last_dt": "2026-12-04T07:26:23+00:00",
+   "read": 25
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-03T09:07:54+00:00",
+   "last_id": 128987,
+   "last_dt": "2026-12-04T08:00:45+00:00",
+   "read": 53
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-03T08:49:06+00:00",
+   "last_id": 25086,
+   "last_dt": "2026-12-04T07:01:15+00:00",
+   "read": 48
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-03T09:55:07+00:00",
+   "last_id": 70936,
+   "last_dt": "2026-12-04T09:01:37+00:00",
+   "read": 79
+  }
+ },
+ "items": [
+  {
+   "id": "d_ticker/4307",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-03T10:12:30+00:00",
+   "url": "https://t.me/d_ticker/4307",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "파이브빌로우(FIVE)는 3분기 동일매장매출이 전년 대비 15.9% 늘었다고 밝혔고, 이는 가이던스 8~10%를 웃도는 수준이라는 소식이 전해졌다. 말랑이 장난감이 동일매장매출 성장률에 4~6%p를 기여했으며, 이는 2분기 1~3%p보다 커진 규모다. 경영진은 말랑이 열풍으로 방문 고객이 늘었고 이들의 재방문율이 높아 다른 상품군 구매로도 이어진다고 설명했다. 다만 4분기에는 전체 매출 규모가 커지고 연말 선물 수요 중심의 소비에 말랑이가 포함되지 않아 기여도가 작아질 것이라는 시각이 제시됐다."
+  },
+  {
+   "id": "FastStockNews/128935",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-03T11:03:18+00:00",
+   "url": "https://t.me/FastStockNews/128935",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "김과장 네프콘은 피지컬 AI 시대를 맞아 엔비디아 공식 파트너사로서 AI 하드웨어와 소프트웨어 공급 경쟁력을 갖춘 국내 기업을 소개하며, 자율주행차와 SDV용 개발·검증 솔루션 공급, 휴머노이드 공급계약 등을 성장 기회로 짚고 있다. 글은 3분기 누적 영업이익이 2025년 연간 영업이익의 약 2.4배에 이른다는 점과 30년 이상 쌓은 약 1,500개의 임베디드 고객사, SZ센싱과의 전략적 협력 관계를 강점으로 든다. 다만 이러한 내용은 해당 기업의 성장 가능성을 긍정적으로 보는 시각을 담은 것으로 읽힌다."
+  },
+  {
+   "id": "aethersemiconductor/27416",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T12:15:49+00:00",
+   "url": "https://t.me/aethersemiconductor/27416",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "모건스탠리MUFG는 비철 업종을 In-Line, JX금속을 Equal-weight로 제시했다. 비철 종목이 전반적으로 TOPIX를 밑도는 가운데 JX금속의 상대 주가 부진은 미쓰이금속 다음 수준이라는 시각이다. 이번 자료에는 JX금속의 실적 전망이나 목표주가가 없다. 모건스탠리는 최근 12개월간 JX금속 증권 공모·매출의 주간사를 맡아 보수를 받았다고 공시했다."
+  },
+  {
+   "id": "aethersemiconductor/27417",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-03T12:46:44+00:00",
+   "url": "https://t.me/aethersemiconductor/27417",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 한국 전력기기 종목이 일주일 만에 약 50% 반등했음에도 밸류에이션 매력이 남아 있다는 시각을 내놓았다. 그 배경으로 AI 테마에 대한 투자 심리 회복, 미국 하원을 통과한 초당적 인허가 개혁 법안, 그리고 유틸리티 설비투자가 중간선거 이후에도 견조할 것이라는 판단이 꼽혔다. 특히 수주의 대부분을 유틸리티·전력망 프로젝트에서 얻는 HD현대일렉트릭과 효성중공업이 수혜를 입을 것으로 보았다. 두 종목은 12개월 선행 P/E 약 19배 수준이며, 이 가운데 P/E 약 18배인 HD현대일렉트릭은 상승 여력이 더 크다는 의견이다."
+  },
+  {
+   "id": "hedgecat0301/3020",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-03T22:30:00+00:00",
+   "url": "https://t.me/hedgecat0301/3020",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 어제 미국 증시가 전약후강 흐름 끝에 혼조로 마감했다고 짚으면서, 암호화폐 급락과 고용 경계심리 속에서도 젠슨황 청문회 이후 반도체와 사이버 보안주가 낙폭을 만회했다고 평가했다. 양자내성암호 전환이 보안 소프트웨어뿐 아니라 서버와 메모리 등 하드웨어 수요를 늘릴 수 있다는 기대가 반도체 랠리에 반영됐다고 해석하며, 암호화폐 급락을 위험자산 전반의 심리 악화로 확대할 필요는 없다고 봤다. 11월 고용은 12월 FOMC 인상이 기정사실인 상황에서 정책 경로를 바꾸기보다 미 10년물 금리 상단을 누르는 재료로 작용할지 지켜봐야 한다고 덧붙였다. 국내 증시에 대해서는 단기 급등 피로와 고용 대기심리로 상단이 제한될 수 있으나 중기적 주가 복원력은 유지된다고 판단했다."
+  },
+  {
+   "id": "FastStockNews/128951",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-03T23:42:25+00:00",
+   "url": "https://t.me/FastStockNews/128951",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "지난 3개월간 시장 하락을 키웠던 CTA·리스크 패리티·변동성 조절 등 시스템 투자자들이 이제는 반등을 키우는 주체가 될 수 있다는 시각이 제시됐다. 골드만삭스 추정으로 이들이 같은 기간 약 2,700억 달러어치 글로벌 주식을 순매도했으며, 이는 2021년 이후 가장 강한 매도 구간 중 하나로 평가된다. 다만 이 매도 규모를 근거로 한 반등 시 매수 여력은 조건부 수치로 제시된 것이다. 골드만삭스 CTA 모델에서 향후 한 달간 주식시장이 큰 폭으로 상승할 경우 약 1,700억 달러의 잠재 매수 수요가 생길 수 있다는 추정이 나왔으나, 이는 큰 폭 상승을 전제로 한 규모이므로 확정된 자금 유입 전망으로 읽어서는 안 된다는 점이 함께 짚였다. 또 앞의 수치는 시스템 투자자 전체, 뒤의 수치는 CTA만을 대상으로 한다는 구분도 필요하다는 의견이다."
+  },
+  {
+   "id": "d_ticker/4311",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-04T01:30:18+00:00",
+   "url": "https://t.me/d_ticker/4311",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "GE버노바(GEV)는 3일 열린 GS 산업·소재 컨퍼런스에서 2027년 수주잔고를 최소 2,500억 달러로 끌어올리겠다는 목표를 내놓았다. 이는 3분기 말 기록한 1,970억 달러보다 27% 높은 수준이라는 점이 함께 전해졌다. 가스터빈 생산 슬롯은 기존에 2030년까지 완판됐으나 이제 2032년까지 찼다고 밝혀졌다. 회사는 확정 백로그 90GW와 슬롯예약계약(SRA) 60GW를 합쳐 계약 물량이 최소 150GW에 이른다고 설명했다는 점에서, 가스터빈 수요가 장기간 이어질 것이라는 시각이 제기된다."
+  },
+  {
+   "id": "FastStockNews/128964",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-04T01:54:10+00:00",
+   "url": "https://t.me/FastStockNews/128964",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "이투데이",
+    "url": "https://www.etoday.co.kr/news/view/2656920?trc=main_list_news",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "SK하이닉스는 14개 주요 고객사와 장기 공급계약을 맺어 2027~2028년 낸드 생산물량의 최소 50%를 확보했다. 샌디스크는 8개 고객사와 2028 회계연도 비트 공급량의 약 3분의 2에 해당하는 계약을 체결했고, 최소 계약 매출액은 939억달러에 이른다. 키옥시아는 내년 생산물량을 모두 배정했다. 데이터센터용 SSD 수요가 급증하고 AI 추론 과정의 데이터 저장 수요가 늘면서 주요 업체들이 다년 공급계약을 확대하는 추세다. 반면 신규 생산시설은 대부분 2029년 이후에 가동될 전망이다. SK하이닉스는 청주 M17에 80조원을 투자해 2029년 상반기 가동을 추진하고, 키옥시아와 샌디스크는 일본 기타카미 신규 시설을 2029 회계연도에 가동할 계획이다. 카운터포인트리서치는 이에 따라 내년에도 낸드 공급 부족이 이어질 것으로 내다봤다. 이 기관은 낸드가 현물 가격 중심에서 계약 중심으로 거래 방식이 바뀌고 있다고 분석했다."
+  },
+  {
+   "id": "FastStockNews/128969",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-04T02:18:16+00:00",
+   "url": "https://t.me/FastStockNews/128969",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "오픈아이의 4분기 매출이 내부 목표치에 미치지 못하면서 내년 기업공개(IPO)를 앞둔 재정 상황 개선 압박이 커지고 있다고 월스트리트저널이 소식통을 인용해 보도했다. 소식통들은 3분기 말 이후 채팅 GPT 개발사의 매출 성장세가 둔화됐다고 전했고, 이를 최신 모델 GPT-6.2 출시 후 시장 반응이 미온적이었던 탓으로 보는 시각이 제시됐다. 글쓴이는 이러한 소식이 나스닥 선물과 국내 증시 하락의 배경으로 작용한 것으로 본다는 의견을 덧붙였다."
+  },
+  {
+   "id": "FastStockNews/128975",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-04T03:37:14+00:00",
+   "url": "https://t.me/FastStockNews/128975",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "OpenAI 매출 이슈는 새로운 소식이 아니며, Anthropic 관련 매출 이슈까지 포함해 이미 주가에 반영된 악재라는 시각이다. 매도 규모도 크지 않아, 최근 하락은 펀더멘털보다 공포심리에서 비롯된 것이라는 의견이다. 리스크 관리 차원에서 비중을 조절하는 것은 괜찮지만, 지금 시장을 떠나는 전량 매도보다는 오늘 미국 증시 흐름을 보며 추가 대응을 고민하는 편이 낫다는 조언도 담겼다."
+  },
+  {
+   "id": "aethersemiconductor/27437",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-04T06:30:45+00:00",
+   "url": "https://t.me/aethersemiconductor/27437",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "합쇼체·해요체 「합니다.」"
+  },
+  {
+   "id": "aethersemiconductor/27439",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-04T06:43:51+00:00",
+   "url": "https://t.me/aethersemiconductor/27439",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "모건스탠리는 블룸에너지에 대해 Overweight 의견과 목표주가 335달러를 유지했다. 블룸버그 보도에 따르면 SpaceX가 텍사스 캐머런 카운티 데이터센터 전력 공급을 위해 블룸 연료전지 4.3GW에 대한 대기 허가를 신청했으며, 이 시설은 우주 환경에 맞춘 위성 GPU 컴퓨팅을 뒷받침할 초지능 모델을 학습하는 곳이다. 대기 허가 신청이 곧 수주를 뜻하지는 않지만 협업과 엔지니어링 작업의 신호로 보고, 신규 하이퍼스케일 고객과 대형 안건을 동시에 확보할 기회로 평가한다는 시각이다. 또한 이번 건이 하이퍼스케일러의 연료전지 채택 확대를 보여준다고 보며, 전력 공급 속도와 규모 확대 능력이 경쟁사 대비 블룸의 강점이라는 의견을 제시했다. 다만 4.3GW는 2027~2030년 누적 출하 예상치의 25%에 해당하며, 2027년부터 일부 납품이 시작될 것으로 예상된다고 덧붙였다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-04",
+  "collected_at": "2026-12-04T18:13:50+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 12,
+  "summarized": 11,
+  "summary_failed": 1,
+  "stale_dropped": 1,
+  "channels_failed": [],
+  "holes": []
+ }
+}

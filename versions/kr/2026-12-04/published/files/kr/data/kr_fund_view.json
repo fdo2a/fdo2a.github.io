@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "calculation_version": "2026-10-06",
+  "report_date": "2026-12-04",
+  "generated_at": "2026-12-05 02:19 KST",
+  "status": "ok",
+  "missing": [],
+  "source_dates": {
+    "session": "2026-12-04",
+    "CD 91일": "2026-12-04",
+    "국고채 3년": "2026-12-04",
+    "한국은행 기준금리": "2026-11"
+  },
+  "fx": {
+    "last": 1323.68,
+    "last_t": "15:30",
+    "high": 1323.68,
+    "high_t": "15:30",
+    "low": 1313.68,
+    "low_t": "10:00",
+    "bars": 14,
+    "source": "야후 30분봉, 한국장 시간대 마지막 관측(서울 외환시장 공식 종가 아님)"
+  },
+  "cash_rates": [
+    {
+      "name": "CD 91일",
+      "value": 3.41,
+      "date": "2026-12-04",
+      "bp": 0.0
+    },
+    {
+      "name": "국고채 3년",
+      "value": 3.741,
+      "date": "2026-12-04",
+      "bp": -2.5
+    },
+    {
+      "name": "한국은행 기준금리",
+      "value": 3.25,
+      "date": "2026-11",
+      "bp": 25.0
+    }
+  ],
+  "us_futures": {
+    "ES": {
+      "pct": -0.87,
+      "first_t": "09:00",
+      "last_t": "15:30"
+    },
+    "NQ": {
+      "pct": -2.03,
+      "first_t": "09:00",
+      "last_t": "15:30"
+    }
+  },
+  "observations": [
+    {
+      "unit_id": "semis",
+      "unit_name": "반도체·AI 하드웨어",
+      "kind": "index",
+      "name": "대만가권",
+      "change_pct": -2.57,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "metals",
+      "unit_name": "금속·광업",
+      "kind": "industry",
+      "name": "철강",
+      "change_pct": -2.34,
+      "breadth": 0.286,
+      "leading": false,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "metals",
+      "unit_name": "금속·광업",
+      "kind": "industry",
+      "name": "비철금속",
+      "change_pct": 2.53,
+      "breadth": 0.325,
+      "leading": true,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "financials",
+      "unit_name": "금융",
+      "kind": "industry",
+      "name": "은행",
+      "change_pct": -0.25,
+      "breadth": 0.091,
+      "leading": false,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "financials",
+      "unit_name": "금융",
+      "kind": "industry",
+      "name": "증권",
+      "change_pct": -3.74,
+      "breadth": 0.051,
+      "leading": false,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "software",
+      "unit_name": "소프트웨어",
+      "kind": "industry",
+      "name": "소프트웨어",
+      "change_pct": 1.51,
+      "breadth": 0.316,
+      "leading": true,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "software",
+      "unit_name": "소프트웨어",
+      "kind": "industry",
+      "name": "IT서비스",
+      "change_pct": -2.65,
+      "breadth": 0.286,
+      "leading": false,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "energy",
+      "unit_name": "에너지",
+      "kind": "industry",
+      "name": "석유와가스",
+      "change_pct": -2.36,
+      "breadth": 0.0,
+      "leading": false,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "japan",
+      "unit_name": "일본",
+      "kind": "index",
+      "name": "닛케이",
+      "change_pct": -2.7,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "china",
+      "unit_name": "중국",
+      "kind": "index",
+      "name": "항셍",
+      "change_pct": -1.17,
+      "date": "2026-12-04"
+    },
+    {
+      "unit_id": "china",
+      "unit_name": "중국",
+      "kind": "index",
+      "name": "상해종합",
+      "change_pct": -1.24,
+      "date": "2026-12-04"
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-04",
+    "collected_at": "2026-12-05T02:19:59+09:00",
+    "source": "KR collector in-memory (fund view)",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data"
+  }
+}

@@ -2,6 +2,12 @@
   "KOSPI": {
     "rows": [
       {
+        "date": "2026-12-07",
+        "individual": -19,
+        "foreign": -5841,
+        "institution": -3035
+      },
+      {
         "date": "2026-12-04",
         "individual": -4142,
         "foreign": -10079,
@@ -54,16 +60,10 @@
         "individual": -21350,
         "foreign": 8130,
         "institution": 8734
-      },
-      {
-        "date": "2026-11-23",
-        "individual": -3532,
-        "foreign": -2560,
-        "institution": 1758
       }
     ],
-    "latest_date": "2026-12-04",
-    "flows_date": "2026-12-04",
+    "latest_date": "2026-12-07",
+    "flows_date": "2026-12-07",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -71,6 +71,12 @@
   },
   "KOSDAQ": {
     "rows": [
+      {
+        "date": "2026-12-07",
+        "individual": 2307,
+        "foreign": -887,
+        "institution": -1429
+      },
       {
         "date": "2026-12-04",
         "individual": 3196,
@@ -124,16 +130,10 @@
         "individual": -3366,
         "foreign": 1299,
         "institution": 2225
-      },
-      {
-        "date": "2026-11-23",
-        "individual": -1694,
-        "foreign": -376,
-        "institution": 1950
       }
     ],
-    "latest_date": "2026-12-04",
-    "flows_date": "2026-12-04",
+    "latest_date": "2026-12-07",
+    "flows_date": "2026-12-07",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -141,8 +141,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-04",
-    "collected_at": "2026-12-05T01:45:07+09:00",
+    "as_of": "2026-12-07",
+    "collected_at": "2026-12-07T18:11:24+09:00",
     "source": "Naver 투자자별 매매동향",
     "response": "ok",
     "required_ok": true,
