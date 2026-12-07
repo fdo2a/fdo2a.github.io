@@ -3,11 +3,11 @@
  "market": "kr",
  "span": "daily",
  "report_date": "2026-12-07",
- "status": "none",
- "reason": "topic_too_long",
+ "status": "error",
+ "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-07T11:03:27+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-07T11:20:38+00:00",
  "cutoff_at": "2026-12-07T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 615,
+  "harvest": 607,
   "candidates": 1,
   "articles": [
    6
@@ -33,32 +33,31 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
-   "mk": "fail:robots_unavailable",
+   "mk": "ok",
    "dt": "ok",
    "khan": "ok",
    "chosun": "short",
    "kbs": "ok",
    "edaily": "ok",
-   "dailian": "ok",
-   "hankook": "ok"
+   "dailian": "ok"
   },
   "notes": [
-   "discover:615"
+   "discover:607"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 50100,
-   "out": 11928
+   "in": 42087,
+   "out": 5753
   }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "미국 301조 과잉생산 조사와 한국산 관세 15% 상한 유지 여부",
+  "query": "25 관세 박정성",
   "trigger": []
  },
- "content_hash": "aa871fc729d91f30"
+ "content_hash": "09e1afcd9d23fd1e"
 }
