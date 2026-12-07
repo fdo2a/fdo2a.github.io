@@ -40,6 +40,18 @@ def test_clean_post_passes():
     assert check(html()) == []
 
 
+def test_macro_view_requirement_applies_to_first_paragraph_on_new_runs():
+    def required(prose):
+        return G.check(html({'macro': prose}), SNAP, S, require_macro_view=True)
+
+    lead = '<p data-macro-view>물가 압력이 남아 일본은행의 추가 인상 논거가 유지된다.</p>'
+    other = '<p>내수는 새 지표에서 확인한다.</p>'
+    assert required(lead + other) == []
+    assert check(html({'macro': other})) == []
+    for invalid in (other, other + lead, lead + lead, '<p data-macro-view> </p>'):
+        assert any('data-macro-view' in message for message in required(invalid))
+
+
 def test_swapped_tenor_values_blocked():
     v = check(html({'bonds': '<p>10월 23일 기준 JGB 2년 금리는 <span data-ref="jgb.2Y.value">2.837%</span>, '
                              '10년은 <span data-ref="jgb.10Y.value">1.872%</span> 다.</p>'}))

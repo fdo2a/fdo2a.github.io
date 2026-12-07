@@ -128,16 +128,16 @@ def test_without_notes_the_prompt_never_names_research_notes(tmp_path):
     assert 'chg_bp' in text and '정본' in text                         # 당일 대비 변화의 순서는 노트 없이도 있다
 
 
-def test_with_notes_the_previous_post_is_flow_reference_only(tmp_path):
+def test_with_notes_the_previous_post_is_reference_for_the_macro_view(tmp_path):
     repo, commit = jp_repo(tmp_path)
     notes = tmp_path / 'prev_daily.html'
     notes.write_text('<p>전날 글</p>', encoding='utf-8')
     man, text = build(tmp_path, repo, commit, notes=notes)
     assert 'research_notes.md' in man['files'] and (tmp_path / 'b/research_notes.md').read_text() == '<p>전날 글</p>'
-    assert '`research_notes.md` 는 전날 글이다' in text and '사실의 근거가 아니다' in text
+    assert '`research_notes.md` 는 작성자가 읽은 마지막 발행본이다' in text
+    assert '직전 거래일과 날짜가 다를 수 있다' in text and '오늘 발표와 수치는 위 근거 데이터' in text
     assert bundle.NOTES_LINE.strip() not in text
-    # 당일 후보가 먼저, 직전 파일은 출처·관측일 맞는 과거 값에만, 전날 글은 흐름 참고 — 이 순서로 적는다
-    assert text.index('chg_bp') < text.index('출처(`source`)·관측일') < text.index('전날 글(`research_notes.md`)은 흐름 참고')
+    assert text.index('chg_bp') < text.index('출처(`source`)·관측일') < text.index('마지막 발행본(`research_notes.md`)은')
 
 
 @pytest.mark.parametrize('cand', [None, {'schema': 2}, {'prev_session': '11/20'}])
@@ -236,7 +236,7 @@ def _step35():
 # 지시문이 쓰는 셸 변수 — 루틴에서 실제로 들어가는 꼴의 값으로 바꿔 파서에 넣는다(int 인자도 그대로 본다).
 # 모르는 변수가 나오면 실패한다 — 지시문에 새 변수가 생기면 여기에도 적는다.
 SHELL_VARS = {'S': S, 'P': P, 'D': '_workspace/jpd/jpd-2026-11-24-1-1', 'IC': 'a' * 40, 'PREPUB_DIR': '/tmp/prepub-jp.x',
-              'KEY': 'jpd-2026-11-24', 'APPLIED': '1', 'REJECTED': '2'}
+              'PREV': 'japan/daily/2026-11-19.html', 'KEY': 'jpd-2026-11-24', 'APPLIED': '1', 'REJECTED': '2'}
 
 
 def _expand(word):
@@ -307,8 +307,8 @@ def test_step35_order_and_the_prev_post_guard():
     fix = text.split('고칠 것이 있으면', 1)[1].split('```bash', 1)[1]
     assert fix.index('--invalidate') < fix.index('build_japan_daily.py assemble') < fix.index('tg_news.py strip') \
         < fix.index('jp_daily_gates.py --run-dir') < fix.index('facts-done')
-    # 전날 글은 커밋에 있을 때만 꺼낸다 — 실패한 git show 가 빈 파일을 남겨 --notes 로 붙지 않게
-    assert text.index('git cat-file -e "$IC:japan/daily/$P.html"') < text.index('git show "$IC:japan/daily/$P.html"')
+    # 작성자와 검토자가 입력 고정 때 복사한 같은 글을 읽는다.
+    assert text.index('get("previous_daily")') < text.index('--notes "$D/root/$PREV"')
 
 
 def test_step0_and_step4_know_the_jp_review():

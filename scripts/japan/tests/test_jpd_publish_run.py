@@ -21,6 +21,7 @@ SNAPF = f'japan/data/daily/{S}.json'
 RUNS = f'japan/data/daily/runs/{S}.json'
 PIN = f'japan/data/telegram/published/{S}.json'
 PREPUB = f'reviews/prepublish/jp/{S}.json'
+MACRO_VIEW = {'macro': '<p data-macro-view>물가 압력이 남아 추가 인상 가능성을 열어 둔다.</p>'}
 
 
 def sha(b):
@@ -112,6 +113,46 @@ def test_absent_input_in_head_is_absent(tmp_path):
     d = pinned(clone)
     rec = json.loads((d / 'inputs.json').read_text())
     assert rec['files'][NEWS] is None and not (d / 'root' / NEWS).exists()
+    assert rec['previous_daily'] is None
+
+
+def test_pin_uses_last_published_daily_before_session_and_checks_its_bytes(tmp_path):
+    prev = 'japan/daily/2026-11-16.html'
+    _, _, clone = G.setup(tmp_path, files={
+        CAND: cand(), prev: '직전 발행', 'japan/daily/2026-11-13.html': '더 이른 발행',
+        POST: '당일 발행', 'japan/daily/index.html': '색인',
+    })
+    G.write(clone, prev, '작업 폴더의 수정')
+    d = pinned(clone)
+    rec = json.loads((d / 'inputs.json').read_text())
+    assert rec['previous_daily'] == prev
+    pinned_post = d / 'root' / prev
+    assert pinned_post.read_text() == '직전 발행'
+    assert rec['files'][prev] == sha(pinned_post.read_bytes())
+    assert not (d / 'root' / POST).exists()
+    pinned_post.write_text('바뀐 사본')
+    ok, log = JG.run_gates(str(d), S, commands=ALL_OK)
+    assert not ok and '고정한 입력이 바뀌었다' in log and prev in log
+
+
+def test_only_new_runs_require_a_macro_view(repo, monkeypatch):
+    _, _, clone = repo
+    d = pinned(clone)
+    rec_path = d / 'inputs.json'
+    rec = json.loads(rec_path.read_text())
+    (d / f'jpd_{S}.html').write_text(page())
+    flags = []
+
+    def command_list(run_dir, session, html, *, require_macro_view=False):
+        flags.append(require_macro_view)
+        return ALL_OK(run_dir, session, html)
+
+    monkeypatch.setattr(JG, 'gate_commands', command_list)
+    assert JG.run_gates(str(d), S)[0]
+    rec.pop('previous_daily', None)
+    rec_path.write_text(json.dumps(rec))
+    assert JG.run_gates(str(d), S)[0]
+    assert flags == [True, False]
 
 
 def test_pin_refuses_an_existing_run_folder(repo):
@@ -213,7 +254,7 @@ def test_default_commands_point_the_gates_at_the_pinned_copy(repo):
 
 
 def test_real_gates_pass_on_a_clean_old_schema_page(tmp_path):
-    """실제 다섯 게이트를 한 번 — 인자 꼴이 맞는지(옛 스냅샷 SNAP + 정상 본문)."""
+    """새 매크로 입력 키가 없는 옛 실행도 실제 다섯 게이트를 통과한다."""
     from japan.tests.test_daily_render import SNAP
     from japan.tests.test_daily_views import page as vpage, DATA
     s = SNAP['session']
@@ -221,7 +262,9 @@ def test_real_gates_pass_on_a_clean_old_schema_page(tmp_path):
              f'japan/data/telegram/{s}.json': json.dumps(DATA, ensure_ascii=False)}
     _, _, clone = G.setup(tmp_path, files=files)
     d = clone / '_workspace' / 'jpd' / f'jpd-{s}-1-1'
-    JG.pin(str(clone), str(d), s)
+    rec = JG.pin(str(clone), str(d), s)
+    del rec['previous_daily']
+    (d / 'inputs.json').write_text(json.dumps(rec))
     (d / f'jpd_{s}.html').write_text(vpage(), encoding='utf-8')
     ok, log = JG.run_gates(str(d), s)
     assert ok, log
@@ -625,7 +668,7 @@ def test_v2_end_to_end_with_the_real_assembler_and_gates(tmp_path):
     _, _, clone = G.setup(tmp_path, files=files)
     d = clone / '_workspace' / 'jpd' / f'jpd-{s}-1-1'
     JG.pin(str(clone), str(d), s)
-    (d / f'jpd_{s}.body.html').write_text(V.body(order=V.R.order((snap.get('calendar') or {}).get('event_day'))),
+    (d / f'jpd_{s}.body.html').write_text(V.body(MACRO_VIEW, order=V.R.order((snap.get('calendar') or {}).get('event_day'))),
                                           encoding='utf-8')
     (d / f'jpd_{s}.meta.json').write_text(json.dumps({'title': '엔저 속 대형주만 올랐다', 'summary': '넓은 시장은 약했다.'},
                                                      ensure_ascii=False), encoding='utf-8')
@@ -762,7 +805,7 @@ def _v2_run(tmp_path):
         (d / f'jpd_{s}.body.html').write_text(body, encoding='utf-8')
         return BJD.main(['assemble', '--session', s, '--root', str(d / 'root'), '--body', str(d / f'jpd_{s}.body.html'),
                          '--meta', str(d / f'jpd_{s}.meta.json'), '--out', str(d / f'jpd_{s}.html')])
-    return clone, d, s, V.body(order=order), assemble
+    return clone, d, s, V.body(MACRO_VIEW, order=order), assemble
 
 
 def test_pass_then_meaning_rejection_then_fourth_assembly_failure_is_exit_4(tmp_path):

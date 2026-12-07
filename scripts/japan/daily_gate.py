@@ -43,6 +43,7 @@ _P = re.compile(r'<p\b(?![^>]*class="caption")([^>]*)>(.*?)</p>', re.S)
 _TABLE = re.compile(r'<table\b.*?</table>', re.S)
 _TAG = re.compile(r'<[^>]+>')
 _H2 = re.compile(r'<h2\b[^>]*>(.*?)</h2>', re.S)
+_MACRO_VIEW = re.compile(r'<p data-macro-view>(.*?)</p>', re.S)
 _REF = re.compile(r'<span\b[^>]*\bdata-ref="([^"]+)"[^>]*>(.*?)</span>', re.S)
 _NUM = re.compile(r'-?\d[\d,]*(?:\.\d+)?')
 _TIME = re.compile(r'\b\d{1,2}:\d{2}\b')
@@ -871,7 +872,8 @@ def _check_judgment(html, session, research):
     return v
 
 
-def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None, stocks=None, research=None, warn=None):
+def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, boj=None, stocks=None, research=None,
+          warn=None, *, require_macro_view=False):
     """`tg` = 쓸 수 있는(`usable`) 텔레그램 파일 내용 또는 None, `pairs` 는 (id, 문단, 요약)을 받는다.
     `boj` = `build_japan_daily.boj_state` 결과(None 이면 실을 이벤트 없음 — 일본은행 절이 있으면 막힌다).
     `stocks` = 기여 묶음 종목 근거 파일(`build_japan_daily.stock_news_path`) 내용 또는 None.
@@ -905,6 +907,14 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
     for s in R.SECTIONS:
         if names.count(s) != 1:
             v.append(f'data-section="{s}" 절이 {names.count(s)}번 있다')
+
+    macro_views = _MACRO_VIEW.findall(html)
+    if require_macro_view or macro_views:
+        macro = dict(found).get('macro', '').lstrip()
+        heading = _H2.match(macro)
+        lead = _MACRO_VIEW.match(macro[heading.end():].lstrip()) if heading else None
+        if len(macro_views) != 1 or lead is None or not _plain(lead[1]):
+            v.append('매크로 절 제목 바로 뒤에 <p data-macro-view> 판단 문단을 한 번 둔다')
 
     v2 = FX.is_v2(snap)
     verified = []

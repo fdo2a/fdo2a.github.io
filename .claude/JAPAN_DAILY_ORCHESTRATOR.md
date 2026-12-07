@@ -40,7 +40,7 @@ python3 scripts/ci/jpd_clean_start.py --key "$KEY" --session "$S"
 4. **입력을 커밋에서 한 번 고정한다**: `python3 scripts/jp_daily_gates.py --pin --run-dir $D --session $S` — `HEAD`(= 방금 pull 한 `origin/main`)에 들어 있는 수집 후보·뉴스·견해 파일의 바이트를 `$D/root/` 아래 같은 상대 경로로 꺼내고 해시를 `$D/inputs.json` 에 적는다. 작업 폴더의 파일이 아니다 — 로컬에서 고쳐진 후보는 입력이 될 수 없다. `HEAD` 에 없는 파일은 이 실행에서 「없음」이다. exit 0 이 아니면(폴더가 이미 있음 등) 잠금을 풀고 끝낸다. **이 뒤로 진단·조립·게이트는 전부 `--root $D/root` 만 읽는다.**
 5. `python3 scripts/build_japan_daily.py diag --session $S --root $D/root` — exit 1(`complete` 거짓 — 닛케이 공식 종가 미확인)이면 발행하지 않는다. 잠금을 풀고, **최종 회차(`[[ "$(TZ=Asia/Seoul date +%F%H)" > "${S}20" ]]` — 세션 날 21시 KST 이후, 자정을 넘긴 재시도 포함)면 「<S> 일본 일간 미발행 — 보충 발행 없음」과 diag 출력을 PushNotification 으로 보낸다.** 본 회차면 알리지 않고 끝낸다(재시도가 이어받는다). 보충 발행은 하지 않는다.
 
-`diag` 가 절 순서(이벤트일이면 매크로가 둘째), 기준일이 다른 값(JGB 는 네이버 당일 또는 MOF 폴백 직전 세션, 콜 BOJ 최신 관측일), 뉴스 후보 수, 실패한 비-코어 원천을 알려 준다. 그대로 작성자에게 넘긴다. `--root $D/root` 에는 발행본이 없어 `diag` 의 「직전 일간」 은 늘 「없음」 으로 찍힌다 — 직전 일간 경로는 레포의 `japan/daily/$P.html` 이 있으면 그것을 직접 넘긴다(읽기만 한다).
+`diag` 가 절 순서(이벤트일이면 매크로가 둘째), 기준일이 다른 값(JGB 는 네이버 당일 또는 MOF 폴백 직전 세션, 콜 BOJ 최신 관측일), 뉴스 후보 수, 실패한 비-코어 원천을 알려 준다. 그대로 작성자에게 넘긴다. 입력 고정은 같은 커밋에서 세션 S 이전에 마지막으로 발행한 일간을 `$D/root` 에 꺼내 해시를 기록한다(`inputs.json` 의 `previous_daily`, 없으면 null). `diag` 의 「직전 일간」에 찍힌 사본을 넘긴다. 미발행일이 있으면 직전 거래일 P와 글의 날짜가 다를 수 있다.
 
 **일본은행 절(2026-11-27)** — 입력 고정(4)이 같은 커밋의 `japan/data/boj/`(일정 파일 — 없으면 고정 실패, 수집 결과·원문)와 발행본 장부 `japan/data/boj/covered.json`(같은 커밋의 `japan/daily/*.html` 가운데 S 앞 날짜 글의 `data-cb-event`)을 `$D/root` 에 꺼낸다. `diag` 의 「일본은행:」 줄이 **「실을 이벤트 N건」일 때만** 그 줄들과 원문 경로(`$D/root/japan/data/boj/<key>.txt`)를 작성자에게 넘긴다 — 절 순서도 diag 가 찍은 대로(comment 절 바로 뒤 `boj`). 「실을 이벤트 없음」이면 넘기지 않고 그날 글에는 그 절이 없다. `! 일본은행: …` 로 diag 가 1 이면(장부·원문 파일 없음) 발행하지 않고 위 5 의 미발행 처리. 「! 예정된 … 원문을 못 받았다」 줄은 최종 보고에 옮긴다(발행은 막지 않는다). 이 파일 때문에 수집을 다시 띄우지 않는다. 규칙: writer 스펙 「일본은행 절」, 설계 `docs/superpowers/specs/2026-11-27-central-bank-events.md`.
 
@@ -101,20 +101,23 @@ python3 scripts/jp_daily_gates.py --run-dir $D --session $S
 
 `.claude/PREPUB_REVIEW.md` §8 을 따른다 — STEP 3 을 다 지난 판(`$D/gates.json` 있음, 견해 문단 대조·strip 끝)을 비공개 레포 `fdo2a/review-runner` 의 codex 검토에 보내고, 받은 지적을 근거와 대조해 고친 뒤 발행한다. **검토를 끝내지 못하면(실패·한도·25분 마감·고치다 막힘) 발행하지 않는다** — PREPUB_REVIEW §5 로 글을 세우고 끝낸다(STEP 4 없음). 판정 표시(`judging`·`fixing`)는 달지 않는다 — 죽으면 재시도가 새 `run_id` 로 처음부터 다시 쓰고 다시 검토한다. 기다리는 동안과 고치는 동안 9분마다 `bash scripts/ci/run_lock.sh renew "$KEY"`. **이 STEP 은 레포를 건드리지 않는다** — 기록도 실행 폴더에 쓰고, STEP 4-1 의 발행기가 싣는다. 명령은 아래 그대로, 인자를 줄이지 않는다(시험이 이 블록의 명령을 각 스크립트의 인자 검사에 넣어 본다).
 
-1. 올리고 기다린다. 근거 커밋 `IC` 는 입력 고정이 읽은 커밋이다(작성자는 그 커밋에서 꺼낸 `$D/root/` 만 읽었다). 전날 글은 작성자에게 넘긴 것과 같은 판을 그 커밋에서 꺼내 `--notes` 로 붙인다 — 그 커밋에 없으면(직전 세션 미발행) 꺼내지 않고 `--notes` 없는 줄로 낸다.
+1. 올리고 기다린다. 근거 커밋 `IC` 는 입력 고정이 읽은 커밋이다(작성자는 그 커밋에서 꺼낸 `$D/root/` 만 읽었다). 마지막 발행본은 작성자에게 넘긴 같은 사본을 `--notes` 로 붙인다. 사본이 없는 첫 발행에서는 `--notes` 없는 줄로 낸다.
 
 ```bash
 IC=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["input_commit"])' "$D/inputs.json")
+PREV=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("previous_daily") or "")' "$D/inputs.json")
 export PREPUB_DIR=$(mktemp -d /tmp/prepub-jp.XXXXXX)
-if git cat-file -e "$IC:japan/daily/$P.html" 2>/dev/null; then git show "$IC:japan/daily/$P.html" > "$PREPUB_DIR/prev_daily.html"; fi
-python3 scripts/prepub_review.py submit --section jp --date "$S" --html "$D/jpd_$S.html" --out "$PREPUB_DIR" --data-commit "$IC" --notes "$PREPUB_DIR/prev_daily.html"
+if [ -n "$PREV" ]; then
+python3 scripts/prepub_review.py submit --section jp --date "$S" --html "$D/jpd_$S.html" --out "$PREPUB_DIR" --data-commit "$IC" --notes "$D/root/$PREV"
+else
 python3 scripts/prepub_review.py submit --section jp --date "$S" --html "$D/jpd_$S.html" --out "$PREPUB_DIR" --data-commit "$IC"
+fi
 python3 scripts/prepub_review.py wait --dir "$PREPUB_DIR" --minutes 9
 python3 scripts/prepub_review.py split --review "$PREPUB_DIR/review.md" --html "$D/jpd_$S.html" --section jp --date "$S" --out "$PREPUB_DIR"
 ```
 
-   submit 은 두 줄 중 하나만(전날 글을 꺼냈으면 첫 줄). exit 10 이면 → 세우기(아래 4). `wait` 는 exit 11 인 동안 되풀이(그 사이 `renew`), exit 0 이면 `split`, exit 10 이면 → 세우기.
-2. 판정 — `$PREPUB_DIR/facts.md` 를 읽고 지적마다 근거를 직접 열어 가른다(PREPUB_REVIEW §2 의 표, 일본의 갈래는 §8). 근거는 `$D/root/` 의 사본, 직전 세션 파일은 같은 커밋에서 발행 스냅샷 → 후보 순으로 연다 — `git show "$IC":japan/data/daily/<P>.json`, 없으면(직전 세션 미발행) `git show "$IC":japan/data/daily/candidate/<P>.json`, 둘 다 없으면 직전 파일 없이 당일 후보만(검토기 프롬프트와 같은 순서). 당일 대비는 당일 후보 먼저. **고칠 것이 있으면** 아래 순서로 한다. 작성자(`japan-daily-writer`, `model: "opus"`)는 그 지적과 근거 값만 받아 그 문단만 고친다(뉴스 요약에서 온 오류는 그 기사의 자리표시 줄을 뺀다 — §8). **작성자 예산은 STEP 2 의 4회와 따로 2번**(수정 1 + 게이트 되돌림 1). 견해 절을 빼기로 했으면 조립 뒤 `tg_news.py strip` 을 조립된 판에 한다(조립이 body 에서 다시 만들어 앞의 strip 을 되살린다). 래퍼 뒤 STEP 3 의 「문단 / 요약」 짝을 다시 읽고, 견해 절을 뺐으면 최종 판에 그 절이 없는지 확인한다. 지적을 다 가른 뒤(고칠 것이 없어도) 그 판으로 `facts-done`.
+   submit 이 exit 10 이면 → 세우기(아래 4). `wait` 는 exit 11 인 동안 되풀이(그 사이 `renew`), exit 0 이면 `split`, exit 10 이면 → 세우기.
+2. 판정 — `$PREPUB_DIR/facts.md` 를 읽고 지적마다 근거를 직접 열어 가른다(PREPUB_REVIEW §2 의 표, 일본의 갈래는 §8). 근거는 `$D/root/` 의 사본, 직전 세션 파일은 같은 커밋에서 발행 스냅샷 → 후보 순으로 연다 — `git show "$IC":japan/data/daily/<P>.json`, 없으면(직전 세션 미발행) `git show "$IC":japan/data/daily/candidate/<P>.json`, 둘 다 없으면 직전 파일 없이 당일 후보만(검토기 프롬프트와 같은 순서). 당일 대비는 당일 후보 먼저. **고칠 것이 있으면** 아래 순서로 한다. 작성자(`japan-daily-writer`, `model: "opus"`)는 그 지적과 근거를 받아 그 문단만 고친다(뉴스 요약에서 온 오류는 그 기사의 자리표시 줄을 뺀다 — §8). 앞선 매크로 판단을 고치는 경우 처음 넘긴 직전 일간 사본 경로도 함께 준다. **작성자 예산은 STEP 2 의 4회와 따로 2번**(수정 1 + 게이트 되돌림 1). 견해 절을 빼기로 했으면 조립 뒤 `tg_news.py strip` 을 조립된 판에 한다(조립이 body 에서 다시 만들어 앞의 strip 을 되살린다). 래퍼 뒤 STEP 3 의 「문단 / 요약」 짝을 다시 읽고, 견해 절을 뺐으면 최종 판에 그 절이 없는지 확인한다. 지적을 다 가른 뒤(고칠 것이 없어도) 그 판으로 `facts-done`.
 
 ```bash
 python3 scripts/jp_daily_gates.py --invalidate "prepub review" --run-dir "$D" --session "$S"

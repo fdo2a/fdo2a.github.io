@@ -13,6 +13,7 @@
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +27,13 @@ from japan import daily_perf as PF  # noqa: E402
 from japan import daily_rates as RT  # noqa: E402
 from japan import daily_render as R  # noqa: E402
 from us.news_expand import expand  # noqa: E402
+
+
+def previous_daily(paths, session):
+    """가장 늦은 세션 이전 발행본 경로. 색인과 당일 이후의 글은 뺀다."""
+    return max((path for path in paths
+                if re.fullmatch(r'japan/daily/\d{4}-\d{2}-\d{2}\.html', path)
+                and Path(path).stem < session), default=None)
 
 
 def snapshot_path(root, session):
@@ -207,8 +215,10 @@ def cmd_diag(args):
         print(f'  ! {k}: {v}')
     for line in boj_lines(boj, args.root, R.titles(args.session)['comment']):
         print(line)
-    prev = Path(args.root) / 'japan' / 'daily' / f'{d["prev_session"]}.html'
-    print(f'직전 일간: {prev if prev.exists() else "없음(첫 회)"}')
+    root = Path(args.root)
+    prev = previous_daily((p.relative_to(root).as_posix() for p in (root / 'japan/daily').glob('*.html')),
+                          args.session)
+    print(f'직전 일간: {root / prev if prev else "없음"}')
     # 이른(16:30 예약) 후보나 필드가 없는 옛 형식 후보는 네이버 당일 JGB 를 놓쳤을 수 있다 — 다시 수집할 때까지
     # 발행하지 않는다(codex 구현 검토 #2·#3). 재수집도 실패하면 재시도 회차가 이어받는다.
     published = (Path(args.root) / 'japan' / 'data' / 'daily' / f'{args.session}.json').exists()

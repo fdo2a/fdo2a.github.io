@@ -241,7 +241,7 @@ def kr_news_prompt(post_path, date, notes=False):
 # 일본 일간 마감브리프(일본 설계 v1.5 §2.4) — 일본용 하나. `review_gate.SNAPSHOT` 에 `jp` 가 없어 공용 `prompt()` 를 못 쓴다.
 # 「보는 것」 ①-⑧ 은 발행 뒤 정정의 실제 꼴(10/27-11/19)이다. 코드가 쓴 문장·표·`data-ref` 값은 게이트가 대조를 끝냈다.
 # 근거 안내는 근거 커밋에 실제로 있는 경로만 싣는다(§2.3, `_jp_evidence`). 공용 `NOTES_LINE`(노트 = 원인의 정본)은 쓰지
-# 않는다 — 일본의 노트는 전날 글이다. 문체 부분은 KR 과 같이 붙인다(러너가 답 끝 표식을 요구한다).
+# 않는다 — 일본의 노트는 마지막 발행본이다. 문체 부분은 KR 과 같이 붙인다(러너가 답 끝 표식을 요구한다).
 JP_DAILY_PROMPT = """읽기 전용으로 검토만 해 줘. 파일을 고치지 말고 지적만 목록으로 돌려줘.
 
 대상: `{post}` (한국어 일본 증시 일간 마감브리프 — 발행 전 초안)
@@ -275,8 +275,9 @@ JP_DAILY_PROMPT = """읽기 전용으로 검토만 해 줘. 파일을 고치지 
 지적마다 «위치(절과 첫 문장, 기사 블록이면 guid) / 무엇이 틀렸나 / 무엇이 맞나(근거 파일과 값)»으로.
 지적이 없으면 목록 자리에 「지적 없음」이라고만 적는다.
 """
-JP_NOTES = ' 전날 글(`research_notes.md`)은 흐름 참고다.'
-JP_NOTES_LINE = ('\n`research_notes.md` 는 전날 글이다(작성자가 흐름 참고로 읽은 판) — 흐름 참고용이고 사실의 근거가 아니다.\n')
+JP_NOTES = ' 마지막 발행본(`research_notes.md`)은 앞서 지면에 쓴 매크로 판단과 시장 흐름을 확인하는 데 쓴다.'
+JP_NOTES_LINE = ('\n`research_notes.md` 는 작성자가 읽은 마지막 발행본이다. 직전 거래일과 날짜가 다를 수 있다. '
+                 '매크로 절이 앞선 판단을 정확히 이어받았는지 확인하고, 오늘 발표와 수치는 위 근거 데이터에서 대조한다.\n')
 # 직전 세션 파일 — 근거 커밋에 있는 것 하나만 가리킨다(§2.3). 직전 세션이 발행되지 않은 날(11/24 ← 11/20)은 후보뿐이다.
 JP_PREV = {
     'published': '- `japan/data/daily/{p}.json` — 직전 세션({p}) 발행 스냅샷.\n',
@@ -313,7 +314,7 @@ def _jp_evidence(root, commit, date):
 
 
 def jp_daily_prompt(root, commit, post_path, date, notes=False):
-    """일본 일간 — 일본 프롬프트 + 문체 지적(KR 과 같다). 노트(전날 글)가 있을 때만 그 파일을 말한다."""
+    """일본 일간 — 일본 프롬프트 + 문체 지적(KR 과 같다). 마지막 발행본이 있을 때만 그 파일을 말한다."""
     body = JP_DAILY_PROMPT.format(post=post_path, date=date, evidence=_jp_evidence(root, commit, date),
                                   notes=JP_NOTES if notes else '')
     if notes:
@@ -387,7 +388,7 @@ def build(root, section, date, html_path, out_dir, rid=None, notes_path=None, da
     공간)가 둘 다 있어야 하고, 작업 공간의 파일을 그 커밋의 판과 맞댄다(`NEWS_WS_FILES`).
     `stance_next` 는 KR 일간만 — 작성자가 낸 `kr_stance_next.json` 경로. 그 JSON 을 프롬프트 끝에 붙인다(KR 설계 §2.2).
     일본 일간(`jp`)은 `data_commit`(실행 폴더 `inputs.json` 의 `input_commit`)이 늘 있어야 한다 — 작성자는 레포가 아니라
-    그 커밋에서 꺼낸 `$D/root/` 만 읽었다. `notes_path` 는 작성자가 흐름 참고로 받은 전날 글(일본 설계 v1.5 §2.2).
+    그 커밋에서 꺼낸 `$D/root/` 만 읽었다. `notes_path` 는 작성자가 읽은 마지막 발행본 사본이다.
     """
     if section in WEEKLY_POST:
         if notes_path or data_commit or workspace or stance_next is not None:

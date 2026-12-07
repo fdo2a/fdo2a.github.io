@@ -89,6 +89,16 @@ def _blob(root, commit, rel):
     return r.stdout
 
 
+def _previous_daily(root, commit, session):
+    from build_japan_daily import previous_daily
+
+    result = subprocess.run(['git', '-C', root, 'ls-tree', '--name-only', commit, 'japan/daily/'],
+                            capture_output=True, text=True)
+    if result.returncode:
+        raise GateError(f'{commit[:10]} 의 일본 일간 목록을 읽지 못했다: {result.stderr.strip()}')
+    return previous_daily(result.stdout.splitlines(), session)
+
+
 BOJ = 'japan/data/boj'
 BOJ_COVERED = f'{BOJ}/covered.json'
 
@@ -208,6 +218,9 @@ def pin(root, run_dir, session):
     commit = _commit(root)
     blobs = {rel: _blob(root, commit, rel) for rel in inputs(session)}
     blobs.update(boj_blobs(root, commit, session))
+    prev = _previous_daily(root, commit, session)
+    if prev:
+        blobs[prev] = _blob(root, commit, prev)
     os.makedirs(os.path.join(run_dir, 'root'))
     for rel, b in blobs.items():
         if b is None:
@@ -222,7 +235,7 @@ def pin(root, run_dir, session):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, 'wb') as fh:
             fh.write(b)
-    rec = {'run_id': run_id, 'session': session, 'input_commit': commit,
+    rec = {'run_id': run_id, 'session': session, 'input_commit': commit, 'previous_daily': prev,
            'files': {rel: (sha256(b) if b is not None else None) for rel, b in blobs.items()}}
     rec['research'] = research_record(research)
     _write_atomic(os.path.join(run_dir, 'inputs.json'), rec)
@@ -237,13 +250,14 @@ def _write_atomic(path, obj):
     os.replace(tmp, path)
 
 
-def gate_commands(run_dir, session, html):
+def gate_commands(run_dir, session, html, *, require_macro_view=False):
     """다섯 게이트 — 오케스트레이터 STEP 3 의 순서 그대로, 입력은 D/root 사본만."""
     py, root = sys.executable, os.path.join(run_dir, 'root')
     sc = lambda name: os.path.join(HERE, name)  # noqa: E731
+    macro = ['--require-macro-view'] if require_macro_view else []
     return [
         ('apply_readability', [py, sc('apply_readability.py'), html]),
-        ('check_japan_daily', [py, sc('check_japan_daily.py'), '--session', session, '--root', root, '--html', html]),
+        ('check_japan_daily', [py, sc('check_japan_daily.py'), *macro, '--session', session, '--root', root, '--html', html]),
         ('check_news', [py, sc('check_news.py'), '--html', html, '--datadir', os.path.join(root, 'japan', 'data'),
                         '--market', 'jp-daily', '--date', session]),
         ('check_readability', [py, sc('check_readability.py'), '--strict', html]),
@@ -331,7 +345,10 @@ def run_gates(run_dir, session, commands=None):
     if bad:
         return fail('연구 원장 사본: ' + ' / '.join(bad))
     research_before = research_copy(run_dir)
-    cmds = (commands or gate_commands)(run_dir, session, html)
+    if commands is None:
+        cmds = gate_commands(run_dir, session, html, require_macro_view='previous_daily' in rec)
+    else:
+        cmds = commands(run_dir, session, html)
     results, before = [], None
     for i, (name, argv) in enumerate(cmds):
         r = subprocess.run(argv, capture_output=True, text=True, cwd=REPO)

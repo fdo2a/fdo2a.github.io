@@ -50,6 +50,7 @@ def main(argv=None):
     ap.add_argument('--session', required=True)
     ap.add_argument('--html', default=None)
     ap.add_argument('--root', default='.')
+    ap.add_argument('--require-macro-view', action='store_true', help='매크로 판단을 이어 쓰는 새 발행 실행')
     args = ap.parse_args(argv)
     path = args.html or os.path.join(args.root, 'japan', 'daily', f'{args.session}.html')
     with open(path, encoding='utf-8') as fh:
@@ -70,7 +71,8 @@ def main(argv=None):
         boj, boj_err = None, f'일본은행 절을 판정할 수 없다 — {e}'
     research = load_research(args.root, args.session) if R.judgment_layout(html, args.session) == 'new' else None
     v = daily_gate.check(html, snap, args.session, filename=os.path.basename(path), news=news, tg=tg, pairs=pairs,
-                         boj=boj, stocks=stocks, research=research, warn=warn)
+                         boj=boj, stocks=stocks, research=research, warn=warn,
+                         require_macro_view=args.require_macro_view)
     for w in warn:                                  # 막지 않는 알림 — 「경고:」 로 시작하는 독립 줄(재검사가 위반 비교에서 뺀다)
         print(f'경고: {w}')
     if boj_err:

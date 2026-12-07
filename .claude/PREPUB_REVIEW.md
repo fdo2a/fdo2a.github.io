@@ -245,8 +245,8 @@ KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`k
 글 `$D/jpd_$S.html`(`D` = 실행 폴더). 설계: `../plans/attachments/2026-11-17-prepub-all/jp_prepub_design_v1.md` v1.5(로컬).
 
 - **자리**: STEP 3(래퍼·견해 문단 대조·strip) 뒤, STEP 4-1(발행기) 앞. `export PREPUB_DIR=$(mktemp -d /tmp/prepub-jp.XXXXXX)`.
-  근거 커밋 = `$D/inputs.json` 의 `input_commit`(`IC`, `--data-commit "$IC"` 필수 — 없으면 exit 10 → §5). 전날 글
-  `japan/daily/<P>.html` 이 `IC` 에 있으면 꺼내 `--notes` 로 붙인다(없는 날은 `--notes` 없이). 프롬프트는 그 커밋에 실제로 있는
+  근거 커밋 = `$D/inputs.json` 의 `input_commit`(`IC`, `--data-commit "$IC"` 필수 — 없으면 exit 10 → §5). 작성자가 받은
+  마지막 발행본 사본(`previous_daily`)을 `--notes` 로 붙인다(없으면 `--notes` 없이). 프롬프트는 그 커밋에 실제로 있는
   직전 세션 파일만 가리킨다(`daily/<P>.json` → 없으면 `daily/candidate/<P>.json`). 기사 본문은 근거 폴더에 없다.
 - **판정 표시를 달지 않는다** — 기다리는 동안과 고치는 동안 9분마다 표시 없는 `renew "$KEY"` 만. 죽으면 재시도가 새 `run_id` 로
   처음부터 다시 쓰고 다시 검토한다.
