@@ -1,0 +1,39 @@
+{
+ "run_id": "jpd-2026-12-07-1796636109-32102",
+ "session": "2026-12-07",
+ "input_commit": "ed755d8df87246ace6de3559654d4059aeec3a9a",
+ "html_sha256": "b779e4501792986ce5f394be92b2be207a01b3fbe891758a53b858f04975a372",
+ "snapshot_sha256": "60a707e462f9c8212fc98513af694038c38b93b91c70c583285f2486ae47d41d",
+ "news_sha256": "5c9b2c61213d1ef7241daf5c8a25e3f32ca8bcc41cac256671c0ab3caf31f2c7",
+ "telegram_sha256": "ac0cbe1f1055f23b43ef6698da6b1eb6347dbe8610a9e13b591c74063cd5ac95",
+ "stock_news_sha256": "1b3e160c35c6000cb1e075e44a4bf039b37fb06874f5833b20d79fc7e95fbf67",
+ "title": "일본 증시 마감 — 반도체 매도에 닛케이 이틀 연속 하락, 엔은 인상 보도에도 소폭 강세에 그쳐",
+ "summary": "닛케이 평균은 AI·반도체주 매도로 이틀 연속 내렸지만 엔은 소폭 강해지는 데 그치고 금리도 거의 움직이지 않아, 위험 회피가 환율·금리로는 번지지 않았다.",
+ "research_sha256": "0341feb406b5114cf2578259924cce1ce6cbe9d49ed7a56b6a8bb0855a4988ba",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "finished_at": "2026-12-07T09:51:36.374220+00:00",
+ "published_at": "2026-12-07T09:51:45.551462+00:00"
+}

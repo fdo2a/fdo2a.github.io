@@ -1,0 +1,50 @@
+{
+ "section": "jp",
+ "date": "2026-12-07",
+ "request_id": "jp-2026-12-07-e41196988c8c",
+ "draft_sha": "26fb5f92c8bcfc6a0c91093540f6c9a85985f556",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 1,
+ "style_excluded": 1,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 7,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "자동차 수출이 상방을 받쳤다"
+  }
+ ],
+ "recorded_at": "2026-12-07T09:51:41Z",
+ "facts_done": true,
+ "final_sha256": "b779e4501792986ce5f394be92b2be207a01b3fbe891758a53b858f04975a372",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "중요 광물 안정 조달에 목처 섰다",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "protected"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
