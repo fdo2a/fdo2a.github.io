@@ -53,8 +53,8 @@
       "category": "policy",
       "feed": "stocks",
       "body_chars": 352,
-      "body_file": "09-policy.txt",
-      "summary_note": "분량 벗어남 240자"
+      "body_file": "01-policy.txt",
+      "summary_note": "분량 벗어남 246자"
     },
     {
       "guid": "409c137dd3035b3fee8326599b8911b627e05566",
@@ -203,7 +203,7 @@
   "lists_covered": true,
   "lists_settled": true,
   "official_ok": true,
-  "attempts": 1,
+  "attempts": 2,
   "settled_why": null,
   "retry": []
 }
