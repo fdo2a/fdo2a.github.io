@@ -407,7 +407,6 @@
   ],
   "_sessions": {
     "2026-12-07": {
-      "flows": {},
       "industry": {
         "비철금속": 11.44,
         "소프트웨어": 11.19,
@@ -641,7 +640,15 @@
         "출판",
         "광고",
         "항공사"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-12-07": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
     }
   }
 }
