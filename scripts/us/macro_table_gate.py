@@ -30,7 +30,6 @@ DASHES = ('', '—', '-', '–')
 # 다시 돌리므로, 소급하면 이 날 이전 글의 정정이 전부 막힌다. 발행본이 표식을 쓰는지로
 # 가르면 표식을 통째로 빼는 쪽으로 우회된다 — 날짜로 가른다.
 FIRST_SESSION = '2026-09-23'
-RELEASE_PROSE_FROM = '2026-12-08'
 
 _TABLE = re.compile(r'(?is)<table\b[^>]*>(.*?)</table>')
 _TR = re.compile(r'(?is)<tr\b([^>]*)>(.*?)</tr>')
@@ -121,9 +120,6 @@ def _header_index(head, label):
 
 
 def check_tables(section, econ, metrics, report_date):
-    if report_date and report_date >= RELEASE_PROSE_FROM:
-        return (['§9: 경제지표는 발표문을 바탕으로 본문에서 설명한다 — 4축 상시 지표표를 뺀다']
-                if _MARK.search(section or '') else [])
     if not econ or not report_date or report_date < FIRST_SESSION:
         return []
     want = _expected(econ, metrics, report_date)

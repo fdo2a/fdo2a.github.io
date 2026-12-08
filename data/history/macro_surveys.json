@@ -1,0 +1,62 @@
+{
+  "cb_confidence": {
+    "previous": 91.9,
+    "publisher_url": "https://www.conference-board.org/topics/consumer-confidence/",
+    "ref_month": "2026-11",
+    "release_doc": "cb_confidence",
+    "released_at": "2026-11-24",
+    "source_url": "https://alternativemarkets.ai/api/v1/calendar?country=US&from=2026-11-24&to=2026-11-24&category=Consumer+Sentiment",
+    "value": 103.3
+  },
+  "ism_manufacturing": {
+    "previous": 55.5,
+    "publisher_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/",
+    "ref_month": "2026-11",
+    "release_doc": "ism_manufacturing",
+    "released_at": "2026-12-01",
+    "source_url": "https://alternativemarkets.ai/api/v1/calendar?country=US&from=2026-12-01&to=2026-12-01&category=Business+Confidence",
+    "value": 55.4
+  },
+  "ism_services": {
+    "previous": 54.5,
+    "publisher_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/",
+    "ref_month": "2026-11",
+    "release_doc": "ism_services",
+    "released_at": "2026-12-03",
+    "source_url": "https://alternativemarkets.ai/api/v1/calendar?country=US&from=2026-12-03&to=2026-12-03&category=Business+Confidence",
+    "value": 55.8
+  },
+  "sp_composite": {
+    "pdf_url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/c2c72bbfae2a430b97691b7ac7607707",
+    "previous": 55.9,
+    "publisher_url": "https://pmi.spglobal.com/Public/Release/PressReleases",
+    "ref_month": "2026-11",
+    "release_doc": "sp_services",
+    "released_at": "2026-12-03",
+    "source_url": "https://alternativemarkets.ai/api/v1/calendar?country=US&from=2026-12-03&to=2026-12-03&category=Business+Confidence",
+    "stage": "final",
+    "value": 53.7
+  },
+  "sp_manufacturing": {
+    "pdf_url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/0a6ec0b6d2f841998f92ddc0ba9cab82",
+    "previous": 54.9,
+    "publisher_url": "https://pmi.spglobal.com/Public/Release/PressReleases",
+    "ref_month": "2026-11",
+    "release_doc": "sp_manufacturing",
+    "released_at": "2026-12-01",
+    "source_url": "https://alternativemarkets.ai/api/v1/calendar?country=US&from=2026-12-01&to=2026-12-01&category=Business+Confidence",
+    "stage": "final",
+    "value": 53.8
+  },
+  "sp_services": {
+    "pdf_url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/c2c72bbfae2a430b97691b7ac7607707",
+    "previous": 56.1,
+    "publisher_url": "https://pmi.spglobal.com/Public/Release/PressReleases",
+    "ref_month": "2026-11",
+    "release_doc": "sp_services",
+    "released_at": "2026-12-03",
+    "source_url": "https://alternativemarkets.ai/api/v1/calendar?country=US&from=2026-12-03&to=2026-12-03&category=Business+Confidence",
+    "stage": "final",
+    "value": 53.8
+  }
+}

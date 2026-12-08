@@ -1,6 +1,8 @@
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from us import macro_lens
 from us import survey_releases as surveys
 
@@ -108,9 +110,48 @@ def test_growth_tables_show_phase_scope_and_date():
     assert services['released_at'] == '2026-11-23'
     assert services['benchmark'] == 50
     assert lens['rows']['cb_confidence']['benchmark'] is None
-    assert 'ism_services' not in lens['rows']
+    assert lens['rows']['ism_services']['value'] is None
     html = macro_lens.render_tables(lens).split('<!--T:lens-growth-->')[1].split('<!--/T:lens-growth-->')[0]
     assert 'ml:rows.sp_services.value">54.7<' in html
     assert 'ml:rows.cb_confidence.prev">91.9<' in html
     assert '2026년 11월 확정치' in html
     assert '발표 11월 23일' in html
+
+
+def test_daily_table_carries_last_verified_survey_and_keeps_release_date(tmp_path, monkeypatch):
+    calls = []
+
+    def collect(day, due):
+        calls.append(day)
+        if day == '2026-12-03':
+            return surveys.latest(NOVEMBER, day), {}
+        return {}, {'ism_services': '예정된 발표의 결과를 확인하지 못했다'} if due else {}
+
+    monkeypatch.setattr(surveys, 'collect', collect)
+    surveys.update_snapshot(tmp_path, '2026-12-03', {'ism_services'})
+    quiet, errors = surveys.update_snapshot(tmp_path, '2026-12-07', set())
+    assert not errors
+    assert calls == ['2026-12-03']
+    lens = macro_lens.build({'surveys': quiet}, '2026-12-07', as_of_kst='2026-12-08',
+                            collected_at='2026-12-07T22:00:00Z')
+    assert lens['rows']['ism_services']['value'] == 55.8
+    assert lens['rows']['ism_services']['released_at'] == '2026-12-03'
+    assert '발표 12월 3일' in macro_lens.render_tables(lens)
+
+    failed, errors = surveys.update_snapshot(tmp_path, '2027-01-07', {'ism_services'})
+    assert failed['ism_services']['value'] == 55.8
+    assert 'ism_services' in errors
+
+    past, _ = surveys.update_snapshot(tmp_path, '2026-12-01', set())
+    assert 'ism_services' not in past
+    assert past['ism_manufacturing']['value'] == 55.4
+
+
+def test_corrupt_snapshot_is_left_in_place(tmp_path, monkeypatch):
+    path = tmp_path / 'history' / 'macro_surveys.json'
+    path.parent.mkdir()
+    path.write_text('corrupt', encoding='utf-8')
+    monkeypatch.setattr(surveys, 'collect', lambda *_: (surveys.latest(NOVEMBER, '2026-12-03'), {}))
+    with pytest.raises(ValueError):
+        surveys.update_snapshot(tmp_path, '2026-12-03', {'ism_services'})
+    assert path.read_text(encoding='utf-8') == 'corrupt'

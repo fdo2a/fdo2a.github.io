@@ -175,7 +175,12 @@ def main():
                  | {t for pair in L.cl_candidates(rd) for t in pair})
     futs, fut_err = fetch_yf(fut, '3mo')
     pe, pe_err = fetch_spy_pe()
-    surveys, survey_errors = survey_releases.collect(rd, scheduled)
+    try:
+        surveys, survey_errors = survey_releases.update_snapshot(dd, rd, scheduled)
+    except (OSError, ValueError) as exc:
+        why = f'민간 설문 저장본 오류 ({type(exc).__name__})'
+        print(why, file=sys.stderr)
+        surveys, survey_errors = {}, dict.fromkeys(L.SURVEY_KEYS, why)
 
     inputs = {'fred': fred, 'fred_err': fred_err, 'yf': {**vol, **futs}, 'yf_err': {**vol_err, **fut_err},
               'spy_pe': pe, 'spy_pe_err': pe_err, 'naver': naver, 'naver_err': naver_err,
@@ -188,7 +193,7 @@ def main():
         lens = L.build(inputs, rd, as_of_kst=as_of_kst.isoformat(),
                        collected_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'), run_id=os.environ.get('GITHUB_RUN_ID'),
                        source=SOURCE)
-        tables = L.render_tables(lens, rings=('financial', 'fedpath', 'priced'))
+        tables = L.render_tables(lens)
     except Exception as e:          # 계산 버그 — 어제 파일이 남지 않게 실패 판으로 덮는다
         lens = {'report_date': rd, 'collected_at': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                 'collect': C.failed(rd, SOURCE, f'{type(e).__name__}: {e}'),
@@ -198,6 +203,8 @@ def main():
         code = 1
     lens['fred_transport'] = transport
     lens['scheduled_releases'] = sorted(scheduled)
+    if survey_errors:
+        lens['survey_refresh_errors'] = survey_errors
     with open(os.path.join(dd, 'macro_lens.json'), 'w', encoding='utf-8') as fh:
         json.dump(lens, fh, ensure_ascii=False, indent=1)
         fh.write('\n')

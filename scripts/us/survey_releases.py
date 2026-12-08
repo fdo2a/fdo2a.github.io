@@ -7,6 +7,7 @@ import math
 import re
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .fred import _ssl_context
@@ -216,3 +217,30 @@ def collect(report_date, due):
                 if pdf:
                     row['pdf_url'] = pdf
     return rows, errors
+
+
+def update_snapshot(datadir, report_date, due):
+    """Carry verified prints forward, including their original release dates."""
+    path = Path(datadir) / 'history' / 'macro_surveys.json'
+    try:
+        saved = json.loads(path.read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        saved = {}
+    if not isinstance(saved, dict):
+        raise ValueError('invalid macro survey snapshot')
+    rows, errors = collect(report_date, due) if due else ({}, {})
+    updated = dict(saved)
+    for key, row in rows.items():
+        previous = saved.get(key, {})
+        if row['released_at'] >= previous.get('released_at', ''):
+            if (row['released_at'] == previous.get('released_at') and row['value'] == previous.get('value')
+                    and 'pdf_url' in previous and 'pdf_url' not in row):
+                row = {**row, 'pdf_url': previous['pdf_url']}
+            updated[key] = row
+    if updated != saved:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_suffix('.tmp')
+        temp.write_text(json.dumps(updated, ensure_ascii=False, indent=2, sort_keys=True) + '\n',
+                        encoding='utf-8')
+        temp.replace(path)
+    return {key: row for key, row in updated.items() if row['released_at'] <= report_date}, errors

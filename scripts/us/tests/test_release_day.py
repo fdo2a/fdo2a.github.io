@@ -1,7 +1,6 @@
 import json
 
 from us import release_day
-from us import macro_table_gate
 from us import survey_releases
 
 
@@ -15,13 +14,6 @@ def test_due_dates_survive_same_session_calendar_regeneration():
     assert release_day.due(old, '2026-12-10') == {'cpi'}
     carry = release_day.retain(old, [], '2026-12-10')
     assert release_day.due({'collection_events': carry}, '2026-12-10') == {'cpi'}
-
-
-def test_release_prose_editions_no_longer_require_the_dashboard():
-    econ = [{'name': 'CPI MoM', 'axis': 'Inflation', 'actual': 0.3, 'previous': 0.2}]
-    assert macro_table_gate.check_tables('', econ, None, '2026-12-07')
-    assert macro_table_gate.check_tables('', econ, None, '2026-12-08') == []
-    assert macro_table_gate.check_tables('<tr data-indicator="CPI MoM">', econ, None, '2026-12-08')
 
 
 def test_series_history_is_reused_between_release_dates(tmp_path):
