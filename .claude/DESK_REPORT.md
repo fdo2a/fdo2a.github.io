@@ -27,6 +27,19 @@ Verify claims against the sources and snapshots permitted by the report's runboo
 Use the skill's references for the report's language and genre. Follow the runbook's
 source language and translation direction.
 Preserve facts, figures, attribution, and the strength of causal claims and judgments.
+Write the whole report for a reader who has read none of the earlier editions.
+Name the market, asset, evidence, and current judgment in the relevant section.
+When keeping or changing a prior view, state its substance and date where they
+matter, then explain what today's evidence does to it. Open the strategic
+implications with the current view and the main reason for it. Later sections can
+point to a named section in the same report for shared context. Keep the evidence
+and the condition for revising a judgment clear wherever the judgment is made.
+
+Verify facts and strengthen source attribution before polishing the prose.
+Read the full report in order as a first-time reader. Keep related
+observations and their qualifications together, and split a sentence where the
+change of subject or reasoning makes it easier to follow.
+
 Keep required sections, HTML markers, and generated text under their existing
 contracts. This checklist belongs to the author or translator's existing review.
 
