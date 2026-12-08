@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-07",
  "status": "none",
- "reason": "analysis_unverified",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-08T05:42:51+00:00",
- "cutoff_at": "2026-12-08T05:42:51+00:00",
+ "reason": "schema_invalid",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-08T06:01:22+00:00",
+ "cutoff_at": "2026-12-08T06:01:22+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "2c25e604530e2565cdc93411ac9d62c518f90018d4b2517deef15d0d42f71579"
  },
  "counts": {
-  "harvest": 168,
+  "harvest": 164,
   "candidates": 1,
   "articles": [
    4
@@ -29,44 +29,41 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 69104,
-   "out": 17222
+   "in": 71840,
+   "out": 19100
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "aljazeera.com": "ok",
    "bbc.co.uk": "short"
   },
   "notes": [],
-  "gdelt": "ok",
+  "gdelt": "throttled",
   "grounded": {
-   "claims": "6/6",
-   "pairs": "3/3",
-   "obs": "5/5"
+   "claims": "8/8",
+   "pairs": "4/4",
+   "obs": "7/7"
   },
   "verified": {
-   "pairs": 2,
-   "claims": 4,
-   "obs": 5,
+   "pairs": 3,
+   "claims": 6,
+   "obs": 7,
    "strict_pairs": 1,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
-    "edges[1]",
+    "edges[0]",
     "memo[1]",
-    "memo[2]"
+    "structure",
+    "worry.moderate[0]"
    ],
-   "outcome": "partial",
-   "remaining": [
-    "edges[2]:unverified",
-    "worry.moderate[0]:unverified",
-    "worry.unlikely[0]:unverified"
-   ]
+   "outcome": "fixed",
+   "remaining": []
   }
  },
  "event": {
@@ -75,9 +72,7 @@
   "trigger": []
  },
  "problems": [
-  "edges[2]:unverified",
-  "worry.moderate[0]:unverified",
-  "worry.unlikely[0]:unverified"
+  "claims"
  ],
- "content_hash": "6e45f34e1f372dac"
+ "content_hash": "544fca4268121b40"
 }
