@@ -478,9 +478,8 @@ def fred_yields():
 # deterministic). transform: level | mom_pct | yoy_pct | mom_diff. units label is what the
 # report prints. An optional sixth element: `role` ('anatomy' = on the page and dissected,
 # never scored; default scored) and `scale` (FRED value x scale = the printed value).
-# Not here, so a table line only until stage B (2026-11-08): ISM, S&P Global PMI, CB
-# Confidence, NY Fed inflation expectations. ADP and the Philadelphia Fed are on FRED;
-# ADP stays out of stage A (its release text is not ours to read, so no components).
+# ISM, S&P Global US PMI and Conference Board confidence come from the macro lens.
+# ADP and NY Fed inflation expectations remain part of the brief's web research.
 ECON = [
     ('Labor', 'JOLTS Job Openings', 'JTSJOL', 'level', 'K'),
     ('Labor', 'Initial Jobless Claims', 'ICSA', 'level', ''),
@@ -1973,8 +1972,9 @@ def main():
                'note': 'Actual/Previous/ref_period are authoritative FRED values. '
                        'Forecast/consensus and release dates are NOT here — the agent adds '
                        'those from web only for recently-released indicators. '
-                       'Indicators absent from this list (ISM, S&P Global PMI, ADP, CB '
-                       'Confidence, NY Fed inflation exp) are web-sourced. role=anatomy rows '
+                       'ISM, S&P Global US PMI and Conference Board consumer confidence '
+                       'are in macro_lens.json. ADP and NY Fed inflation expectations '
+                       'are web-sourced. role=anatomy rows '
                        '(Philly Fed) are dissected but never scored.',
                'trend_note_ko': TREND_NOTE_KO,
                'indicators': econ,

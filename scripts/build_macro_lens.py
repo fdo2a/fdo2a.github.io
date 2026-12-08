@@ -22,13 +22,14 @@ from common import collect_status as C  # noqa: E402
 from us import fomc_official  # noqa: E402
 from us import macro_lens as L  # noqa: E402
 from us import naver_yields  # noqa: E402
+from us import survey_releases  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
 NAVER = ('https://m.stock.naver.com/front-api/marketIndex/prices?category=bond&reutersCode={code}'
          '&page=1&pageSize={size}')
 # 1달 변화에 22거래일 + 휴장 여유. 차트 주소(pricesByPeriod)는 장중 틱이라 쓰지 않는다.
 NAVER_PAGE = 40
-SOURCE = 'FRED·야후·네이버'
+SOURCE = 'FRED·야후·네이버·Alternative Markets.AI'
 
 
 def _ssl():
@@ -166,12 +167,14 @@ def main():
                  | {t for pair in L.cl_candidates(rd) for t in pair})
     futs, fut_err = fetch_yf(fut, '3mo')
     pe, pe_err = fetch_spy_pe()
+    surveys, survey_errors = survey_releases.collect(rd)
 
     inputs = {'fred': fred, 'fred_err': fred_err, 'yf': {**vol, **futs}, 'yf_err': {**vol_err, **fut_err},
               'spy_pe': pe, 'spy_pe_err': pe_err, 'naver': naver, 'naver_err': naver_err,
               'us_yields': md.get('yields') or {}, 'yield_hist': yield_hist(dd),
               'meetings': meetings, 'fomc_reason': fomc_reason,
-              'calendar': _read(os.path.join(dd, 'calendar.json'))}
+              'calendar': _read(os.path.join(dd, 'calendar.json')),
+              'surveys': surveys, 'survey_errors': survey_errors}
     code = 0
     try:
         lens = L.build(inputs, rd, as_of_kst=as_of_kst.isoformat(),

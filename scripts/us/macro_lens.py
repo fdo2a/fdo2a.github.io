@@ -64,6 +64,12 @@ META = {
     'saving_rate': ('개인 저축률', 'growth', None, 'pct', 'monthly', 'BEA(FRED)'),
     'permits': ('건축허가(연율)', 'growth', None, 'k_units', 'monthly', 'Census(FRED)'),
     'mortgage30': ('30년 고정 모기지 금리', 'growth', None, 'pct', 'weekly', '프레디맥(FRED)'),
+    'ism_manufacturing': ('ISM 제조업 PMI', 'growth', None, 'index', 'monthly', 'ISM'),
+    'ism_services': ('ISM 서비스업 PMI', 'growth', None, 'index', 'monthly', 'ISM'),
+    'sp_manufacturing': ('S&P Global 미국 제조업 PMI', 'growth', None, 'index', 'monthly', 'S&P Global'),
+    'sp_services': ('S&P Global 미국 서비스업 PMI', 'growth', None, 'index', 'monthly', 'S&P Global'),
+    'sp_composite': ('S&P Global 미국 종합 PMI', 'growth', None, 'index', 'monthly', 'S&P Global'),
+    'cb_confidence': ('컨퍼런스보드 소비자신뢰지수', 'growth', None, 'index', 'monthly', '컨퍼런스보드'),
     # 금융 여건
     'fed_target_lower': ('정책금리 목표 범위 하단', 'financial', None, 'pct', 'daily', '연준(FRED)'),
     'fed_target_upper': ('정책금리 목표 범위 상단', 'financial', None, 'pct', 'daily', '연준(FRED)'),
@@ -106,12 +112,13 @@ META = {
 }
 
 # 표에 싣는 행(2026-12-04 사용자 「꼭 다 볼 필요는 없는 것들은 글에서 빼. 대신 수집은 해서 레포트를
-# 만드는데는 활용하고」). 고리마다 결론을 따라가는 데 필요한 3-7행만 독자에게 보인다. 나머지는 그대로 모아
+# 만드는데는 활용하고」). 고리마다 결론을 따라가는 데 필요한 행만 독자에게 보인다. 나머지는 그대로 모아
 # `macro_lens.json` 에 남고(`in_table: false`) 작성자가 근거로 읽는다 — `ml:` 칸도 그대로 유효하다.
 TABLE_KEYS = frozenset({
     'core_pce_3m', 'core_pce_yoy', 'supercore_pce_3m', 'infl_exp_1y',
     'unrate', 'payroll_3m', 'vu_ratio', 'eci_wages_yoy',
     'gdpnow', 'saving_rate', 'mortgage30',
+    'ism_manufacturing', 'ism_services', 'sp_manufacturing', 'sp_services', 'sp_composite', 'cb_confidence',
     'real_policy_rate', 'policy_vs_rstar', 'ccc_oas', 'nfci', 'sloos_ci_large',
     'ff_post_m1', 'ff_gap_m1', 'ff_implied_6m', 'ff_gap_6m',
     'vix', 'spy_trailing_pe', 'move', 'spread_de_2y', 'spread_jp_2y', 'wti_m1_m6', 'gvz',
@@ -123,7 +130,9 @@ SIGNED_VALUE = frozenset({'policy_vs_rstar', 'payroll_3m', 'ff_gap_m1', 'ff_gap_
                           'spread_gb_10y', 'spread_jp_10y'})
 DECIMALS = {'pct': 2, 'pp': 2, 'bp': 0, 'index': 2, 'ratio': 2, 'usd': 2, 'persons_k': 0, 'k_units': 0,
             'count': 0, 'pctile': 0}
-KEY_DECIMALS = {'real_ahe_index': 3}
+SURVEY_KEYS = ('ism_manufacturing', 'ism_services', 'sp_manufacturing', 'sp_services',
+               'sp_composite', 'cb_confidence')
+KEY_DECIMALS = {'real_ahe_index': 3, **dict.fromkeys(SURVEY_KEYS, 1)}
 UNIT = {'pct': '%', 'pp': '%p', 'bp': 'bp', 'index': '', 'ratio': '배', 'usd': '달러', 'persons_k': 'K',
         'k_units': 'K', 'count': '', 'pctile': '%'}
 MAX_DECIMALS = 3
@@ -633,6 +642,21 @@ def _growth(b, as_of_kst):
         d, v = rows[-1]
         b.put('mortgage30', v, None, 'MORTGAGE30US', prev=rows[-2][1] if len(rows) > 1 else None,
               observed_at=d, ref_period=ko_day(d) + ' 주')
+    surveys = b.inputs.get('surveys') or {}
+    errors = b.inputs.get('survey_errors') or {}
+    for key in SURVEY_KEYS:
+        row = surveys.get(key)
+        if not row:
+            b.put(key, None, errors.get(key) or '최근 발표치를 확인하지 못했다')
+            continue
+        ref = ko_month(row['ref_month'])
+        phase = {'flash': ' 속보치', 'final': ' 확정치'}.get(row.get('stage'), '')
+        benchmark = None if key == 'cb_confidence' else 50
+        gap = row['value'] - benchmark if benchmark is not None else None
+        b.put(key, row['value'], prev=row['previous'], benchmark=benchmark, gap=gap,
+              observed_at=row['released_at'], released_at=row['released_at'], ref_period=ref + phase)
+        b.rows[key].update({field: row[field] for field in
+                            ('stage', 'release_doc', 'publisher_url', 'pdf_url', 'source_url') if field in row})
 
 
 def _financial(b):
