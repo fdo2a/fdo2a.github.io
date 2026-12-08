@@ -50,6 +50,7 @@ def main(argv=None):
     ap.add_argument('--session', required=True)
     ap.add_argument('--html', default=None)
     ap.add_argument('--root', default='.')
+    ap.add_argument('--approved-news', help='검수된 일본어 원본 발행의 뉴스 자료')
     ap.add_argument('--require-macro-view', action='store_true', help='매크로 판단을 이어 쓰는 새 발행 실행')
     args = ap.parse_args(argv)
     path = args.html or os.path.join(args.root, 'japan', 'daily', f'{args.session}.html')
@@ -59,6 +60,12 @@ def main(argv=None):
         snap = json.load(fh)
     np = news_path(args.root, args.session)
     news = json.loads(np.read_text(encoding='utf-8')) if np.exists() else None
+    from scripts.japan import native_handoff
+    if args.approved_news:
+        with open(args.approved_news, encoding='utf-8') as fh:
+            news = json.load(fh)
+    else:
+        news = native_handoff.published_news(args.root, args.session, news)
     sp = stock_news_path(args.root, args.session)
     stocks = json.loads(sp.read_text(encoding='utf-8')) if sp.exists() else None
     tg, why = load_telegram(args.root, args.session)

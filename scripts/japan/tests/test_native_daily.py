@@ -1,0 +1,111 @@
+import pytest
+
+from scripts.japan import native_daily as N
+
+
+def test_translation_cannot_change_scale_sign_or_omit_a_paragraph():
+    ja = {"lead": "上限は2兆2,000億円。", "strategy": "増加しない。"}
+    N.check_translation(ja, {"lead": "상한은 2조2,000억 엔이다.", "strategy": "늘지 않는다."})
+    for bad in (
+        {"lead": "상한은 2조2,000만 엔이다.", "strategy": "늘지 않는다."},
+        {"lead": "상한은 2조2,001억 엔이다.", "strategy": "늘지 않는다."},
+        {"lead": "상한은 2조2,000억 엔이다."},
+    ):
+        with pytest.raises(N.Invalid):
+            N.check_translation(ja, bad)
+    with pytest.raises(N.Invalid):
+        N.check_translation({"boj_quote": "0.05％から0.1％"}, {"boj_quote": "0.1%에서 0.05%"})
+
+
+def test_review_must_bind_every_paragraph_before_it_can_approve():
+    src = {"lead": "引けた。", "strategy": "見極める。"}
+    with pytest.raises(N.Invalid):
+        N.approve({"reviewed": ["lead"], "findings": []}, src, "ja-page", {"snapshot": "abc"})
+    a = N.approve({"reviewed": list(src), "findings": []}, src, "ja-page", {"snapshot": "abc"})
+    N.check_approval(a, src, "ja-page", {"snapshot": "abc"})
+    with pytest.raises(N.Invalid):
+        N.check_approval(a, src | {"strategy": "引き上げる。"}, "ja-page", {"snapshot": "abc"})
+
+
+def test_decimal_exchange_rate_is_filled_from_data_for_each_edition():
+    refs = {"usd": ("fx.usdjpy.value", "159.653", "円", "엔")}
+    with pytest.raises(N.Invalid):
+        N.check_prose({"yen": "ドル円は159円653銭だった。"}, {"yen"}, "ja", refs)
+    doc = {"yen": "ドル円は{{usd}}だった。"}
+    N.check_prose(doc, {"yen"}, "ja", refs)
+    assert N.render_text(doc["yen"], "ja", refs) == '<span data-ref="fx.usdjpy.value">159.653</span>円だった。'.join(
+        ("ドル円は", ""))
+    assert N.render_text("금리는 {{rate}}다.", "ko", {"rate": ("jgb.10Y.value", "1.42", "%", "%")},
+                         {"rate": "2026-12-03"}) == '금리는 <span data-ref="jgb.10Y.value">1.42</span>%（2026-12-03）다.'
+
+
+def test_fixed_label_localization_preserves_digits_and_units():
+    masked, restore = N.protect_label("12월 7일, 159.653엔과 0.4배")
+    assert not any(c.isdigit() for c in masked)
+    result = restore(masked.replace("과", "と"))
+    assert result == "12月 7日, 159.653円と 0.4倍"
+    with pytest.raises(N.Invalid):
+        restore(masked.replace("JPFIG_A_END", ""))
+
+
+def test_fixed_label_cannot_reverse_a_sign():
+    masked, restore = N.protect_label("+1.2%から−0.4%")
+    assert "+" not in masked and "−" not in masked
+    assert restore(masked) == "+1.2%から−0.4%"
+
+
+def test_boj_quotes_are_exact_unique_and_the_korean_page_retains_the_japanese():
+    quote1 = "経済や物価の見通しが実現していけば金融緩和の度合いを調整していく。"
+    quote2 = "企業の賃金設定行動や海外経済の動向について引き続き丁寧に確認する。"
+    verdict = {"due": [{"key": "boj-presser-20261030", "kind": "boj_presser", "date": "2026-11-02",
+                        "meeting_date": "2026-10-30",
+                        "sources": [{"ok": True, "url": "https://www.boj.or.jp/a.pdf",
+                                     "text": "（答）\n" + quote1 + quote2}]}]}
+    event = N.Boj(verdict)
+    ja = dict(zip(event.keys, ("概要", quote1, quote2, "戦略", "条件")))
+    ko = dict(zip(event.keys, ("개요", "경제와 물가 전망이 실현되면 금융완화 정도를 조절한다.",
+                               "기업 임금과 해외 경제 동향을 계속 면밀히 살핀다.", "전략", "조건")))
+    page = event.render(ko, "ko", ja)
+    assert f'<blockquote lang="ja">{quote1}</blockquote>' in page
+    assert f'<blockquote lang="ja">{quote2}</blockquote>' in page
+    assert '<p class="cb-trans">경제와 물가' in page
+    assert 'cb-trans' not in event.render(ja, "ja", ja)
+    with pytest.raises(N.Invalid):
+        event.render(ja | {"boj_quote_0_b": quote1}, "ja", ja | {"boj_quote_0_b": quote1})
+    with pytest.raises(N.Invalid):
+        wrong = ja | {"boj_quote_0_b": "この発言は原文にはないが引用に見える程度の長さで書いている。"}
+        event.render(wrong, "ja", wrong)
+
+
+def test_boj_scheduled_without_an_original_has_no_quote_slots():
+    event = N.Boj({"due": [{"key": "boj-statement-20261218", "kind": "boj_statement",
+                           "date": "2026-12-18", "sources": []}]})
+    assert event.keys == ("boj_intro_0",)
+    assert "blockquote" not in event.render({"boj_intro_0": "報道では決定があった。"}, "ja", {})
+
+
+def test_boj_presser_cannot_attribute_the_reporters_question_to_the_governor():
+    question = "金融政策に関して今回の会議の議論をもう少しご説明ください。"
+    answer = "金融政策の緩和度合いは経済や物価の動向に応じて調整する。"
+    source = {"ok": True, "url": "https://www.boj.or.jp/a.pdf", "text": f"（問）\n{question}\n（答）\n{answer}"}
+    assert N._quote_matches(answer, source, "boj_presser")
+    assert not N._quote_matches(question, source, "boj_presser")
+
+
+def test_paired_review_of_original_restarts_japanese_approval(monkeypatch, tmp_path):
+    from scripts import jp_native_daily as workflow
+
+    calls = []
+    original = {"title": "日銀の政策運営を見極め"}
+    findings = [{"field": "title", "edition": "ja", "problem": "当日の売買動機を裏付ける資料がない"}]
+
+    def build_once(*args):
+        prepared, feedback, prefix = args[-4:-1]
+        calls.append((prepared, feedback, prefix))
+        if len(calls) == 1:
+            raise workflow.OriginalNeedsRevision(original, findings)
+
+    monkeypatch.setattr(workflow, "build_once", build_once)
+    workflow.build(None, tmp_path, None, "test-input", prepared=tmp_path)
+    assert calls[0] == (tmp_path, None, "")
+    assert calls[1] == (None, {"rejected_draft": original, "review_required_changes": findings}, "recheck-1-")

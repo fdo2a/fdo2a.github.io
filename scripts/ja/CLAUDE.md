@@ -2,6 +2,8 @@
 
 Translates published Korean posts into a Japanese copy with the same skeleton, served under `ja/`. Scope: dailies only — `posts/`, `news/`, `japan/daily/` (+ their list json). **Not** the weeklies (`weekly/`, `japan/posts/`; user decision 2026-11-17 — links to them go to the Korean page, list pages lose the weekly tab), `kr/`, `thesis/`, `china/`. Widening the scope touches `runner.SCOPE*`, `assemble.ARTICLE`/`OUT_OF_JA_DIRS`, `lists.LISTS`, `pipeline.LIST_SOURCES`, `publish.LIST_FILES` and `site._WEEKLY` together. This is **not** `scripts/japan/` (the Korean-language Japan-market pipeline) — different package, different owner of files.
 
+Japan dailies with an approval record under `japan/data/daily/native/` are built in Japanese and published with their Korean translations. The legacy runner treats those pages as owned by the Japan daily publisher. If a pair needs repair, the runner retains its last Japanese listing and continues with other pages.
+
 ## Module map
 
 | Module | Does |

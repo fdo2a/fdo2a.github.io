@@ -30,6 +30,8 @@ import json
 import subprocess
 from pathlib import PurePosixPath
 
+from .native_owner import OWNERS
+
 # 일본어판 코드 + 그것이 불러 쓰는 공유 코드(`test_code_paths_cover_shared_code_the_edition_loads` 가 import 를 따라가 본다)
 # 결과 글에 닿지 않는 신호용 모듈(`review.publish_watch` 와 그 import — 브레이크만 정한다)은 넣지 않는다.
 CODE_PATHS = ("scripts/ja", "scripts/ja_local.py", "ja/config.json",
@@ -131,6 +133,9 @@ def push(clone, *, message: str, expect: dict, tries: int = 3, code_paths=CODE_P
         lst = _git(clone, "diff", "--name-only", base, remote, "--", *list_files, check=False).stdout.split()
         if lst:
             return f"abandoned: 한글 목록이 그 사이 바뀌었다({', '.join(lst[:3])})"
+        if _git(clone, "diff", "--name-only", base, remote, "--", OWNERS, "ja/japan/daily.json",
+                check=False).stdout.strip():
+            return "abandoned: 일본 일간 원본 또는 일본어 목록이 그 사이 바뀌었다"
         bad = changed_pages(clone, remote, expect)
         if bad:
             return f"abandoned: 원본이 그 사이 바뀌었다({', '.join(bad[:3])})"

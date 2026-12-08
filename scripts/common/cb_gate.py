@@ -218,13 +218,15 @@ def _check_ideas(blk, printed, cfg, v):
             v.append(f'{what}: {n}번째 무효화 조건이 비어 있다 — 무엇이 나오면 이 생각을 접는지 수치나 사건으로 쓸 것')
 
 
-def check(html_doc, bank, due, report_date, diffs=(), numbers=None):
+def check(html_doc, bank, due, report_date, diffs=(), numbers=None, *, japanese_original=False):
     """위반 목록. `due` = `cb_events.due_events` 결과(원문 행은 `sources[].text` 가 붙은 것).
 
     `numbers(scope_html, due)` → 위반 목록 — 칸 수치 검사는 시장마다 다르다(KR 단위 값 / 일본 숫자 토큰).
     `scope_html` 은 무효화 블록을 뺀 칸이다.
     """
     cfg = CONFIG[bank]
+    if bank == 'boj' and japanese_original:
+        cfg = dict(cfg, title='日本銀行', trans=False)
     what = cfg['what']
     v = []
     found = sections(html_doc, cfg['name'])

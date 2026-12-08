@@ -615,12 +615,14 @@ def _sample_rank_warnings(html, snap, news, exempt, verified):
     return list(dict.fromkeys(out))
 
 
-def _check_boj(html, boj, session, invented):
+def _check_boj(html, boj, session, invented, *, japanese_original=False):
     """일본은행 절 — 공용 칸 검사 + 수치(무효화 블록 밖): 스냅샷 ∪ 그날 원문의 숫자 토큰. 원문이 없는 날은 숫자 금지."""
     due = boj['due']
     extra = _boj_figures(due)
 
     def numbers(scope, _due):
+        if japanese_original:
+            scope = CBQ.ja_source_text(scope)
         if not extra:
             out = []
             for n in sorted(_figures_of(scope)):
@@ -634,7 +636,8 @@ def _check_boj(html, boj, session, invented):
             return out
         return [x.replace('어느 원본에도 없는 수치가 본문에 있다', '일본은행 절: 스냅샷에도 원문에도 없는 수치가 있다')
                 for x in invented(scope, extra)]
-    return CBG.check(html, 'boj', due, session, diffs=(boj.get('diff'), boj.get('outlook_diff')), numbers=numbers)
+    return CBG.check(html, 'boj', due, session, diffs=(boj.get('diff'), boj.get('outlook_diff')), numbers=numbers,
+                     japanese_original=japanese_original)
 
 
 def _boj_figures(due):

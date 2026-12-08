@@ -164,12 +164,14 @@ _AUTH = re.compile(r"Failed to authenticate|claude auth login|login reached its 
 _ERROR_HEAD = re.compile(r"^\s*(?:ERROR:\s*)?")
 
 
-def _call(prompt, *, run, timeout, schema=None):
+def _call(prompt, *, run, timeout, schema=None, subscription_token=None):
     """Claude 한 번 → 구조화 출력."""
     from scripts.review.runner import is_claude_limit
 
     env = {k: v for k, v in os.environ.items() if not _T.blocked_env(k) and k != "CLAUDECODE"}
     _T.check_env(env)
+    if subscription_token:
+        env["CLAUDE_CODE_OAUTH_TOKEN"] = subscription_token
     args = [cli_path(), "-p", "--model", MODEL, "--output-format", "json",
             "--json-schema", json.dumps(SCHEMA if schema is None else schema),
             "--tools", "", "--setting-sources", "", "--settings", json.dumps(_SETTINGS),

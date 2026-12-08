@@ -23,7 +23,7 @@ import json
 import re
 from pathlib import Path
 
-from . import state as S
+from . import native_owner, state as S
 
 HANGUL = re.compile(r"[가-힣]")
 
@@ -47,8 +47,15 @@ def dumps(rows, tail: str) -> str:
     return json.dumps(rows, ensure_ascii=False, indent=2) + tail
 
 
-def _ja_item(root, folder, item, pages):
+def _ja_item(root, folder, item, pages, prior=None):
     path = page_of(folder, item)
+    try:
+        native = native_owner.listing(root, path)
+    except ValueError:
+        # Keep this listing at the last published text while the native pair is repaired.
+        return (prior or {}).get(path)
+    if native is not None:
+        return dict(item, **native)
     if not path or (pages.get(path) or {}).get("status") not in LISTED:
         return None
     side, why = S.load_sidecar(root, path)
@@ -86,14 +93,19 @@ def build(root) -> dict:
     root = Path(root)
     ledger, _why = S.load_ledger(root)
     pages = ledger.get("pages") or {}
+    owned = native_owner.paths(root)
     out = {}
     for rel, folder, tail in LISTS:
+        prior = ({page_of(folder, row): row for row in _read_list(root / "ja" / rel) if isinstance(row, dict)}
+                 if folder == "japan/daily" else None)
         rows = []
         for item in _read_list(root / rel):
             if isinstance(item, dict):
-                got = _ja_item(root, folder, item, pages)
+                got = _ja_item(root, folder, item, pages, prior)
                 if got is not None:
                     rows.append(got)
+        if folder == "japan/daily" and not owned.issubset({page_of(folder, x) for x in rows}):
+            raise ValueError("日本語原本の対になる韓国語目次がない")
         text = dumps(rows, tail)
         left = HANGUL.findall(text)
         if left:

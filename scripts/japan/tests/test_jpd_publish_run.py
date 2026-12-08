@@ -1095,3 +1095,15 @@ def test_the_retry_overwrites_an_earlier_hold_record_on_main(tmp_path):
     assert PREPUB in (d / 'manifest.txt').read_text().split()
     assert (clone / PREPUB).read_bytes() == (d / 'prepub_record.json').read_bytes()
     assert verify_head(clone, d) == 0
+
+
+def test_native_correction_can_pin_an_approved_commit_after_head_advances(repo):
+    _, _, clone = repo
+    approved = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=clone, text=True).strip()
+    G.write(clone, CAND, cand(indices={"nikkei": {"value": 99999.0}}))
+    subprocess.run(["git", "add", CAND], cwd=clone, check=True)
+    subprocess.run(["git", "commit", "-qm", "Recollected snapshot"], cwd=clone, check=True)
+    out = run_dir(clone, "79")
+    record = JG.pin(str(clone), str(out), S, input_commit=approved)
+    assert record["input_commit"] == approved
+    assert json.loads((out / "root" / CAND).read_text())["indices"]["nikkei"]["value"] == 49000.5

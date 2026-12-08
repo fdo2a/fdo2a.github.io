@@ -210,12 +210,12 @@ def research_problems(run_dir, rec):
     return bad, (sha256(led) if led is not None else None), new
 
 
-def pin(root, run_dir, session):
-    """HEAD 의 입력을 D/root 에 한 번 꺼낸다 -> inputs 기록."""
+def pin(root, run_dir, session, *, input_commit=None):
+    """지정한 커밋 또는 HEAD 의 입력을 D/root 에 한 번 고정한다."""
     run_id = check_run_id(run_dir, session)
     if os.path.exists(run_dir):
         raise GateError(f'{run_dir} 이 이미 있다 — 실행마다 새 run_id 로 고정한다')
-    commit = _commit(root)
+    commit = input_commit if input_commit is not None else _commit(root)
     blobs = {rel: _blob(root, commit, rel) for rel in inputs(session)}
     blobs.update(boj_blobs(root, commit, session))
     prev = _previous_daily(root, commit, session)
@@ -250,16 +250,17 @@ def _write_atomic(path, obj):
     os.replace(tmp, path)
 
 
-def gate_commands(run_dir, session, html, *, require_macro_view=False):
+def gate_commands(run_dir, session, html, *, require_macro_view=False, approved_news=None):
     """다섯 게이트 — 오케스트레이터 STEP 3 의 순서 그대로, 입력은 D/root 사본만."""
     py, root = sys.executable, os.path.join(run_dir, 'root')
     sc = lambda name: os.path.join(HERE, name)  # noqa: E731
     macro = ['--require-macro-view'] if require_macro_view else []
+    news = ['--approved-news', approved_news] if approved_news else []
     return [
         ('apply_readability', [py, sc('apply_readability.py'), html]),
-        ('check_japan_daily', [py, sc('check_japan_daily.py'), *macro, '--session', session, '--root', root, '--html', html]),
+        ('check_japan_daily', [py, sc('check_japan_daily.py'), *macro, *news, '--session', session, '--root', root, '--html', html]),
         ('check_news', [py, sc('check_news.py'), '--html', html, '--datadir', os.path.join(root, 'japan', 'data'),
-                        '--market', 'jp-daily', '--date', session]),
+                        '--market', 'jp-daily', '--date', session, *news]),
         ('check_readability', [py, sc('check_readability.py'), '--strict', html]),
         ('check_style', [py, sc('check_style.py'), html]),
     ]
@@ -312,7 +313,7 @@ def title_summary(html_text):
     return (SH.unescape(t.group(1)).strip() if t else ''), (SH.unescape(d.group(1)).strip() if d else '')
 
 
-def run_gates(run_dir, session, commands=None):
+def run_gates(run_dir, session, commands=None, *, native=False):
     """-> (통과 여부, 로그 글). 통과했을 때만 gates.json."""
     out = os.path.join(run_dir, 'gates.json')
     if os.path.exists(out):
@@ -339,6 +340,21 @@ def run_gates(run_dir, session, commands=None):
         return fail('고정한 입력이 바뀌었다: ' + ', '.join(diff))
     pinned = {rel: rec['files'].get(rel) for rel in inputs(session)}
     html = html_path(run_dir, session)
+    approved_news, native_result = None, None
+    if native:
+        from scripts.japan import native_handoff as H
+        from pathlib import Path
+
+        bundle = Path(run_dir) / H.STAGED
+        try:
+            pair, pages, news = H.verify(run_dir, session, bundle)
+            approved_news = os.path.join(run_dir, H.APPROVED_NEWS)
+            _write_atomic(approved_news, news)
+            Path(html).write_bytes(pages["ko"])
+            native_result = {"pair_sha256": sha256((bundle / "pair.json").read_bytes()),
+                             "ja_sha256": sha256(pages["ja"]), "news_sha256": sha256(_read(approved_news))}
+        except (OSError, KeyError, ValueError) as e:
+            return fail(f'일본어 원본 발행 자료: {e}')
     if not os.path.exists(html):
         return fail(f'조립본 {html} 이 없다')
     bad, _, _ = research_problems(run_dir, rec)
@@ -346,7 +362,12 @@ def run_gates(run_dir, session, commands=None):
         return fail('연구 원장 사본: ' + ' / '.join(bad))
     research_before = research_copy(run_dir)
     if commands is None:
-        cmds = gate_commands(run_dir, session, html, require_macro_view='previous_daily' in rec)
+        news_arg = {'approved_news': approved_news} if native else {}
+        cmds = gate_commands(run_dir, session, html, require_macro_view='previous_daily' in rec,
+                             **news_arg)
+        if native:
+            opts = [sys.executable, os.path.join(HERE, 'check_readability.py'), '--strict', str(bundle / 'ja.html')]
+            cmds.append(('check_ja_readability', opts))
     else:
         cmds = commands(run_dir, session, html)
     results, before = [], None
@@ -366,6 +387,10 @@ def run_gates(run_dir, session, commands=None):
     if any(x['exit'] for x in results):
         return fail('게이트 위반: ' + ', '.join(x['name'] for x in results if x['exit']))
     page = _read(html)
+    if native and (page != pages["ko"] or sha256((bundle / "ja.html").read_bytes()) != native_result["ja_sha256"]
+                   or sha256(_read(approved_news)) != native_result["news_sha256"]
+                   or sha256((bundle / "pair.json").read_bytes()) != native_result["pair_sha256"]):
+        return fail('검수된 두 판 또는 뉴스 자료가 검사 중 바뀌었다')
     moved = _moved(run_dir, session, rec)
     if moved or sha256(page) != before:
         return fail('게이트를 도는 사이 조립본이나 입력이 바뀌었다' + (': ' + ', '.join(moved) if moved else ''))
@@ -388,8 +413,9 @@ def run_gates(run_dir, session, commands=None):
         'title': title, 'summary': summary,
         'research_sha256': research_sha, 'research_evidence': research_new,
         'gates': results, 'verdict': 'pass',
+        **({'native': native_result} if native else {}),
         'finished_at': datetime.datetime.now(datetime.timezone.utc).isoformat()})
-    log.append(f'다섯 게이트 통과 — {out}')
+    log.append(f'{"양국어 발행 검사" if native else "다섯 게이트"} 통과 — {out}')
     text = '\n'.join(log)
     with open(os.path.join(run_dir, 'gates.log'), 'w', encoding='utf-8') as fh:
         fh.write(text + '\n')
@@ -402,6 +428,7 @@ def main(argv=None):
     ap.add_argument('--session', required=True)
     ap.add_argument('--root', default='.')
     ap.add_argument('--pin', action='store_true', help='HEAD 의 입력을 실행 폴더에 고정한다(작성자를 부르기 전에 한 번)')
+    ap.add_argument('--native', action='store_true', help='이 실행에 승인된 일본어 원본과 한국어판을 검사한다')
     ap.add_argument('--invalidate', metavar='REASON', help='통과 기록을 지운다(작성자에게 되돌릴 때)')
     args = ap.parse_args(argv)
     args.run_dir = os.path.abspath(args.run_dir)     # 게이트는 cwd=REPO 에서 돈다
@@ -424,7 +451,7 @@ def main(argv=None):
             print(f'{rel}: {h[:12] if h else "없음"}')
         print(f'입력 고정 — HEAD {rec["input_commit"][:10]} → {os.path.join(args.run_dir, "root")}')
         return 0
-    ok, text = run_gates(args.run_dir, args.session)
+    ok, text = run_gates(args.run_dir, args.session, native=args.native)
     print(text, file=sys.stdout if ok else sys.stderr)
     return 0 if ok else 1
 

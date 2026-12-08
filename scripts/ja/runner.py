@@ -47,6 +47,8 @@ from pathlib import Path
 from . import assemble, chart, lists, news, pipeline, publish, state
 from . import translate as T
 
+from . import native_owner
+
 KST = timezone(timedelta(hours=9))
 # 일간만 — 주간(`weekly/`, `japan/posts/`)은 일본어판에 없다(2026-11-17 사용자 결정). 주간으로 가는 링크는
 # `assemble.OUT_OF_JA_DIRS` 가 한글 글로 보낸다. 범위를 바꾸면 `lists.LISTS`·`pipeline.LIST_SOURCES`·
@@ -671,10 +673,11 @@ def _git(cwd, *args, check=True, timeout=120):
 
 
 def scope_tree(clone) -> dict:
+    owned = native_owner.paths(clone)
     out = {}
     for line in _git(clone, "ls-tree", "-r", "HEAD", "--", *SCOPE_DIRS).splitlines():
         meta, _, path = line.partition("\t")
-        if SCOPE.fullmatch(path):
+        if SCOPE.fullmatch(path) and path not in owned:
             out[path] = meta.split()[2]
     return out
 
@@ -855,7 +858,7 @@ class _Tick:
         return bool(e and e.get("status") in LIVE and self.ja_file(path).is_file())
 
     def live_set(self) -> set:
-        return {p for p in self.ledger["pages"] if self.live(p)}
+        return {p for p in self.ledger["pages"] if self.live(p)} | native_owner.paths(self.clone)
 
     def _write_file(self, p: Path, text: str) -> bool:
         if p.is_file() and p.read_text(encoding="utf-8") == text:
@@ -1005,6 +1008,8 @@ class _Tick:
             self.rep.errors.append(f"{path}: notice {type(e2).__name__}: {str(e2)[:80]}")
 
     def delete(self, path):
+        if native_owner.owns(self.clone, path):
+            return
         for p in (self.ja_file(path), state.sidecar_path(self.clone, path)):
             if p.is_file():
                 p.unlink()

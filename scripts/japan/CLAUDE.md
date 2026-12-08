@@ -32,6 +32,9 @@ When changing this: read `docs/superpowers/specs/2026-09-26-weekly-insight-and-j
 
 ## Japan daily close brief (2026-10-27)
 
+- **Japanese-first publication**. The existing schedule pins the market inputs and validates the research ledger. `scripts/jp_native_scheduled.py` sends the private worker a request for that run, checks the returned approvals against the pin, and calls the existing publication gates and publisher. The publisher adds both editions, their listings, and the approval record in one commit. `config/jp_native.json` selects the Japanese-first route. The raw news collection stays at its collector path.
+
+
 - **Macro view continuity**: `jp_daily_gates.py --pin` copies the latest earlier daily from the pinned commit and records its hash in `files` and its path (or null) as `previous_daily`. The writer and pre-publish reviewer use this same copy. The wrapper requests a leading `<p data-macro-view>` for these runs. The paragraph is part of the published HTML and provides the next report's outlook. When changing this: read `docs/superpowers/specs/2026-12-07-japan-daily-macro-continuity.md` before touching this contract.
 
 Every Tokyo trading day, `/japan/daily/<session>.html`, routine `.claude/JAPAN_DAILY_ORCHESTRATOR.md` (wakes 18:20 KST and starts once the KR brief is on main — `scripts/ci/wait_for_kr.sh`, ≤72 min; retries are woken by the Actions retry gate and a 05:30 KST safety net — times in the orchestrator header; **no backfill**), writer `.claude/agents/japan-daily-writer.md`. Separate from the weekly — never edit weekly files, `calendar.json` meanings, `news.py` classification or the weekly news freeze for it.

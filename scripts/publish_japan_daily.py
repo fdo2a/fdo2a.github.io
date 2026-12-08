@@ -51,6 +51,7 @@ BASE = 'https://fdo2a.github.io'
 DAILY = os.path.join('japan', 'data', 'daily')
 HISTORY = 'japan/data/history/jp_daily.jsonl'
 LISTING = 'japan/daily.json'
+JA_LISTING = 'ja/japan/daily.json'
 SITEMAP = 'sitemap.xml'
 
 
@@ -116,13 +117,16 @@ def listing_entry(gates):
 _LASTMOD = re.compile(r'<url><loc>([^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod></url>')
 
 
-def expected_shared(rel, base, session, entry, row, candidate=None):
+def expected_shared(rel, base, session, entry, row, candidate=None, *, ja_entry=None):
     """공유 파일 `rel` 의 부모 판(`base` 바이트|None)에 이 세션의 변경만 적용한 바이트, 공유 파일이 아니면 None.
     sitemap 의 lastmod 는 `candidate` 에 적힌 이 세션 URL 의 날짜를 쓴다(발행일·rebase 복구일이 다를 수 있다).
     verify-head 와 시작 가드가 함께 쓴다 — 다른 세션의 항목·행·URL 을 지우거나 감싼 판은 이 값과 다르다."""
     if rel == LISTING:
         entries = json.loads(base.decode('utf-8')) if base else []
         return _json_bytes(upsert_entry(entries, entry, key='date'), indent=2)
+    if rel == JA_LISTING and ja_entry is not None:
+        entries = json.loads(base.decode('utf-8')) if base else []
+        return _json_bytes(upsert_entry(entries, ja_entry, key='date'), indent=2)
     if rel == HISTORY:
         return _history_bytes(base, row)
     if rel == SITEMAP:
@@ -206,9 +210,36 @@ def verified_prepub_record(run_dir, g, s):
         bad.append(f'facts_done={rec.get("facts_done")!r}')
     if rec.get('final_sha256') != g.get('html_sha256'):
         bad.append('final_sha256 ≠ gates.json 의 html_sha256(검토를 끝낸 판이 아니다)')
+    if g.get('native') and (rec.get('workflow') != 'jp-native' or rec.get('reviewer') != 'claude'
+                            or rec.get('schedule_run_id') != g['run_id']
+                            or rec.get('japanese_sha256') != g['native']['ja_sha256']
+                            or rec.get('input_commit') != g.get('input_commit')):
+        bad.append('일본어 원본 검토가 이 실행과 일본어 승인판에 묶이지 않았다')
     if bad:
         raise Mismatch('발행 전 검토 기록이 이 판의 것이 아니다: ' + ', '.join(bad))
     return raw
+
+
+def verified_native(run_dir, g, s):
+    """Read and verify the exact pair and provenance used by the six gates."""
+    from pathlib import Path
+    from scripts.japan import native_handoff as H
+
+    if not g.get('native'):
+        return None
+    folder = Path(run_dir) / H.STAGED
+    try:
+        pair, pages, news = H.verify(run_dir, s, folder)
+        news_bytes = _read(os.path.join(run_dir, H.APPROVED_NEWS))
+        proof = g['native']
+        if (sha256((folder / 'pair.json').read_bytes()) != proof['pair_sha256']
+                or sha256(pages['ja']) != proof['ja_sha256'] or sha256(pages['ko']) != g['html_sha256']
+                or news_bytes is None or sha256(news_bytes) != proof['news_sha256']
+                or json.loads(news_bytes) != news):
+            raise Mismatch('발행 검사 뒤 일본어 원본, 한국어 번역 또는 뉴스 자료가 바뀌었다')
+        return H.public_record(pair), pages['ja']
+    except (OSError, ValueError, KeyError) as e:
+        raise Mismatch(f'두 언어판의 승인 자료를 확인할 수 없다: {e}') from e
 
 
 # 연구 원장(2026-12-04) — 래퍼가 검증한 사본 바이트를 그대로 레포에 쓴다. 원장은 이 발행기만 쓴다.
@@ -258,9 +289,13 @@ def publish_run(root, run_dir, run_id):
     g, s = load_record(run_dir, run_id)
     html, cand_b, pin_b = verified_inputs(run_dir, g, s)
     prepub_b = verified_prepub_record(run_dir, g, s)
+    native = verified_native(run_dir, g, s)
     p = paths(s)
     if os.path.exists(os.path.join(root, p['snapshot'])) or os.path.exists(os.path.join(root, p['post'])):
         raise AlreadyPublished(f'{s} 은 이미 발행됐다(또는 글 파일이 남아 있다) — 고칠 때는 review-gate 정정 경로를 쓴다')
+    if native and any(os.path.exists(os.path.join(root, rel))
+                      for rel in (f'ja/{p["post"]}', f'{DAILY}/native/{s}.json')):
+        raise AlreadyPublished(f'{s} 일본어판 또는 원본 승인 기록이 이미 존재한다')
     snap = json.loads(cand_b.decode('utf-8'))
     if snap.get('schema') != 2:
         raise ValueError(f'{s} 수집 후보가 2판(schema 2)이 아니다 — 다시 수집한다')
@@ -280,6 +315,13 @@ def publish_run(root, run_dir, run_id):
                                   datetime.date.today().isoformat()).encode('utf-8')}
     if pin_b is not None:
         out[p['pin']] = pin_b
+    if native:
+        owner, jp = native
+        out[f'ja/{p["post"]}'] = jp
+        out[f'{DAILY}/native/{s}.json'] = _json_bytes(owner, indent=2)
+        ja_entry = owner['titles']['ja']
+        out[JA_LISTING] = expected_shared(JA_LISTING, _read(os.path.join(root, JA_LISTING)),
+                                          s, None, None, ja_entry=ja_entry)
     out.update(verified_research(root, run_dir, g))
     changed = [rel for rel, b in out.items() if _read(os.path.join(root, rel)) != b]
     if not _same_device(root, run_dir):
@@ -297,6 +339,7 @@ def publish_run(root, run_dir, run_id):
                       'telegram_pin_sha256': sha256(pin_b) if pin_b is not None else None,
                       'prepub_record_sha256': sha256(prepub_b),
                       'news_sha256': g.get('news_sha256'), 'manifest': changed,
+                      **({'ja_entry': ja_entry} if native else {}),
                       'written': {rel: sha256(out[rel]) for rel in changed},
                       'entry': listing_entry(g), 'history_row': history_row(snap)}))
     # ② 경로마다 통째로 바꿔 넣는다 — 반쯤 쓰인 파일이 남지 않는다.
@@ -369,6 +412,10 @@ def verify_head(root, run_dir, remote='origin'):
             p['runs']: pub.get('runs_sha256'), p['pin']: pub.get('telegram_pin_sha256'),
             p['prepub']: pub.get('prepub_record_sha256'),
             p['news']: g.get('news_sha256'), p['stocks']: g.get('stock_news_sha256')}
+    native = verified_native(run_dir, g, s)
+    if native:
+        owner, jp = native
+        want.update({f'ja/{p["post"]}': sha256(jp), f'{DAILY}/native/{s}.json': sha256(_json_bytes(owner, indent=2))})
     if g.get('research_sha256') is not None:        # 연구 원장(2026-12-04) — 기록에 있을 때만 대조한다
         want.update({RESEARCH_LEDGER: g['research_sha256']},
                     **{RESEARCH_EVIDENCE + n: n for n in g.get('research_evidence') or []})
@@ -383,10 +430,12 @@ def verify_head(root, run_dir, remote='origin'):
     # 공유 파일: 부모 판에 이 세션 변경만 적용한 바이트와 같아야 한다(codex 구현 1회차 #2 — 다른 세션 항목 삭제·주석 감싸기)
     snap_b = blobs[p['snapshot']]
     row = history_row(json.loads(snap_b.decode('utf-8'))) if snap_b is not None else None
-    for rel in (LISTING, HISTORY, SITEMAP):
+    shared = (LISTING, HISTORY, SITEMAP, JA_LISTING) if native else (LISTING, HISTORY, SITEMAP)
+    for rel in shared:
         got = _head_blob(root, rel)
         try:
-            want_b = (expected_shared(rel, _blob_at(root, 'HEAD^', rel), s, listing_entry(g), row, got)
+            want_b = (expected_shared(rel, _blob_at(root, 'HEAD^', rel), s, listing_entry(g), row, got,
+                                      ja_entry=owner['titles']['ja'] if native else None)
                       if row is not None else None)
         except (ValueError, KeyError, AttributeError) as e:
             want_b = None

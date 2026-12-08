@@ -55,7 +55,8 @@ RESEARCH_EVIDENCE = 'research/jp/evidence/'
 
 def is_output(session, rel):
     """실패한 발행이 남길 수 있는 경로인가 — `outputs(session)` 과 연구 원장·evidence."""
-    return rel in outputs(session) or rel == RESEARCH_LEDGER or rel.startswith(RESEARCH_EVIDENCE)
+    native = {f'ja/japan/daily/{session}.html', f'japan/data/daily/native/{session}.json', 'ja/japan/daily.json'}
+    return rel in outputs(session) or rel in native or rel == RESEARCH_LEDGER or rel.startswith(RESEARCH_EVIDENCE)
 
 
 class Refuse(Exception):
@@ -166,7 +167,8 @@ def _unexplained(root, session, base, ahead, paths, rec):
             if hashlib.sha256(v).hexdigest() == rec['written'].get(rel):
                 continue
             try:
-                ok = any(expected_shared(rel, b, session, rec.get('entry') or {}, rec.get('history_row'), v) == v
+                ok = any(expected_shared(rel, b, session, rec.get('entry') or {}, rec.get('history_row'), v,
+                                         ja_entry=rec.get('ja_entry')) == v
                          for b in bases)
             except (ValueError, KeyError, TypeError, AttributeError):
                 ok = False

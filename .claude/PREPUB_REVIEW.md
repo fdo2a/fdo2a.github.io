@@ -241,6 +241,9 @@ KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`k
 
 ## 8. 일본 일간 마감브리프 (JAPAN_DAILY_ORCHESTRATOR STEP 3.5, 2026-12-03)
 
+`config/jp_native.json`에서 일본어 원본 경로를 켠 실행은 비공개 작업의 Claude 원문 검토와 양국어 대조 기록을 사용한다. 발행 검사는 해당 예약 실행, 시장 자료, 출처, 승인된 두 HTML을 대조한다. 기존 한국어 선작성 경로는 아래 STEP 3.5를 사용한다.
+
+
 위 1-5 를 섹션 `jp` 로 그대로 하되 아래만 다르다. 명령 전체는 JAPAN_DAILY_ORCHESTRATOR STEP 3.5 에 있다. 잠금 키 `$KEY`(`jpd-<S>`),
 글 `$D/jpd_$S.html`(`D` = 실행 폴더). 설계: `../plans/attachments/2026-11-17-prepub-all/jp_prepub_design_v1.md` v1.5(로컬).
 

@@ -70,6 +70,17 @@ python3 scripts/research_ledger.py validate --root $D/root/research/jp
 
 append·validate 가 실패하면 고쳐 다시 덧붙인다(같은 id·같은 입력은 그대로 돌아온다, 다른 입력은 새 id). 고칠 수 없으면 발행하지 않는다 — STEP 1 의 5 와 같은 미발행 처리. 작성자가 쓴 뒤 cycle 을 바꿔야 하면 새 id 로 cycle 을 다시 덧붙인다 — 조립은 세션의 **마지막** cycle 을 단다. 시작 가드(STEP 0)는 실패한 발행이 남긴 `research/jp/ledger.jsonl`·`research/jp/evidence/*` 도 발행 산출물로 되돌린다.
 
+## 일본어 원본 경로
+
+`config/jp_native.json`의 `enabled`가 true이면 STEP 1.5 직후 아래 명령으로 작성부터 발행까지 실행한다. 본 회차와 재시도가 같은 명령을 쓴다. 작성과 검수는 비공개 `review-runner`의 `jp-native.yml`에서 수행한다. 발행 명령은 검수된 출처와 양국어판을 고정 입력과 대조하고, 기존 발행 검사를 거친 다음 두 판과 발행 기록을 한 커밋에 올린다.
+
+```bash
+python3 -m scripts.jp_native_scheduled submit --run-dir "$D" --session "$S" --script-commit "$(git rev-parse HEAD)"
+python3 -m scripts.jp_native_scheduled finish --run-dir "$D" --session "$S"
+```
+
+제출은 한 번만 실행한다. `finish`는 Bash 제한을 600000ms로 두고 실행한다. 종료 코드 2면 같은 명령을 다시 호출한다. 이 명령은 대기할 때마다 잠금을 갱신하고, 전체 마감 시각이 지나면 1을 돌려준다. 성공하면 잠금을 풀고 두 언어판의 주소를 알린다. 제출이나 발행이 실패하면 잠금을 쥔 채 STEP 4의 중단 경로로 간다. 이 경로를 선택한 회차는 여기서 끝낸다. `enabled`가 false이면 STEP 2부터 기존 경로를 사용한다.
+
 ## STEP 2 — 작성과 조립
 
 작성자는 초안과 수정본을 넘기기 전에 `.claude/DESK_REPORT.md`의 「Writing review for publication」을 적용한다.

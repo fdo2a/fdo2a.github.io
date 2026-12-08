@@ -64,6 +64,7 @@ def main():
     ap.add_argument('--date', default=None,
                     help='발행일. 주면 그날 수집분만 쓰고 날짜 불일치를 위반으로 본다 '
                          '— 없으면 최신 파일을 집어 어제 수집분이 오늘의 근거가 된다')
+    ap.add_argument('--approved-news', help='검수된 일본어 원본 발행의 뉴스 자료')
     ap.add_argument('--market', choices=MARKETS, default='us',
                     help='섹션 의무를 거는 갈래. KR 은 --datadir kr/data 와 함께')
     args = ap.parse_args()
@@ -76,6 +77,15 @@ def main():
         return 2
     collected, path = load_collected(args.datadir, args.date,
                                      sub='daily' if args.market == 'jp-daily' else '')
+    if args.market == 'jp-daily':
+        from scripts.japan import native_handoff
+        if args.approved_news:
+            with open(args.approved_news, encoding='utf-8') as fh:
+                collected = json.load(fh)
+            path = args.approved_news
+        else:
+            root = os.path.dirname(os.path.dirname(os.path.abspath(args.datadir)))
+            collected = native_handoff.published_news(root, args.date, collected)
     if not collected or not (collected.get('items') or []):
         # **검사를 건너뛰지 않는다**(2026-09-19 codex 검토 #1). 수집이 실패한 날이
         # 지어낸 뉴스가 실릴 확률이 가장 높은 날이다. 면제되는 것은 섹션을 실을
