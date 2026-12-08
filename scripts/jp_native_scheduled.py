@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import time
 
 from scripts import jp_daily_gates as G, jp_native_daily as flow, publish_japan_daily as publish
@@ -204,12 +205,13 @@ def finish_run(root, run_dir, session, seconds):
     remaining = state["deadline"] - time.time()
     if remaining <= 0:
         raise N.Invalid("The private Japan worker missed the publication deadline")
-    bundle = run_dir / "native-worker"
-    worker = native_dispatch.wait(request["schedule_run_id"], state["workflow"], bundle,
-                                  lambda: _renew(root, key), seconds=min(seconds, remaining))
-    if time.time() > state["deadline"]:
-        raise N.Invalid("The private Japan worker missed the publication deadline")
-    accept(run_dir, request, bundle, root=root)
+    with TemporaryDirectory(prefix="native-worker-", dir=run_dir) as tmp:
+        bundle = Path(tmp) / "approved"
+        worker = native_dispatch.wait(request["schedule_run_id"], state["workflow"], bundle,
+                                      lambda: _renew(root, key), seconds=min(seconds, remaining))
+        if time.time() > state["deadline"]:
+            raise N.Invalid("The private Japan worker missed the publication deadline")
+        accept(run_dir, request, bundle, root=root)
     commit = publish_pair(root, run_dir, request)
     print(f"Published both Japan daily editions in {commit}; private worker {worker}")
 

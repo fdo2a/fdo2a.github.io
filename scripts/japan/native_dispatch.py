@@ -1,7 +1,8 @@
 """Send a scheduled Japan daily request to the private Actions worker."""
 
+from base64 import b64decode
+from hashlib import sha256
 from io import BytesIO
-from pathlib import Path
 import re
 import subprocess
 import time
@@ -13,8 +14,10 @@ from scripts.prepub import submit
 REPO = submit.RUNNER_REPO
 WORKFLOW = "jp-native.yml"
 BRANCH = "drafts"
-ARTIFACT = "jp-approved-editions"
-ATTEMPT_LIMIT = 43 * 60
+RESULT_JOB = "Deliver approved editions"
+RESULT_STEP = re.compile(r"Store approved ZIP ([0-9a-f]{64})")
+ATTEMPT_LIMIT = 49 * 60  # 42 minutes for approval, 5 for delivery, 2 for job transitions.
+RESULT_LIMIT = 1_000_000  # GitHub Contents returns Base64 for files up to 1 MB.
 ARTIFACT_LIMIT = 5_000_000
 
 
@@ -52,12 +55,11 @@ def dispatch(request, request_commit, trial_base=None):
     return expected_workflow
 
 
-def copy_artifact(repo_path, out):
-    r = subprocess.run(["gh", "api", repo_path], capture_output=True, timeout=60, check=True)
-    if len(r.stdout) > ARTIFACT_LIMIT:
+def unpack_result(data, out):
+    if len(data) > ARTIFACT_LIMIT:
         raise submit.SubmitError("Private result archive exceeded its size limit")
     try:
-        with ZipFile(BytesIO(r.stdout)) as archive:
+        with ZipFile(BytesIO(data)) as archive:
             if sorted(archive.namelist()) != sorted(H.ARTIFACTS):
                 raise submit.SubmitError("Private worker result contains unexpected files")
             if any(item.file_size > ARTIFACT_LIMIT for item in archive.infolist()):
@@ -68,6 +70,33 @@ def copy_artifact(repo_path, out):
     out.mkdir(mode=0o700)
     for name, data in files.items():
         (out / name).write_bytes(data)
+
+
+def read_result(worker_id, attempt):
+    if type(worker_id) is not int or type(attempt) is not int or worker_id < 1 or attempt < 1:
+        raise submit.SubmitError("Invalid private worker run or attempt")
+    jobs = api(f"actions/runs/{worker_id}/attempts/{attempt}/jobs")["jobs"]
+    steps = [step for job in jobs if job["name"] == RESULT_JOB and job["conclusion"] == "success"
+             for step in job["steps"] if step["conclusion"] == "success"]
+    digests = [match[1] for step in steps if (match := RESULT_STEP.fullmatch(step["name"]))]
+    if len(digests) != 1:
+        raise submit.SubmitError("The private workflow did not record a unique approved ZIP digest")
+
+    ref = f"jp-native-result-{worker_id}-{attempt}"
+    # Contents is served by GitHub. The Actions artifact endpoint redirects to blob storage.
+    result = api(f"contents/result.zip?ref={ref}")
+    size = result.get("size")
+    content = result.get("content")
+    if (result.get("type") != "file" or result.get("encoding") != "base64"
+            or type(size) is not int or not 0 < size <= RESULT_LIMIT or not isinstance(content, str)):
+        raise submit.SubmitError("Private GitHub returned invalid approved ZIP metadata")
+    try:
+        data = b64decode("".join(content.splitlines()), validate=True)
+    except ValueError as exc:
+        raise submit.SubmitError("Private GitHub returned invalid approved ZIP bytes") from exc
+    if len(data) != size or sha256(data).hexdigest() != digests[0]:
+        raise submit.SubmitError("The private approved ZIP does not match the workflow digest")
+    return data
 
 
 def wait(run_id, workflow, out, renew, *, seconds=ATTEMPT_LIMIT):
@@ -90,12 +119,13 @@ def wait(run_id, workflow, out, renew, *, seconds=ATTEMPT_LIMIT):
                     raise submit.SubmitError(f"Private Japan worker {worker_id}: {worker['conclusion']}")
                 if not re.fullmatch(r"[0-9a-f]{40}", worker["head_sha"]) or workflow_blob(worker["head_sha"]) != workflow:
                     raise submit.SubmitError("Private Japan worker ran an unrecognized workflow version")
-                items = api(f"actions/runs/{worker_id}/artifacts")["artifacts"]
-                matches = [item for item in items if item["name"] == ARTIFACT and not item["expired"]]
-                if len(matches) != 1:
-                    raise submit.SubmitError("The approved-editions archive is absent or ambiguous")
-                copy_artifact(f"repos/{REPO}/actions/artifacts/{matches[0]['id']}/zip", out)
-                return worker_id
+                attempt = worker["run_attempt"]
+                data = read_result(worker_id, attempt)
+                latest = api(f"actions/runs/{worker_id}")
+                if (latest["status"], latest["conclusion"], latest["head_sha"], latest["run_attempt"]) == (
+                        "completed", "success", worker["head_sha"], attempt):
+                    unpack_result(data, out)
+                    return worker_id
         if time.monotonic() >= interval:
             renew()
             interval = time.monotonic() + 8 * 60
