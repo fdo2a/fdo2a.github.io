@@ -1,0 +1,1100 @@
+{
+ "kr_market_data.json": {
+  "report_date": "2026-12-08",
+  "complete": true,
+  "missing": [
+   "flows_intraday"
+  ],
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-08",
+   "collected_at": "2026-12-08T18:10:56+09:00",
+   "source": "Naver + yfinance",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [
+    "flows_intraday"
+   ],
+   "empty": "has_data"
+  },
+  "indices": {
+   "KOSPI": {
+    "close": 5328.41,
+    "change_pct": 2.0
+   },
+   "KOSDAQ": {
+    "close": 729.53,
+    "change_pct": 3.15
+   }
+  },
+  "flows_date": {
+   "KOSPI": "2026-12-08",
+   "KOSDAQ": "2026-12-08"
+  },
+  "flows_provisional": {
+   "KOSPI": true,
+   "KOSDAQ": true
+  },
+  "checks": {
+   "index_pct": {
+    "mode": "warn",
+    "config_status": "ok",
+    "KOSPI": {
+     "status": "ok",
+     "naver_pct": 2.0,
+     "derived_pct": 1.9998,
+     "prev_close": 5223.94,
+     "prev_source": "basic",
+     "integ_prev": 5223.94,
+     "matched": true,
+     "cross_note": false
+    },
+    "KOSDAQ": {
+     "status": "ok",
+     "naver_pct": 3.15,
+     "derived_pct": 3.1473,
+     "prev_close": 707.27,
+     "prev_source": "basic",
+     "integ_prev": 707.27,
+     "matched": true,
+     "cross_note": false
+    }
+   },
+   "flows": {
+    "KOSPI": {
+     "state": "ok",
+     "faults": []
+    },
+    "KOSDAQ": {
+     "state": "ok",
+     "faults": []
+    }
+   },
+   "top_value": {
+    "rows": 2494,
+    "dash": 278,
+    "bad": 0,
+    "dash_top100": 0,
+    "positive_rows": 10
+   }
+  }
+ },
+ "kr_flows.json": {
+  "KOSPI": {
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "individual": -2263,
+     "foreign": -9985,
+     "institution": 3085
+    },
+    {
+     "date": "2026-12-07",
+     "individual": 81,
+     "foreign": -5946,
+     "institution": -3034
+    },
+    {
+     "date": "2026-12-04",
+     "individual": -4142,
+     "foreign": -10079,
+     "institution": 4706
+    },
+    {
+     "date": "2026-12-03",
+     "individual": -22751,
+     "foreign": 6572,
+     "institution": 6814
+    },
+    {
+     "date": "2026-12-02",
+     "individual": -9320,
+     "foreign": 10197,
+     "institution": -9737
+    },
+    {
+     "date": "2026-12-01",
+     "individual": -13921,
+     "foreign": 9571,
+     "institution": -4366
+    },
+    {
+     "date": "2026-11-30",
+     "individual": -27870,
+     "foreign": 29596,
+     "institution": -10237
+    },
+    {
+     "date": "2026-11-27",
+     "individual": -17916,
+     "foreign": 11625,
+     "institution": 2190
+    },
+    {
+     "date": "2026-11-26",
+     "individual": -10748,
+     "foreign": -880,
+     "institution": 7529
+    },
+    {
+     "date": "2026-11-25",
+     "individual": 13449,
+     "foreign": -18193,
+     "institution": 39
+    }
+   ],
+   "latest_date": "2026-12-08",
+   "flows_date": "2026-12-08",
+   "flows_provisional": true,
+   "label": "당일 잠정치",
+   "stale": false,
+   "diagnostics": []
+  },
+  "KOSDAQ": {
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "individual": -84,
+     "foreign": -852,
+     "institution": 874
+    },
+    {
+     "date": "2026-12-07",
+     "individual": 2388,
+     "foreign": -909,
+     "institution": -1486
+    },
+    {
+     "date": "2026-12-04",
+     "individual": 3196,
+     "foreign": 1247,
+     "institution": -4361
+    },
+    {
+     "date": "2026-12-03",
+     "individual": -3619,
+     "foreign": 1890,
+     "institution": 1569
+    },
+    {
+     "date": "2026-12-02",
+     "individual": -413,
+     "foreign": 1863,
+     "institution": -1396
+    },
+    {
+     "date": "2026-12-01",
+     "individual": -425,
+     "foreign": 1485,
+     "institution": -1032
+    },
+    {
+     "date": "2026-11-30",
+     "individual": -1921,
+     "foreign": -872,
+     "institution": 2881
+    },
+    {
+     "date": "2026-11-27",
+     "individual": -8828,
+     "foreign": 2970,
+     "institution": 5879
+    },
+    {
+     "date": "2026-11-26",
+     "individual": -1339,
+     "foreign": -1115,
+     "institution": 2378
+    },
+    {
+     "date": "2026-11-25",
+     "individual": -516,
+     "foreign": 165,
+     "institution": 281
+    }
+   ],
+   "latest_date": "2026-12-08",
+   "flows_date": "2026-12-08",
+   "flows_provisional": true,
+   "label": "당일 잠정치",
+   "stale": false,
+   "diagnostics": []
+  },
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-08",
+   "collected_at": "2026-12-08T18:10:56+09:00",
+   "source": "Naver 투자자별 매매동향",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data"
+  }
+ },
+ "kr_session.json": {
+  "report_date": "2026-12-08",
+  "us_prev": {
+   "as_of": "2026-12-07",
+   "rows": {
+    "S&P 500": -1.02,
+    "Nasdaq": -1.49,
+    "Dow": -0.67
+   },
+   "lag_sessions": 1
+  },
+  "us_futures_during_kr": {
+   "ES": {
+    "pct": 0.48,
+    "bars": 14,
+    "first_t": "09:00",
+    "last_t": "15:30"
+   },
+   "NQ": {
+    "pct": 0.79,
+    "bars": 14,
+    "first_t": "09:00",
+    "last_t": "15:30"
+   }
+  },
+  "asia_peers": {
+   "rows": {
+    "닛케이": 0.65,
+    "항셍": 0.9,
+    "상해종합": 1.08,
+    "대만가권": 0.23
+   },
+   "dates": {
+    "닛케이": "2026-12-08",
+    "항셍": "2026-12-08",
+    "상해종합": "2026-12-08",
+    "대만가권": "2026-12-08"
+   },
+   "avg_pct": 0.72,
+   "relative_pp": 1.28
+  },
+  "asia_peers_missing": {},
+  "usdkrw_intraday": {
+   "high": 1322.22,
+   "high_t": "15:30",
+   "low": 1311.58,
+   "low_t": "09:00",
+   "close": 1321.0,
+   "last_t": "15:30",
+   "bars": 14
+  },
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-08",
+   "collected_at": "2026-12-08T18:11:02+09:00",
+   "source": "yfinance + data/market_data.json",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data",
+   "detail": "장중 창 완결 기준: 마지막 봉 15:00 KST 이후(정규장 15:30, 조기 마감·개장 지연 달력 없음 — 다른 마감 시각을 추정하지 않는다)"
+  }
+ },
+ "kr_industry.json": [
+  {
+   "name": "철강",
+   "change_pct": 8.08,
+   "total": 56,
+   "rise": 46,
+   "breadth": 0.821,
+   "no": 304,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "전기제품",
+   "change_pct": 7.61,
+   "total": 68,
+   "rise": 62,
+   "breadth": 0.912,
+   "no": 283,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "화학",
+   "change_pct": 7.32,
+   "total": 122,
+   "rise": 97,
+   "breadth": 0.795,
+   "no": 272,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "건축자재",
+   "change_pct": 6.07,
+   "total": 51,
+   "rise": 44,
+   "breadth": 0.863,
+   "no": 289,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "통신장비",
+   "change_pct": 5.58,
+   "total": 56,
+   "rise": 41,
+   "breadth": 0.732,
+   "no": 294,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "복합기업",
+   "change_pct": 5.44,
+   "total": 24,
+   "rise": 20,
+   "breadth": 0.833,
+   "no": 276,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "IT서비스",
+   "change_pct": 5.38,
+   "total": 119,
+   "rise": 90,
+   "breadth": 0.756,
+   "no": 267,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "조선",
+   "change_pct": 4.19,
+   "total": 31,
+   "rise": 27,
+   "breadth": 0.871,
+   "no": 291,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "무역회사와판매업체",
+   "change_pct": 3.85,
+   "total": 8,
+   "rise": 6,
+   "breadth": 0.75,
+   "no": 334,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "판매업체",
+   "change_pct": 3.43,
+   "total": 13,
+   "rise": 9,
+   "breadth": 0.692,
+   "no": 265,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "에너지장비및서비스",
+   "change_pct": 3.33,
+   "total": 35,
+   "rise": 27,
+   "breadth": 0.771,
+   "no": 295,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "디스플레이패널",
+   "change_pct": 3.26,
+   "total": 6,
+   "rise": 3,
+   "breadth": 0.5,
+   "no": 327,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "백화점과일반상점",
+   "change_pct": 3.19,
+   "total": 14,
+   "rise": 12,
+   "breadth": 0.857,
+   "no": 264,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "생명과학도구및서비스",
+   "change_pct": 3.14,
+   "total": 42,
+   "rise": 29,
+   "breadth": 0.69,
+   "no": 262,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "출판",
+   "change_pct": 3.09,
+   "total": 7,
+   "rise": 6,
+   "breadth": 0.857,
+   "no": 314,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "항공화물운송과물류",
+   "change_pct": 2.96,
+   "total": 13,
+   "rise": 9,
+   "breadth": 0.692,
+   "no": 326,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "디스플레이장비및부품",
+   "change_pct": 2.94,
+   "total": 72,
+   "rise": 52,
+   "breadth": 0.722,
+   "no": 269,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "핸드셋",
+   "change_pct": 2.87,
+   "total": 57,
+   "rise": 48,
+   "breadth": 0.842,
+   "no": 292,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "은행",
+   "change_pct": 2.85,
+   "total": 11,
+   "rise": 10,
+   "breadth": 0.909,
+   "no": 301,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "전기유틸리티",
+   "change_pct": 2.82,
+   "total": 5,
+   "rise": 5,
+   "breadth": 1.0,
+   "no": 325,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "다각화된소비자서비스",
+   "change_pct": 2.77,
+   "total": 1,
+   "rise": 1,
+   "breadth": 1.0,
+   "no": 339,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "레저용장비와제품",
+   "change_pct": 2.7,
+   "total": 13,
+   "rise": 11,
+   "breadth": 0.846,
+   "no": 271,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "소프트웨어",
+   "change_pct": 2.62,
+   "total": 76,
+   "rise": 49,
+   "breadth": 0.645,
+   "no": 287,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "섬유,의류,신발,호화품",
+   "change_pct": 2.58,
+   "total": 82,
+   "rise": 58,
+   "breadth": 0.707,
+   "no": 274,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "사무용전자제품",
+   "change_pct": 2.56,
+   "total": 1,
+   "rise": 1,
+   "breadth": 1.0,
+   "no": 338,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "증권",
+   "change_pct": 2.52,
+   "total": 39,
+   "rise": 34,
+   "breadth": 0.872,
+   "no": 321,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "종이와목재",
+   "change_pct": 2.45,
+   "total": 14,
+   "rise": 11,
+   "breadth": 0.786,
+   "no": 318,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "석유와가스",
+   "change_pct": 2.42,
+   "total": 19,
+   "rise": 14,
+   "breadth": 0.737,
+   "no": 313,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "복합유틸리티",
+   "change_pct": 2.42,
+   "total": 1,
+   "rise": 1,
+   "breadth": 1.0,
+   "no": 331,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "생명보험",
+   "change_pct": 2.19,
+   "total": 3,
+   "rise": 3,
+   "breadth": 1.0,
+   "no": 330,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "건강관리기술",
+   "change_pct": 2.17,
+   "total": 13,
+   "rise": 9,
+   "breadth": 0.692,
+   "no": 288,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "기계",
+   "change_pct": 2.06,
+   "total": 107,
+   "rise": 96,
+   "breadth": 0.897,
+   "no": 299,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "손해보험",
+   "change_pct": 2.03,
+   "total": 12,
+   "rise": 12,
+   "breadth": 1.0,
+   "no": 315,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "식품과기본식료품소매",
+   "change_pct": 2.01,
+   "total": 7,
+   "rise": 5,
+   "breadth": 0.714,
+   "no": 302,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "가스유틸리티",
+   "change_pct": 1.94,
+   "total": 12,
+   "rise": 11,
+   "breadth": 0.917,
+   "no": 312,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "반도체와반도체장비",
+   "change_pct": 1.93,
+   "total": 174,
+   "rise": 157,
+   "breadth": 0.902,
+   "no": 278,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "전자장비와기기",
+   "change_pct": 1.88,
+   "total": 105,
+   "rise": 82,
+   "breadth": 0.781,
+   "no": 282,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "다각화된통신서비스",
+   "change_pct": 1.87,
+   "total": 3,
+   "rise": 3,
+   "breadth": 1.0,
+   "no": 336,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "건강관리업체및서비스",
+   "change_pct": 1.86,
+   "total": 31,
+   "rise": 25,
+   "breadth": 0.806,
+   "no": 316,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "건설",
+   "change_pct": 1.82,
+   "total": 76,
+   "rise": 59,
+   "breadth": 0.776,
+   "no": 279,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "생물공학",
+   "change_pct": 1.77,
+   "total": 60,
+   "rise": 46,
+   "breadth": 0.767,
+   "no": 286,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "자동차부품",
+   "change_pct": 1.72,
+   "total": 152,
+   "rise": 120,
+   "breadth": 0.789,
+   "no": 270,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "건강관리장비와용품",
+   "change_pct": 1.72,
+   "total": 105,
+   "rise": 70,
+   "breadth": 0.667,
+   "no": 281,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "호텔,레스토랑,레저",
+   "change_pct": 1.57,
+   "total": 20,
+   "rise": 14,
+   "breadth": 0.7,
+   "no": 317,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "전자제품",
+   "change_pct": 1.42,
+   "total": 15,
+   "rise": 12,
+   "breadth": 0.8,
+   "no": 307,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "창업투자",
+   "change_pct": 1.39,
+   "total": 85,
+   "rise": 40,
+   "breadth": 0.471,
+   "no": 277,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "비철금속",
+   "change_pct": 1.38,
+   "total": 40,
+   "rise": 34,
+   "breadth": 0.85,
+   "no": 322,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "양방향미디어와서비스",
+   "change_pct": 1.32,
+   "total": 16,
+   "rise": 12,
+   "breadth": 0.75,
+   "no": 300,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "게임엔터테인먼트",
+   "change_pct": 1.22,
+   "total": 34,
+   "rise": 25,
+   "breadth": 0.735,
+   "no": 263,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "제약",
+   "change_pct": 1.19,
+   "total": 174,
+   "rise": 127,
+   "breadth": 0.73,
+   "no": 261,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "광고",
+   "change_pct": 1.19,
+   "total": 19,
+   "rise": 16,
+   "breadth": 0.842,
+   "no": 310,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "건축제품",
+   "change_pct": 1.16,
+   "total": 11,
+   "rise": 7,
+   "breadth": 0.636,
+   "no": 320,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "가구",
+   "change_pct": 1.14,
+   "total": 11,
+   "rise": 8,
+   "breadth": 0.727,
+   "no": 303,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "전기장비",
+   "change_pct": 1.09,
+   "total": 35,
+   "rise": 32,
+   "breadth": 0.914,
+   "no": 306,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "포장재",
+   "change_pct": 1.06,
+   "total": 27,
+   "rise": 23,
+   "breadth": 0.852,
+   "no": 311,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "기타",
+   "change_pct": 1.05,
+   "total": 1559,
+   "rise": 1140,
+   "breadth": 0.731,
+   "no": 25,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "카드",
+   "change_pct": 1.05,
+   "total": 1,
+   "rise": 1,
+   "breadth": 1.0,
+   "no": 337,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "우주항공과국방",
+   "change_pct": 0.97,
+   "total": 37,
+   "rise": 30,
+   "breadth": 0.811,
+   "no": 284,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "부동산",
+   "change_pct": 0.94,
+   "total": 29,
+   "rise": 15,
+   "breadth": 0.517,
+   "no": 280,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  },
+  {
+   "name": "컴퓨터와주변기기",
+   "change_pct": 0.88,
+   "total": 21,
+   "rise": 14,
+   "breadth": 0.667,
+   "no": 293,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  }
+ ],
+ "kr_stance_eval.json": {
+  "verdict": "유효",
+  "prior_date": "2026-12-07",
+  "prior_exposure": "유지",
+  "prior_horizon": "다음 세션",
+  "prior_thesis": "엔비디아가 대만 출하의 수출통제 준수를 재검토하고 분기보고서 제출을 12월 9일로 미룬 뒤 대만가권은 5.07% 내렸지만, 코스피는 0.34% 내린 5,223.94로 12월 4일 기준 일목 전환선 5,178을 지켰다. 반도체 두 종목은 내렸고 소프트웨어·IT서비스·지주사 강세가 지수 하락을 메웠다. 외국인이 5,841억원(당일 잠정)을 순매도해 이틀째 팔아, 12월 4일 급락이 하루 충격이라는 해석은 철회하지 않되 근거가 약해졌다.",
+  "metric": "KOSPI",
+  "level": 5178.0,
+  "side": "below",
+  "observed": 5328.41,
+  "note": "KOSPI 종가 5,328.41 로 5,178.00 를 아래로 깨지 않았다",
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-08",
+   "collected_at": "2026-12-08T18:10:56+09:00",
+   "source": "kr_stance.json + 그날 지수 종가",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data"
+  }
+ },
+ "kr_movers.json": {
+  "report_date": "2026-12-08",
+  "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
+  "threshold_pct": 5.0,
+  "groups": [
+   {
+    "id": "g1",
+    "industry": "반도체와반도체장비",
+    "direction": "up",
+    "reasons": [
+     "지수 기여 상위",
+     "이상 등락"
+    ],
+    "members": [
+     {
+      "name": "SK하이닉스",
+      "change_pct": 2.92,
+      "close": 1270000,
+      "value": 3883207
+     },
+     {
+      "name": "삼성전자",
+      "change_pct": 0.81,
+      "close": 187000,
+      "value": 2063981
+     },
+     {
+      "name": "이수페타시스",
+      "change_pct": 5.12,
+      "close": 80000,
+      "value": 43356
+     }
+    ]
+   },
+   {
+    "id": "g2",
+    "industry": "항공사",
+    "direction": "down",
+    "reasons": [
+     "지수 기여 하위",
+     "이상 등락"
+    ],
+    "members": [
+     {
+      "name": "한진칼",
+      "change_pct": -8.85,
+      "close": 194600,
+      "value": 85588
+     }
+    ]
+   },
+   {
+    "id": "g3",
+    "industry": "전기장비",
+    "direction": "down",
+    "reasons": [
+     "지수 기여 하위"
+    ],
+    "members": [
+     {
+      "name": "HD현대일렉트릭",
+      "change_pct": -2.16,
+      "close": 544000,
+      "value": 105705
+     }
+    ]
+   },
+   {
+    "id": "g4",
+    "industry": "전기제품",
+    "direction": "up",
+    "reasons": [
+     "이상 등락"
+    ],
+    "members": [
+     {
+      "name": "삼성SDI",
+      "change_pct": 7.47,
+      "close": 474500,
+      "value": 222109
+     },
+     {
+      "name": "LG에너지솔루션",
+      "change_pct": 7.95,
+      "close": 326000,
+      "value": 130072
+     }
+    ]
+   },
+   {
+    "id": "g5",
+    "industry": "IT서비스",
+    "direction": "up",
+    "reasons": [
+     "이상 등락"
+    ],
+    "members": [
+     {
+      "name": "삼성에스디에스",
+      "change_pct": 5.15,
+      "close": 275500,
+      "value": 254539
+     }
+    ]
+   }
+  ],
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-08",
+   "collected_at": "2026-12-08T18:10:43+09:00",
+   "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data",
+   "checked": 57,
+   "expected": 60
+  }
+ }
+}
