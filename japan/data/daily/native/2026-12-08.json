@@ -1,0 +1,102 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-08",
+  "titles": {
+    "ja": {
+      "date": "2026-12-08",
+      "title": "日経平均が反発、超長期国債の利回り低下",
+      "headline": "日経平均は反発し、国債は超長期の利回り低下が目立った。円は対ドルで上昇し、対ユーロで下落した。GDPの下方修正を受け、国内景気の持ち直しの勢いは前回より弱いとみる。"
+    },
+    "ko": {
+      "date": "2026-12-08",
+      "title": "닛케이평균 반등, 초장기 국채 금리 하락",
+      "headline": "닛케이평균은 반등했고 국채는 초장기물의 금리 하락이 두드러졌다. 엔화는 달러 대비 상승하고 유로 대비 하락했다. GDP 하향 수정을 반영해 일본 경기의 회복세는 지난번보다 약하다고 본다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/dd33a24885cabd8e64ab544d2f1d230ca944ae62",
+    "news_title": "ＧＤＰ2次速報、7─9月期は年率0.8％減に下方修正　住宅や輸出が下振れ",
+    "news_published": "2026-12-08T09:02:04+09:00",
+    "official_url": "https://www.esri.cao.go.jp/jp/sna/menu.html",
+    "official_title": "内閣府 2026年7-9月期四半期別GDP2次速報",
+    "official_published": "2026-12-08T08:50:00+09:00"
+  },
+  "news_body": "일본 내각부의 2026년 7～9월기 국내총생산(GDP) 2차 속보치에서 계절조정 실질 GDP는 전기 대비 0.2% 감소했다. 8일자 로이터 기사에 따르면 1차 속보치의 전기 대비 -0.0%에서 하향 수정됐고, 연율 환산으로도 0.1% 감소에서 0.8% 감소로 바뀌었다. 로이터가 집계한 민간 전망치의 중앙값은 전기 대비와 연율 환산 모두 0.0%였으며 실적은 두 기준 모두 전망치를 밑돌았다. 로이터는 1차 속보치에서 임시로 반영했던 9월 통계를 갱신한 결과, 민간 재고 변동과 공공투자, 민간 주택이 GDP를 끌어내렸다고 전했다. 민간 재고 변동의 기여도는 0.0%포인트에서 -0.1%포인트로 낮아졌고, 민간 주택은 전기 대비 1.1% 감소에서 1.5% 감소로 수정됐다. 수출은 계절조정의 영향으로 0.2% 감소에서 0.9% 감소로 수정됐다. 자동차와 게임·완구 등이 개인소비를 뒷받침해 감소 폭은 0.3%에서 0.2%로 줄었다. 설비투자 증가율은 1.6%에서 1.8%로 상향 수정됐다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "813917a203e9ca9f4b16ff89532dcbcda18203565ba1a899bb230b6c2e970503",
+      "html_sha256": "b81cebeddfcb02df2214900604a1efd8fab7e603de32488868f9e56ef73db9e6",
+      "units": [
+        "bonds",
+        "comment",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "yen"
+      ],
+      "session": "2026-12-08",
+      "snapshot_sha256": "51652781f4d83d635a25997503d5215930a355b7576551a05b77799b4db998b9",
+      "sources_sha256": "d50eb7d8ab140a2f273a8cf7608a2b764fb6ef271a51700079ef2cda80e0ec9c",
+      "research_sha256": "96ebe3c1121820a30d2f2d3bb849cdba46661dc1432772aa677f2afbefc4c1b1",
+      "previous_sha256": "d8ec30741342710f4a520dc86ac682d18fb2a86683ab0beffeb802e2cc8e3d66",
+      "hypotheses": [],
+      "macro_sha256": "d710c32593b292006fc3676a04ebdd081d79b4fc42ba7561ae9d452d4e0819a2",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "289e01d264f5ba752ae5efcce5838057ef4b980f",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "464481b845d079b8f50307b730c29a393c7fd643abe98ed3604bcb8d8c4a0aab",
+      "schedule_run_id": "jpd-2026-12-08-1796729487-3562",
+      "script_commit": "289e01d264f5ba752ae5efcce5838057ef4b980f",
+      "research_ledger_sha256": "e4a50e26d92bbca57894fff7cac4e739b650354e48dd39869013849b4adaabe2",
+      "verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc",
+      "review_input_sha256": "ef43612038fa269661de5bcd4b3422e380bb0085dd8ebbf6ec94399acf5838ed"
+    },
+    "ko": {
+      "prose_sha256": "c4adb7302eb1b1cfd292f43b3c9aaba73258a58f4e549cc9b969896ff6116c16",
+      "html_sha256": "960482ab5d93fb30bd7ff64f89f8428bd04bae2e788aa672705b6e4e9bf7cbf4",
+      "units": [
+        "bonds",
+        "comment",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "yen"
+      ],
+      "session": "2026-12-08",
+      "snapshot_sha256": "51652781f4d83d635a25997503d5215930a355b7576551a05b77799b4db998b9",
+      "sources_sha256": "d50eb7d8ab140a2f273a8cf7608a2b764fb6ef271a51700079ef2cda80e0ec9c",
+      "research_sha256": "96ebe3c1121820a30d2f2d3bb849cdba46661dc1432772aa677f2afbefc4c1b1",
+      "previous_sha256": "d8ec30741342710f4a520dc86ac682d18fb2a86683ab0beffeb802e2cc8e3d66",
+      "hypotheses": [],
+      "macro_sha256": "d710c32593b292006fc3676a04ebdd081d79b4fc42ba7561ae9d452d4e0819a2",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "289e01d264f5ba752ae5efcce5838057ef4b980f",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "464481b845d079b8f50307b730c29a393c7fd643abe98ed3604bcb8d8c4a0aab",
+      "schedule_run_id": "jpd-2026-12-08-1796729487-3562",
+      "script_commit": "289e01d264f5ba752ae5efcce5838057ef4b980f",
+      "research_ledger_sha256": "e4a50e26d92bbca57894fff7cac4e739b650354e48dd39869013849b4adaabe2",
+      "original_approval_sha256": "b1b121ef8d2fe1e85951f4cc852ea6b17b4c7b3ee429cf2139ca9a329c1bb0aa",
+      "verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc",
+      "review_input_sha256": "394b8d8da4590ef8356845633c41bb92d3f45a45e671179ccec0fbb74381368f"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}

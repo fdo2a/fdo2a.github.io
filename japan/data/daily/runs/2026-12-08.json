@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-08-1796729487-3562",
+ "session": "2026-12-08",
+ "input_commit": "289e01d264f5ba752ae5efcce5838057ef4b980f",
+ "html_sha256": "960482ab5d93fb30bd7ff64f89f8428bd04bae2e788aa672705b6e4e9bf7cbf4",
+ "snapshot_sha256": "05745b3817ae269cdefa7efc0e3da2b093043dee690bfe11d453124be62b8e99",
+ "news_sha256": "3201a99d59b6379752f3f2e6bf55ee5cd29b148fde381bcec550b18d51339b41",
+ "telegram_sha256": "77e5c928ab5cdada4abd8269f59999d81e71f9535888fc09c06b4ab64f189525",
+ "stock_news_sha256": "9e3b2ca3d8af43e86cc96eb293bc994c4af73467bd5ca54863e01984b9c79abd",
+ "title": "닛케이평균 반등, 초장기 국채 금리 하락",
+ "summary": "닛케이평균은 반등했고 국채는 초장기물의 금리 하락이 두드러졌다. 엔화는 달러 대비 상승하고 유로 대비 하락했다. GDP 하향 수정을 반영해 일본 경기의 회복세는 지난번보다 약하다고 본다.",
+ "research_sha256": "e4a50e26d92bbca57894fff7cac4e739b650354e48dd39869013849b4adaabe2",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "66fd6ac293de9bdcad7008397c4614bbf5197458a648b6196fb30fcecf7dd0e5",
+  "ja_sha256": "b81cebeddfcb02df2214900604a1efd8fab7e603de32488868f9e56ef73db9e6",
+  "news_sha256": "67352abd31d5d010d94724036b1f7ece8234893c054a97f42d9609b8ceb0d203"
+ },
+ "finished_at": "2026-12-08T11:40:36.011120+00:00",
+ "published_at": "2026-12-08T11:42:29.683198+00:00"
+}
