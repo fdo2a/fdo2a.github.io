@@ -88,9 +88,7 @@ def work(root, request, scratch, out, *, models=None):
     frozen = run_dir / "root"
     news = json.loads(N.J.news_path(frozen, session).read_bytes())
     snap = json.loads(N.J.snapshot_path(frozen, session).read_bytes())
-    urls = (S.cabinet_candidate(news, session) or S.company_candidate(news, session, snap["prev_session"])
-            or S.closing_candidate(news, session, snap["indices"]["nikkei"]["value"]))
-    packet = S.collect(urls, session)
+    packet = S.collect_daily(news, snap, session)
     print("JP_NATIVE_STAGE collected", flush=True)
     daily = N.load_daily(frozen, session, packet, previous_macro(root, run_dir, rec, session))
     out.mkdir(mode=0o700)

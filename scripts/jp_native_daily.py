@@ -328,13 +328,11 @@ def main(argv=None):
             else:
                 if opts.source_urls:
                     urls = json.loads(opts.source_urls.read_bytes())
+                    source = native_sources.collect(urls, opts.session)
                 else:
                     news = json.loads(N.J.news_path(root, opts.session).read_bytes())
                     snapshot = json.loads(N.J.snapshot_path(root, opts.session).read_bytes())
-                    urls = (native_sources.cabinet_candidate(news, opts.session)
-                            or native_sources.company_candidate(news, opts.session, snapshot["prev_session"])
-                            or native_sources.closing_candidate(news, opts.session, snapshot["indices"]["nikkei"]["value"]))
-                source = native_sources.collect(urls, opts.session)
+                    source = native_sources.collect_daily(news, snapshot, opts.session)
                 write_json(out / "source-private.json", source)
                 print(f"{opts.session}: Japanese article and official document collected", flush=True)
             previous = release.previous_korean_macro(root, rec["previous_daily"])

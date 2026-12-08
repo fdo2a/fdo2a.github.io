@@ -38,6 +38,51 @@ def test_cabinet_release_candidate_uses_pinned_local_reporting():
         S.cabinet_candidate({"report_date": "2026-12-07", "items": [entry]}, "2026-12-08")
 
 
+def test_gdp_selection_uses_matching_article_calendar_and_official_result():
+    day = "2026-12-08"
+    news = {"report_date": day, "items": [
+        {"title": "ＧＤＰ1次速報、7─9月期", "url": "https://finance.yahoo.co.jp/news/detail/old"},
+        {"title": "ＧＤＰ2次速報、7─9月期は年率0.8％減に下方修正",
+         "url": "https://finance.yahoo.co.jp/news/detail/new"},
+    ]}
+    events = [{"date": day, "kind": "release", "cov": "gdp", "time_jst": "08:50",
+               "name_ko": "GDP 2차 속보(7-9월기)"}]
+    assert S.gdp_candidate(news, day, []) is None
+    spec = S.gdp_candidate(news, day, events)
+    assert spec["news_url"].endswith("/new") and spec["official_published"] == f"{day}T08:50:00+09:00"
+    html = """<h2>最新の四半期別GDP速報</h2>
+    <h3>2026年7-9月期・2次速報（2026（令和8）年12月8日公表）</h3>
+    <h2>主要統計データ（※実質の実額は2020暦年連鎖価格）</h2>
+    <h3>四半期GDP成長率</h3><p>2026年7-9月期(前期比)</p>
+    <div><p class="sna_main_data_number">実質 <span>-0.2%</span></p></div>"""
+    source = S._official_text(spec, html)
+    assert "実質 -0.2%" in source and S.document_has_date(source, day)
+    older_growth = (html.split("<h2>主要統計データ", 1)[1].replace("-0.2%", "0.0%"))
+    assert S._official_text(spec, "<h2>主要統計データ" + older_growth + html) == source
+    for stale in (html.replace("12月8日", "12月7日"), html.replace("2次速報", "1次速報"),
+                  html.replace("(前期比)", "(前年比)"), html.replace("-0.2%", "-")):
+        assert S._official_text(spec, stale) is None
+
+
+def test_unverified_gdp_document_keeps_existing_market_source(monkeypatch):
+    day = "2026-12-08"
+    news = {"report_date": day, "items": [
+        {"title": "ＧＤＰ2次速報、7─9月期", "url": "https://finance.yahoo.co.jp/news/detail/gdp"},
+        {"category": "market", "title": "日経平均は反発", "url": "https://finance.yahoo.co.jp/news/detail/close"},
+    ]}
+    snapshot = {"prev_session": "2026-12-07", "indices": {"nikkei": {"value": 60012.33}},
+                "calendar": {"today": [{"date": day, "kind": "release", "cov": "gdp", "time_jst": "08:50",
+                                        "name_ko": "GDP 2차 속보(7-9월기)"}]}}
+
+    def fetch_candidate(spec, session):
+        if spec["official_url"] == S.GDP_MENU:
+            raise S.Invalid("stale GDP page")
+        return spec
+
+    monkeypatch.setattr(S, "collect", fetch_candidate)
+    assert S.collect_daily(news, snapshot, day)["news_url"].endswith("/close")
+
+
 def test_company_candidate_matches_issuer_subject_and_cutoff():
     page = """
     <p>全3件</p><table>

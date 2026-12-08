@@ -16,6 +16,7 @@ from japan.news import extract_body
 NEWS_HOSTS = {"finance.yahoo.co.jp", "s.kabutan.jp"}
 OFFICIAL_HOSTS = {"www2.jpx.co.jp", "www.esri.cao.go.jp", "www.boj.or.jp", "www.tel.co.jp", "indexes.nikkei.co.jp"}
 TDNET = "https://www.release.tdnet.info/inbs"
+GDP_MENU = "https://www.esri.cao.go.jp/jp/sna/menu.html"
 FILING_TOPICS = (
     (r"自己株式|自社株買い", r"自己株式の取得枠設定|自己株式の取得に係る事項|自己株式取得に係る事項"),
     (r"(?:利益|業績)予想.{0,8}(?:上方|下方)修正|(?:上方|下方)修正", r"業績予想の修正"),
@@ -102,6 +103,29 @@ def cabinet_candidate(news, session):
     return None
 
 
+def gdp_candidate(news, session, releases):
+    items = _day_items(news, session)
+    day = date.fromisoformat(session)
+    for event in releases:
+        if (event.get("date"), event.get("kind"), event.get("cov")) != (session, "release", "gdp"):
+            continue
+        period = re.fullmatch(r"GDP ([12])차 속보\((\d{1,2})-(\d{1,2})월기\)", event.get("name_ko", ""))
+        if not period or not event.get("time_jst"):
+            continue
+        revision, first, last = period.groups()
+        year = day.year - (int(first) > day.month)
+        for row in items:
+            title = unicodedata.normalize("NFKC", row.get("title") or "")
+            if not row.get("url") or not re.match(rf"^GDP\s*{revision}次速報[、,\s]*{first}[-─–~～−ー]{last}月期", title):
+                continue
+            japanese_period = f"{year}年{first}-{last}月期"
+            return {"news_url": row["url"], "official_url": GDP_MENU,
+                    "official_title": f"内閣府 {japanese_period}四半期別GDP{revision}次速報",
+                    "official_published": f"{session}T{event['time_jst']}:00+09:00",
+                    "gdp_period": japanese_period, "gdp_revision": revision}
+    return None
+
+
 def tdnet_rows(page, day):
     soup = BeautifulSoup(page, "html.parser")
     for cell in soup.select("td.kjTitle"):
@@ -177,7 +201,44 @@ def closing_candidate(news, session, close):
     raise Invalid("公表原文と照合できる当日のニュースがない")
 
 
+def _gdp_text(spec, payload):
+    soup = BeautifulSoup(payload, "html.parser")
+    day = date.fromisoformat(spec["official_published"][:10])
+    period = spec["gdp_period"]
+    label = f"{period}・{spec['gdp_revision']}次速報"
+    heading = rf"{re.escape(label)}\({day.year}(?:\([^()]*\))?年{day.month}月{day.day}日公表\)"
+    latest = soup.find_all("h2", string="最新の四半期別GDP速報")
+    if len(latest) != 1:
+        return None
+    notice = latest[0].find_next_sibling(["h2", "h3"])
+    if not notice or notice.name != "h3" or not re.fullmatch(
+        heading, unicodedata.normalize("NFKC", notice.get_text(" ", strip=True))
+    ):
+        return None
+    stats = notice.find_next_sibling(["h2", "h3"])
+    if not stats or stats.name != "h2" or not stats.get_text(strip=True).startswith("主要統計データ"):
+        return None
+    growth = stats.find_next_sibling(["h2", "h3"])
+    if not growth or growth.name != "h3" or growth.get_text(strip=True) != "四半期GDP成長率":
+        return None
+    period_node = growth.find_next_sibling()
+    if not period_node or period_node.name != "p" or unicodedata.normalize(
+        "NFKC", period_node.get_text(strip=True)
+    ) != f"{period}(前期比)":
+        return None
+    figures = period_node.find_next_sibling()
+    if not figures:
+        return None
+    real = next((p.get_text(" ", strip=True) for p in figures.select(".sna_main_data_number")
+                 if p.get_text(strip=True).startswith("実質")), "")
+    if not re.fullmatch(r"実質\s+[+-]?\d+(?:\.\d+)?%", unicodedata.normalize("NFKC", real)):
+        return None
+    return f"{label}（{day.year}年{day.month}月{day.day}日公表）\n{period}(前期比) {real}"
+
+
 def _official_text(spec, payload):
+    if spec["official_url"] == GDP_MENU and spec.get("gdp_period"):
+        return _gdp_text(spec, payload)
     if urlsplit(spec["official_url"]).hostname != "indexes.nikkei.co.jp":
         return pdf_text(payload)
     soup = BeautifulSoup(payload, "html.parser")
@@ -204,3 +265,18 @@ def collect(spec, session, fetch=download):
               "official_published": spec["official_published"], "official_text": official_text}
     source_packet(packet, session)
     return packet
+
+
+def collect_daily(news, snapshot, session):
+    cabinet = cabinet_candidate(news, session)
+    if cabinet:
+        return collect(cabinet, session)
+    gdp = gdp_candidate(news, session, snapshot["calendar"].get("today", []))
+    if gdp:
+        try:
+            return collect(gdp, session)
+        except Invalid as exc:
+            print(f"GDP source could not be verified: {exc}", flush=True)
+    selected = (company_candidate(news, session, snapshot["prev_session"])
+                or closing_candidate(news, session, snapshot["indices"]["nikkei"]["value"]))
+    return collect(selected, session)
