@@ -72,6 +72,8 @@ append·validate 가 실패하면 고쳐 다시 덧붙인다(같은 id·같은 �
 
 ## STEP 2 — 작성과 조립
 
+작성자는 초안과 수정본을 넘기기 전에 `.claude/DESK_REPORT.md`의 「Writing review for publication」을 적용한다.
+
 `japan-daily-writer` 를 **동기**로, Agent 호출에 `model: "sonnet"` 을 적어 부른다. 넘기는 것: 세션 `S`, `diag` 출력 전문, 스냅샷·뉴스 파일 경로(`$D/root/…` 사본), 직전 일간 경로(있으면), (STEP 1.5 를 한 날) 리서치 인계 5 의 cycle id·가설 목록, **본문·meta 를 쓸 경로 `$D/jpd_$S.body.html`·`$D/jpd_$S.meta.json`**. 오케스트레이터는 데이터·지시문을 다시 읽지 않는다. 작성자 마감의 점검(번역투 포함)은 작성자가 한다 — 오케스트레이터는 대신 고치지 않는다.
 
 ```bash

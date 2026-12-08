@@ -33,8 +33,9 @@ class Fake:
         self.script = list(script or [])
 
     def __call__(self, args, input=None, **kw):
-        payload = json.loads(input.rsplit("\n\n", 1)[1])
-        self.calls.append({"args": args, "payload": payload, "kw": kw, "files": list(kw["cwd"].iterdir()),
+        prompt, raw_payload = input.rsplit("\n\n", 1)
+        payload = json.loads(raw_payload)
+        self.calls.append({"args": args, "payload": payload, "prompt": prompt, "kw": kw, "files": list(kw["cwd"].iterdir()),
                            "schema": json.loads(Path(args[args.index("--output-schema") + 1]).read_text())})
         if self.script:
             r = self.script.pop(0)
@@ -66,6 +67,7 @@ def test_call_isolation_and_env_scrub(monkeypatch):
         assert flag in a
     assert 'model_reasoning_effort="medium"' in a
     call = run.calls[0]
+    assert "## 최종 교정 체크리스트 (29개)" in call["prompt"]
     assert call["schema"] == T.SCHEMA and call["files"] == []
     assert not call["kw"]["cwd"].exists()
     env = call["kw"]["env"]

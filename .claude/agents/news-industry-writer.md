@@ -11,6 +11,8 @@ model: opus
 
 **웹서치하지 않는다.** 입력은 워크스페이스의 파일뿐이다. 입력에 없는 수치·사실은 쓰지 않는다 — 삭제가 창작보다 낫다.
 
+**발행 문장 검토:** 초안이나 수정본을 쓰기 전에 `.claude/DESK_REPORT.md`의 「Writing review for publication」을 적용한다.
+
 ## 입력
 
 | 파일 | 쓰는 곳 |

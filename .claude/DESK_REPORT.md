@@ -13,6 +13,21 @@ US and KR prose uses the `-다` register throughout (2026-09-24), including
 news summaries; the shell declares `<body data-register="da">` and `check_style.py`
 blocks mixed endings, workflow vocabulary and 「국채 급등·급락·폭등·폭락」 (rhetorical Q&A is a re-read hint, not a block — `site/AGENTS.md` rule 5). Memory thesis pages follow the memory branch below and retain their deterministic generation/state contract.
 
+## Writing review for publication
+
+Before drafting, editing, or translating report prose, read and apply
+`.claude/skills/ai-writing-review/SKILL.md` from this checkout. This applies to
+US, KR, and Japan daily and weekly briefs, the US and KR news briefs, Japanese
+editions, and author-written memory thesis notes. The author uses the skill's
+final checklist before handing off prose to the existing publication checks.
+If factual review sends a passage back for correction, apply the checklist to the
+edited passage before rerunning those checks.
+
+Verify claims against the sources and snapshots permitted by the report's runbook.
+Preserve facts, figures, attribution, and the strength of causal claims and judgments.
+Keep required sections, HTML markers, and generated text under their existing
+contracts. This checklist belongs to the author or translator's existing review.
+
 ## Roles and scope
 
 - **Market coverage:** give a reliable account of prices, intraday development,

@@ -46,6 +46,7 @@ def test_call_shape_and_clean_workdir(monkeypatch):
     out = R.review(UNITS, [1, 2], run=run)
     assert out.findings == [] and out.reviewed == {1, 2} and out.calls == 1
     c = run.calls[0]
+    assert "## 최종 교정 체크리스트 (29개)" in c["prompt"]
     a = c["args"]
     assert a[:4] == ["/example/claude", "-p", "--model", "sonnet"]
     assert a[a.index("--tools") + 1] == a[a.index("--setting-sources") + 1] == ""
@@ -189,6 +190,7 @@ def test_adjudicate_shape_and_parse():
     assert out.calls == 1 and out.verdicts[3] == R.Verdict(3, "B", "r1") and out.verdicts[7].choice == "A"
     c = run.calls[0]
     assert c["schema"] == R.ADJ_SCHEMA
+    assert "## 최종 교정 체크리스트 (29개)" in c["prompt"]
     assert c["args"][1] == "-p" and c["args"][c["args"].index("--tools") + 1] == ""
     rows = c["data"]["units"]
     assert rows[0]["b"] == "訳B" and "b" not in rows[1]
