@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-08",
-  "collected_at": "2026-12-08T16:12:47+09:00",
+  "collected_at": "2026-12-09T05:49:13+09:00",
   "sessions": {
     "kr": "2026-12-08",
     "us": "2026-12-07"
@@ -90,12 +90,12 @@
       "currency": "USD",
       "price": 678.12,
       "price_date": "2026-12-07",
-      "observed_at": "2026-12-08T16:12:47+09:00",
+      "observed_at": "2026-12-09T05:49:13+09:00",
       "chg_20d_pct": -1.72,
       "pct_from_52w_high": -44.1,
-      "market_cap": 769621622784.0,
+      "market_cap": 760735072256.0,
       "eps_fy0": 175.08168,
-      "eps_fy1": 204.72311,
+      "eps_fy1": 204.56477,
       "eps_fy1_low": 128.49,
       "eps_fy1_high": 335.5,
       "eps_fy1_analysts": 36.0,
@@ -107,7 +107,7 @@
       "next_earnings_date": "2026-12-17",
       "fair_value": {
         "method": "blended",
-        "bull": 2086,
+        "bull": 2085,
         "base": 964,
         "bear": 358,
         "weighted": 1149,
@@ -117,7 +117,7 @@
       "position": {
         "vs_weighted_pct": -41.0,
         "vs_base_pct": -29.7,
-        "upside_bull_pct": 207.6,
+        "upside_bull_pct": 207.5,
         "downside_bear_pct": -47.2,
         "in_band1": true,
         "in_band2": true
