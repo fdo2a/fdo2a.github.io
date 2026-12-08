@@ -47,6 +47,23 @@ def test_worker_rejects_path_outside_the_research_ledger(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
+def test_previous_macro_uses_legacy_korean_prose_when_it_has_no_macro_marker(tmp_path, monkeypatch):
+    monkeypatch.setattr(S.release, "previous_macro", lambda *args, **kwargs: None)
+    rel = "japan/daily/2026-12-07.html"
+    previous = tmp_path / "root" / rel
+    previous.parent.mkdir(parents=True)
+    previous.write_text(
+        '<section class="card" data-section="comment"><p>인상 보도 이후 엔화 반응은 작았다.</p></section>'
+        '<section class="card" data-section="macro"><p>경기동행지수는 올랐다.</p>'
+        '<p class="caption">표 설명</p></section>',
+        encoding="utf-8",
+    )
+    rec = {"input_commit": "a" * 40, "previous_daily": rel}
+    view = S.previous_macro(tmp_path, tmp_path, rec, "2026-12-08")
+    assert view == {"session": "2026-12-07", "path": rel, "lang": "ko",
+                    "macro": "경기동행지수는 올랐다.\n인상 보도 이후 엔화 반응은 작았다."}
+
+
 def test_poll_deadline_survives_a_second_scheduler_invocation(tmp_path, monkeypatch):
     session = "2026-12-07"
     request = {"session": session, "schedule_run_id": "jpd-2026-12-07-1-222"}

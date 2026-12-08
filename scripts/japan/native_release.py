@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import date
+from html import unescape
 import json
 import os
 import re
@@ -11,7 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from scripts import jp_daily_gates
-from scripts.japan import native_daily as N
+from scripts.japan import daily_gate, native_daily as N
 
 PREVIEW_REF = "refs/jp-native/preview"
 OWNERS = "japan/data/daily/native"
@@ -66,6 +67,24 @@ def previous_macro(root, session, *, commit=None):
         raise N.Invalid("前回の日本語原本にマクロ判断がない")
     return {"session": day, "path": file, "lang": "ja", "macro": re.sub(r"<[^>]+>", "", m[1]),
             "macro_sha256": record["approvals"]["ja"]["macro_sha256"]}
+
+
+def previous_korean_macro(frozen, rel):
+    """Read the pinned Korean outlook, including editions before the macro marker."""
+    if not rel:
+        return None
+    page = (frozen / rel).read_text(encoding="utf-8")
+    marked = re.search(r"<p data-macro-view>(.*?)</p>", page, re.S)
+    if marked:
+        paragraphs = [marked[1]]
+    else:
+        sections = dict(daily_gate._SEC.findall(page))
+        paragraphs = [body for section in ("macro", "comment")
+                      for _, body in daily_gate._P.findall(sections.get(section, ""))]
+    text = "\n".join(unescape(re.sub(r"<[^>]+>", "", p)).strip() for p in paragraphs)
+    if not text.strip():
+        return None
+    return {"session": Path(rel).stem, "path": rel, "lang": "ko", "macro": text}
 
 
 def _json(value):

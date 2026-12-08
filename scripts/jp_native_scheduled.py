@@ -73,10 +73,7 @@ def previous_macro(root, pinned, rec, session):
         prior_day = Path(rel).stem
         if native and native["session"] == prior_day:
             return native
-        match = re.search(r"<p data-macro-view>(.*?)</p>", (pinned / "root" / rel).read_text(), re.S)
-        if match:
-            return {"session": prior_day, "path": rel, "lang": "ko", "macro": re.sub(r"<[^>]+>", "", match[1])}
-        return None
+        return release.previous_korean_macro(pinned / "root", rel)
     return native
 
 
