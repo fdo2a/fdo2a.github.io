@@ -24,6 +24,8 @@ If factual review sends a passage back for correction, apply the checklist to th
 edited passage before rerunning those checks.
 
 Verify claims against the sources and snapshots permitted by the report's runbook.
+Use the skill's references for the report's language and genre. Follow the runbook's
+source language and translation direction.
 Preserve facts, figures, attribution, and the strength of causal claims and judgments.
 Keep required sections, HTML markers, and generated text under their existing
 contracts. This checklist belongs to the author or translator's existing review.

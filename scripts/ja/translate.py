@@ -25,12 +25,16 @@ STRONG_EFFORT = "high"
 
 PH = re.compile(r"⟦/?[a-z]+/?⟧")
 
-WRITING_REVIEW = (
-    Path(__file__).resolve().parents[2] / ".claude/skills/ai-writing-review/SKILL.md"
-).read_text(encoding="utf-8").strip() + (
-    "\n\n일본어판은 위 체크리스트를 주어진 번역 단위에 적용한다. 원문의 수식어·강조·제목·"
+_WRITING_REVIEW_REFS = Path(__file__).resolve().parents[2] / ".claude/skills/ai-writing-review/references"
+WRITING_REVIEW = "\n\n".join(
+    (_WRITING_REVIEW_REFS / name).read_text(encoding="utf-8").strip()
+    for name in ("japanese.md", "translation.md", "final-checklist.md")
+) + (
+    "\n\n이 작업의 원문은 이미 발행된 한국어 보고서다. 위 기준 중 한국어에서 일본어로 "
+    "옮기는 데 해당하는 부분과 체크리스트를 주어진 번역 단위에 적용한다. 원문의 수식어·강조·제목·"
     "반복·목록·서식 표식은 그대로 보존한다. 문체 점검은 번역에서 생긴 문제에 적용한다. "
     "사실과 출처는 제공된 원문 및 참고자료와 대조하고 외부 링크 확인은 원문 발행 단계에 맡긴다. "
+    "번역문에는 원문의 내용만 담고, 확인이 필요한 사항은 아래 응답 형식의 지정된 항목에 기록한다. "
     "아래 일본어판 규칙과 응답 형식을 따른다."
 )
 

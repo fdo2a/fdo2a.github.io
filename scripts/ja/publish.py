@@ -33,7 +33,7 @@ from pathlib import PurePosixPath
 # 일본어판 코드 + 그것이 불러 쓰는 공유 코드(`test_code_paths_cover_shared_code_the_edition_loads` 가 import 를 따라가 본다)
 # 결과 글에 닿지 않는 신호용 모듈(`review.publish_watch` 와 그 import — 브레이크만 정한다)은 넣지 않는다.
 CODE_PATHS = ("scripts/ja", "scripts/ja_local.py", "ja/config.json",
-              ".claude/skills/ai-writing-review/SKILL.md",
+              ".claude/skills/ai-writing-review",
               "scripts/collect_market_data.py", "scripts/us/__init__.py", "scripts/us/close_cut.py",
               "scripts/common/__init__.py", "scripts/common/analytics.py",
               "scripts/review/__init__.py", "scripts/review/runner.py", "scripts/review/queue.py",

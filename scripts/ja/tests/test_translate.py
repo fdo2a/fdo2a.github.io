@@ -67,7 +67,9 @@ def test_call_isolation_and_env_scrub(monkeypatch):
         assert flag in a
     assert 'model_reasoning_effort="medium"' in a
     call = run.calls[0]
-    assert "## 최종 교정 체크리스트 (29개)" in call["prompt"]
+    assert "## 14. 최종 교정 체크리스트 (29개)" in call["prompt"]
+    assert "助詞（は・が・を・に・で）" in call["prompt"]
+    assert "한국어→일본어 | 한자어가 같은 뜻인지" in call["prompt"]
     assert call["schema"] == T.SCHEMA and call["files"] == []
     assert not call["kw"]["cwd"].exists()
     env = call["kw"]["env"]
