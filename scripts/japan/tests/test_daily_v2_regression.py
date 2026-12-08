@@ -65,11 +65,13 @@ def test_every_published_post_still_passes_both_gates(session):
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     from build_japan_daily import load_telegram, news_path, stock_news_path
     from check_japan_daily import load_research
+    from scripts.japan.native_handoff import published_news
     snap = _snap(session)
     with open(os.path.join(ROOT, 'japan', 'daily', f'{session}.html'), encoding='utf-8') as fh:
         html = fh.read()
     np = news_path(ROOT, session)
     news = json.loads(np.read_text(encoding='utf-8')) if np.exists() else None
+    news = published_news(ROOT, session, news)
     tg, _ = load_telegram(ROOT, session)
     sp = stock_news_path(ROOT, session)
     stocks = json.loads(sp.read_text(encoding='utf-8')) if sp.exists() else None
