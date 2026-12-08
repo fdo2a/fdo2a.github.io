@@ -360,8 +360,8 @@ def test_hidden_rows_are_collected_but_not_in_the_table():
     assert r['unrate']['in_table'] is True
     html = L.render_tables(lens)
     shown = set(re.findall(r'data-lens-row="([a-z0-9_]+)"', html))
-    assert shown == L.TABLE_KEYS                                               # 표는 이 행들만, 빈 행도 자리는 지킨다
-    assert all(k in r for k in L.META)                                         # json 은 65행 전부
+    assert shown == L.TABLE_KEYS.difference(L.SURVEY_KEYS)
+    assert set(r) == set(L.META).difference(L.SURVEY_KEYS)
 
 
 def test_every_ring_keeps_at_least_one_table_row():

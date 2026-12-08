@@ -622,7 +622,7 @@ def _previous_why(vals, tf, blanks, unclear=()):
     return worst_state({_month_state(vals, blanks, m, unclear) for m in absent})
 
 
-def collect_econ(reasons=None, refs=None):
+def collect_econ(reasons=None, refs=None, series_cache=None):
     """FRED-sourced Actual/Previous/ref-period for the dashboard. Never fabricates —
     a series that fails to fetch is simply omitted (agent falls back to web for it).
 
@@ -634,15 +634,22 @@ def collect_econ(reasons=None, refs=None):
     seen = {}
     reasons = {} if reasons is None else reasons     # name -> fetch_failed | transform_error | no_value
     refs = {} if refs is None else refs              # name -> no_value 인 지표의 식별자·기준월(아래)
+    def diagnostics(sid):
+        return fred_blanks(sid), fred_unclear(sid)
+
     for axis, name, sid, tf, units, *rest in ECON:
         opts = rest[0] if rest else {}
         vals = seen.get(sid)
-        if vals is None:
-            vals = retry(lambda sid=sid: fred_series(sid), attempts=3, base_sleep=2)
+        if sid not in seen:
+            def fetch(fid):
+                rows = retry(lambda: fred_series(fid), attempts=3, base_sleep=2)
+                time.sleep(0.6)
+                return rows
+
+            vals = series_cache.series(sid, fetch, diagnostics) if series_cache else fetch(sid)
             if vals and opts.get('scale'):
                 vals = [(d, v * opts['scale']) for d, v in vals]
             seen[sid] = vals
-            time.sleep(0.6)
         if not vals:
             reasons[name] = 'fetch_failed'
             continue
@@ -658,15 +665,15 @@ def collect_econ(reasons=None, refs=None):
             # `lacking` = 그 달을 변환하는 데 필요한 비교 달 가운데 원천에 없는 것(3회차 G1 — 식별자·기준월이 같아도
             # 「2025-10 미발표」가 아닌 다른 원인이면 승인된 미발표가 아니다)
             # `lacking_why` = 그 달이 왜 없나(미발표·미수집·모름) — 승인 예외는 미발표일 때만(2026-11-18)
-            blanks = fred_blanks(sid)
+            blanks, unclear = series_cache.diagnostics(sid) if series_cache else diagnostics(sid)
             refs[name] = {'axis': axis, 'fred_id': sid, 'transform': tf, 'ref_period': str(vals[-1][0])[:7],
                           'lacking': _lacking(vals, tf),
-                          'lacking_why': _lacking_why(vals, tf, blanks, fred_unclear(sid))}
+                          'lacking_why': _lacking_why(vals, tf, blanks, unclear)}
             if not refs[name]['lacking']:
                 # 1a 를 켜기 전에만 생기는 경우(2026-11-20): 최신 달은 변환되는데 **직전 변환값**을 만들 달이 없어 1a 전처럼
                 # 행을 뺐다. 그 까닭을 「최신 달의 비교 달」로 찾으면 비어 「상태 확인 불가」로 읽힌다 — 직전 값을 만드는
                 # 데 없는 달과 그 상태를 적는다(산출 범위 문장 `coverage_ko` 가 이 값으로 쓰인다).
-                prev_lack = _previous_lacking(vals, tf, blanks, fred_unclear(sid))
+                prev_lack = _previous_lacking(vals, tf, blanks, unclear)
                 if prev_lack:
                     refs[name]['lacking'] = sorted(prev_lack)
                     refs[name]['lacking_why'] = prev_lack
@@ -679,7 +686,8 @@ def collect_econ(reasons=None, refs=None):
         }
         if previous is None:
             # 직전 칸이 왜 비었나 — 「미발표」로 뭉뚱그리지 않는다(2026-11-18). 표의 「—」 옆에 이 사유가 실린다
-            row['previous_why'] = _previous_why(vals, tf, fred_blanks(sid), fred_unclear(sid))
+            blanks, unclear = series_cache.diagnostics(sid) if series_cache else diagnostics(sid)
+            row['previous_why'] = _previous_why(vals, tf, blanks, unclear)
         if opts.get('role'):
             row['role'] = opts['role']
         out.append(row)
@@ -703,10 +711,11 @@ def _release_date(client, sid, report_date, cache):
 
 
 def _anatomy_round(mm, econ, econ_series, last_seen, book_state, book_date, report_date,
-                   compute):
+                   compute, scheduled=None):
     """Introduced rows that released after the book was written, then FRED's side of
     every promoted release's components (us.anatomy.produce)."""
     from us import anatomy
+    from us.macro_metrics import INDICATOR_RELEASE
     client = fred_client()
     if not client.transport:
         client.preflight()
@@ -715,6 +724,9 @@ def _anatomy_round(mm, econ, econ_series, last_seen, book_state, book_date, repo
     if mm.get('introduced'):
         fresh, unknown = set(), set()
         for n in mm['introduced']:
+            if scheduled is not None and INDICATOR_RELEASE.get(n) not in scheduled:
+                unknown.add(n)
+                continue
             since = (mm.get('introduced_since') or {}).get(n) or book_date
             day = _release_date(client, sids.get(n), report_date, cache)
             if day is None or not since:
@@ -730,6 +742,8 @@ def _anatomy_round(mm, econ, econ_series, last_seen, book_state, book_date, repo
             mm = compute(econ_series, econ, last_seen, book_state=book_state,
                          introduced_new=fresh, introduced_unknown=unknown,
                          book_date=book_date)
+    if scheduled is not None:
+        mm['headline_releases'] = [rel for rel in mm['headline_releases'] if rel['key'] in scheduled]
     for rel in mm['headline_releases']:
         primary = next((i for i in rel.get('indicators') or []
                         if i.get('name') == rel.get('primary')), {}) or {}
@@ -1683,8 +1697,14 @@ def main():
         drivers = {'rows': {}, 'decomposition': {}}
 
     print('collecting FRED economic indicators...')
+    from us import release_day
+
+    release_book = release_day.read(os.path.join(args.outdir, 'calendar.json'))
+    scheduled = release_day.due(release_book, report_date)
+    series_cache = release_day.SeriesCache(args.outdir, report_date, scheduled, release_day.econ_groups(ECON))
     econ_reasons, econ_refs = {}, {}
-    econ, econ_series = collect_econ(econ_reasons, econ_refs)
+    econ, econ_series = collect_econ(econ_reasons, econ_refs, series_cache)
+    series_cache.save()
     econ_status = econ_collect(econ, econ_reasons, report_date, econ_refs)
     # 「직전 대비」 칸의 정본(2026-09-23). macro_metrics.json 이 실패하거나 낡은 날에도
     # 표에 찍힌 두 수의 비교는 이 파일 하나로 끝나야 한다 — 게이트도 같은 함수로 잰다.
@@ -1795,7 +1815,7 @@ def main():
         # Without the official API there is no vintage history, so every component is
         # left out and the anatomy falls back to the text or the headline.
         mm = _anatomy_round(mm, econ, econ_series, last_seen, book_state, book_date,
-                            report_date, compute_macro_metrics)
+                            report_date, compute_macro_metrics, scheduled=scheduled)
         # 원천에 재료가 없어 행을 만들지 못한 점수 대상 지표 — 축 점수가 몇 개 중 몇 개로 나왔는지와, 그 지표가 있었다면
         # 판단이 달라질 수 있는지를 함께 싣는다(추정치로 채우지 않는다). 2026-11-17 사용자 승인 조건 7·8.
         # **1a 를 켠 뒤에만 싣는다**(2026-11-20 사용자 결정): `coverage`·`axis_summary[축].coverage_ko` 는 작성자가 읽는

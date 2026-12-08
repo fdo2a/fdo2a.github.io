@@ -92,7 +92,7 @@ def test_calendar_category_failure_leaves_other_category_available(monkeypatch):
         return json.dumps({'data': [NOVEMBER[3]]})
 
     monkeypatch.setattr(surveys, '_read_calendar', get)
-    rows, errors = surveys.collect('2026-12-03')
+    rows, errors = surveys.collect('2026-11-24', {'ism_services', 'cb_confidence'})
     assert len(urls) == 2
     assert rows['cb_confidence']['value'] == 103.3
     assert 'cb_confidence' not in errors
@@ -108,7 +108,7 @@ def test_growth_tables_show_phase_scope_and_date():
     assert services['released_at'] == '2026-11-23'
     assert services['benchmark'] == 50
     assert lens['rows']['cb_confidence']['benchmark'] is None
-    assert lens['rows']['ism_services']['value'] is None
+    assert 'ism_services' not in lens['rows']
     html = macro_lens.render_tables(lens).split('<!--T:lens-growth-->')[1].split('<!--/T:lens-growth-->')[0]
     assert 'ml:rows.sp_services.value">54.7<' in html
     assert 'ml:rows.cb_confidence.prev">91.9<' in html

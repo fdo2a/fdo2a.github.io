@@ -84,7 +84,8 @@ TABLE = ('<section><h2>매크로</h2><div class="card"><h3>물가(Inflation)</h3
          '<div class="caption" data-trend-note>' + M.TREND_NOTE_KO + '</div></div></section>')
 
 
-def test_g5_table_gate_accepts_dashes_for_the_missing_previous_and_rejects_a_filled_one():
+def test_g5_table_gate_accepts_dashes_for_the_missing_previous_and_rejects_a_filled_one(monkeypatch):
+    monkeypatch.setattr(T, 'RELEASE_PROSE_FROM', '2026-12-11')
     vals = monthly('2019-01', '2026-11', skip=('2025-10',), step=1.3)
     item = {'axis': 'Inflation', 'name': 'CPI YoY', 'fred_id': 'CPIAUCSL', 'transform': 'yoy_pct', 'units': '%',
             'actual': 4.2, 'previous': None, 'ref_period': '2026-11-01', 'vs_prev': None}
@@ -293,7 +294,8 @@ def test_h2_row_with_null_previous_says_why(monkeypatch):
 
 @pytest.mark.parametrize('why,label', [('not_published', '미발표'), ('not_collected', '미수집'),
                                        ('collect_failed', '수집 실패'), ('unknown', '확인 불가')])
-def test_h2_table_gate_reads_the_reason_next_to_the_dash(why, label):
+def test_h2_table_gate_reads_the_reason_next_to_the_dash(why, label, monkeypatch):
+    monkeypatch.setattr(T, 'RELEASE_PROSE_FROM', '2026-12-11')
     vals = monthly('2019-01', '2026-11', skip=('2025-10',), step=1.3)
     item = {'axis': 'Inflation', 'name': 'CPI YoY', 'fred_id': 'CPIAUCSL', 'transform': 'yoy_pct', 'units': '%',
             'actual': 4.2, 'previous': None, 'previous_why': why, 'ref_period': '2026-11-01', 'vs_prev': None}

@@ -39,7 +39,8 @@ from us import fomc_official as F  # noqa: E402
 from us import auctions as A  # noqa: E402
 from us import census_calendar as CC  # noqa: E402
 from us import upcoming as U  # noqa: E402
-from us.calendar import HORIZON_DAYS, build  # noqa: E402
+from us import release_day, survey_releases  # noqa: E402
+from us.calendar import HORIZON_DAYS, build, event  # noqa: E402
 from us.fred import FredClient, FredError, annotation, scrub  # noqa: E402
 from us.macro_metrics import RELEASES  # noqa: E402
 
@@ -227,6 +228,38 @@ def main():
     offline_info = {'release_ids': {}, 'unresolved': {}}
     extra, auctions, missing, info = (([], [], ['releases', 'auctions'], offline_info) if args.offline
                                       else _collect(report_date, start, end))
+    previous = release_day.read(os.path.join(args.datadir, 'calendar.json'))
+    if not args.offline:
+        supplemental = []
+        try:
+            supplemental = survey_releases.schedule(start, end)
+        except Exception as exc:
+            print(f'설문 발표 일정 수집 실패 ({type(exc).__name__})', file=sys.stderr)
+            # Keep already researched future survey dates when the supplementary source is down.
+            supplemental = [e for e in previous.get('events', [])
+                            if e.get('source') == 'Alternative Markets.AI'
+                            and start.isoformat() <= e.get('date', '') <= end.isoformat()]
+        known = release_day.read(os.path.join(os.path.dirname(__file__), '..', 'config',
+                                              'us_macro_release_dates.json'))
+        for slug, series in known.items():
+            year = series['year']
+            supplemental = [e for e in supplemental
+                            if not (e['key'].startswith(f'release-{slug}-') and e['date'].startswith(str(year)))]
+            for month, day in enumerate(series['days'], 1):
+                date = dt.date(year, month, day)
+                if start <= date <= end:
+                    supplemental.append(event(f'release-{slug}-{date:%Y%m%d}', 'release',
+                                              survey_releases.SCHEDULE_LABELS[slug], date,
+                                              time_et=series['time_et'], status='confirmed',
+                                              source=series['source']))
+        extra.extend(supplemental)
+        current = {e['key'] for e in extra}
+        for e in previous.get('events', []):
+            if (e['key'] not in current and e.get('kind') == 'release'
+                    and (e.get('source', '').endswith('(FRED)') or e.get('source', '').startswith('Census'))
+                    and start.isoformat() <= e['date'] <= end.isoformat()
+                    and ('releases' in missing or e['key'][8:-9] in info['unresolved'])):
+                extra.append(e)
     book = build(report_date, meetings=meetings, horizon_days=args.horizon,
                  extra=extra, missing=missing, auctions=auctions)
     # `missing`·`complete` 와 따로 둔다 — 일간 게이트의 완성도 판정은 바꾸지 않고 손실만 드러낸다.
@@ -236,6 +269,7 @@ def main():
     book['release_ids'] = dict(sorted(info['release_ids'].items()))
     book['collect'] = calendar_collect(book)
     out = args.out or os.path.join(args.datadir, 'calendar.json')
+    book['collection_events'] = release_day.retain(previous, book['events'], report_date.isoformat())
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     with open(out, 'w', encoding='utf-8') as fh:
         json.dump(book, fh, indent=2, ensure_ascii=False)

@@ -22,6 +22,7 @@ from common import collect_status as C  # noqa: E402
 from us import fomc_official  # noqa: E402
 from us import macro_lens as L  # noqa: E402
 from us import naver_yields  # noqa: E402
+from us import release_day  # noqa: E402
 from us import survey_releases  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -37,7 +38,7 @@ def _ssl():
     return _ssl_context()
 
 
-def fetch_fred(sids):
+def fetch_fred(sids, cache=None):
     from us.fred import FredClient, scrub
     client = FredClient(ssl_ctx=_ssl())
     out, err = {}, {}
@@ -45,7 +46,10 @@ def fetch_fred(sids):
         last = None
         for _ in range(2):
             try:
-                out[sid] = [(str(d)[:10], float(v)) for d, v in client.series(sid)]
+                rows = (cache.series(sid, client.series, lambda fid: (client.blank_dates.get(fid),
+                                                                      client.unclear_dates.get(fid)))
+                        if cache else client.series(sid))
+                out[sid] = [(str(d)[:10], float(v)) for d, v in rows]
                 break
             except Exception as e:      # 한 시리즈 실패는 그 행만 비운다
                 last = e
@@ -159,7 +163,11 @@ def main():
     meetings = [m.isoformat() for m in meetings]
     target = [m for m in meetings if m > rd][:2]
 
-    fred, fred_err, transport = fetch_fred(L.FRED_SERIES)
+    calendar = release_day.read(os.path.join(dd, 'calendar.json'))
+    scheduled = release_day.due(calendar, rd)
+    cache = release_day.SeriesCache(dd, rd, scheduled, release_day.LENS_RELEASES)
+    fred, fred_err, transport = fetch_fred(L.FRED_SERIES, cache)
+    cache.save()
     naver, naver_err = fetch_naver(L.NAVER_CODES.values())
     vol, vol_err = fetch_yf(list(L.VOL_TICKERS.values()), '2y')
     fut = sorted({t for m in target for t in L.ff_contracts_for(m)}
@@ -167,20 +175,20 @@ def main():
                  | {t for pair in L.cl_candidates(rd) for t in pair})
     futs, fut_err = fetch_yf(fut, '3mo')
     pe, pe_err = fetch_spy_pe()
-    surveys, survey_errors = survey_releases.collect(rd)
+    surveys, survey_errors = survey_releases.collect(rd, scheduled)
 
     inputs = {'fred': fred, 'fred_err': fred_err, 'yf': {**vol, **futs}, 'yf_err': {**vol_err, **fut_err},
               'spy_pe': pe, 'spy_pe_err': pe_err, 'naver': naver, 'naver_err': naver_err,
               'us_yields': md.get('yields') or {}, 'yield_hist': yield_hist(dd),
               'meetings': meetings, 'fomc_reason': fomc_reason,
-              'calendar': _read(os.path.join(dd, 'calendar.json')),
+              'calendar': calendar,
               'surveys': surveys, 'survey_errors': survey_errors}
     code = 0
     try:
         lens = L.build(inputs, rd, as_of_kst=as_of_kst.isoformat(),
                        collected_at=now.strftime('%Y-%m-%dT%H:%M:%SZ'), run_id=os.environ.get('GITHUB_RUN_ID'),
                        source=SOURCE)
-        tables = L.render_tables(lens)
+        tables = L.render_tables(lens, rings=('financial', 'fedpath', 'priced'))
     except Exception as e:          # 계산 버그 — 어제 파일이 남지 않게 실패 판으로 덮는다
         lens = {'report_date': rd, 'collected_at': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                 'collect': C.failed(rd, SOURCE, f'{type(e).__name__}: {e}'),
@@ -189,6 +197,7 @@ def main():
         tables = ''
         code = 1
     lens['fred_transport'] = transport
+    lens['scheduled_releases'] = sorted(scheduled)
     with open(os.path.join(dd, 'macro_lens.json'), 'w', encoding='utf-8') as fh:
         json.dump(lens, fh, ensure_ascii=False, indent=1)
         fh.write('\n')

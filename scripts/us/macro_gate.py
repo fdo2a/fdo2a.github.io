@@ -440,7 +440,7 @@ def _check_quiet_day(section, macro_eval, v):
         return
     if _COMMENT_CARD.search(section or ''):
         v.append('§8: 오늘은 신규 발표가 없는데 「시장 해석」 카드가 있다 — '
-                 '발표 없는 날은 축 표까지만 두고 코멘트를 달지 않는다')
+                 '발표 없는 날은 이 카드를 생략한다')
 
 
 AXES = ('Labor', 'Activity', 'Consumption', 'Inflation')

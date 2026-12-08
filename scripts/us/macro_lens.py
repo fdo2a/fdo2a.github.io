@@ -119,7 +119,7 @@ TABLE_KEYS = frozenset({
     'unrate', 'payroll_3m', 'vu_ratio', 'eci_wages_yoy',
     'gdpnow', 'saving_rate', 'mortgage30',
     'ism_manufacturing', 'ism_services', 'sp_manufacturing', 'sp_services', 'sp_composite', 'cb_confidence',
-    'real_policy_rate', 'policy_vs_rstar', 'ccc_oas', 'nfci', 'sloos_ci_large',
+    'real_policy_rate', 'policy_vs_rstar', 'ccc_oas', 'nfci',
     'ff_post_m1', 'ff_gap_m1', 'ff_implied_6m', 'ff_gap_6m',
     'vix', 'spy_trailing_pe', 'move', 'spread_de_2y', 'spread_jp_2y', 'wti_m1_m6', 'gvz',
 })
@@ -647,7 +647,8 @@ def _growth(b, as_of_kst):
     for key in SURVEY_KEYS:
         row = surveys.get(key)
         if not row:
-            b.put(key, None, errors.get(key) or '최근 발표치를 확인하지 못했다')
+            if key in errors:
+                b.put(key, None, errors[key])
             continue
         ref = ko_month(row['ref_month'])
         phase = {'flash': ' 속보치', 'final': ' 확정치'}.get(row.get('stage'), '')
@@ -915,7 +916,9 @@ RELEASE_SLUG = {'core_pce_3m': 'pce', 'core_pce_6m': 'pce', 'core_pce_yoy': 'pce
 
 
 def _released(rows, cal, report_date):
-    events = [e for e in ((cal or {}).get('events') or []) if isinstance(e, dict) and e.get('kind') == 'release']
+    cal = cal or {}
+    events = [e for e in (cal.get('events') or []) + (cal.get('collection_events') or [])
+              if isinstance(e, dict) and e.get('kind') == 'release']
     for key, slug in RELEASE_SLUG.items():
         r = rows.get(key)
         if not r or r['value'] is None or r['freq'] != 'monthly':
@@ -993,12 +996,12 @@ def _when(row, collected_kst):
     return f'수집 {ko_day(collected_kst)}'
 
 
-def render_tables(lens):
+def render_tables(lens, rings=RINGS):
     """고리마다 `<!--T:lens-<ring>-->…<!--/T:lens-<ring>-->` 조각. 작성자는 그대로 끼운다. `TABLE_KEYS` 행만."""
     collected = (lens.get('fomc') or {}).get('as_of_kst') or lens['report_date']
     head = ''.join(f'<th>{h}</th>' for h in HEAD)
     out = []
-    for ring in RINGS:
+    for ring in rings:
         trs = []
         for key, row in lens['rows'].items():
             if row['ring'] != ring or key not in TABLE_KEYS:

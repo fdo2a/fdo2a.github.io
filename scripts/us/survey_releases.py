@@ -37,6 +37,21 @@ CATEGORIES = {
     'Business Confidence': tuple(k for k in EVENTS.values() if k != 'cb_confidence'),
     'Consumer Sentiment': ('cb_confidence',),
 }
+SCHEDULE_NAMES = {
+    **EVENTS,
+    'ADP Employment Change': 'adp',
+    'Consumer Inflation Expectation': 'ny-fed-expectations',
+    'Philadelphia Fed Manufacturing Index': 'philly-fed',
+}
+SCHEDULE_LABELS = {
+    'ism_manufacturing': 'ISM 제조업 PMI', 'ism_services': 'ISM 서비스업 PMI',
+    'sp_manufacturing': 'S&P Global 미국 제조업 PMI 확정치',
+    'sp_services': 'S&P Global 미국 서비스업·종합 PMI 확정치',
+    'sp_flash': 'S&P Global 미국 PMI 속보치',
+    'cb_confidence': '컨퍼런스보드 소비자신뢰지수', 'adp': 'ADP 민간고용',
+    'ny-fed-expectations': '뉴욕 연은 소비자 기대인플레이션',
+    'philly-fed': '필라델피아 연은 제조업 경기',
+}
 
 
 def _number(value):
@@ -112,6 +127,42 @@ def _read_calendar(url):
         return response.read()
 
 
+def _calendar(start, end, category=None):
+    params = {'country': 'US', 'from': start, 'to': end}
+    if category:
+        params['category'] = category
+    url = f'{CALENDAR_URL}?{urllib.parse.urlencode(params)}'
+    events = json.loads(_read_calendar(url))['data']
+    if not isinstance(events, list) or len(events) >= 500:
+        raise ValueError('calendar response unavailable or truncated')
+    return events, url
+
+
+def schedule(start, end):
+    from .calendar import event
+
+    data, _ = _calendar(start.isoformat(), end.isoformat())
+    rows = {}
+    for item in data:
+        name, _, period = (item.get('event') or '').rpartition(' (')
+        slug = SCHEDULE_NAMES.get(name)
+        if item.get('ccode') != 'US' or not slug:
+            continue
+        stamp = dt.datetime.fromisoformat(item['ts']).astimezone(NY)
+        day = stamp.date()
+        if not start <= day <= end:
+            continue
+        if slug.startswith('sp_'):
+            if period == MONTHS[day.month - 1][:3] + ')':
+                slug = 'sp_flash'
+            elif slug == 'sp_composite':
+                slug = 'sp_services'
+        rid = f'release-{slug}-{day:%Y%m%d}'
+        rows[rid] = event(rid, 'release', SCHEDULE_LABELS[slug], day,
+                          time_et=stamp.strftime('%H:%M'), source='Alternative Markets.AI')
+    return list(rows.values())
+
+
 def _sp_links():
     from curl_cffi import requests
 
@@ -129,29 +180,31 @@ def _sp_links():
     return {}
 
 
-def collect(report_date):
+def collect(report_date, due):
     """A calendar outage leaves only its category unavailable. PDF lookup is optional."""
-    first = dt.date.fromisoformat(report_date) - dt.timedelta(days=62)
     rows, errors = {}, {}
-    # The API caps results at 500 and sorts oldest first. Restrict both queries by category.
+    wanted = set(due)
+    if 'sp_flash' in due:
+        wanted.update(('sp_manufacturing', 'sp_services', 'sp_composite'))
+    if 'sp_services' in due:
+        wanted.add('sp_composite')
     for category, keys in CATEGORIES.items():
-        query = urllib.parse.urlencode({'country': 'US', 'from': first.isoformat(),
-                                       'to': report_date, 'category': category})
-        url = f'{CALENDAR_URL}?{query}'
+        keys = wanted.intersection(keys)
+        if not keys:
+            continue
         try:
-            payload = json.loads(_read_calendar(url))
-            events = payload['data']
-            if not isinstance(events, list) or len(events) >= 500:
-                raise ValueError('calendar response unavailable or truncated')
+            events, url = _calendar(report_date, report_date, category)
             confirmed = latest(events, report_date)
         except (OSError, http.client.HTTPException, TypeError, KeyError, ValueError) as exc:
             for key in keys:
                 errors[key] = f'미국 설문 발표 일정 수집 실패 ({type(exc).__name__})'
             continue
         for key, row in confirmed.items():
-            if key in keys:
+            if key in keys and row['released_at'] == report_date and row['release_doc'] in due:
                 row['source_url'] = url
                 rows[key] = row
+        for key in keys.difference(rows):
+            errors[key] = '예정된 발표의 결과를 확인하지 못했다'
     if any(key.startswith('sp_') for key in rows):
         try:
             links = _sp_links()

@@ -724,6 +724,12 @@
      "note": "주간·채점 파이프라인 몫"
     },
     {
+     "path": "<datadir>/history/macro_series.json",
+     "class": "unused",
+     "name": "정기 경제지표 수집 이력",
+     "note": "다음 수집에서 쓰는 원계열이며 작성과 발행 검사에는 쓰지 않는다"
+    },
+    {
      "path": "<datadir>/weekly/*.json",
      "class": "unused",
      "name": "주간 스냅샷",
