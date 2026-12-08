@@ -1099,10 +1099,9 @@ def test_the_retry_overwrites_an_earlier_hold_record_on_main(tmp_path):
 
 def test_native_correction_can_pin_an_approved_commit_after_head_advances(repo):
     _, _, clone = repo
-    approved = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=clone, text=True).strip()
+    approved = G.head(clone)
     G.write(clone, CAND, cand(indices={"nikkei": {"value": 99999.0}}))
-    subprocess.run(["git", "add", CAND], cwd=clone, check=True)
-    subprocess.run(["git", "commit", "-qm", "Recollected snapshot"], cwd=clone, check=True)
+    G.commit_all(clone, "Recollected snapshot")
     out = run_dir(clone, "79")
     record = JG.pin(str(clone), str(out), S, input_commit=approved)
     assert record["input_commit"] == approved
