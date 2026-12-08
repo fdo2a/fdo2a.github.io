@@ -1358,11 +1358,11 @@
    },
    "reason": "",
    "renderer": "r3",
-   "rounds": 1,
-   "source_blob": "862fee0d4131ec620a04a68a2286641ebb21a4b9",
+   "rounds": 2,
+   "source_blob": "d6f445d6a7c3b1f0a88fa881deabc03a0e33e7ae",
    "status": "published",
    "text_hash": "66b7957073683278",
-   "updated": "2026-12-08T12:46:29+09:00"
+   "updated": "2026-12-08T15:33:46+09:00"
   },
   "posts/2026-11-16.html": {
    "deps": {
@@ -2070,13 +2070,13 @@
     "japan/data/news/daily/2026-12-07.json": "463b823faa0aa8d5650d102277db10058fa46d40",
     "list:posts.json": "9243336012c8dc9b"
    },
-   "reason": "",
+   "reason": "대기",
    "renderer": "r3",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "81f80e98d7d7c8a3d453000c0f6cea1c9c9c6208",
-   "status": "published",
+   "status": "notice",
    "text_hash": "afb41ee4179b8435",
-   "updated": "2026-12-08T12:46:29+09:00"
+   "updated": "2026-12-08T15:33:46+09:00"
   }
  },
  "version": 1
