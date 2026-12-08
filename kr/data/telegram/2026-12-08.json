@@ -1,0 +1,322 @@
+{
+ "report_date": "2026-12-08",
+ "market": "kr",
+ "collected_utc": "2026-12-08T09:15:08+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-06T22:43:49+00:00",
+  "kwusa": "2026-12-07T08:59:04+00:00",
+  "lim_econ": "2026-12-06T22:38:18+00:00",
+  "d_ticker": "2026-12-07T07:19:16+00:00",
+  "aethersemiconductor": "2026-12-07T08:50:31+00:00",
+  "FastStockNews": "2026-12-07T08:50:19+00:00",
+  "FastStockNewsUSA": "2026-12-07T07:33:26+00:00",
+  "insidertracking": "2026-12-07T09:10:18+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-06T22:43:49+00:00",
+   "last_id": 3022,
+   "last_dt": "2026-12-07T22:45:13+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-07T08:59:04+00:00",
+   "last_id": 61895,
+   "last_dt": "2026-12-07T23:35:42+00:00",
+   "read": 15
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-06T22:38:18+00:00",
+   "last_id": 2158,
+   "last_dt": "2026-12-07T22:39:22+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-07T07:19:16+00:00",
+   "last_id": 4365,
+   "last_dt": "2026-12-08T08:45:16+00:00",
+   "read": 11
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-07T08:50:31+00:00",
+   "last_id": 27552,
+   "last_dt": "2026-12-08T07:56:51+00:00",
+   "read": 40
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-07T08:50:19+00:00",
+   "last_id": 129124,
+   "last_dt": "2026-12-08T08:52:16+00:00",
+   "read": 70
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-07T07:33:26+00:00",
+   "last_id": 25195,
+   "last_dt": "2026-12-08T08:27:53+00:00",
+   "read": 23
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-07T09:10:18+00:00",
+   "last_id": 71215,
+   "last_dt": "2026-12-08T09:02:50+00:00",
+   "read": 77
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27521",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-07T13:10:00+00:00",
+   "url": "https://t.me/aethersemiconductor/27521",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 2027년 한국 증시의 최대 변수로 AI 사이클의 상태를 꼽고, 코스피가 2027년에 큰 폭의 플러스 수익을 낼 가능성이 높다는 시각을 제시했다. 다만 집중 위험과 레버리지 ETF에 따른 변동성, 원화 강세에 따른 이익 하향 우려를 함께 짚으며 자금 유입은 더디게 올 수 있다고 봤다. 메모리 업체의 환전 수요와 칩 달러의 흐름, 자사주 매입과 지배구조 주총 시즌이 수급 전반을 좌우할 요소라는 의견도 덧붙였다."
+  },
+  {
+   "id": "d_ticker/4357",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-07T13:22:15+00:00",
+   "url": "https://t.me/d_ticker/4357",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "코어위브가 보통주 700만 주와 워런트 4300만 주, 합계 5000만 주를 발행해 우선 30억 달러를 조달하기로 결정했다는 소식이 전해졌다. 워런트 5000만 주가 모두 행사되면 47억 5000만 달러가 추가로 들어올 수 있으며, 즉시 조달분만으로 클래스A 기준 9.7%, 추가 조달까지 합치면 총 17.7%의 희석이 발생한다는 내용이다. 이와 함께 지난 11월 실적 발표에서 회사가 무담보 회사채 발행은 하지 않겠다고만 밝혔을 뿐 유상증자는 배제하지 않았다는 점을 짚으며, 이번 조치가 그 여지 안에서 이뤄졌다는 시각도 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27527",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-07T13:24:30+00:00",
+   "url": "https://t.me/aethersemiconductor/27527",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "코어위브가 보통주 700만 주와 워런트 4300만 주, 총 5000만 주를 활용해 우선 30억 달러를 조달하기로 결정했다. 워런트 5000만 주가 전량 행사되면 47억5000만 달러가 추가로 들어올 수 있다. 즉시 조달분만으로 클래스A 기준 10.8%가 희석되고, 추가 조달까지 이루어지면 총 17.7% 희석이 된다는 계산이다. 이에 대해 회사가 지난 11월 실적 발표에서 무담보 회사채는 발행하지 않겠다고만 했을 뿐 유상증자는 하지 않겠다고 밝힌 적은 없다는 점을 짚는 시각도 나온다."
+  },
+  {
+   "id": "aethersemiconductor/27529",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-07T13:29:05+00:00",
+   "url": "https://t.me/aethersemiconductor/27529",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "뱅크오브아메리카는 글로벌 메모리 매출이 2026년 1조 달러에서 2030년 2조 1,000억 달러로 성장할 것으로 내다보며, 이번 사이클이 전형적인 다운사이클 없이 이어질 것이라는 시각을 내놨다. AI 서버 투자 확대가 수요를 떠받친다는 판단이다. SK하이닉스는 업종 최선호주로 꼽혔고, 2027~2028년 주당순이익에 7배를 적용해 목표주가 300만 원을 제시했다. 과거 3~4배 수준이던 주가수익비율을 HBM 선두 지위와 주주환원을 근거로 7~10배가 적정하다고 본 것이다. DRAM은 2027년 평균판매가격 상승 뒤 2028년 하락이 예상되며, NAND 대비 선호된다는 의견이다. 장기공급계약 비중이 높아 현물가 급락 가능성에도 불구하고 2027년 하반기 가이던스가 사이클 향방을 가를 핵심 지표가 될 것이라는 견해도 함께 담겼다."
+  },
+  {
+   "id": "hedgecat0301/3022",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-07T22:45:13+00:00",
+   "url": "https://t.me/hedgecat0301/3022",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 미국 AI주 급락이 엔비디아의 내부통제 리스크와 AI 산업 불안이 겹친 결과이며, 이 불안이 이번 주 대형 이벤트를 거치며 변동성을 키울 것으로 진단했다. 엔비디아 분기보고서의 재무제표 수정 및 수출 규제 관련 비용 인식 여부와 의회의 수출·데이터센터 규제 확대 움직임을 주가 회복력의 관건으로 꼽았다. 네오클라우드 CAPEX 하향은 수요 감소보다 자금 조달 비용과 인허가 등 공급 제약에서 비롯됐다고 보고, 비중 축소보다 보유를 통한 관망을 우선할 것을 권했다. 또한 SK하이닉스 자사주 매입 가속과 증안펀드 집행 가능성이 과도한 투매를 억제할 수단이 됐다고 평가하며, 향후 조정은 가격보다 기간 중심으로 전개될 가능성을 전략에 반영할 필요가 있다고 봤다."
+  },
+  {
+   "id": "FastStockNews/129058",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-07T22:50:04+00:00",
+   "url": "https://t.me/FastStockNews/129058",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "이투데이",
+    "url": "https://www.etoday.co.kr/news/view/2657967",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_note": "원문 복제"
+  },
+  {
+   "id": "FastStockNews/129073",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-08T00:18:36+00:00",
+   "url": "https://t.me/FastStockNews/129073",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "머니투데이",
+    "url": "https://www.mt.co.kr/stock/2026/12/08/2026120808585559563",
+    "basis": "link"
+   },
+   "article_date": "2026-12-08",
+   "summary_ko": "예탁원은 주주정보 해킹 정황이 확인되자 증권대행 업무의 외부 접속을 전면 차단했다. 거래소는 유동성이 낮은 14개 종목에 내년부터 30분마다 단일가매매를 적용하는 방안을 마련했으며, 이는 30일 최종 확정될 예정이다. 한편 이번 주 미국 증시를 앞두고 서학개미가 엔비디아와 앤트로픽 관련 주식을 사들이고 테슬라를 팔아 그 배경이 주목받았다. 미국 연방공개시장위원회(FOMC) 결정을 앞둔 움직임이다. 국내 증시에서는 반도체 고점론을 상쇄한 순환매가 이어지며 코스피가 5300선을 회복했다. 우리투자증권은 고액자산가 영업망 확대를 위해 GS타워강남센터를 개점했다. 현대위아는 글로벌 기후변화 대응평가에서 3년 연속 최고 등급을 받았다."
+  },
+  {
+   "id": "FastStockNews/129094",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-08T04:04:06+00:00",
+   "url": "https://t.me/FastStockNews/129094",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448544",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "KT가 엔비디아와 AI 기반 6세대 이동통신(6G) 핵심 기술 연구개발 협력에 나선다고 8일 밝혔다. 양사는 기존 통신 인프라에 GPU 기반 AI 컴퓨팅을 접목해 네트워크 자원 활용과 데이터 전송 효율을 높이기로 했다. 협력 분야는 마이크로 AI 엣지, 시맨틱 통신, AI-RAN(AI 기반 무선 접속망) 세 가지다. 마이크로 AI 엣지는 무선 네트워크와 AI 컴퓨팅을 결합해 산업 현장 가까이에서 로봇과 설비 데이터를 빠르게 처리하는 분산형 인프라다. KT는 일부 통신 국사에 엔비디아 GPU 기반 가속 컴퓨팅을 적용하는 방안을 내년부터 검증할 계획이다. 시맨틱 통신은 영상이나 음성 전체 대신 AI 서비스에 필요한 핵심 정보만 추출해 보내는 기술로, KT는 엔비디아의 소형 AI 모듈과 GPU 연산 기술을 활용해 이를 개발한다. AI-RAN에는 GPU 도입 가능성을 단계적으로 검증하고, 무선통신 플랫폼을 활용해 네트워크 운용과 AI 연산을 하나의 인프라에서 처리할 수 있는지 살펴볼 방침이다. KT 측은 네트워크가 연결 기능을 넘어 AI 컴퓨팅을 지원하는 인프라로 진화하고 있다고 설명했다."
+  },
+  {
+   "id": "aethersemiconductor/27549",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-08T04:41:19+00:00",
+   "url": "https://t.me/aethersemiconductor/27549",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "일라이 릴리의 이노베이션 데이를 마친 JP모건은 차별화되는 비만 포트폴리오와 후기 단계로 늘어나는 비만 외 파이프라인을 바탕으로 회사가 유리한 위치에 있다는 시각을 제시했다. 여기에 GLP-1 계열 침투율이 미국에서 약 10%, 글로벌에서는 한 자릿수 초반에 그쳐 성장 여력이 크다는 의견이 더해졌다. 2027년 알츠하이머, 유방암, 알코올 사용장애 등 비만 외 주요 데이터 발표도 기회로 꼽혔으며, 이를 근거로 비중확대 의견과 인크레틴 및 비인크레틴 파이프라인, 장기 비만 추정치 상향이 제시됐다."
+  },
+  {
+   "id": "FastStockNews/129100",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-08T05:12:57+00:00",
+   "url": "https://t.me/FastStockNews/129100",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "네이버클라우드가 피지컬 AI와 AI 에이전트 분야를 합쳐 11개 분야에 걸쳐 국내 스타트업들과 국방 AI 협력 체계를 꾸렸다는 소식이다. 피지컬 AI 쪽에서는 로봇 기업 4곳과 드론 기업 3곳이, 온디바이스 AI와 제어 소프트웨어, 디지털트윈 기업들이 참여하고, AI 에이전트 쪽에서는 지휘결심과 군 내부 업무 지원을 맡을 기업들과 보안 기업 5곳이 이름을 올렸다고 전해졌다. 이런 다분야 연합이 국방 AI 생태계의 저변을 넓힐 것이라는 시각도 함께 제시된 것으로 보인다."
+  },
+  {
+   "id": "FastStockNews/129103",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-08T05:23:25+00:00",
+   "url": "https://t.me/FastStockNews/129103",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "12월 8일 소프트뱅크 그룹 주가는 오후 들어 최대 7.25% 오른 3,354엔을 기록했고, 나스닥 100 선물과 엔비디아의 장전 거래 강세에 힘입어 도쿄일렉트론 등 일본 인공지능·반도체 관련주도 전반적으로 올랐다. 미국 매체 세마포는 내부 통제상의 중대한 결함으로 기한 내 제출하지 못했던 엔비디아의 분기 보고서가 현지 시간 12월 9일 제출될 것으로 보도했다. 분석가들은 보고서가 제때 나오면 재무 투명성과 지배구조에 대한 투자자 우려가 해소될 것이라는 시각을 보이지만, 엔비디아는 이 사안과 처리 과정을 둘러싼 논란이 남아 있어 인공지능·반도체 분야에 미칠 파장은 아직 불확실하다는 의견도 함께 나온다."
+  },
+  {
+   "id": "aethersemiconductor/27550",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-08T06:19:18+00:00",
+   "url": "https://t.me/aethersemiconductor/27550",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "충북 청주에서 술에 취한 40대 아버지가 다투던 10대 아들을 흉기로 위협해 불구속 입건됐다는 사건 소식이다. 경찰에 따르면 아버지는 6일 오전 자택에서 아들이 \"다이다이 뜰래?\"라고 말하자 격분해 흉기를 들었고, 직접 112에 신고했다고 한다. 글쓴이는 이 사건을 가볍게 웃어넘기기 어려운 일이라는 시각을 드러내며, 우스갯소리처럼 소비되는 분위기에 대한 불편함을 함께 내비쳤다."
+  },
+  {
+   "id": "d_ticker/4358",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-08T06:51:31+00:00",
+   "url": "https://t.me/d_ticker/4358",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "번스타인이 메모리 업종 목표주가를 대폭 낮췄다는 소식이 전해졌다. 삼성전자는 23만 원으로 48%, SK하이닉스는 125.3만 원으로 41%, 마이크론은 727달러로 42%, 키옥시아는 8300엔으로 49%, CXMT는 60위안으로 14% 각각 하향됐다. 목표가 산정의 근거는 장부가에서 초과현금을 뺀 영업자산에 PBR을 곱하는 방식이며, 삼성전자 1.70배, SK하이닉스 2.00배, 마이크론 3.00배, 키옥시아 2.25배가 적용됐다. 초과현금 환원율은 삼성전자, SK하이닉스, 키옥시아가 80%, 마이크론이 100%로 가정됐다."
+  },
+  {
+   "id": "d_ticker/4364",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-08T08:30:07+00:00",
+   "url": "https://t.me/d_ticker/4364",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "SK하이닉스는 거래소 조회공시에 대해 중국 충칭법인 지분을 매각할 계획이 없다고 공식 부인했다. 패키지 사업 경쟁력 강화를 위해 다양한 방안을 검토하고 있지만 충칭 지분 매각은 아니라는 입장이다. 앞서 8월 블룸버그가 30억 달러에 충칭공장을 매각할 것이라고 보도했을 때 회사는 8~9월에 걸쳐 확정되지 않은 사안이라고 밝혔으나, 이번에는 '부인'으로 입장을 바꿨다는 점이 주목된다는 시각이 나온다."
+  },
+  {
+   "id": "d_ticker/4365",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-08T08:45:16+00:00",
+   "url": "https://t.me/d_ticker/4365",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "현대자동차의 자동차 부품 협력사 A사는 휴머노이드 로봇 부품 사업을 두고 난처한 처지에 놓였다는 소식이다. 현대차그룹과 공급을 오래 논의해 온 A사에 삼성전자가 자사 로봇 공급망 합류를 요구했고, 이에 현대차그룹은 경쟁사에 부품을 공급하지 않는 독점 계약을 내세워 맞서고 있다는 내용이다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-08",
+  "collected_at": "2026-12-08T18:16:24+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 15,
+  "summarized": 14,
+  "summary_failed": 1,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

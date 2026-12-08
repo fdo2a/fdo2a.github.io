@@ -2,10 +2,16 @@
   "KOSPI": {
     "rows": [
       {
+        "date": "2026-12-08",
+        "individual": -2263,
+        "foreign": -9985,
+        "institution": 3085
+      },
+      {
         "date": "2026-12-07",
-        "individual": -19,
-        "foreign": -5841,
-        "institution": -3035
+        "individual": 81,
+        "foreign": -5946,
+        "institution": -3034
       },
       {
         "date": "2026-12-04",
@@ -54,16 +60,10 @@
         "individual": 13449,
         "foreign": -18193,
         "institution": 39
-      },
-      {
-        "date": "2026-11-24",
-        "individual": -21350,
-        "foreign": 8130,
-        "institution": 8734
       }
     ],
-    "latest_date": "2026-12-07",
-    "flows_date": "2026-12-07",
+    "latest_date": "2026-12-08",
+    "flows_date": "2026-12-08",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -72,10 +72,16 @@
   "KOSDAQ": {
     "rows": [
       {
+        "date": "2026-12-08",
+        "individual": -84,
+        "foreign": -852,
+        "institution": 874
+      },
+      {
         "date": "2026-12-07",
-        "individual": 2307,
-        "foreign": -887,
-        "institution": -1429
+        "individual": 2388,
+        "foreign": -909,
+        "institution": -1486
       },
       {
         "date": "2026-12-04",
@@ -124,16 +130,10 @@
         "individual": -516,
         "foreign": 165,
         "institution": 281
-      },
-      {
-        "date": "2026-11-24",
-        "individual": -3366,
-        "foreign": 1299,
-        "institution": 2225
       }
     ],
-    "latest_date": "2026-12-07",
-    "flows_date": "2026-12-07",
+    "latest_date": "2026-12-08",
+    "flows_date": "2026-12-08",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -141,8 +141,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-07",
-    "collected_at": "2026-12-07T18:11:24+09:00",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-08T18:10:56+09:00",
     "source": "Naver 투자자별 매매동향",
     "response": "ok",
     "required_ok": true,
