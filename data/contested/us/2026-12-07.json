@@ -6,9 +6,9 @@
  "status": "none",
  "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-08T05:22:50+00:00",
- "cutoff_at": "2026-12-08T05:22:50+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-08T05:42:51+00:00",
+ "cutoff_at": "2026-12-08T05:42:51+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 69912,
-   "out": 18447
+   "in": 69104,
+   "out": 17222
   },
   "discovery": "ok",
   "hosts": {
@@ -45,37 +45,39 @@
   "grounded": {
    "claims": "6/6",
    "pairs": "3/3",
-   "obs": "7/7"
+   "obs": "5/5"
   },
   "verified": {
-   "pairs": 3,
-   "claims": 6,
-   "obs": 7,
+   "pairs": 2,
+   "claims": 4,
+   "obs": 5,
    "strict_pairs": 1,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
-    "edges[0]",
-    "memo[0]",
-    "worry.unlikely[0]"
+    "edges[1]",
+    "memo[1]",
+    "memo[2]"
    ],
    "outcome": "partial",
    "remaining": [
     "edges[2]:unverified",
+    "worry.moderate[0]:unverified",
     "worry.unlikely[0]:unverified"
    ]
   }
  },
  "event": {
-  "topic_ko": "엔비디아 젠슨 황·팀 테터 의회 증언 불일치와 메가스피드 수출통제 논란",
-  "query": "jensen nvidia lawyer",
+  "topic_ko": "엔비디아 젠슨 황·팀 테터 의회 증언 불일치와 메가스피드 칩 전용 의혹",
+  "query": "nvidia jensen lawyer",
   "trigger": []
  },
  "problems": [
   "edges[2]:unverified",
+  "worry.moderate[0]:unverified",
   "worry.unlikely[0]:unverified"
  ],
- "content_hash": "3fbce52495184e90"
+ "content_hash": "6e45f34e1f372dac"
 }
