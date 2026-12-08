@@ -769,7 +769,6 @@
       }
     },
     "2026-12-08": {
-      "flows": {},
       "industry": {
         "철강": 8.08,
         "전기제품": 7.61,
@@ -1004,7 +1003,19 @@
         "포장재",
         "카드",
         "우주항공과국방"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-12-08": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
+    },
+    "2026-12-07": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
     }
   }
 }

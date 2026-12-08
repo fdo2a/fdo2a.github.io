@@ -1,0 +1,119 @@
+{
+  "report_date": "2026-12-08",
+  "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "반도체와반도체장비",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "SK하이닉스",
+          "change_pct": 2.92,
+          "close": 1270000,
+          "value": 3883207
+        },
+        {
+          "name": "삼성전자",
+          "change_pct": 0.81,
+          "close": 187000,
+          "value": 2063981
+        },
+        {
+          "name": "이수페타시스",
+          "change_pct": 5.12,
+          "close": 80000,
+          "value": 43356
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "항공사",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "한진칼",
+          "change_pct": -8.85,
+          "close": 194600,
+          "value": 85588
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "전기장비",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "HD현대일렉트릭",
+          "change_pct": -2.16,
+          "close": 544000,
+          "value": 105705
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "전기제품",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "삼성SDI",
+          "change_pct": 7.47,
+          "close": 474500,
+          "value": 222109
+        },
+        {
+          "name": "LG에너지솔루션",
+          "change_pct": 7.95,
+          "close": 326000,
+          "value": 130072
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "IT서비스",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "삼성에스디에스",
+          "change_pct": 5.15,
+          "close": 275500,
+          "value": 254539
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-08T18:10:43+09:00",
+    "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 57,
+    "expected": 60
+  }
+}
