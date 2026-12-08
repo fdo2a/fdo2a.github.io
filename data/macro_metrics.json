@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-08 06:53 KST",
-  "report_date": "2026-12-07",
+  "generated": "2026-12-09 06:53 KST",
+  "report_date": "2026-12-08",
   "schema": 2,
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
   "book_state": "ok",
-  "growth_score": 0.055,
+  "growth_score": 0.064,
   "inflation_score": 0.85,
   "growth_diffusion": 0.611,
   "inflation_diffusion": 0.833,
@@ -47,7 +47,7 @@
     },
     "Activity": {
       "label_ko": "생산·활동",
-      "score": -0.361,
+      "score": -0.334,
       "direction": "악화",
       "strength": "미미",
       "breadth_ko": "아홉 중 넷만 악화, 둘은 보합, 셋은 반대",
@@ -68,8 +68,8 @@
           "name": "Trade Balance",
           "direction": "악화",
           "strength": "뚜렷",
-          "actual": -105.05,
-          "previous": -105.74
+          "actual": -120.27,
+          "previous": -104.53
         },
         {
           "label_ko": "공장주문",
@@ -148,7 +148,7 @@
   },
   "axis_scores": {
     "Labor": 0.107,
-    "Activity": -0.361,
+    "Activity": -0.334,
     "Consumption": 0.42,
     "Inflation": 0.85
   },
@@ -754,20 +754,20 @@
       "strength": "뚜렷",
       "polarity": 1,
       "window": 3,
-      "momentum_z": -2.195,
-      "signed_z": -2.195,
-      "actual": -105.05,
-      "previous": -105.74,
-      "ref_period": "2026-09-01",
-      "vs_prev": "개선",
+      "momentum_z": -1.948,
+      "signed_z": -1.948,
+      "actual": -120.27,
+      "previous": -104.53,
+      "ref_period": "2026-10-01",
+      "vs_prev": "악화",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": -66.606,
-        "recent_avg": -101.203
+        "prior_avg": -78.85,
+        "recent_avg": -110.048
       },
-      "trend_cell_ko": "악화(뚜렷) · 3개월 평균 -66.6 → -101.2",
-      "is_new": false
+      "trend_cell_ko": "악화(뚜렷) · 3개월 평균 -78.8 → -110.0",
+      "is_new": true
     },
     {
       "name": "Construction Spending MoM",
@@ -854,11 +854,172 @@
       "is_new": false
     }
   ],
-  "new_releases": [],
+  "new_releases": [
+    "Trade Balance"
+  ],
   "anatomy_releases": [],
   "introduced": [],
   "introduced_since": {},
-  "headline_releases": [],
+  "headline_releases": [
+    {
+      "key": "trade-balance",
+      "label": "무역수지",
+      "tier": 2,
+      "agency": "Census·BEA",
+      "url": "https://www.census.gov/foreign-trade/Press-Release/current_press_release/ft900.pdf",
+      "role": "scored",
+      "primary": "Trade Balance",
+      "max_abs_z": 1.948,
+      "indicators": [
+        {
+          "name": "Trade Balance",
+          "axis": "Activity",
+          "actual": -120.27,
+          "previous": -104.53,
+          "ref_period": "2026-10-01",
+          "momentum_z": -1.948,
+          "fred_id": "BOPGSTB",
+          "transform": "level",
+          "units": "$B"
+        }
+      ],
+      "components": [
+        {
+          "label": "수출",
+          "fred_id": "BOPTEXP",
+          "transform": "level",
+          "unit": "$B",
+          "aliases": [
+            "수출"
+          ],
+          "actual": 331.4,
+          "cite_values": [
+            331.4,
+            3314
+          ],
+          "cite_forms": [
+            [
+              331.4,
+              ""
+            ],
+            [
+              3314,
+              "억"
+            ]
+          ],
+          "text_value": 331400000000.0,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "수입",
+          "fred_id": "BOPTIMP",
+          "transform": "level",
+          "unit": "$B",
+          "aliases": [
+            "수입"
+          ],
+          "actual": 451.6,
+          "cite_values": [
+            451.6,
+            4516
+          ],
+          "cite_forms": [
+            [
+              451.6,
+              ""
+            ],
+            [
+              4516,
+              "억"
+            ]
+          ],
+          "text_value": 451600000000.0,
+          "ref_period": "2026-10-01"
+        },
+        {
+          "label": "상품수지",
+          "fred_id": "BOPGTB",
+          "transform": "level",
+          "unit": "$B",
+          "aliases": [
+            "상품수지",
+            "상품 적자",
+            "재화 적자"
+          ],
+          "actual": -150.3,
+          "cite_values": [
+            -150.3,
+            -1503
+          ],
+          "cite_forms": [
+            [
+              -150.3,
+              ""
+            ],
+            [
+              -1503,
+              "억"
+            ]
+          ],
+          "text_value": -150300000000.0,
+          "ref_period": "2026-10-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-08",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "수출",
+            "fred_id": "BOPTEXP",
+            "transform": "level",
+            "unit": "$B",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 331355.0,
+            "text_ok": true,
+            "text_value": 331400000000.0
+          },
+          {
+            "label": "수입",
+            "fred_id": "BOPTIMP",
+            "transform": "level",
+            "unit": "$B",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 451622.0,
+            "text_ok": true,
+            "text_value": 451600000000.0
+          },
+          {
+            "label": "상품수지",
+            "fred_id": "BOPGTB",
+            "transform": "level",
+            "unit": "$B",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-10-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": -150253.0,
+            "text_ok": true,
+            "text_value": -150300000000.0
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    }
+  ],
   "last_seen": {
     "JOLTS Job Openings": [
       "2026-10-01",
@@ -945,8 +1106,8 @@
       1309.0
     ],
     "Trade Balance": [
-      "2026-09-01",
-      -105.05
+      "2026-10-01",
+      -120.27
     ],
     "Construction Spending MoM": [
       "2026-10-01",
@@ -971,8 +1132,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-07",
-    "collected_at": "2026-12-08T06:53:28+09:00",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-09T06:53:20+09:00",
     "source": "FRED (macro_metrics)",
     "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
     "required_ok": false,

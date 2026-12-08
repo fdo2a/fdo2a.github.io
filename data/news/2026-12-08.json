@@ -1,0 +1,2357 @@
+{
+  "report_date": "2026-12-08",
+  "harvested": 1333,
+  "notes": [
+    "요약 숫자 자릿수 확인: Yahoo Finance 기사 — 요약 9.8억 엔 → 98억 엔, 본문 목록 98억 엔 (다시 요약해 바뀜 — 바뀐 숫자가 맞는지 확인)",
+    "요약 숫자 자릿수 확인: CBS News 기사 — 요약 360, 본문 목록 3,600 (다시 요약해도 그대로 — 원문 확인 필요)"
+  ],
+  "items": [
+    {
+      "guid": "c4a54bef-31a8-370f-82a8-e2e84b8bf052",
+      "url": "https://finance.yahoo.com/technology/ai/articles/murata-manufacturing-tse-6981-expands-111418234.html?.tsrc=rss",
+      "title": "Murata Manufacturing (TSE:6981) Expands AI Factory Plans, Is It Still Undervalued?",
+      "summary": "Murata Manufacturing (TSE:6981) just entered a three year collaboration with Accenture focused on AI driven factory upgrades, data heavy process simulations, and tighter governance around data and intellectual property. The Murata Manufacturing share price has jumped 5.01% in the last day and 23.35% over the past week, even though the 30 day share price return is down 6.17% and the 90 day return i",
+      "published": "2026-12-03T11:14:18+00:00",
+      "category": "mlcc",
+      "source": "Yahoo Finance",
+      "body_chars": 4626,
+      "body_file": "01-mlcc.txt",
+      "summary_ko": "무라타 제작소는 액센추어와 3년간 협력하기로 했다. 협력 범위는 AI 기반 공장 고도화, 데이터 집약형 공정 시뮬레이션, 데이터와 지식재산권 관리 체계 강화다. 발표 이후 주가는 하루 새 5.01%, 최근 1주일 새 23.35% 올랐다. 다만 30일 수익률은 6.17%, 90일 수익률은 17.27% 하락해 단기 흐름은 엇갈린다. 5년 누적 주주수익률은 124.56%로 장기 성과는 양호하다. 현재 주가는 5,949엔이다. 주가수익비율은 37.4배로 동종 업계 평균 37.9배와 비슷하지만, 일본 전자업종 평균 14배보다 크게 높다. 심플리 월 스트리트의 적정 주가수익비율 23.3배도 현재 수준을 밑돈다. 현금흐름할인법 기준 적정가치는 약 10,353엔으로, 현재가는 이보다 42.5% 낮다. 다만 AI 공장 효과가 늦어지거나 경쟁사 가격 인하로 주가수익비율 프리미엄이 줄면 위험이 커질 수 있다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "1944e94c-0e86-3962-aa79-b0c76eea89eb",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/taiyo-yuden-tse-6976-stock-211635067.html?.tsrc=rss",
+      "title": "Taiyo Yuden (TSE:6976) Stock May Be A Bargain On Cash Flow Potential",
+      "summary": "Taiyo Yuden has delivered a strong share price run, and that puts the spotlight squarely on a simple question for investors who care about valuation. Do the cash flows of this electronic components producer support where the stock trades today, or has price moved ahead of the underlying money it can generate over time? Over the past 3 years, Taiyo Yuden has returned 125.4%, which puts a lot of pas",
+      "published": "2026-12-02T21:16:35+00:00",
+      "category": "mlcc",
+      "source": "Yahoo Finance",
+      "body_chars": 3811,
+      "body_file": "02-mlcc.txt",
+      "summary_ko": "타이요유덴(6976)은 최근 3년간 주가가 125.4% 올랐지만, 증권사 분석과 달리 이 글은 특정 투자 판단을 내리지 않고 현금흐름 기반 밸류에이션을 점검하는 데 초점을 맞춘다. 글에 따르면 최근 12개월 잉여현금흐름은 약 98억 엔이며, 현금창출력이 줄지 않고 늘어난다는 가정 아래 DCF 모델은 2030년대 초 수십억 엔 규모까지 증가한 뒤 완만해지는 경로를 제시한다. 이 모델로 계산한 내재가치는 현재 주가 7,590엔보다 상당히 높게 나온다. 글은 이를 시장이 향후 축전기 수요에 더 신중하거나 모델보다 높은 요구수익률을 반영하고 있기 때문일 수 있다고 해석한다. 다만 이 역시 기사 작성 측 분석이며 투자 권유가 아니라고 명시한다. 한편 PER은 58.1배로 높은 편이고, 글은 주문 가시성이나 설비투자 변화가 현금흐름 가치를 바꿀 수 있다는 점을 짚는다. 또한 기사는 경고 신호 2건(이 중 1건은 주요 사안)이 있다고 언급했으나 구체적 내용은 제시하지 않았다. 투자 판단 전에는 최신 실적과 공시를 함께 확인할 필요가 있다.",
+      "summary_model": "claude-haiku-5-5",
+      "scale_check": {
+        "status": "changed",
+        "before": "9.8억 엔",
+        "after": "98억 엔",
+        "list": "98억 엔"
+      }
+    },
+    {
+      "guid": "7dbeacbb-e9fc-3582-913f-a9dd490453ad",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/murata-manufacturing-stocks-jump-14-175554133.html?.tsrc=rss",
+      "title": "Murata Manufacturing Stocks Jump 14.89% as Data Center Sales Double",
+      "summary": "The capacitor leader rallied in Tokyo after its first half showed data center sales up 101.8% and record orders.",
+      "published": "2026-11-24T17:55:54+00:00",
+      "category": "mlcc",
+      "source": "Yahoo Finance",
+      "body_chars": 1332,
+      "body_file": "03-mlcc.txt",
+      "summary_ko": "무라타제작소 주가는 11월 24일 도쿄 정규장에서 14.89% 급등한 5,400엔에 마감해 닛케이225 구성 종목 중 두 번째로 크게 올랐다. AI 서버에 쓰이는 적층 세라믹 콘덴서를 만드는 이 회사는 상반기 매출 1조 908억 엔(20.8% 증가), 영업이익 2,459억 엔(48.9% 증가)을 기록했다. 데이터센터 매출은 1,649억 엔으로 두 배 넘게 늘어 전체의 15.1%를 차지했고, 2분기 수주는 사상 최대인 7,534억 엔이었다. 회사는 연간 매출 전망을 2조 2,600억 엔으로 올렸다. 다만 GuruFocus는 GF 밸류 3,860엔보다 주가가 약 40% 높아 다소 고평가됐다고 평가했다. 관건은 하반기 데이터센터 매출이 가이던스가 시사하는 2,600억 엔에 도달하는지 여부다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.foxbusiness.com/markets/inside-10b-funding-round-jeff-bezos-blue-origin-and-big-names-backing",
+      "url": "https://www.foxbusiness.com/markets/inside-10b-funding-round-jeff-bezos-blue-origin-and-big-names-backing",
+      "title": "Inside the $10B funding round for Jeff Bezos’ Blue Origin – and the big names backing it",
+      "summary": "Blue Origin raised over $10 billion in its first external funding round, reaching a $140 billion valuation with backing from Amazon, Nvidia and OpenAI.",
+      "published": "2026-12-08T16:08:03-05:00",
+      "category": "ai",
+      "source": "Fox Business",
+      "body_chars": 5759,
+      "body_file": "18-ai.txt",
+      "summary_ko": "Blue Origin이 8일(현지시간) 제프 베이조스가 설립한 이 우주 기업의 첫 외부 자금 조달 라운드인 시리즈A에서 100억 달러 넘는 자금을 모았다고 발표했다. 초과 청약이 이뤄졌으며 기업가치는 1400억 달러 이상으로 올라섰다. 이 회사는 여전히 비상장 기업이다. 아마존, 엔비디아, 오픈AI가 참여했고, 코트뷰와 베이조스가 라운드를 주도했다. 재사용 로켓, 달 착륙선, 스페이스X와 경쟁하는 AI 위성 군집 사업을 키우는 데 자금을 쓸 계획이다. 회사는 이 돈으로 뉴글렌 발사 빈도를 높이고 제조 역량을 확대하며, 올해 말까지 주간 다수 발사 체제에 도달하겠다는 목표를 제시했다. 위성 군집으로는 5408기 규모의 데이터 통신망 테라웨이브와 5만 1600기 규모의 궤도 데이터센터망 프로젝트 선라이즈를 배치한다. 아마존은 최근 뉴글렌 로켓 120기를 사들이는 대규모 계약을 맺었는데, 이는 알려진 것 중 최대 규모의 로켓 발사 대량 구매로 수십억 달러 가치로 추정된다. 뉴글렌은 2025년 이후 3차례 임무를 수행했으며, 5월 발사대 폭발을 일으킨 엔진 문제는 해결됐으나 발사대 수리가 내년 1월 마무리될 예정이다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+      "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+      "summary": "“When you imagine an employee joining a company or a business, they understand the company's mission, their goals, and their scope and role within the business,” Kong told TechCrunch. “And we think that's a huge missing link within agents today”",
+      "published": "2026-12-08T20:32:13+00:00",
+      "category": "ai",
+      "source": "TechCrunch",
+      "body_chars": 3492,
+      "body_file": "19-ai.txt",
+      "summary_ko": "Concept는 AI 에이전트가 기업 업무에 맞게 일하도록 가르치는 데 초점을 맞춘 신생 기업으로, 시드 투자로 1,800만 달러를 조달했다고 8일(현지시간) 밝혔다. 투자는 앤드리슨 호로위츠가 주도했고 Abstract, Definition, Conviction이 참여했으며, Ramp 공동창업자 에릭 글라이먼과 카림 아티야가 엔젤 투자자로 이름을 올렸다. 이 회사는 사람 직원을 대체하는 에이전트 '오퍼레이터'를 내놓았고, 현재 로봇 데이터 기업 메카 등 초기 스타트업에 배치돼 있다. 이번 자금으로는 도입처를 넓힐 계획이다. 오퍼레이터는 설치만 하면 바로 쓰는 방식이 아니라 신입사원을 맞이하듯 임무, 직무 기술서, 도구와 접근 권한을 주고 첫 주 성과 목표를 제시하는 온보딩 과정을 거친다. 공동창업자 겸 최고경영자 TK 콩은 기업의 사명과 목표, 역할을 에이전트가 이해하는 것이 현재 기업용 에이전트의 가장 큰 공백이라고 설명했다. 회사는 의사소통 능력을 강조해 오퍼레이터를 사전 학습시켰고, 미묘한 피드백을 포착하고 작은 세부사항을 기억하도록 설계했다. 실제 성능은 사용자 현장에서 검증돼야 한다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://fortune.com/2026/12/08/nebius-cmo-lindsey-irvine-revolut-ai-agents-money-laundering-one-human-in-the-loop/",
+      "url": "https://fortune.com/2026/12/08/nebius-cmo-lindsey-irvine-revolut-ai-agents-money-laundering-one-human-in-the-loop/",
+      "title": "Nebius CMO says Revolut’s AI agents now handle 2 million money-laundering tasks a month—with a single human in the loop",
+      "summary": "Revolut’s anti-money-laundering review used to take six human touch points. Now it’s AI agents and one human, says Nebius CMO Lindsey Irvine.",
+      "published": "2026-12-08T20:08:47+00:00",
+      "category": "ai",
+      "source": "Fortune",
+      "body_chars": 2956,
+      "body_file": "20-ai.txt",
+      "summary_ko": "Nebius CMO 린지 어빈은 2026년 12월 7일 샌프란시스코 포춘 브레인스토밍 AI 행사에서 레볼루트의 자금세탁방지 조사가 기존 6단계의 사람 손을 거치던 방식에서 한 명의 사람만 개입하는 에이전트 체계로 바뀌었다고 밝혔다. 이 에이전트들은 월 200만 건 이상의 작업을 처리하며 사기 예측의 정밀도를 21% 넘게 끌어올렸다. 레볼루트는 먼저 폐쇄형 최첨단 모델로 에이전트를 시험한 뒤, 효과가 확인된 업무를 자체 데이터로 후학습한 오픈 모델로 옮겨 비용을 3분의 1 수준으로 낮췄다고 한다. 어빈은 기존 기업이 가진 수년에서 수십 년의 거래 데이터와 업계 전문성이 경쟁력이라고 강조했다. 한편 지난달 밀라노 법원은 레볼루트 이탈리아 법인에 자금세탁방지 통제의 \"심각한 결함\"을 이유로 1년간 사법관리를 명령했으나, 이는 형사 기소가 아니다. 레볼루트는 규제 의무를 매우 중시한다는 입장을 밝혔다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.pbs.org/newshour/economy/watch-live-fed-chair-warsh-holds-news-conference-after-latest-interest-rate-decision-2",
+      "url": "https://www.pbs.org/newshour/economy/watch-live-fed-chair-warsh-holds-news-conference-after-latest-interest-rate-decision-2",
+      "title": "WATCH LIVE: Fed chair Warsh holds news conference after latest interest rate decision",
+      "summary": "The Federal Reserve is nearly certain to lift its key interest rate this week and will likely signal at least one additional rate hike to come next year to combat worsening inflation.",
+      "published": "2026-12-08T15:47:32-05:00",
+      "category": "macro",
+      "source": "PBS NewsHour",
+      "wire": "AP",
+      "body_chars": 6052,
+      "body_file": "21-macro.txt",
+      "summary_ko": "연방준비제도(Fed)가 이번 주 기준금리를 0.25%포인트 인상해 4.1% 안팎으로 올릴 가능성이 매우 높다는 전망이 나온다. 이번 인상은 올해 두 번째다. 워시 의장은 9일 오후 2시 30분(동부시간) 기자회견을 열고, 금리 전망(점도표)을 함께 공개할 예정이다. 연준은 10월 회의에서 금리를 동결했는데, 그 뒤 물가 압력이 더 커졌다. 식품과 에너지를 뺀 근원 개인소비지출(PCE) 물가는 10월 전년 대비 3.3%로 9월의 3.1%보다 올랐고, 월간 기준으로는 3개월 연속 0.3%씩 상승했다. 연준 내부에서는 물가가 일시적 충격을 넘어 경제 전반에 뿌리내리고 있다는 우려가 커지고 있다. 소비와 기업 투자가 강한 수요를 이끌고 있기 때문이다. 트럼프 대통령은 금리 인상에 반대하며 인하를 촉구했지만, 연준은 정치적 압력에 흔들리지 않겠다는 입장이다. 워시 의장은 미래 지침을 줄이는 편이어서, 기자회견에서 에너지 가격 하락을 강조하는지 아니면 물가의 고착화를 짚는지가 향후 금리 경로를 가늠하는 단서가 될 전망이다. 연준이 격월로 인상해 왔다는 점을 감안하면 다음 인상은 내년 3월이 유력하다는 관측이다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://fortune.com/2026/12/08/kevin-warsh-raise-rates-fed-models-hikes-inflation/",
+      "url": "https://fortune.com/2026/12/08/kevin-warsh-raise-rates-fed-models-hikes-inflation/",
+      "title": "Kevin Warsh is about to raise rates, but the Fed’s own models can’t agree whether hikes will even fix inflation",
+      "summary": "The St. Louis Fed blames supply shocks while San Francisco says it's half demand—and rate hikes can't fix tariffs or oil",
+      "published": "2026-12-08T20:19:38+00:00",
+      "category": "macro",
+      "source": "Fortune",
+      "body_chars": 4391,
+      "body_file": "22-macro.txt",
+      "summary_ko": "연준의 연방공개시장위원회(FOMC)가 수요일 기준금리를 0.25%포인트 올릴 것으로 보인다. 로이터 설문에 답한 이코노미스트 93명 전원이 이를 예상했고, 약 60%는 12월 이후 추가 인상도 점쳤다. 10월 개인소비지출(PCE) 물가는 전년 대비 3.8% 올라 연준 목표인 2%의 거의 두 배다. 아폴로의 토르스텐 슬록은 연준 내부 모델들도 물가 상승의 원인에 합의하지 못하고 있다고 전했다. 세인트루이스 연은은 상승분 대부분을 공급 충격으로 보지만, 샌프란시스코 연은은 수요와 공급이 비슷하게 기여한다고 추정한다. 연준 관계자들은 관세, 이란 전쟁으로 인한 에너지 차질, AI 투자 붐을 물가 압력 요인으로 지목했다. 금리 인상은 주택담보대출과 기업 투자, 소비자 신용 비용을 높일 뿐 관세나 유가를 직접 낮추지는 못한다. 슬록은 2026년을 AI 투자 붐의 정점으로 보고, 2027년에는 물가가 점차 둔화해 연말에 2% 목표에 가까워질 것이라고 내다봤다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.cbsnews.com/news/vietnam-trump-tower-trade-deal-tariffs/",
+      "url": "https://www.cbsnews.com/news/vietnam-trump-tower-trade-deal-tariffs/",
+      "title": "Vietnam unveils plans for Trump Tower after new tariffs announced",
+      "summary": "The announcement of plans for a Trump Tower in Hanoi comes weeks after the U.S. said it was planning to impose 35% tariffs on Vietnamese imports.",
+      "published": "2026-12-08T05:41:19-05:00",
+      "category": "macro",
+      "source": "CBS News",
+      "body_chars": 2144,
+      "body_file": "25-macro.txt",
+      "summary_ko": "베트남이 하노이 중심부 쑤안진 구역에 86층짜리 트럼프 타워 건설 계획을 공개했다. 하노이시 재정국 문서에 따르면 높이는 약 360미터로 도시에서 가장 높은 건물이 되며, 투자액은 9억 1,900만 달러다. 착공은 2027년 3분기, 완공은 2033년으로 예정돼 있다. 감시단체들은 트럼프 브랜드 해외 부동산 사업이 대통령 이름의 사용권을 대가를 받고 내주는 방식이며, 대통령의 외교정책과 개인 재정적 이익이 충돌한다고 지적했다. 이번 발표는 미국과 베트남이 35%까지 예고된 관세를 피하려 무역협정을 논의하는 가운데 나왔다. 베트남에서 확인된 트럼프 브랜드 사업은 이번이 두 번째다.",
+      "summary_model": "claude-haiku-5-5",
+      "scale_check": {
+        "status": "kept",
+        "before": "360",
+        "after": "360",
+        "list": "3,600"
+      }
+    },
+    {
+      "guid": "108566647",
+      "url": "https://www.cnbc.com/2026/12/08/government-shutdown-congress.html",
+      "title": "Congress scrambles to avoid government shutdown looming days away",
+      "summary": "The House and Senate are on different pages with the U.S. government just days away from shutting down.",
+      "published": "2026-12-08T21:38:30+00:00",
+      "category": "politics",
+      "source": "CNBC",
+      "body_chars": 4689,
+      "body_file": "26-politics.txt",
+      "summary_ko": "미국 의회가 금요일 오후 11시 59분(동부시간)에 연방 정부 자금이 소진되기 전에 연말 셧다운을 피하려 서두르고 있다. 마이크 존슨 하원의장은 현행 예산 수준을 3월 19일까지 유지하는 임시예산안에 9월까지 적용되는 연간 지출법안 2건을 붙여 처리하겠다고 밝혔다. 반면 존 튠 상원 원내대표는 농업법, 국방수권법, 반도체 수출통제 조치 등을 담은 대형 패키지 법안으로 정부 자금을 대는 방안을 밀고 있으며, 의회 회기 말이라 개별 처리는 어렵다고 말했다. 셧다운이 일어나도 크리스마스 휴일을 앞두고 있어 주말 정도로 짧게 끝날 가능성이 크며, 예측시장 칼시는 토요일 셧다운 확률을 25.2%로 매겼다. 도널드 트럼프 대통령은 셧다운이 오면 아시아·유럽·아프리카 등지의 미군을 이동시키겠다고 위협했다. 내년 1월 상하원 다수당이 되는 민주당은 협상에 응하되 식품 지원 프로그램 삭감 유예와 이란과의 전쟁 종식 같은 양보를 요구하고 있다. 국방수권법은 이란 전쟁을 이유로 일부 민주당 의원이 반대해 난관이 남아 있다.",
+      "summary_model": "claude-sonnet-5-5"
+    },
+    {
+      "guid": "https://www.pbs.org/newshour/politics/listen-live-supreme-court-considers-3rd-country-deportations-under-trump",
+      "url": "https://www.pbs.org/newshour/politics/listen-live-supreme-court-considers-3rd-country-deportations-under-trump",
+      "title": "LISTEN LIVE: Supreme Court considers 3rd-country deportations under Trump",
+      "summary": "About 30,000 people have been deported to countries other than their own since President Donald Trump returned to the White House last year. The Supreme Court is set to hear arguments Wednesday on the practice, which is a key piece of his administration's deportation strategy.",
+      "published": "2026-12-08T15:38:29-05:00",
+      "category": "politics",
+      "source": "PBS NewsHour",
+      "body_chars": 6344,
+      "body_file": "28-politics.txt",
+      "summary_ko": "미국 연방대법원이 2026년 12월 9일 트럼프 행정부의 제3국 추방 정책을 심리한다. 행정부는 추방 대상국이 신뢰할 만한 외교적 보장을 제공했다면 당사자에게 사전 통보하지 않아도 된다고 주장하고, 원고 측은 고문이나 박해 위험이 있는 경우 개별 심리가 필요하다고 맞선다. 보수 성향 대법관 다수는 하급심이 내린 제동 명령을 멈춰 추방 비행을 계속 허용해 왔고, 판결은 2027년 6월 말까지 나올 것으로 예상된다. 기사에 따르면 트럼프 대통령 복귀 이후 약 3만 명이 제3국으로 추방됐으며, 36개국과 체결한 협정에 따라 2만9000여 명이 보내졌다. 행정부는 이들 국가에 9500만 달러 이상을 지급했다. 쿠바 출신 야스마니 모레노 데 아르마스는 자신이 중앙아프리카공화국으로 보내질 것을 알지 못했다고 밝혔다. 그는 2026년 8월 1일부터 그곳에 거주하며 합법적 신분 없이 생활하고 있다. 멕시코로 추방된 과테말라 출신 사례도 소송에 포함돼 있다. 미국 국토안보부는 논평 요청에 응하지 않았다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.theguardian.com/us-news/2026/dec/08/steven-cheung-resigns-trump-administration",
+      "url": "https://www.theguardian.com/us-news/2026/dec/08/steven-cheung-resigns-trump-administration",
+      "title": "Steven Cheung to step down as Trump’s White House communications director",
+      "summary": "<p>Cheung, who had similar role in Trump’s 2024 campaign, says he will focus on ‘private sector and outside projects’</p><p>Steven Cheung, the White House communications director and one of <a href=\"https://www.theguardian.com/us-news/donaldtrump\">Donald Trump</a>’s key allies, has said that he is leaving the administration.</p><p>Cheung, who has been in Trump’s orbit since his 2016 presidential r",
+      "published": "2026-12-08T21:08:57+00:00",
+      "category": "politics",
+      "source": "The Guardian",
+      "body_chars": 2398,
+      "body_file": "29-politics.txt",
+      "summary_ko": "스티븐 청 백악관 커뮤니케이션 국장이 내년 초 백악관을 떠나 민간 부문과 외부 프로젝트에 집중하겠다고 8일(현지시간) 밝혔다. 청은 2016년 대선 때부터 트럼프 측근으로 일했고, 2024년 대선 캠프에서도 커뮤니케이션 국장을 맡았다. 그는 소셜미디어 글에서 \"미국 역사상 가장 위대한 대통령을 모실 수 있어 영광이었다\"며 향후 2년간 더 많은 성과가 있을 것이라고 말했다. 언론에 대한 공격적인 태도로 알려진 그의 사임은 백악관 인사 이동의 최신 사례다. 앞서 측근 캐롤라인 리빗 대변인이 둘째 아이 출산을 이유로 물러났고, 후임으로 임명된 케이티 자카리아는 이른 시일 내 부진한 첫 브리핑 이후 닷새 만에 자리를 떠났다. 후임 대변인으로는 마이크 월츠 유엔 주재 미국 대사가 내년에 임명될 예정이다. JD 밴스 부통령은 NBC뉴스에 청을 \"이 업계에서 최고의 커뮤니케이션 전문가\"라고 평가하며, 그와 계속 협의하겠다고 밝혔다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "108566522",
+      "url": "https://www.cnbc.com/2026/12/08/lululemon-lulu-q3-2026-earnings.html",
+      "title": "Lululemon says it will exit footwear category, reports declining sales",
+      "summary": "Lululemon on Tuesday announced it's exiting the footwear category and laying off employees in that segment of the business.",
+      "published": "2026-12-08T21:36:51+00:00",
+      "category": "industry",
+      "source": "CNBC",
+      "body_chars": 2248,
+      "body_file": "30-industry.txt",
+      "summary_ko": "룰루레몬이 2026년 12월 8일(현지시간) 발표한 회계 3분기 실적에서 신발 사업을 정리하고 2027년 상반기 중 신발 판매를 모두 중단한다고 밝혔다. 이 사업 철수로 4분기에 약 3000만~3500만 달러의 비용이 들며, 해당 부문 직원 감원도 포함된다. 3분기 순매출은 전년 대비 9% 감소한 23억 4000만 달러였고, 미주 지역 매출은 16%, 동일매장 매출은 19% 줄었다. 회사는 연간 순매출 전망도 102억 6000만~103억 6000만 달러로 낮췄는데, 이는 전년 대비 7~8% 감소한 수준이며 종전 가이던스인 103억 5000만~105억 달러보다 낮다. 3분기 순이익은 1억 9145만 달러(주당 1.74달러)로 전년의 3억 684만 달러(주당 2.59달러)에 못 미쳤다. 회사는 관세 환급금 8550만 달러를 이자와 함께 받았다고 설명했다. 올해 들어 이미 두 차례 연간 전망을 하향한 룰루레몬은 창업주 칩 윌슨의 비판과 경쟁 심화 속에서 부진을 이어가고 있다. 9월 취임한 헤이디 오닐 최고경영자는 나이키 출신으로, 이번이 그가 이끄는 첫 실적 발표다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://fortune.com/2026/12/07/nikesh-arora-palo-alto-networks-ai-cybersecurity-defenders-winning-brainstorm-ai/",
+      "url": "https://fortune.com/2026/12/07/nikesh-arora-palo-alto-networks-ai-cybersecurity-defenders-winning-brainstorm-ai/",
+      "title": "$373 billion CEO claims the good guys are actually winning on cyber—even though hacking is worse than ever",
+      "summary": "Palo Alto Networks CEO Nikesh Arora says the “defenders” are winning, and the cyber sector will “fumble our way through” the current scare.",
+      "published": "2026-12-08T02:48:07+00:00",
+      "category": "industry",
+      "source": "Fortune",
+      "body_chars": 4596,
+      "body_file": "31-industry.txt",
+      "summary_ko": "팔로알토네트웍스의 니케시 아로라 회장 겸 CEO는 포천 브레인스토밍 AI 행사에서 AI 기반 해킹을 두려워할 필요는 없다고 말했다. 공격 빈도가 역대 최고 수준임은 인정했다. 체크포인트 리서치에 따르면 9월 기업당 주간 사이버 공격은 평균 2,803건으로 1년 전보다 48% 늘었다. 그는 앤트로픽의 미소스 모델 출시 이후 AI 역량이 보편화됐다고 봤다. 팔로알토는 10월 31일로 끝난 분기에 매출이 전년 대비 39% 증가한 34억 4천만 달러를 기록했고, 연간 가이던스를 상향했다. 아로라는 해커 대부분이 금전이나 명예를 노리며 국가 차원의 공격은 드물어 방어자가 우위에 있다고 판단했다. 다만 AI 에이전트에 자율성을 부여하는 데는 신중해야 한다고 지적했다. 이에 팔로알토는 지난달 어플라이드 컴퓨트를 45억 달러 규모 주식 거래로 인수하기로 했다고 밝혔다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.cbsnews.com/news/spacex-shares-trump-accounts-musk-claim/",
+      "url": "https://www.cbsnews.com/news/spacex-shares-trump-accounts-musk-claim/",
+      "title": "Trump Accounts could get SpaceX shares within a week, Musk says",
+      "summary": "Elon Musk is encouraging people to sign up their children for Trump Accounts, saying SpaceX shares will hit accounts within a week.",
+      "published": "2026-12-07T13:22:14-05:00",
+      "category": "industry",
+      "source": "CBS News",
+      "body_chars": 1902,
+      "body_file": "32-industry.txt",
+      "summary_ko": "스페이스엑스(SpaceX) 최고경영자 일론 머스크가 아동용 '트럼프 계좌(Trump Accounts)'에 약 1주일 안에 스페이스엑스 주식이 입금될 것이라고 밝혔다. 머스크는 10월에 계좌마다 스페이스엑스 주식 1주를 넣겠다고 약속했고, 지난달에는 이를 2주로 늘리겠다고 했다. 그는 일요일 엑스(X)에 올린 글에서 첫 주식 배분을 1주일쯤 안에 하고, 자신의 주식은 내년 6월 보호예수(lockup)가 풀리면 추가로 지급하겠다고 밝혔다. 이 계좌는 세제 혜택이 있는 저축 계좌로, 지난 7월 출범 이후 상당수가 개설되지 않은 상태였다. 마이클 델 델 테크놀로지스 창업자 부부는 자신들이 자금을 낸 계좌 가운데 약 90%가 미개설 상태라고 11월 29일 밝혔으나, 이후 상황은 달라지고 있다. 투자자 브래드 거스트너는 최근 7일간 300만 개 계좌가 개설됐다고 일요일 전했다. 미국 아동 약 7000만 명이 대상이며, 행정부는 9월 약 6000만 명을 자동 등록하기로 했다. 다만 등록된 뒤에도 부모나 보호자가 트럼프 계좌 앱에서 직접 계좌를 개설해야 한다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.foxbusiness.com/economy/chevron-ceo-sees-decades-opportunity-ahead-us-shale",
+      "url": "https://www.foxbusiness.com/economy/chevron-ceo-sees-decades-opportunity-ahead-us-shale",
+      "title": "Chevron CEO sees 'decades' of opportunity ahead for American shale",
+      "summary": "Chevron CEO Mike Wirth says American shale has decades ahead as technology advances, with the company producing a million barrels a day in Texas.",
+      "published": "2026-12-08T12:59:28-05:00",
+      "category": "economy",
+      "source": "Fox Business",
+      "body_chars": 5502,
+      "body_file": "33-economy.txt",
+      "summary_ko": "셰브런 CEO 마이크 워스는 2026년 12월 8일 폭스 뉴스 프로그램에서 미국 셰일 생산이 향후 수십 년간 이어질 수 있다고 말했다. 그는 셰브런이 텍사스 원유 생산을 하루 100만 배럴로 늘렸고, 멕시코만에서 역대 최대 규모로 생산 중이라고 밝혔다. 다만 성장 속도는 다소 둔화했으며 기술 발전 초기 단계라 여지가 많다는 입장이다. 로이터에 따르면 셰브런은 내년 국제 프로젝트에 105억 달러를 투자해 80억 달러에서 늘리는 반면, 유가가 배럴당 80달러 안팎인 점을 고려해 미국 셰일 지출은 15% 줄인다. 워스는 아르헨티나의 셰일이 퍼미안 분지와 매우 비슷하다며, 밀레이 대통령의 규제 개혁이 미국 투자를 끌어들이고 있다고 언급했다. 최근 한 달간 휘발유 가격 하락은 대선 결과와 무관하며, 해협을 통한 원유 흐름 회복을 위한 미국의 노력이 가격 안정에 기여했다고 설명했다. 그는 전 세계 시장에서 가격 괴리가 빠르게 파악돼 원유가 흐른다고 덧붙였다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
+      "title": "Economists say U.S. population loss threatens prosperity. Why is the White House celebrating?",
+      "summary": "Most economists and demographers are warning that U.S. population declines will have severe consequences. The Trump administration is hailing it as a win.",
+      "published": "2026-12-08T05:00:00-05:00",
+      "category": "economy",
+      "source": "NPR",
+      "body_chars": 7283,
+      "body_file": "34-economy.txt",
+      "summary_ko": "트럼프 행정부가 미국 인구 감소를 \"큰 승리\"라고 홍보하고 있다. 백악관은 2026년 미국 인구가 역사상 처음으로 감소할 조짐이라며, 이민자 단속의 결과라고 주장한다. 이에 대해 브루킹스연구소는 이민자 단속과 출산율 하락으로 2029년까지 약 170만 명이 줄어들 수 있으며, 이민이 회복되지 않으면 경제성장률이 예상보다 낮아지고 노년층 복지 프로그램의 안정성도 위협받을 것이라고 분석했다. 브루킹스의 타라 왓슨은 생산연령 인구가 줄어 사회보장과 메디케어 부담이 커진다고 지적했다. 백악관 대변인 로런 비스는 범죄 감소와 임금 상승, 임대료 안정을 근거로 들었다. 반면 이민정책 전문가 데이비드 비어는 인구 감소가 미국의 장기 국력과 번영을 약화시킬 것이라고 경고했다. 연구들은 이민자의 범죄율과 복지 의존도가 미국 시민보다 낮다고 보고한다. 한편 갤럽 조사에서 미국인의 약 73%는 이민이 미국에 긍정적이라고 답했다. 기사는 행정부가 특정 국적 집단을 겨냥해 이민을 줄이려 한다고 전하며, 현재 미국 거주 외국 출생자 비중은 2024년 기준 14.8%로 1800년대와 비슷한 수준이라고 덧붙였다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.pbs.org/newshour/economy/wall-street-was-up-all-night-as-first-day-of-23-hour-trading-kicks-off",
+      "url": "https://www.pbs.org/newshour/economy/wall-street-was-up-all-night-as-first-day-of-23-hour-trading-kicks-off",
+      "title": "Wall Street was up all night as first day of 23-hour trading kicks off",
+      "summary": "Starting Sunday at 9 p.m. Eastern, markets went live for anyone and trading will continue until 8 p.m. Monday, when the exchanges will close for an hour for maintenance.",
+      "published": "2026-12-07T11:02:24-05:00",
+      "category": "economy",
+      "source": "PBS NewsHour",
+      "wire": "AP",
+      "body_chars": 2376,
+      "body_file": "35-economy.txt",
+      "summary_ko": "미국 주요 증시에서 처음으로 야간 거래가 시작됐다. 뉴욕증권거래소(NYSE) 아카(ARCA) 플랫폼과 나스닥 등이 도입한 이 제도는 글로벌 투자자가 미국 시장에 자기 시간대에 맞춰 접근하도록 하려는 것으로, 일요일 오후 9시(동부 시간)부터 월요일 오후 8시까지 거래가 이어지고 월요일 한 시간 동안 점검을 위해 쉰다. 주말과 공휴일에는 휴장하며, 거래소는 이를 '23/5' 거래라 부른다. 현재 야간 거래량은 매우 적지만 늘어나는 추세다. J.P. 모건 자산운용의 라이언 샤차크스 상무이사가 지난 금요일 발표한 분석에 따르면, 올해 4~6월 분기 중 증권사와 투자은행을 통한 야간 거래량은 전체 거래의 0.8%였고, 2021년의 0.1%보다는 늘었다. 거래량이 적어 대형주 중심으로 거래가 몰리고 주가 변동성은 주간보다 클 것으로 분석가들은 내다봤다. 샤차크스는 호가 차이가 벌어지고 개별 종목이나 시장 스트레스·주요 뉴스 시기에 단기 가격 변동이 커질 수 있다고 경고했다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://news.yahoo.co.jp/articles/a39a2d79da5d5e046ee3b783e65fe2356f77fc23?source=rss",
+      "url": "https://news.yahoo.co.jp/articles/a39a2d79da5d5e046ee3b783e65fe2356f77fc23?source=rss",
+      "title": "プロゴルファー諦め「印鑑」の家業を継いだ青年、遠回りの末に気づいた“一生もの”の価値―“完全手彫り”に高まるニーズ(東洋経済オンライン)",
+      "summary": "「ただ押しましたというだけのハンコについては、もう要らないことにしようと」 2020年9月、河野太郎行政改革担当大臣(当時)が記者会見でこう述べ、同年11月には押印を求めていた行政手続き1万4992種",
+      "published": "2026-12-08T21:46:19+00:00",
+      "category": "global",
+      "source": "Yahoo!ニュース",
+      "region": "japan",
+      "wire": "東洋経済オンライン",
+      "body_chars": 982,
+      "body_file": "08-global.txt",
+      "summary_ko": "2020년 9월 고노 다로 행정개혁담당 장관은 기자회견에서 단순 날인용 도장은 더 이상 필요 없다고 밝혔고, 같은 해 11월에는 날인을 요구하던 행정절차 1만4992종 가운데 99%가 넘는 1만4909종의 날인 요구를 폐지하겠다고 발표했다. 이후 탈도장 흐름이 확산됐지만 도장은 생활에서 완전히 사라지지 않았고, 일부는 도장 자체의 가치를 새로 찾고 있다. 야마나시현 미노부초에서 도장 공방을 운영하는 니노미야 게이타는 직접 주문이 줄기보다 점차 감소했다고 말한다. 특히 고등학교 졸업기념품 주문이 여러 학교의 기념품 교체로 끊기면서 연 500만엔 규모였던 사업이 3년 만에 200만엔 이하로 줄었다. 그러나 이후 개인과 법인의 직접 주문이 늘었고, 글자체와 재질, 마감의 아름다움을 따지는 고객이 많아져 한 자루당 단가가 올랐다. 기계로 밑새김을 하고 손으로 마무리하는 제품보다 모든 공정을 손으로 하는 완전 수작업 제품만 판매하자 오히려 주문이 늘었다고 한다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.investing.com/news/economy-news/us-issues-fresh-iran-sanctions-5073919",
+      "url": "https://www.investing.com/news/economy-news/us-issues-fresh-iran-sanctions-5073919",
+      "title": "Bessent says Iran’s economy is collapsing as fresh sanctions target oil transport",
+      "summary": null,
+      "published": "2026-12-08T14:13:06+00:00",
+      "category": "global",
+      "source": "Investing.com",
+      "region": "mideast",
+      "published_from": "page",
+      "wire": "Reuters",
+      "body_chars": 4348,
+      "body_file": "10-global.txt",
+      "summary_ko": "미국 재무장관 스콧 베선트는 8일(현지시간) 기자회견에서 미국의 압박으로 이란 경제 붕괴가 가속화하고 있다고 주장했다. 그는 이란이 더 이상 원유를 수출하지 못하고 있으며 \"바다 위에 이란산 원유가 없다\"고 말했고, 이란이 미군이나 동맹국을 공격하면 강력하게 보복하겠다고 경고했다. 재무부는 이란 경제 생산이 2026년 3월부터 2027년 3월까지 25% 감소할 것으로 추산했다. 국제통화기금(IMF)은 10월 이란의 2026년 실질 국내총생산(GDP)이 7.6% 줄고 2027년에는 3.6% 성장으로 반등할 것으로 전망한 바 있다. 이번 제재는 이란 석유를 운송한 해운 네트워크를 겨냥한 것으로, 이란혁명수비대와 연계된 우크라이나 출신 러시아 국적 인물 비란스키이와 관련 기업들이 포함됐다. 재무부는 홍콩과 니카라과 국기를 단 유조선 2척도 차단 대상 재산으로 지정했다. 다만 재무부는 이란의 주요 원유 구매국인 중국계 은행을 아직 제재하지 않았으며, 베선트는 중국이 이란 제재에 \"매우 좋은 파트너\"라고 두둔했다. 이란 외무부는 이번 조치를 \"인도에 대한 범죄\"라고 비난했다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "108566145",
+      "url": "https://www.cnbc.com/2026/12/08/trump-ukraine-aid-government-shut-down.html",
+      "title": "Trump threatens to pull overseas troops, cut Ukraine aid if government shuts down",
+      "summary": "Trump threatened to cut military aid to Ukraine and pull U.S. troops from overseas if Congress fails to reach a funding deal and the government shuts down.",
+      "published": "2026-12-08T13:12:17+00:00",
+      "category": "global",
+      "source": "CNBC",
+      "region": "europe",
+      "body_chars": 3763,
+      "body_file": "05-global.txt",
+      "summary_ko": "트럼프 미국 대통령은 민주당과 공화당이 셧다운을 막을 예산 합의에 이르지 못하면 우크라이나 지원을 끊고 해외 주둔 미군을 철수시키겠다고 위협했다. 연방정부 예산 시한이 금요일로 다가오면서 연말 연휴 전 부분 셧다운 우려가 커진 상황이다. 트럼프는 월요일 소셜미디어에서 민주당이 셧다운을 강행하면 아시아, 유럽, 아프리카 등지의 병력을 옮겨야 하고 우크라이나를 포함한 외국 원조도 더 줄 수 없다고 밝혔다. 이는 헤그세스 국방장관이 셧다운 시 대우크라이나 지원 중단과 유럽 주둔군 철수를 담은 지침을 마련했다는 미확인 국방부 메모가 보도된 뒤 나온 발언이다. 공화당이 상·하원을 장악하고 있으나 예산안 통과에는 민주당 표가 필요하다. 이란 전쟁을 둘러싼 군비 보충 문제도 협상의 주요 걸림돌이다. 다만 연방법은 유럽 주둔 미군을 일정 수준 아래로 줄이지 못하도록 규정하고 있다. 젤렌스키 우크라이나 대통령은 유럽 억지를 위해 미군 주둔이 필수적이라고 강조했다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.aljazeera.com/?t=1796751009",
+      "url": "https://www.aljazeera.com/news/2026/12/8/us-government-accuses-executive-of-diverting-nvidia-ai-chips-to-china?traffic_source=rss",
+      "title": "US government accuses executive of diverting Nvidia AI chips to China",
+      "summary": "Department of Justice accuses several businessmen of seeking to circumvent US export controls to send chips to China.",
+      "published": "2026-12-08T18:20:45+00:00",
+      "category": "global",
+      "source": "Al Jazeera",
+      "region": "china",
+      "body_chars": 2080,
+      "body_file": "07-global.txt",
+      "summary_ko": "미국 법무부(DOJ)가 엔비디아 AI 칩을 중국으로 빼돌리려 한 혐의로 중국 전자업계 임원 샤오수웨이(Sam Shao) 등을 기소했다. 기소장에 따르면 샤오는 메가스피드와 중국 고객을 위해 자신의 회사들을 위장막으로 삼아 엔비디아 GPU의 중국 선적을 조율하고 서버 주문을 숨긴 혐의를 받는다. 미국 시민 리아오이산(Wally Liaw)과 대만 국적의 장루이쭝(Steven Chang)도 함께 지목됐으며, 리아오는 2026년 3월 이미 기소돼 재판을 기다리고 있다. 샤오와 장은 아직 체포되지 않았다. 법무부는 이번 사안을 미국의 최첨단 기술이 최대 적대국으로 넘어가는 것을 막으려는 사건으로 규정했다. 이번 발표는 미국 정부가 메가스피드의 중국 칩 반출 시도를 가장 명확하게 주장한 사례로, 미국 기술업계에 파장을 일으켰다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "http://www.nli-research.co.jp/report/detail/id=87509?site=nli",
+      "url": "http://www.nli-research.co.jp/report/detail/id=87509?site=nli",
+      "title": "2026～2028年度経済見通し－26年7-9月期ＧＤＰ2次速報後改定",
+      "summary": "■要旨 ＜実質成長率：2026年度0.9％、2027年度1.3％、2028年度1.1％を予想＞ 2026年7-9月期の実質GDP（2次速報値）は、1次速報の前期比▲0.0％（年率▲0.1％）から前期比▲0.2％（年率▲0.8％）に下方修正された。 GDP2次速報の結果を受けて、11月に発表した経済見通しを改定した。実質GDP成長率は2026年度が0.9％、2027年度が1.3％、2028年度が1.1％と予想する。成長率見通しは11月時点と変えていない。 物価上昇ペースの加速に伴う実質購買力の低下を主因として民間消費が低迷することなどから、2026年度後半の日本経済は低空飛行が続く可能性が高い。2027年度に入ると、飲食料品の消費税率引き下げに伴う物価上昇率の低下から家計の実質購買力が改善し、民間消費が回復に向かうほか、原材料価格の低下に伴う企業収益の改善を受けて設備投資の増勢ペースが加速す",
+      "published": "2026-12-08T14:40:05+09:00",
+      "category": "insight",
+      "source": "ニッセイ基礎研究所",
+      "region": "japan",
+      "body_chars": 878,
+      "body_file": "12-insight.txt",
+      "summary_ko": "2026년 7~9월기 실질 GDP 2차 속보를 반영해 니세이기초연구소는 2026년도 실질성장률을 0.9%, 2027년도 1.3%, 2028년도 1.1%로 예상한다. 1차 속보의 전기 대비 연율 -0.1%가 -0.8%로 하향 수정됐지만, 성장률 전망은 11월 시점과 같다. 이 연구소는 물가 상승 가속으로 가계의 실질 구매력이 떨어져 민간소비가 부진하고, 2026년도 하반기에는 저성장 흐름이 이어질 가능성이 높다고 본다. 2027년도에는 식료품 소비세율 인하로 물가 상승률이 낮아져 가계 구매력이 개선되고 소비가 회복되며, 원자재 가격 하락에 따른 기업 수익 개선으로 설비투자 증가세도 빨라질 것으로 전망한다. 생선식품을 제외한 소비자물가 상승률은 수입물가 급등이 식료품과 생활용품 전반에 번지면서 2026년도 말 3%대까지 오르지만, 2027년도에는 식료품 소비세 인하의 영향으로 1%대로 둔화할 것으로 예상된다. 연도별 전망치는 2026년도 2.4%, 2027년도 1.6%, 2028년도 2.0%다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://think.ing.com/articles/rates-spark-fed-is-next/#When:16:34:00Z",
+      "url": "https://think.ing.com/articles/rates-spark-fed-is-next/",
+      "title": "Rates Spark: Dot dot dot",
+      "summary": "The Fed to hike by 25bp, and add a 'hike dot' to the profile for 2027. Adding two hike dots would be big, causing a bond-bearish market reaction. It could also infer a poor CPI report to come on Thursday. And if there is no hike dot added for 2027, then expect a bullish reaction as a good CPI report can then be anticipated. It's all about the dots (perhaps the last)!",
+      "published": "2026-12-08T16:34:00+00:00",
+      "category": "insight",
+      "source": "ING THINK",
+      "body_chars": 4618,
+      "body_file": "13-insight.txt",
+      "summary_ko": "ING 리서치는 연준이 이번 회의에서 기준금리를 25bp 인상하고, 2027년 점도표(dot plot)에 추가 인상 점을 하나 더할 것으로 전망한다. 워시 의장의 어조는 균형 잡힌 매파적 수준일 것으로 봤다. 점도표에 인상 점이 하나 추가되면 채권에는 약세 요인이 되고, 추가가 없으면 목요일 발표될 소비자물가지수(CPI)가 양호할 수 있어 강세로 작용할 것으로 분석했다. 시장은 25bp 인상을 이미 충분히 반영하고 있으며, 2027년에는 두 차례 인상을 가격에 넣고 있어 점도표가 이보다 낮게 나올 가능성이 크다고 덧붙였다. 아울러 연준이 단기 레포 시장에 대규모 유동성을 공급한 점을 들어 국채 매입을 월 50억 달러 정도 늘릴 필요가 있다고 봤다. 유로존에서는 ECB 최종 금리에 대한 시장 가격이 9월 이후 100bp에서 50bp 미만으로 낮아졌으며, 근원 물가가 안정되면 추가 인하 여지가 있다고 평가했다. 다만 프랑스의 정치 불안과 재정 문제는 불확실성을 키울 수 있다고 경고했다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.investing.com/analysis/why-the-widening-us-trade-deficit-may-not-be-as-bad-for-gdp-as-it-seems-200693155",
+      "url": "https://www.investing.com/analysis/why-the-widening-us-trade-deficit-may-not-be-as-bad-for-gdp-as-it-seems-200693155",
+      "title": "Why the Widening US Trade Deficit May Not Be as Bad for GDP as It Seems",
+      "summary": null,
+      "published": "2026-12-08T20:24:00+00:00",
+      "category": "insight",
+      "source": "Investing.com",
+      "body_chars": 965,
+      "body_file": "14-insight.txt",
+      "summary_ko": "투자 분석 매체 Investing.com의 필자는 미국 무역적자가 확대되더라도 GDP에 미치는 악영향은 겉보기보다 작을 수 있다고 주장한다. 미 경제분석국(BEA)의 2026년 10월 무역 통계에 따르면 수출은 3313억 달러, 수입은 4517억 달러로 무역적자는 1203억 달러였다. 무역 집계에는 비화폐용 금이 포함되지만 GDP 산정에서는 제외되는데, 이번 달은 금의 영향이 크지 않았다. 다만 수출이 수입을 웃돌면서 BEA가 GDP 계산에 쓰는 순수출은 소폭 줄었다. 필자는 수입 자체는 GDP에 직접 영향을 주지 않는다고 본다. BEA가 GDP 산식에서 수입을 빼는 것은 판매 자료에 잘못 포함된 수입분을 상쇄하기 위해서이므로, 수입 차감은 회계상 착시에 가깝다고 설명한다.",
+      "summary_model": "claude-haiku-5-5"
+    },
+    {
+      "guid": "https://www.bis.org/speeches/20261208-hearing-committee-economic-and-monetary-affairs-european-parliament",
+      "url": "https://www.bis.org/speeches/20261208-hearing-committee-economic-and-monetary-affairs-european-parliament",
+      "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "summary": "Speech by Ms Christine Lagarde, President of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 30 November 2026.",
+      "published": "2026-12-08T00:00:00+00:00",
+      "category": "insight",
+      "source": "BIS",
+      "body_chars": 12000,
+      "body_file": "15-insight.txt",
+      "summary_ko": "라가르드 ECB 총재는 유럽의회 경제통화위원회 청문회에서 산업정책이 성장과 물가에 미치는 효과가 설계 방식에 따라 갈린다고 주장했다. 그는 잘 설계된 정책은 생산성을 높여 물가 안정과 양립할 수 있지만, 기업의 비싼 투입재 의존을 키우는 정책은 새로운 공급 충격을 일으켜 통화정책 대응을 불러올 수 있다고 봤다. 판단 기준으로는 시장 실패가 분명한지, 여러 경쟁 기업에 지원이 돌아가는지, 27개국이 따로 가는 대신 EU 차원에서 추진되는지를 제시했다. 경기와 관련해서는 3분기 실질 GDP가 전기 대비 0.4% 늘었고 2026년 성장률은 9월 전망을 웃돌 것으로 봤다. 다만 에너지 가격 재상승과 관세, 금융비용 상승이 부담이라고 언급했다. 10월 헤드라인 물가상승률은 4.0%로 올랐고 에너지 물가는 21.0%였으며, 근원물가(에너지·식품 제외)는 2.6%였다. 임금은 아직 에너지 충격에 뚜렷이 반응하지 않았다고 평가했다. ECB는 10월 회의에서 금리를 동결했고, 6월과 9월에 각각 0.25%포인트씩 올린 뒤 데이터에 따라 회의별로 결정하겠다는 입장을 유지했다. 다음 참모 전망은 12월 17일에 공개된다.",
+      "summary_model": "claude-haiku-5-5"
+    }
+  ],
+  "region_filter": {
+    "mode": "jev",
+    "market": "us",
+    "model": "jev-1.14.0",
+    "threshold": 0.9,
+    "asked": 171,
+    "answered": 171,
+    "dropped": [
+      {
+        "guid": "108562059",
+        "title": "China expands space diplomacy with first foreign astronaut mission into orbit. The Moon could be next",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108562173",
+        "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108564262",
+        "title": "India’s central bank hikes rates by a sharper-than-expected 50 basis points as inflation risks rise",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108561976",
+        "title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108561297",
+        "title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108560381",
+        "title": "China tightens grip on outbound investment as firms grow more cautious of going abroad",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "108560528",
+        "title": "India’s economy expands 7.9%, making room for a central bank rate hike",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/world/a-far-right-party-will-lead-a-german-state-for-the-1st-time-since-the-nazi-era",
+        "title": "A far-right party will lead a German state for the 1st time since the Nazi era",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/analysis-indias-parliamentary-expansion-draws-scrutiny-gerrymandering-gains-138655549",
+        "title": "Analysis: India’s parliamentary expansion draws scrutiny over gerrymandering and gains for Modi",
+        "label": "foreign",
+        "confidence": 1.0
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/there-are-now-more-than-3000-billionaires-around-the-world-as-their-combined-wealth-hits-nearly-20-trillion",
+        "title": "There are now more than 3,000 billionaires around the world, as their combined wealth hits nearly $20 trillion",
+        "label": "foreign",
+        "confidence": 0.98
+      }
+    ],
+    "stopped": "complete",
+    "errors": {},
+    "candidates": [
+      {
+        "guid": "108566647",
+        "title": "Congress scrambles to avoid government shutdown looming days away",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108566663",
+        "title": "White House communications director Steven Cheung to step down",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565757",
+        "title": "Congressional Republicans race to pass stock trading ban before Democrats take power",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565964",
+        "title": "Congress eyes first farm bill passage since 2018",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108566008",
+        "title": "U.S. State Department payment system hacked, shut down: NBC",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108562059",
+        "title": "China expands space diplomacy with first foreign astronaut mission into orbit. The Moon could be next",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565679",
+        "title": "Uncle Nearest whiskey founders charged in $250 million fraud",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565363",
+        "title": "Trump defends planned use of TikTok settlement funds to build triumphal arch in Washington",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565304",
+        "title": "DOJ investigates Alice Huang over potential foreign agent violations, CBS says",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565243",
+        "title": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending long run on his own terms",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565211",
+        "title": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565188",
+        "title": "Trump names Michael Waltz as White House press secretary",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108564831",
+        "title": "Jensen Huang had high-level security clearance until November: Rep. Meeks",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.8,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108564699",
+        "title": "John Bolton, former Trump advisor, sentenced to six months in prison for retaining defense info",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108564575",
+        "title": "'Pretty foolish': Elon Musk's 2026 election donations topped $500 million, FEC filings reveal",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565960",
+        "title": "Fed survey: After a December hike, inflation worries point to another one by spring",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565871",
+        "title": "Peterson: Why this could be the last boring Fed meeting",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108562173",
+        "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
+        "category": "economy",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108564487",
+        "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108564262",
+        "title": "India’s central bank hikes rates by a sharper-than-expected 50 basis points as inflation risks rise",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108563963",
+        "title": "The big November jobs report will be released Friday. Here's what to expect",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108564002",
+        "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108562327",
+        "title": "Private companies added 76,000 jobs in November, close to expectations",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561976",
+        "title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561584",
+        "title": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561511",
+        "title": "Job openings rose in October to highest level in more than two years",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.96,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108561297",
+        "title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560381",
+        "title": "China tightens grip on outbound investment as firms grow more cautious of going abroad",
+        "category": "economy",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560528",
+        "title": "India’s economy expands 7.9%, making room for a central bank rate hike",
+        "category": "macro",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559695",
+        "title": "U.S. tariff-hike threats pile pressure on partners to sign trade deals",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559571",
+        "title": "Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559195",
+        "title": "Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108557811",
+        "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108558435",
+        "title": "Consumer confidence shoots up after Democrats' midterm victories — though inflation worries persist",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560744",
+        "title": "Black Friday and Cyber Monday spending stays strong despite inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108555275",
+        "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108550816",
+        "title": "‘We will sue them’: Canada threatens Stellantis as Trump trade war reshapes Jeep production plans",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.5,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108560744",
+        "title": "Black Friday and Cyber Monday spending stays strong despite inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108555275",
+        "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108557811",
+        "title": "Even the price of toys is on the rise. How Americans are scaling back holiday plans",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565871",
+        "title": "Peterson: Why this could be the last boring Fed meeting",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565721",
+        "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565960",
+        "title": "Fed survey: After a December hike, inflation worries point to another one by spring",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108565721",
+        "title": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108559018",
+        "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "108557778",
+        "title": "Fed's John Williams indicates higher interest rates likely 'over time' to address inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/watch-live-speaker-emerita-nancy-pelosi-gives-farewell-speech-on-the-house-floor",
+        "title": "WATCH LIVE: Speaker Emerita Nancy Pelosi gives farewell speech on the House floor",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/watch-live-fed-chair-warsh-holds-news-conference-after-latest-interest-rate-decision-2",
+        "title": "WATCH LIVE: Fed chair Warsh holds news conference after latest interest rate decision",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/listen-live-supreme-court-considers-3rd-country-deportations-under-trump",
+        "title": "LISTEN LIVE: Supreme Court considers 3rd-country deportations under Trump",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/empty-2029-picture-frame-lets-trump-bring-a-touch-of-the-apprentice-to-the-white-house",
+        "title": "Empty 2029 picture frame lets Trump bring a touch of 'The Apprentice' to the White House",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/world/a-far-right-party-will-lead-a-german-state-for-the-1st-time-since-the-nazi-era",
+        "title": "A far-right party will lead a German state for the 1st time since the Nazi era",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/nyc-mayor-mamdani-wants-to-tax-the-rich-heres-how-he-wants-to-do-it",
+        "title": "NYC Mayor Mamdani wants to 'tax the rich.' Here's how he wants to do it",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/ocasio-cortez-announces-2028-senate-campaign-to-replace-schumer",
+        "title": "Ocasio-Cortez announces 2028 Senate campaign to replace Schumer",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/schumer-says-democrats-will-launch-new-majority-with-bills-on-stock-trading-healthcare-and-tariffs",
+        "title": "Schumer says Democrats will launch new majority with bills on stock trading, healthcare and tariffs",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/trump-seeks-to-divert-tiktok-settlement-funds-to-build-his-triumphal-arch",
+        "title": "Trump seeks to divert TikTok settlement funds to build his triumphal arch",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/tamara-keith-and-amy-walter-on-schumers-retirement-plan",
+        "title": "Tamara Keith and Amy Walter on Schumer's retirement plan",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/world/why-the-trump-administration-has-barred-south-africa-from-the-g20-summit-in-florida",
+        "title": "Why the Trump administration has barred South Africa from the G20 summit in Florida",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.94,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/nation/supreme-court-will-not-review-case-of-illinois-political-leader-convicted-of-corruption",
+        "title": "Supreme Court will not review case of Illinois political leader convicted of corruption",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/tesla-and-spacex-call-off-merger-talks-after-failing-to-agree-to-terms",
+        "title": "Tesla and SpaceX call off merger talks after failing to agree to terms",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/08/steven-cheung-resigns-trump-administration",
+        "title": "Steven Cheung to step down as Trump’s White House communications director",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/08/trump-assistant-natalie-harp-medical-history-claims",
+        "title": "Trump assistant Natalie Harp faces scrutiny over cancer claims in new report",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/08/cdc-measles-deaths",
+        "title": "CDC urged to use state tallies in measles death count: ‘Progress is going in the wrong direction’",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/world/2026/dec/08/zelenskyy-us-troops-europe-trump-withdrawal-threat-ukraine-russia",
+        "title": "Zelenskyy urges US to keep troops in Europe after Trump withdrawal threat",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.68,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/08/democrats-midterms-track-record",
+        "title": "Democrats, don’t overplay your hand | Charles M Blow",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/08/colorado-nicu-law-dad-parental-leave",
+        "title": "This state law is normalizing dads taking parental leave: ‘You need that time’",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.96,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/culture/2026/dec/08/a-presidential-serenade-in-a-sports-arena-trump-appears-at-a-kennedy-center-honors-like-no-other",
+        "title": "A presidential serenade in a sports arena: Trump appears at a Kennedy Center Honors like no other",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/04/minnesota-house-seat-jake-johnson-democrat-teacher",
+        "title": "Teacher Jake Johnson’s improbable House win in Minnesota was powered by his students",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/house-releases-short-term-bill-avert-government-shutdown-holiday-rcna613341",
+        "title": "House releases short-term bill to avert a holiday shutdown",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/2028-election/alexandria-ocasio-cortez-running-senate-forgoing-presidential-run-rcna613297",
+        "title": "Rep. Alexandria Ocasio-Cortez says she’s running for Senate, forgoing a presidential run",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/supreme-court/supreme-court-weighs-proof-citizenship-register-vote-arizona-rcna610229",
+        "title": "Supreme Court wrestles with Arizona law targeting alleged noncitizen voters",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/congress/chuck-schumer-lays-legislative-agenda-ahead-democratic-control-senate-rcna613427",
+        "title": "Chuck Schumer lays out legislative agenda for Senate Democrats",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/trump-administration/trump-doj-permitting-law-east-potomac-golf-course-rcna613301",
+        "title": "DOJ seeks to close East Potomac golf course with new law despite judge’s temporary block",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/trump-administration/white-house-tiktok-settlement-trump-arch-rcna613292",
+        "title": "White House tapping $300 million TikTok settlement to fund Trump’s arch and other projects",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/politics-news/schumer-succession-jockeying-begins-politics-desk-rcna613411",
+        "title": "Schumer succession jockeying begins: From the Politics Desk",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/elections/mississippi-governor-new-state-legislative-maps-2027-election-rcna613392",
+        "title": "Mississippi governor asks lawmakers to draw new legislative maps ahead of 2027 elections",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/supreme-court/supreme-court-weighs-whether-parents-can-challenge-state-rules-transge-rcna610300",
+        "title": "Supreme Court probes parental challenge to state rules for transgender runaways",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/trump-administration/trump-kennedy-center-honors-venue-closed-repairs-rcna613262",
+        "title": "Trump to celebrate Kennedy Center Honors across town while venue is closed for repairs",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/business/markets/trump-demands-giant-fed-interest-rate-cut-expected-hike-rcna613091",
+        "title": "Trump demands ‘giant’ Fed rate cut, days before an expected hike",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/politics-news/chuck-schumer-not-seek-re-election-2028-rcna613058",
+        "title": "Sen. Chuck Schumer says he will not seek re-election in 2028",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/politics-news/un-ambassador-michael-waltz-press-secretary-rcna612944",
+        "title": "U.N. Ambassador Mike Waltz named as new White House press secretary",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/national-security/fort-hood-gunman-set-executed-firing-squad-site-2009-mass-shooting-rcna612830",
+        "title": "Fort Hood gunman Nidal Hasan executed by firing squad at site of 2009 mass shooting",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/national-security/soldiers-told-film-multiple-angles-fort-hood-gunmans-execution-rcna613027",
+        "title": "Defense Department officials told to film multiple angles of Fort Hood gunman’s execution",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/trump-administration/president-san-bernardino-national-forest-john-wayne-airport-santiago-p-rcna612928",
+        "title": "Trump fires back with executive actions after John Wayne’s name removed from airport",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/politics/supreme-court/supreme-court-allows-nidal-hasan-execution-move-forward-rcna612189",
+        "title": "Supreme Court allows Fort Hood shooter’s execution to move forward",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/steven-cheung-leaving-trump-white-house/",
+        "title": "Steven Cheung, Trump communications director, to depart White House",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/government-shutdown-house-bill-senate-deal/",
+        "title": "House unveils bill to avoid shutdown as Senate eyes broader deal",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/supreme-court-third-country-deportations/",
+        "title": "Supreme Court to weigh Trump's \"third-country\" deportation policy",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/supreme-court-arizona-proof-of-citizenship-non-citizens/",
+        "title": "Supreme Court weighs Arizona laws aimed at curbing noncitizen voting",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/supreme-court-to-hear-fight-over-arizona-voting-laws/",
+        "title": "Supreme Court hears fight over Arizona voting laws",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/alexandria-ocasio-cortez-aoc-senate-race-chuck-schumer/",
+        "title": "Ocasio-Cortez announces Senate bid to replace Schumer",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/lawmakers-havana-syndrome-medical-report/",
+        "title": "Lawmakers allege feds downplayed \"Havana Syndrome\" symptoms",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/nancy-pelosi-farewell-address-house-of-representatives/",
+        "title": "Nancy Pelosi to give farewell address tonight from House floor",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/vietnam-trump-tower-trade-deal-tariffs/",
+        "title": "Vietnam unveils plans for Trump Tower after new tariffs announced",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.28,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/aca-open-enrollment-expected-decline-anti-fraud-hurdles/",
+        "title": "ACA sign-ups expected to decline again with enrollment hurdles",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/new-mexico-dea-walking-fentanyl-hearings/",
+        "title": "Lawmakers pursue DEA whistleblower's fentanyl claims",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/trump-kennedy-center-construction-renovation-renderings/",
+        "title": "Trump says Kennedy Center construction will start soon",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/trumps-triumphal-arch-d-c-makeover-tiktok-settlement/",
+        "title": "Trump's arch, D.C. makeover funded by TikTok settlement with DOJ",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/cleveland-guardians-pitcher-emmanuel-clase-bribes-luiz-ortiz/",
+        "title": "2 Guardians pitchers convicted in gambling conspiracy case",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.89,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/doj-stanley-woodward-antitrust-lawyers-immigration-detention-lawsuits/",
+        "title": "DOJ orders antitrust lawyers to help with ICE detention lawsuits",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/supreme-court-parents-washington-laws-runaway-youth/",
+        "title": "Supreme Court hears case on parental rights, transgender minors",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/parental-rights-dispute-supreme-court-washington-transgender-teenagers-runaway/",
+        "title": "Supreme Court weighs laws for runaway youth",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/u-s-military-strike-alleged-drug-boat-caribbean-killing-2-people/",
+        "title": "U.S. military kills 2 people in strike on alleged drug boat",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.89,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/new-york-governor-raise-taxes-big-businesses-wealthy-138733472",
+        "title": "New York governor wants to raise taxes on big businesses and the wealthy to pay for free child care",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/mason-rudolph-aaron-rodgers-necessarily-bad-thing-steelers-138731172",
+        "title": "Mason Rudolph isn't Aaron Rodgers. That's not necessarily a bad thing for the Steelers",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.8,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/democrats-divisions-emerging-ahead-2028-celebrate-2026-wins-138719273",
+        "title": "Democrats' divisions are already emerging ahead of 2028 even as they celebrate 2026 wins",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/supreme-court-deportations-people-countries-138745668",
+        "title": "Supreme Court will consider deportations of people to countries other than their own",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/mike-waltz-congress-situation-room-now-takes-trumps-138715180",
+        "title": "Mike Waltz went from Congress to the Situation Room to the UN. Now he takes on Trump’s briefing room",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/abdul-el-sayed-incoming-us-senator-michigan-agrees-138696439",
+        "title": "Abdul El-Sayed, incoming US senator from Michigan, agrees to book deal",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/jared-kushner-calls-princes-thieves-fiction-defamation-suit-138649531",
+        "title": "Jared Kushner calls 'Princes and Thieves' 'fiction' in a defamation suit against Simon & Schuster",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/house-republicans-extend-stock-trading-restrictions-president-supreme-138674905",
+        "title": "House Republicans look to extend stock trading restrictions to president, SCOTUS",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/college-football-picks-1-georgia-picked-beat-5-138613055",
+        "title": "College football picks: No. 1 Georgia picked to beat No. 5 Texas again in SEC championship game",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.85,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/schumer-van-hollen-facing-off-vote-become-senate-138554967",
+        "title": "Schumer and Van Hollen are facing off in a vote to become Senate Democratic leader",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/rep-ayanna-pressley-hospitalized-after-debilitating-head-pain-138590366",
+        "title": "Rep. Ayanna Pressley released from hospital after treatment for severe hypertension",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/analysis-indias-parliamentary-expansion-draws-scrutiny-gerrymandering-gains-138655549",
+        "title": "Analysis: India’s parliamentary expansion draws scrutiny over gerrymandering and gains for Modi",
+        "category": "politics",
+        "label": "foreign",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/mississippi-lawmakers-approve-new-state-supreme-court-voting-138649279",
+        "title": "Mississippi lawmakers approve new state Supreme Court voting districts",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/rainy-night-turnovers-rookie-breakthrough-raiders-qb-fernando-138551910",
+        "title": "A rainy night, no turnovers and a rookie breakthrough for Raiders QB Fernando Mendoza",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.33,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/election-democrats-made-big-gains-south-dakota-senate-138642490",
+        "title": "In an election where Democrats made big gains, the South Dakota Senate was the exception",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/chargers-face-buccaneers-matchup-struggling-teams-138646330",
+        "title": "Chargers face Buccaneers in matchup of struggling teams",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.79,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/recount-begins-ohio-county-results-2500-ballots-uncounted-138636950",
+        "title": "Recount begins in Ohio county where results from over 2,500 ballots went uncounted",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/trumps-east-potomac-park-golf-plan-approved-despite-138654919",
+        "title": "Trump's East Potomac Park golf course plan approved despite public opposition",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/chuba-hubbard-helped-carry-carolina-commanding-3-game-138577909",
+        "title": "Chuba Hubbard has helped to carry Carolina to commanding 3-game lead in NFC South",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.74,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/trump-adviser-john-bolton-sentenced-sending-classified-material-138656273",
+        "title": "John Bolton to be sentenced for sending classified material to relatives",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/national-redistricting-battle-resumes-mississippi-weighs-new-supreme-138608815",
+        "title": "What to know: National redistricting battle resumes as Mississippi weighs new Supreme Court borders",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/justice-department-withdraws-subpoenas-los-angeles-county-election-138646228",
+        "title": "Justice Department withdraws subpoenas for Los Angeles County election officials in criminal probe",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/recount-nearing-completion-ohio-county-results-2500-ballots-138670446",
+        "title": "Recount nearing completion in Ohio county where results from over 2,500 ballots went uncounted",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/110-house-members-19-senators-return-seats-congress-138675978",
+        "title": "110 House members and 19 senators will not return to their seats in Congress next term",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Politics/wireStory/chargers-facing-real-possibility-winless-home-entire-season-138551051",
+        "title": "Chargers are facing the real possibility of going winless at home for entire season",
+        "category": "politics",
+        "label": "domestic",
+        "confidence": 0.67,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/watch-live-fed-chair-warsh-holds-news-conference-after-latest-interest-rate-decision-2",
+        "title": "WATCH LIVE: Fed chair Warsh holds news conference after latest interest rate decision",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/tesla-and-spacex-call-off-merger-talks-after-failing-to-agree-to-terms",
+        "title": "Tesla and SpaceX call off merger talks after failing to agree to terms",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/wall-street-was-up-all-night-as-first-day-of-23-hour-trading-kicks-off",
+        "title": "Wall Street was up all night as first day of 23-hour trading kicks off",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/economy-closer-to-1920s-than-we-should-be-comfortable-with-economist-warns",
+        "title": "Economy 'closer to 1920s' than we should be comfortable with, economist warns",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.77,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/u-s-hiring-stalls-as-employers-cut-6000-jobs-in-november-and-wage-growth-was-weak",
+        "title": "U.S. hiring stalls as employers cut 6,000 jobs in November and wage growth was weak",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/there-are-now-more-than-3000-billionaires-around-the-world-as-their-combined-wealth-hits-nearly-20-trillion",
+        "title": "There are now more than 3,000 billionaires around the world, as their combined wealth hits nearly $20 trillion",
+        "category": "economy",
+        "label": "foreign",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/u-s-unemployment-claims-tumble-to-181000-lowest-since-1969-as-layoffs-remain-scarce",
+        "title": "U.S. unemployment claims tumble to 181,000, lowest since 1969 as layoffs remain scarce",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/cyber-monday-could-set-a-daily-online-spending-record-amid-high-inflation",
+        "title": "Cyber Monday could set a daily online spending record amid high inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/politics/what-to-know-about-a-new-law-that-aims-to-help-you-decide-when-to-claim-social-security-benefits",
+        "title": "What to know about a new law that aims to help you decide when to claim Social Security benefits",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/u-s-shoppers-spent-billions-on-black-friday-while-seeking-wide-ranging-deals",
+        "title": "U.S. shoppers spent billions on Black Friday while seeking wide-ranging deals",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/show/american-consumers-face-pitfalls-with-rise-of-buy-now-pay-later",
+        "title": "American consumers face pitfalls with rise of 'buy now, pay later'",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.pbs.org/newshour/economy/before-sunrise-at-macys-a-familiar-black-friday-ritual-returns-despite-weeks-of-online-deals",
+        "title": "Weeks of hot deals are encouraging record Black Friday spending despite inflation concerns",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/chevron-ceo-sees-decades-opportunity-ahead-us-shale",
+        "title": "Chevron CEO sees 'decades' of opportunity ahead for American shale",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/fed-poised-raise-rates-again-what-comes-next-could-key",
+        "title": "The Fed is poised to raise rates again. What comes next could be key.",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/post-recalls-cereals-sold-walmart-aldi-amazon-after-reports-choking-dental-injuries",
+        "title": "Post recalls cereals sold at Walmart, Aldi, Amazon after reports of choking, dental injuries",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/consumers-expect-inflation-ease-another-concern-growing",
+        "title": "Consumers expect inflation to ease, but another concern is growing",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.83,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/home-prices-expected-fall-11-major-markets-next-year",
+        "title": "Home prices are expected to fall in 11 major markets next year",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.68,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/us-jobs-report-november-2026",
+        "title": "US economy unexpectedly shed 6,000 jobs in November",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/bottled-sparkling-water-recalled-nationwide-over-laceration-hazard",
+        "title": "Bottled sparkling water recalled nationwide over laceration hazard",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.76,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/jobless-claims-plunge-lowest-level-since-1969",
+        "title": "Jobless claims plunge to lowest level since 1969",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/housing-market-may-shift-2027-heres-what-means-buyers",
+        "title": "The housing market may shift in 2027. Here’s what it means for buyers.",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.94,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/private-sector-added-76000-jobs-november-below-expectations-adp-says",
+        "title": "Private sector added 76,000 jobs in November, slightly below expectations, ADP says",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/warren-buffett-remembered-one-kind-weve-lost-legend",
+        "title": "Warren Buffett remembered as 'one of a kind': 'We've lost a legend'",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/chocolate-fudge-recalled-over-dozen-states-due-undeclared-walnut-allergen",
+        "title": "Chocolate fudge recalled in over a dozen states due to undeclared walnut allergen",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/trump-accounts-explained-how-government-billionaires-spacex-shaping-savings-program",
+        "title": "Trump Accounts explained: How government, billionaires and SpaceX are shaping the savings program",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/pre-workout-supplement-recalled-over-undeclared-dangerous-stimulant",
+        "title": "Pre-workout supplement recalled over undeclared dangerous stimulant",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.67,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/feds-shut-down-6b-bank-largest-financial-shuttering-3-years",
+        "title": "Feds shut down $6B bank in largest financial shuttering in 3 years",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/why-buying-home-harder-today-than-1980s",
+        "title": "Why buying a home is harder today than in the 1980s",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/youth-atvs-recalled-over-high-speed-crash-hazard-risk-death",
+        "title": "Youth ATVs recalled over high-speed crash hazard, risk of death",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.79,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/us-economy-q3-2026-second-estimate",
+        "title": "US economy grew at a solid pace in third quarter, revised data shows",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/october-2026-pce-inflation",
+        "title": "Fed's favored inflation gauge rose in October ahead of expected Fed rate hike next month",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.foxbusiness.com/economy/thanksgiving-dinner-prices-hit-all-time-high-one-staple-driving-surge",
+        "title": "Thanksgiving dinner prices hit an all-time high – and one staple is driving the surge",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
+        "title": "Economists say U.S. population loss threatens prosperity. Why is the White House celebrating?",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/12/04/nx-s1-6064911/u-s-job-growth-stalls-in-november-with-loss-of-6-000-jobs",
+        "title": "U.S. job growth stalls in November with loss of 6,000 jobs",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/sections/planet-money/2026/12/04/nx-s1-6064047/how-confidence-hurts-you-in-sports-betting",
+        "title": "How confidence hurts you (in sports betting)",
+        "category": "economy",
+        "label": "foreign",
+        "confidence": 0.67,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/12/01/nx-s1-6059522/why-scott-bessent-is-seen-as-a-transformational-treasury-secretary",
+        "title": "Why Scott Bessent is seen as a 'transformational' Treasury Secretary",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/30/nx-s1-6057153/holiday-season-spending-expected-to-break-records",
+        "title": "Holiday season spending expected to break records",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.97,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/30/nx-s1-6055662/what-black-friday-spending-surge-says-about-the-state-of-the-u-s-economy",
+        "title": "What Black Friday spending surge says about the state of the U.S. economy",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/29/nx-s1-6054115/whats-behind-the-recent-stock-market-swings-and-whats-coming-next",
+        "title": "What's behind the recent stock market swings, and what's coming next?",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 0.96,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.npr.org/2026/11/29/nx-s1-6054064/why-the-us-government-is-increasingly-acquiring-stakes-in-private-companies",
+        "title": "Why the US government is increasingly acquiring stakes in private companies",
+        "category": "economy",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://fortune.com/2026/12/08/kevin-warsh-raise-rates-fed-models-hikes-inflation/",
+        "title": "Kevin Warsh is about to raise rates, but the Fed’s own models can’t agree whether hikes will even fix inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/business/markets/trump-demands-giant-fed-interest-rate-cut-expected-hike-rcna613091",
+        "title": "Trump demands ‘giant’ Fed rate cut, days before an expected hike",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.nbcnews.com/business/economy/november-jobs-report-contraction-rcna612790",
+        "title": "Paychecks in America aren’t keeping up with inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/fed-rate-hike-december-2026-economists-2027/",
+        "title": "Is the Federal Reserve likely to raise interest rates on Wednesday?",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.cbsnews.com/news/november-jobs-report-us-hiring-unemployment-rate/",
+        "title": "U.S. labor market unexpectedly shed 6,000 jobs in November",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Business/wireStory/fact-focus-trump-claims-real-inflation-demands-fed-138714777",
+        "title": "FACT FOCUS: Trump claims there 'is no real inflation,' demands Fed cut rates",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://abcnews.com/Business/wireStory/fed-interest-rate-hike-anticipated-inflation-remaining-stubbornly-138745697",
+        "title": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/business/2026/dec/07/gen-z-dating-economy-inflation",
+        "title": "Going out? In this economy? Gen Z opt for cheaper dates in time of high inflation",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.91,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/business/2026/dec/04/us-jobs-unemployment-november",
+        "title": "US unexpectedly lost 6,000 jobs in November, a stark contrast to economists’ predictions",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.theguardian.com/us-news/2026/dec/05/us-small-retailers-tariffs",
+        "title": "‘It’s just an empty tax’: small retailers reel from Trump tariffs as holiday season heats up",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.axios.com/2026/12/08/fed-rate-hike-policy-preview",
+        "title": "What to expect from this week's Fed meeting",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 1.0,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.axios.com/2026/12/08/billionaires-moonshot-wealth-ubs",
+        "title": "Meet the \"moonshot billionaires\"",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.79,
+        "exempt": false,
+        "status": "judged"
+      },
+      {
+        "guid": "https://www.axios.com/2026/12/03/jobless-claims-unemployment-benefits-ism",
+        "title": "Jobless claims fall to multidecade low",
+        "category": "macro",
+        "label": "domestic",
+        "confidence": 0.98,
+        "exempt": false,
+        "status": "judged"
+      }
+    ],
+    "late": 0,
+    "seconds": 15.9,
+    "categories": [
+      "economy",
+      "macro",
+      "politics"
+    ]
+  },
+  "funnel": {
+    "categories": {
+      "ai": {
+        "CNBC": {
+          "candidates": 14,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "PBS NewsHour": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "CBS News": {
+          "candidates": 6,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "Fortune": {
+          "candidates": 5,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "NBC News": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "ABC News": {
+          "candidates": 2,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "The Guardian": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "TechCrunch": {
+          "candidates": 14,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "Ars Technica": {
+          "candidates": 4,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "The Verge": {
+          "candidates": 4,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "Axios": {
+          "candidates": 2,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "Fox Business": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        }
+      },
+      "macro": {
+        "CNBC": {
+          "candidates": 3,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "PBS NewsHour": {
+          "candidates": 2,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "CBS News": {
+          "candidates": 2,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {
+            "same_story": 1
+          }
+        },
+        "Fox Business": {
+          "candidates": 2,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "Fortune": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "ABC News": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "The Guardian": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "Axios": {
+          "candidates": 2,
+          "tried": 2,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {
+            "HTTP 403": 2
+          }
+        }
+      },
+      "politics": {
+        "CNBC": {
+          "candidates": 9,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "PBS NewsHour": {
+          "candidates": 10,
+          "tried": 2,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {
+            "추출 실패": 1
+          }
+        },
+        "The Guardian": {
+          "candidates": 7,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "NBC News": {
+          "candidates": 10,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "CBS News": {
+          "candidates": 17,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "ABC News": {
+          "candidates": 4,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        }
+      },
+      "industry": {
+        "CNBC": {
+          "candidates": 13,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "Fortune": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "NBC News": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "CBS News": {
+          "candidates": 2,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "ABC News": {
+          "candidates": 1,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        },
+        "The Guardian": {
+          "candidates": 2,
+          "tried": 0,
+          "with_body": 0,
+          "chosen": 0,
+          "fail": {}
+        }
+      },
+      "economy": {
+        "PBS NewsHour": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "Fox Business": {
+          "candidates": 2,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        },
+        "NPR": {
+          "candidates": 1,
+          "tried": 1,
+          "with_body": 1,
+          "chosen": 1,
+          "fail": {}
+        }
+      }
+    },
+    "legacy_filled": 0,
+    "stopped": [],
+    "blocked": [
+      "Axios"
+    ],
+    "seconds": {
+      "extra_feeds": 2.5,
+      "confirm": 4.0
+    },
+    "guid_collisions": []
+  },
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-09T06:58:53+09:00",
+    "source": "news feeds (fetch_news.py)",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "detail": "메모 2건"
+  }
+}

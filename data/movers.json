@@ -1,113 +1,106 @@
 {
-  "report_date": "2026-12-07",
+  "report_date": "2026-12-08",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
-      "industry": "Semiconductors",
-      "direction": "down",
+      "industry": "Systems Software",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위",
+        "지수 기여 상위",
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Nvidia (NVDA)",
-          "change_pct": -5.72,
-          "close": 130.87,
-          "value": 42634651250.87
+          "name": "Microsoft (MSFT)",
+          "change_pct": 3.99,
+          "close": 476.88,
+          "value": 12510074714.57
         },
         {
-          "name": "Micron Technology (MU)",
-          "change_pct": -6.73,
-          "close": 678.12,
-          "value": 20418622981.06
+          "name": "Fortinet (FTNT)",
+          "change_pct": 9.6,
+          "close": 184.55,
+          "value": 1802725048.04
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "Automobile Manufacturers",
-      "direction": "down",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위",
-        "이상 등락"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Tesla, Inc. (TSLA)",
-          "change_pct": -10.36,
-          "close": 368.12,
-          "value": 26714484242.93
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": 1.31,
+          "close": 354.05,
+          "value": 13039077930.09
         }
       ]
     },
     {
       "id": "g3",
       "industry": "Interactive Media & Services",
-      "direction": "up",
+      "direction": "down",
       "reasons": [
-        "지수 기여 상위"
+        "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Meta Platforms (META)",
-          "change_pct": 3.98,
-          "close": 650.6,
-          "value": 10071501018.86
+          "name": "Alphabet Inc. (Class C) (GOOG)",
+          "change_pct": -1.38,
+          "close": 280.06,
+          "value": 4863801417.48
+        },
+        {
+          "name": "Alphabet Inc. (Class A) (GOOGL)",
+          "change_pct": -1.11,
+          "close": 284.55,
+          "value": 8454869640.59
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "Systems Software",
+      "industry": "Advertising",
       "direction": "up",
-      "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "Microsoft (MSFT)",
-          "change_pct": 1.9,
-          "close": 458.57,
-          "value": 9847807415.81
-        }
-      ]
-    },
-    {
-      "id": "g5",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "down",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Sandisk (SNDK)",
-          "change_pct": -11.35,
-          "close": 90.83,
-          "value": 10546060877.83
-        },
+          "name": "AppLovin (APP)",
+          "change_pct": 11.4,
+          "close": 433.38,
+          "value": 4577000772.93
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "Communications Equipment",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
         {
-          "name": "Dell Technologies (DELL)",
-          "change_pct": -5.92,
-          "close": 334.14,
-          "value": 2716806919.26
-        },
-        {
-          "name": "Seagate Technology (STX)",
-          "change_pct": -6.17,
-          "close": 509.63,
-          "value": 1406844840.34
+          "name": "Cisco (CSCO)",
+          "change_pct": 5.76,
+          "close": 117.01,
+          "value": 3862379065.16
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-07",
-    "collected_at": "2026-12-08T06:54:06+09:00",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-09T06:54:09+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,

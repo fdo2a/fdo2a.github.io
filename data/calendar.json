@@ -1,51 +1,8 @@
 {
-  "report_date": "2026-12-07",
-  "generated": "2026-12-08 07:01 KST",
+  "report_date": "2026-12-08",
+  "generated": "2026-12-09 07:01 KST",
   "horizon_days": 10,
   "events": [
-    {
-      "key": "release-trade-balance-20261208",
-      "kind": "release",
-      "name_ko": "무역수지",
-      "date": "2026-12-08",
-      "time_et": "08:30",
-      "time_kst": "2026-12-08 22:30",
-      "status": "confirmed",
-      "source": "Census·BEA 공표 일정(Census·FRED 대조)",
-      "assets": [
-        "달러",
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "auction-20261208-6-Week",
-      "kind": "auction",
-      "name_ko": "6-Week 국채 입찰 900억 달러",
-      "date": "2026-12-08",
-      "time_et": "11:30",
-      "time_kst": "2026-12-09 01:30",
-      "status": "confirmed",
-      "source": "재무부 입찰 공고",
-      "assets": [
-        "금리"
-      ],
-      "watch": "응찰배율과 간접 낙찰 비중"
-    },
-    {
-      "key": "auction-20261208-10-Year",
-      "kind": "auction",
-      "name_ko": "10-Year 국채 입찰 390억 달러",
-      "date": "2026-12-08",
-      "time_et": "13:00",
-      "time_kst": "2026-12-09 03:00",
-      "status": "confirmed",
-      "source": "재무부 입찰 공고",
-      "assets": [
-        "금리"
-      ],
-      "watch": "응찰배율과 간접 낙찰 비중"
-    },
     {
       "key": "release-existing-home-sales-20261209",
       "kind": "release",
@@ -59,6 +16,20 @@
         "금리"
       ],
       "watch": "추세 확인"
+    },
+    {
+      "key": "auction-20261209-17-Week",
+      "kind": "auction",
+      "name_ko": "17-Week 국채 입찰 750억 달러",
+      "date": "2026-12-09",
+      "time_et": "11:30",
+      "time_kst": "2026-12-10 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
     },
     {
       "key": "fomc-20261209",
@@ -105,6 +76,34 @@
         "주식"
       ],
       "watch": "컨센서스 대비 서프라이즈"
+    },
+    {
+      "key": "auction-20261210-4-Week",
+      "kind": "auction",
+      "name_ko": "4-Week 국채 입찰 1,000억 달러",
+      "date": "2026-12-10",
+      "time_et": "11:30",
+      "time_kst": "2026-12-11 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
+    },
+    {
+      "key": "auction-20261210-8-Week",
+      "kind": "auction",
+      "name_ko": "8-Week 국채 입찰 950억 달러",
+      "date": "2026-12-10",
+      "time_et": "11:30",
+      "time_kst": "2026-12-11 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
     },
     {
       "key": "auction-20261210-30-Year",
@@ -163,6 +162,18 @@
       "watch": "추세 확인"
     },
     {
+      "key": "release-sp_flash-20261216",
+      "kind": "release",
+      "name_ko": "S&P Global 미국 PMI 속보치",
+      "date": "2026-12-16",
+      "time_et": "09:45",
+      "time_kst": "2026-12-16 23:45",
+      "status": "scheduled",
+      "source": "Alternative Markets.AI",
+      "assets": [],
+      "watch": ""
+    },
+    {
       "key": "release-claims-20261217",
       "kind": "release",
       "name_ko": "신규 실업수당 청구",
@@ -189,9 +200,69 @@
         "금리"
       ],
       "watch": "추세 확인"
+    },
+    {
+      "key": "release-philly-fed-20261217",
+      "kind": "release",
+      "name_ko": "필라델피아 연은 제조업 경기",
+      "date": "2026-12-17",
+      "time_et": "08:30",
+      "time_kst": "2026-12-17 22:30",
+      "status": "scheduled",
+      "source": "Alternative Markets.AI",
+      "assets": [],
+      "watch": ""
+    },
+    {
+      "key": "expiry-202612",
+      "kind": "expiry",
+      "name_ko": "쿼드러플 위칭(분기 만기)",
+      "date": "2026-12-18",
+      "time_et": null,
+      "time_kst": null,
+      "status": "confirmed",
+      "source": "셋째 금요일 규칙",
+      "assets": [
+        "주식"
+      ],
+      "watch": "만기 주간의 거래량과 되돌림"
+    },
+    {
+      "key": "release-michigan-20261218",
+      "kind": "release",
+      "name_ko": "미시간대 소비자심리",
+      "date": "2026-12-18",
+      "time_et": "10:00",
+      "time_kst": "2026-12-19 00:00",
+      "status": "confirmed",
+      "source": "U. Michigan 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
     }
   ],
   "recent_auctions": [
+    {
+      "date": "2026-12-08",
+      "term": "10-Year",
+      "type": "Note",
+      "offering_amt": 39000000000.0,
+      "high_yield": 4.977,
+      "bid_to_cover": 2.64,
+      "indirect_pct": 73.4,
+      "dealer_pct": 4.0
+    },
+    {
+      "date": "2026-12-08",
+      "term": "6-Week",
+      "type": "Bill",
+      "offering_amt": 90000000000.0,
+      "high_yield": 4.208,
+      "bid_to_cover": 2.78,
+      "indirect_pct": 62.4,
+      "dealer_pct": 33.8
+    },
     {
       "date": "2026-12-07",
       "term": "3-Year",
@@ -261,26 +332,6 @@
       "bid_to_cover": 2.79,
       "indirect_pct": 69.3,
       "dealer_pct": 25.3
-    },
-    {
-      "date": "2026-11-30",
-      "term": "13-Week",
-      "type": "Bill",
-      "offering_amt": 95000000000.0,
-      "high_yield": 4.325,
-      "bid_to_cover": 2.7,
-      "indirect_pct": 61.8,
-      "dealer_pct": 29.9
-    },
-    {
-      "date": "2026-11-30",
-      "term": "26-Week",
-      "type": "Bill",
-      "offering_amt": 82000000000.0,
-      "high_yield": 4.531,
-      "bid_to_cover": 2.97,
-      "indirect_pct": 58.1,
-      "dealer_pct": 30.3
     }
   ],
   "blackout": {
@@ -312,12 +363,181 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-07",
-    "collected_at": "2026-12-08T07:01:46+09:00",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-09T07:01:44+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
     "response": "ok",
     "required_ok": true,
     "missing": [],
     "empty": "has_data"
-  }
+  },
+  "collection_events": [
+    {
+      "key": "release-trade-balance-20261208",
+      "kind": "release",
+      "name_ko": "무역수지",
+      "date": "2026-12-08",
+      "time_et": "08:30",
+      "time_kst": "2026-12-08 22:30",
+      "status": "confirmed",
+      "source": "Census·BEA 공표 일정(Census·FRED 대조)",
+      "assets": [
+        "달러",
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
+      "key": "release-existing-home-sales-20261209",
+      "kind": "release",
+      "name_ko": "기존주택 판매",
+      "date": "2026-12-09",
+      "time_et": "10:00",
+      "time_kst": "2026-12-10 00:00",
+      "status": "confirmed",
+      "source": "NAR 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
+      "key": "release-claims-20261210",
+      "kind": "release",
+      "name_ko": "신규 실업수당 청구",
+      "date": "2026-12-10",
+      "time_et": "08:30",
+      "time_kst": "2026-12-10 22:30",
+      "status": "confirmed",
+      "source": "DOL 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
+      "key": "release-cpi-20261210",
+      "kind": "release",
+      "name_ko": "소비자물가(CPI)",
+      "date": "2026-12-10",
+      "time_et": "08:30",
+      "time_kst": "2026-12-10 22:30",
+      "status": "confirmed",
+      "source": "BLS 공표 일정(FRED)",
+      "assets": [
+        "금리",
+        "달러",
+        "주식"
+      ],
+      "watch": "컨센서스 대비 서프라이즈"
+    },
+    {
+      "key": "release-ppi-20261215",
+      "kind": "release",
+      "name_ko": "생산자물가(PPI)",
+      "date": "2026-12-15",
+      "time_et": "08:30",
+      "time_kst": "2026-12-15 22:30",
+      "status": "confirmed",
+      "source": "BLS 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
+      "key": "release-industrial-production-20261216",
+      "kind": "release",
+      "name_ko": "산업생산(G.17)",
+      "date": "2026-12-16",
+      "time_et": "09:15",
+      "time_kst": "2026-12-16 23:15",
+      "status": "confirmed",
+      "source": "Federal Reserve 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
+      "key": "release-retail-sales-20261216",
+      "kind": "release",
+      "name_ko": "소매판매",
+      "date": "2026-12-16",
+      "time_et": "08:30",
+      "time_kst": "2026-12-16 22:30",
+      "status": "confirmed",
+      "source": "Census 공표 일정(Census·FRED 대조)",
+      "assets": [
+        "주식"
+      ],
+      "watch": "컨센서스 대비 서프라이즈"
+    },
+    {
+      "key": "release-sp_flash-20261216",
+      "kind": "release",
+      "name_ko": "S&P Global 미국 PMI 속보치",
+      "date": "2026-12-16",
+      "time_et": "09:45",
+      "time_kst": "2026-12-16 23:45",
+      "status": "scheduled",
+      "source": "Alternative Markets.AI",
+      "assets": [],
+      "watch": ""
+    },
+    {
+      "key": "release-claims-20261217",
+      "kind": "release",
+      "name_ko": "신규 실업수당 청구",
+      "date": "2026-12-17",
+      "time_et": "08:30",
+      "time_kst": "2026-12-17 22:30",
+      "status": "confirmed",
+      "source": "DOL 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
+      "key": "release-housing-starts-20261217",
+      "kind": "release",
+      "name_ko": "주택착공",
+      "date": "2026-12-17",
+      "time_et": "08:30",
+      "time_kst": "2026-12-17 22:30",
+      "status": "confirmed",
+      "source": "Census 공표 일정(Census·FRED 대조)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
+      "key": "release-philly-fed-20261217",
+      "kind": "release",
+      "name_ko": "필라델피아 연은 제조업 경기",
+      "date": "2026-12-17",
+      "time_et": "08:30",
+      "time_kst": "2026-12-17 22:30",
+      "status": "scheduled",
+      "source": "Alternative Markets.AI",
+      "assets": [],
+      "watch": ""
+    },
+    {
+      "key": "release-michigan-20261218",
+      "kind": "release",
+      "name_ko": "미시간대 소비자심리",
+      "date": "2026-12-18",
+      "time_et": "10:00",
+      "time_kst": "2026-12-19 00:00",
+      "status": "confirmed",
+      "source": "U. Michigan 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    }
+  ]
 }
