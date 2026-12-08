@@ -29,6 +29,9 @@ source language and translation direction.
 Preserve facts, figures, attribution, and the strength of causal claims and judgments.
 Write the whole report for a reader who has read none of the earlier editions.
 Name the market, asset, evidence, and current judgment in the relevant section.
+Restate any judgment, evidence, or background a first-time reader needs, even
+when it is the same as in the prior edition. Keep the original date on earlier
+evidence when the date matters to the interpretation.
 When keeping or changing a prior view, state its substance and date where they
 matter, then explain what today's evidence does to it. Open the strategic
 implications with the current view and the main reason for it. Later sections can
