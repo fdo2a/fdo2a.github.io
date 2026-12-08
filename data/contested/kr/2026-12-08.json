@@ -3,106 +3,26 @@
  "market": "kr",
  "span": "daily",
  "report_date": "2026-12-08",
- "status": "none",
- "reason": "analysis_unverified",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-08T12:03:10+00:00",
- "cutoff_at": "2026-12-08T20:00:00+09:00",
+ "status": "error",
+ "reason": "attempts_exhausted",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-08T12:37:31+00:00",
+ "cutoff_at": "2026-12-08T12:37:31+00:00",
  "model": {
   "extract": "opus",
   "verify": "opus"
  },
  "prompt_version": "2026-11-04.1",
- "market_snapshot": {
-  "path": "kr/data/kr_market_data.json",
-  "commit": "d18a0189291a6c8ba0e29f113c97492eae668765",
-  "sha256": "286cd25ae685850aac50f30ed7df65e7304381b7d07dea182de7db1c319dc759",
-  "extra": {
-   "kr_econ.json": "b935340c9fc4e41d86405d4aa2861470217766f46e330cfefe3d4fddb7ec6c21",
-   "kr_flows.json": "835e26e91a159f92cc71909eb1387f795cd46c87b504e863d720d43c2d0d8ef4",
-   "kr_session.json": "9f01a4f17c61dcbfeb94fd033590ef112fad42e955a374f435496f57b24c742c"
-  }
- },
- "counts": {
-  "harvest": 496,
-  "candidates": 1,
-  "articles": [
-   6
-  ]
- },
+ "market_snapshot": null,
+ "counts": {},
  "diagnostics": {
-  "runner": "local",
-  "runs": 4,
-  "discovery": "truncated",
-  "hosts": {
-   "kmib": "ok",
-   "sedaily": "ok",
-   "newsis": "ok",
-   "mk": "ok",
-   "etoday": "ok"
-  },
-  "notes": [
-   "discover:496"
-  ],
-  "source": "naver",
-  "source_switch": "",
-  "tokens": {
-   "in": 43672,
-   "out": 11628
-  },
-  "grounded": {
-   "claims": "6/6",
-   "pairs": "3/3",
-   "obs": "5/5"
-  },
-  "verified": {
-   "pairs": 2,
-   "claims": 4,
-   "obs": 5,
-   "strict_pairs": 1,
-   "same_statistic_dropped": 0,
-   "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[0]",
-    "edges[2]",
-    "memo[0]",
-    "structure",
-    "worry.moderate[0]",
-    "worry.most[0]",
-    "worry.unlikely[0]"
-   ],
-   "outcome": "skipped_ratio",
-   "remaining": [
-    "structure:unverified",
-    "structure:dangling",
-    "edges[0]:dangling",
-    "edges[2]:unverified",
-    "edges[2]:dangling",
-    "memo[0]:dangling",
-    "worry.most[0]:dangling",
-    "worry.moderate[0]:unverified",
-    "worry.unlikely[0]:dangling"
-   ]
-  }
+  "runner": "local"
  },
  "event": {
-  "topic_ko": "중국의 세계 제조업 30% 점유와 대중 무역 갈등",
-  "query": "30 제조업 세계",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "structure:unverified",
-  "structure:dangling",
-  "edges[0]:dangling",
-  "edges[2]:unverified",
-  "edges[2]:dangling",
-  "memo[0]:dangling",
-  "worry.most[0]:dangling",
-  "worry.moderate[0]:unverified",
-  "worry.unlikely[0]:dangling"
- ],
- "content_hash": "28081c696621f7cc"
+ "content_hash": "6fa1336cb296b5ce"
 }
