@@ -1,0 +1,50 @@
+{
+ "report_date": "2026-12-09",
+ "market": "jp",
+ "collected_utc": "2026-12-09T09:46:26+00:00",
+ "window": {
+  "floor": "2026-12-08T16:30:00+09:00",
+  "ceiling": "2026-12-09T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27561",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-08T12:03:53+00:00",
+   "url": "https://t.me/aethersemiconductor/27561",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "웨드부시",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "키옥시아가 키타카미 부지 15.3헥타르를 추가 매입한다는 내용이 시 정부 제출 안건을 통해 전해졌고, 이를 근거로 추가 시설 확장이 가능해질 것이라는 시각이 제시됐다. 이 글쓴이는 메모리 생산능력 확대를 현재 강한 펀더멘털에 대한 가장 큰 단일 리스크로 보면서도, 3번째 시설(K3)이 2029년 개발 사안인 만큼 추가 확장은 다음 10년대에나 본격화될 가능성이 높다는 의견을 내놓았다. 엔비디아 관련해서는 황 CEO가 상원 증언에서 칩의 중국 유출을 인정했으나 제한 대상 우회 판매를 알고 한 적은 없다고 밝혔다는 점이 전해졌고, 이에 대해 행정부의 법적 조치 가능성과 엔비디아의 법 위반 가능성은 모두 낮다는 시각이 덧붙었다. 중국 장비업체들은 수주 가시성이 80주를 넘는 반면 질량유량제어기 등 부품 부족으로 납품이 지연되고 있으며, 이 때문에 단기적으로 서방 업체 출하에 더 큰 위험은 중국 자생 경쟁보다 미국 규제라는 견해가 제시됐다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 40,
+  "outside": 11,
+  "chatter": 5,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 23,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 1,
+  "summarized": 1,
+  "news_use": 1
+ },
+ "usable": true
+}
