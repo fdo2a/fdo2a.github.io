@@ -4,6 +4,7 @@
 부호(로그인 없음 등)는 하루 최대 8번 Opus 작성 + 제출을 태웠다. 이제 cmd_hold 가 origin/main 의 같은 날짜 기록을 읽어 센다.
 """
 import json
+from pathlib import Path
 
 import pytest
 
@@ -629,3 +630,34 @@ def test_when_only_the_previous_blob_cannot_be_read_counted_holds_and_limit_leav
     origin = json.loads(_origin_record(tmp_path))
     # 세는 실패는 「모름」을 올리고, 한도는 앞 기록을 그대로 둔다
     assert origin['attempt'] == (None if code == 'timeout' else 1)
+
+
+@pytest.mark.parametrize("upload_fails", [False, True])
+def test_a_released_dispatch_failure_privately_keeps_only_safe_diagnostics(tmp_path, monkeypatch, capsys, upload_fails):
+    private = {}
+    rid = 'us-2026-11-07-0123456789ab'
+    status = {'state': 'submit_failed', 'request_id': rid, 'draft_sha': 'a' * 40,
+              'submit_step': 'dispatch', 'reason': 'secret-like diagnostic',
+              'dispatch_error': {'kind': 'http', 'http_status': 503, 'attempts': 3}}
+    (tmp_path / 'status.json').write_text(json.dumps(status))
+    monkeypatch.setattr(cli, 'ROOT', str(tmp_path / 'repo'))
+    _fake_push(monkeypatch, None)
+
+    def upload(files, branch, msg, *, tries):
+        assert branch == 'holds' and tries == 1
+        for rel, path in files.items():
+            private[rel] = json.loads(Path(path).read_text())
+        if upload_fails:
+            raise submit.SubmitError("private repo unavailable")
+
+    monkeypatch.setattr(submit, 'upload', upload)
+    assert cli.main(['hold', '--dir', str(tmp_path), '--section', 'us', '--date', '2026-11-07', '--push']) == 0
+    saved = "failed" if upload_fails else "private"
+    assert capsys.readouterr().out.strip().endswith(
+        f'dispatch_diagnostic={saved} materials=none pushed=ok lock=release')
+    assert private == {f'holds/us/2026-11-07/{rid}/dispatch-diagnostic.json':
+                       {'request_id': rid, 'draft_sha': 'a' * 40, 'submit_step': 'dispatch',
+                        'kind': 'http', 'http_status': 503, 'attempts': 3}}
+    public = json.loads((tmp_path / 'repo/reviews/prepublish/us/2026-11-07.json').read_text())
+    assert public['attempt'] == 1 and public['state'] == 'submit_failed'
+    assert 'dispatch_error' not in public

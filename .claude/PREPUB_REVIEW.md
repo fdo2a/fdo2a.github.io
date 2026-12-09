@@ -24,6 +24,10 @@
 2. `python3 scripts/prepub_review.py submit --section us --date "$D" --html "$H" --notes research_notes.md --out "$PREPUB_DIR"`
    (`--notes` 는 작성자가 읽은 워크스페이스의 리서치 노트 — 검토자가 같은 근거를 본다) — exit 10 이면 → §5.
    초안은 비공개 `review-runner` 의 `drafts` 가지에 올라간다(공개 레포에는 아무것도 올리지 않는다).
+   초안 업로드 응답이 끊겼을 때는 비공개 가지에 그 커밋이 들어갔는지 확인한다.
+   일시적인 검토 실행 요청 실패는 이미 접수된 같은 요청이 있는지 확인하고, 같은 요청 ID와 초안 커밋으로 최대 3번 시도한다.
+   접수 여부를 조회할 수 없으면 재요청하지 않고 §5로 간다. 실행 요청 실패로 잠금을 풀더라도 단계·HTTP 상태·시도 횟수는
+   비공개 `holds` 가지의 `dispatch-diagnostic.json`에 남긴다.
 3. `python3 scripts/prepub_review.py wait --dir "$PREPUB_DIR" --minutes 9` 를 **exit 11 인 동안 되풀이**한다
    (마감은 submit 이 정한 25분 — 넘기면 스스로 exit 10). exit 0 = 검토 도착, exit 10 = → §5.
 4. 기록은 STEP 3-5 에서 **실제로 올릴 파일로** 한다: `python3 scripts/prepub_review.py record --dir "$PREPUB_DIR" --html posts/[DATE].html --section us --date "$D" [--style-applied N --style-rejected N]`
@@ -118,7 +122,8 @@ STYLE_CLOSE A 가 끝나 `$H` 가 정해지면(approved 든 Z 든) `python3 scri
 
 1. `python3 scripts/prepub_review.py hold --dir "$PREPUB_DIR" --section us --date "$D" [--state <위에서 정한 부호>] --html "$H" --push`
    — 마지막 줄의 `pushed=`·`lock=` 을 적어 둔다. `$H` 를 되돌리거나 고치지 않는다. 판정을 시작한 글이면 재료(제출 판·검토 답·
-   고치던 판)가 비공개 레포 `holds` 가지에 올라간다(`materials=`).
+   고치던 판)가 비공개 레포 `holds` 가지에 올라간다(`materials=`). 첫 실행 요청 실패에서 별도로 남긴 진단은
+   `dispatch_diagnostic=`에 표시된다.
 2. `--push` 는 보류 기록 **한 파일만** 바뀐 커밋을 origin/main 위에 따로 지어 민다 — 이 클론의 인덱스·로컬 커밋(이미 스테이징한
    글, 만들어 둔 발행 커밋)은 올라가지 않는다. **그 뒤 이 클론에서 `git commit`·`git push` 를 하지 않는다** — 다른 파일은 add 하지 않는다.
    `pushed=failed` 여도 아래로 간다(알림에 적는다).

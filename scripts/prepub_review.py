@@ -80,6 +80,7 @@ def cmd_submit(a):
     os.makedirs(a.out, exist_ok=True)
     status = {'section': a.section, 'date': a.date, 'state': 'fallback'}
     import shutil
+    step = 'bundle'
     try:
         # 무엇보다 먼저 — 제출한 판. 사람의 복구(세울 때 비공개 재료)가 이 판을 읽는다. 공개 기록의 인용은 올릴 판과 대조한다
         shutil.copyfile(a.html, os.path.join(a.out, 'original.html'))
@@ -94,10 +95,14 @@ def cmd_submit(a):
                                notes_path=notes, **kw)
         status['request_id'] = rid = man['request_id']
         status['source_html_sha256'] = man['source_html_sha256']
+        step = 'upload'
         status['draft_sha'] = sha = submit_mod.push_bundle(ROOT, os.path.join(a.out, 'bundle'), rid)
+        step = 'dispatch'
         submit_mod.dispatch(rid, sha)
     except (bundle_mod.BundleError, submit_mod.SubmitError, OSError) as exc:
-        status.update(state='submit_failed', reason=str(exc)[:300])
+        status.update(state='submit_failed', submit_step=step, reason=str(exc)[:300])
+        if isinstance(exc, submit_mod.DispatchError):
+            status['dispatch_error'] = exc.diagnostic
         _write(os.path.join(a.out, 'status.json'), status)
         print(f'prepub: fallback submit_failed {str(exc)[:160]}')
         return FALLBACK
@@ -505,7 +510,35 @@ def cmd_hold(a):
             return 'private'
         except Exception:                            # 응답 꼴 오류 등 무엇이든 — lock= 줄에 닿아야 세움이 선다
             return 'failed'
+    def keep_dispatch_diagnostic():
+        # This upload is for a released hold. Do not copy raw CLI errors, tokens, or draft text.
+        detail = status.get('dispatch_error')
+        rid = status.get('request_id')
+        draft_sha = status.get('draft_sha')
+        if (status.get('submit_step') != 'dispatch' or not isinstance(detail, dict)
+                or not isinstance(rid, str) or not RID_RE.fullmatch(rid)
+                or not isinstance(draft_sha, str) or not re.fullmatch(r'[0-9a-f]{40}', draft_sha)):
+            return 'none'
+        kind, http, attempts = detail.get('kind'), detail.get('http_status'), detail.get('attempts')
+        if (kind not in ('timeout', 'rate_limit', 'http', 'network', 'unknown',
+                         'run_lookup_unavailable', 'duplicate_runs')
+                or (http is not None and (type(http) is not int or not 100 <= http <= 599))
+                or type(attempts) is not int or not 1 <= attempts <= submit_mod.DISPATCH_ATTEMPTS):
+            return 'none'
+        record = {'request_id': rid, 'draft_sha': draft_sha, 'submit_step': 'dispatch',
+                  'kind': kind, 'http_status': http, 'attempts': attempts}
+        try:
+            diagnostic = os.path.join(a.dir, 'dispatch-diagnostic.json')
+            _write(diagnostic, record)
+            name = f'holds/{a.section}/{a.date}/{rid}/dispatch-diagnostic.json'
+            submit_mod.upload({name: diagnostic}, submit_mod.HOLDS_BRANCH,
+                              f'hold {a.section} {a.date} dispatch diagnostic', tries=1)
+            return 'private'
+        except Exception:
+            return 'failed'
+
     saved = 'none'
+    dispatch_diagnostic = 'none'
     if not a.push:
         build(None)
     elif state not in NOT_RUN:                       # 로컬 기록 → 재료 → 공개 기록(M 의 순서). 횟수는 받은 뒤 다시 쓴다
@@ -537,10 +570,13 @@ def cmd_hold(a):
         lock = 'hold:recovery_needed' if stop else 'release'
         if stop:
             saved = keep_materials()
+        elif a.push and state == 'submit_failed':
+            dispatch_diagnostic = keep_dispatch_diagnostic()
     else:
         lock = f'hold:{state}'
+    diagnostic_note = f"dispatch_diagnostic={dispatch_diagnostic} " if dispatch_diagnostic != 'none' else ""
     print(f"prepub: held {os.path.relpath(path, ROOT)} state={state} attempt={attempt} "
-          f"materials={saved} pushed={pushed} lock={lock}")
+          f"{diagnostic_note}materials={saved} pushed={pushed} lock={lock}")
     return 0
 
 

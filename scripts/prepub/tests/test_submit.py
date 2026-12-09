@@ -146,3 +146,123 @@ def test_dispatch_uses_rest_not_graphql():
     cmd = gh.calls[0]
     assert cmd[:4] == ['gh', 'api', '-X', 'POST'] and 'workflow' not in cmd[1]
     assert 'inputs[draft_sha]=' + 'a' * 40 in cmd
+
+
+RID = 'us-2026-12-08-f8fc673bed84'
+DRAFT_SHA = 'a' * 40
+
+
+def dispatch_response(status, body='', headers=''):
+    return (1, f'HTTP/2.0 {status}\n{headers}\n', body)
+
+
+def dispatch_calls(responses):
+    calls = []
+    sleeps = []
+    remaining = iter(responses)
+
+    def run(cmd, **kwargs):
+        calls.append(cmd)
+        code, out, err = next(remaining)
+        return subprocess.CompletedProcess(cmd, code, out, err)
+
+    def call():
+        return submit.dispatch(RID, DRAFT_SHA, run=run, sleep=sleeps.append)
+    return call, calls, sleeps
+
+
+def runs_response(*titles):
+    return 0, json.dumps({
+        'total_count': len(titles),
+        'workflow_runs': [{'display_title': t, 'id': i, 'event': 'workflow_dispatch', 'head_branch': 'main'}
+                          for i, t in enumerate(titles, 1)],
+    }), ''
+
+
+def test_dispatch_retries_transient_error_for_the_same_uploaded_draft():
+    call, calls, sleeps = dispatch_calls([dispatch_response(503), runs_response(), runs_response(), (0, '', '')])
+    call()
+    assert [cmd[3] for cmd in calls] == ['POST', 'GET', 'GET', 'POST']
+    assert calls[0] == calls[-1]
+    assert sleeps and all(0 < n <= 90 for n in sleeps)
+
+
+def test_lost_dispatch_response_uses_the_existing_exact_workflow_run():
+    call, calls, _ = dispatch_calls([
+        (124, '', 'timeout'),
+        runs_response('prepub-review unrelated', f'prepub-review {RID}'),
+    ])
+    call()
+    assert [cmd[3] for cmd in calls] == ['POST', 'GET']
+
+
+def test_dispatch_does_not_retry_if_run_lookup_cannot_confirm_absence():
+    call, calls, _ = dispatch_calls([dispatch_response(502), (1, '', 'gh: forbidden (HTTP 403)')])
+    with pytest.raises(submit.DispatchError) as raised:
+        call()
+    assert raised.value.diagnostic['kind'] == 'run_lookup_unavailable'
+    assert raised.value.diagnostic['http_status'] == 502
+    assert [cmd[3] for cmd in calls] == ['POST', 'GET']
+
+
+def test_dispatch_rejects_permission_error_without_retrying_or_revealing_stderr():
+    call, calls, sleeps = dispatch_calls([dispatch_response(403, 'secret-like diagnostic')])
+    with pytest.raises(submit.DispatchError) as raised:
+        call()
+    assert raised.value.diagnostic == {'kind': 'http', 'http_status': 403, 'attempts': 1}
+    assert 'secret-like' not in str(raised.value)
+    assert len(calls) == 1 and not sleeps
+
+
+def test_rate_limit_honors_retry_after_with_no_second_post_before_lookup():
+    call, calls, sleeps = dispatch_calls([
+        dispatch_response(429, headers='Retry-After: 31\n'),
+        runs_response(),
+        (0, '', ''),
+    ])
+    call()
+    assert sleeps == [31]
+    assert [cmd[3] for cmd in calls] == ['POST', 'GET', 'POST']
+
+
+def test_dispatch_adopts_a_run_that_appears_on_the_second_lookup():
+    call, calls, _ = dispatch_calls([
+        dispatch_response(504),
+        runs_response(),
+        runs_response(f'prepub-review {RID}'),
+    ])
+    call()
+    assert [cmd[3] for cmd in calls] == ['POST', 'GET', 'GET']
+
+
+def test_dispatch_stops_after_three_failed_attempts():
+    call, calls, _ = dispatch_calls([dispatch_response(503), runs_response(), runs_response()] * 3)
+    with pytest.raises(submit.DispatchError) as raised:
+        call()
+    assert raised.value.diagnostic == {'kind': 'http', 'http_status': 503, 'attempts': 3}
+    assert [cmd[3] for cmd in calls].count('POST') == 3
+
+
+def test_dispatch_does_not_retry_a_rate_limit_beyond_the_backoff_window():
+    call, calls, sleeps = dispatch_calls([dispatch_response(429, headers='Retry-After: 150\n')])
+    with pytest.raises(submit.DispatchError) as raised:
+        call()
+    assert raised.value.diagnostic['kind'] == 'rate_limit'
+    assert len(calls) == 1 and not sleeps
+
+
+def test_upload_recovers_a_confirmed_commit_when_push_response_is_lost(b, tmp_path, runner):
+    remote, _ = runner
+    pushes = []
+
+    def run(cmd, **kwargs):
+        result = subprocess.run(cmd, **kwargs)
+        if 'push' in cmd:
+            pushes.append(cmd)
+            assert result.returncode == 0
+            return subprocess.CompletedProcess(cmd, 1, '', 'fatal: the remote end hung up unexpectedly')
+        return result
+
+    sha = submit.push_bundle(str(tmp_path), str(b), RID, run=run)
+    assert git(remote, 'rev-parse', 'refs/heads/drafts') == sha
+    assert len(pushes) == 1
