@@ -1,0 +1,1254 @@
+{
+ "code": {
+  "dirty": false,
+  "dirty_sha256": null,
+  "head": "7e12fa0f66d2b59d400520cde5d2db9d1fa3380a",
+  "python": "3.13.18"
+ },
+ "created_at": {
+  "kst": "2026-12-09T21:26:43+09:00",
+  "utc": "2026-12-09T12:26:43+00:00"
+ },
+ "date": "2026-12-08",
+ "disabled": [],
+ "format": "prepub-record/1",
+ "gates": [
+  {
+   "argv": [],
+   "ended": "2026-12-09T21:26:42+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "structure",
+   "name": "unconfirmed",
+   "note": null,
+   "output_sha256": null,
+   "reason": "",
+   "required": true,
+   "script_sha256": null,
+   "seconds": 0.0,
+   "started": "2026-12-09T21:26:42+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_news.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-09T21:26:42+09:00",
+   "exit": 0,
+   "items": [
+    "뉴스 게이트 통과 — 수집 26건 대조 완료"
+   ],
+   "kind": "structure",
+   "name": "check_news",
+   "note": null,
+   "output_sha256": "6dbc9f954141c4a3e1573c680cb402b11f5be7b7ebeebba834cd99a5ccf62175",
+   "reason": "",
+   "required": true,
+   "script_sha256": "b13e22196a21cc4776c49771fcaa727a70ba065ef39f33ccd414ba99a54a4acd",
+   "seconds": 0.13,
+   "started": "2026-12-09T21:26:42+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_telegram.py",
+    "--html",
+    "{html}",
+    "--tg",
+    "{tg}",
+    "--news",
+    "{datadir}/news/{date}.json",
+    "--date",
+    "{date}",
+    "--layout",
+    "news"
+   ],
+   "ended": "2026-12-09T21:26:43+09:00",
+   "exit": 0,
+   "items": [
+    "텔레그램 인용 이상 없음 — <html>",
+    "다시 읽기 16건, 문단 8개 — 두 가지를 읽는다.",
+    "① 문단(글 순서 그대로, [id] 뒤가 그 항목의 문장, 나머지는 잇는 말): 문장마다 누구의 말로 읽히는지 — 이름·「같은 보도는」·「시장에서는」이 가리키는 범위, 앞 문장 안에 다른 화자가 있을 때 — 와 「반면」·「같은 흐름」 같은 관계어가 맞는지, 잇는 말이 요약에 없는 사실·평가·전망을 말하지 않는지.",
+    "문단 1: 사이버보안 업종에는 목표가 상향과 경계가 함께 나왔다. [aethersemiconductor/27569] 시장에서는 웨드부시가 12월 2일 NSA·CISA·ONCD의 양자내성 성명 이후 사이버보안 8개 종목의 목표주가를 올리고 PANW와 CRWD를 톱픽으로 유지했으며 TENB는 Underperform에서 Neutral로 높였다는 소식이 전해졌다.",
+    "문단 2: AI 수요를 두고는 오픈AI의 매출과 투자 계획에 견해가 모였다. [d_ticker/4361] WSJ 보도를 인용해 오픈AI의 11월 연환산매출(ARR)이 500억 달러로 2개월 전과 같고 내부 4분기 목표치보다 20% 낮았다는 소식이 나왔다. 오픈AI 대변인은 광고 사업 확장과 사이버 보안 등 신규 상업 기회를 강조하며 아직 극초기 단계라는 입",
+    "문단 3: 공급 쪽에서는 수출 규제와 전력이 제약으로 거론됐다. [FastStockNewsUSA/25200] CNBC 보도로는 엔비디아 반도체 공급업체들이 11월 19일 시행된 강화된 수출 규제를 피하려고 미국 내 데이터센터 주문을 우선 처리하는 방향을 검토하고 있다는 소식이다. 중국과 무관한 해외 구매업체는 엔비디아 GPU 확보에 더 큰 제약을 받고 대형",
+    "문단 4: 메모리 업황을 두고는 정점론과 업사이클 지속론이 맞섰다. [d_ticker/4358] 번스타인이 메모리 업종 목표주가를 대폭 낮췄다는 소식이 전해졌다. 삼성전자는 23만원으로 48% 내려갔고 키옥시아 8300엔도 40% 넘게 낮아졌으며, 중국 CXMT는 60위안으로 14% 하향됐다고 한다. 장부가에서 초과현금을 뺀 영업자산에 삼성전자 1.70배,",
+    "문단 5: FOMC를 앞두고는 인상 이후의 경로와 변동성에 눈이 갔다. [lim_econ/2158] 블룸버그발 소식으로는 모간스탠리 자산운용이 연준의 추가 인상이 두 차례에 그칠 것으로 보고 듀레이션을 중립으로 올렸으며, 물가 기대도 낮아졌다는 시각이 나왔다고 한다. [insidertracking/71245] 시장에서는 한국시간 12월 10일 새벽 4시 F",
+    "문단 6: 테슬라를 두고는 판매 지표와 투자의견 하향이 함께 전해졌다. [aethersemiconductor/27565] 테슬라의 11월 중국 내수 소매판매는 5만 4,591대로 전월보다 크게 반등했지만 전년 동월보다 25.37% 줄어 6개월 연속 감소했고, 상하이 공장 수출은 전년 대비 129.72% 늘었다는 소식이다. 수출 증가가 중국 내수 부진을 상쇄",
+    "문단 7: 장 마감 뒤 실적에는 반응이 엇갈렸다. [insidertracking/71243] 룰루레몬의 3분기 매출은 23.4억 달러로 전년보다 9% 줄었지만 시장 예상치는 웃돌았고, 관세 환급을 뺀 EPS도 예상을 넘었다는 소식이다. 다만 회사는 연간 매출과 4분기 가이던스를 시장 예상보다 낮게 제시했고 주가는 시간외 거래에서 7% 내렸으며, 관세 환급을",
+    "문단 8: 거래시간과 지수 편입처럼 시장 구조를 다룬 견해도 있었다. [kwusa/61894] 키움증권 안영준 연구원은 로빈후드의 10월 수탁자산이 전월 대비 3% 줄었지만 주식 거래대금은 1% 늘었다며, 2027년 1월 시작할 주말 주식 거래를 긍정적으로 평가했다. NYSE와 나스닥의 주 5일 23시간 거래 준비처럼 24시간 거래가 퍼지고 있어 주요국도 ",
+    "② 항목: 문장이 요약과 같은 뜻인지, 요약에 없는 평가·날짜·기간을 덧붙이지 않았는지.",
+    "[aethersemiconductor/27569]",
+    "문장: 시장에서는 웨드부시가 12월 2일 NSA·CISA·ONCD의 양자내성 성명 이후 사이버보안 8개 종목의 목표주가를 올리고 PANW와 CRWD를 톱픽으로 유지했으며 TENB는 Underperform에서 Neutral로 높였다는 소식이 전해졌다. 다만 RSA-2048 해독 루머는 확인되지 않은 만큼 전환 수요는 유지되되 그룹 멀티플 확장은 되돌려질 수 ",
+    "요약: Wedbush는 12월 2일 NSA·CISA·ONCD의 양자내성 성명 이후 사이버보안 8개 종목의 목표주가를 올렸는데, PANW와 CRWD를 톱픽으로 유지하고 TENB는 Underperform에서 Neutral로 상향했다. 양자내성 암호 전환이 성장을 지속시키고 사이버 수요가 AI 위협 대응 공급을 웃돈다는 시각이다. 다만 RSA-2048 해독 루머",
+    "[d_ticker/4361]",
+    "문장: WSJ 보도를 인용해 오픈AI의 11월 연환산매출(ARR)이 500억 달러로 2개월 전과 같고 내부 4분기 목표치보다 20% 낮았다는 소식이 나왔다. 오픈AI 대변인은 광고 사업 확장과 사이버 보안 등 신규 상업 기회를 강조하며 아직 극초기 단계라는 입장을 밝혔다고 한다.",
+    "요약: WSJ 보도에 따르면 오픈AI의 11월 연환산매출(ARR)은 500억 달러로 2개월 전과 같고, 내부 4분기 목표치보다 20% 낮았다. 이에 대해 오픈AI 대변인은 광고 사업 확장과 사이버 보안 등 신규 상업 기회를 강조하며 아직 극초기 단계라는 입장을 밝혔다. 한편 글쓴이는 사라 프라이어 CFO가 4분기 매출 성장률을 3분기와 비슷하게 보겠다고 한",
+    "[d_ticker/4360]",
+    "문장: 사라 프라이어 CFO가 웰스파고 TMT 콘퍼런스에서 자체 반도체 개발을 2027년 최우선 투자 과제로 삼고, 전력 1단위당 토큰 처리량을 크게 높인 칩을 외부 업계에도 팔겠다고 밝혔다는 소식도 전해졌다. 칩 설계와 외부 공급으로 영역을 넓히려는 방향으로 읽힌다는 시각이다.",
+    "요약: 오픈AI의 사라 프라이어 CFO가 웰스파고 TMT 콘퍼런스에서 자체 반도체 개발 프로그램을 2027년 최우선 투자 과제로 삼겠다고 밝혔다고 전해졌다. 목표는 전력 1단위당 토큰 처리량을 크게 높이는 것이며, 자체 개발한 반도체를 외부 업계에도 판매할 계획이라고 한다. 이는 AI 인프라에서 전력 효율을 핵심 경쟁력으로 보고 칩 자체 설계와 외부 공급으",
+    "[FastStockNewsUSA/25200]",
+    "문장: CNBC 보도로는 엔비디아 반도체 공급업체들이 11월 19일 시행된 강화된 수출 규제를 피하려고 미국 내 데이터센터 주문을 우선 처리하는 방향을 검토하고 있다는 소식이다. 중국과 무관한 해외 구매업체는 엔비디아 GPU 확보에 더 큰 제약을 받고 대형 미국 데이터센터 운영업체는 공급 물량이 늘어 수혜를 입을 것이라는 시각이 제시됐다.",
+    "요약: 엔비디아 반도체 공급업체들이 강화된 수출 규제를 피하려고 미국 내 데이터센터 주문을 우선 처리하는 방향을 검토하고 있다는 CNBC 보도가 전해졌다. 보도에 따르면 B300 서버 2건, 약 1억 5천만 달러 규모의 계약이 미국 내 공급 물량 확보에 초점을 맞추고 있으며, 추가로 5~10건의 계약도 미국 내 납품으로 제한될 것으로 알려졌다. 새 수출 규",
+    "[FastStockNewsUSA/25203]",
+    "문장: 일본 정부가 2035회계연도까지 AI 데이터센터 용량을 20GW 이상 추가 확보하는 성장 전략을 발표했다는 소식도 나왔다. 원자력 발전소 다수가 여전히 멈춰 있고 일부 지역은 전력망 연결에 수년이 걸려 전력 확보가 최대 병목이라는 의견이다.",
+    "요약: 일본 정부가 2035회계연도까지 AI 데이터센터 용량을 20GW 이상 추가 확보하는 성장 전략을 발표했으며, 이는 다카이치 사나에 총리가 추진하는 2040회계연도까지 370조 엔 규모의 민관 공동 투자 계획의 일부다. 최종 계획은 올해 말 확정될 예정이고 구체적인 투자 규모와 정부 지출은 내년도 예산 편성 과정에서 정해질 전망이라는 시각이 제시됐다.",
+    "[d_ticker/4358]",
+    "문장: 번스타인이 메모리 업종 목표주가를 대폭 낮췄다는 소식이 전해졌다. 삼성전자는 23만원으로 48% 내려갔고 키옥시아 8300엔도 40% 넘게 낮아졌으며, 중국 CXMT는 60위안으로 14% 하향됐다고 한다. 장부가에서 초과현금을 뺀 영업자산에 삼성전자 1.70배, 마이크론 3.00배 같은 PBR을 적용한 산정이라는 시각이다.",
+    "요약: 번스타인이 메모리 업종 목표주가를 대폭 낮췄다는 소식이 전해졌다. 삼성전자는 23만원으로 48% 내려갔고, SK하이닉스 125.3만원, 마이크론 727달러, 키옥시아 8300엔도 40% 넘게 낮아졌다. 중국 CXMT는 60위안으로 14% 하향됐다. 이번 산정은 장부가에서 초과현금을 뺀 영업자산을 기준으로 PBR을 적용한 것이며, 삼성전자 1.70배,",
+    "[aethersemiconductor/27556]",
+    "문장: 반면 JP모건은 10월 WSTS 기준 전체 반도체 매출이 전년 대비 144% 늘었고 메모리 매출 증가율이 로직보다 훨씬 높다고 짚었다는 소식이다. 구조적 공급 부족 속에 DRAM과 HBM 가격이 높은 수준을 유지하고 있으며, 업사이클이 50년 만에 가장 길고 정점 신호는 아직 보이지 않는다는 의견을 냈다고 한다.",
+    "요약: JP모건은 10월 WSTS 기준 전체 반도체 매출이 전년 대비 144% 늘었고 메모리 매출 증가율이 로직보다 훨씬 높다고 짚었다. 구조적 공급 부족 속에 DRAM과 HBM 가격이 높은 수준을 유지하고 있으며, 선단 공정 타이트와 AI 컴퓨팅 수요가 로직 성장을 이끈다는 시각이다. 또한 TSMC의 생산능력 확충과 상향된 설비투자 전망을 근거로 업사이클",
+    "[kwusa/61892]",
+    "문장: 키움증권 김진영 연구원은 테마형 ETF 유입이 상반기 월평균 87억 달러에서 7~11월 18억 달러로 79% 줄었고 반도체·메모리 ETF도 8~10월 순유출로 돌아섰다고 진단했다. 올해 미국 ETF 순유입은 1조9,000억 달러로 사상 최대였고 그중 액티브 ETF가 34%를 차지했다고 짚었다.",
+    "요약: 필자는 미국 ETF 시장이 올해 사상 최대 규모의 순유입을 기록했으며, 그 가운데 액티브 ETF의 비중이 크게 늘었다고 짚었다. JP모간자산운용 집계로 올해 순유입은 1조9,000억 달러이고 액티브 ETF가 그중 34%를 차지했는데, 순자산 비중은 약 14%에 그친다는 점을 근거로 들었다. 반면 테마형 ETF는 상반기 월평균 87억 달러 유입에서 7",
+    "[lim_econ/2158]",
+    "문장: 블룸버그발 소식으로는 모간스탠리 자산운용이 연준의 추가 인상이 두 차례에 그칠 것으로 보고 듀레이션을 중립으로 올렸으며, 물가 기대도 낮아졌다는 시각이 나왔다고 한다.",
+    "요약: 모간스탠리 자산운용은 연준의 추가 인상이 두 차례에 그칠 것으로 보고 듀레이션을 중립으로 올렸으며, 물가 기대도 낮아졌다는 시각이 나왔다. 테슬라와 스페이스X는 기업가치 이견으로 합병 협상을 접었고, 엔비디아는 보고서 제출 지연과 의회 조사가 겹쳐 주가가 급락했다. 코어위브는 대규모 자금조달에 성공했지만 자본지출 부담이 크다는 평가이며, 스트래티지는",
+    "[insidertracking/71245]"
+   ],
+   "kind": "structure",
+   "name": "check_telegram",
+   "note": null,
+   "output_sha256": "35b995fa97ce88bddfe56b19a430a60c567e2f41eedd9ad07c17d8a2420267b5",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d021abadb1a5efdd7133fad9a15568cee40be1d675d1336edbf304ca77ad5805",
+   "seconds": 0.48,
+   "started": "2026-12-09T21:26:42+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_contested.py",
+    "--html",
+    "{html}",
+    "--json",
+    "{contested}",
+    "--market",
+    "us",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-09T21:26:43+09:00",
+   "exit": 0,
+   "items": [
+    "OK 쟁점 분석 (none(insufficient_sources))"
+   ],
+   "kind": "structure",
+   "name": "check_contested",
+   "note": null,
+   "output_sha256": "667344f8785674991d05b8269e7847208a9dd50c2015c2fc17d70a6d8e6fd388",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2c0e86b4164a89f960889fe690f333371363e74dab519a1e3303d1f118ca2592",
+   "seconds": 0.16,
+   "started": "2026-12-09T21:26:43+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_readability.py",
+    "--strict",
+    "--no-inline-images",
+    "{html}"
+   ],
+   "ended": "2026-12-09T21:26:43+09:00",
+   "exit": 0,
+   "items": [
+    "== <html>",
+    "문장 239 · 중앙 59자 · P90 93자 · 120자 초과 3문장 · 수치 중앙 0개/P90 3개 · 문단 P90 545자",
+    "note 수치 8개 문장 (6개 넘음 — 읽기 어려우면 표로) · 회사는 연간 순매출 전망도 102억 6000만~103억 6000만 달러로 낮췄는데, 이는 전년 대비 7~8% 감소한 수준이며 종전 가이던스인 103억 5000만~…",
+    "info 124자 문장 · 이에 대해 브루킹스연구소는 이민자 단속과 출산율 하락으로 2029년까지 약 170만 명이 줄어들 수 있으며, 이민이 회복되지 않으면 경제성장률이 예상보다 낮아지고…",
+    "info 135자 문장 · 시장에서는 웨드부시가 12월 2일 NSA·CISA·ONCD의 양자내성 성명 이후 사이버보안 8개 종목의 목표주가를 올리고 PANW와 CRWD를 톱픽으로 유지했으며…",
+    "info 135자 문장 · 시장에서는 한국시간 12월 10일 새벽 4시 FOMC 금리결정과 경제전망(SEP)이 나오고 같은 날 저녁 미국 CPI가 발표되는 만큼, 통화정책과 물가 지표가 하…",
+    "기준 — 세는 대상: 본문 <p> 가운데 20자 넘는 문단의 문장. 표·차트, 그리고 caption·sub·muted·footer-note·source(s)·note·disclaimer·fed-trans·cb-trans 클래스 문단은 세지 않는다.",
+    "수치: 숫자 토큰(%·bp·원·억원·조원·달러·엔·건·배 단위 포함). 연도·날짜·시각, 「20일선·10년물·30분봉」 같은 기간 표기, 한 자리 수는 빼고 센다.",
+    "note(문체 참고): 문장당 수치 6개 초과, 산문의 과잉 정밀(원 단위 소수·백만 이상 값의 소수)·천 단위+소수, 헤드라인 80자 초과·수치 4개 초과.",
+    "note 는 발행을 막지 않는다(--strict 도 세지 않는다) — 다시 읽어 보고, 자연스러우면 그대로 둔다.",
+    "FAIL 은 조판이 깨지는 구조 문제뿐이다: 섹션 경계를 넘는 div, 인라인 이미지(--no-inline-images), 조판 미적용."
+   ],
+   "kind": "structure",
+   "name": "check_readability",
+   "note": null,
+   "output_sha256": "4b43348b535bbda0a291c3db1b38decc5cdc792e8a809d5d1aed23f955204529",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2a3dbeb2e5e018c7879a70567adc7ebbff4a71f0a078f2bb477df9a1fb07b007",
+   "seconds": 0.08,
+   "started": "2026-12-09T21:26:43+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_style.py",
+    "{html}"
+   ],
+   "ended": "2026-12-09T21:26:43+09:00",
+   "exit": 0,
+   "items": [
+    "말투 이상 없음 — <html>"
+   ],
+   "kind": "format",
+   "name": "check_style",
+   "note": null,
+   "output_sha256": "cd6ee19b83a40b7430fc8a6018df6b5cd75f4c48eb7d3e05454d751aa6b25443",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ffd7ef01b1b78a44d60afab21a10479758e3b54404214f30baf75077484a4a9",
+   "seconds": 0.04,
+   "started": "2026-12-09T21:26:43+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_number_sources.py",
+    "--market",
+    "us-news",
+    "--date",
+    "{date}",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-09T21:26:43+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_number_sources",
+   "note": null,
+   "output_sha256": "094ddbea7853cdec8b17e7ca2326e55f6c82570fb45de31576002a999f05f0f2",
+   "reason": "",
+   "required": false,
+   "script_sha256": "4ec15c9daea30cde8fc846ad56029dd615b2d3a8f78bc45cfb0f9effa44aaaea",
+   "seconds": 0.56,
+   "sources": {
+    "counts": {
+     "article": 112,
+     "data": 42,
+     "excluded": 145,
+     "level": 0,
+     "table": 0,
+     "telegram": 44,
+     "total": 393,
+     "unknown": 50,
+     "web": 0
+    },
+    "declared": [],
+    "detail": {
+     "abs_refs": 0,
+     "article_common": 6,
+     "dv": 0,
+     "excluded_code": 145,
+     "excluded_enum": 0,
+     "invalid_refs": 0,
+     "lvl": 0,
+     "marker_empty": 0,
+     "stale_refs": 0,
+     "zone_contested": 0,
+     "zone_note": 0
+    },
+    "dv_list": [],
+    "first_sha256": "cbe262155862c73783f89c5aa21f6049192bd85acf26f580227693f93bb246e0",
+    "history": {
+     "ambiguous": 6,
+     "first_unknown": 50,
+     "fixed": 0,
+     "gone": 0,
+     "gone_printed": [],
+     "still": 44
+    },
+    "history_why": "",
+    "runs": {
+     "article": 123,
+     "data": 42,
+     "excluded": 233,
+     "level": 0,
+     "table": 0,
+     "telegram": 46,
+     "total": 494,
+     "unknown": 50,
+     "web": 0
+    },
+    "unknown": [
+     {
+      "text": "12개월 — 번스타인이 12월 7일 마이크론 투자의견을 낮추고 DRAM 가격이 · 안에 정점을 찍는다고 본 다음 날, 마",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3 — 정점론이 이날 메모리 전체의 매도로 번지지는 않았고, ·~· 판단은 마이크론의 다음 실적이 내놓을 가격 가이",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개월 — 정점론이 이날 메모리 전체의 매도로 번지지는 않았고, ·~· 판단은 마이크론의 다음 실적이 내놓을 가격 가이",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2건 — 마이크 존슨 하원의장은 현행 예산 수준을 3월 19일까지 유지하는 임시예산안에 9월까지 적용되는 연간 지출법",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "100만 배럴 — 그는 셰브런이 텍사스 원유 생산을 하루 ·로 늘렸고, 멕시코만에서 역대 최대 규모로 생산 중이라고 밝혔다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "0.25%포인트 — 연방준비제도(Fed)가 이번 주 기준금리를 · 인상해 · 안팎으로 올릴 가능성이 매우 높다는 전망이 나온다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3개월 — 식품과 에너지를 뺀 근원 개인소비지출(PCE) 물가는 10월 전년 대비 ·로 9월의 ·보다 올랐고, 월간 기",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "0.25%포인트 — 연준의 연방공개시장위원회(FOMC)가 수요일 기준금리를 · 올릴 것으로 보인다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1년 — 체크포인트 리서치에 따르면 9월 기업당 주간 사이버 공격은 평균 ·으로 · 전보다 · 늘었다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3차례 — 뉴글렌은 2025년 이후 · 임무를 수행했으며, 5월 발사대 폭발을 일으킨 엔진 문제는 해결됐으나 발사대 수",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "2 — 재무부는 홍콩과 니카라과 국기를 단 유조선 ·척도 차단 대상 재산으로 지정했다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3313억 달러 — 미 경제분석국(BEA)의 2026년 10월 무역 통계에 따르면 수출은 ·, 수입은 ·로 무역적자는 ·였다.",
+      "why": "목록 없음"
+     },
+     {
+      "text": "4517억 달러 — 미 경제분석국(BEA)의 2026년 10월 무역 통계에 따르면 수출은 ·, 수입은 ·로 무역적자는 ·였다.",
+      "why": "목록 없음"
+     },
+     {
+      "text": "1203억 달러 — 미 경제분석국(BEA)의 2026년 10월 무역 통계에 따르면 수출은 ·, 수입은 ·로 무역적자는 ·였다.",
+      "why": "목록 없음"
+     },
+     {
+      "text": "27개 — 판단 기준으로는 시장 실패가 분명한지, 여러 경쟁 기업에 지원이 돌아가는지, ·국이 따로 가는 대신 EU 차",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "0.25%포인트 — ECB는 10월 회의에서 금리를 동결했고, 6월과 9월에 각각 ·씩 올린 뒤 데이터에 따라 회의별로 결정하겠",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1 — 사라 프라이어 CFO가 웰스파고 TMT 콘퍼런스에서 자체 반도체 개발을 2027년 최우선 투자 과제로 삼고,",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "6개월 — NAND 가격은 · 안에, DRAM 가격은 · 안에 정점을 찍은 뒤 2028년에 정상화된다는 전망이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "12개월 — NAND 가격은 · 안에, DRAM 가격은 · 안에 정점을 찍은 뒤 2028년에 정상화된다는 전망이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20거래일 — 정점론이 나온 뒤에도 이 묶음은 최근 · S&P 500보다 · 앞서 있다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "+6.50% — 정점론이 나온 뒤에도 이 묶음은 최근 · S&P 500보다 · 앞서 있다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "60거래일 — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·를 덜어냈고, 세 축으로 설명되지 않는 몫이 ·였다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "-5.25%p — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·를 덜어냈고, 세 축으로 설명되지 않는 몫이 ·였다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "-1.78%p — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·를 덜어냈고, 세 축으로 설명되지 않는 몫이 ·였다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "+13.83%p — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·를 덜어냈고, 세 축으로 설명되지 않는 몫이 ·였다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "20거래일 — · 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 · 계수로 나눴다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "60거래일 — · 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 · 계수로 나눴다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3.28배 — 이 묶음의 시장 민감도는 ·여서 남는 몫에는 그 차이도 섞여 있다.",
+      "why": "표식 오류"
+     },
+     {
+      "text": "1,150억 달러 — 약 · 규모로, 루멘텀 ·당 마벨 ·를 주는 주식 교환이며 2027년 완료가 목표다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1주 — 약 · 규모로, 루멘텀 ·당 마벨 ·를 주는 주식 교환이며 2027년 완료가 목표다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4.5주 — 약 · 규모로, 루멘텀 ·당 마벨 ·를 주는 주식 교환이며 2027년 완료가 목표다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "42% — 10월 28일 인수 보도 이후 마벨은 ·, 루멘텀은 · 내렸다는 보도가 나왔다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "39% — 10월 28일 인수 보도 이후 마벨은 ·, 루멘텀은 · 내렸다는 보도가 나왔다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2026 회 — 이 묶음의 다음 직접 자료는 브로드컴의 ·계연도 4분기 실적이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20거래일 — 최근 · AI 인프라 묶음은 시장보다 · 앞서는 데 그쳤다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "+1.37% — 최근 · AI 인프라 묶음은 시장보다 · 앞서는 데 그쳤다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "60거래일 — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·, 대형−소형 축이 ·를 덜어냈고, 세 축으로 설명되지",
+      "why": "표식 없음"
+     },
+     {
+      "text": "-5.24%p — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·, 대형−소형 축이 ·를 덜어냈고, 세 축으로 설명되지",
+      "why": "칸 없음"
+     },
+     {
+      "text": "-2.36%p — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·, 대형−소형 축이 ·를 덜어냈고, 세 축으로 설명되지",
+      "why": "칸 없음"
+     },
+     {
+      "text": "-0.28%p — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·, 대형−소형 축이 ·를 덜어냈고, 세 축으로 설명되지",
+      "why": "칸 없음"
+     },
+     {
+      "text": "+9.25%p — · 계수로 나누면 반도체 축이 ·, 성장−가치 축이 ·, 대형−소형 축이 ·를 덜어냈고, 세 축으로 설명되지",
+      "why": "칸 없음"
+     },
+     {
+      "text": "3 — ·~· 판단은 브로드컴 실적이 AI 반도체 수요를 확인하는지에 걸린다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개월 — ·~· 판단은 브로드컴 실적이 AI 반도체 수요를 확인하는지에 걸린다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20거래일 — · 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 · 계수로 나눴다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "60거래일 — · 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 · 계수로 나눴다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3.27배 — 이 묶음의 시장 민감도는 ·여서 남는 몫에는 그 차이도 섞여 있다.",
+      "why": "표식 오류"
+     },
+     {
+      "text": "3년 — 무라타, 액센추어와 · AI 공장 협력Yahoo Finance · 12월 3일",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3년 — 무라타 제작소는 액센추어와 ·간 협력하기로 했다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3 — MLCC의 ·~· 판단은 AI 서버용 수요가 무라타의 실적으로 확인되는지에 걸린다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개월 — MLCC의 ·~· 판단은 AI 서버용 수요가 무라타의 실적으로 확인되는지에 걸린다.",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_all": [
+     {
+      "n": "12개월",
+      "s": "번스타인이 12월 7일 마이크론 투자의견을 낮추고 DRAM 가격이 12개월 안에 정점을 찍는다고 본 다음 날, 마이크론은 내렸지만 같은 증권사가 목표가를 내린 SK하이닉스는 한국 장에서 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3",
+      "s": "정점론이 이날 메모리 전체의 매도로 번지지는 않았고, 3~6개월 판단은 마이크론의 다음 실적이 내놓을 가격 가이던스에 걸린다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개월",
+      "s": "정점론이 이날 메모리 전체의 매도로 번지지는 않았고, 3~6개월 판단은 마이크론의 다음 실적이 내놓을 가격 가이던스에 걸린다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2건",
+      "s": "마이크 존슨 하원의장은 현행 예산 수준을 3월 19일까지 유지하는 임시예산안에 9월까지 적용되는 연간 지출법안 2건을 붙여 처리하겠다고 밝혔다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "100만 배럴",
+      "s": "그는 셰브런이 텍사스 원유 생산을 하루 100만 배럴로 늘렸고, 멕시코만에서 역대 최대 규모로 생산 중이라고 밝혔다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "0.25%포인트",
+      "s": "연방준비제도(Fed)가 이번 주 기준금리를 0.25%포인트 인상해 4.1% 안팎으로 올릴 가능성이 매우 높다는 전망이 나온다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3개월",
+      "s": "식품과 에너지를 뺀 근원 개인소비지출(PCE) 물가는 10월 전년 대비 3.3%로 9월의 3.1%보다 올랐고, 월간 기준으로는 3개월 연속 0.3%씩 상승했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "0.25%포인트",
+      "s": "연준의 연방공개시장위원회(FOMC)가 수요일 기준금리를 0.25%포인트 올릴 것으로 보인다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1년",
+      "s": "체크포인트 리서치에 따르면 9월 기업당 주간 사이버 공격은 평균 2,803건으로 1년 전보다 48% 늘었다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3차례",
+      "s": "뉴글렌은 2025년 이후 3차례 임무를 수행했으며, 5월 발사대 폭발을 일으킨 엔진 문제는 해결됐으나 발사대 수리가 내년 1월 마무리될 예정이다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "2",
+      "s": "재무부는 홍콩과 니카라과 국기를 단 유조선 2척도 차단 대상 재산으로 지정했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3313억 달러",
+      "s": "미 경제분석국(BEA)의 2026년 10월 무역 통계에 따르면 수출은 3313억 달러, 수입은 4517억 달러로 무역적자는 1203억 달러였다.",
+      "t": 0,
+      "w": "body",
+      "why": "목록 없음"
+     },
+     {
+      "n": "4517억 달러",
+      "s": "미 경제분석국(BEA)의 2026년 10월 무역 통계에 따르면 수출은 3313억 달러, 수입은 4517억 달러로 무역적자는 1203억 달러였다.",
+      "t": 0,
+      "w": "body",
+      "why": "목록 없음"
+     },
+     {
+      "n": "1203억 달러",
+      "s": "미 경제분석국(BEA)의 2026년 10월 무역 통계에 따르면 수출은 3313억 달러, 수입은 4517억 달러로 무역적자는 1203억 달러였다.",
+      "t": 0,
+      "w": "body",
+      "why": "목록 없음"
+     },
+     {
+      "n": "27개",
+      "s": "판단 기준으로는 시장 실패가 분명한지, 여러 경쟁 기업에 지원이 돌아가는지, 27개국이 따로 가는 대신 EU 차원에서 추진되는지를 제시했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "0.25%포인트",
+      "s": "ECB는 10월 회의에서 금리를 동결했고, 6월과 9월에 각각 0.25%포인트씩 올린 뒤 데이터에 따라 회의별로 결정하겠다는 입장을 유지했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1",
+      "s": "사라 프라이어 CFO가 웰스파고 TMT 콘퍼런스에서 자체 반도체 개발을 2027년 최우선 투자 과제로 삼고, 전력 1단위당 토큰 처리량을 크게 높인 칩을 외부 업계에도 팔겠다고 밝혔다는 소식도 전해졌다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "6개월",
+      "s": "NAND 가격은 6개월 안에, DRAM 가격은 12개월 안에 정점을 찍은 뒤 2028년에 정상화된다는 전망이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "12개월",
+      "s": "NAND 가격은 6개월 안에, DRAM 가격은 12개월 안에 정점을 찍은 뒤 2028년에 정상화된다는 전망이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20거래일",
+      "s": "정점론이 나온 뒤에도 이 묶음은 최근 20거래일 S&P 500보다 +6.50% 앞서 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+6.50%",
+      "s": "정점론이 나온 뒤에도 이 묶음은 최근 20거래일 S&P 500보다 +6.50% 앞서 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "60거래일",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.25%p, 성장−가치 축이 -1.78%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +13.83%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "-5.25%p",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.25%p, 성장−가치 축이 -1.78%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +13.83%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "-1.78%p",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.25%p, 성장−가치 축이 -1.78%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +13.83%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "+13.83%p",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.25%p, 성장−가치 축이 -1.78%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +13.83%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "20거래일",
+      "s": "20거래일 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 60거래일 계수로 나눴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "60거래일",
+      "s": "20거래일 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 60거래일 계수로 나눴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3.28배",
+      "s": "이 묶음의 시장 민감도는 3.28배여서 남는 몫에는 그 차이도 섞여 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 오류"
+     },
+     {
+      "n": "1,150억 달러",
+      "s": "약 1,150억 달러 규모로, 루멘텀 1주당 마벨 4.5주를 주는 주식 교환이며 2027년 완료가 목표다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1주",
+      "s": "약 1,150억 달러 규모로, 루멘텀 1주당 마벨 4.5주를 주는 주식 교환이며 2027년 완료가 목표다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.5주",
+      "s": "약 1,150억 달러 규모로, 루멘텀 1주당 마벨 4.5주를 주는 주식 교환이며 2027년 완료가 목표다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "42%",
+      "s": "10월 28일 인수 보도 이후 마벨은 42%, 루멘텀은 39% 내렸다는 보도가 나왔다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "39%",
+      "s": "10월 28일 인수 보도 이후 마벨은 42%, 루멘텀은 39% 내렸다는 보도가 나왔다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026 회",
+      "s": "이 묶음의 다음 직접 자료는 브로드컴의 2026 회계연도 4분기 실적이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20거래일",
+      "s": "최근 20거래일 AI 인프라 묶음은 시장보다 +1.37% 앞서는 데 그쳤다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+1.37%",
+      "s": "최근 20거래일 AI 인프라 묶음은 시장보다 +1.37% 앞서는 데 그쳤다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "60거래일",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.24%p, 성장−가치 축이 -2.36%p, 대형−소형 축이 -0.28%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +9.25%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "-5.24%p",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.24%p, 성장−가치 축이 -2.36%p, 대형−소형 축이 -0.28%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +9.25%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "-2.36%p",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.24%p, 성장−가치 축이 -2.36%p, 대형−소형 축이 -0.28%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +9.25%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "-0.28%p",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.24%p, 성장−가치 축이 -2.36%p, 대형−소형 축이 -0.28%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +9.25%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "+9.25%p",
+      "s": "60거래일 계수로 나누면 반도체 축이 -5.24%p, 성장−가치 축이 -2.36%p, 대형−소형 축이 -0.28%p를 덜어냈고, 세 축으로 설명되지 않는 몫이 +9.25%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "3",
+      "s": "3~6개월 판단은 브로드컴 실적이 AI 반도체 수요를 확인하는지에 걸린다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개월",
+      "s": "3~6개월 판단은 브로드컴 실적이 AI 반도체 수요를 확인하는지에 걸린다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20거래일",
+      "s": "20거래일 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 60거래일 계수로 나눴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "60거래일",
+      "s": "20거래일 초과 성과는 하루치 S&P 500 대비 초과수익의 20일 합이고, 축별 몫은 최근 60거래일 계수로 나눴다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3.27배",
+      "s": "이 묶음의 시장 민감도는 3.27배여서 남는 몫에는 그 차이도 섞여 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 오류"
+     },
+     {
+      "n": "3년",
+      "s": "무라타, 액센추어와 3년 AI 공장 협력Yahoo Finance · 12월 3일",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3년",
+      "s": "무라타 제작소는 액센추어와 3년간 협력하기로 했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3",
+      "s": "MLCC의 3~6개월 판단은 AI 서버용 수요가 무라타의 실적으로 확인되는지에 걸린다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개월",
+      "s": "MLCC의 3~6개월 판단은 AI 서버용 수요가 무라타의 실적으로 확인되는지에 걸린다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_by": {
+     "기사 목록에 없음": 13,
+     "목록 없음": 3,
+     "칸 없음": 9,
+     "표식 없음": 23,
+     "표식 오류": 2
+    },
+    "unknown_total": 50,
+    "web_by": {}
+   },
+   "started": "2026-12-09T21:26:43+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  }
+ ],
+ "generator": {
+  "prepub_gates.json": "cd0d1e7b42ff0c56d6f73c592b9883e9761fd4484a785d142c9625c086ee5ffc",
+  "record.py": "b406297dcd9eeb2259f02322d6e91010ca98e1993ee0eaf66aa885c963f931bb",
+  "run_gates.py": "3aff0eecc639067791dbe96fcd8cc5270756718984addedb27ca6861d6b8873a"
+ },
+ "inputs": {
+  "capped": false,
+  "count": 65,
+  "files": [
+   {
+    "path": "<datadir>/_collect_status.json",
+    "ref": "repo:data/_collect_status.json",
+    "sha256": "41fd7a65f4ea1e5d6a5f87ac46525dafd008d733395bd67b9fe3ee8ebd05f445"
+   },
+   {
+    "path": "<datadir>/auction_table.html",
+    "ref": "repo:data/auction_table.html",
+    "sha256": "5d09782d65cac6b1c1abeccf0f050f5559cd3861c0a34934661aceaba9aabfe9"
+   },
+   {
+    "path": "<datadir>/auctions.json",
+    "ref": "repo:data/auctions.json",
+    "sha256": "af17d8e75fab80d4c344d4e1a2489d46e8cf2e01fe2c29d1d30f68d1a3aea355"
+   },
+   {
+    "path": "<datadir>/calendar.json",
+    "ref": "repo:data/calendar.json",
+    "sha256": "2a5ff6645ec6b5c426d4f0fc241e247dd3c7c66111a90057896e05b826139d9c"
+   },
+   {
+    "path": "<datadir>/contested.json",
+    "ref": "workspace-only",
+    "sha256": "57a21ee7ddd85b0684ded6e0b77f8406b42c3b90204debc62b346bf75efad154"
+   },
+   {
+    "path": "<datadir>/econ_indicators.json",
+    "ref": "repo:data/econ_indicators.json",
+    "sha256": "abd1b979bbbed9581c0d8f4fa4adc702f84bae3b8486fabf96ca8efe462a92a3"
+   },
+   {
+    "path": "<datadir>/fill_report.json",
+    "ref": "workspace-only",
+    "sha256": "cd6fcef1fb028f3c3adcef3e10e216485f0efb95992e5335b7bbaef3a40bb521"
+   },
+   {
+    "path": "<datadir>/fund_board.html",
+    "ref": "repo:data/fund_board.html",
+    "sha256": "808c25df78adf96640a3b7d37ef70d5858f7ddc20b36ccc41efebda5fbd71dc2"
+   },
+   {
+    "path": "<datadir>/fund_board.json",
+    "ref": "repo:data/fund_board.json",
+    "sha256": "467b07e0f38f25a734dd001c3f5a46edbd854d95cc9ed30337adeda3088b4a79"
+   },
+   {
+    "path": "<datadir>/intraday.json",
+    "ref": "repo:data/intraday.json",
+    "sha256": "7b9ee338c72cd0477457f22e70eef0e299da85d7da2007dfe4381c7269207946"
+   },
+   {
+    "path": "<datadir>/macro.json",
+    "ref": "git:549d27e9f3dbf3572a15e87489cd9fb00713be88:data/macro.json",
+    "sha256": "23e11a5f7dbcac868109d0bd8a5c4dea8832e6f9a28fb6936aceac1ca7b7a608"
+   },
+   {
+    "path": "<datadir>/macro_eval.json",
+    "ref": "repo:data/macro_eval.json",
+    "sha256": "2e129e794ec911db99dbe6610d6923f64010bb8360024126dbb11d894cc0e1ae"
+   },
+   {
+    "path": "<datadir>/macro_lens.json",
+    "ref": "repo:data/macro_lens.json",
+    "sha256": "9e4d8d3e8d6e871070450001722f12d4de618c3f14c489a27917d2e1ed66c58a"
+   },
+   {
+    "path": "<datadir>/macro_lens_tables.html",
+    "ref": "repo:data/macro_lens_tables.html",
+    "sha256": "2e5f6c6b87acd72cb0d247e9eddfbad02ef945a737663243818c74f3eac65c5f"
+   },
+   {
+    "path": "<datadir>/macro_metrics.json",
+    "ref": "repo:data/macro_metrics.json",
+    "sha256": "c67fd33108fa62deec2e328bb4b129cdaf0cc7dda0ead74028ae4cb513129409"
+   },
+   {
+    "path": "<datadir>/macro_next.json",
+    "ref": "repo:data/macro.json",
+    "sha256": "a928b92e7fe770e139bbf3c81a3c6bd60e4ab8f9daa3ad1477d4b753bacd895d"
+   },
+   {
+    "path": "<datadir>/market_data.json",
+    "ref": "repo:data/market_data.json",
+    "sha256": "6d108abe69524d391b090e7c3fc26c52d2fb13622c86470c400bcbe8446225fa"
+   },
+   {
+    "path": "<datadir>/morning_brief_2026-12-08.body.html",
+    "ref": "workspace-only",
+    "sha256": "21b7bce5fc04bac82db4d5beb9e72fdb3f9fa7788ad872b845eb37967cc2f1eb"
+   },
+   {
+    "path": "<datadir>/morning_brief_2026-12-08.html",
+    "ref": "workspace-only",
+    "sha256": "c76cda932aed097972f4f49ef3d649e016761d0f66e99f01df6a5ebf116cc20c"
+   },
+   {
+    "path": "<datadir>/morning_brief_2026-12-08.meta.json",
+    "ref": "workspace-only",
+    "sha256": "b5b5963df008a8dce86b967a0843c77b8905e99b61cb24f455082a6b9b2aa6f9"
+   },
+   {
+    "path": "<datadir>/movers.json",
+    "ref": "repo:data/movers.json",
+    "sha256": "bc46600c2521a0339ce950533523f31d251af4c8f2bc50e16c2256b0140ff5db"
+   },
+   {
+    "path": "<datadir>/news_fixes.json",
+    "ref": "workspace-only",
+    "sha256": "363428f7e2214b89fd7cea22f58a8c90bb490af099a7d635c2e4a559dc6ab7d1"
+   },
+   {
+    "path": "<datadir>/news_industry_2026-12-08.body.expanded.html",
+    "ref": "workspace-only",
+    "sha256": "3e99d1e76acbd1ac393321c9c1ba9d580ef3b7ec317525a3cd06de7030460d90"
+   },
+   {
+    "path": "<datadir>/news_industry_2026-12-08.body.html",
+    "ref": "workspace-only",
+    "sha256": "83cda66f1dad961658e6edfe41480b00468387caa903f8184b8f9ea68b5b3702"
+   },
+   {
+    "path": "<datadir>/news_industry_2026-12-08.html",
+    "ref": "workspace-only",
+    "sha256": "bce5ab9a62d703962a5e5c3e27ca1543e5a93e8c2a2646955ace5d6e15cdc90e"
+   },
+   {
+    "path": "<datadir>/news_industry_2026-12-08.meta.json",
+    "ref": "workspace-only",
+    "sha256": "277b3d7d6ee788f7da343fec217e698f7e63495edcdac1c641d81fea08e5dcb7"
+   },
+   {
+    "path": "<datadir>/numsrc_first.html",
+    "ref": "workspace-only",
+    "sha256": "13d625d126e2fb79ca4bea3333e8c67b6e8506910a5a2a746b0940137c29eb31"
+   },
+   {
+    "path": "<datadir>/numsrc_first_news.html",
+    "ref": "workspace-only",
+    "sha256": "cbe262155862c73783f89c5aa21f6049192bd85acf26f580227693f93bb246e0"
+   },
+   {
+    "path": "<datadir>/prev_post.html",
+    "ref": "workspace-only",
+    "sha256": "5af6fce664bf9a3923ef662e064a70f8e93ccd408799d7a14962a637214ff8b8"
+   },
+   {
+    "path": "<datadir>/removed.json",
+    "ref": "workspace-only",
+    "sha256": "332e551c02030e2c5c3a7c1d06bb7c89ceae95f7c514f526554d6677c7173c52"
+   },
+   {
+    "path": "<datadir>/research_notes.md",
+    "ref": "workspace-only",
+    "sha256": "c876c3152694edf8753928cf2501c04c9ecb4d179b9e7fae60dc59836b0fc03f"
+   },
+   {
+    "path": "<datadir>/sector_performance.html",
+    "ref": "repo:data/sector_performance.html",
+    "sha256": "0263994dcc26279b9642ce51bf243aa80769300644637a93585eb3fe538400e2"
+   },
+   {
+    "path": "<datadir>/telegram.json",
+    "ref": "repo:data/telegram/2026-12-08.json",
+    "sha256": "988da11bead301b4c40ca86ae1d4730b2f99b1ba06e4093d921f9bea656f05ae"
+   },
+   {
+    "path": "<datadir>/telegram_news.json",
+    "ref": "workspace-only",
+    "sha256": "ea3c1d437407853ee4d3a53a4d98025e0e06e8959e06883c153f186cf78cb865"
+   },
+   {
+    "path": "<datadir>/yield_curve.png",
+    "ref": "repo:data/yield_curve.png",
+    "sha256": "a2ed674b487daa74dceaade5b8e019619824008754319589581d2a45e300c814"
+   },
+   {
+    "path": "<datadir>/fed/chair-speech-20261116.txt",
+    "ref": "repo:data/fed/chair-speech-20261116.txt",
+    "sha256": "7aee9676b2a3404dc1ff44a075dfc7635ffb7a5cb025bc3135561f9233060300"
+   },
+   {
+    "path": "<datadir>/fed/events.json",
+    "ref": "repo:data/fed/events.json",
+    "sha256": "687f4cd7238167cbaea55ead38bdcca361011d431e1d965786154ee036beacaa"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261007.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261007.txt",
+    "sha256": "21b33f7348abbb4fd60d957210117d63e95d98e794661d499755d4d321811a01"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261118.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261118.txt",
+    "sha256": "1eaa28f4177e5971ff07fe49620ff47a32b0ac01c3d7446fe633aec0389fa374"
+   },
+   {
+    "path": "<datadir>/fed/fomc-projections-20260916.txt",
+    "ref": "repo:data/fed/fomc-projections-20260916.txt",
+    "sha256": "49ce913fe9d12178a38a93c724009e20d4e959320ffe6c0bd7c8d40f921cb02d"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20260916.txt",
+    "ref": "repo:data/fed/fomc-statement-20260916.txt",
+    "sha256": "407288109f9ca0f6358730a94e7f0258e16559d53fe6f28d7501c72c7c3b3be4"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20261028.txt",
+    "ref": "repo:data/fed/fomc-statement-20261028.txt",
+    "sha256": "6450a2171d74f47ac85da4f6825d8e8ad71468d109d817e1b425d405d180c72a"
+   },
+   {
+    "path": "<datadir>/fed/jackson-hole-20260828.txt",
+    "ref": "repo:data/fed/jackson-hole-20260828.txt",
+    "sha256": "a0ff7e424cd11b039af1c4304eb77b1c7ce7189147c3e9298af9af59f94a5b9f"
+   },
+   {
+    "path": "<datadir>/fed/seen.json",
+    "ref": "repo:data/fed/seen.json",
+    "sha256": "a5df8db18dfb04d80a8d125b41811b19ec7ee32732dc4fb0f1b00869e1b35405"
+   },
+   {
+    "path": "<datadir>/fed/statements.json",
+    "ref": "repo:data/fed/statements.json",
+    "sha256": "5f197370a4076584818157a68e17a0991a4dd8924c1bd06ccfbeed4aaa33f502"
+   },
+   {
+    "path": "<datadir>/liquidity/liquidity.json",
+    "ref": "repo:data/liquidity/liquidity.json",
+    "sha256": "2a87f4e3349f7bc0c755b9017bfcaebbeb7196bbb65d03e82647a13d4c345d81"
+   },
+   {
+    "path": "<datadir>/liquidity/state.json",
+    "ref": "repo:data/liquidity/state.json",
+    "sha256": "0ed171c891a1ae9401923992541727f2fd105cf2f1675a608aef42f97ee7cf7c"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_borrowing.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_borrowing.txt",
+    "sha256": "6e68303d9a23af00f69514852a38445d9bb3493e17a28347fbd4c7e00d46cc80"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_refunding.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_refunding.txt",
+    "sha256": "f553e5b9c3875ed9ba1f8030745c20cb1ea7738048093cc47d0cd7f7d38895a8"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_tbac.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_tbac.txt",
+    "sha256": "81b285c9d68d029aaaf8bd2dc5d6ce8f663f0d47e1cf533707cc1648302b3b2f"
+   },
+   {
+    "path": "<datadir>/news/2026-12-08.json",
+    "ref": "repo:data/news/2026-12-08.json",
+    "sha256": "164137affee50f14e623c8f1ad4aa180f561071b8524db2c2b7b0b7c0340e36a"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-08.json",
+    "ref": "repo:data/news/numbers/2026-12-08.json",
+    "sha256": "68c97fcf0e906357f65c435a60acdb250affaabef43a33cc967655f50ed83f7e"
+   },
+   {
+    "path": "<datadir>/releases/index.json",
+    "ref": "repo:data/releases/index.json",
+    "sha256": "ed402b6faec5513cf0d6d4452ddb4632087c7425e4c8091feeb9ebeb09b5f268"
+   },
+   {
+    "path": "<datadir>/releases/trade-balance.txt",
+    "ref": "repo:data/releases/trade-balance.txt",
+    "sha256": "ff315b6ee44bbac05f15f3a6ec7dca1e522e54e1fbfe82f5e2637f88ce26ee20"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "sha256": "70ca1b132920c02ea24c192d413620e2c82c5ce8b5baada6935b58cb4cfd04e3"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "sha256": "21219bc54ed9e8bcbd1673a0088f9e294c65684e2efa055416b019d9447a8085"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "ref": "repo:data/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "sha256": "0fab58d68135e0b4d67bf47a5d7991172f1c09e3f50cca483db5cf45dc2356c7"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "ref": "repo:data/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "sha256": "903a8b3e32858748c7a690e1767ea25f87010b1ad543c9df16dea8317aa68d88"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "ref": "repo:data/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "sha256": "44042b6f2651c764ccb992568403c3b4c2c0636198b7501b0d2755bda83039fd"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "sha256": "064d161f42964885c202ac5f416926fb5fcbfb714b599532eb4a0e3f4f81d4d0"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "sha256": "1e45fbc308799f787347661b29291253daa069a60bcd6b96b2a5bc636694fc21"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "ref": "repo:data/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "sha256": "12889131aa96f3927f8d9ca8a6e88941674bf4740ad704bcb95514c00eb7aff9"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-08.json",
+    "ref": "repo:data/telegram/numbers/2026-12-08.json",
+    "sha256": "acff99912ec74399dfdc5f73b2e8daf0c171b1d8c37c30739638a3a55d075f59"
+   },
+   {
+    "path": "<tg>/telegram_news.json",
+    "ref": "workspace-only",
+    "sha256": "ea3c1d437407853ee4d3a53a4d98025e0e06e8959e06883c153f186cf78cb865"
+   },
+   {
+    "path": "<contested>/contested.json",
+    "ref": "workspace-only",
+    "sha256": "57a21ee7ddd85b0684ded6e0b77f8406b42c3b90204debc62b346bf75efad154"
+   }
+  ],
+  "incomplete": false,
+  "unreadable": 0
+ },
+ "manual": "수기 대조(문장 수치 표본 등)는 자동 기록 대상이 아니다 — 이 기록에 들어 있지 않다",
+ "market": "us-news",
+ "post": {
+  "blob": "9337312f7ded253c7214a1eb28a1e1ad0ea772be",
+  "path": "news/2026-12-08.html",
+  "sha256": "bce5ab9a62d703962a5e5c3e27ca1543e5a93e8c2a2646955ace5d6e15cdc90e"
+ },
+ "preservation": {
+  "note": "같은 바이트가 이 커밋의 레포 경로에 있으면 repo:<경로>, 로컬 origin/main 추적 이력의 앞 커밋에 있으면 git:<커밋>:<경로> 로 참조한다(복원 가능성 — 그 파일을 원본으로 썼다는 증거는 아니다). workspace-only 는 해시만 남는다 — 원본은 보관하지 않았다",
+  "workspace_only": 18,
+  "workspace_only_files": [
+   "<datadir>/contested.json",
+   "<datadir>/fill_report.json",
+   "<datadir>/morning_brief_2026-12-08.body.html",
+   "<datadir>/morning_brief_2026-12-08.html",
+   "<datadir>/morning_brief_2026-12-08.meta.json",
+   "<datadir>/news_fixes.json",
+   "<datadir>/news_industry_2026-12-08.body.expanded.html",
+   "<datadir>/news_industry_2026-12-08.body.html",
+   "<datadir>/news_industry_2026-12-08.html",
+   "<datadir>/news_industry_2026-12-08.meta.json",
+   "<datadir>/numsrc_first.html",
+   "<datadir>/numsrc_first_news.html",
+   "<datadir>/prev_post.html",
+   "<datadir>/removed.json",
+   "<datadir>/research_notes.md",
+   "<datadir>/telegram_news.json",
+   "<tg>/telegram_news.json",
+   "<contested>/contested.json"
+  ]
+ },
+ "repo_inputs": {
+  "digest": "6c9e10ed134c85ebd1c98662ab14dd22659f18b972d4e09587b98484663eddfd",
+  "files": 1311,
+  "paths": [
+   "scripts",
+   "config",
+   "research/us",
+   "posts"
+  ]
+ },
+ "summary": {
+  "blocking": [],
+  "integrity": [],
+  "not_run": [],
+  "note_format": [],
+  "note_numbers": [],
+  "publish_ok": true,
+  "status": "pass",
+  "verified": true,
+  "warned": []
+ }
+}
