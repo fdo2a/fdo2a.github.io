@@ -1,0 +1,45 @@
+{
+ "section": "kr",
+ "date": "2026-12-09",
+ "request_id": "kr-2026-12-09-de10afe0612e",
+ "draft_sha": "a62c7b2e2b200fe94608d2d65b594de98c4f5531",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 1,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 11,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-09T09:33:16Z",
+ "facts_done": true,
+ "final_sha256": "de6f40415b40354a4f8067aee35599866e5ffd32332370f081477d9ff68687a5",
+ "clarity": [
+  {
+   "kind": "용어",
+   "quote": "미국 반도체·AI 하드웨어 테마에는 이날 아시아 장이",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "시장 일각에서는 JP모건이 재고 수준과 수급 격차,",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
