@@ -8,9 +8,48 @@
   "tickers": {
     "005930.KS": {
       "corp_code": "00126380",
-      "events": [],
-      "axes": [],
-      "confirmed_count": 0
+      "events": [
+        {
+          "rcept_no": "20261209800011",
+          "date": "2026-12-09",
+          "title": "유상증자결정(종속회사의주요경영사항)",
+          "corp": "삼성전자",
+          "filer": "삼성전자",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800011",
+          "axis": "capital",
+          "kind": "유상증자결정",
+          "correction": false,
+          "confirmed": true
+        },
+        {
+          "rcept_no": "20261209800009",
+          "date": "2026-12-09",
+          "title": "타법인주식및출자증권취득결정(종속회사의주요경영사항)",
+          "corp": "삼성전자",
+          "filer": "삼성전자",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800009",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261209800008",
+          "date": "2026-12-09",
+          "title": "타법인주식및출자증권취득결정",
+          "corp": "삼성전자",
+          "filer": "삼성전자",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800008",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        }
+      ],
+      "axes": [
+        "capital"
+      ],
+      "confirmed_count": 1
     },
     "000660.KS": {
       "corp_code": "00164779",
