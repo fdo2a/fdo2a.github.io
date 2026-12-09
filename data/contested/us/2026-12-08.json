@@ -7,8 +7,8 @@
  "reason": "gdelt_throttled",
  "retryable": true,
  "attempts": 0,
- "collected_at": "2026-12-09T06:42:53+00:00",
- "cutoff_at": "2026-12-09T06:42:53+00:00",
+ "collected_at": "2026-12-09T07:46:12+00:00",
+ "cutoff_at": "2026-12-09T07:46:12+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -17,7 +17,7 @@
  "prompt_version": "2026-11-04.1",
  "market_snapshot": null,
  "counts": {
-  "harvest": 207,
+  "harvest": 204,
   "candidates": 3,
   "articles": [
    2,
@@ -27,9 +27,9 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 5084,
+   "in": 5086,
    "out": 76
   },
   "discovery": "throttled",
@@ -47,5 +47,5 @@
   "query": "",
   "trigger": []
  },
- "content_hash": "a5bae3b257551156"
+ "content_hash": "d726e72db0523028"
 }
