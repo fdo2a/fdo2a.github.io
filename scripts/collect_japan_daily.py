@@ -43,7 +43,6 @@ from japan import daily_rates as RT  # noqa: E402
 
 DAILY_DIR = os.path.join('japan', 'data', 'daily')
 HISTORY = os.path.join('japan', 'data', 'history', 'jp_daily.jsonl')
-NIKKEI_CSV = 'https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv'
 NIKKEI_WEIGHTS = 'https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_stock_average_weight_jp.csv'
 SPARK = 'https://query1.finance.yahoo.com/v7/finance/spark'
 SPARK_BATCH = 20
@@ -559,7 +558,7 @@ class Live:
         self.calls = 0
 
     def nikkei_csv(self):
-        return WS.http_get(NIKKEI_CSV, self.ctx)
+        return WS.http_get(PR.NIKKEI_CSV, self.ctx)
 
     def nikkei_weights(self):
         return WS.http_get(NIKKEI_WEIGHTS, self.ctx)

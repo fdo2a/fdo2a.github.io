@@ -70,11 +70,11 @@ def test_unverified_gdp_document_keeps_existing_market_source(monkeypatch):
         {"title": "ＧＤＰ2次速報、7─9月期", "url": "https://finance.yahoo.co.jp/news/detail/gdp"},
         {"category": "market", "title": "日経平均は反発", "url": "https://finance.yahoo.co.jp/news/detail/close"},
     ]}
-    snapshot = {"prev_session": "2026-12-07", "indices": {"nikkei": {"value": 60012.33}},
-                "calendar": {"today": [{"date": day, "kind": "release", "cov": "gdp", "time_jst": "08:50",
-                                        "name_ko": "GDP 2차 속보(7-9월기)"}]}}
+    snapshot = verified_snapshot(day)
+    snapshot["calendar"]["today"] = [{"date": day, "kind": "release", "cov": "gdp", "time_jst": "08:50",
+                                       "name_ko": "GDP 2차 속보(7-9월기)"}]
 
-    def fetch_candidate(spec, session):
+    def fetch_candidate(spec, session, fetch):
         if spec["official_url"] == S.GDP_MENU:
             raise S.Invalid("stale GDP page")
         return spec
@@ -102,11 +102,61 @@ def test_company_candidate_matches_issuer_subject_and_cutoff():
     assert selected["official_published"] == "2026-12-04T15:30:00+09:00"
 
 
-def test_nikkei_summary_verifies_the_same_close_as_the_snapshot():
-    news = {"report_date": "2026-12-02", "items": [
-        {"category": "market", "title": "日経平均は5日続伸", "url": "https://finance.yahoo.co.jp/news/detail/y"},
+def verified_snapshot(day):
+    return {"session": day, "complete": True, "prev_session": "2026-12-07", "calendar": {},
+            "fetch_status": {"nikkei_csv": "ok", "nikkei": "ok"},
+            "indices": {"nikkei": {"value": 59354.99, "ok": True, "source": "Nikkei Inc. official close"}}}
+
+
+def test_market_close_uses_verified_csv_row_and_collects_original_news():
+    day = "2026-12-09"
+    url = "https://s.kabutan.jp/news/n202612090001/"
+    title = "日経平均は反落"
+    published = f"{day}T15:45:00+09:00"
+    body = "日経平均は前日の終値を下回って取引を終えた。" * 8
+    news = {"report_date": day, "items": [{"category": "market", "title": title, "url": url}]}
+
+    def fetch(download_url, hosts):
+        if download_url != url:
+            raise S.Invalid(f"資料取得 HTTP 403: {download_url}")
+        assert hosts == S.NEWS_HOSTS
+        return f"""
+        <script type="application/ld+json">{{"@type":"NewsArticle",
+          "mainEntityOfPage":"{url}","headline":"{title}","datePublished":"{published}"}}</script>
+        <article><div class="news-body">{body}</div></article>
+        """.encode()
+
+    packet = S.collect_daily(news, verified_snapshot(day), day, fetch=fetch)
+    assert packet["news_text"] == body and packet["news_published"] == published
+    assert packet["official_url"].endswith("/nikkei_stock_average_daily_en.csv")
+    assert packet["official_published"] == day
+    assert "照合した公式CSVの当日行" in packet["official_text"]
+    assert "2026年12月9日" in packet["official_text"]
+    assert "59,354.99円" in packet["official_text"]
+
+
+@pytest.mark.parametrize("overrides", [
+    {"session": "2026-12-08"},
+    {"complete": False},
+    {"indices": {}},
+    {"fetch_status": {"nikkei_csv": "missing", "nikkei": "ok"}},
+    {"fetch_status": {"nikkei_csv": "ok", "nikkei": "mismatch"}},
+    {"indices": {"nikkei": {"value": 59354.99, "ok": False, "source": "Nikkei Inc. official close"}}},
+    {"indices": {"nikkei": {"value": 59354.99, "ok": True, "source": "Yahoo"}}},
+    {"indices": {"nikkei": {"value": True, "ok": True, "source": "Nikkei Inc. official close"}}},
+])
+def test_close_rejects_stale_or_unverified_market_snapshot(overrides):
+    day = "2026-12-09"
+    news = {"report_date": day, "items": [
+        {"category": "market", "title": "日経平均は反落", "url": "https://s.kabutan.jp/news/n202612090001/"},
     ]}
-    found = S.closing_candidate(news, "2026-12-02", 60632.73)
+    with pytest.raises(S.Invalid, match="公式CSV"):
+        S.collect_daily(news, verified_snapshot(day) | overrides, day)
+
+
+def test_explicit_market_summary_still_checks_the_official_html():
+    spec = {"official_url": "https://indexes.nikkei.co.jp/nkave/archives/summary?dt=20261202&idx=nk225",
+            "nikkei_close": 60632.73}
     page = '<h1>2026年12月2日(水)</h1><main><section class="idx-section">日経平均株価 60,632.73 +0.46%</section></main>'
-    assert S.document_has_date(S._official_text(found, page), "2026-12-02")
-    assert S._official_text(found | {"nikkei_close": 60632.71}, page) is None
+    assert S.document_has_date(S._official_text(spec, page), "2026-12-02")
+    assert S._official_text(spec | {"nikkei_close": 60632.71}, page) is None

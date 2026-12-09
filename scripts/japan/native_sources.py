@@ -2,6 +2,7 @@
 
 from datetime import date
 import json
+import math
 import re
 import unicodedata
 from urllib.parse import urlsplit
@@ -11,6 +12,7 @@ import requests
 
 from scripts.japan.native_daily import Invalid, source_packet
 from common.cb_collect import pdf_text
+from japan.daily_prices import NIKKEI_CSV
 from japan.news import extract_body
 
 NEWS_HOSTS = {"finance.yahoo.co.jp", "s.kabutan.jp"}
@@ -189,15 +191,27 @@ def company_candidate(news, session, previous, fetch=download):
     return None
 
 
-def closing_candidate(news, session, close):
-    for row in _day_items(news, session):
+def closing_candidate(news, session, snapshot):
+    items = _day_items(news, session)
+    status = snapshot.get("fetch_status", {})
+    nikkei = snapshot.get("indices", {}).get("nikkei", {})
+    close = nikkei.get("value")
+    if (snapshot.get("session") != session or snapshot.get("complete") is not True
+            or status.get("nikkei_csv") != "ok" or status.get("nikkei") != "ok"
+            or nikkei.get("ok") is not True or nikkei.get("source") != "Nikkei Inc. official close"
+            or type(close) not in (int, float) or not math.isfinite(close) or close <= 0):
+        raise Invalid("当日の日経平均株価を公式CSVで確認できない")
+    day = date.fromisoformat(session)
+    for row in items:
         title = _compact_title(row.get("title") or "")
         if (row.get("category") == "market" and row.get("url") and
                 re.search(r"(?:日経平均|東京株式).*(?:続伸|続落|反発|反落|大引け)", title)):
-            key = session.replace("-", "")
-            return {"news_url": row["url"], "official_title": "日経平均株価 日次サマリー",
-                    "official_published": session, "nikkei_close": close,
-                    "official_url": f"https://indexes.nikkei.co.jp/nkave/archives/summary?dt={key}&idx=nk225"}
+            # The pinned snapshot already contains the collector's verified CSV close.
+            return {"news_url": row["url"], "official_url": NIKKEI_CSV,
+                    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+                    "official_published": session,
+                    "official_text": ("収集時に照合した公式CSVの当日行（終値）: "
+                                      f"{day.year}年{day.month}月{day.day}日 {close:,.2f}円")}
     raise Invalid("公表原文と照合できる当日のニュースがない")
 
 
@@ -256,7 +270,9 @@ def collect(spec, session, fetch=download):
     url = spec["news_url"]
     title, published, text = article(url, fetch(url, NEWS_HOSTS).decode("utf-8", errors="replace"))
     official = spec["official_url"]
-    official_text = _official_text(spec, fetch(official, OFFICIAL_HOSTS))
+    official_text = spec.get("official_text")
+    if official_text is None:
+        official_text = _official_text(spec, fetch(official, OFFICIAL_HOSTS))
     official_day = spec["official_published"][:10]
     if not official_text or not document_has_date(official_text, official_day):
         raise Invalid(f"公表文の発行日またはPDF本文を確認できない: {official}")
@@ -267,16 +283,16 @@ def collect(spec, session, fetch=download):
     return packet
 
 
-def collect_daily(news, snapshot, session):
+def collect_daily(news, snapshot, session, fetch=download):
     cabinet = cabinet_candidate(news, session)
     if cabinet:
-        return collect(cabinet, session)
+        return collect(cabinet, session, fetch)
     gdp = gdp_candidate(news, session, snapshot["calendar"].get("today", []))
     if gdp:
         try:
-            return collect(gdp, session)
+            return collect(gdp, session, fetch)
         except Invalid as exc:
             print(f"GDP source could not be verified: {exc}", flush=True)
-    selected = (company_candidate(news, session, snapshot["prev_session"])
-                or closing_candidate(news, session, snapshot["indices"]["nikkei"]["value"]))
-    return collect(selected, session)
+    selected = (company_candidate(news, session, snapshot["prev_session"], fetch)
+                or closing_candidate(news, session, snapshot))
+    return collect(selected, session, fetch)

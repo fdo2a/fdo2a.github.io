@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 TOKYO = ZoneInfo('Asia/Tokyo')
+NIKKEI_CSV = 'https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv'
 TOL_PCT = 0.01
 JUMP_PCT = 15.0
 FX_BASIS = 'bar_end_1630_jst'
