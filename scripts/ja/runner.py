@@ -202,12 +202,26 @@ def _ts_field(*keys):
     return lambda o: all(_parse_ts(o.get(k)) for k in keys)
 
 
+def _ko_missing_record(obj):
+    keys = obj.get("why")
+    if not (_parse_ts(obj.get("until")) and isinstance(keys, list)
+            and all(isinstance(key, str) and re.fullmatch(r"(?:us|kr):[0-9]{4}-[0-9]{2}-[0-9]{2}", key)
+                    for key in keys)):
+        return False
+    try:
+        for key in keys:
+            date.fromisoformat(key[3:])
+    except ValueError:
+        return False
+    return True
+
+
 # 파일 → 맞는 꼴. 꼴이 다르면 깨진 것이다(문자열 토큰을 0 으로 읽으면 예산이 풀린다).
 CHECKS = {
     "budget.json": lambda o: isinstance(o.get("week"), str) and _int(o.get("tokens"), 0, 10**12),
     "limit.json": _ts_field("until"),
     "ko_limit.json": _ts_field("until"),
-    "ko_missing.json": _ts_field("until"),
+    "ko_missing.json": _ko_missing_record,
     "auth.json": lambda o: _ts_field("since", "until")(o) and o.get("provider", "claude") in ("codex", "claude"),
     "attempts.json": lambda o: all(isinstance(v, dict) and isinstance(v.get("fp"), str) and isinstance(v.get("code"), str)
                                    for v in o.values()),
@@ -390,42 +404,58 @@ MISSING_HOLD = timedelta(hours=24)
 
 
 def cloud_missing(clone, now):
-    """(기한이 지난 지 하루 안인 미발행 세션들, 못 읽은 까닭, 걸쇠를 풀 시각). `alerts-state:verify_publish.json`(GitHub 계산 상태) —
-    `review.digest.publish_tail` 과 같은 명시적 refspec 으로 사본에 받는다(사람 폴더는 건드리지 않는다).
-    발행 누락 신호일 뿐 한도의 원인 기록이 아니고, 감시 범위도 US·KR 이다 — 못 읽으면 브레이크를 걸지 않는다."""
+    """US·KR 발행 감시의 누락 세션과 읽기 오류를 반환한다."""
     ref = f"refs/remotes/origin/{ALERTS_BRANCH}"
     args = ["fetch", "--quiet"] + (["--depth=1"] if _shallow(clone) else []) + \
         ["origin", f"+refs/heads/{ALERTS_BRANCH}:{ref}"]
     try:
         got = subprocess.run(["git", *args], cwd=clone, capture_output=True, text=True, timeout=120)
         if got.returncode:
-            return [], "가져오지 못함", None
+            return set(), "가져오지 못함"
         show = subprocess.run(["git", "show", f"{ref}:verify_publish.json"], cwd=clone, capture_output=True,
                               timeout=60)
     except (OSError, subprocess.SubprocessError):
-        return [], "가져오지 못함", None
+        return set(), "가져오지 못함"
     if show.returncode:
-        return [], "파일 없음", None
+        return set(), "파일 없음"
     W = _publish_watch()
     try:
         st = W.loads_state(show.stdout)
     except W.StateError:
-        return [], "내용 검증 실패", None
+        return set(), "내용 검증 실패"
     ok = _parse_ts(st.get("last_ok"))
     if ok is None or now - ok > W.GITHUB_STALE:
-        return [], "낡음", None
+        return set(), "낡음"
+    missing = {key for key, status in st["sessions"].items() if status in ("missing", "missing_quiet")}
+    return missing, ""
+
+
+def korean_missing_hold(clone, now, loc):
+    """Keep each missing session on hold until it appears on main or its deadline expires."""
+    missing, why = cloud_missing(clone, now)
+    name = "ko_missing.json"
+    cached = loc.get(name)
+    watch = _publish_watch()
+    pending = {}
     today = kst(now).date()
-    out, until = [], None
-    for key, s in st["sessions"].items():
-        if s in ("missing", "missing_quiet"):
-            market, day = key.split(":", 1)
-            # 영영 안 올라온 세션은 상태에 계속 missing 으로 남는다 — 기한이 지난 지 하루 안인 것만(아니면
-            # 매일 멈춘다). 기한이 밤 23시인 KR 도 하루는 쉬게 「그날 자정」이 아니라 기한 + 24시간까지 건다.
-            due = W.deadline(market, day)
-            if kst(due).date() <= today and now - due < MISSING_HOLD:
-                out.append(key)
-                until = max(until or due, due)
-    return sorted(out), "", (until + MISSING_HOLD if until else None)
+    for key in sorted(missing | set(cached.get("why", []))):
+        market, session = key.split(":", 1)
+        due = watch.deadline(market, session)
+        expiry = due + MISSING_HOLD
+        # Use the fresh main clone and the same published path as the watcher.
+        if kst(due).date() > today or now >= expiry:
+            continue
+        if not (Path(clone) / watch.V.post_path(market, session)).is_file():
+            pending[key] = expiry
+
+    keys = list(pending)
+    if keys:
+        until = max(pending.values()).isoformat()
+        if cached.get("until") != until or cached.get("why") != keys:
+            loc.put(name, {"until": until, "seen": now.isoformat(), "why": keys})
+    else:
+        loc.drop(name)
+    return keys, why
 
 
 @contextmanager
@@ -822,12 +852,11 @@ class _Tick:
         n = review_calls(loc, now)
         if n >= cfg.max_review_calls_per_day:
             out.append(f"하루 검토 상한({n}/{cfg.max_review_calls_per_day})")
-        keys, why, hold = cloud_missing(self.clone, now)
+        missing, why = korean_missing_hold(self.clone, now, loc)
         if why:
             self.rep.signals.append(f"클라우드 발행 누락 신호를 못 읽음({why})")
-        until, seen = _latch(loc, "ko_missing.json", now, keys, hold or now)
-        if until:
-            out.append(f"한글 발행 누락({', '.join(seen)})")
+        if missing:
+            out.append(f"한글 발행 누락({', '.join(missing)})")
         if loc.bad:
             out.append(f"기록 파일 깨짐({', '.join(loc.bad)})")
         self.rep.corrupt = list(loc.bad)

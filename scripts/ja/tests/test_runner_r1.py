@@ -93,6 +93,8 @@ WEEK = R.week_start(NOW, (5, 9)).isoformat()
     ("budget.json", json.dumps({"week": WEEK, "tokens": "many"})),
     ("limit.json", json.dumps({"until": "soon"})),
     ("ko_limit.json", "[]"),
+    ("ko_missing.json", json.dumps({"until": NOW.isoformat()})),
+    ("ko_missing.json", json.dumps({"until": NOW.isoformat(), "why": ["us:2026-02-30"]})),
     ("attempts.json", json.dumps({PATH: "x"})),
     ("auth.json", "{"),
     ("review_calls.json", json.dumps({"2026-11-14": "a"})),
@@ -496,17 +498,48 @@ def _alerts(env, sessions, last_ok=NOW):
     git(tmp, "push", "-qf", "origin", "alerts-state")
 
 
-def test_missing_cloud_publish_brakes_for_a_day_after_its_deadline(env):
-    _alerts(env, {"us:2026-11-13": "missing", "kr:2026-11-12": "missing"})    # us 기한은 11/14 12:00 KST
+def test_still_missing_korean_post_holds_after_midnight_until_its_own_deadline(env):
+    _alerts(env, {"us:2026-11-13": "missing", "kr:2026-11-12": "missing"})
     rep, _ = run(env, ft=no_call, fr=no_call)
     assert rep.brakes == ["한글 발행 누락(us:2026-11-13)"] and rep.pages == {PATH: "deferred"}
-    _alerts(env, {"us:2026-11-13": "resolved"})
-    rep2, _ = run(env, ft=no_call, fr=no_call, now=NOW + timedelta(hours=5))
-    assert rep2.brakes == ["한글 발행 누락(us:2026-11-13)"]                    # 풀려도 기한 + 24시간까지
-    rep3, _ = run(env, ft=no_call, fr=no_call, now=datetime(2026, 11, 15, 0, 5, tzinfo=KST))
-    assert rep3.brakes == ["한글 발행 누락(us:2026-11-13)"]                    # 자정을 넘겨도 걸려 있다
-    rep4, _ = run(env, now=datetime(2026, 11, 15, 12, 5, tzinfo=KST))
-    assert rep4.brakes == [] and rep4.pages == {PATH: "published"}
+    _alerts(env, {"us:2026-11-13": "resolved"})  # The published Korean page is still absent.
+    rep, _ = run(env, ft=no_call, fr=no_call, now=datetime(2026, 11, 15, 0, 5, tzinfo=KST))
+    assert rep.brakes == ["한글 발행 누락(us:2026-11-13)"]
+    rep, _ = run(env, now=datetime(2026, 11, 15, 12, 5, tzinfo=KST))
+    assert rep.brakes == [] and rep.pages == {PATH: "published"}
+
+
+@pytest.mark.parametrize("alert", ["resolved", "missing", None])
+def test_korean_publication_clears_cached_hold_on_the_next_tick(env, alert):
+    key = "us:2026-11-13"
+    _alerts(env, {key: "missing"})
+    rep, _ = run(env, ft=no_call, fr=no_call)
+    assert rep.brakes == [f"한글 발행 누락({key})"]
+    published_at = NOW + timedelta(hours=5)
+    commit(env["work"], {"posts/2026-11-13.html": HTML})
+    if alert is None:
+        git(env["bare"], "update-ref", "-d", "refs/heads/alerts-state")
+    else:
+        _alerts(env, {key: alert}, last_ok=published_at)
+
+    rep, _ = run(env, now=published_at)
+    assert rep.brakes == [] and rep.pages[PATH] == "published"
+    assert not (env["cache"] / "ko_missing.json").exists()
+
+
+def test_a_second_missing_session_stays_on_hold_after_the_first_recovers(env):
+    now = datetime(2026, 11, 14, 23, 5, tzinfo=KST)
+    sessions = {"us:2026-11-13": "missing", "kr:2026-11-14": "missing"}
+    _alerts(env, sessions, last_ok=now)
+    rep, _ = run(env, ft=no_call, fr=no_call, now=now)
+    assert rep.brakes == ["한글 발행 누락(kr:2026-11-14, us:2026-11-13)"]
+    commit(env["work"], {"posts/2026-11-13.html": HTML})
+    git(env["bare"], "update-ref", "-d", "refs/heads/alerts-state")
+    rep, _ = run(env, ft=no_call, fr=no_call, now=now + timedelta(minutes=30))
+    assert rep.brakes == ["한글 발행 누락(kr:2026-11-14)"]
+    cache = json.loads((env["cache"] / "ko_missing.json").read_text())
+    assert cache["why"] == ["kr:2026-11-14"]
+    assert cache["until"] == "2026-11-15T23:00:00+09:00"
 
 
 def test_kr_miss_at_night_still_holds_past_midnight(env):
