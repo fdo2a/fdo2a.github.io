@@ -1,0 +1,33 @@
+# 2026-12-09 research calc. Inputs: prior market_data (12/8, ledger evidence snapshot) and today's market_data (12/9).
+import json, sys
+prev = json.load(open('research/us/evidence/6d108abe69524d391b090e7c3fc26c52d2fb13622c86470c400bcbe8446225fa'))
+cur = json.load(open(sys.argv[1]))
+ml = json.load(open(sys.argv[2]))
+B = [('memory','Micron'),('memory','Western Digital'),('memory','Seagate'),('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum'),('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+print('prev report_date', prev['report_date'], 'cur report_date', cur['report_date'])
+cum = []
+d1 = []
+for g,n in B:
+    p8 = prev[g][n]['pct']; p9 = cur[g][n]['pct']
+    c = ((1+p8/100)*(1+p9/100)-1)*100
+    cum.append(c); d1.append(p9)
+    print(f'{n:16s} 12/8 {p8:+.3f}% 12/9 {p9:+.3f}% cum {c:+.3f}%')
+sp8 = prev['indices']['S&P 500']['pct']; sp9 = cur['indices']['S&P 500']['pct']
+spc = ((1+sp8/100)*(1+sp9/100)-1)*100
+bk9 = sum(d1)/8; bkc = sum(cum)/8
+beta = 3.232
+print(f'12/9 basket EW {bk9:+.3f}%  S&P {sp9:+.3f}%  diff {bk9-sp9:+.3f}%p  resid {bk9-beta*sp9:+.3f}%p')
+print(f'12/7->12/9 basket EW cum {bkc:+.3f}%  S&P cum {spc:+.3f}%  diff {bkc-spc:+.3f}%p  resid {bkc-beta*spc:+.3f}%p  (thresholds -5.54/+5.54 at 12/11)')
+nv8 = prev['memory']['Nvidia']['pct']; nv9 = cur['memory']['Nvidia']['pct']
+print(f'Nvidia 12/8 {nv8:+.3f}% 12/9 {nv9:+.3f}% cum {((1+nv8/100)*(1+nv9/100)-1)*100:+.3f}%')
+y = cur['yields']; py = prev['yields']
+print('2Y 12/8', py['2Y']['level'], py['2Y'].get('basis'), '12/9', y['2Y']['level'], y['2Y']['basis'], 'chg bp', round((y['2Y']['level']-py['2Y']['level'])*100,1))
+print('thresholds support <=4.783 weaken >=4.869')
+s8 = (py['10Y']['level']-py['2Y']['level'])*100; s9=(y['10Y']['level']-y['2Y']['level'])*100
+print(f'2s10s 12/8 {s8:.1f}bp 12/9 {s9:.1f}bp chg {s9-s8:+.1f}bp; 10Y bp {y["10Y"]["bp"]:+.1f} 2Y bp {y["2Y"]["bp"]:+.1f} 30Y bp {y["30Y"]["bp"]:+.1f}')
+r = ml['rows']
+new_mid = (4.0+4.25)/2
+print('ff_post_m1 (Jan 27)', r['ff_post_m1']['value'], 'vs new midpoint 4.125 =', round((r['ff_post_m1']['value']-new_mid)*100,1),'bp; table gap (old midpoint 3.875)', r['ff_gap_m1']['value'])
+print('ff_post_m2 (Mar 17)', r['ff_post_m2']['value'], 'vs new mid', round((r['ff_post_m2']['value']-new_mid)*100,1))
+print('ff_implied_6m', r['ff_implied_6m']['value'], 'vs new mid', round((r['ff_implied_6m']['value']-new_mid)*100,1), '; 12/8 implied = 3.875+0.785 =', 3.875+0.785, 'chg bp', round((r['ff_implied_6m']['value']-(3.875+0.785))*100,1))
+print('SEP median 2027 FF 4.6 (midpoint 4.625) vs new mid =', round((4.625-new_mid)*100,1),'bp')
