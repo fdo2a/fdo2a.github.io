@@ -1,0 +1,28 @@
+# Web search snippets collected 2026-12-09 ~11:00-11:50 UTC (WebSearch tool; WebFetch blocked for yahoo/cnbc/aa.com.tr hosts — snippets only, original articles not opened)
+
+## Session 2026-12-08 close
+- portfolio-terminal.com "Stock Market Close December 8, 2026: S&P 500 7,257.08 (+0.48%)"; edgeconsultancykw.com "US Market Wrap 8 December: Nasdaq 100 Gains 0.90% Ahead of the Fed's Decision"; vistapglobal.com "Wall Street Closes Higher as Tech Rebounds Ahead of Wednesday's Fed Decision". Snippet: Dow +318.19 (+0.63%) 50,738.80, ended three-day losing streak; S&P 500 +0.48% 7,257.08; Nasdaq +0.84% 24,026.10. "Most chip stocks weighed on the major indexes after two straight days of pressure amid AI worries." "Treasury yields still climbed after strong demand at a government bond sale ... bond traders weren't ready to look past Wednesday's decision."
+- finance.yahoo.com live blog title: "Dow, S&P 500, Nasdaq rebound as software stocks climb, with Fed in focus".
+- bbntimes.com "S&P 500 Rises to 7,257.08 as Software Offsets Chip Weakness on Day One of Fed Meeting"; theconnectmoney.com "Chip Stocks Fall, Software Rises..."; tldrdailynews "Stocks Rebound as Cybersecurity Shares Surge Ahead of Fed Rate Decision". Snippet: rotation within tech from AI hardware into software and cybersecurity; "relief rally built on software, cybersecurity and cable stocks, not a resolution of the AI debate"; investors moved from hardware into companies seen more likely to monetise AI through subscriptions and services.
+- CONFLICT: aa.com.tr snippet reported Dec 8 S&P -1.20% 7,209.54 / Nasdaq -1.69% — inconsistent with prior-day closes and with multiple other sources; treated as misdated/unreliable.
+
+## Movers
+- Fortinet: unusualwhales "Fortinet stock jumps 8.4% as its rally reaches 53.6% in a month" (2026-12-08); gurufocus "Fortinet (FTNT) Stock Is Up 7.1% Today in Cybersecurity Rally"; startupfortune "jumps nearly 10% as even its bearish analysts raise their targets". No company news/earnings/guidance; driver cited: NSA urging accelerated post-quantum encryption transition (guidance Dec 2-3) and AI security risk concerns. Trefis 2026-12-07: FTNT +8.3% on Dec 4, ~20% in two days.
+- Cisco: fxleaders 2026-12-09 "Post-Quantum Security Demand Lifts CSCO 5.8%" (also Splunk SecOps on AWS launch); stocksdownunder: +7% intraday on "US$9 billion AI outlook and cybersecurity demand"; tradingkey analysis: no source ties NSA warning to a specific Cisco order.
+- AppLovin: gurufocus "Why AppLovin (APP) Stock Is Up Today: Stifel Starts at Buy" ($550 target); Benzinga "AppLovin Stock Climbs Despite Short Report Alleging 'Shell and Scam' Storefronts" (Culper Research short).
+- Microsoft: longbridge "Morning Brief: Microsoft surged 3.99%, leading tech stocks ... NVIDIA fell for five consecutive..."; no company-specific catalyst found.
+- Alphabet: no cause found.
+- Nvidia: heygotrade "Nvidia Stock (NVDA) Falls 0.8% for 5th Straight Session (Dec 8)"; marketscreener "Trading Day: Tech rebound doesn't include Nvidia"; biggo: five-session slide ~17%. Coherent ~-3.5%, Micron ~-1.9%, AMD ~-2.3%.
+- Nvidia 10-Q: 12b-25 late-filing notice Dec 4 (247wallst 2026-12-05, stockanalysis, bloombergtax); extension to Wed Dec 9; material weaknesses; no report found of filing as of search.
+- Marvell: CNBC 2026-12-08 "Marvell CEO defends Lumentum deal, touting earnings potential despite stock sell-off" (Mad Money); ~$115B all-stock deal, 4.5 MRVL per LITE.
+- Bernstein memory (Dec 7): Micron to Market-Perform, PT $1,300->$760; Samsung/SK hynix kept Outperform with PT cuts (sedaily 2026-12-08: Samsung 440,000->230,000 won; SK hynix reported 2.7M->1.6M won in one source, Telegram d_ticker/4358 says 1,253,000 won — conflict unresolved). Micron reports Dec 17 (per IBTimes snippet).
+- Broadcom: investors.broadcom.com press release (2026-11-09): FQ4 2026 results Wednesday Dec 9, 2026 after close, call 2:00 pm PT.
+
+## Rates / Fed
+- 10Y reopening auction Dec 8: high yield 4.977% vs WI 4.986% (helious.io "In Line"; fxbrokertrust "US Treasury Auctions $39bn of 10-Year Notes at 4.977% High Yield"). WI figure from secondary sources, not in canonical auctions.json (tail_status no_wi_source).
+- CME FedWatch: CME video 2026-12-04 "a 94.6% hike probability sets the stage for the Fed and CPI" (94.6% 25bp, 5.4% 50bp after jobs report); mitrade 2026-12-07: 100% chance of at least 25bp at Dec 9 meeting. No Dec 8 FedWatch reading found.
+- Fortune 2026-12-08 (news file): Reuters poll — all 93 economists expect 25bp hike; ~60% see further hikes after December.
+- ING Rates Spark 2026-12-08 (news file): expects 25bp + one more 2027 dot; market prices two 2027 hikes; dots likely below that; extra dot bearish bonds, none bullish ahead of Thursday CPI.
+
+## Macro release
+- October trade (Dec 8): consensus $119.4B deficit (Reuters poll, via investing.com) / $119.0B (Seeking Alpha, Dow Jones); actual $120.3B; imports record $451.6B. Advance goods deficit (Census basis, earlier release) $149.5B per bgov snippet.

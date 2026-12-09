@@ -1,12 +1,59 @@
 {
  "section": "us",
  "date": "2026-12-08",
- "request_id": "us-2026-12-08-f8fc673bed84",
- "state": "submit_failed",
- "reason": "초안을 올리거나 검토를 띄우지 못했다",
- "hold": true,
- "recorded_at": "2026-12-08T22:25:15Z",
- "attempt": 1,
- "last_counted": "submit_failed",
- "next": "retry"
+ "request_id": "us-2026-12-08-21cdaa4209a3",
+ "draft_sha": "acaa051bf34649c7669df9853971ca0dfbe60a41",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 1,
+ "style_applied": 1,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-09T12:18:30Z",
+ "facts_done": true,
+ "final_sha256": "c76cda932aed097972f4f49ef3d649e016761d0f66e99f01df6a5ebf116cc20c",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "매크로에서 가장 강하게 밀리는 것은 단기 금리이고",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "채권의 단기·중간 구간과 금의 보유 비용을 함께 누른다",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }

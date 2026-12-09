@@ -1,0 +1,115 @@
+{
+  "report_date": "2026-12-08",
+  "generated": "2026-12-09 07:01 KST",
+  "source": "TreasuryDirect TA_WS",
+  "ok": true,
+  "error": null,
+  "complete": true,
+  "pending": [],
+  "today": [
+    {
+      "date": "2026-12-08",
+      "key": "nominal-10y",
+      "kind": "nominal",
+      "years": 10,
+      "reopening": true,
+      "label_ko": "10년물 재발행",
+      "term": "9-Year 11-Month",
+      "cusip": "91282CRX1",
+      "offering_amt": 39000000000.0,
+      "close_time_et": "01:00 PM",
+      "bid_to_cover": 2.64,
+      "indirect_pct": 73.4,
+      "direct_pct": 22.6,
+      "dealer_pct": 4.0,
+      "high_yield": 4.977,
+      "n_hist": 6,
+      "avg6": {
+        "bid_to_cover": 2.6,
+        "indirect_pct": 76.2,
+        "direct_pct": 16.7,
+        "dealer_pct": 7.1
+      },
+      "prev_offering_amt": 42000000000.0,
+      "prev_date": "2026-11-10",
+      "btc_vs_avg": 0.04,
+      "dealer_vs_avg_pp": -3.1,
+      "indirect_vs_avg_pp": -2.8,
+      "insufficient": false,
+      "demand_ko": "수요 강함",
+      "tail_bp": null,
+      "tail_status": "no_wi_source",
+      "yield_ref": {
+        "tenor": "10Y",
+        "level": 5.02,
+        "bp": 2.0,
+        "date": "2026-12-08",
+        "source": "naver",
+        "basis": "cut_1600_et",
+        "stamp_et": "16:00"
+      }
+    }
+  ],
+  "recent": [
+    {
+      "date": "2026-12-07",
+      "key": "nominal-3y",
+      "kind": "nominal",
+      "years": 3,
+      "reopening": false,
+      "label_ko": "3년물",
+      "term": "3-Year",
+      "cusip": "91282CSB8",
+      "offering_amt": 58000000000.0,
+      "close_time_et": "01:00 PM",
+      "bid_to_cover": 2.74,
+      "indirect_pct": 70.2,
+      "direct_pct": 21.9,
+      "dealer_pct": 7.9,
+      "high_yield": 4.819,
+      "n_hist": 6,
+      "avg6": {
+        "bid_to_cover": 2.64,
+        "indirect_pct": 61.8,
+        "direct_pct": 27.2,
+        "dealer_pct": 11.0
+      },
+      "prev_offering_amt": 58000000000.0,
+      "prev_date": "2026-11-09",
+      "btc_vs_avg": 0.1,
+      "dealer_vs_avg_pp": -3.1,
+      "indirect_vs_avg_pp": 8.4,
+      "insufficient": false,
+      "demand_ko": "수요 강함",
+      "tail_bp": null,
+      "tail_status": "no_wi_source",
+      "yield_ref": null
+    }
+  ],
+  "next": [
+    {
+      "date": "2026-12-10",
+      "key": "nominal-30y",
+      "label_ko": "30년물 재발행",
+      "offering_amt": 22000000000.0,
+      "close_time_et": "01:00 PM",
+      "reopening": true
+    }
+  ],
+  "rule": {
+    "avg_n": 6,
+    "min_hist": 3,
+    "btc_band": 0.05,
+    "dealer_band_pp": 1.0
+  },
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-09T07:01:45+09:00",
+    "source": "TreasuryDirect TA_WS",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data"
+  }
+}

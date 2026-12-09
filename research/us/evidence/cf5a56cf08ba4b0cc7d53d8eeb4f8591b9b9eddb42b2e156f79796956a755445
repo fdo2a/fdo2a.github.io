@@ -1,0 +1,10 @@
+import json,sys
+d=json.load(open(sys.argv[1]))
+B=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate'),('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum'),('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+r=[d[g][n]['pct'] for g,n in B]
+for (g,n),x in zip(B,r): print(n, d[g][n]['date'], round(x,4))
+bk=sum(r)/len(r); sp=d['indices']['S&P 500']['pct']
+print('basket_eq_pct', round(bk,4)); print('sp500_pct', round(sp,4))
+print('diff_pp', round(bk-sp,4)); print('beta_resid_pp(3.232)', round(bk-3.232*sp,4))
+y=d['yields']
+print('2Y bp',y['2Y']['bp'],'10Y bp',y['10Y']['bp'],'2s10s chg bp', round(y['10Y']['bp']-y['2Y']['bp'],2), 'level', round((y['10Y']['level']-y['2Y']['level'])*100,2))

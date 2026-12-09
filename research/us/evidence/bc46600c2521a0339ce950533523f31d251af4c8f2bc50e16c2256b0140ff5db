@@ -1,0 +1,112 @@
+{
+  "report_date": "2026-12-08",
+  "universe": "S&P 500 중 달러 거래대금 상위 60",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "Systems Software",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Microsoft (MSFT)",
+          "change_pct": 3.99,
+          "close": 476.88,
+          "value": 12510074714.57
+        },
+        {
+          "name": "Fortinet (FTNT)",
+          "change_pct": 9.6,
+          "close": 184.55,
+          "value": 1802725048.04
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": 1.31,
+          "close": 354.05,
+          "value": 13039077930.09
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Interactive Media & Services",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Alphabet Inc. (Class C) (GOOG)",
+          "change_pct": -1.38,
+          "close": 280.06,
+          "value": 4863801417.48
+        },
+        {
+          "name": "Alphabet Inc. (Class A) (GOOGL)",
+          "change_pct": -1.11,
+          "close": 284.55,
+          "value": 8454869640.59
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "Advertising",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "AppLovin (APP)",
+          "change_pct": 11.4,
+          "close": 433.38,
+          "value": 4577000772.93
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "Communications Equipment",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Cisco (CSCO)",
+          "change_pct": 5.76,
+          "close": 117.01,
+          "value": 3862379065.16
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-08",
+    "collected_at": "2026-12-09T06:54:09+09:00",
+    "source": "Wikipedia S&P 500 constituents + yfinance",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 503,
+    "expected": 503
+  }
+}
