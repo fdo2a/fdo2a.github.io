@@ -1,52 +1,8 @@
 {
-  "report_date": "2026-12-08",
-  "generated": "2026-12-09 07:01 KST",
+  "report_date": "2026-12-09",
+  "generated": "2026-12-10 07:01 KST",
   "horizon_days": 10,
   "events": [
-    {
-      "key": "release-existing-home-sales-20261209",
-      "kind": "release",
-      "name_ko": "기존주택 판매",
-      "date": "2026-12-09",
-      "time_et": "10:00",
-      "time_kst": "2026-12-10 00:00",
-      "status": "confirmed",
-      "source": "NAR 공표 일정(FRED)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "auction-20261209-17-Week",
-      "kind": "auction",
-      "name_ko": "17-Week 국채 입찰 750억 달러",
-      "date": "2026-12-09",
-      "time_et": "11:30",
-      "time_kst": "2026-12-10 01:30",
-      "status": "confirmed",
-      "source": "재무부 입찰 공고",
-      "assets": [
-        "금리"
-      ],
-      "watch": "응찰배율과 간접 낙찰 비중"
-    },
-    {
-      "key": "fomc-20261209",
-      "kind": "fomc",
-      "name_ko": "FOMC 성명",
-      "date": "2026-12-09",
-      "time_et": "14:00",
-      "time_kst": "2026-12-10 04:00",
-      "status": "confirmed",
-      "source": "연준 공표 일정",
-      "assets": [
-        "금리",
-        "달러",
-        "주식"
-      ],
-      "watch": "성명 문구 변화, 30분 뒤 기자회견, 경제전망요약(점도표)"
-    },
     {
       "key": "release-claims-20261210",
       "kind": "release",
@@ -244,6 +200,16 @@
   ],
   "recent_auctions": [
     {
+      "date": "2026-12-09",
+      "term": "17-Week",
+      "type": "Bill",
+      "offering_amt": 75000000000.0,
+      "high_yield": 4.459,
+      "bid_to_cover": 2.83,
+      "indirect_pct": 59.3,
+      "dealer_pct": 34.8
+    },
+    {
       "date": "2026-12-08",
       "term": "10-Year",
       "type": "Note",
@@ -322,16 +288,6 @@
       "bid_to_cover": 2.9,
       "indirect_pct": 58.2,
       "dealer_pct": 35.2
-    },
-    {
-      "date": "2026-12-01",
-      "term": "6-Week",
-      "type": "Bill",
-      "offering_amt": 90000000000.0,
-      "high_yield": 4.218,
-      "bid_to_cover": 2.79,
-      "indirect_pct": 69.3,
-      "dealer_pct": 25.3
     }
   ],
   "blackout": {
@@ -363,8 +319,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-08",
-    "collected_at": "2026-12-09T07:01:44+09:00",
+    "as_of": "2026-12-09",
+    "collected_at": "2026-12-10T07:01:54+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
     "response": "ok",
     "required_ok": true,
@@ -372,21 +328,6 @@
     "empty": "has_data"
   },
   "collection_events": [
-    {
-      "key": "release-trade-balance-20261208",
-      "kind": "release",
-      "name_ko": "무역수지",
-      "date": "2026-12-08",
-      "time_et": "08:30",
-      "time_kst": "2026-12-08 22:30",
-      "status": "confirmed",
-      "source": "Census·BEA 공표 일정(Census·FRED 대조)",
-      "assets": [
-        "달러",
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
     {
       "key": "release-existing-home-sales-20261209",
       "kind": "release",

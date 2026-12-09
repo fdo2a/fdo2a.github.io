@@ -1,9 +1,9 @@
 {
-  "report_date": "2026-12-08",
-  "macro_date": "2026-12-07",
+  "report_date": "2026-12-09",
+  "macro_date": "2026-12-08",
   "horizon": "3-6개월",
   "scores": {
-    "growth_score": 0.064,
+    "growth_score": 0.068,
     "inflation_score": 0.85,
     "growth_diffusion": 0.611,
     "inflation_diffusion": 0.833
@@ -14,166 +14,39 @@
     "name": "비용압박"
   },
   "new_releases": [
-    "Trade Balance"
+    "Existing Home Sales"
   ],
   "headline_releases": [
     {
-      "key": "trade-balance",
-      "label": "무역수지",
+      "key": "existing-home-sales",
+      "label": "기존주택 판매",
       "tier": 2,
-      "agency": "Census·BEA",
-      "url": "https://www.census.gov/foreign-trade/Press-Release/current_press_release/ft900.pdf",
+      "agency": "NAR",
+      "url": "https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales",
       "role": "scored",
-      "primary": "Trade Balance",
-      "max_abs_z": 1.948,
+      "primary": "Existing Home Sales",
+      "max_abs_z": 2.444,
       "indicators": [
         {
-          "name": "Trade Balance",
+          "name": "Existing Home Sales",
           "axis": "Activity",
-          "actual": -120.27,
-          "previous": -104.53,
-          "ref_period": "2026-10-01",
-          "momentum_z": -1.948,
-          "fred_id": "BOPGSTB",
+          "actual": 3490000.0,
+          "previous": 3720000.0,
+          "ref_period": "2026-11-01",
+          "momentum_z": -2.444,
+          "fred_id": "EXHOSLUSM495S",
           "transform": "level",
-          "units": "$B"
+          "units": ""
         }
       ],
-      "components": [
-        {
-          "label": "수출",
-          "fred_id": "BOPTEXP",
-          "transform": "level",
-          "unit": "$B",
-          "aliases": [
-            "수출"
-          ],
-          "actual": 331.4,
-          "cite_values": [
-            331.4,
-            3314
-          ],
-          "cite_forms": [
-            [
-              331.4,
-              ""
-            ],
-            [
-              3314,
-              "억"
-            ]
-          ],
-          "text_value": 331400000000.0,
-          "ref_period": "2026-10-01"
-        },
-        {
-          "label": "수입",
-          "fred_id": "BOPTIMP",
-          "transform": "level",
-          "unit": "$B",
-          "aliases": [
-            "수입"
-          ],
-          "actual": 451.6,
-          "cite_values": [
-            451.6,
-            4516
-          ],
-          "cite_forms": [
-            [
-              451.6,
-              ""
-            ],
-            [
-              4516,
-              "억"
-            ]
-          ],
-          "text_value": 451600000000.0,
-          "ref_period": "2026-10-01"
-        },
-        {
-          "label": "상품수지",
-          "fred_id": "BOPGTB",
-          "transform": "level",
-          "unit": "$B",
-          "aliases": [
-            "상품수지",
-            "상품 적자",
-            "재화 적자"
-          ],
-          "actual": -150.3,
-          "cite_values": [
-            -150.3,
-            -1503
-          ],
-          "cite_forms": [
-            [
-              -150.3,
-              ""
-            ],
-            [
-              -1503,
-              "억"
-            ]
-          ],
-          "text_value": -150300000000.0,
-          "ref_period": "2026-10-01"
-        }
-      ],
+      "components": [],
       "anatomy": {
-        "release_date": "2026-12-08",
-        "round": "ok",
-        "candidates": [
-          {
-            "label": "수출",
-            "fred_id": "BOPTEXP",
-            "transform": "level",
-            "unit": "$B",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-10-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 331355.0,
-            "text_ok": true,
-            "text_value": 331400000000.0
-          },
-          {
-            "label": "수입",
-            "fred_id": "BOPTIMP",
-            "transform": "level",
-            "unit": "$B",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-10-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 451622.0,
-            "text_ok": true,
-            "text_value": 451600000000.0
-          },
-          {
-            "label": "상품수지",
-            "fred_id": "BOPGTB",
-            "transform": "level",
-            "unit": "$B",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-10-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": -150253.0,
-            "text_ok": true,
-            "text_value": -150300000000.0
-          }
-        ]
+        "release_date": null,
+        "round": "no_registry",
+        "candidates": []
       },
-      "anatomy_status": "complete",
-      "anatomy_reason": null
+      "anatomy_status": "text",
+      "anatomy_reason": "no_registry"
     }
   ],
   "anatomy_gaps": [],
@@ -194,8 +67,8 @@
     "inflation_label": "재가속",
     "name": "비용압박",
     "since": "2026-11-10",
-    "days_held": 21,
-    "thesis": "비용압박 유지(11월 10일부터, 20일째). 12월 7일은 신규 발표가 없어 국면·정책 경로를 움직일 수 없다. 성장 점수 0.055(보합)와 물가 점수 0.85(재가속, 8개 중 6개 가용 지표 기준)가 그대로 현재 국면을 가리킨다. 12월 7일 뉴욕 연은 소비자 조사(1년 기대인플레 3.5%, 실직 확률 15.4%)는 점수 밖 참고 자료다. 다음 점검은 12월 10일 11월 CPI와 2027년 1월 8일 12월 고용보고서다."
+    "days_held": 22,
+    "thesis": "비용압박 유지(11월 10일부터, 21일째). 12월 8일 신규 발표는 10월 무역수지 하나였다. 적자가 1,203억 달러로 예상(약 1,194억 달러)보다 조금 컸고 생산·활동 축을 악화 쪽으로 기울였지만, 확대분의 중심이 AI 데이터센터 장비 같은 자본재 수입이라 성장 판단을 바꾸지 않았다. 성장 점수 0.064(보합)와 물가 점수 0.85(재가속, 8개 중 6개 가용 지표 기준)가 그대로 현재 국면을 가리킨다. 다음 점검은 12월 10일 11월 CPI와 2027년 1월 8일 12월 고용보고서다."
   },
   "regime_change_allowed": false,
   "regime_block": "scores_agree",
@@ -208,15 +81,15 @@
   "policy": {
     "stance": "인상 리스크 우위 — 12월 인상이 중심, 10월 CPI로 50bp 가능성까지 열림",
     "timing": "9월 16일 FOMC가 25bp 인상했고 10월 28일은 10대2로 동결했다. 다음 추가 25bp 인상 시점은 12월 9일 FOMC로 본다. 12월 4일 11월 비농업 고용이 6,000명 줄었지만 실업률이 4.0%로 내려 판단 수정 조건(비농업 감소와 실업률 상승 동시)은 충족되지 않았고, 연방기금 선물은 12월 9일 회의 뒤 내재 금리 4.14%(목표 중간 대비 +26.86bp)로 인상을 그대로 반영했다.",
-    "prob_note": "CME FedWatch 원 페이지를 열지 못했고 12월 7일 관측값을 찾지 못했다. 마지막 확인 값은 12월 3일 Fox Business 보도치(12월 25bp 인상) 93.5%다. 연방기금 선물은 12월 7일 12월 9일 회의 뒤 내재 금리 4.1436%(목표 중간 대비 +26.86bp, 1주 변화 0)로 25bp 인상을 그대로 반영했다.",
-    "thesis": "12월 인상이 중심이라는 판단을 유지한다. 12월 7일은 신규 발표가 없었고, 선물은 12월 인상과 1월 27일 회의 뒤 내재 금리 4.31%(12월 4일과 같음)를 그대로 두었다. 6개월 시계로는 12월을 포함해 두 번(50bp) 인상을 예상하고, 선물(6개월물 목표 중간 대비 +76bp)보다 덜 매파적이다. 물가 판단은 가용 지표(8개 중 6개) 기준이다. 연준은 12월 10일까지 회의 전 발언 자제 기간이다.",
+    "prob_note": "CME FedWatch 12월 8일 판독치를 찾지 못했다. 마지막 확인 값은 12월 7일 보도치(12월 최소 25bp 인상 100%)이고, 그 앞 12월 4일 CME 영상 기준 25bp 94.6%·50bp 5.4%였다. 연방기금 선물은 12월 8일 12월 9일 회의 뒤 내재 금리 4.1436%(목표 중간 대비 +26.86bp)로 25bp 인상을 그대로 반영했다.",
+    "thesis": "12월 인상이 중심이라는 판단을 유지한다. 12월 8일 신규 발표는 10월 무역수지뿐이라 정책 경로를 바꿀 재료가 아니었고, 선물은 12월 인상과 1월 27일 회의 뒤 내재 금리 4.315%를 그대로 두었다. 6개월 시계로는 12월을 포함해 두 번(50bp) 인상을 예상하고, 선물(6개월물 목표 중간 대비 +78.5bp)보다 덜 매파적이다. 물가 판단은 가용 지표(8개 중 6개) 기준이다. 연준은 12월 10일까지 회의 전 발언 자제 기간이다.",
     "falsifier": "12월 9일 FOMC가 금리를 동결하거나 성명이 추가 인상 여지를 닫으면 12월 인상 중심 판단을 철회한다. 12월 10일 11월 근원 CPI 전월비가 0.2% 이하로 내려오면 6개월 50bp 인상 예측을 25bp로 낮춘다. 2027년 1월 8일 12월 고용보고서에서 비농업 고용이 두 달 연속 줄고 실업률이 4.1%를 넘으면 같은 예측을 25bp로 낮춘다.",
     "outlook": {
       "horizon": "6개월",
       "direction": "인상",
       "change_bp": 50,
       "basis": "근원 PCE 3개월 연율 3.63%가 2% 목표보다 1.63%p 높고(가용 지표 기준 물가 재가속), 실업률 4.0%가 연준 장기 실업률 4.2%보다 낮으며, 실질 정책금리가 중립 실질금리보다 0.35%p 낮아 두 번 인상해야 정책이 중립을 조금 넘는다. 11월 고용 감소·임금 둔화와 절사평균 PCE 2.37%는 세 번째 인상까지 가지 않을 근거다.",
-      "vs_market_bp": -26
+      "vs_market_bp": -28
     },
     "prob_status": "unverified",
     "change_allowed": true,
@@ -229,7 +102,7 @@
       "channel": "성장 점수는 3분기 GDP 상향에도 보합 범위이고 물가는 가용 지표 기준 재가속이라, 이익 성장 기대가 밸류에이션을 받치는 힘과 높은 실질금리·인상 경로의 할인율 압박이 맞선다. 10월 실질 소비 보합이 4분기 둔화 쪽 근거를 더해 방향성 베팅의 근거가 어느 쪽으로도 충분하지 않다.",
       "confirm": "ISM 제조업 PMI 재가속(50 상회 지속) 또는 10Y가 4.5% 하회",
       "since": "2026-08-17",
-      "days_held": 82,
+      "days_held": 83,
       "allowed_directions": [
         -1,
         0,
@@ -239,10 +112,10 @@
     "bonds": {
       "direction": 0,
       "label": "중립",
-      "channel": "물가 재가속(가용 지표 기준)과 12월 인상이 사실상 가격에 들어가 완화 재개 기대는 여전히 멀다. 30년물은 12월 4일 5.373%, 12월 7일 5.364%로 5.4% 아래에 머물러 비우호 복귀 조건(5거래일)의 날수는 0이다. 선물이 6개월 뒤까지 76bp 인상을 넣어 우리 예측(50bp)보다 많이 반영해, 지표가 식으면 단기물 쪽 여지가 있다.",
+      "channel": "물가 재가속(가용 지표 기준)과 12월 인상이 사실상 가격에 들어가 완화 재개 기대는 여전히 멀다. 30년물은 12월 8일 5.384%로 5.4% 아래에 머물러 비우호 복귀 조건(5거래일)의 날수는 0이다. 선물이 6개월 뒤까지 78.5bp 인상을 넣어 우리 예측(50bp)보다 많이 반영해, 점도표나 지표가 식으면 단기물 쪽 여지가 있다.",
       "confirm": "30Y가 5.4%를 다시 넘어 5거래일 머물면 비우호 복귀, 30Y가 5.05% 하회하거나 근원 CPI 전월비가 0.2% 이하로 내려오면 우호",
       "since": "2026-11-27",
-      "days_held": 8,
+      "days_held": 9,
       "allowed_directions": [
         -1,
         0,
@@ -255,7 +128,7 @@
       "channel": "물가 둔화가 실질금리 차를 좁혀 달러를 약하게 한다는 경로가 물가 재가속과 12월 인상 경로로 막혔다. 미국 정책금리 경로가 위로 옮겨 가 달러 강세 쪽을 받치지만, 금리차 자체와 다른 중앙은행 경로는 재지 않았고 달러 레벨도 이미 높아 우호까지는 올리지 않는다.",
       "confirm": "DXY 20일 -3% 이상 하락 또는 FedWatch 인하 확률 재등장 시 비우호, 12월 50bp 인상 확률 50% 상회 시 우호",
       "since": "2026-11-10",
-      "days_held": 21,
+      "days_held": 22,
       "allowed_directions": [
         -1,
         0,
@@ -268,7 +141,7 @@
       "channel": "지정학 리스크 프리미엄은 3-6개월 구조축이 아니라 이벤트성 변수라, 수급 펀더멘털(OPEC+ 증산 여력 vs 이란 리스크)이 상쇄된다. 구조적으로는 중립이지만 이벤트 리스크가 계속 겹칠 경우 이 판단을 다시 열어야 한다.",
       "confirm": "호르무즈 통항과 공급 차질 지속 여부, 운송 정상화 확인",
       "since": "2026-08-17",
-      "days_held": 82,
+      "days_held": 83,
       "allowed_directions": [
         -1,
         0,
@@ -281,7 +154,7 @@
       "channel": "물가 재가속과 인상 경로가 실질금리 하락 기대를 늦춰 금 보유비용 하락 경로가 약해졌다. 지정학·재정 헤지 수요가 남아 비우호까지는 내리지 않는다.",
       "confirm": "10Y 실질금리(TIPS) 추가 하락 또는 금 20일 수익률 +15% 상회",
       "since": "2026-11-10",
-      "days_held": 21,
+      "days_held": 22,
       "allowed_directions": [
         -1,
         0,
@@ -294,7 +167,7 @@
       "channel": "소비축 부진과 무관하게 기업 AI 데이터센터 투자 사이클이 D램·낸드 수급을 견인하는 독립적 성장경로다. 반도체 업종 전반의 단기 위험회피 흐름과는 별개로 이 구조는 유지된다. 12월 7일 메모리 가격 정점 전망에 따른 마이크론 하향 보도(번스타인)는 반대쪽 근거로, 마이크론의 다음 분기 가이던스에서 확인한다.",
       "confirm": "Micron 등 주요업체의 FY 가이던스 상향 지속 또는 DRAM 현물가 추세",
       "since": "2026-08-17",
-      "days_held": 82,
+      "days_held": 83,
       "allowed_directions": [
         0,
         1
@@ -303,10 +176,10 @@
     "ai_infra": {
       "direction": 0,
       "label": "중립",
-      "channel": "캐펙스 사이클 자체는 구조적으로 우호적이지만, 장기금리 레벨이 높은 구간의 할인율 압박과 발주자의 자금 조달 부담이 이를 상쇄한다. 10월 28~29일 알파벳·아마존의 현금흐름 악화, 11월 10일 소프트뱅크의 발전설비 선급금 손상(37억 달러)에 이어 12월 4일 OpenAI 매출이 내부 목표를 약 20% 밑돌았다는 보도가 최종 수요자의 지불 능력에 대한 의심을 더했다.",
+      "channel": "캐펙스 사이클 자체는 구조적으로 우호적이지만, 장기금리 레벨이 높은 구간의 할인율 압박과 발주자의 자금 조달 부담이 이를 상쇄한다. 10월 28~29일 알파벳·아마존의 현금흐름 악화, 11월 10일 소프트뱅크의 발전설비 선급금 손상(37억 달러)에 이어 12월 4일 OpenAI 매출이 내부 목표를 약 20% 밑돌았다는 보도가 최종 수요자의 지불 능력에 대한 의심을 더했다. 12월 8일 10월 무역 통계에서는 컴퓨터 부속품·반도체 등 자본재 수입이 145억 달러 늘어 10월까지 AI 데이터센터 투자 물량이 꺾이지 않았음을 보여 줬지만, 주가는 12월 들어 공급망 설비투자 기대를 낮추고 있다.",
       "confirm": "30Y가 5.4% 상회로 추가 상승하는지 또는 하이퍼스케일러 4분기 capex 가이던스",
       "since": "2026-08-17",
-      "days_held": 82,
+      "days_held": 83,
       "allowed_directions": [
         -1,
         0,
@@ -316,8 +189,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-08",
-    "collected_at": "2026-12-09T06:54:18+09:00",
+    "as_of": "2026-12-09",
+    "collected_at": "2026-12-10T06:53:30+09:00",
     "source": "macro_metrics.json + macro.json",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -351,5 +224,5 @@
       }
     }
   },
-  "collection_run": "48169850627-1"
+  "collection_run": "48413692138-1"
 }
