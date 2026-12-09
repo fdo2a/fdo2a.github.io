@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-09-1796827621-13699",
+ "session": "2026-12-09",
+ "input_commit": "51267aa268d0e236a6013ed19e7bd56149c84182",
+ "html_sha256": "022e7379d4865a9774e92f8ab3840aa4c06c8b481283adc9a2ae30a01b368e10",
+ "snapshot_sha256": "6f5e044c851c06292e30057d2b90683bd1aee63aa83485e6b610ec43e198de90",
+ "news_sha256": "3ca6d042fbb7d54c51378547eae8e580896af504fa65ebd5124eb8a9b39a49b6",
+ "telegram_sha256": "3ed41ad2909b1851bceec1e3230aa33701498ffe1a5095256f597a7fdb7327cb",
+ "stock_news_sha256": "70b927a55357e10273246af19c75e2c0e2fc1f7ff2388ecd665bea92e8fa84e0",
+ "title": "닛케이평균 반락, AI·반도체 관련주가 지수 압박",
+ "summary": "도쿄 주식시장에서는 미국 반도체주 하락 여파로 AI·반도체 관련주에 매도세가 나타났다. 장기 국채 금리는 하락했고 엔화는 달러 대비 약세를 보였다.",
+ "research_sha256": "e18cc8184423add0ce3c6e0b30bc9a04aa23403da24112b96cd20ab74e74ca45",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "de6861f8b54b9a861acb3583f795576540b6fce36e32d521842c54e5993752ef",
+  "ja_sha256": "4eae9547d6cfe56693502b098ac0b09f5cd29e2f626c26ab14501bbcda7bb652",
+  "news_sha256": "80680626b1a8580876eeb9f66ee9853d5a0f33be72ad9d2a1ba91b9c228bc512"
+ },
+ "finished_at": "2026-12-09T14:51:41.260246+00:00",
+ "published_at": "2026-12-09T14:51:44.884300+00:00"
+}
