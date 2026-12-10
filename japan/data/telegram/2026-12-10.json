@@ -1,0 +1,71 @@
+{
+ "report_date": "2026-12-10",
+ "market": "jp",
+ "collected_utc": "2026-12-10T09:44:21+00:00",
+ "window": {
+  "floor": "2026-12-09T16:30:00+09:00",
+  "ceiling": "2026-12-10T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27597",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-10T00:52:21+00:00",
+   "url": "https://t.me/aethersemiconductor/27597",
+   "market_basis": "country",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "미국 상·하원이 공표한 NDAA(국방수권법)안에 반도체 제조장치를 겨냥한 MATCH Act 상당 조문이 동일하게 들어갔다. 아직 성립 전이라 불확실성이 남아 있으며, 성립 후 150일 안에 동맹국의 동등한 규제 도입 여부를 따져 미국 규제를 적용하려는 방향으로 보인다는 시각이다. 중국 내 외자계 기존 공장은 제외되지만, DUV 액침 노광장치 등 첨단 노드 관련 장치와 서비스는 원칙적 불가이거나 허가 대상이 된다. 중국향 매출 비중이 34%인 도쿄일렉트론·SCREEN·국제전기 등 일본 전공정 장비사에 영향이 작지 않으리라는 의견이며, 중국 수익성이 높아 이익 영향은 매출보다 클 수 있다고 본다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27603",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-10T06:30:01+00:00",
+   "url": "https://t.me/aethersemiconductor/27603",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "article_date": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "summary_ko": "일본은행이 12월 17일부터 이틀간 열리는 금융정책결정회의에서 정책금리를 1.25%에서 1.50%로 올릴 것으로 전해졌다. 이는 올해 세 번째 인상이자 1995년 이후 가장 높은 수준이다. 시장에서는 총재 발언 이후 인상 확률을 96%로 보고 있다. 일본은행이 물가 상방 이탈을 막는 쪽으로 정책 초점을 옮겼다는 점, 미 연준의 추가 인상 시사와 엔화 약세·유가 상승이 겹친 점을 근거로 2027년에도 인상이 이어질 것이라는 시각이 제시됐다. 다만 최근 주가 하락은 추가 인상에 걸림돌이 되지 않는다는 총재의 입장도 함께 전해졌다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 37,
+  "outside": 15,
+  "chatter": 3,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 17,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 2,
+  "summarized": 2,
+  "news_use": 2
+ },
+ "usable": true
+}
