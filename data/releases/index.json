@@ -1,14 +1,14 @@
 {
-  "report_date": "2026-12-09",
-  "run_id": "48413692138-1",
+  "report_date": "2026-12-10",
+  "run_id": "48655919413-1",
   "status": "complete",
   "releases": [
     {
-      "key": "existing-home-sales",
-      "landing_url": "https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales",
+      "key": "cpi",
+      "landing_url": "https://www.bls.gov/news.release/cpi.nr0.htm",
       "ok": true,
-      "url": "https://www.nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november",
-      "resolver": "nar_page",
+      "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+      "resolver": "fixed",
       "verified": true,
       "doc_kind": "html",
       "checks": {
@@ -21,14 +21,35 @@
       },
       "note": "impersonate=safari",
       "published": true,
-      "chars": 10620,
-      "path": "releases/existing-home-sales.txt"
+      "chars": 21561,
+      "path": "releases/cpi.txt"
+    },
+    {
+      "key": "claims",
+      "landing_url": "https://www.dol.gov/ui/data.pdf",
+      "ok": true,
+      "url": "https://www.dol.gov/ui/data.pdf",
+      "resolver": "fixed",
+      "verified": true,
+      "doc_kind": "pdf",
+      "checks": {
+        "ok": true,
+        "identity": true,
+        "period": true,
+        "value": true,
+        "primary_checked": true,
+        "note": "verified"
+      },
+      "note": "impersonate=safari",
+      "published": true,
+      "chars": 20944,
+      "path": "releases/claims.txt"
     }
   ],
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-09",
-    "collected_at": "2026-12-10T06:53:30+09:00",
+    "as_of": "2026-12-10",
+    "collected_at": "2026-12-11T06:53:43+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -41,7 +62,7 @@
       "metrics:econ:no_value:CPI YoY": {
         "fred_id": "CPIAUCSL",
         "transform": "yoy_pct",
-        "ref_period": "2026-10",
+        "ref_period": "2026-11",
         "lacking": [
           "2025-10"
         ],
@@ -52,7 +73,7 @@
       "metrics:econ:no_value:Core CPI YoY": {
         "fred_id": "CPILFESL",
         "transform": "yoy_pct",
-        "ref_period": "2026-10",
+        "ref_period": "2026-11",
         "lacking": [
           "2025-10"
         ],

@@ -1,45 +1,15 @@
 {
-  "report_date": "2026-12-09",
-  "generated": "2026-12-10 07:01 KST",
+  "report_date": "2026-12-10",
+  "generated": "2026-12-11 07:01 KST",
   "horizon_days": 10,
   "events": [
     {
-      "key": "release-claims-20261210",
-      "kind": "release",
-      "name_ko": "신규 실업수당 청구",
-      "date": "2026-12-10",
-      "time_et": "08:30",
-      "time_kst": "2026-12-10 22:30",
-      "status": "confirmed",
-      "source": "DOL 공표 일정(FRED)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "release-cpi-20261210",
-      "kind": "release",
-      "name_ko": "소비자물가(CPI)",
-      "date": "2026-12-10",
-      "time_et": "08:30",
-      "time_kst": "2026-12-10 22:30",
-      "status": "confirmed",
-      "source": "BLS 공표 일정(FRED)",
-      "assets": [
-        "금리",
-        "달러",
-        "주식"
-      ],
-      "watch": "컨센서스 대비 서프라이즈"
-    },
-    {
-      "key": "auction-20261210-4-Week",
+      "key": "auction-20261214-13-Week",
       "kind": "auction",
-      "name_ko": "4-Week 국채 입찰 1,000억 달러",
-      "date": "2026-12-10",
+      "name_ko": "13-Week 국채 입찰 950억 달러",
+      "date": "2026-12-14",
       "time_et": "11:30",
-      "time_kst": "2026-12-11 01:30",
+      "time_kst": "2026-12-15 01:30",
       "status": "confirmed",
       "source": "재무부 입찰 공고",
       "assets": [
@@ -48,26 +18,12 @@
       "watch": "응찰배율과 간접 낙찰 비중"
     },
     {
-      "key": "auction-20261210-8-Week",
+      "key": "auction-20261214-26-Week",
       "kind": "auction",
-      "name_ko": "8-Week 국채 입찰 950억 달러",
-      "date": "2026-12-10",
+      "name_ko": "26-Week 국채 입찰 820억 달러",
+      "date": "2026-12-14",
       "time_et": "11:30",
-      "time_kst": "2026-12-11 01:30",
-      "status": "confirmed",
-      "source": "재무부 입찰 공고",
-      "assets": [
-        "금리"
-      ],
-      "watch": "응찰배율과 간접 낙찰 비중"
-    },
-    {
-      "key": "auction-20261210-30-Year",
-      "kind": "auction",
-      "name_ko": "30-Year 국채 입찰 220억 달러",
-      "date": "2026-12-10",
-      "time_et": "13:00",
-      "time_kst": "2026-12-11 03:00",
+      "time_kst": "2026-12-15 01:30",
       "status": "confirmed",
       "source": "재무부 입찰 공고",
       "assets": [
@@ -88,6 +44,20 @@
         "금리"
       ],
       "watch": "추세 확인"
+    },
+    {
+      "key": "auction-20261215-6-Week",
+      "kind": "auction",
+      "name_ko": "6-Week 국채 입찰 900억 달러",
+      "date": "2026-12-15",
+      "time_et": "11:30",
+      "time_kst": "2026-12-16 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
     },
     {
       "key": "release-retail-sales-20261216",
@@ -200,6 +170,36 @@
   ],
   "recent_auctions": [
     {
+      "date": "2026-12-10",
+      "term": "4-Week",
+      "type": "Bill",
+      "offering_amt": 100000000000.0,
+      "high_yield": 4.175,
+      "bid_to_cover": 2.92,
+      "indirect_pct": 70.7,
+      "dealer_pct": 27.4
+    },
+    {
+      "date": "2026-12-10",
+      "term": "8-Week",
+      "type": "Bill",
+      "offering_amt": 95000000000.0,
+      "high_yield": 4.286,
+      "bid_to_cover": 2.53,
+      "indirect_pct": 43.3,
+      "dealer_pct": 50.9
+    },
+    {
+      "date": "2026-12-10",
+      "term": "30-Year",
+      "type": "Bond",
+      "offering_amt": 22000000000.0,
+      "high_yield": 5.3,
+      "bid_to_cover": 2.57,
+      "indirect_pct": 70.8,
+      "dealer_pct": 8.1
+    },
+    {
       "date": "2026-12-09",
       "term": "17-Week",
       "type": "Bill",
@@ -278,16 +278,6 @@
       "bid_to_cover": 2.79,
       "indirect_pct": 65.0,
       "dealer_pct": 30.9
-    },
-    {
-      "date": "2026-12-02",
-      "term": "17-Week",
-      "type": "Bill",
-      "offering_amt": 75000000000.0,
-      "high_yield": 4.438,
-      "bid_to_cover": 2.9,
-      "indirect_pct": 58.2,
-      "dealer_pct": 35.2
     }
   ],
   "blackout": {
@@ -297,51 +287,45 @@
   },
   "missing": [],
   "complete": true,
-  "unresolved": [],
+  "unresolved": [
+    "construction-spending",
+    "durable-goods",
+    "employment",
+    "factory-orders",
+    "housing-starts",
+    "trade-balance"
+  ],
   "release_ids": {
     "claims": 180,
-    "construction-spending": 229,
     "cpi": 10,
-    "durable-goods": 95,
-    "employment": 50,
     "existing-home-sales": 291,
-    "factory-orders": 95,
     "gdp": 53,
-    "housing-starts": 27,
     "industrial-production": 13,
     "jolts": 192,
     "michigan": 91,
     "new-home-sales": 97,
     "pce": 54,
     "ppi": 46,
-    "retail-sales": 9,
-    "trade-balance": 51
+    "retail-sales": 9
   },
   "collect": {
-    "status": "ok",
-    "as_of": "2026-12-09",
-    "collected_at": "2026-12-10T07:01:54+09:00",
+    "status": "partial",
+    "as_of": "2026-12-10",
+    "collected_at": "2026-12-11T07:01:16+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
-    "response": "ok",
-    "required_ok": true,
-    "missing": [],
+    "response": "missing: unresolved:construction-spending, unresolved:durable-goods, unresolved:employment, unresolved:factory-orders, unresolved:housing-starts, unresolved:trade-balance",
+    "required_ok": false,
+    "missing": [
+      "unresolved:construction-spending",
+      "unresolved:durable-goods",
+      "unresolved:employment",
+      "unresolved:factory-orders",
+      "unresolved:housing-starts",
+      "unresolved:trade-balance"
+    ],
     "empty": "has_data"
   },
   "collection_events": [
-    {
-      "key": "release-existing-home-sales-20261209",
-      "kind": "release",
-      "name_ko": "기존주택 판매",
-      "date": "2026-12-09",
-      "time_et": "10:00",
-      "time_kst": "2026-12-10 00:00",
-      "status": "confirmed",
-      "source": "NAR 공표 일정(FRED)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
     {
       "key": "release-claims-20261210",
       "kind": "release",

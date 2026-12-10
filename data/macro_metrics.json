@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-10 06:52 KST",
-  "report_date": "2026-12-09",
+  "generated": "2026-12-11 06:52 KST",
+  "report_date": "2026-12-10",
   "schema": 2,
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
   "book_state": "ok",
-  "growth_score": 0.068,
-  "inflation_score": 0.85,
+  "growth_score": 0.104,
+  "inflation_score": 0.72,
   "growth_diffusion": 0.611,
   "inflation_diffusion": 0.833,
   "axis_summary": {
     "Labor": {
       "label_ko": "고용",
-      "score": 0.107,
+      "score": 0.216,
       "direction": "보합",
       "strength": "미미",
-      "breadth_ko": "일곱 중 둘이 개선, 둘이 악화, 셋은 보합",
+      "breadth_ko": "일곱 중 셋이 개선, 하나가 악화, 셋은 보합",
       "support": 0,
       "improving": 5,
       "total": 7,
@@ -28,12 +28,12 @@
           "previous": 0.37
         },
         {
-          "label_ko": "계속 실업수당 청구",
-          "name": "Continuing Jobless Claims",
-          "direction": "악화",
-          "strength": "완만",
-          "actual": 1730000.0,
-          "previous": 1686000.0
+          "label_ko": "신규 실업수당 청구",
+          "name": "Initial Jobless Claims",
+          "direction": "개선",
+          "strength": "미미",
+          "actual": 193000.0,
+          "previous": 181000.0
         },
         {
           "label_ko": "구인건수(JOLTS)",
@@ -111,7 +111,7 @@
     },
     "Inflation": {
       "label_ko": "물가",
-      "score": 0.85,
+      "score": 0.72,
       "direction": "재가속",
       "strength": "완만",
       "breadth_ko": "여섯 중 셋이 재가속, 셋은 교착",
@@ -119,14 +119,6 @@
       "improving": 5,
       "total": 6,
       "leaders": [
-        {
-          "label_ko": "소비자물가 전월비",
-          "name": "CPI MoM",
-          "direction": "재가속",
-          "strength": "뚜렷",
-          "actual": 0.35,
-          "previous": 0.65
-        },
         {
           "label_ko": "생산자물가",
           "name": "PPI Final Demand MoM",
@@ -136,21 +128,29 @@
           "previous": 1.41
         },
         {
+          "label_ko": "소비자물가 전월비",
+          "name": "CPI MoM",
+          "direction": "재가속",
+          "strength": "뚜렷",
+          "actual": -0.08,
+          "previous": 0.35
+        },
+        {
           "label_ko": "근원 소비자물가 전월비",
           "name": "Core CPI MoM",
           "direction": "재가속",
           "strength": "뚜렷",
-          "actual": 0.3,
-          "previous": 0.33
+          "actual": 0.24,
+          "previous": 0.3
         }
       ]
     }
   },
   "axis_scores": {
-    "Labor": 0.107,
+    "Labor": 0.216,
     "Activity": -0.323,
     "Consumption": 0.42,
-    "Inflation": 0.85
+    "Inflation": 0.72
   },
   "indicators": [
     {
@@ -190,24 +190,24 @@
       "fred_id": "ICSA",
       "transform": "level",
       "units": "",
-      "direction": "보합",
+      "direction": "개선",
       "strength": "미미",
       "polarity": -1,
       "window": 4,
-      "momentum_z": -0.141,
-      "signed_z": 0.141,
-      "actual": 181000.0,
-      "previous": 191000.0,
-      "ref_period": "2026-11-28",
-      "vs_prev": "개선",
+      "momentum_z": -0.46,
+      "signed_z": 0.46,
+      "actual": 193000.0,
+      "previous": 181000.0,
+      "ref_period": "2026-12-05",
+      "vs_prev": "악화",
       "trend": {
         "window": 4,
         "label_ko": "4주 평균",
-        "prior_avg": 195250.0,
-        "recent_avg": 194000.0
+        "prior_avg": 195750.0,
+        "recent_avg": 191750.0
       },
-      "trend_cell_ko": "보합 · 4주 평균 195K → 194K",
-      "is_new": false
+      "trend_cell_ko": "개선(미미) · 4주 평균 196K → 192K",
+      "is_new": true
     },
     {
       "name": "Initial Claims 4-wk MA",
@@ -222,20 +222,20 @@
       "strength": "미미",
       "polarity": -1,
       "window": 4,
-      "momentum_z": -0.186,
-      "signed_z": 0.186,
-      "actual": 194000.0,
-      "previous": 196500.0,
-      "ref_period": "2026-11-28",
+      "momentum_z": -0.221,
+      "signed_z": 0.221,
+      "actual": 191750.0,
+      "previous": 194000.0,
+      "ref_period": "2026-12-05",
       "vs_prev": "개선",
       "trend": {
         "window": 4,
         "label_ko": "4주 평균",
-        "prior_avg": 197250.0,
-        "recent_avg": 195937.5
+        "prior_avg": 196500.0,
+        "recent_avg": 194937.5
       },
-      "trend_cell_ko": "보합 · 4주 평균 197K → 196K",
-      "is_new": false
+      "trend_cell_ko": "보합 · 4주 평균 196K → 195K",
+      "is_new": true
     },
     {
       "name": "Continuing Jobless Claims",
@@ -246,24 +246,24 @@
       "fred_id": "CCSA",
       "transform": "level",
       "units": "",
-      "direction": "악화",
-      "strength": "완만",
+      "direction": "보합",
+      "strength": "미미",
       "polarity": -1,
       "window": 4,
-      "momentum_z": 0.657,
-      "signed_z": -0.657,
-      "actual": 1730000.0,
-      "previous": 1686000.0,
-      "ref_period": "2026-11-21",
-      "vs_prev": "악화",
+      "momentum_z": 0.246,
+      "signed_z": -0.246,
+      "actual": 1661000.0,
+      "previous": 1712000.0,
+      "ref_period": "2026-11-28",
+      "vs_prev": "개선",
       "trend": {
         "window": 4,
         "label_ko": "4주 평균",
-        "prior_avg": 1709250.0,
-        "recent_avg": 1725250.0
+        "prior_avg": 1706750.0,
+        "recent_avg": 1712750.0
       },
-      "trend_cell_ko": "악화(완만) · 4주 평균 1,709K → 1,725K",
-      "is_new": false
+      "trend_cell_ko": "보합 · 4주 평균 1,707K → 1,713K",
+      "is_new": true
     },
     {
       "name": "Nonfarm Payrolls (chg)",
@@ -459,7 +459,7 @@
         "recent_avg": 3726666.667
       },
       "trend_cell_ko": "악화(뚜렷) · 3개월 평균 4,040K → 3,727K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Real GDP Growth QoQ (ann.)",
@@ -558,20 +558,20 @@
       "strength": "뚜렷",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 1.863,
-      "signed_z": 1.863,
-      "actual": 0.35,
-      "previous": 0.65,
-      "ref_period": "2026-10-01",
+      "momentum_z": 1.273,
+      "signed_z": 1.273,
+      "actual": -0.08,
+      "previous": 0.35,
+      "ref_period": "2026-11-01",
       "vs_prev": "하락",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 0.041,
-        "recent_avg": 0.465
+        "prior_avg": 0.016,
+        "recent_avg": 0.305
       },
-      "trend_cell_ko": "재가속(뚜렷) · 3개월 평균 +0.04% → +0.46%",
-      "is_new": false
+      "trend_cell_ko": "재가속(뚜렷) · 3개월 평균 +0.02% → +0.31%",
+      "is_new": true
     },
     {
       "name": "Core CPI MoM",
@@ -586,20 +586,20 @@
       "strength": "뚜렷",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 1.273,
-      "signed_z": 1.273,
-      "actual": 0.3,
-      "previous": 0.33,
-      "ref_period": "2026-10-01",
+      "momentum_z": 1.079,
+      "signed_z": 1.079,
+      "actual": 0.24,
+      "previous": 0.3,
+      "ref_period": "2026-11-01",
       "vs_prev": "하락",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 0.136,
-        "recent_avg": 0.307
+        "prior_avg": 0.163,
+        "recent_avg": 0.292
       },
-      "trend_cell_ko": "재가속(뚜렷) · 3개월 평균 +0.14% → +0.31%",
-      "is_new": false
+      "trend_cell_ko": "재가속(뚜렷) · 3개월 평균 +0.16% → +0.29%",
+      "is_new": true
     },
     {
       "name": "PPI Final Demand MoM",
@@ -855,42 +855,413 @@
     }
   ],
   "new_releases": [
-    "Existing Home Sales"
+    "Initial Jobless Claims",
+    "Initial Claims 4-wk MA",
+    "Continuing Jobless Claims",
+    "CPI MoM",
+    "Core CPI MoM"
   ],
   "anatomy_releases": [],
   "introduced": [],
   "introduced_since": {},
   "headline_releases": [
     {
-      "key": "existing-home-sales",
-      "label": "기존주택 판매",
-      "tier": 2,
-      "agency": "NAR",
-      "url": "https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales",
+      "key": "cpi",
+      "label": "소비자물가(CPI)",
+      "tier": 1,
+      "agency": "BLS",
+      "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
       "role": "scored",
-      "primary": "Existing Home Sales",
-      "max_abs_z": 2.444,
+      "primary": "CPI MoM",
+      "max_abs_z": 1.273,
       "indicators": [
         {
-          "name": "Existing Home Sales",
-          "axis": "Activity",
-          "actual": 3490000.0,
-          "previous": 3720000.0,
+          "name": "CPI MoM",
+          "axis": "Inflation",
+          "actual": -0.08,
+          "previous": 0.35,
           "ref_period": "2026-11-01",
-          "momentum_z": -2.444,
-          "fred_id": "EXHOSLUSM495S",
+          "momentum_z": 1.273,
+          "fred_id": "CPIAUCSL",
+          "transform": "mom_pct",
+          "units": "%"
+        },
+        {
+          "name": "Core CPI MoM",
+          "axis": "Inflation",
+          "actual": 0.24,
+          "previous": 0.3,
+          "ref_period": "2026-11-01",
+          "momentum_z": 1.079,
+          "fred_id": "CPILFESL",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [
+        {
+          "label": "에너지",
+          "fred_id": "CPIENGSL",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "에너지"
+          ],
+          "actual": -4.6,
+          "cite_values": [
+            -4.6
+          ],
+          "cite_forms": [
+            [
+              -4.6,
+              ""
+            ]
+          ],
+          "text_value": -4.6,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "식품",
+          "fred_id": "CPIUFDSL",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "식품",
+            "먹거리"
+          ],
+          "actual": 0.5,
+          "cite_values": [
+            0.5
+          ],
+          "cite_forms": [
+            [
+              0.5,
+              ""
+            ]
+          ],
+          "text_value": 0.5,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "주거비",
+          "fred_id": "CUSR0000SAH1",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "주거비",
+            "주거",
+            "shelter"
+          ],
+          "actual": 0.4,
+          "cite_values": [
+            0.4
+          ],
+          "cite_forms": [
+            [
+              0.4,
+              ""
+            ]
+          ],
+          "text_value": 0.4,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "중고차",
+          "fred_id": "CUSR0000SETA02",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "중고차"
+          ],
+          "actual": -1.6,
+          "cite_values": [
+            -1.6
+          ],
+          "cite_forms": [
+            [
+              -1.6,
+              ""
+            ]
+          ],
+          "text_value": -1.6,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "의료",
+          "fred_id": "CPIMEDSL",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "의료"
+          ],
+          "actual": 0,
+          "cite_values": [
+            0
+          ],
+          "cite_forms": [
+            [
+              0,
+              ""
+            ]
+          ],
+          "text_value": 0.0,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "휘발유",
+          "fred_id": "CUSR0000SETB01",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "휘발유",
+            "가솔린"
+          ],
+          "actual": -8.6,
+          "cite_values": [
+            -8.6
+          ],
+          "cite_forms": [
+            [
+              -8.6,
+              ""
+            ]
+          ],
+          "text_value": -8.6,
+          "ref_period": "2026-11-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-10",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "에너지",
+            "fred_id": "CPIENGSL",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": -4.558241254332051,
+            "text_ok": true,
+            "text_value": -4.6
+          },
+          {
+            "label": "식품",
+            "fred_id": "CPIUFDSL",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 0.5219603900787684,
+            "text_ok": true,
+            "text_value": 0.5
+          },
+          {
+            "label": "주거비",
+            "fred_id": "CUSR0000SAH1",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 0.4081029675179648,
+            "text_ok": true,
+            "text_value": 0.4
+          },
+          {
+            "label": "중고차",
+            "fred_id": "CUSR0000SETA02",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": -1.5665810854367357,
+            "text_ok": true,
+            "text_value": -1.6
+          },
+          {
+            "label": "의료",
+            "fred_id": "CPIMEDSL",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": -0.0344147395811345,
+            "text_ok": true,
+            "text_value": 0.0
+          },
+          {
+            "label": "휘발유",
+            "fred_id": "CUSR0000SETB01",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": -8.583901931305649,
+            "text_ok": true,
+            "text_value": -8.6
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    },
+    {
+      "key": "claims",
+      "label": "신규 실업수당 청구",
+      "tier": 2,
+      "agency": "DOL",
+      "url": "https://www.dol.gov/ui/data.pdf",
+      "role": "scored",
+      "primary": "Initial Jobless Claims",
+      "max_abs_z": 0.46,
+      "indicators": [
+        {
+          "name": "Initial Jobless Claims",
+          "axis": "Labor",
+          "actual": 193000.0,
+          "previous": 181000.0,
+          "ref_period": "2026-12-05",
+          "momentum_z": -0.46,
+          "fred_id": "ICSA",
+          "transform": "level",
+          "units": ""
+        },
+        {
+          "name": "Initial Claims 4-wk MA",
+          "axis": "Labor",
+          "actual": 191750.0,
+          "previous": 194000.0,
+          "ref_period": "2026-12-05",
+          "momentum_z": -0.221,
+          "fred_id": "IC4WSA",
+          "transform": "level",
+          "units": ""
+        },
+        {
+          "name": "Continuing Jobless Claims",
+          "axis": "Labor",
+          "actual": 1661000.0,
+          "previous": 1712000.0,
+          "ref_period": "2026-11-28",
+          "momentum_z": 0.246,
+          "fred_id": "CCSA",
           "transform": "level",
           "units": ""
         }
       ],
-      "components": [],
+      "components": [
+        {
+          "label": "계절조정 전 청구",
+          "fred_id": "ICNSA",
+          "transform": "level",
+          "unit": "건",
+          "aliases": [
+            "계절조정 전",
+            "원계열"
+          ],
+          "actual": 264267,
+          "cite_values": [
+            264267,
+            264.267
+          ],
+          "cite_forms": [
+            [
+              264267,
+              ""
+            ],
+            [
+              264.267,
+              "천"
+            ]
+          ],
+          "text_value": 264267.0,
+          "ref_period": "2026-12-05"
+        },
+        {
+          "label": "보험 실업률",
+          "fred_id": "IURSA",
+          "transform": "level",
+          "unit": "%",
+          "aliases": [
+            "보험 실업률",
+            "피보험 실업률"
+          ],
+          "actual": 1.1,
+          "cite_values": [
+            1.1
+          ],
+          "cite_forms": [
+            [
+              1.1,
+              ""
+            ]
+          ],
+          "text_value": 1.1,
+          "ref_period": "2026-11-28"
+        }
+      ],
       "anatomy": {
-        "release_date": null,
-        "round": "no_registry",
-        "candidates": []
+        "release_date": "2026-12-10",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "계절조정 전 청구",
+            "fred_id": "ICNSA",
+            "transform": "level",
+            "unit": "건",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-12-05",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 264267.0,
+            "text_ok": true,
+            "text_value": 264267.0
+          },
+          {
+            "label": "보험 실업률",
+            "fred_id": "IURSA",
+            "transform": "level",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-28",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 1.1,
+            "text_ok": true,
+            "text_value": 1.1
+          }
+        ]
       },
-      "anatomy_status": "text",
-      "anatomy_reason": "no_registry"
+      "anatomy_status": "complete",
+      "anatomy_reason": null
     }
   ],
   "last_seen": {
@@ -899,16 +1270,16 @@
       7739.0
     ],
     "Initial Jobless Claims": [
-      "2026-11-28",
-      181000.0
+      "2026-12-05",
+      193000.0
     ],
     "Initial Claims 4-wk MA": [
-      "2026-11-28",
-      194000.0
+      "2026-12-05",
+      191750.0
     ],
     "Continuing Jobless Claims": [
-      "2026-11-21",
-      1730000.0
+      "2026-11-28",
+      1661000.0
     ],
     "Nonfarm Payrolls (chg)": [
       "2026-11-01",
@@ -951,12 +1322,12 @@
       48.0
     ],
     "CPI MoM": [
-      "2026-10-01",
-      0.35
+      "2026-11-01",
+      -0.08
     ],
     "Core CPI MoM": [
-      "2026-10-01",
-      0.3
+      "2026-11-01",
+      0.24
     ],
     "PPI Final Demand MoM": [
       "2026-10-01",
@@ -1005,8 +1376,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-09",
-    "collected_at": "2026-12-10T06:52:47+09:00",
+    "as_of": "2026-12-10",
+    "collected_at": "2026-12-11T06:52:42+09:00",
     "source": "FRED (macro_metrics)",
     "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -1019,7 +1390,7 @@
       "econ:no_value:CPI YoY": {
         "fred_id": "CPIAUCSL",
         "transform": "yoy_pct",
-        "ref_period": "2026-10",
+        "ref_period": "2026-11",
         "lacking": [
           "2025-10"
         ],
@@ -1030,7 +1401,7 @@
       "econ:no_value:Core CPI YoY": {
         "fred_id": "CPILFESL",
         "transform": "yoy_pct",
-        "ref_period": "2026-10",
+        "ref_period": "2026-11",
         "lacking": [
           "2025-10"
         ],

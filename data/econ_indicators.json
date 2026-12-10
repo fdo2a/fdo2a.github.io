@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10 06:52 KST",
+  "generated": "2026-12-11 06:52 KST",
   "source": "FRED via collect_market_data.py",
   "note": "Actual/Previous/ref_period are authoritative FRED values. Forecast/consensus and release dates are NOT here — the agent adds those from web only for recently-released indicators. ISM, S&P Global US PMI and Conference Board consumer confidence are in macro_lens.json. ADP and NY Fed inflation expectations are web-sourced. role=anatomy rows (Philly Fed) are dissected but never scored.",
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
@@ -21,10 +21,10 @@
       "fred_id": "ICSA",
       "transform": "level",
       "units": "",
-      "actual": 181000.0,
-      "previous": 191000.0,
-      "ref_period": "2026-11-28",
-      "vs_prev": "개선"
+      "actual": 193000.0,
+      "previous": 181000.0,
+      "ref_period": "2026-12-05",
+      "vs_prev": "악화"
     },
     {
       "axis": "Labor",
@@ -32,9 +32,9 @@
       "fred_id": "IC4WSA",
       "transform": "level",
       "units": "",
-      "actual": 194000.0,
-      "previous": 196500.0,
-      "ref_period": "2026-11-28",
+      "actual": 191750.0,
+      "previous": 194000.0,
+      "ref_period": "2026-12-05",
       "vs_prev": "개선"
     },
     {
@@ -43,10 +43,10 @@
       "fred_id": "CCSA",
       "transform": "level",
       "units": "",
-      "actual": 1730000.0,
-      "previous": 1686000.0,
-      "ref_period": "2026-11-21",
-      "vs_prev": "악화"
+      "actual": 1661000.0,
+      "previous": 1712000.0,
+      "ref_period": "2026-11-28",
+      "vs_prev": "개선"
     },
     {
       "axis": "Labor",
@@ -164,9 +164,9 @@
       "fred_id": "CPIAUCSL",
       "transform": "mom_pct",
       "units": "%",
-      "actual": 0.35,
-      "previous": 0.65,
-      "ref_period": "2026-10-01",
+      "actual": -0.08,
+      "previous": 0.35,
+      "ref_period": "2026-11-01",
       "vs_prev": "하락"
     },
     {
@@ -175,9 +175,9 @@
       "fred_id": "CPILFESL",
       "transform": "mom_pct",
       "units": "%",
-      "actual": 0.3,
-      "previous": 0.33,
-      "ref_period": "2026-10-01",
+      "actual": 0.24,
+      "previous": 0.3,
+      "ref_period": "2026-11-01",
       "vs_prev": "하락"
     },
     {
@@ -283,8 +283,8 @@
   ],
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-09",
-    "collected_at": "2026-12-10T06:52:29+09:00",
+    "as_of": "2026-12-10",
+    "collected_at": "2026-12-11T06:52:17+09:00",
     "source": "FRED",
     "response": "missing: no_value:CPI YoY, no_value:Core CPI YoY",
     "required_ok": false,
@@ -297,7 +297,7 @@
       "no_value:CPI YoY": {
         "fred_id": "CPIAUCSL",
         "transform": "yoy_pct",
-        "ref_period": "2026-10",
+        "ref_period": "2026-11",
         "lacking": [
           "2025-10"
         ],
@@ -308,7 +308,7 @@
       "no_value:Core CPI YoY": {
         "fred_id": "CPILFESL",
         "transform": "yoy_pct",
-        "ref_period": "2026-10",
+        "ref_period": "2026-11",
         "lacking": [
           "2025-10"
         ],

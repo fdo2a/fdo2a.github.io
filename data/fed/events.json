@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-09",
+  "report_date": "2026-12-10",
   "events": [
     {
       "key": "fomc-statement-20261209",
@@ -12,7 +12,7 @@
       "speaker": null,
       "role": null,
       "first_seen": "2026-12-09",
-      "fresh": true,
+      "fresh": false,
       "sources": [
         {
           "role": "statement",
@@ -44,7 +44,7 @@
           "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
           "ok": true,
           "note": "impersonate=safari",
-          "chars": 10216
+          "chars": 35512
         }
       ]
     },
@@ -59,7 +59,7 @@
       "speaker": null,
       "role": null,
       "first_seen": "2026-12-09",
-      "fresh": true,
+      "fresh": false,
       "sources": [
         {
           "role": "primary",
@@ -72,32 +72,15 @@
       ]
     }
   ],
-  "diff": {
-    "added": [],
-    "removed": [],
-    "changed": [
-      {
-        "before": "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
-        "after": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
-        "ratio": 0.872
-      },
-      {
-        "before": "The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee's 2 percent goal.",
-        "after": "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
-        "ratio": 0.621
-      }
-    ],
-    "kept": 7,
-    "previous": "2026-10-28"
-  },
+  "diff": null,
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-09",
-    "collected_at": "2026-12-10T07:00:51+09:00",
+    "as_of": "2026-12-10",
+    "collected_at": "2026-12-11T07:00:17+09:00",
     "source": "federalreserve.gov RSS",
     "response": "ok",
     "required_ok": true,
     "missing": [],
-    "empty": "has_data"
+    "empty": "confirmed_none"
   }
 }

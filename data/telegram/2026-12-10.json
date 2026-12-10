@@ -1,0 +1,514 @@
+{
+ "report_date": "2026-12-10",
+ "market": "us",
+ "collected_utc": "2026-12-10T21:58:23+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-08T22:42:23+00:00",
+  "kwusa": "2026-12-09T12:22:23+00:00",
+  "lim_econ": "2026-12-09T20:52:21+00:00",
+  "d_ticker": "2026-12-09T15:22:42+00:00",
+  "aethersemiconductor": "2026-12-09T13:37:39+00:00",
+  "FastStockNews": "2026-12-09T15:02:15+00:00",
+  "FastStockNewsUSA": "2026-12-09T16:40:49+00:00",
+  "insidertracking": "2026-12-09T21:56:47+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-08T22:42:23+00:00",
+   "last_id": 3024,
+   "last_dt": "2026-12-09T22:42:17+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-09T12:22:23+00:00",
+   "last_id": 61930,
+   "last_dt": "2026-12-10T14:32:11+00:00",
+   "read": 28
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-09T20:52:21+00:00",
+   "last_id": 2162,
+   "last_dt": "2026-12-09T22:41:47+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-09T15:22:42+00:00",
+   "last_id": 4393,
+   "last_dt": "2026-12-10T15:04:48+00:00",
+   "read": 16
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-09T13:37:39+00:00",
+   "last_id": 27624,
+   "last_dt": "2026-12-10T14:01:17+00:00",
+   "read": 34
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-09T15:02:15+00:00",
+   "last_id": 129296,
+   "last_dt": "2026-12-10T13:35:36+00:00",
+   "read": 92
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-09T16:40:49+00:00",
+   "last_id": 25288,
+   "last_dt": "2026-12-10T16:38:22+00:00",
+   "read": 43
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-09T21:56:47+00:00",
+   "last_id": 71457,
+   "last_dt": "2026-12-10T21:57:44+00:00",
+   "read": 92
+  }
+ },
+ "items": [
+  {
+   "id": "kwusa/61904",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-09T22:41:10+00:00",
+   "url": "https://t.me/kwusa/61904",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "필자는 12월 9일 미국 증시가 지수별로 엇갈렸다고 정리했다. S&P500은 0.01%, 나스닥은 0.16% 상승했고 필라델피아 반도체 지수는 3.29% 급등해 시장을 이끌었다. 반면 자동차 및 부품은 3.96% 하락하며 가장 부진했다. 필자는 연준이 금리를 인상하고 추가 인상 가능성을 시사한 점을 주요 변수로 짚었으며, 이에 따라 지수 상승 폭이 제한됐다고 진단했다. 개별 종목에서는 마이크론이 11.11% 올라 두드러졌다."
+  },
+  {
+   "id": "lim_econ/2162",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-09T22:41:47+00:00",
+   "url": "https://t.me/lim_econ/2162",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "연준은 기준금리를 25bp 올려 4.00~4.25%로 정하고 새 점도표에서 2027년 추가 인상을 시사했으며, 워시 의장은 물가 압력이 광범위하다고 강조했다는 소식이 전해졌다. 캐나다중앙은행은 2회 연속 25bp 인상해 기준금리를 2.75%로 올렸고, 맥클렘 총재가 정책금리가 중립 구간 중간에 이르렀다고 평가했다는 점도 주목받았다. 한편 EU는 중국과 미국의 경제적 압박에 대응할 무역 방어 수단을 강화하는 계획을 내놓았다는 소식이다."
+  },
+  {
+   "id": "hedgecat0301/3024",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-09T22:42:17+00:00",
+   "url": "https://t.me/hedgecat0301/3024",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "키움 한지영 애널리스트는 이번 12월 FOMC가 점도표 상향과 경제전망 상향으로 9월보다 매파적이었지만, 시장이 이미 내년 추가 인상 가능성을 반영해 왔기에 예상 범위 안의 회의였다고 진단했다. 워시 의장이 금융여건 긴축과 AI 자금조달 여건 악화를 인정하면서도 연준 피봇은 단기간에 어렵다고 본 점도 짚었다. 필자는 이번 회의가 새로운 악재보다 단기 불확실성 완화로 해석하는 것이 맞다고 보았다. 엔비디아의 재무제표 재작성 불필요 발표와 브로드컴의 호실적은 반도체 중심 코스피의 회복력을 뒷받침하는 요인으로 평가했다. 다만 오늘은 선물옵션 동시만기 수급과 미국 11월 CPI 경계심리로 변동성 장세가 예상되며, 종가가 하락하더라도 의미를 크게 부여할 필요는 없고 중기 회복 경로에 무게를 둬야 한다고 제시했다."
+  },
+  {
+   "id": "kwusa/61905",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-09T22:45:39+00:00",
+   "url": "https://t.me/kwusa/61905",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김진영",
+   "source": null,
+   "summary_ko": "키움 김진영 애널리스트는 12월 9일 종가 기준 미국 시장이 대형주 중심으로 소폭 오르고 업종별로는 원자재·산업재·기술이 강했다고 짚었다. 반면 헬스케어와 필수소비재는 약세였다고 진단했다. 필자는 이날 출시된 양자컴퓨팅, 나스닥100 연계 노트, 멀티에셋 크레딧, 장기 핵심 주식형 ETF 등 신규 상품들을 함께 소개하며, 테마와 구조별로 위험 요인이 다르니 투자 전 상품 구조를 살펴볼 필요가 있다고 봤다."
+  },
+  {
+   "id": "d_ticker/4379",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-09T22:48:41+00:00",
+   "url": "https://t.me/d_ticker/4379",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아 10-Q에 따르면 10월 25일 기준 일부 공급업체 선급자산은 80억 달러였고, 11월 실적에서 밝힌 공급업체 약정액 3,900억 달러와 비교하면 2% 수준이라고 한다. 이 내용은 11월 실적에는 없었고 12월 10-Q에서 처음 드러났다. 네오클라우드 약정 320억 달러는 금액이 이미 알려졌으나 대부분이 아직 발효되지 않았다는 점이 새롭게 확인됐다. 자금조달 지연, 부지·전력 확보 차질, 데이터센터 준공 일정 문제가 영향을 줄 수 있다는 견해도 나왔다. 거버넌스와 관련해서는 재무보고 내부통제에 중대한 취약점이 있었지만 과거 및 이번 분기 재무제표는 왜곡되지 않았다는 입장이 제시됐다. 수출통제 측면에서는 한 고객사에 대만에서 인도한 일부 통제 대상 제품이 미국 규정을 준수했는지 검토 중이며, 잠재 손실 규모는 아직 추정할 수 없다는 시각이 전해졌다. 이 밖에 젠슨 황 CEO가 복귀 후 약 1년간 연봉 1달러를 받는다는 소식도 있었다."
+  },
+  {
+   "id": "d_ticker/4382",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-10T01:15:50+00:00",
+   "url": "https://t.me/d_ticker/4382",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "브로드컴 어닝콜에서 혹 탄 CEO는 고객 데이터센터 일정 보고 이후 사이트별 진척도를 별도로 실사한다고 밝혔다. 약 40개 사이트를 추적한 결과 FY28에는 60%인 24곳만 실제 AI 컴퓨팅 설치가 이뤄질 것이라는 시각이다. 사이트 수 기준이라 전력 용량 기준 비중은 다를 수 있고, 60%의 높고 낮음은 후행 지표로 봐야 한다는 의견이다. 공급업체 측면에서는 웨이퍼·HBM·기판 확보를 위해 선급금을 지급할 계획이며, 이에 따른 현금 유출은 고객 예치금으로 상당 부분 상쇄될 것이라고 한다. 1Q FY27 가이던스는 매출 387억 달러, AI 반도체 260억 달러, GPM 71%, OPM 66%, CAPEX 14억 달러로 제시됐다. 메모리 탑재량이 늘어나는 XPU 매출 비중 확대로 GPM은 QoQ 2%p 하락할 전망이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25252",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-10T02:25:02+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25252",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "오펜하이머의 브라이언 슈워츠 애널리스트는 오라클이 12월 14일 발표할 FY27 2분기 실적을 앞두고 주가가 매력적이라고 평가했다. 다만 여러 리스크 요인을 짚으며 오라클이 성과를 입증해야 한다는 시각을 제시했다. 투자심리는 매우 부정적이지만 그 부정이 정점에 이른 것으로 보이며, 주가가 리스크를 상당 부분 반영해 리스크 대비 보상 비율이 괜찮다는 의견이다. 고객사 설문에서는 인프라·소프트웨어 지출이 견고하고 AI 투자 우선순위와 데이터베이스 마이그레이션 기회도 안정적이었으나, 지출 가속이나 AI 수익화의 뚜렷한 신호는 제한적이었다고 분석했다. 신용 리스크, 오픈AI 의존도, 네오클라우드 전환에 따른 수익성 불안이 남아 있다는 판단이다. 투자의견 아웃퍼폼은 유지하되 목표주가는 275달러에서 225달러로 낮췄다."
+  },
+  {
+   "id": "FastStockNewsUSA/25255",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-10T02:49:18+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25255",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "미국 하원이 12월 9일 임시예산안을 찬성 344표, 반대 74표로 통과시켰으나 상원은 패키지 법안의 토론 개시 절차 표결에서 60표에 못 미쳐 부결됐다는 소식이 전해졌다. 임시예산안은 2027년 3월 19일까지 예산을 기존 수준으로 연장하는 내용이며, 기존 예산이 12월 11일 자정에 만료되는 만큼 상원이 하원안을 그대로 통과시키거나 양원이 수정안에 합의하지 못하면 셧다운이 우려된다. 이란 전쟁 관련 예산 제한을 둘러싼 이견도 협상의 걸림돌로 지적됐다. 한편 셧다운이 해마다 되풀이되는 연례행사가 됐다며, 9~10월에 하던 것이 12월로 일정만 밀린 것일 뿐이라는 시각도 제시됐다."
+  },
+  {
+   "id": "FastStockNewsUSA/25267",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-10T06:06:57+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25267",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-12-10",
+   "summary_ko": "TSMC가 AI 컴퓨팅 수요에 힘입어 11월 매출이 전년 대비 64% 늘었다고 발표했다. 매출액은 5,619억 대만달러, 약 170억 달러였으며 10월과 비슷한 속도의 성장세가 이어지고 있다는 점이 전해졌다. 엔비디아와 애플에 반도체를 공급하는 TSMC의 실적이 AI 수요의 지속을 보여준다는 시각이 나온다. 아울러 애널리스트들은 2026년 4분기 매출이 평균 63% 증가할 것으로 내다보고 있다."
+  },
+  {
+   "id": "aethersemiconductor/27603",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-10T06:30:01+00:00",
+   "url": "https://t.me/aethersemiconductor/27603",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "일본은행이 12월 17~18일 금융정책결정회의에서 정책금리를 1.25%에서 1.50%로 25bp 올릴 것으로 전해졌다. 올해 세 번째 인상이며 1995년 이후 가장 높은 수준이다. 우에다 총재의 매 회의 적절한 판단 발언 이후 인상 기대가 커졌고, 토탄리서치와 토탄ICAP 데이터상 이달 인상 확률은 96%다. 일본은행이 기조적 물가가 2% 목표에 대체로 부합한다고 보고 물가 과열을 막는 데 정책 초점을 옮겼다는 시각이다. 엔화 약세와 유가 상승으로 인플레이션 위험이 커져 2027년에도 인상이 이어질 것이라는 의견도 나온다."
+  },
+  {
+   "id": "d_ticker/4385",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-10T07:14:39+00:00",
+   "url": "https://t.me/d_ticker/4385",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "SK하이닉스 이사회가 말레이시아에 대규모 후공정 시설을 세우기로 결정했다는 소식이 전해졌다. 이 시설에서는 패키지, 테스트, 모듈 조립을 모두 수행하며, 중국 쑤저우에 이은 두 번째 해외 거점이 된다. 목표 가동 시점은 2028년이다. 글쓴이는 삼성전자가 베트남에 테스트 라인 2곳을 짓고 인텔과 마이크론이 말레이시아 페낭에서 후공정 시설을 운영 중이라는 점을 함께 언급하며, 반도체 후공정이 동남아시아로 분산되고 있다는 흐름으로 보는 시각을 제시한다."
+  },
+  {
+   "id": "kwusa/61919",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-10T08:02:15+00:00",
+   "url": "https://t.me/kwusa/61919",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "키움증권 김승혁 애널리스트는 시스코가 FY1Q27 실적에서 매출과 EPS가 컨센서스를 웃돌며 15년 만의 최고 성장률을 기록했다고 짚었다. 이어 실적 발표 후 조정을 거쳤지만 주가가 반등했고, 수주 증가율 둔화와 하반기 EPS 전망 하향을 감안하면 수익성을 떠받칠 추가 동력이 필요하다고 진단했다. 필자는 비용 절감으로 영업이익률이 사상 최고치에 올랐으나 올해 성장률의 상당 부분이 가격 인상에서 나온 만큼 이제는 판매량 증가가 성장을 이어가야 한다고 봤다. 또한 국가 배후 해커의 엣지 장비 공격과 취약점 발견 가속으로 구형 장비 교체 필요성이 커졌고, 공공 부문을 시작으로 교체 수요가 민간으로 확산될 가능성을 제시했다. 필자는 2027년 1월과 2월 전후 공공 수주 확대 여부가 관건이며, 실제 수주로 이어질수록 주가 흐름에 긍정적이라고 전망했다."
+  },
+  {
+   "id": "kwusa/61925",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-10T11:39:07+00:00",
+   "url": "https://t.me/kwusa/61925",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "딥시크가 상하이 증시 상장을 준비 중이며 2027년 2월 초까지 상장 서류 제출을 목표로 한다는 소식이 전해졌다. 지난 10월 펀딩라운드에서 약 860억 달러로 평가받았던 딥시크의 기업가치가 2027년 IPO 때는 2,500억 달러로 크게 뛸 것으로 보인다는 전망도 함께 제시됐다. 이 규모라면 중국 본토 증시 사상 최대 IPO가 되며, 7월 상장한 창신메모리테크놀로지스(CXMT)의 시가총액 약 870억 달러보다 훨씬 크다는 시각이다."
+  },
+  {
+   "id": "aethersemiconductor/27618",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-10T11:39:52+00:00",
+   "url": "https://t.me/aethersemiconductor/27618",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "브로드컴 실적을 두고 JP모건 내 강세론은 다섯 번째 프런티어 고객 확보와 기대치를 웃돈 실적, 예상에 부합하는 F27 AI 매출 가이던스를 근거로 회사가 여전히 좋은 위치에 있다는 시각을 보인다. 반면 약세론은 낮은 기대치에도 가이던스가 충분하지 않고, 내재 반도체 매출총이익률이 하락하는 가운데 F28 AI 매출 가이던스에 대한 명확한 답이 없어 추정치를 올릴 근거가 부족하다고 본다. 여기에 과도하게 쌓인 포지션, 잉여현금흐름의 컨센서스 하회, 고객사 자금조달 의존 리스크가 더해져 양측의 해석이 엇갈리고 있다."
+  },
+  {
+   "id": "aethersemiconductor/27619",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-10T11:43:56+00:00",
+   "url": "https://t.me/aethersemiconductor/27619",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "홀리 상원의원이 데이터센터 건설을 1년간 전국적으로 금지하자고 제안했다는 소식이 전해졌다. 이는 납세자가 전력 비용 상승을 떠안지 않도록 AI 권리장전을 마련할 시간을 벌려는 취지라고 한다. 법안은 신규 건설뿐 아니라 기존 데이터센터의 업그레이드도 막되, 유틸리티 비용을 부담하는 등 정해진 요건을 갖춘 프로젝트는 예외로 둔다. 이 시각에 따르면 요건을 충족하지 못한 데이터센터는 법 시행 후 1년간 공사를 시작하거나 계속할 수 없어, 법안이 통과되면 현재 진행 중인 공사도 영향을 받을 수 있다는 의견이다."
+  },
+  {
+   "id": "kwusa/61926",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-10T12:02:08+00:00",
+   "url": "https://t.me/kwusa/61926",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "벤징가는 중국발 경쟁 심화로 샌디스크의 글로벌 NAND 매출 점유율이 줄고 있다고 보도했다. 카운터포인트 리서치에 따르면 26년 3분기 샌디스크 점유율은 11%로 전분기와 같았지만 전년 동기 12%보다 낮았고, 중국 YMTC는 같은 기간 10%에서 13%로 올라섰다. 이 매체는 메모리 가격 상승이 소비자용 전자기기 가격에 전가되면서 27년 소비자 수요가 약세를 이어갈 것으로 보여 샌디스크 점유율에 추가 압력이 될 것이라는 시각을 내놓았다. 아울러 미국의 중국 대상 반도체 기술 수출 제재 강화도 변수로 짚었다. 소비자 시장 부진은 기업용 스토리지 중심으로의 사업 전환도 어렵게 할 수 있다는 의견이다. 한편 YMTC의 3분기 NAND 출하량이 전년 대비 약 50% 늘어 공급과잉 우려로 이어지고 샌디스크의 가격 결정력이 더 약해질 수 있다는 분석도 나왔다. 이날 프리마켓에서 샌디스크 주가는 1.6% 하락했다."
+  },
+  {
+   "id": "kwusa/61928",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-10T12:36:08+00:00",
+   "url": "https://t.me/kwusa/61928",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "어도비는 경영진이 제시한 매출 가이던스가 월가 컨센서스를 밑돌면서 프리마켓에서 6.3% 하락했다. 비트코인이 4.8만 달러대로 다시 밀리자 코인베이스, 로빈후드, 스트래티지 등 가상화폐 관련주도 약세를 보였다. 골드만삭스는 타겟의 경쟁 여건이 나빠지고 소비자 인식도 부정적으로 바뀌고 있다고 지적하며 투자의견을 중립에서 매도로 낮췄고, 타겟은 프리마켓에서 3.5% 내렸다. 반면 브로드컴은 컨센서스를 웃도는 실적을 발표해 프리마켓에서 1.9% 오르는 모습을 보였다."
+  },
+  {
+   "id": "kwusa/61929",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-10T13:04:07+00:00",
+   "url": "https://t.me/kwusa/61929",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "씨티 애널리스트는 브로드컴의 중국 시장과 네오클라우드 관련 익스포저가 낮은 점이 투자매력이 된다는 시각을 제시했다. 중국 수출규제 강화나 네오클라우드 기업의 자금조달 리스크에 상대적으로 덜 노출돼 있다는 것이다. 이를 근거로 브로드컴을 27년 반도체 섹터 톱픽으로 지정했다. 알파벳 비중이 높은 고객 집중도 문제는 프런티어 AI 모델 기업의 매출 비중 확대로 완화될 것이라는 의견도 덧붙였다. 투자의견 매수와 목표주가 515달러는 유지했다."
+  },
+  {
+   "id": "FastStockNewsUSA/25279",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-10T13:44:05+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25279",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "달러 지수는 단기적으로 소폭 올라 104.9 수준에서 거래되고 있다. 미국 주식 선물은 단기간 소폭 내렸고, 나스닥 100 선물은 1.1% 하락했다. 10년물 미국 국채 수익률은 단기적으로 상승해 4.962%에 거래되고 있다는 내용이다."
+  },
+  {
+   "id": "aethersemiconductor/27621",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-10T13:48:04+00:00",
+   "url": "https://t.me/aethersemiconductor/27621",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "TSMC의 11월 매출은 5,619억 대만달러로 전년 대비 64% 증가했고, 10~11월 잠정 매출은 JP모건 4분기 추정치의 약 67%에 이른다. 이를 근거로 JP모건은 4분기 매출이 가이던스 중상단을 향하고 있다고 보며, BIS 규제에 따른 중국 고객향 선단 공정 출하 중단도 가이던스 미달을 가져올 만큼 중대하지는 않다는 시각이다. 2027년 GM은 가격 인상과 대만달러 약세가 N2 감가상각비 급증과 해외 팹 희석 효과를 상쇄하면서 60% 중반 수준에 머물 것이라는 의견이다. 2027년 capex는 800억~850억 달러로 가이던스될 가능성이 높지만 연중 상향될 수 있다는 전망이며, A16 증설은 수요 신호에 따라 1~2분기 연기될 가능성도 열어 두었다."
+  },
+  {
+   "id": "d_ticker/4392",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-10T14:28:52+00:00",
+   "url": "https://t.me/d_ticker/4392",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "블룸에너지가 미국 22개 업종 의사결정권자 213명을 대상으로 한 설문에서, 응답 기업의 82%가 전력 조달을 핵심 경영 우선순위로 꼽았고 73%는 지난 1년간 조달이 어려워졌다고 답했다. 또 86%는 향후 2년간 전기요금 상승이 더 큰 문제가 될 것으로 보았으며, 신규·증설 시설에 전력망 대신 자체 발전을 도입하기로 한 기업은 51%였다. 이에 따라 100% 자체 발전으로 가동되는 시설 비중이 2035년 34%로 늘어날 것이라는 시각이 제시됐고, 특히 AI 반도체 제조업은 2030년까지 전체 시설의 41%가 완전 자가 발전으로 운영될 것이라는 전망이 나왔다."
+  },
+  {
+   "id": "kwusa/61930",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-10T14:32:11+00:00",
+   "url": "https://t.me/kwusa/61930",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "골드만삭스의 Kate McShane 애널리스트는 타겟 주가가 2026년 크게 올랐지만 실적 성장세에 대한 불안이 커지고 있다는 시각을 내놓았다. 그는 소매 업계 경쟁이 심해져 타겟의 전망이 밝다고 보기 어렵고, 소셜미디어 여론 등으로 소비자 인식도 나빠지고 있다고 짚었다. 여기에 불리한 기저효과가 겹쳐 매출 성장률이 낮게 나타날 것이라는 의견이다. 이익 측면에서는 인건비, 제품구성, IT 인프라 지출 등 비용 부담이 커져 이익 성장 전망이 부정적이라고 평가했다. 타겟 매출의 약 30%를 차지하는 의류와 가정용품 부문의 판매가 저조해 개선이 없다면 성장 불안은 더 커질 것이라는 견해도 덧붙였다. 이에 따라 투자의견을 중립에서 매도로 낮추고 목표주가를 168달러에서 138달러로 하향 조정했다."
+  },
+  {
+   "id": "FastStockNewsUSA/25288",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-10T16:38:22+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25288",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아가 투자한 데이터센터 개발사 엔스케일이 앤스로픽을 위해 웨스트버지니아에서 추진하던 450억 달러 규모 프로젝트를 자금 조달이 마무리되지 않아 중단했고, 애니스케일 인수 계획도 접었다는 소식이 전해졌다. 이 일로 클라우드 업계가 크게 흔들렸고, 근원 인플레이션이 14개월 만의 최고치를 찍고 연준의 매파적 기조까지 겹쳐 압박받던 S&P 500 지수가 이날 1.7% 떨어졌다. 이번 사태를 두고는 자금 조달이 갈수록 어려워지는 상황에서 AI 인프라를 어떻게 재원 마련할지라는 업계의 근본 과제가 다시 드러났다는 시각이 나온다."
+  },
+  {
+   "id": "insidertracking/71448",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-10T21:04:22+00:00",
+   "url": "https://t.me/insidertracking/71448",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 증시는 연준의 매파적 통화정책 우려, AI 인프라 자금조달 불안, 연방정부 셧다운 가능성이 겹치며 주요 지수가 일제히 2.5% 이상 하락했다. 다우는 2.85%, S&P 500은 2.59%, 나스닥은 2.64% 밀렸고 VIX는 25.77% 급등했다. 이 글쓴이는 연준이 추가 긴축에 나설 수 있다는 기대가 시장에 반영됐다고 보는 시각이다. 반면 엔스케일의 데이터센터 공사 중단 보도와 엔비디아·캐터필러의 급락은 AI 인프라 투자에 대한 불안을 키운 요인으로 제시된다. 무역 휴전 연장과 브로드컴의 AI 매출 전망 상향 같은 긍정적 재료도 있었지만, 위험회피 심리를 되돌리기에는 부족했다는 해석이 담겼다."
+  },
+  {
+   "id": "insidertracking/71450",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-10T21:06:17+00:00",
+   "url": "https://t.me/insidertracking/71450",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 기업 섹터별 소식 중 AI·반도체·사이버보안·방산·자율주행·에너지·헬스케어 분야를 보면, 알파벳과 엔비디아, 메타 등 대형 기술주의 AI 모델 공개와 인프라 확장 소식이 두드러진다. 엔비디아는 AI 반도체를 판매 대신 임대하는 방안을 제안했고, 페르미 아메리카는 텍사스주 원자력 건설 지원금 대상으로 선정됐다. 이들 소식은 기업 발표를 전한 것이어서, 수요 전망과 투자 규모는 해당 기업의 시각으로 읽을 필요가 있다는 의견이 있다. 한편 금융·핀테크 항목은 원문이 잘려 있어 내용을 확인할 수 없다."
+  },
+  {
+   "id": "insidertracking/71451",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-10T21:07:37+00:00",
+   "url": "https://t.me/insidertracking/71451",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "시에나는 FY26 매출 65억달러(36% 증가)와 109억달러로 불어난 사상 최대 수주잔고를 발표했고, FY27 매출 가이던스를 86억달러 ±2억달러로 올렸다. 다만 1억2,800만달러 규모 재고 손상 비용과 2028년까지 이어질 수 있는 공급 부족이 부담으로 꼽혔다. 이에 따라 향후 관건은 대규모 백로그를 실제 매출로 전환하며 마진과 FY29 목표를 달성할 수 있느냐는 시각이 제시됐다. 본장에서는 주가가 12% 하락 마감했다."
+  },
+  {
+   "id": "insidertracking/71452",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-10T21:09:26+00:00",
+   "url": "https://t.me/insidertracking/71452",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "Planet Labs의 2027 회계연도 3분기 실적은 매출 1.071억 달러(YoY +32%)와 조정 EBITDA 930만 달러로 시장 예상을 웃돌았고, 조정 EPS도 흑자를 기록했다. 연간 조정 EBITDA 가이던스는 시장 예상보다 높게 제시됐지만, 연간 매출 가이던스와 4분기 매출 전망은 예상치를 밑돌았다. 이에 대해 실적 질은 양호하나 매출 성장 둔화 우려가 남아 있다는 시각이 함께 나왔고, 애프터마켓에서 주가는 11% 하락했다."
+  },
+  {
+   "id": "insidertracking/71455",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-10T21:18:44+00:00",
+   "url": "https://t.me/insidertracking/71455",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "코스트코의 2027 회계연도 1분기 실적은 매출 758억 달러로 전년 대비 13% 늘며 시장 예상치 750.4억 달러를 웃돌았고, EPS 5.66달러와 순이익 25억 달러도 예상을 넘었다는 내용이다. 회원제 수수료 매출은 14억 달러로 6% 증가에 그쳤다. 동일점포 매출은 전체 기준 11.0%, 조정 기준 7.7% 늘었으며, 미국에서 조정 기준 8.3%로 성장을 이끌었다는 시각이다. 애프터마켓에서는 주가가 0.2% 올랐다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-10",
+  "collected_at": "2026-12-11T07:00:15+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 28,
+  "summarized": 28,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
