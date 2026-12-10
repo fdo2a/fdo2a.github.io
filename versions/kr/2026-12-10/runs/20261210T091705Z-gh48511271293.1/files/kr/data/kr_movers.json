@@ -1,0 +1,95 @@
+{
+  "report_date": "2026-12-10",
+  "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "반도체와반도체장비",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "SK하이닉스",
+          "change_pct": 3.17,
+          "close": 1268000,
+          "value": 4067609
+        },
+        {
+          "name": "삼성전자",
+          "change_pct": 2.47,
+          "close": 186900,
+          "value": 4658277
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "은행",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "우리금융지주",
+          "change_pct": -2.39,
+          "close": 32650,
+          "value": 109833
+        },
+        {
+          "name": "신한지주",
+          "change_pct": -1.29,
+          "close": 91500,
+          "value": 156469
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "IT서비스",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "삼성에스디에스",
+          "change_pct": 5.76,
+          "close": 294000,
+          "value": 279565
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "전자장비와기기",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "LG이노텍",
+          "change_pct": 8.13,
+          "close": 332500,
+          "value": 92144
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-10",
+    "collected_at": "2026-12-10T18:10:11+09:00",
+    "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 57,
+    "expected": 60
+  }
+}

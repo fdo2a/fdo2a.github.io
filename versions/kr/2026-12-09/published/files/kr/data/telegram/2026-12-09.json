@@ -1,0 +1,333 @@
+{
+ "report_date": "2026-12-09",
+ "market": "kr",
+ "collected_utc": "2026-12-09T09:15:56+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-07T22:45:13+00:00",
+  "kwusa": "2026-12-07T23:35:42+00:00",
+  "lim_econ": "2026-12-07T22:39:22+00:00",
+  "d_ticker": "2026-12-08T08:45:16+00:00",
+  "aethersemiconductor": "2026-12-08T07:56:51+00:00",
+  "FastStockNews": "2026-12-08T08:52:16+00:00",
+  "FastStockNewsUSA": "2026-12-08T08:27:53+00:00",
+  "insidertracking": "2026-12-08T09:02:50+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-07T22:45:13+00:00",
+   "last_id": 3023,
+   "last_dt": "2026-12-08T22:42:23+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-07T23:35:42+00:00",
+   "last_id": 61901,
+   "last_dt": "2026-12-09T07:10:59+00:00",
+   "read": 5
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-07T22:39:22+00:00",
+   "last_id": 2159,
+   "last_dt": "2026-12-08T22:39:03+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-08T08:45:16+00:00",
+   "last_id": 4373,
+   "last_dt": "2026-12-09T03:33:46+00:00",
+   "read": 8
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-08T07:56:51+00:00",
+   "last_id": 27582,
+   "last_dt": "2026-12-09T06:42:28+00:00",
+   "read": 27
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-08T08:52:16+00:00",
+   "last_id": 129198,
+   "last_dt": "2026-12-09T08:28:36+00:00",
+   "read": 72
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-08T08:27:53+00:00",
+   "last_id": 25231,
+   "last_dt": "2026-12-09T09:11:37+00:00",
+   "read": 33
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-08T09:02:50+00:00",
+   "last_id": 71306,
+   "last_dt": "2026-12-09T09:14:57+00:00",
+   "read": 87
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27553",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-08T09:36:13+00:00",
+   "url": "https://t.me/aethersemiconductor/27553",
+   "market_basis": "default",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261208177600002",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_note": "분량 벗어남 168자"
+  },
+  {
+   "id": "aethersemiconductor/27556",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-08T11:53:18+00:00",
+   "url": "https://t.me/aethersemiconductor/27556",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 10월 WSTS 기준 전체 반도체 매출이 전년 대비 144% 늘었고 메모리 매출 증가율(423%)이 로직(41%)을 크게 웃돈다고 짚었다. 공급 부족 속에 DRAM과 HBM 가격이 높은 수준을 유지하고 있으며, TSMC의 선단 공정 생산능력 확충과 성숙 공정 파운드리 수요 회복이 이어지는 가운데 TSMC 설비투자 전망을 2027·2028년 900억·1,090억 달러로 상향했다는 시각이다. 또한 이번 업사이클이 50년 만에 가장 길다고 평가하면서도 재고 수준과 수급 격차, 리드타임을 근거로 정점 신호는 아직 보이지 않는다는 의견을 내놨다. 다만 HBM 가격 상승과 NAND 가격 인하 조짐의 부재, 파운드리 가격 인상 폭 등은 해석의 여지가 있는 관측으로 제시됐다."
+  },
+  {
+   "id": "FastStockNews/129127",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-08T13:05:53+00:00",
+   "url": "https://t.me/FastStockNews/129127",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "Nick Timiraos는 목요일 연준의 금리 인상이 사실상 확실하다고 전하면서, 관심은 내년에 인상을 몇 차례 더 할지로 옮겨가고 있다는 시각을 밝혔다. 그는 연준 내부에서 향후 긴축 경로를 두고 의견 차이가 커지고 있다고 짚었다. 인플레이션이 여전히 높고 기업의 가격 인상 압력도 가라앉지 않은 상황에서, 시장은 이미 식기 시작했지만 일부 연준 인사들은 통화정책이 아직 충분히 긴축적이지 않다고 보고 있다는 것이다. 이에 따라 내년 1월 추가 인상 여부와 연간 인상 횟수가 시장의 핵심 관심사로 떠올랐다는 의견이다."
+  },
+  {
+   "id": "d_ticker/4366",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-08T14:24:11+00:00",
+   "url": "https://t.me/d_ticker/4366",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "디웨이브퀀텀이 미국 방위·항공우주 기업 데이비슨 테크놀로지스(비상장)를 인수하는 주식매매계약을 체결했다고 밝혔다. 인수액은 공개되지 않았으며 2027년 1분기 중 완료될 예정이고, 인수 후 데이비슨은 100% 자회사로 운영된다. 데이비슨은 미사일 방어 시스템 설계와 관련 시뮬레이션 툴을 제공해 왔으며, 지난해 시작한 양자 컴퓨팅 서비스에는 디웨이브퀀텀의 장비가 쓰이고 있다. 이를 두고 디웨이브퀀텀이 데이비슨의 국방 네트워크로 미국 정부의 양자 기술 도입을 앞당기고 공공 부문 사업을 넓힐 것이라는 시각이 제시됐다. 아울러 데이비슨의 2026년 EBITDA가 100M달러 이상으로 예상되는 반면 디웨이브퀀텀은 올해 EBITDA가 133.7M달러 적자로 전망돼, 인수가 당장 실적 개선에 긍정적일 것이라는 의견도 나왔다."
+  },
+  {
+   "id": "d_ticker/4369",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-08T15:03:25+00:00",
+   "url": "https://t.me/d_ticker/4369",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "삼성전자가 구글, 젠틀몬스터, 워비파커와 협업해 선보이는 첫 AI 글래스 제품 '인텔리전트 아이웨어'를 소개하는 소식이다. 원문은 제품의 기능이나 출시 시기, 가격 등 구체적인 내용은 담고 있지 않으며, 삼성전자가 처음으로 내놓는 AI 글래스라는 점과 세 파트너사와의 협업이라는 점만 전하고 있다."
+  },
+  {
+   "id": "FastStockNews/129128",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-08T15:16:54+00:00",
+   "url": "https://t.me/FastStockNews/129128",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "UBS는 글로벌 사이버 보안 지출이 2026년 2,400억 달러에서 2029년 3,230억 달러로 늘어날 것으로 내다봤으며, AI 기반 공격의 확산과 양자내성 암호로의 전환이 기업의 보안 투자를 끌어올릴 것이라는 시각을 제시했다. 반면 Bernstein은 오픈소스 기술의 발전과 AI 연구소의 시장 진입으로 업계 경쟁이 치열해질 수 있다고 보며, 보안 지출의 증가가 곧바로 보안업체들의 이익 증가로 이어지지는 않을 것이라는 의견을 내놓았다."
+  },
+  {
+   "id": "hedgecat0301/3023",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-08T22:42:23+00:00",
+   "url": "https://t.me/hedgecat0301/3023",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "한지영 애널리스트는 필라델피아 반도체지수를 제외한 미국 증시가 반등에 성공한 배경으로 3분기 단위노동비용 하락에 따른 인플레이션 부담 완화를 꼽았다. 그는 12월 FOMC를 앞두고 25bp 인상 가능성이 사실상 확실시되는 가운데, 내년 추가 인상 대비 심리가 이미 반영돼 있어 긴축 발작으로 이어질 여지는 제한적이라고 진단했다. 특히 워시 의장이 최근 AI주 급락을 기대치 정상화로 볼지, 금융 안정 위협으로 볼지가 관건이며, 후자 쪽 기조라면 증시 위험선호 회복에 기여할 것으로 보았다. 아울러 외국인 순매도에도 자사주 매입과 증안펀드 기대감이 수급을 떠받치고 있다고 평가하며, 슈퍼위크 변동성은 불가피하나 5,000pt 초반에서 주식 비중 축소 전략의 실효성은 크지 않다는 기존 판단을 유지했다."
+  },
+  {
+   "id": "FastStockNews/129134",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-08T22:50:08+00:00",
+   "url": "https://t.me/FastStockNews/129134",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "SGC그룹이 2027년 정기 임원 인사에서 이우성 SGC에너지·SGC이앤씨 대표이사 사장을 부회장으로 선임하며, 두 회사 대표를 겸임한 지 4년 만의 승진이라는 소식이 전해졌다. 이 부회장은 SGC에너지 지분 19.59%를 보유한 최대주주이며, SGC에너지가 SGC이앤씨 보통주 56.79%를 쥐고 있는 가운데 이 부회장도 SGC이앤씨 지분 3.55%를 직접 보유하고 있다. 군산 AI 데이터센터는 SGC에너지의 발전 인프라로 전력을 확보하고 SGC이앤씨의 플랜트·첨단산업 시설 시공 역량으로 시설을 짓는 구상이며, 그룹은 이번 조직개편에서 AI 데이터센터 태스크포스를 정규 조직으로 바꿨다. 이에 따라 군산 사업을 궤도에 올리고 데이터센터를 그룹의 새 성장 축으로 키우는 과제가 이 부회장에게 주어졌다는 시각이 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27571",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-08T23:05:40+00:00",
+   "url": "https://t.me/aethersemiconductor/27571",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성전자가 자회사 SamsungElectronicsAmerica, Inc.를 통해 미국 법인 Modexus Solutions, Inc.의 지분 100%를 현금으로 취득해 경영권을 확보한다고 공시했다는 소식이다. 공시에 따르면 대상회사는 데이터센터 및 상업·산업용 공조기기를 개발·제조·공급하는 회사이며, 취득금액은 190,199억 원으로 적혔다. 예정일자는 기재되지 않았다."
+  },
+  {
+   "id": "d_ticker/4370",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-08T23:08:34+00:00",
+   "url": "https://t.me/d_ticker/4370",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성전자가 모덱서스 인수 계약을 체결했다는 소식이다. 인수 금액은 144억 6천만 달러이며, 이는 삼성전자 자기자본의 4.4%에 해당한다고 전해졌다. 거래는 2027년 3분기 내 종결될 예정이다."
+  },
+  {
+   "id": "aethersemiconductor/27572",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-08T23:44:45+00:00",
+   "url": "https://t.me/aethersemiconductor/27572",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건 아시아태평양 코멘트는 한국 증시가 올해 글로벌 흐름을 주도했고, 최근 1개월간 KOSPI가 5% 올라 해당 지역 주요 시장 가운데 가장 강했다는 점을 짚는다. 메모리와 AI 중심의 낙관론이 2027년까지 비중확대 의견의 근거이며, 그럼에도 밸류업 테마를 다시 볼 때라는 시각을 제시한다. 이 글은 국내 자금 흐름의 영향력 확대, 2027년 주주총회와 스튜어드십 코드 이행 여부라는 촉매, 현재 수준에 이른 주주환원, 그리고 밸류업 관련 바스켓의 움직임을 근거로 든다. 특히 외국인의 대규모 순매도 속에서 연기금 매수와 자사주 매입이 늘어나는 점을 들어, 국내 자금이 시장 방향을 좌우할 가능성이 크다는 의견을 내놓는다."
+  },
+  {
+   "id": "d_ticker/4371",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-09T02:07:11+00:00",
+   "url": "https://t.me/d_ticker/4371",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "프랑스 마크롱 대통령이 2050년 가동을 목표로 신규 원자로 8기를 건설하겠다고 발표하면서, 기존 6기 계획과 합쳐 14기를 짓고 추가 6기 건설 여부는 2030년까지 프랑스전력공사에 결정하라고 요구했다. 이 경우 총 20기가 건설되는 셈이다. 다만 차기 대선을 약 6개월 앞둔 시점의 발표라는 점에서 에너지 싱크탱크 네가와트는 이를 선거용 홍보에 그친다고 비판하고 있다는 시각도 있다."
+  },
+  {
+   "id": "d_ticker/4372",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-09T02:19:11+00:00",
+   "url": "https://t.me/d_ticker/4372",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "센트러스에너지가 인베스터 데이에서 96개 캐스케이드 배치 목표 시점을 2046년에서 2033년으로 13년 앞당겼다고 밝혔다. 고객 약정에 따라 96개를 넘는 확장도 가능하다고 했으며, 일정 단축 배경으로는 원심분리기 제조 역량 확대, 조달·건설·설치 효율화, 국내 공급망 강화, 고객 약정 확보가 꼽혔다. 아울러 FY26 매출 가이던스는 5억~5억 5천만 달러로 상향됐고 CAPEX 가이던스도 5억~6억 5천만 달러로 올랐다. 다만 이번 투자 확대가 수익성에 어떤 영향을 줄지에 대해서는 원문에서 별도의 평가가 제시되지 않았다."
+  },
+  {
+   "id": "FastStockNews/129189",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-09T06:15:09+00:00",
+   "url": "https://t.me/FastStockNews/129189",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "원문 복제"
+  },
+  {
+   "id": "aethersemiconductor/27582",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-09T06:42:28+00:00",
+   "url": "https://t.me/aethersemiconductor/27582",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미니맥스가 M4 모델과 함께 KV 캐시를 HBM 대신 SSD에 두는 MFlashKV를 공개했다. 768세션 테스트에서 SSD 기반 서빙의 출력 토큰당 중앙값은 14.2ms로 전량 HBM 방식과 비슷했다고 한다. 이에 대해 미국 가속기 업체들의 HBM 절감 시도에 회의적인 시각이 제시됐으며, 소수 쿼리의 처리 지연이 치명적일 수 있다는 점과 낸드의 쓰기 횟수 제한이 셀 수명 문제를 낳는다는 의견이 나왔다. 한편 대만 OEM 경영진은 BIS가 추가한 5개 시장향 AI 서버 출하가 11월 19일 이후 보류됐다고 전했고, 그 영향은 엔비디아 주문의 한 자릿수 중반 퍼센트로 보이나 대부분 지연이라는 시각이다. 또 중국의 수출 개정 초안이 삼성과 SK하이닉스의 YMTC 본딩 라이선스를 승인 대상으로 만들 수 있어, 두 회사에 소송 위험을 키우고 마이크론, 키옥시아, 샌디스크에 유리하게 작용할 수 있다는 의견이 제기됐다."
+  },
+  {
+   "id": "FastStockNews/129192",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-09T07:18:41+00:00",
+   "url": "https://t.me/FastStockNews/129192",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "지디넷코리아",
+    "url": "https://zdnet.co.kr/view/?no=20261209154446",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "에스넷그룹은 올해 AI 관련 수주 규모가 약 1600억원에 이르고 연말까지 추가 사업이 이어지고 있다고 밝혔다. 박효대 회장은 9일 서울에서 열린 기업 고객 세미나에서 통합 지원 체계를 바탕으로 내년에 인프라 설계·구축부터 운영, AI 서비스 구현까지 아우르는 풀스택 AI 사업을 본격화하겠다고 말했다. 에스넷그룹은 2021년부터 AI 사업조직을 꾸리고 제조 분야 프로젝트와 글로벌 협력을 통해 역량을 쌓아 왔으며, 최근에는 대규모 GPU 인프라 구축과 데이터센터 통합 관리, 신재생에너지 연계 전력 관리로 사업 영역을 넓혔다. 내년에는 에스넷시스템과 인성정보가 기술과 고객 지원 경험을 결합해 공동 사업을 강화할 계획이다. 인성정보는 기업 데이터를 AI가 활용할 수 있도록 체계화하는 지식자산화를 기반으로 맞춤형 서비스 구현을 지원한다. 두 회사는 델 테크놀로지스와 협력해 델 AI 팩토리 기반 인프라 전략 등을 공유하는 행사도 열었다. 한편 에스넷그룹은 전 직원 대상 바이브 코딩 교육 등 내부 AX도 추진 중이다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-09",
+  "collected_at": "2026-12-09T18:17:56+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 2건"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 14,
+  "summary_failed": 2,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
