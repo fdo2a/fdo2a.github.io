@@ -1,0 +1,221 @@
+{
+ "commit": "72d4e48",
+ "indices": {
+  "KOSPI": {
+   "close": 5351.09,
+   "change_pct": 1.71
+  },
+  "KOSDAQ": {
+   "close": 733.78,
+   "change_pct": 1.26
+  }
+ },
+ "flows_date": {
+  "KOSPI": "2026-12-10",
+  "KOSDAQ": "2026-12-10"
+ },
+ "flows_provisional": {
+  "KOSPI": true,
+  "KOSDAQ": true
+ },
+ "kospi_flows_rows_1204_1210": [
+  {
+   "date": "2026-12-10",
+   "individual": -6542,
+   "foreign": -4672,
+   "institution": 1672
+  },
+  {
+   "date": "2026-12-09",
+   "individual": 3409,
+   "foreign": -9306,
+   "institution": -3592
+  },
+  {
+   "date": "2026-12-08",
+   "individual": -1523,
+   "foreign": -10520,
+   "institution": 2850
+  },
+  {
+   "date": "2026-12-07",
+   "individual": 81,
+   "foreign": -5946,
+   "institution": -3034
+  },
+  {
+   "date": "2026-12-04",
+   "individual": -4142,
+   "foreign": -10079,
+   "institution": 4706
+  }
+ ],
+ "kosdaq_flows_1210": {
+  "date": "2026-12-10",
+  "individual": -719,
+  "foreign": 388,
+  "institution": 495
+ },
+ "intraday_ohlc": {
+  "open": 5424.23,
+  "high": 5445.97,
+  "low": 5292.49,
+  "prevClose": 5260.88
+ },
+ "movers": [
+  {
+   "id": "g1",
+   "industry": "반도체와반도체장비",
+   "direction": "up",
+   "reasons": [
+    "지수 기여 상위"
+   ],
+   "members": [
+    {
+     "name": "SK하이닉스",
+     "change_pct": 3.17,
+     "close": 1268000,
+     "value": 4067609
+    },
+    {
+     "name": "삼성전자",
+     "change_pct": 2.47,
+     "close": 186900,
+     "value": 4658277
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "industry": "은행",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위"
+   ],
+   "members": [
+    {
+     "name": "우리금융지주",
+     "change_pct": -2.39,
+     "close": 32650,
+     "value": 109833
+    },
+    {
+     "name": "신한지주",
+     "change_pct": -1.29,
+     "close": 91500,
+     "value": 156469
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "industry": "IT서비스",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "삼성에스디에스",
+     "change_pct": 5.76,
+     "close": 294000,
+     "value": 279565
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "industry": "전자장비와기기",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "LG이노텍",
+     "change_pct": 8.13,
+     "close": 332500,
+     "value": 92144
+    }
+   ]
+  }
+ ],
+ "session": {
+  "us_prev": {
+   "as_of": "2026-12-09",
+   "rows": {
+    "S&P 500": 0.01,
+    "Nasdaq": 0.16,
+    "Dow": -0.01
+   },
+   "lag_sessions": 1
+  },
+  "us_futures_during_kr": {
+   "ES": {
+    "pct": -0.72,
+    "bars": 14,
+    "first_t": "09:00",
+    "last_t": "15:30"
+   },
+   "NQ": {
+    "pct": -1.09,
+    "bars": 14,
+    "first_t": "09:00",
+    "last_t": "15:30"
+   }
+  },
+  "asia_peers": {
+   "rows": {
+    "닛케이": 0.77,
+    "항셍": -0.08,
+    "상해종합": 0.49,
+    "대만가권": 0.64
+   },
+   "dates": {
+    "닛케이": "2026-12-10",
+    "항셍": "2026-12-10",
+    "상해종합": "2026-12-10",
+    "대만가권": "2026-12-10"
+   },
+   "avg_pct": 0.46,
+   "relative_pp": 1.25
+  },
+  "usdkrw_intraday": {
+   "high": 1321.88,
+   "high_t": "10:30",
+   "low": 1315.58,
+   "low_t": "09:30",
+   "close": 1320.31,
+   "last_t": "15:30",
+   "bars": 14
+  }
+ },
+ "rates": {
+  "국고채 3년": {
+   "value": 3.628,
+   "bp": -1.2,
+   "date": "2026-12-10"
+  },
+  "국고채 10년": {
+   "value": 3.73,
+   "bp": -4.6,
+   "date": "2026-12-10"
+  },
+  "CD 91일": {
+   "value": 3.42,
+   "bp": 1.0,
+   "date": "2026-12-10"
+  },
+  "회사채 AA- 3년": {
+   "value": 4.313,
+   "bp": -0.1,
+   "date": "2026-12-10"
+  },
+  "한국은행 기준금리": {
+   "value": 3.25,
+   "bp": 25.0,
+   "date": "2026-11"
+  }
+ },
+ "foreign_sum_1207_1210": -30444
+}

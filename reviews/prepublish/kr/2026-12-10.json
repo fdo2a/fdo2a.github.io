@@ -1,0 +1,52 @@
+{
+ "section": "kr",
+ "date": "2026-12-10",
+ "request_id": "kr-2026-12-10-3a625c575169",
+ "draft_sha": "bbe74d89033c0b2a29f9ce9b598f9a8027f581e0",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 9,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-10T09:31:50Z",
+ "facts_done": true,
+ "final_sha256": "9446051bd1be351e3a3a64828156c6253cbbba296e70edac5955cf17cda336c8",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "시장 판단 및 전략",
+   "cannot_tell": "",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
