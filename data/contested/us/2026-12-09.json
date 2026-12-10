@@ -5,10 +5,10 @@
  "report_date": "2026-12-09",
  "status": "none",
  "reason": "analysis_unverified",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-10T08:57:55+00:00",
- "cutoff_at": "2026-12-10T08:57:55+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-10T10:03:22+00:00",
+ "cutoff_at": "2026-12-10T10:03:22+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "6a116f846d57660c554c7babe5f403d997262a9e6b8c2f6b483884bbcaa7a094"
  },
  "counts": {
-  "harvest": 216,
+  "harvest": 219,
   "candidates": 1,
   "articles": [
    5
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 43516,
-   "out": 13993
+   "in": 42827,
+   "out": 14222
   },
   "discovery": "throttled",
   "hosts": {
@@ -48,10 +48,10 @@
    "obs": "11/11"
   },
   "verified": {
-   "pairs": 1,
-   "claims": 2,
+   "pairs": 3,
+   "claims": 6,
    "obs": 11,
-   "strict_pairs": 0,
+   "strict_pairs": 1,
    "same_statistic_dropped": 0,
    "topic": true
   },
@@ -61,34 +61,35 @@
     "edges[2]",
     "memo[1]",
     "memo[2]",
-    "worry.moderate[0]",
-    "worry.unlikely[0]"
+    "structure",
+    "variables[0]",
+    "worry.moderate[0]"
    ],
-   "outcome": "skipped_threshold",
+   "outcome": "skipped_ratio",
    "remaining": [
+    "structure:unverified",
+    "variables[0]:unverified",
     "edges[1]:unverified",
     "edges[2]:unverified",
-    "edges[2]:dangling",
     "memo[1]:unverified",
     "memo[2]:unverified",
-    "worry.moderate[0]:dangling",
-    "worry.unlikely[0]:dangling"
+    "worry.moderate[0]:unverified"
    ]
   }
  },
  "event": {
-  "topic_ko": "연준 12월 인상 이후 추가 인상 횟수, 경기 영향, 독립성 논쟁",
-  "query": "fed trump interest",
+  "topic_ko": "연준 12월 금리 인상과 트럼프의 인하 압박",
+  "query": "trump fed interest",
   "trigger": []
  },
  "problems": [
+  "structure:unverified",
+  "variables[0]:unverified",
   "edges[1]:unverified",
   "edges[2]:unverified",
-  "edges[2]:dangling",
   "memo[1]:unverified",
   "memo[2]:unverified",
-  "worry.moderate[0]:dangling",
-  "worry.unlikely[0]:dangling"
+  "worry.moderate[0]:unverified"
  ],
- "content_hash": "8859eff632f3b1f4"
+ "content_hash": "1df67530ef588cea"
 }
