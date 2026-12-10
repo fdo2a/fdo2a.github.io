@@ -2,13 +2,13 @@
  "format": "collect-status/1",
  "market": "us",
  "report_date": "2026-12-09",
- "stamped_at": "2026-12-10T07:01:58+09:00",
- "run_id": "48413692138-1",
+ "stamped_at": "2026-12-10T18:03:41+09:00",
+ "run_id": "48510475387-1",
  "run": {
-  "started_at": "2026-12-10T06:51:52+09:00",
+  "started_at": "2026-12-10T18:03:19+09:00",
   "open": false,
   "checked": true,
-  "run_id": "48413692138-1",
+  "run_id": "48510475387-1",
   "steps_known": true
  },
  "files": {
@@ -28,7 +28,7 @@
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "calendar.json": {
    "present": true,
@@ -43,7 +43,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "econ_indicators.json": {
    "present": true,
@@ -85,7 +85,7 @@
     }
    },
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/chair-speech-20261116.txt": {
    "present": true,
@@ -100,7 +100,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/events.json": {
    "present": true,
@@ -115,7 +115,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/fomc-minutes-20261007.txt": {
    "present": true,
@@ -130,7 +130,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/fomc-minutes-20261118.txt": {
    "present": true,
@@ -145,7 +145,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/fomc-projections-20260916.txt": {
    "present": true,
@@ -160,7 +160,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/fomc-projections-20261209.txt": {
    "present": true,
@@ -175,7 +175,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/fomc-statement-20260916.txt": {
    "present": true,
@@ -190,7 +190,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/fomc-statement-20261028.txt": {
    "present": true,
@@ -205,7 +205,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/fomc-statement-20261209.txt": {
    "present": true,
@@ -220,7 +220,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/jackson-hole-20260828.txt": {
    "present": true,
@@ -235,7 +235,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fed/events.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fed/seen.json": {
    "present": true,
@@ -271,7 +271,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fund_board.json",
-   "run": "written"
+   "run": "skipped"
   },
   "fund_board.json": {
    "present": true,
@@ -286,7 +286,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "fund_factors.json": {
    "present": true,
@@ -308,15 +308,15 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "liquidity/liquidity.json": {
    "present": true,
-   "sha256": "3dd94b86eec2315fc5464923d13adc7bd31e69e20730929779e934c8063acedf",
+   "sha256": "f25a59fa7e3a0cf278f11bfa93d07a9243dd47548b5beec9dc4131aeab1d421d",
    "bytes": 1394,
    "status": "ok",
    "as_of": "2026-12-09",
-   "collected_at": "2026-12-10T07:01:58+09:00",
+   "collected_at": "2026-12-10T18:03:41+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
@@ -331,7 +331,7 @@
    "bytes": 3882,
    "status": "ok",
    "as_of": "2026-12-09",
-   "collected_at": "2026-12-10T07:01:58+09:00",
+   "collected_at": "2026-12-10T18:03:41+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
@@ -346,7 +346,7 @@
    "bytes": 6930,
    "status": "ok",
    "as_of": "2026-12-09",
-   "collected_at": "2026-12-10T07:01:58+09:00",
+   "collected_at": "2026-12-10T18:03:41+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
@@ -361,7 +361,7 @@
    "bytes": 13384,
    "status": "ok",
    "as_of": "2026-12-09",
-   "collected_at": "2026-12-10T07:01:58+09:00",
+   "collected_at": "2026-12-10T18:03:41+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
@@ -372,7 +372,7 @@
   },
   "liquidity/state.json": {
    "present": true,
-   "sha256": "4b39e9bf3568df5f0966882e0f8390758973eba5fb40b3a11fa5818d43dc8644",
+   "sha256": "24d115e1a54d7b85dff65b30037ebd275c4aab18026c3704d4c959030a551023",
    "bytes": 113896,
    "collect_in": "none",
    "run": "untracked"
@@ -420,7 +420,7 @@
     }
    },
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "macro_lens.json": {
    "present": true,
@@ -438,7 +438,7 @@
    ],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "macro_lens_tables.html": {
    "present": true,
@@ -456,7 +456,7 @@
    ],
    "empty": "has_data",
    "collect_in": "producer:macro_lens.json",
-   "run": "written"
+   "run": "skipped"
   },
   "macro_metrics.json": {
    "present": true,
@@ -498,7 +498,7 @@
     }
    },
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "market_data.json": {
    "present": true,
@@ -513,7 +513,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "movers.json": {
    "present": true,
@@ -530,12 +530,12 @@
    "checked": 503,
    "expected": 503,
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "news/2026-12-09.json": {
    "present": true,
-   "sha256": "d686ad19c7435cd44edc1c1e513e83c85340f5c54e9c38de2d11a97151012cbf",
-   "bytes": 122250,
+   "sha256": "8d996f350ef1659ddca2c11d4051dc23d4298a83556b103bd460cf233bc9f350",
+   "bytes": 122215,
    "status": "ok",
    "as_of": "2026-12-09",
    "collected_at": "2026-12-10T06:58:24+09:00",
@@ -546,7 +546,7 @@
    "empty": "has_data",
    "detail": "메모 1건",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "releases/existing-home-sales.txt": {
    "present": true,
@@ -588,7 +588,7 @@
     }
    },
    "collect_in": "producer:releases/index.json",
-   "run": "written"
+   "run": "skipped"
   },
   "releases/index.json": {
    "present": true,
@@ -630,14 +630,14 @@
     }
    },
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "scorecard.json": {
    "present": true,
    "sha256": "e7ede20d51cd09e1c6c9236627e483669d81f1e7ad7697ee13040919cfd2aad3",
    "bytes": 211,
    "collect_in": "none",
-   "run": "written"
+   "run": "skipped"
   },
   "sector_performance.html": {
    "present": true,
@@ -652,7 +652,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:market_data.json",
-   "run": "written"
+   "run": "skipped"
   },
   "telegram/2026-12-09.json": {
    "present": true,
@@ -668,7 +668,7 @@
    "empty": "has_data",
    "detail": "요약 실패 1건",
    "collect_in": "file",
-   "run": "written"
+   "run": "skipped"
   },
   "yield_curve.png": {
    "present": true,
@@ -683,7 +683,7 @@
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:market_data.json",
-   "run": "written"
+   "run": "skipped"
   }
  }
 }
