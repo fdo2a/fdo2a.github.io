@@ -1,0 +1,65 @@
+# Web search result summaries — US report date 2026-12-10
+
+Collected 2026-12-10 21:30–22:05 UTC via the search tool. These are search-engine summaries of the
+pages listed. The original pages were NOT opened: WebFetch could not resolve finance.yahoo.com,
+cbsnews.com, financefeeds.com, 247wallst.com or aiweekly.co in this session. Numbers below are as the
+summaries reported them. Where sources conflicted, the conflict is recorded.
+
+## Close and drivers
+- Close (AP-style "How major US stock indexes fared Thursday 12/10/2026", finance.yahoo.com / chron.com):
+  Dow 49,148.59 (-1,586.58, -3.13%), S&P 500 7,046.57 (-211.50, -2.91%), Nasdaq 23,334.34 (-729.04, -3.03%).
+- Midday: Dow -1,204 points (-2.4%) at 12:15 p.m. (financefeeds.com); another put it at -1,327 points (stocksdownunder.com).
+- Yahoo Finance live blog title: "Dow falls 1,500 points, S&P 500 and Nasdaq tank as Fed, AI angst returns".
+- The summaries attribute the decline to a hawkish Fed, the Nscale data-centre financing pause and an Nvidia selloff. They describe the November CPI as in line and still well above the Fed's 2% target.
+- investinglive.com, "Dow leads a broad stock selloff as early rebounds fail".
+
+## CPI consensus and immediate reaction
+- Most sources put the consensus for core CPI at +0.2% m/m and 2.9% y/y. Goldman 0.16%, BofA 0.26%. FXEmpire cited a Dow Jones consensus of core +0.3%. Headline CPI -0.1% was "in line" (admiralmarkets preview, tipranks, fxempire, cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html).
+- Reuters, via investing.com ("Soft inflation report does little to reduce inflation concerns"): after the report the 2-year yield was up 4 bp at 4.83% and the 10-year up 3 bp at 4.97%. FXEmpire: the 10-year climbed back above 4.955% after the report.
+- tilt.now headline: "January Fed Rate Hike Odds Climb to 80% as Supercore Inflation Jumps 0.45%". The supercore figure is not verified against BLS.
+- Telegram FastStockNewsUSA/25279 (13:44 UTC): DXY 104.9, Nasdaq 100 futures -1.1%, 10-year 4.962%.
+
+## FedWatch
+- roic.ai, "Fed Rate Hike Odds Jump to 74% for January Despite Cooler Inflation".
+- One report says the CME FedWatch probability of a January hike rose to 80% from 74% a day earlier. Lookonchain put it at 75.8% before the CPI.
+- Prediction-market figure: 74%.
+- The Fox Business article (news file) said the market put the probability of a January hike at 78.1%.
+- None of these comes from CME directly, and their timings differ.
+
+## Treasuries / auction
+- One wrap (finimize / stocknow) says Treasuries rallied as equities sold off. 30-year -3.4 bp at 5.301%. The 10-year touched 4.99% in the morning.
+- 30-year reopening: $22bn sold at a high yield of 5.300%, 1.1 bp above the 5.289% when-issued yield (the largest tail since June), bid-to-cover 2.57, dealers about 8% (investinglive.com, thecompanychronicle.com, globaleye24.com). TreasuryDirect data in auctions.json: high yield 5.3, BTC 2.57, dealer 8.1%. The tail is not computed in the canonical file (no WI source).
+
+## FX / gold
+- fxstreet 2026-12-10 14:00: "Euro slides as US CPI meets expectations, Fed outlook remains hawkish".
+- fxstreet 17:06: "Euro sinks toward 1.0800 as Wall Street sell-off fuels US Dollar demand". DXY at a fresh 21-month high despite falling Treasury yields.
+- Gold: one report had it down 1.4% at $3,779 intraday, slipping toward $3,700.
+- ECB: a 25 bp deposit-rate hike to 2.75% is widely expected on 17 Dec. The SNB held at 0% (also in the CNBC news file).
+
+## Nscale
+- Bloomberg 2026-12-09 ("Nscale Pauses Work on Data Center for Anthropic Amid Cash Crunch"). The Yahoo syndication id 232902967 suggests about 23:29 UTC on 12/9. Also qz.com, stockanalysis.com, bisnow, business-standard (12/10).
+- Nscale calls it a "managed ramp-down" at its Monarch campus in West Virginia and expects financing to close in Q1 2027.
+- It hit delays lining up an Nvidia credit backstop, put off its IPO, and scrapped its $1.65bn Anyscale deal on Wednesday (12/9).
+- Anthropic can walk away if financing or delivery timelines slip. Size quoted as $45bn ($44.6bn in IPO filing; Bisnow cites $69bn campus).
+
+## Nvidia
+- Shares closed -5.5% at $125.57 from $132.82 (jkn.co.kr) as Huang testified in a closed House Intelligence Committee hearing and announced an overhaul of international AI-chip sales (Nvidia retains ownership of systems at regional clouds — The Verge, news file).
+- The 10-Q (12/9) disclosed material weaknesses and federal investigations. finance.yahoo.com: "Nvidia shares plunge 6% after disclosing 'material weaknesses'".
+- Senator Warner reportedly plans to call Huang before the Senate Intelligence Committee in January 2027.
+
+## Movers
+- Broadcom: up about 8% in early trade at $341.86 at 9:59 ET (prior close $316.37). Gains pared after BofA cut its target to $425 on 2028 AI-spending concerns, and KeyBanc cut its target 15%. New $20bn buyback. FQ4 AI semiconductor revenue $22.3bn.
+- Applied Materials about -9% to $296.90, Lam -$13.85 to $177.87 (tokenpost). The stated causes conflict:
+  - Nvidia 10-Q export-control fine disclosure plus proposed U.S. equipment export restrictions (finexus);
+  - a Citi price-target cut on AMAT;
+  - another source cites an OpenAI revenue report.
+- GE Vernova: a JPMorgan downgrade (order intake and FCF growth peaked). The date is unclear — the 12/7 ledger already recorded JPM GEV neutral (1,000→950).
+- Vertiv: a German report (aktiencheck.de) links the drop to the Nscale stop.
+- Sandisk: no company-specific cause found for 12/10. Bernstein's memory downgrade was 12/7.
+- Micron: up 0.8% in the morning (UBS named it a top memory buy; earnings 12/17 per TIKR/Yahoo). It closed -3.97% (canonical).
+- AbbVie: no 12/10 coverage found.
+
+## Memory background (12/7–12/9, not 12/10)
+- ETNews: Samsung raised Q4 DRAM contract prices about 20% (unconfirmed).
+- Reports say 2027 HBM contract prices will roughly double. NAND spot prices are falling, and mobile memory contract prices fell for the first time in two years (longbridge).
+- A DRAM antitrust class action survived a motion to dismiss (hothardware).

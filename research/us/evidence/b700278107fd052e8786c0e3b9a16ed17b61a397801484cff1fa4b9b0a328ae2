@@ -1,0 +1,44 @@
+# Inputs: data/history/market.jsonl (daily closes; yields 16:00 ET cut rows), /home/user/ws/market_data.json, /home/user/ws/macro_lens.json
+import json, statistics as st
+H={}
+for l in open('/home/user/fdo2a.github.io/data/history/market.jsonl'):
+    r=json.loads(l); H[r['report_date']]=r
+dates=sorted(H)
+B8=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate'),('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum'),('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+def px(d,g,n): return H[d][g][n]
+d0,d1='2026-12-07','2026-12-10'
+print('dates window', [d for d in dates if d0<=d<=d1])
+# today 1-day
+prev='2026-12-09'
+one=[(px(d1,g,n)/px(prev,g,n)-1)*100 for g,n in B8]
+sp1=(H[d1]['indices']['S&P 500']/H[prev]['indices']['S&P 500']-1)*100
+print('12/10 1d per-stock', [round(x,3) for x in one])
+print('12/10 1d basket EW %.3f  SPX %.3f  resid(b-3.232*spx) %.3f' % (st.mean(one), sp1, st.mean(one)-3.232*sp1))
+# cumulative simple return 12/7 close -> 12/10 close per stock, EW
+cum=[(px(d1,g,n)/px(d0,g,n)-1)*100 for g,n in B8]
+spc=(H[d1]['indices']['S&P 500']/H[d0]['indices']['S&P 500']-1)*100
+print('cum 12/7->12/10 per-stock', [round(x,3) for x in cum])
+print('cum basket EW %.3f SPX %.3f resid %.3f' % (st.mean(cum), spc, st.mean(cum)-3.232*spc))
+# Nvidia 1d
+print('NVDA 1d %.3f' % ((px(d1,'memory','Nvidia')/px(prev,'memory','Nvidia')-1)*100))
+# 2Y
+for d in ['2026-12-03','2026-12-08','2026-12-09','2026-12-10']:
+    print('2Y',d,H[d]['yields']['2Y'],'10Y',H[d]['yields']['10Y'])
+print('2Y chg 12/10 vs 12/9 bp %.1f' % ((H[d1]['yields']['2Y']-H[prev]['yields']['2Y'])*100))
+# 2Y 4-session abs change mean over last 60 four-session windows ending 12/10 (rolling, non-overlapping not required)
+ys=[(d,H[d]['yields'].get('2Y')) for d in dates if H[d].get('yields',{}).get('2Y') is not None]
+ys=ys[-65:]
+ch4=[abs(ys[i][1]-ys[i-4][1])*100 for i in range(4,len(ys))]
+ch1=[abs(ys[i][1]-ys[i-1][1])*100 for i in range(1,len(ys))]
+print('2Y window', ys[0][0], ys[-1][0], 'n4', len(ch4), 'mean|4d chg| bp %.2f' % st.mean(ch4), 'n1',len(ch1),'mean|1d| %.2f'%st.mean(ch1))
+# fed funds futures
+ml=json.load(open('/home/user/ws/macro_lens.json'))['rows']
+mid=4.125
+for k in ('ff_post_m1','ff_post_m2','ff_implied_3m','ff_implied_6m'):
+    v=ml[k]['value']; print(k, v, 'vs new mid 4.125: %+.1fbp' % ((v-mid)*100))
+print('ff6m change vs 12/9 (4.67): %+.1fbp' % ((ml['ff_implied_6m']['value']-4.67)*100))
+print('ff_post_m1 change vs 12/9 (4.33): %+.1fbp' % ((ml['ff_post_m1']['value']-4.33)*100))
+# cross-asset
+md=json.load(open('/home/user/ws/market_data.json'))
+for g,n in [('fx','DXY'),('fx','EUR/USD'),('commodities','Gold'),('indices','Russell 2000'),('indices','S&P 500 Value'),('indices','S&P 500 Growth')]:
+    print(g,n,round(md[g][n]['pct'],3))

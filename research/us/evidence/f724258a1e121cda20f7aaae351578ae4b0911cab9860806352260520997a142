@@ -1,0 +1,24 @@
+dates window ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']
+12/10 1d per-stock [-3.966, -5.833, -6.2, -5.66, -0.652, -5.153, -6.707, -7.874]
+12/10 1d basket EW -5.256  SPX -2.914  resid(b-3.232*spx) 4.162
+cum 12/7->12/10 per-stock [4.667, -0.699, -0.993, -1.05, 0.1, 0.056, -5.422, -2.466]
+cum basket EW -0.726 SPX -2.436 resid 7.149
+NVDA 1d -5.459
+2Y 2026-12-03 4.873 10Y 5.085
+2Y 2026-12-08 4.826 10Y 5.02
+2Y 2026-12-09 4.796 10Y 4.961
+2Y 2026-12-10 4.769 10Y 4.919
+2Y chg 12/10 vs 12/9 bp -2.7
+2Y window 2026-09-10 2026-12-10 n4 61 mean|4d chg| bp 9.51 n1 64 mean|1d| 4.23
+ff_post_m1 4.32 vs new mid 4.125: +19.5bp
+ff_post_m2 4.475 vs new mid 4.125: +35.0bp
+ff_implied_3m 4.39 vs new mid 4.125: +26.5bp
+ff_implied_6m 4.63 vs new mid 4.125: +50.5bp
+ff6m change vs 12/9 (4.67): -4.0bp
+ff_post_m1 change vs 12/9 (4.33): -1.0bp
+fx DXY 1.123
+fx EUR/USD -1.227
+commodities Gold -4.161
+indices Russell 2000 -2.992
+indices S&P 500 Value -2.59
+indices S&P 500 Growth -3.196

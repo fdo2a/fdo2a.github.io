@@ -1,0 +1,45 @@
+{
+ "section": "us",
+ "date": "2026-12-10",
+ "request_id": "us-2026-12-10-015ed64b669d",
+ "draft_sha": "d09e0d7ce98efd7b6ac0bd17ab5c6860b3cee65c",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 4,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 7,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-10T22:30:36Z",
+ "facts_done": true,
+ "final_sha256": "74e646e3fbb863f2fbc23e22493a04c6c60e7f3b1ddb3ed409ca5a570ce4280b",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "달러지수가 20일 동안 3% 넘게 내리거나",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "이 묶음은 매크로와 따로 움직여 왔지만",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

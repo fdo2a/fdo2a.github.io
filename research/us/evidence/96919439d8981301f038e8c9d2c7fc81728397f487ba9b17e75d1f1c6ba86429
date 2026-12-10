@@ -1,0 +1,84 @@
+{
+ "source": "data/telegram/2026-12-10.json excerpts (public t.me posts)",
+ "collected_utc": "2026-12-10T21:58:23+00:00",
+ "items": [
+  {
+   "id": "d_ticker/4379",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-09T22:48:41+00:00",
+   "url": "https://t.me/d_ticker/4379",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아 10-Q에 따르면 10월 25일 기준 일부 공급업체 선급자산은 80억 달러였고, 11월 실적에서 밝힌 공급업체 약정액 3,900억 달러와 비교하면 2% 수준이라고 한다. 이 내용은 11월 실적에는 없었고 12월 10-Q에서 처음 드러났다. 네오클라우드 약정 320억 달러는 금액이 이미 알려졌으나 대부분이 아직 발효되지 않았다는 점이 새롭게 확인됐다. 자금조달 지연, 부지·전력 확보 차질, 데이터센터 준공 일정 문제가 영향을 줄 수 있다는 견해도 나왔다. 거버넌스와 관련해서는 재무보고 내부통제에 중대한 취약점이 있었지만 과거 및 이번 분기 재무제표는 왜곡되지 않았다는 입장이 제시됐다. 수출통제 측면에서는 한 고객사에 대만에서 인도한 일부 통제 대상 제품이 미국 규정을 준수했는지 검토 중이며, 잠재 손실 규모는 아직 추정할 수 없다는 시각이 전해졌다. 이 밖에 젠슨 황 CEO가 복귀 후 약 1년간 연봉 1달러를 받는다는 소식도 있었다."
+  },
+  {
+   "id": "d_ticker/4382",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-10T01:15:50+00:00",
+   "url": "https://t.me/d_ticker/4382",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "브로드컴 어닝콜에서 혹 탄 CEO는 고객 데이터센터 일정 보고 이후 사이트별 진척도를 별도로 실사한다고 밝혔다. 약 40개 사이트를 추적한 결과 FY28에는 60%인 24곳만 실제 AI 컴퓨팅 설치가 이뤄질 것이라는 시각이다. 사이트 수 기준이라 전력 용량 기준 비중은 다를 수 있고, 60%의 높고 낮음은 후행 지표로 봐야 한다는 의견이다. 공급업체 측면에서는 웨이퍼·HBM·기판 확보를 위해 선급금을 지급할 계획이며, 이에 따른 현금 유출은 고객 예치금으로 상당 부분 상쇄될 것이라고 한다. 1Q FY27 가이던스는 매출 387억 달러, AI 반도체 260억 달러, GPM 71%, OPM 66%, CAPEX 14억 달러로 제시됐다. 메모리 탑재량이 늘어나는 XPU 매출 비중 확대로 GPM은 QoQ 2%p 하락할 전망이다."
+  },
+  {
+   "id": "aethersemiconductor/27619",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-10T11:43:56+00:00",
+   "url": "https://t.me/aethersemiconductor/27619",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "홀리 상원의원이 데이터센터 건설을 1년간 전국적으로 금지하자고 제안했다는 소식이 전해졌다. 이는 납세자가 전력 비용 상승을 떠안지 않도록 AI 권리장전을 마련할 시간을 벌려는 취지라고 한다. 법안은 신규 건설뿐 아니라 기존 데이터센터의 업그레이드도 막되, 유틸리티 비용을 부담하는 등 정해진 요건을 갖춘 프로젝트는 예외로 둔다. 이 시각에 따르면 요건을 충족하지 못한 데이터센터는 법 시행 후 1년간 공사를 시작하거나 계속할 수 없어, 법안이 통과되면 현재 진행 중인 공사도 영향을 받을 수 있다는 의견이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25279",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-10T13:44:05+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25279",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "달러 지수는 단기적으로 소폭 올라 104.9 수준에서 거래되고 있다. 미국 주식 선물은 단기간 소폭 내렸고, 나스닥 100 선물은 1.1% 하락했다. 10년물 미국 국채 수익률은 단기적으로 상승해 4.962%에 거래되고 있다는 내용이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25288",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-10T16:38:22+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25288",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아가 투자한 데이터센터 개발사 엔스케일이 앤스로픽을 위해 웨스트버지니아에서 추진하던 450억 달러 규모 프로젝트를 자금 조달이 마무리되지 않아 중단했고, 애니스케일 인수 계획도 접었다는 소식이 전해졌다. 이 일로 클라우드 업계가 크게 흔들렸고, 근원 인플레이션이 14개월 만의 최고치를 찍고 연준의 매파적 기조까지 겹쳐 압박받던 S&P 500 지수가 이날 1.7% 떨어졌다. 이번 사태를 두고는 자금 조달이 갈수록 어려워지는 상황에서 AI 인프라를 어떻게 재원 마련할지라는 업계의 근본 과제가 다시 드러났다는 시각이 나온다."
+  },
+  {
+   "id": "insidertracking/71448",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-10T21:04:22+00:00",
+   "url": "https://t.me/insidertracking/71448",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 증시는 연준의 매파적 통화정책 우려, AI 인프라 자금조달 불안, 연방정부 셧다운 가능성이 겹치며 주요 지수가 일제히 2.5% 이상 하락했다. 다우는 2.85%, S&P 500은 2.59%, 나스닥은 2.64% 밀렸고 VIX는 25.77% 급등했다. 이 글쓴이는 연준이 추가 긴축에 나설 수 있다는 기대가 시장에 반영됐다고 보는 시각이다. 반면 엔스케일의 데이터센터 공사 중단 보도와 엔비디아·캐터필러의 급락은 AI 인프라 투자에 대한 불안을 키운 요인으로 제시된다. 무역 휴전 연장과 브로드컴의 AI 매출 전망 상향 같은 긍정적 재료도 있었지만, 위험회피 심리를 되돌리기에는 부족했다는 해석이 담겼다."
+  }
+ ]
+}
