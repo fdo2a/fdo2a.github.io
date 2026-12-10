@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-09",
  "status": "none",
- "reason": "schema_invalid",
+ "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-10T08:38:41+00:00",
- "cutoff_at": "2026-12-10T08:38:41+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-10T08:57:55+00:00",
+ "cutoff_at": "2026-12-10T08:57:55+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,60 +21,74 @@
   "sha256": "6a116f846d57660c554c7babe5f403d997262a9e6b8c2f6b483884bbcaa7a094"
  },
  "counts": {
-  "harvest": 217,
+  "harvest": 216,
   "candidates": 1,
   "articles": [
-   6
+   5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 74208,
-   "out": 20420
+   "in": 43516,
+   "out": 13993
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
-   "bbc.co.uk": "ok",
-   "cbsnews.com": "ok"
+   "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "ok",
+  "gdelt": "throttled",
   "grounded": {
    "claims": "6/6",
    "pairs": "3/3",
-   "obs": "10/10"
+   "obs": "11/11"
   },
   "verified": {
-   "pairs": 3,
-   "claims": 6,
-   "obs": 10,
+   "pairs": 1,
+   "claims": 2,
+   "obs": 11,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
+    "edges[1]",
     "edges[2]",
+    "memo[1]",
     "memo[2]",
-    "structure",
     "worry.moderate[0]",
-    "worry.most[0]"
+    "worry.unlikely[0]"
    ],
-   "outcome": "fixed",
-   "remaining": []
+   "outcome": "skipped_threshold",
+   "remaining": [
+    "edges[1]:unverified",
+    "edges[2]:unverified",
+    "edges[2]:dangling",
+    "memo[1]:unverified",
+    "memo[2]:unverified",
+    "worry.moderate[0]:dangling",
+    "worry.unlikely[0]:dangling"
+   ]
   }
  },
  "event": {
-  "topic_ko": "연준 12월 금리 인상과 추가 인상 속도·경기 영향 논쟁",
+  "topic_ko": "연준 12월 인상 이후 추가 인상 횟수, 경기 영향, 독립성 논쟁",
   "query": "fed trump interest",
   "trigger": []
  },
  "problems": [
-  "claims"
+  "edges[1]:unverified",
+  "edges[2]:unverified",
+  "edges[2]:dangling",
+  "memo[1]:unverified",
+  "memo[2]:unverified",
+  "worry.moderate[0]:dangling",
+  "worry.unlikely[0]:dangling"
  ],
- "content_hash": "9d4f074f098c442a"
+ "content_hash": "8859eff632f3b1f4"
 }
