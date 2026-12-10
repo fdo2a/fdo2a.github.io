@@ -1,0 +1,102 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-10",
+  "titles": {
+    "ja": {
+      "date": "2026-12-10",
+      "title": "日経平均は反発、円は対ドルで上昇し長期金利は低下",
+      "headline": "東京株式市場では米半導体株高の流れを受けて買いが先行した。日経平均は一時下げに転じた後、取引終盤に持ち直した。"
+    },
+    "ko": {
+      "date": "2026-12-10",
+      "title": "닛케이 평균 반등, 엔화는 달러 대비 강세·장기금리 하락",
+      "headline": "도쿄 주식시장에서는 미국 반도체주 상승에 힘입어 매수세가 먼저 유입됐다. 닛케이 평균은 한때 하락세로 돌아섰다가 장 막판에 반등했다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/69cd014ec4ddea5dbb74c90b71c92b1ca5131259",
+    "news_title": "日経平均は反発、ＦＯＭＣ波乱なく通過　エヌビディア報告提出も支え",
+    "news_published": "2026-12-10T16:25:17+09:00",
+    "official_url": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
+    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+    "official_published": "2026-12-10"
+  },
+  "news_body": "로이터에 따르면 미국 연방공개시장위원회(FOMC)는 시장 예상대로 금리를 0.25%포인트 인상하기로 했다. 미국 연방준비제도(FRB)의 워시 의장은 기자회견에서 인플레이션율이 지나치게 높다는 인식을 밝히고, 인플레이션 상황이 악화하고 있다고 보지는 않는다고 말했다. 회의 이후 미국 시장에서는 반도체주가 올랐다. 로이터는 엔비디아가 제출이 늦어졌던 분기보고서를 새로 정해진 기한 내에 제출했고, 브로드컴도 시장 예상을 웃도는 매출 전망을 제시했다고 전했다. 도쿄시장에서는 장 초반 반도체 관련주에 매수세가 유입됐다. 닛케이 평균은 이후 데이터센터 건설 계획의 일시 중단을 전한 보도와 미국 나스닥 선물 약세를 배경으로 한때 하락했다가, 한국 종합주가지수가 견조한 흐름을 보인 오후에 반등했다. 개별 종목 중에서는 실적과 배당 전망을 상향 조정한 ANYCOLOR가 상한가를 기록했다고 로이터는 보도했다. 일본경제신문사의 일별 데이터에 나온 닛케이 평균의 당일 종가는 기사에 기재된 종가와 일치했다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "375f0003a4800112133d9a71c13b831f792d686d72758a09b10962fdc50c25e6",
+      "html_sha256": "59c8f2c3c5cbaf766756a97a93ba7d06f3a7cb54f36c16028e92fe9a76c2a1c4",
+      "units": [
+        "bonds",
+        "comment",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "yen"
+      ],
+      "session": "2026-12-10",
+      "snapshot_sha256": "fca04228c4a91e5b6e124b916e1f4795e5b96492e1afa78deacc2cec1c7fbf5d",
+      "sources_sha256": "20c98c23ec084ca4a539e54d1d66b06bf238dae916fec1a5cddf1058ffe9c608",
+      "research_sha256": "dc4e8a255ebf98de0b58847859afbebe5f406e2a6fe5e666e5176120be55f8d5",
+      "previous_sha256": "200c7bd586c3da33b27611245d39716467ea176cbd572b72643c565656fae15d",
+      "hypotheses": [],
+      "macro_sha256": "d2fb40b58a222bb8d2e778ba631febc7fe0b2efb2247df9c4d548ed58a7b2cae",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "4a444a1aab0f3b49dc45d49a1e9724e7bcac3d34",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "96892e11668ca27b0a782f403e45c798a20e0e73278ec6a3d6388aa2e5528ee4",
+      "schedule_run_id": "jpd-2026-12-10-1796895372-17040",
+      "script_commit": "4a444a1aab0f3b49dc45d49a1e9724e7bcac3d34",
+      "research_ledger_sha256": "f3a7fcd4ed72ff9baa0d051cb7c94acd9b345b0ed980b68d59dee7b115e22eb1",
+      "verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc",
+      "review_input_sha256": "07aa417c8beac1c6aced711c0f05439589134334ec138f1149faad0c5b81e68c"
+    },
+    "ko": {
+      "prose_sha256": "42dcc1c2ce1a35bb294ecb243b5a51605888d8a0bfbd359501a202befa4888bc",
+      "html_sha256": "7905363d8f59abb91814455d10d3edaf3a3c3a4b8eb0e8c7b14170de845891da",
+      "units": [
+        "bonds",
+        "comment",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "yen"
+      ],
+      "session": "2026-12-10",
+      "snapshot_sha256": "fca04228c4a91e5b6e124b916e1f4795e5b96492e1afa78deacc2cec1c7fbf5d",
+      "sources_sha256": "20c98c23ec084ca4a539e54d1d66b06bf238dae916fec1a5cddf1058ffe9c608",
+      "research_sha256": "dc4e8a255ebf98de0b58847859afbebe5f406e2a6fe5e666e5176120be55f8d5",
+      "previous_sha256": "200c7bd586c3da33b27611245d39716467ea176cbd572b72643c565656fae15d",
+      "hypotheses": [],
+      "macro_sha256": "d2fb40b58a222bb8d2e778ba631febc7fe0b2efb2247df9c4d548ed58a7b2cae",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "4a444a1aab0f3b49dc45d49a1e9724e7bcac3d34",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "96892e11668ca27b0a782f403e45c798a20e0e73278ec6a3d6388aa2e5528ee4",
+      "schedule_run_id": "jpd-2026-12-10-1796895372-17040",
+      "script_commit": "4a444a1aab0f3b49dc45d49a1e9724e7bcac3d34",
+      "research_ledger_sha256": "f3a7fcd4ed72ff9baa0d051cb7c94acd9b345b0ed980b68d59dee7b115e22eb1",
+      "original_approval_sha256": "b271527ef42887ef42b5f7892cbe26c183547e1e6c0139f79c835601ddea9280",
+      "verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc",
+      "review_input_sha256": "e7ca4c1e51a9bda2b80cfc1ff876b720e10eb4ea447a2b1f32cf96cfdf1dc9b2"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}
