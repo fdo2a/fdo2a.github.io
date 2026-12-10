@@ -6,9 +6,9 @@
  "status": "none",
  "reason": "schema_invalid",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-10T07:32:47+00:00",
- "cutoff_at": "2026-12-10T07:32:47+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-10T08:38:41+00:00",
+ "cutoff_at": "2026-12-10T08:38:41+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -24,53 +24,57 @@
   "harvest": 217,
   "candidates": 1,
   "articles": [
-   5
+   6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 69682,
-   "out": 18963
+   "in": 74208,
+   "out": 20420
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
-   "bbc.co.uk": "ok"
+   "bbc.co.uk": "ok",
+   "cbsnews.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
+  "gdelt": "ok",
   "grounded": {
    "claims": "6/6",
    "pairs": "3/3",
-   "obs": "11/11"
+   "obs": "10/10"
   },
   "verified": {
    "pairs": 3,
    "claims": 6,
    "obs": 10,
-   "strict_pairs": 2,
+   "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
     "edges[2]",
-    "worry.unlikely[0]"
+    "memo[2]",
+    "structure",
+    "worry.moderate[0]",
+    "worry.most[0]"
    ],
    "outcome": "fixed",
    "remaining": []
   }
  },
  "event": {
-  "topic_ko": "연준 12월 금리 인상과 트럼프의 인하 압박",
-  "query": "trump fed interest",
+  "topic_ko": "연준 12월 금리 인상과 추가 인상 속도·경기 영향 논쟁",
+  "query": "fed trump interest",
   "trigger": []
  },
  "problems": [
   "claims"
  ],
- "content_hash": "8d81aad864f37f2c"
+ "content_hash": "9d4f074f098c442a"
 }
