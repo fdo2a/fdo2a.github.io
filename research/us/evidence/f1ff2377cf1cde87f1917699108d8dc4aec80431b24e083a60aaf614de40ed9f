@@ -1,0 +1,41 @@
+# Inputs: data/history/market.jsonl (daily closes; yields 16:00 ET cut rows), /home/user/ws/market_data.json, /home/user/ws/macro_lens.json, /home/user/ws/intraday.json
+import json, statistics as st
+H={}
+for l in open('/home/user/fdo2a.github.io/data/history/market.jsonl'):
+    r=json.loads(l); H[r['report_date']]=r
+md=json.load(open('/home/user/ws/market_data.json'))
+# check history 12/11 row matches market_data
+for g,n in [('memory','Micron'),('indices','S&P 500'),('ai_infra','Vertiv')]:
+    print('xcheck',g,n,H['2026-12-11'][g][n], round(md[g][n]['last'],4))
+B8=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate'),('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum'),('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+BETA=3.232
+d0,d1,prev='2026-12-07','2026-12-11','2026-12-10'
+one=[(H[d1][g][n]/H[prev][g][n]-1)*100 for g,n in B8]
+sp1=(H[d1]['indices']['S&P 500']/H[prev]['indices']['S&P 500']-1)*100
+print('12/11 1d per-stock', [round(x,3) for x in one])
+print('12/11 1d basket EW %.3f SPX %.3f resid %.3f' % (st.mean(one), sp1, st.mean(one)-BETA*sp1))
+cum=[(H[d1][g][n]/H[d0][g][n]-1)*100 for g,n in B8]
+spc=(H[d1]['indices']['S&P 500']/H[d0]['indices']['S&P 500']-1)*100
+print('cum 12/7->12/11 per-stock', dict(zip([n for g,n in B8],[round(x,3) for x in cum])))
+print('cum basket EW %.3f SPX %.3f resid(b-3.232*spx) %.3f  raw diff %.3f' % (st.mean(cum), spc, st.mean(cum)-BETA*spc, st.mean(cum)-spc))
+print('|SPX cum| vs 4.58 threshold:', abs(spc) >= 4.58)
+nv=(H[d1]['memory']['Nvidia']/H[d0]['memory']['Nvidia']-1)*100
+print('NVDA cum 12/7->12/11 %.3f' % nv)
+# 2Y path vs 12/10 hypothesis start
+print('2Y 12/10 %.3f 12/11 %.3f chg %.1fbp ; distance to support 4.674: %.1fbp, to weaken 4.864: %.1fbp' % (H[prev]['yields']['2Y'],H[d1]['yields']['2Y'],(H[d1]['yields']['2Y']-H[prev]['yields']['2Y'])*100,(H[d1]['yields']['2Y']-4.674)*100,(4.864-H[d1]['yields']['2Y'])*100))
+spx_from_1210=(H[d1]['indices']['S&P 500']/H[prev]['indices']['S&P 500']-1)*100
+print('SPX since 12/10 close %.3f%%' % spx_from_1210)
+ml=json.load(open('/home/user/ws/macro_lens.json'))['rows']
+for k in ('ff_post_m1','ff_post_m2','ff_implied_3m','ff_implied_6m','ff_gap_m1','ff_gap_6m'):
+    print(k, ml[k]['value'], ml[k]['observed_at'], 'chg_1w', ml[k]['chg_1w'])
+print('ff_post_m1 vs 12/10 4.32: %+.1fbp ; ff6m vs 12/10 4.63: %+.1fbp' % ((ml['ff_post_m1']['value']-4.32)*100,(ml['ff_implied_6m']['value']-4.63)*100))
+# curve
+y=md['yields']
+print('2s10s %.1f bp (prev %.1f)' % ((y['10Y']['level']-y['2Y']['level'])*100, ((y['10Y']['level']-y['10Y']['bp']/100)-(y['2Y']['level']-y['2Y']['bp']/100))*100))
+print('2s10s chg = 10Y bp - 2Y bp = %.1f' % (y['10Y']['bp']-y['2Y']['bp']))
+# energy vs oil
+print('XLE %.3f WTI %.3f Brent %.3f' % (md['sectors']['Energy']['pct'],md['commodities']['WTI']['pct'],md['commodities']['Brent']['pct']))
+# intraday fade
+it=json.load(open('/home/user/ws/intraday.json'))
+for k in ('S&P 500','Nasdaq'):
+    d=it[k]; print(k,'high_t',d['high_t'],'open->high %.2f%%  high->close %.2f%%' % (d['open_to_high_pct'],(d['close']/d['high']-1)*100))

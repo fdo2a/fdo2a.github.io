@@ -1,0 +1,23 @@
+xcheck memory Micron 756.75 756.75
+xcheck indices S&P 500 7066.169921875 7066.1699
+xcheck ai_infra Vertiv 172.2899932861328 172.29
+12/11 1d per-stock [6.619, 2.41, 0.985, 2.542, 6.957, 4.014, -0.987, 1.074]
+12/11 1d basket EW 2.952 SPX 0.278 resid 2.053
+cum 12/7->12/11 per-stock {'Micron': 11.595, 'Western Digital': 1.693, 'Seagate': -0.018, 'Marvell': 1.465, 'Coherent': 7.064, 'Lumentum': 4.072, 'GE Vernova': -6.356, 'Vertiv': -1.419}
+cum basket EW 2.262 SPX -2.165 resid(b-3.232*spx) 9.260  raw diff 4.427
+|SPX cum| vs 4.58 threshold: False
+NVDA cum 12/7->12/11 -2.552
+2Y 12/10 4.769 12/11 4.761 chg -0.8bp ; distance to support 4.674: 8.7bp, to weaken 4.864: 10.3bp
+SPX since 12/10 close 0.278%
+ff_post_m1 4.34 2026-12-11 chg_1w 0.03
+ff_post_m2 4.5061 2026-12-11 chg_1w 0.019
+ff_implied_3m 4.415 2026-12-11 chg_1w 0.025
+ff_implied_6m 4.64 2026-12-11 chg_1w 0.005
+ff_gap_m1 21.5 2026-12-11 chg_1w 3.0
+ff_gap_6m 51.5 2026-12-11 chg_1w 0.5
+ff_post_m1 vs 12/10 4.32: +2.0bp ; ff6m vs 12/10 4.63: +1.0bp
+2s10s 13.2 bp (prev 15.0)
+2s10s chg = 10Y bp - 2Y bp = -1.8
+XLE -4.807 WTI -5.428 Brent -5.518
+S&P 500 high_t 11:30 open->high 1.27%  high->close -0.83%
+Nasdaq high_t 11:30 open->high 1.50%  high->close -0.56%

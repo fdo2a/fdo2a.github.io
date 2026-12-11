@@ -1,0 +1,20 @@
+# Inputs: data/history/market.jsonl daily closes. Spread = EW(GE Vernova, Vertiv) - EW(Marvell, Coherent, Lumentum), simple returns.
+import json, statistics as st
+H={}
+for l in open('/home/user/fdo2a.github.io/data/history/market.jsonl'):
+    r=json.loads(l); H[r['report_date']]=r
+P=[('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+O=[('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+dates=[d for d in sorted(H) if all(H[d].get(g,{}).get(n) for g,n in P+O)]
+def ret(a,b,grp): return st.mean([(H[b][g][n]/H[a][g][n]-1)*100 for g,n in grp])
+def spr(a,b): return ret(a,b,P)-ret(a,b,O)
+print('last dates', dates[-7:])
+# today and 12/10, 12/7->12/11
+for a,b in [('2026-12-10','2026-12-11'),('2026-12-09','2026-12-10'),('2026-12-07','2026-12-11'),('2026-12-03','2026-12-11')]:
+    print(a,b,'power %.3f optics %.3f spread %.3f' % (ret(a,b,P),ret(a,b,O),spr(a,b)))
+# 5-session windows, last 60 ending 2026-12-11 (end index from -60 to -1)
+idx=len(dates)-1
+w=[abs(spr(dates[i-5],dates[i])) for i in range(idx-59,idx+1)]
+print('5-session |spread| mean over 60 windows ending', dates[idx], 'from', dates[idx-59-5], ': %.2f%%p  median %.2f' % (st.mean(w), st.median(w)))
+w1=[abs(spr(dates[i-1],dates[i])) for i in range(idx-59,idx+1)]
+print('1-session |spread| mean 60: %.2f' % st.mean(w1))

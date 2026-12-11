@@ -1,0 +1,59 @@
+{
+ "section": "us",
+ "date": "2026-12-11",
+ "request_id": "us-2026-12-11-ae593cc0b713",
+ "draft_sha": "a41685fa330042040c078f8b39f2f5eb159c5c82",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 2,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 2,
+ "skeleton_rejected": 1,
+ "checker_rejected": 1,
+ "style_findings": [],
+ "recorded_at": "2026-12-11T22:28:51Z",
+ "facts_done": true,
+ "final_sha256": "fdcea08ad582537f9a371095982e735191c7fda90910f77844f596f80e8d3696",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "앞단 정책금리 경로는 풀지 못했다",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "용어",
+   "quote": "근거를 남겼다는 점이다",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "candidate"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
