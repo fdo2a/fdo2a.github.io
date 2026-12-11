@@ -6,9 +6,9 @@
  "status": "none",
  "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-11T10:16:52+00:00",
- "cutoff_at": "2026-12-11T10:16:52+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-11T10:35:25+00:00",
+ "cutoff_at": "2026-12-11T10:35:25+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,37 +21,39 @@
   "sha256": "a00aebc8420b146fe7d699a690e8105e34ff14c7c64162f2a94cbf3fc46d78f3"
  },
  "counts": {
-  "harvest": 236,
-  "candidates": 1,
+  "harvest": 235,
+  "candidates": 2,
   "articles": [
+   4,
    5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 41605,
-   "out": 15546
+   "in": 52920,
+   "out": 14544
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "bbc.co.uk": "ok",
-   "cbsnews.com": "ok"
+   "theguardian.com": "ok",
+   "aljazeera.com": "short"
   },
   "notes": [],
-  "gdelt": "ok",
+  "gdelt": "throttled",
   "grounded": {
-   "claims": "6/6",
-   "pairs": "2/2",
-   "obs": "11/11"
+   "claims": "9/9",
+   "pairs": "3/3",
+   "obs": "5/5"
   },
   "verified": {
    "pairs": 1,
    "claims": 2,
-   "obs": 10,
-   "strict_pairs": 0,
+   "obs": 5,
+   "strict_pairs": 1,
    "same_statistic_dropped": 0,
    "topic": true
   },
@@ -59,37 +61,47 @@
    "paths": [
     "edges[0]",
     "edges[1]",
+    "edges[2]",
+    "memo[0]",
+    "memo[1]",
     "memo[2]",
     "structure",
-    "variables[2]",
     "worry.moderate[0]",
     "worry.most[0]"
    ],
    "outcome": "skipped_threshold",
    "remaining": [
+    "structure:unverified",
     "structure:dangling",
-    "variables[2]:dangling",
+    "edges[0]:unverified",
     "edges[0]:dangling",
-    "edges[1]:dangling",
+    "edges[1]:unverified",
+    "edges[2]:dangling",
+    "memo[0]:dangling",
+    "memo[1]:unverified",
     "memo[2]:dangling",
     "worry.most[0]:dangling",
-    "worry.moderate[0]:dangling"
+    "worry.moderate[0]:unverified"
    ]
   }
  },
  "event": {
-  "topic_ko": "연준 12월 금리 인상 이후 2027년 추가 인상 경로와 경제의 감내력",
-  "query": "trump fed interest",
+  "topic_ko": "엔비디아 젠슨 황 스캔들과 AI 칩 중국 유출 책임 공방",
+  "query": "nvidia jensen huang",
   "trigger": []
  },
  "problems": [
+  "structure:unverified",
   "structure:dangling",
-  "variables[2]:dangling",
+  "edges[0]:unverified",
   "edges[0]:dangling",
-  "edges[1]:dangling",
+  "edges[1]:unverified",
+  "edges[2]:dangling",
+  "memo[0]:dangling",
+  "memo[1]:unverified",
   "memo[2]:dangling",
   "worry.most[0]:dangling",
-  "worry.moderate[0]:dangling"
+  "worry.moderate[0]:unverified"
  ],
- "content_hash": "ff7166d642c266ef"
+ "content_hash": "c19a25fb39c2dee5"
 }
