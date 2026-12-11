@@ -1,6 +1,6 @@
 {
-  "report_date": "2026-12-10",
-  "generated": "2026-12-11 07:01 KST",
+  "report_date": "2026-12-11",
+  "generated": "2026-12-12 07:01 KST",
   "horizon_days": 10,
   "events": [
     {
@@ -258,104 +258,46 @@
       "bid_to_cover": 2.83,
       "indirect_pct": 63.2,
       "dealer_pct": 27.4
-    },
-    {
-      "date": "2026-12-03",
-      "term": "4-Week",
-      "type": "Bill",
-      "offering_amt": 100000000000.0,
-      "high_yield": 4.17,
-      "bid_to_cover": 2.96,
-      "indirect_pct": 66.3,
-      "dealer_pct": 29.6
-    },
-    {
-      "date": "2026-12-03",
-      "term": "8-Week",
-      "type": "Bill",
-      "offering_amt": 95000000000.0,
-      "high_yield": 4.245,
-      "bid_to_cover": 2.79,
-      "indirect_pct": 65.0,
-      "dealer_pct": 30.9
     }
   ],
   "blackout": {
-    "active": true,
-    "meeting": "2026-12-09",
-    "until": "2026-12-10"
+    "active": false,
+    "meeting": null,
+    "until": null
   },
   "missing": [],
   "complete": true,
-  "unresolved": [
-    "construction-spending",
-    "durable-goods",
-    "employment",
-    "factory-orders",
-    "housing-starts",
-    "trade-balance"
-  ],
+  "unresolved": [],
   "release_ids": {
     "claims": 180,
+    "construction-spending": 229,
     "cpi": 10,
+    "durable-goods": 95,
+    "employment": 50,
     "existing-home-sales": 291,
+    "factory-orders": 95,
     "gdp": 53,
+    "housing-starts": 27,
     "industrial-production": 13,
     "jolts": 192,
     "michigan": 91,
     "new-home-sales": 97,
     "pce": 54,
     "ppi": 46,
-    "retail-sales": 9
+    "retail-sales": 9,
+    "trade-balance": 51
   },
   "collect": {
-    "status": "partial",
-    "as_of": "2026-12-10",
-    "collected_at": "2026-12-11T07:01:16+09:00",
+    "status": "ok",
+    "as_of": "2026-12-11",
+    "collected_at": "2026-12-12T07:01:40+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
-    "response": "missing: unresolved:construction-spending, unresolved:durable-goods, unresolved:employment, unresolved:factory-orders, unresolved:housing-starts, unresolved:trade-balance",
-    "required_ok": false,
-    "missing": [
-      "unresolved:construction-spending",
-      "unresolved:durable-goods",
-      "unresolved:employment",
-      "unresolved:factory-orders",
-      "unresolved:housing-starts",
-      "unresolved:trade-balance"
-    ],
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
     "empty": "has_data"
   },
   "collection_events": [
-    {
-      "key": "release-claims-20261210",
-      "kind": "release",
-      "name_ko": "신규 실업수당 청구",
-      "date": "2026-12-10",
-      "time_et": "08:30",
-      "time_kst": "2026-12-10 22:30",
-      "status": "confirmed",
-      "source": "DOL 공표 일정(FRED)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "release-cpi-20261210",
-      "kind": "release",
-      "name_ko": "소비자물가(CPI)",
-      "date": "2026-12-10",
-      "time_et": "08:30",
-      "time_kst": "2026-12-10 22:30",
-      "status": "confirmed",
-      "source": "BLS 공표 일정(FRED)",
-      "assets": [
-        "금리",
-        "달러",
-        "주식"
-      ],
-      "watch": "컨센서스 대비 서프라이즈"
-    },
     {
       "key": "release-ppi-20261215",
       "kind": "release",

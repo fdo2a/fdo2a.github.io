@@ -1,12 +1,13 @@
 {
-  "report_date": "2026-12-10",
-  "generated": "2026-12-11 07:01 KST",
+  "report_date": "2026-12-11",
+  "generated": "2026-12-12 07:01 KST",
   "source": "TreasuryDirect TA_WS",
   "ok": true,
   "error": null,
   "complete": true,
   "pending": [],
-  "today": [
+  "today": [],
+  "recent": [
     {
       "date": "2026-12-10",
       "key": "nominal-30y",
@@ -41,16 +42,14 @@
       "tail_status": "no_wi_source",
       "yield_ref": {
         "tenor": "30Y",
-        "level": 5.29,
-        "bp": -4.1,
-        "date": "2026-12-10",
+        "level": 5.278,
+        "bp": -1.2,
+        "date": "2026-12-11",
         "source": "naver",
         "basis": "cut_1600_et",
         "stamp_et": "15:59"
       }
-    }
-  ],
-  "recent": [
+    },
     {
       "date": "2026-12-08",
       "key": "nominal-10y",
@@ -85,9 +84,9 @@
       "tail_status": "no_wi_source",
       "yield_ref": {
         "tenor": "10Y",
-        "level": 4.919,
-        "bp": -4.2,
-        "date": "2026-12-10",
+        "level": 4.893,
+        "bp": -2.6,
+        "date": "2026-12-11",
         "source": "naver",
         "basis": "cut_1600_et",
         "stamp_et": "15:59"
@@ -137,12 +136,12 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-10",
-    "collected_at": "2026-12-11T07:01:19+09:00",
+    "as_of": "2026-12-11",
+    "collected_at": "2026-12-12T07:01:42+09:00",
     "source": "TreasuryDirect TA_WS",
     "response": "ok",
     "required_ok": true,
     "missing": [],
-    "empty": "has_data"
+    "empty": "confirmed_none"
   }
 }

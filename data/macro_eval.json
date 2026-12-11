@@ -1,6 +1,6 @@
 {
-  "report_date": "2026-12-10",
-  "macro_date": "2026-12-09",
+  "report_date": "2026-12-11",
+  "macro_date": "2026-12-10",
   "horizon": "3-6개월",
   "scores": {
     "growth_score": 0.104,
@@ -13,417 +13,12 @@
     "inflation": 1,
     "name": "비용압박"
   },
-  "new_releases": [
-    "Initial Jobless Claims",
-    "Initial Claims 4-wk MA",
-    "Continuing Jobless Claims",
-    "CPI MoM",
-    "Core CPI MoM"
-  ],
-  "headline_releases": [
-    {
-      "key": "cpi",
-      "label": "소비자물가(CPI)",
-      "tier": 1,
-      "agency": "BLS",
-      "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
-      "role": "scored",
-      "primary": "CPI MoM",
-      "max_abs_z": 1.273,
-      "indicators": [
-        {
-          "name": "CPI MoM",
-          "axis": "Inflation",
-          "actual": -0.08,
-          "previous": 0.35,
-          "ref_period": "2026-11-01",
-          "momentum_z": 1.273,
-          "fred_id": "CPIAUCSL",
-          "transform": "mom_pct",
-          "units": "%"
-        },
-        {
-          "name": "Core CPI MoM",
-          "axis": "Inflation",
-          "actual": 0.24,
-          "previous": 0.3,
-          "ref_period": "2026-11-01",
-          "momentum_z": 1.079,
-          "fred_id": "CPILFESL",
-          "transform": "mom_pct",
-          "units": "%"
-        }
-      ],
-      "components": [
-        {
-          "label": "에너지",
-          "fred_id": "CPIENGSL",
-          "transform": "mom_pct",
-          "unit": "%",
-          "aliases": [
-            "에너지"
-          ],
-          "actual": -4.6,
-          "cite_values": [
-            -4.6
-          ],
-          "cite_forms": [
-            [
-              -4.6,
-              ""
-            ]
-          ],
-          "text_value": -4.6,
-          "ref_period": "2026-11-01"
-        },
-        {
-          "label": "식품",
-          "fred_id": "CPIUFDSL",
-          "transform": "mom_pct",
-          "unit": "%",
-          "aliases": [
-            "식품",
-            "먹거리"
-          ],
-          "actual": 0.5,
-          "cite_values": [
-            0.5
-          ],
-          "cite_forms": [
-            [
-              0.5,
-              ""
-            ]
-          ],
-          "text_value": 0.5,
-          "ref_period": "2026-11-01"
-        },
-        {
-          "label": "주거비",
-          "fred_id": "CUSR0000SAH1",
-          "transform": "mom_pct",
-          "unit": "%",
-          "aliases": [
-            "주거비",
-            "주거",
-            "shelter"
-          ],
-          "actual": 0.4,
-          "cite_values": [
-            0.4
-          ],
-          "cite_forms": [
-            [
-              0.4,
-              ""
-            ]
-          ],
-          "text_value": 0.4,
-          "ref_period": "2026-11-01"
-        },
-        {
-          "label": "중고차",
-          "fred_id": "CUSR0000SETA02",
-          "transform": "mom_pct",
-          "unit": "%",
-          "aliases": [
-            "중고차"
-          ],
-          "actual": -1.6,
-          "cite_values": [
-            -1.6
-          ],
-          "cite_forms": [
-            [
-              -1.6,
-              ""
-            ]
-          ],
-          "text_value": -1.6,
-          "ref_period": "2026-11-01"
-        },
-        {
-          "label": "의료",
-          "fred_id": "CPIMEDSL",
-          "transform": "mom_pct",
-          "unit": "%",
-          "aliases": [
-            "의료"
-          ],
-          "actual": 0,
-          "cite_values": [
-            0
-          ],
-          "cite_forms": [
-            [
-              0,
-              ""
-            ]
-          ],
-          "text_value": 0.0,
-          "ref_period": "2026-11-01"
-        },
-        {
-          "label": "휘발유",
-          "fred_id": "CUSR0000SETB01",
-          "transform": "mom_pct",
-          "unit": "%",
-          "aliases": [
-            "휘발유",
-            "가솔린"
-          ],
-          "actual": -8.6,
-          "cite_values": [
-            -8.6
-          ],
-          "cite_forms": [
-            [
-              -8.6,
-              ""
-            ]
-          ],
-          "text_value": -8.6,
-          "ref_period": "2026-11-01"
-        }
-      ],
-      "anatomy": {
-        "release_date": "2026-12-10",
-        "round": "ok",
-        "candidates": [
-          {
-            "label": "에너지",
-            "fred_id": "CPIENGSL",
-            "transform": "mom_pct",
-            "unit": "%",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": -4.558241254332051,
-            "text_ok": true,
-            "text_value": -4.6
-          },
-          {
-            "label": "식품",
-            "fred_id": "CPIUFDSL",
-            "transform": "mom_pct",
-            "unit": "%",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 0.5219603900787684,
-            "text_ok": true,
-            "text_value": 0.5
-          },
-          {
-            "label": "주거비",
-            "fred_id": "CUSR0000SAH1",
-            "transform": "mom_pct",
-            "unit": "%",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 0.4081029675179648,
-            "text_ok": true,
-            "text_value": 0.4
-          },
-          {
-            "label": "중고차",
-            "fred_id": "CUSR0000SETA02",
-            "transform": "mom_pct",
-            "unit": "%",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": -1.5665810854367357,
-            "text_ok": true,
-            "text_value": -1.6
-          },
-          {
-            "label": "의료",
-            "fred_id": "CPIMEDSL",
-            "transform": "mom_pct",
-            "unit": "%",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": -0.0344147395811345,
-            "text_ok": true,
-            "text_value": 0.0
-          },
-          {
-            "label": "휘발유",
-            "fred_id": "CUSR0000SETB01",
-            "transform": "mom_pct",
-            "unit": "%",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": -8.583901931305649,
-            "text_ok": true,
-            "text_value": -8.6
-          }
-        ]
-      },
-      "anatomy_status": "complete",
-      "anatomy_reason": null
-    },
-    {
-      "key": "claims",
-      "label": "신규 실업수당 청구",
-      "tier": 2,
-      "agency": "DOL",
-      "url": "https://www.dol.gov/ui/data.pdf",
-      "role": "scored",
-      "primary": "Initial Jobless Claims",
-      "max_abs_z": 0.46,
-      "indicators": [
-        {
-          "name": "Initial Jobless Claims",
-          "axis": "Labor",
-          "actual": 193000.0,
-          "previous": 181000.0,
-          "ref_period": "2026-12-05",
-          "momentum_z": -0.46,
-          "fred_id": "ICSA",
-          "transform": "level",
-          "units": ""
-        },
-        {
-          "name": "Initial Claims 4-wk MA",
-          "axis": "Labor",
-          "actual": 191750.0,
-          "previous": 194000.0,
-          "ref_period": "2026-12-05",
-          "momentum_z": -0.221,
-          "fred_id": "IC4WSA",
-          "transform": "level",
-          "units": ""
-        },
-        {
-          "name": "Continuing Jobless Claims",
-          "axis": "Labor",
-          "actual": 1661000.0,
-          "previous": 1712000.0,
-          "ref_period": "2026-11-28",
-          "momentum_z": 0.246,
-          "fred_id": "CCSA",
-          "transform": "level",
-          "units": ""
-        }
-      ],
-      "components": [
-        {
-          "label": "계절조정 전 청구",
-          "fred_id": "ICNSA",
-          "transform": "level",
-          "unit": "건",
-          "aliases": [
-            "계절조정 전",
-            "원계열"
-          ],
-          "actual": 264267,
-          "cite_values": [
-            264267,
-            264.267
-          ],
-          "cite_forms": [
-            [
-              264267,
-              ""
-            ],
-            [
-              264.267,
-              "천"
-            ]
-          ],
-          "text_value": 264267.0,
-          "ref_period": "2026-12-05"
-        },
-        {
-          "label": "보험 실업률",
-          "fred_id": "IURSA",
-          "transform": "level",
-          "unit": "%",
-          "aliases": [
-            "보험 실업률",
-            "피보험 실업률"
-          ],
-          "actual": 1.1,
-          "cite_values": [
-            1.1
-          ],
-          "cite_forms": [
-            [
-              1.1,
-              ""
-            ]
-          ],
-          "text_value": 1.1,
-          "ref_period": "2026-11-28"
-        }
-      ],
-      "anatomy": {
-        "release_date": "2026-12-10",
-        "round": "ok",
-        "candidates": [
-          {
-            "label": "계절조정 전 청구",
-            "fred_id": "ICNSA",
-            "transform": "level",
-            "unit": "건",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-12-05",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 264267.0,
-            "text_ok": true,
-            "text_value": 264267.0
-          },
-          {
-            "label": "보험 실업률",
-            "fred_id": "IURSA",
-            "transform": "level",
-            "unit": "%",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-28",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 1.1,
-            "text_ok": true,
-            "text_value": 1.1
-          }
-        ]
-      },
-      "anatomy_status": "complete",
-      "anatomy_reason": null
-    }
-  ],
+  "new_releases": [],
+  "headline_releases": [],
   "anatomy_gaps": [],
   "stale": false,
-  "abbreviated": false,
-  "abbreviated_reason": "tier 1 발표가 있는 날",
+  "abbreviated": true,
+  "abbreviated_reason": null,
   "axis_directions": {
     "Labor": "보합",
     "Activity": "악화",
@@ -438,11 +33,11 @@
     "inflation_label": "재가속",
     "name": "비용압박",
     "since": "2026-11-10",
-    "days_held": 23,
-    "thesis": "비용압박 유지(11월 10일부터, 22일째). 12월 9일 신규 발표는 11월 기존주택 판매 하나였다. 연율 349만 채로 2010년 7월 이후 최저까지 떨어져 생산·활동 축을 악화 쪽으로 더 기울였지만, 10월 모기지 금리 급등이 한 달 늦게 잔금 거래에 나타난 주택 부문의 약세라 성장 판단 전체를 바꾸지 않았다. 성장 점수 0.068(보합)과 물가 점수 0.85(재가속, 8개 중 6개 가용 지표 기준)가 그대로 현재 국면을 가리킨다. 같은 날 FOMC는 25bp 인상하고 경제전망에서 2026년 성장률을 2.9%로 올렸다. 다음 점검은 12월 10일 11월 CPI와 2027년 1월 8일 12월 고용보고서다."
+    "days_held": 24,
+    "thesis": "비용압박 유지(11월 10일부터, 23일째). 12월 10일 신규 발표는 11월 CPI와 주간 실업수당 청구다. CPI 헤드라인은 휘발유 급락으로 전월비 -0.1%, 근원은 0.2%(FRED 0.24%)로 직전 석 달 0.3%에서 내려왔지만, 물가 축은 3개월 평균 비교라 재가속을 유지했다. 성장 점수 0.104(보합)와 물가 점수 0.72(재가속, 8개 중 6개 가용 지표 기준)가 그대로 현재 국면을 가리킨다. 실업수당 청구 19.3만 건은 추수감사절 다음 주 계절 변동으로 해고 신호가 약하다. 다음 점검은 12월 15일 PPI, 16일 소매판매·산업생산이다."
   },
   "regime_change_allowed": false,
-  "regime_block": "scores_agree",
+  "regime_block": "no_new_release",
   "allowed_regimes": [
     [
       0,
@@ -450,21 +45,21 @@
     ]
   ],
   "policy": {
-    "stance": "인상 리스크 우위 — 12월 25bp 인상 완료, 6개월 안에 한 번 더 25bp가 중심",
-    "timing": "9월 16일 FOMC가 25bp 인상했고 10월 28일은 10대2로 동결했다. 다음 추가 25bp 인상 시점은 12월 9일 FOMC로 본다. 12월 4일 11월 비농업 고용이 6,000명 줄었지만 실업률이 4.0%로 내려 판단 수정 조건(비농업 감소와 실업률 상승 동시)은 충족되지 않았고, 연방기금 선물은 12월 9일 회의 뒤 내재 금리 4.14%(목표 중간 대비 +26.86bp)로 인상을 그대로 반영했다.",
+    "stance": "동결 중심 — 12월 25bp 인상 뒤 6개월 동안 추가 인상 없음을 예상(근원 CPI 0.2% 규칙 발동, 반올림 경계라 확신 낮음)",
+    "timing": "9월 16일 25bp 인상, 10월 28일 동결, 12월 9일 25bp 인상(4.00~4.25%, 12대0). 다음 회의는 2027년 1월 27일·3월 17일. 12월 10일 11월 근원 CPI 전월비 0.2%로 12월 9일 정한 규칙(0.2% 이하면 6개월 예측을 25bp 인상에서 동결로)이 발동해, 6개월 안 추가 인상을 예상하지 않는다. 연방기금 선물은 12월 10일 1월 회의 뒤 4.32%(새 중간 4.125% 대비 +19.5bp), 6개월 뒤 월물 4.63%(+50.5bp)로 하루 전과 거의 같다.",
     "prob_status": "unverified",
-    "prob_note": "12월 9일 회의 뒤 CME FedWatch 1월 인상 확률은 하나의 출처로 확인하지 못했다(검색 요약에 77%라는 값이 있으나 매체를 특정하지 못함). 마지막 확인 값은 12월 7일 보도치(1월 27일 회의 인상 64.8%, 동결 31.8%, Mitrade 인용)다. 연방기금 선물은 12월 9일 1월 27일 회의 뒤 내재 금리 4.33%로, 새 목표 범위 중간(4.125%)보다 약 20.5bp 높다.",
-    "thesis": "12월 인상이 중심이라는 판단은 12월 9일 25bp 인상(12대0)으로 확인됐다. 6개월 시계로는 새 목표 범위 중간 4.125%에서 한 번 더(25bp) 인상을 예상한다(12월을 포함한 두 번·50bp라는 기존 예측과 같은 종착점). 선물은 6개월물에 새 중간 대비 약 54.5bp를 넣어 우리보다 매파적이고, 점도표도 2027년 두 번을 그렸지만 연말까지의 경로라 시장과의 차이는 속도에 있다. 물가 판단은 가용 지표(8개 중 6개) 기준이다. 연준은 12월 10일까지 발언 자제 기간이다.",
-    "falsifier": "12월 10일 11월 근원 CPI 전월비가 0.2% 이하로 내려오면 6개월 25bp 인상 예측을 동결로 낮추고, 0.4% 이상이면 50bp로 올린다. 2027년 1월 8일 12월 고용보고서에서 비농업 고용이 두 달 연속 줄고 실업률이 4.1%를 넘으면 같은 예측을 동결로 낮춘다.",
+    "prob_note": "12월 10일 CPI 뒤 CME FedWatch 1월 인상 확률은 약 80%로 보도됐으나 출처마다 74~80%로 다르고(검색 요약, CME 원자료 아님) 하나의 출처로 확인하지 못했다. 마지막 확인 값은 12월 7일 보도치(1월 27일 회의 인상 64.8%, 동결 31.8%)다. 연방기금 선물은 12월 10일 1월 27일 회의 뒤 내재 금리 4.32%로 새 목표 범위 중간(4.125%)보다 약 19.5bp 높다.",
+    "thesis": "12월 9일 25bp 인상 뒤, 11월 근원 CPI 0.2%(FRED 0.24%)로 미리 정한 규칙이 발동해 6개월 예측을 25bp 인상에서 동결로 낮췄다. 근원 상품 하락과 11월 비농업 고용 감소, CCC 스프레드 확대·주가 급락에 따른 시장 쪽 금융여건 긴축이 근거다. 선물은 6개월물에 새 중간 대비 약 50.5bp를 넣어 우리보다 약 50bp 매파적이다. 근원 PCE 3개월 연율 3.63%와 에너지 제외 서비스 0.3% 유지는 반대쪽 근거이고, 근원 0.2%가 반올림 경계라 확신은 낮다. 물가 판단은 가용 지표(8개 중 6개) 기준이다.",
+    "falsifier": "12월 16일 16:00 ET 2년물이 4.864% 이상으로 오르고 11월 PPI·소매판매가 견조하면 6개월 동결 예측을 25bp 인상으로 되돌린다. 12월 근원 CPI 전월비가 0.3% 이상이면 같은 예측을 25bp 인상으로, 0.4% 이상이면 50bp로 올린다.",
     "outlook": {
       "horizon": "6개월",
-      "direction": "인상",
-      "change_bp": 25,
-      "basis": "근원 PCE 3개월 연율 3.63%가 2% 목표보다 1.63%p 높고(가용 지표 기준 물가 재가속), 실업률 4.0%가 연준 장기 실업률 4.2%보다 낮으며, 실질 정책금리가 중립 실질금리보다 낮아(12월 인상 뒤에도 SEP 장기 금리가 3.2%에서 3.4%로 올라 중립 아래) 한 번 더 올려야 정책이 중립 근처에 닿는다. 11월 고용 감소·임금 둔화와 절사평균 PCE 2.37%는 6개월 안에 두 번까지 가지 않을 근거다.",
-      "vs_market_bp": -30
+      "direction": "동결",
+      "change_bp": 0,
+      "basis": "11월 근원 CPI 전월비 0.2%(FRED 0.24%)로 12월 9일 정한 규칙(0.2% 이하면 동결)이 발동했고, 근원 상품 하락·11월 비농업 고용 감소·시장 쪽 금융여건 긴축(CCC 스프레드 1개월 +58bp, 주가 급락)이 12월 인상 뒤 추가 인상을 서두를 근거를 약하게 했다. 근원 PCE 3개월 연율 3.63%(가용 지표 기준 물가 재가속)와 서비스 물가 0.3%는 인상 쪽 근거로 남는다.",
+      "vs_market_bp": -50
     },
-    "change_allowed": true,
-    "change_block": null
+    "change_allowed": false,
+    "change_block": "no_new_release"
   },
   "transmission": {
     "equities": {
@@ -473,22 +68,19 @@
       "channel": "성장 점수는 3분기 GDP 상향에도 보합 범위이고 물가는 가용 지표 기준 재가속이라, 이익 성장 기대가 밸류에이션을 받치는 힘과 높은 실질금리·인상 경로의 할인율 압박이 맞선다. 10월 실질 소비 보합이 4분기 둔화 쪽 근거를 더해 방향성 베팅의 근거가 어느 쪽으로도 충분하지 않다.",
       "confirm": "ISM 제조업 PMI 재가속(50 상회 지속) 또는 10Y가 4.5% 하회",
       "since": "2026-08-17",
-      "days_held": 84,
+      "days_held": 85,
       "allowed_directions": [
-        -1,
-        0,
-        1
+        0
       ]
     },
     "bonds": {
-      "direction": 0,
-      "label": "중립",
-      "channel": "물가 재가속(가용 지표 기준)과 12월 인상으로 완화 재개 기대는 여전히 멀다. 30년물은 12월 9일 5.331%로 5.4% 아래에 머물러 비우호 복귀 조건(5거래일)의 날수는 0이다. 선물이 6개월물에 새 목표 중간 대비 약 54.5bp 인상을 넣어 우리 예측(25bp)보다 많이 반영해, 11월 CPI가 식으면 단기물 쪽 여지가 있다.",
-      "confirm": "30Y가 5.4%를 다시 넘어 5거래일 머물면 비우호 복귀, 30Y가 5.05% 하회하거나 근원 CPI 전월비가 0.2% 이하로 내려오면 우호",
-      "since": "2026-11-27",
-      "days_held": 10,
+      "direction": 1,
+      "label": "우호",
+      "channel": "11월 근원 CPI 전월비 0.2%로 12월 9일 정한 우호 전환 조건(근원 0.2% 이하)이 충족됐다. 6개월 금리 예측을 동결로 낮춘 반면 선물은 6개월물에 새 목표 중간 대비 약 50.5bp를 넣어, 단기·중간 구간 금리가 내려갈 여지가 크다. 근원 0.2%가 반올림 경계(FRED 0.24%)이고 시장이 CPI 뒤 경로를 풀지 않았으며 물가 판단이 가용 지표 기준이라는 한계가 있다.",
+      "confirm": "12월 16일 16:00 ET 2년물이 4.864% 이상이면 중립 복귀, 30Y가 5.4%를 넘어 5거래일 머물면 비우호",
+      "since": "2026-12-10",
+      "days_held": 2,
       "allowed_directions": [
-        -1,
         0,
         1
       ]
@@ -499,11 +91,9 @@
       "channel": "물가 둔화가 실질금리 차를 좁혀 달러를 약하게 한다는 경로가 물가 재가속과 12월 인상 경로로 막혔다. 미국 정책금리 경로가 위로 옮겨 가 달러 강세 쪽을 받치지만, 금리차 자체와 다른 중앙은행 경로는 재지 않았고 달러 레벨도 이미 높아 우호까지는 올리지 않는다.",
       "confirm": "DXY 20일 -3% 이상 하락 또는 FedWatch 인하 확률 재등장 시 비우호, 1월 회의 50bp 인상 가능성이 선물에 나타나면 우호",
       "since": "2026-11-10",
-      "days_held": 23,
+      "days_held": 24,
       "allowed_directions": [
-        -1,
-        0,
-        1
+        0
       ]
     },
     "energy": {
@@ -512,11 +102,9 @@
       "channel": "지정학 리스크 프리미엄은 3-6개월 구조축이 아니라 이벤트성 변수라, 수급 펀더멘털(OPEC+ 증산 여력 vs 이란 리스크)이 상쇄된다. 구조적으로는 중립이지만 이벤트 리스크가 계속 겹칠 경우 이 판단을 다시 열어야 한다.",
       "confirm": "호르무즈 통항과 공급 차질 지속 여부, 운송 정상화 확인",
       "since": "2026-08-17",
-      "days_held": 84,
+      "days_held": 85,
       "allowed_directions": [
-        -1,
-        0,
-        1
+        0
       ]
     },
     "metals": {
@@ -525,11 +113,9 @@
       "channel": "물가 재가속과 인상 경로가 실질금리 하락 기대를 늦춰 금 보유비용 하락 경로가 약해졌다. 지정학·재정 헤지 수요가 남아 비우호까지는 내리지 않는다.",
       "confirm": "10Y 실질금리(TIPS) 추가 하락 또는 금 20일 수익률 +15% 상회",
       "since": "2026-11-10",
-      "days_held": 23,
+      "days_held": 24,
       "allowed_directions": [
-        -1,
-        0,
-        1
+        0
       ]
     },
     "memory": {
@@ -538,7 +124,7 @@
       "channel": "소비축 부진과 무관하게 기업 AI 데이터센터 투자 사이클이 D램·낸드 수급을 견인하는 독립적 성장경로다. 반도체 업종 전반의 단기 위험회피 흐름과는 별개로 이 구조는 유지된다. 12월 7일 메모리 가격 정점 전망에 따른 마이크론 하향 보도(번스타인)는 반대쪽 근거로, 마이크론의 다음 분기 가이던스에서 확인한다.",
       "confirm": "Micron 등 주요업체의 FY 가이던스 상향 지속 또는 DRAM 현물가 추세",
       "since": "2026-08-17",
-      "days_held": 84,
+      "days_held": 85,
       "allowed_directions": [
         0,
         1
@@ -547,21 +133,19 @@
     "ai_infra": {
       "direction": 0,
       "label": "중립",
-      "channel": "캐펙스 사이클 자체는 구조적으로 우호적이지만, 장기금리 레벨이 높은 구간의 할인율 압박과 발주자의 자금 조달 부담이 이를 상쇄한다. 10월 28~29일 알파벳·아마존의 현금흐름 악화, 11월 10일 소프트뱅크의 발전설비 선급금 손상(37억 달러)에 이어 12월 4일 OpenAI 매출이 내부 목표를 약 20% 밑돌았다는 보도가 최종 수요자의 지불 능력에 대한 의심을 더했다. 12월 8일 10월 무역 통계에서는 컴퓨터 부속품·반도체 등 자본재 수입이 145억 달러 늘어 10월까지 AI 데이터센터 투자 물량이 꺾이지 않았음을 보여 줬지만, 주가는 12월 들어 공급망 설비투자 기대를 낮추고 있다. 12월 9일 워시 의장은 기술 부문 투자를 성장의 가장 큰 동력으로 꼽으면서도 시장이 투자 규모가 기대 매출로 정당화될지를 따지고 있다고 언급했다.",
+      "channel": "캐펙스 사이클 자체는 구조적으로 우호적이지만, 장기금리 레벨이 높은 구간의 할인율 압박과 발주자의 자금 조달 부담이 이를 상쇄한다. 10월 28~29일 알파벳·아마존의 현금흐름 악화, 11월 10일 소프트뱅크의 발전설비 선급금 손상(37억 달러)에 이어 12월 4일 OpenAI 매출이 내부 목표를 약 20% 밑돌았다는 보도가 최종 수요자의 지불 능력에 대한 의심을 더했다. 12월 8일 10월 무역 통계에서는 컴퓨터 부속품·반도체 등 자본재 수입이 145억 달러 늘어 10월까지 AI 데이터센터 투자 물량이 꺾이지 않았음을 보여 줬지만, 주가는 12월 들어 공급망 설비투자 기대를 낮추고 있다. 12월 9일 워시 의장은 기술 부문 투자를 성장의 가장 큰 동력으로 꼽으면서도 시장이 투자 규모가 기대 매출로 정당화될지를 따지고 있다고 언급했다. 12월 9일 장 마감 뒤 엔스케일이 앤스로픽용 웨스트버지니아 캠퍼스 공사를 자금조달 지연으로 감속했다는 보도가 나와, 조달 비용과 신용 긴장이 실제 공사 일정을 늦출 수 있음을 보여 줬다.",
       "confirm": "30Y가 5.4% 상회로 추가 상승하는지 또는 하이퍼스케일러 4분기 capex 가이던스",
       "since": "2026-08-17",
-      "days_held": 84,
+      "days_held": 85,
       "allowed_directions": [
-        -1,
-        0,
-        1
+        0
       ]
     }
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-10",
-    "collected_at": "2026-12-11T06:53:43+09:00",
+    "as_of": "2026-12-11",
+    "collected_at": "2026-12-12T06:53:53+09:00",
     "source": "macro_metrics.json + macro.json",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -595,5 +179,5 @@
       }
     }
   },
-  "collection_run": "48655919413-1"
+  "collection_run": "48883318624-1"
 }

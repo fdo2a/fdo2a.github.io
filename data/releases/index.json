@@ -1,55 +1,12 @@
 {
-  "report_date": "2026-12-10",
-  "run_id": "48655919413-1",
+  "report_date": "2026-12-11",
+  "run_id": "48883318624-1",
   "status": "complete",
-  "releases": [
-    {
-      "key": "cpi",
-      "landing_url": "https://www.bls.gov/news.release/cpi.nr0.htm",
-      "ok": true,
-      "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
-      "resolver": "fixed",
-      "verified": true,
-      "doc_kind": "html",
-      "checks": {
-        "ok": true,
-        "identity": true,
-        "period": true,
-        "value": true,
-        "primary_checked": true,
-        "note": "verified"
-      },
-      "note": "impersonate=safari",
-      "published": true,
-      "chars": 21561,
-      "path": "releases/cpi.txt"
-    },
-    {
-      "key": "claims",
-      "landing_url": "https://www.dol.gov/ui/data.pdf",
-      "ok": true,
-      "url": "https://www.dol.gov/ui/data.pdf",
-      "resolver": "fixed",
-      "verified": true,
-      "doc_kind": "pdf",
-      "checks": {
-        "ok": true,
-        "identity": true,
-        "period": true,
-        "value": true,
-        "primary_checked": true,
-        "note": "verified"
-      },
-      "note": "impersonate=safari",
-      "published": true,
-      "chars": 20944,
-      "path": "releases/claims.txt"
-    }
-  ],
+  "releases": [],
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-10",
-    "collected_at": "2026-12-11T06:53:43+09:00",
+    "as_of": "2026-12-11",
+    "collected_at": "2026-12-12T06:53:53+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -57,7 +14,7 @@
       "metrics:econ:no_value:CPI YoY",
       "metrics:econ:no_value:Core CPI YoY"
     ],
-    "empty": "has_data",
+    "empty": "unknown",
     "missing_ref": {
       "metrics:econ:no_value:CPI YoY": {
         "fred_id": "CPIAUCSL",

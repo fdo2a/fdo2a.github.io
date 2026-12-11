@@ -1,63 +1,66 @@
 {
-  "report_date": "2026-12-10",
+  "report_date": "2026-12-11",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
       "industry": "Semiconductors",
-      "direction": "down",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위",
+        "지수 기여 상위",
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Nvidia (NVDA)",
-          "change_pct": -5.46,
-          "close": 125.57,
-          "value": 32125650914.8
+          "name": "Broadcom (AVGO)",
+          "change_pct": 8.72,
+          "close": 350.8,
+          "value": 20042544410.97
         },
         {
-          "name": "Advanced Micro Devices (AMD)",
-          "change_pct": -6.94,
-          "close": 407.45,
-          "value": 10476943886.58
-        },
-        {
-          "name": "Intel (INTC)",
-          "change_pct": -7.42,
-          "close": 53.28,
-          "value": 4782669553.3
-        },
-        {
-          "name": "Marvell Technology (MRVL)",
-          "change_pct": -5.66,
-          "close": 145.17,
-          "value": 3083655082.22
-        },
-        {
-          "name": "Texas Instruments (TXN)",
-          "change_pct": -5.18,
-          "close": 269.79,
-          "value": 1814485922.18
-        },
-        {
-          "name": "Analog Devices (ADI)",
-          "change_pct": -5.1,
-          "close": 327.89,
-          "value": 1490129288.46
-        },
-        {
-          "name": "Qualcomm (QCOM)",
-          "change_pct": -5.6,
-          "close": 151.96,
-          "value": 1467406363.63
+          "name": "Micron Technology (MU)",
+          "change_pct": 6.62,
+          "close": 756.75,
+          "value": 32362353210.0
         }
       ]
     },
     {
       "id": "g2",
+      "industry": "Interactive Media & Services",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Meta Platforms (META)",
+          "change_pct": 5.85,
+          "close": 687.34,
+          "value": 14987183284.99
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Interactive Media & Services",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Alphabet Inc. (Class C) (GOOG)",
+          "change_pct": -1.32,
+          "close": 264.8,
+          "value": 7644493635.6
+        }
+      ]
+    },
+    {
+      "id": "g4",
       "industry": "Technology Hardware, Storage & Peripherals",
       "direction": "down",
       "reasons": [
@@ -67,95 +70,45 @@
       "members": [
         {
           "name": "Apple Inc. (AAPL)",
-          "change_pct": -3.08,
-          "close": 341.43,
-          "value": 13069825399.15
-        },
-        {
-          "name": "Sandisk (SNDK)",
-          "change_pct": -8.55,
-          "close": 85.43,
-          "value": 8158837807.14
+          "change_pct": -0.81,
+          "close": 338.65,
+          "value": 13588359790.35
         },
         {
           "name": "Dell Technologies (DELL)",
-          "change_pct": -6.79,
-          "close": 329.99,
-          "value": 2086360723.29
-        },
-        {
-          "name": "Seagate Technology (STX)",
-          "change_pct": -6.2,
-          "close": 504.57,
-          "value": 2031631456.26
-        }
-      ]
-    },
-    {
-      "id": "g3",
-      "industry": "Semiconductors",
-      "direction": "up",
-      "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "Broadcom (AVGO)",
-          "change_pct": 1.99,
-          "close": 322.66,
-          "value": 16965087416.31
-        }
-      ]
-    },
-    {
-      "id": "g4",
-      "industry": "Biotechnology",
-      "direction": "up",
-      "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "AbbVie (ABBV)",
-          "change_pct": 0.51,
-          "close": 293.04,
-          "value": 1830660200.74
+          "change_pct": -8.85,
+          "close": 300.8,
+          "value": 4360519951.04
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "Semiconductor Materials & Equipment",
+      "industry": "Integrated Oil & Gas",
       "direction": "down",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Applied Materials (AMAT)",
-          "change_pct": -8.92,
-          "close": 296.9,
-          "value": 2743403150.7
+          "name": "ExxonMobil (XOM)",
+          "change_pct": -5.26,
+          "close": 152.54,
+          "value": 2834375665.63
         },
         {
-          "name": "Lam Research (LRCX)",
-          "change_pct": -7.22,
-          "close": 177.87,
-          "value": 2592393635.81
-        },
-        {
-          "name": "KLA Corporation (KLAC)",
-          "change_pct": -5.12,
-          "close": 136.25,
-          "value": 1617447321.25
+          "name": "Chevron Corporation (CVX)",
+          "change_pct": -5.53,
+          "close": 198.47,
+          "value": 2134126488.37
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-10",
-    "collected_at": "2026-12-11T06:53:37+09:00",
+    "as_of": "2026-12-11",
+    "collected_at": "2026-12-12T06:53:46+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
