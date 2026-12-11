@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-11-1796981775-14500",
+ "session": "2026-12-11",
+ "input_commit": "f8eb0e14bc9a7b4eefaff5e79197b66925224a8b",
+ "html_sha256": "c08b6802c54ea89e0da3c0b190ff8a799ec5d34cb8e2565103f9d833e56a9406",
+ "snapshot_sha256": "ccd31be8c5a6812d390572cd6b5e8a41f04b2e0443fa24137a7ac80e63ae7288",
+ "news_sha256": "7ce11b49c7d18ea6051da5f0e39f2e32c0ae8240dda470fcf5b7e9d63346900d",
+ "telegram_sha256": "7be6dca15a92def4b043d32838480cf6ccc5a4011b4b9de8a4fdb3cbda7d0046",
+ "stock_news_sha256": "df828c5021c7a7f19e1df2eef928cfdc6ac8ebcfe35a515315c8772b09f2d09d",
+ "title": "닛케이 평균 급반락, 엔화는 달러 대비 하락",
+ "summary": "미국 증시 하락에 이어 도쿄 시장에서도 AI·반도체 관련 주력주가 약세를 보였다. 엔화는 유로 대비 상승했고, 일본 채권시장에서는 금리가 하락했다는 보도가 나왔다.",
+ "research_sha256": "006b04df097bdf781e1d9cd5a2e26c7fca5c14ab24605fb4891b3b3c64353f71",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "d9e9084604d4059f50cc3229640cbceb3bc67fe24034471249f1b9e61d0ab84e",
+  "ja_sha256": "7695e2a4cfec3d54909be1964762b920d35a341e478cb0ef225347d7bf612e6e",
+  "news_sha256": "8428b80466048ae81e69af4390f623274e204f551ba681ec240572f1102f4261"
+ },
+ "finished_at": "2026-12-11T09:48:43.751668+00:00",
+ "published_at": "2026-12-11T09:48:46.110022+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "section": "jp",
+  "date": "2026-12-11",
+  "state": "reviewed",
+  "facts_done": true,
+  "final_sha256": "c08b6802c54ea89e0da3c0b190ff8a799ec5d34cb8e2565103f9d833e56a9406",
+  "reviewer": "claude",
+  "workflow": "jp-native",
+  "input_commit": "f8eb0e14bc9a7b4eefaff5e79197b66925224a8b",
+  "schedule_run_id": "jpd-2026-12-11-1796981775-14500",
+  "script_commit": "f8eb0e14bc9a7b4eefaff5e79197b66925224a8b",
+  "japanese_sha256": "7695e2a4cfec3d54909be1964762b920d35a341e478cb0ef225347d7bf612e6e",
+  "original_verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc",
+  "pair_verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc"
+}
