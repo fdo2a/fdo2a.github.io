@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-10",
+ "status": "none",
+ "reason": "topic_too_long",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-11T08:37:31+00:00",
+ "cutoff_at": "2026-12-11T08:37:31+00:00",
+ "model": {
+  "pick": "sonnet",
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "ec92c44aa3163ccb8b742c12e071d690cb5f6123",
+  "sha256": "a00aebc8420b146fe7d699a690e8105e34ff14c7c64162f2a94cbf3fc46d78f3"
+ },
+ "counts": {
+  "harvest": 233,
+  "candidates": 1,
+  "articles": [
+   5
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 23250,
+   "out": 10086
+  },
+  "discovery": "ok",
+  "hosts": {
+   "cnbc.com": "ok",
+   "bbc.co.uk": "ok",
+   "cbsnews.com": "ok"
+  },
+  "notes": [],
+  "gdelt": "ok"
+ },
+ "event": {
+  "topic_ko": "",
+  "query": "",
+  "trigger": []
+ },
+ "content_hash": "052f1725942730ac"
+}
