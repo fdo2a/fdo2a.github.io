@@ -6,9 +6,9 @@
  "status": "error",
  "reason": "search_truncated",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-11T09:30:09+00:00",
- "cutoff_at": "2026-12-11T09:30:09+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-11T09:45:42+00:00",
+ "cutoff_at": "2026-12-11T09:45:42+00:00",
  "model": {
   "extract": "opus",
   "verify": "opus"
@@ -22,7 +22,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "discovery": "truncated",
   "hosts": {},
   "notes": [
@@ -36,5 +36,5 @@
   "query": "",
   "trigger": []
  },
- "content_hash": "63f0635c411672a4"
+ "content_hash": "ca912c7c1d60b0e7"
 }
