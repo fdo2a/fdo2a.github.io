@@ -4,8 +4,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 951632,
-    "volume": 802405,
+    "value": 1277363,
+    "volume": 1077391,
     "members": [
       "SK하이닉스"
     ]
@@ -15,8 +15,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 757706,
-    "volume": 4256041,
+    "value": 1152261,
+    "volume": 6480728,
     "members": [
       "삼성전자"
     ]
@@ -26,8 +26,8 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": "반도체",
-    "value": 429682,
-    "volume": 22372313,
+    "value": 549559,
+    "volume": 28526206,
     "members": [
       "KODEX 반도체레버리지",
       "TIGER 반도체TOP10",
@@ -42,15 +42,15 @@
       "TIGER 반도체TOP10커버드콜액티브",
       "ACE AI반도체TOP3+",
       "SOL 반도체후공정",
-      "TIGER AI반도체핵심공정",
       "SOL 반도체전공정",
+      "TIGER AI반도체핵심공정",
       "ACE K반도체TOP2+",
       "RISE AI반도체TOP10",
       "HANARO 반도체핵심공정주도주",
       "RISE 반도체소부장액티브",
       "RISE 비메모리반도체액티브",
-      "KODEX 반도체타겟위클리커버드콜",
       "PLUS AI반도체소부장액티브",
+      "KODEX 반도체타겟위클리커버드콜",
       "KODEX 아시아AI반도체exChina액티브",
       "ACE 반도체Plus전략산업",
       "PLUS 코리아HBM반도체",
@@ -62,8 +62,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 203345,
-    "volume": 1354435,
+    "value": 275141,
+    "volume": 1835624,
     "members": [
       "삼성전자우"
     ]
@@ -73,8 +73,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 181132,
-    "volume": 200501,
+    "value": 222795,
+    "volume": 246634,
     "members": [
       "삼성전기"
     ]
@@ -84,8 +84,8 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": null,
-    "value": 147358,
-    "volume": 137155,
+    "value": 181856,
+    "volume": 169264,
     "members": [
       "KODEX CD금리액티브(합성)"
     ]
@@ -95,8 +95,8 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": "로봇",
-    "value": 105915,
-    "volume": 9763573,
+    "value": 128903,
+    "volume": 11881565,
     "members": [
       "TIGER 코리아휴머노이드로봇산업",
       "KODEX 로봇액티브",
@@ -109,8 +109,8 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": "2차전지",
-    "value": 91934,
-    "volume": 57142138,
+    "value": 110955,
+    "volume": 68161315,
     "members": [
       "KODEX 2차전지산업레버리지",
       "TIGER 2차전지TOP10",
@@ -122,21 +122,10 @@
       "KODEX 2차전지핵심소재10",
       "TIGER 2차전지테마",
       "SOL 2차전지소부장Fn",
-      "RISE 2차전지TOP10",
       "RISE 2차전지액티브",
-      "RISE 배터리 리사이클링",
-      "ACE 2차전지&친환경차액티브"
-    ]
-  },
-  {
-    "label": "현대모비스",
-    "kind": "stock",
-    "direction": null,
-    "theme": null,
-    "value": 82613,
-    "volume": 214136,
-    "members": [
-      "현대모비스"
+      "RISE 2차전지TOP10",
+      "ACE 2차전지&친환경차액티브",
+      "RISE 배터리 리사이클링"
     ]
   },
   {
@@ -144,10 +133,21 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 78215,
-    "volume": 112170,
+    "value": 109960,
+    "volume": 158004,
     "members": [
       "SK스퀘어"
+    ]
+  },
+  {
+    "label": "현대모비스",
+    "kind": "stock",
+    "direction": null,
+    "theme": null,
+    "value": 108952,
+    "volume": 282634,
+    "members": [
+      "현대모비스"
     ]
   }
 ]
