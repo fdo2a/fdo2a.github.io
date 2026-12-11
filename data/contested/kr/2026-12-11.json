@@ -5,9 +5,9 @@
  "report_date": "2026-12-11",
  "status": "error",
  "reason": "fetch_incomplete",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-11T12:21:39+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-11T12:38:31+00:00",
  "cutoff_at": "2026-12-11T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 501,
+  "harvest": 496,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "discovery": "truncated",
   "hosts": {
    "segye": "ok",
@@ -45,19 +45,19 @@
    "dailian": "ok"
   },
   "notes": [
-   "discover:501"
+   "discover:496"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 14188,
-   "out": 4213
+   "in": 14219,
+   "out": 5514
   }
  },
  "event": {
   "topic_ko": "12월 1~10일 수출 역대 최대와 반도체 편중",
-  "query": "역대 최대 12월",
+  "query": "역대 12월 최대",
   "trigger": []
  },
- "content_hash": "9cec2dc7d81ebc45"
+ "content_hash": "994d382b8e08f1f8"
 }
