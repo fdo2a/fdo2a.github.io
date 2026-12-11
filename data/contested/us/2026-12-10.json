@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-10",
  "status": "none",
- "reason": "analysis_unverified",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-11T10:35:25+00:00",
- "cutoff_at": "2026-12-11T10:35:25+00:00",
+ "reason": "verify_rejected",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-11T11:45:03+00:00",
+ "cutoff_at": "2026-12-11T11:45:03+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -22,86 +22,44 @@
  },
  "counts": {
   "harvest": 235,
-  "candidates": 2,
+  "candidates": 1,
   "articles": [
-   4,
    5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 52920,
-   "out": 14544
+   "in": 41053,
+   "out": 14028
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "bbc.co.uk": "ok",
-   "theguardian.com": "ok",
-   "aljazeera.com": "short"
+   "cbsnews.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
+  "gdelt": "ok",
   "grounded": {
-   "claims": "9/9",
+   "claims": "6/6",
    "pairs": "3/3",
-   "obs": "5/5"
+   "obs": "10/10"
   },
   "verified": {
-   "pairs": 1,
-   "claims": 2,
-   "obs": 5,
-   "strict_pairs": 1,
+   "pairs": 0,
+   "claims": 0,
+   "obs": 10,
+   "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[0]",
-    "edges[1]",
-    "edges[2]",
-    "memo[0]",
-    "memo[1]",
-    "memo[2]",
-    "structure",
-    "worry.moderate[0]",
-    "worry.most[0]"
-   ],
-   "outcome": "skipped_threshold",
-   "remaining": [
-    "structure:unverified",
-    "structure:dangling",
-    "edges[0]:unverified",
-    "edges[0]:dangling",
-    "edges[1]:unverified",
-    "edges[2]:dangling",
-    "memo[0]:dangling",
-    "memo[1]:unverified",
-    "memo[2]:dangling",
-    "worry.most[0]:dangling",
-    "worry.moderate[0]:unverified"
-   ]
   }
  },
  "event": {
-  "topic_ko": "엔비디아 젠슨 황 스캔들과 AI 칩 중국 유출 책임 공방",
-  "query": "nvidia jensen huang",
+  "topic_ko": "연준 12월 금리 인상 이후 2027년 추가 인상 경로와 트럼프의 압박",
+  "query": "trump fed interest",
   "trigger": []
  },
- "problems": [
-  "structure:unverified",
-  "structure:dangling",
-  "edges[0]:unverified",
-  "edges[0]:dangling",
-  "edges[1]:unverified",
-  "edges[2]:dangling",
-  "memo[0]:dangling",
-  "memo[1]:unverified",
-  "memo[2]:dangling",
-  "worry.most[0]:dangling",
-  "worry.moderate[0]:unverified"
- ],
- "content_hash": "c19a25fb39c2dee5"
+ "content_hash": "3e7d5c65b44fc26a"
 }
