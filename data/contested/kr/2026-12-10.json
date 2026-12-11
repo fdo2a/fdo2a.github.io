@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-10",
+ "status": "error",
+ "reason": "search_truncated",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-11T08:21:57+00:00",
+ "cutoff_at": "2026-12-11T08:21:57+00:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": null,
+ "counts": {
+  "harvest": 0,
+  "candidates": 0,
+  "articles": []
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {},
+  "notes": [
+   "discover:0"
+  ],
+  "source": "naver",
+  "source_switch": ""
+ },
+ "event": {
+  "topic_ko": "",
+  "query": "",
+  "trigger": []
+ },
+ "content_hash": "28a89a8c28f05598"
+}
