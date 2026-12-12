@@ -7,8 +7,8 @@
  "reason": "gdelt_throttled",
  "retryable": true,
  "attempts": 0,
- "collected_at": "2026-12-12T10:50:43+00:00",
- "cutoff_at": "2026-12-12T10:50:43+00:00",
+ "collected_at": "2026-12-12T11:54:05+00:00",
+ "cutoff_at": "2026-12-12T11:54:05+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -17,26 +17,26 @@
  "prompt_version": "2026-11-04.1",
  "market_snapshot": null,
  "counts": {
-  "harvest": 200,
+  "harvest": 198,
   "candidates": 3,
   "articles": [
    2,
-   2,
-   4
+   4,
+   2
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 5,
+  "runs": 6,
   "tokens": {
-   "in": 4716,
-   "out": 67
+   "in": 4528,
+   "out": 64
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "bbc.co.uk": "ok",
-   "aljazeera.com": "short"
+   "aljazeera.com": "ok"
   },
   "notes": [],
   "gdelt": "throttled",
@@ -47,5 +47,5 @@
   "query": "",
   "trigger": []
  },
- "content_hash": "e3dd38ab39b847e2"
+ "content_hash": "92f5939f179c14a1"
 }
