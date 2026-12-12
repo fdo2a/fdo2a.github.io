@@ -128,10 +128,9 @@ def _wrap_curl_cffi():
     """yfinance 는 curl_cffi(libcurl)로 나간다 — 파이썬 socket 을 거치지 않는다.
 
     libcurl 안에서 일어나는 일(리디렉트·프록시·이름 풀이)은 파이썬에서 볼 수 없으므로 주소를 가려
-    통과시키지 않는다. 전송이 시작되는 두 자리 — 동기 `Curl.perform`(curl_easy_perform), 비동기
-    `AsyncCurl.add_handle`(curl_multi_add_handle) — 에서 **로컬 주소를 포함해 전부** 거절한다.
-    Session·AsyncSession·`curl_cffi.requests.get` 류·WebSocket 연결은 모두 이 둘 중 하나를 거친다
-    (curl_cffi 0.16 확인). --run-network 로 도는 network 표시 시험에서만 통과한다.
+    통과시키지 않는다. `Curl.perform`과 `AsyncCurl.add_handle`에서 전송을 막는다.
+    curl_cffi 0.17의 동기 스트리밍은 `_StreamBody.start`에서 직접 전송을 시작하므로
+    그 자리에서도 막는다. 로컬 주소를 포함하며, --run-network로 도는 network 표시 시험만 통과한다.
     """
     try:
         from curl_cffi.aio import AsyncCurl
@@ -161,6 +160,11 @@ def _wrap_curl_cffi():
     _guard(Curl, "perform", "전송(Curl.perform)", lambda self, a, k: self)
     _guard(AsyncCurl, "add_handle", "비동기 전송(AsyncCurl.add_handle)",
            lambda self, a, k: a[0] if a else k.get("curl"))
+    try:
+        from curl_cffi.requests.streams import _StreamBody
+    except ImportError:
+        return  # 이전 버전의 동기 스트리밍은 Curl.perform을 거친다.
+    _guard(_StreamBody, "start", "동기 스트리밍(_StreamBody.start)", lambda self, a, k: self.curl)
 
 
 def _install():

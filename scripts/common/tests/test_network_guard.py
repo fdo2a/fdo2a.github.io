@@ -46,8 +46,7 @@ def test_udp_sendto_external_is_blocked(netguard):
 
 
 # ── curl_cffi: 주소를 가리지 않고 전송 자체를 거절한다(로컬 포함) ──────────────────
-# libcurl 안의 리디렉트·프록시·이름 풀이는 파이썬에서 볼 수 없다(codex 구현 검토 1·2회) — 그래서
-# 전송이 시작되는 두 자리(Curl.perform, AsyncCurl.add_handle)에서 전부 막는다.
+# libcurl 내부의 리디렉트·프록시·이름 풀이는 파이썬에서 볼 수 없어 전송 시작 지점에서 막는다.
 
 class _Counting:
     """요청 수를 세는 로컬 서버 — 막힌 전송은 여기까지 오지 못해야 한다."""
@@ -98,14 +97,13 @@ def test_curl_cffi_session_is_refused(netguard):
 
 
 def test_curl_cffi_stream_is_refused(netguard):
-    """stream=True 는 perform 을 다른 스레드에서 부르고 그 예외를 curl_cffi 가 삼킨다 — 예외가
-    호출자에게 오지 않아도 기록은 남고(그래서 시험은 실패하고), 멈추지 않으며, 서버에 닿지 않는다."""
+    """동기 스트리밍은 차단 기록을 남기고 로컬 서버에도 닿지 않는다."""
     creq = pytest.importorskip("curl_cffi.requests")
     with _Counting() as srv, creq.Session() as s:
         try:
             s.get(srv.url, timeout=10, stream=True)
-        except Exception:
-            pass
+        except netguard.Blocked:
+            pass  # 구버전에서는 라이브러리가 작업 스레드에서 이 예외를 삼킨다.
         got = netguard.consume()
         assert len(got) == 1 and "curl_cffi" in got[0], got
         assert srv.hits == []
