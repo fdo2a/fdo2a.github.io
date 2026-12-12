@@ -149,8 +149,9 @@
       "category": "industry",
       "feed": "bus_all",
       "body_chars": 379,
-      "body_file": "19-industry.txt",
-      "summary_note": "가나·한자 「募」"
+      "body_file": "01-industry.txt",
+      "summary_ko": "카카쿠콤은 11일 LINE야후와 미국 펀드 베인캐피털이 공동으로 제안했던 주식공개매수(TOB)에 대한 검토를 끝낸다고 발표했다. 카카쿠콤은 이날 이사회에서 유럽계 투자회사 EQT의 TOB에 주주들이 응모하도록 권유하기로 결의했다. 그동안 주주 응모에 대해서는 중립 입장이었으나 이를 바꾼 것이다. 카카쿠콤은 기업가치 향상과 주주 이익의 관점에서 두 제안을 신중하게 검토해 왔다고 설명했다. 베인 측에는 검토 종료를 통보하고, 비밀유지계약에 따라 공개받은 정보를 폐기하도록 요청했다. EQT는 이번 주 TOB 가격을 다시 올렸다고 밝혔다. 또 카카쿠콤의 대주주인 KDDI와 맺은 계약을 재검토해, KDDI의 TOB 협력이 무조건적인 것으로 바뀌었다. 이에 따라 인수 성사 가능성이 높아졌다.",
+      "summary_model": "claude-haiku-5-5"
     },
     {
       "guid": "15db126817d583aa0e05585bec0f8e867bf01cc9",
@@ -195,7 +196,7 @@
   "lists_covered": true,
   "lists_settled": true,
   "official_ok": true,
-  "attempts": 1,
+  "attempts": 2,
   "settled_why": null,
   "retry": []
 }
