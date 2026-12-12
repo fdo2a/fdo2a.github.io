@@ -3,49 +3,53 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-11",
- "status": "error",
- "reason": "gdelt_throttled",
+ "status": "none",
+ "reason": "topic_too_long",
  "retryable": true,
- "attempts": 0,
- "collected_at": "2026-12-12T11:54:05+00:00",
- "cutoff_at": "2026-12-12T11:54:05+00:00",
+ "attempts": 1,
+ "collected_at": "2026-12-12T13:00:57+00:00",
+ "cutoff_at": "2026-12-12T13:00:57+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
   "verify": "opus"
  },
  "prompt_version": "2026-11-04.1",
- "market_snapshot": null,
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "1bee4966fcbc16b1423de991020be6d92fd030db",
+  "sha256": "9a56843c182401ae663d254492a9e1ef8a0763c09ebd5d2eacaec04f79176f38"
+ },
  "counts": {
   "harvest": 198,
   "candidates": 3,
   "articles": [
    2,
-   4,
-   2
+   3,
+   5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 6,
+  "runs": 7,
   "tokens": {
-   "in": 4528,
-   "out": 64
+   "in": 26747,
+   "out": 8831
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "bbc.co.uk": "ok",
-   "aljazeera.com": "ok"
+   "aljazeera.com": "ok",
+   "theguardian.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
-  "attempt_refunded": "discovery_throttled"
+  "gdelt": "throttled"
  },
  "event": {
   "topic_ko": "",
   "query": "",
   "trigger": []
  },
- "content_hash": "92f5939f179c14a1"
+ "content_hash": "9bc734337a53ccbe"
 }
