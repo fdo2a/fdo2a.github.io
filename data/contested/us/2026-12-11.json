@@ -7,8 +7,8 @@
  "reason": "gdelt_throttled",
  "retryable": true,
  "attempts": 0,
- "collected_at": "2026-12-12T09:45:28+00:00",
- "cutoff_at": "2026-12-12T09:45:28+00:00",
+ "collected_at": "2026-12-12T10:50:43+00:00",
+ "cutoff_at": "2026-12-12T10:50:43+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -27,9 +27,9 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 4752,
+   "in": 4716,
    "out": 67
   },
   "discovery": "throttled",
@@ -47,5 +47,5 @@
   "query": "",
   "trigger": []
  },
- "content_hash": "34cb7c33b795327c"
+ "content_hash": "e3dd38ab39b847e2"
 }
