@@ -132,7 +132,8 @@ def test_news_candidates_cover_existing_data_files(tmp_path):
     # 넓은 범위(앞뒤 40일·주차 ±8)에 후보가 될 만한 파일을 전부 깔고, data_files 가 고른 것이 후보 안에 드는지
     from datetime import date
     base = date(2026, 11, 13)
-    rels = []
+    native = "japan/data/daily/native/2026-11-13.json"
+    rels = [native]
     for i in range(-40, 41):
         s = (base + timedelta(days=i)).isoformat()
         rels += [f"data/news/{s}.json", f"japan/data/news/{s}.json", f"japan/data/news/daily/{s}.json"]
@@ -141,9 +142,10 @@ def test_news_candidates_cover_existing_data_files(tmp_path):
     for rel in rels:
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text("{}", encoding="utf-8")
-    for path in (PATH, "weekly/2026-W46.html", "news/2026-11-01.html"):
+    for path in (PATH, "weekly/2026-W46.html", "news/2026-11-13.html"):
         have = {p.relative_to(tmp_path).as_posix() for p in NW.data_files(tmp_path, path)}
         assert have and have <= set(R.news_candidates(path)), have - set(R.news_candidates(path))
+        assert (native in have) == (path == PATH)
 
 
 def test_inputs_expect_has_absent_candidates_but_deps_do_not(env):
@@ -152,6 +154,8 @@ def test_inputs_expect_has_absent_candidates_but_deps_do_not(env):
     exp = inp.expect()
     assert exp["japan/data/news/daily/2026-11-13.json"] == ""
     assert "japan/data/news/daily/2026-11-13.json" not in inp.deps
+    assert exp["japan/data/daily/native/2026-11-13.json"] == ""
+    assert "japan/data/daily/native/2026-11-13.json" not in inp.deps
 
 
 def test_dependency_that_appears_during_push_abandons(env, monkeypatch):

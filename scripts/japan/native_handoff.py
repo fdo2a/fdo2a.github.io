@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from scripts.japan import native_daily as N
+from scripts.japan.native_news import read_published_record
 
 SOURCE_FIELDS = ("news_url", "news_title", "news_published", "official_url",
                  "official_title", "official_published")
@@ -78,9 +79,5 @@ def published_news(root, session, collected):
     path = Path(root) / OWNERS / f"{session}.json"
     if not path.exists():
         return collected
-    record = json.loads(path.read_bytes())
-    source = record["sources"]
-    if (record["owner"] != "jp-native" or record["session"] != session
-            or N.digest(source) != record["approvals"]["ja"]["source_meta_sha256"]):
-        raise N.Invalid("Invalid published native news provenance")
-    return approved_news(session, collected, source, record)
+    record = read_published_record(path, session)
+    return approved_news(session, collected, record["sources"], record)

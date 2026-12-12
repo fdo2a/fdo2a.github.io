@@ -10,6 +10,12 @@ OWNERS = "japan/data/daily/native"
 _DAILY = re.compile(r"japan/daily/(\d{4}-\d{2}-\d{2})\.html")
 
 
+def descriptor(page):
+    """Return the approval record's relative path for a Japan daily page."""
+    match = _DAILY.fullmatch(page or "")
+    return f"{OWNERS}/{match[1]}.json" if match else None
+
+
 def paths(root):
     folder = Path(root) / OWNERS
     if not folder.exists():
@@ -25,8 +31,8 @@ def paths(root):
 
 
 def owns(root, page):
-    match = _DAILY.fullmatch(page or "")
-    return bool(match and (Path(root) / OWNERS / f"{match[1]}.json").is_file())
+    rel = descriptor(page)
+    return bool(rel and (Path(root) / rel).is_file())
 
 
 def listing(root, page):

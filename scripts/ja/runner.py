@@ -526,23 +526,7 @@ def rank(path: str) -> int:
     return RANK.get(path.rsplit("/", 1)[0], 9)
 
 
-def news_candidates(path) -> list:
-    """`news.data_files` 가 볼 수 있는 후보 전부(없는 것까지) — 푸시 재확인에서 「그때 없던 파일이 생겼다」를 잡는다.
-    `news.data_files` 는 있는 것만 돌려주므로 같은 창(`BEFORE_DAYS`·`AFTER_DAYS`·주차 0/7/14일 전)을 여기서 편다.
-    `test_news_candidates_cover_existing_data_files` 가 넓은 범위의 파일을 깔아 놓고 부분집합인지 본다."""
-    first, last, weeks = news._span(path)
-    out = []
-    d = first - timedelta(days=news.BEFORE_DAYS)
-    while d <= last + timedelta(days=news.AFTER_DAYS):
-        s = d.isoformat()
-        out += [f"data/news/{s}.json", f"japan/data/news/{s}.json", f"japan/data/news/daily/{s}.json"]
-        d += timedelta(days=1)
-    for y, w in weeks:
-        mon = date.fromisocalendar(y, w, 1)
-        for back in (0, 7, 14):
-            yy, ww, _ = (mon - timedelta(days=back)).isocalendar()
-            out.append(f"japan/data/{yy}-W{ww:02d}.news.json")
-    return out
+news_candidates = news.candidate_paths
 
 
 @dataclass

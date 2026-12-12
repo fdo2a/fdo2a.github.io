@@ -27,6 +27,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
+from scripts.japan.native_news import news_row, read_published_record
+
+from .native_owner import descriptor
+
 KANA = re.compile(r"[ぁ-ゖァ-ヺ]")
 KANJI = re.compile(r"[㐀-䶿一-鿿]")
 HANGUL = re.compile(r"[가-힣]")
@@ -54,24 +58,30 @@ def _span(post_path: str):
     raise ValueError(f"날짜·주차를 읽을 수 없는 경로: {post_path}")
 
 
-def data_files(repo_root, post_path: str) -> list[Path]:
-    """그 글이 쓰는 뉴스 데이터 후보(있는 것만)."""
-    root = Path(repo_root)
+def candidate_paths(post_path: str) -> list[str]:
+    """뉴스를 조회할 경로. 발행 직전 비교를 위해 아직 없는 경로도 포함한다."""
     first, last, weeks = _span(post_path)
     out = []
     d = first - timedelta(days=BEFORE_DAYS)
     while d <= last + timedelta(days=AFTER_DAYS):
         s = d.isoformat()
-        out += [root / "data/news" / f"{s}.json",
-                root / "japan/data/news" / f"{s}.json",
-                root / "japan/data/news/daily" / f"{s}.json"]
+        out += [f"data/news/{s}.json", f"japan/data/news/{s}.json", f"japan/data/news/daily/{s}.json"]
         d += timedelta(days=1)
     for y, w in weeks:
         mon = date.fromisocalendar(y, w, 1)
         for back in (0, 7, 14):
             yy, ww, _ = (mon - timedelta(days=back)).isocalendar()
-            out.append(root / "japan/data" / f"{yy}-W{ww:02d}.news.json")
-    return [p for p in out if p.is_file()]
+            out.append(f"japan/data/{yy}-W{ww:02d}.news.json")
+    native = descriptor(post_path)
+    if native:
+        out.append(native)
+    return out
+
+
+def data_files(repo_root, post_path: str) -> list[Path]:
+    """그 글이 쓰는 뉴스 데이터 후보 중 현재 존재하는 파일."""
+    root = Path(repo_root)
+    return [p for rel in candidate_paths(post_path) if (p := root / rel).is_file()]
 
 
 def _items(obj):
@@ -83,9 +93,20 @@ def _items(obj):
 
 
 def lookup(repo_root, post_path: str) -> dict:
-    """data-news ID(guid 또는 url) → 기록. 뒤에 읽은 파일이 앞의 것을 덮는다."""
+    """수집 기록을 조회하고 일본어 원본의 승인 기사 ID를 보탠다."""
+    native = descriptor(post_path)
+    native_path = Path(repo_root) / native if native else None
     recs = {}
     for p in data_files(repo_root, post_path):
+        if p == native_path:
+            try:
+                record = read_published_record(p, p.stem)
+                item = news_row(record["sources"], record["news_body"])
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            recs.setdefault(item["guid"], item)
+            recs.setdefault(item["url"], item)
+            continue
         try:
             obj = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, ValueError):

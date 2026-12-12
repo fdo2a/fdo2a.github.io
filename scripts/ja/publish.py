@@ -38,6 +38,7 @@ CODE_PATHS = ("scripts/ja", "scripts/ja_local.py", "ja/config.json",
               ".claude/skills/ai-writing-review",
               "scripts/collect_market_data.py", "scripts/us/__init__.py", "scripts/us/close_cut.py",
               "scripts/common/__init__.py", "scripts/common/analytics.py",
+              "scripts/japan/__init__.py", "scripts/japan/native_news.py",
               "scripts/review/__init__.py", "scripts/review/runner.py", "scripts/review/queue.py",
               "scripts/review/kinds.py")
 LIST_FILES = ("posts.json", "news.json", "japan/daily.json")

@@ -2,7 +2,6 @@
 
 from collections import Counter
 from datetime import date, datetime, time, timezone, timedelta
-from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -13,6 +12,7 @@ from scripts import build_japan_daily as J
 from scripts.common import analytics, cb_gate, cb_quote, research_ledger
 from scripts.ja import assemble, extract, gate, glossary
 from scripts.japan import daily_gate, daily_news_gate
+from scripts.japan.native_news import Invalid, digest, news_row as _news_row
 from scripts.us import news_expand, readability, style
 
 R = J.R
@@ -31,16 +31,6 @@ PATHS = {
     "jgb": ("jgb.10Y.value", "%", "%"),
     "jgb_change": ("jgb.10Y.chg_bp", "bp", "bp"),
 }
-
-
-class Invalid(ValueError):
-    """Missing, mismatched or unapproved Japanese daily evidence."""
-
-
-def digest(value):
-    data = value.encode() if isinstance(value, str) else json.dumps(
-        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
-    return sha256(data).hexdigest()
 
 
 def approval_binding(prose, page, context):
@@ -266,14 +256,6 @@ def _movers(snapshot):
             labels.append(label)
         words = "확인된 재료는 없다." if contrib else "확인된 재료 없음."
         yield f'<p data-mover="{group["id"]}">{", ".join(labels)}. {words}</p>'
-
-
-def _news_row(packet, prose):
-    publisher = "카부탄" if urlsplit(packet["news_url"]).hostname == "s.kabutan.jp" else "기사"
-    return {"guid": digest(packet["news_url"])[:24], "title": packet["news_title"],
-            "url": packet["news_url"], "source": publisher,
-            "published": packet["news_published"], "category": "industry",
-            "summary_ko": prose}
 
 
 _FIXED_UNITS = {"개월": "カ月", "거래일": "営業日", "년": "年", "월": "月", "일": "日",
