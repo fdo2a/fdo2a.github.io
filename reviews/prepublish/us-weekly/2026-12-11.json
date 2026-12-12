@@ -1,0 +1,45 @@
+{
+ "section": "us-weekly",
+ "date": "2026-12-11",
+ "request_id": "us-weekly-2026-12-11-769dfcf4b703",
+ "draft_sha": "6c960773aa42d122fa0f97e66bd9e970d356d8ed",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 1,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 5,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-12T06:21:56Z",
+ "facts_done": true,
+ "final_sha256": "03b315cd13c3c22400657682e3c9b2f4caff51537be719df8f1fc95fc11878a6",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "두 지표가 견조하면 동결 예측을 25bp 인상으로 되돌린다.",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "원화 현금·단기채 쪽 기준점인 미국 2년물",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "candidate"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

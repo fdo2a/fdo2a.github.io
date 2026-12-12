@@ -1,0 +1,38 @@
+{
+ "section": "kr-weekly",
+ "date": "2026-12-11",
+ "request_id": "kr-weekly-2026-12-11-0b99dbdbb7f7",
+ "draft_sha": "d4c84c5a70c599681056ea04dabcf8b1315dfc30",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 6,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-12T06:21:56Z",
+ "facts_done": true,
+ "final_sha256": "7ee850f6f13a4b5bededd5c5615d692eb9e10e662b607d38559e3fbf04a009ed",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "이 매도가 AI 수요 자체의 하향 때문인지",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
