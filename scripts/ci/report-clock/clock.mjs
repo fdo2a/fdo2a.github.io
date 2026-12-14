@@ -25,15 +25,20 @@ export function scheduledLanes(timestamp) {
 }
 
 export function planReplay(timestamp, cases) {
-  return scheduledLanes(timestamp).filter(kind => Object.hasOwn(cases, kind)).map(kind => {
-    const { key, commit } = cases[kind];
+  const slot = new Date(timestamp).toISOString();
+  const plans = [];
+  for (const kind of scheduledLanes(timestamp)) {
+    const configured = cases[kind];
+    if (!configured || configured.slot !== slot) continue;
+    const { key, commit } = configured;
     const keyPattern = kind.endsWith('-weekly') ? /^\d{4}-W\d{2}$/ : /^\d{4}-\d{2}-\d{2}$/;
     if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)
         || typeof key !== 'string' || !keyPattern.test(key)) {
       throw new Error('Invalid frozen replay input');
     }
-    return { kind, key, commit, slot: new Date(timestamp).toISOString() };
-  });
+    plans.push({ kind, key, commit, slot });
+  }
+  return plans;
 }
 
 export async function dispatchReplay(input, secret, http = fetch) {

@@ -1,6 +1,6 @@
 # Cloud report replay clock
 
-This Worker dispatches the private GitHub replay workflow for cases explicitly configured in `REPORT_REPLAY_CASES`. A case contains a report kind, its published date or weekly key, and a full commit hash for frozen evidence. The Worker has no public route. The private workflow has no publication permissions and stores reports only as temporary private artifacts.
+This Worker dispatches the private GitHub replay workflow for cases explicitly configured in `REPORT_REPLAY_CASES`. A case contains a report kind, its published date or weekly key, a full commit hash for frozen evidence, and the exact one-time UTC slot in ISO 8601 form. Later ticks skip that case. The Worker has no public route. The private workflow has no publication permissions and stores reports only as temporary private artifacts.
 
 The clock uses 16:50 in New York for US briefs and news, 18:00 Korea time for KR briefs and news, 13:00 Korea time for the Japan weekly trial, and Saturday 15:00 Korea time for US and KR weekly trials. These are trial triggers. Live session and holiday checks still belong to the report runner.
 

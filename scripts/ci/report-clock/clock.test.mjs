@@ -17,7 +17,7 @@ test('Seoul slots retain weekday and weekly boundaries', () => {
 
 test('the clock sends only configured frozen cases to the private workflow', async () => {
   const slot = '2026-12-14T09:00:00.000Z';
-  const cases = { kr: { commit: 'a'.repeat(40), key: '2026-12-14' } };
+  const cases = { kr: { commit: 'a'.repeat(40), key: '2026-12-14', slot } };
   const [input, ...rest] = planReplay(Date.parse(slot), cases);
   assert.deepEqual(rest, []);
   assert.deepEqual(input, { kind: 'kr', ...cases.kr, slot });
@@ -29,4 +29,7 @@ test('the clock sends only configured frozen cases to the private workflow', asy
   });
   await assert.rejects(dispatchReplay(input, 'fixture', async () => new Response(null, { status: 403 })), /403/);
   assert.deepEqual(planReplay(Date.parse(slot), {}), []);
+  assert.deepEqual(planReplay(Date.parse('2026-12-15T09:00:00Z'), cases), []);
+  assert.throws(() => planReplay(Date.parse(slot), { kr: { ...cases.kr, key: '2026-W50' } }),
+                /Invalid frozen replay input/);
 });
