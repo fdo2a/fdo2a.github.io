@@ -111,3 +111,32 @@ def delivery_state(remote, expected, owns_lock):
     if owns_lock is not True:
         raise Hold("Missing or superseded lease")
     return "ready"
+
+
+def verify_news_trial(source, ref, kind, key, pin, harness, proof, first, draft, review, prior=None, *, first_log):
+    """Check the remote preflight against full local Git history and independently read original."""
+    from scripts.ci import news_snapshot as ns
+    ns.select_brief(source, kind, key, pin, ref)
+    inputs = ns.snapshot(source, pin, kind, key)
+    if (proof.get("mode") != "private_news_preflight" or proof.get("published") is not False
+            or proof.get("inputs") != inputs):
+        raise Hold("Not a private preflight on the original publication")
+    try:
+        initial = proof if proof.get("attempt") == 1 else proof["first_attempt"]
+        marker = b"NEWS_CONCERNS="
+        last = first_log.splitlines()[-1]
+        if (not last.startswith(marker) or sha256(first_log).hexdigest() != initial["checks_sha256"]):
+            raise Hold("Missing or changed first check log")
+        concerns = json.loads(last[len(marker):])
+        if (not isinstance(concerns, list) or concerns != proof.get("concerns", [])
+                or concerns != initial.get("concerns", [])
+                or (concerns and (proof.get("attempt") != 2 or
+                    not set(concerns).issubset(row["guid"] for row in proof["correction"]["rows"])))):
+            raise Hold("Unresolved source concerns")
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+        raise Hold("Invalid quarantine evidence") from exc
+    extra = {}
+    if "correction" in proof:
+        path = ("kr/" if kind == "kr-news" else "") + f"data/news/{key}.json"
+        extra = dict(original=ns._git(source, "cat-file", "blob", f"{pin}:{path}"), prior=prior)
+    return verify_trial(kind, key, pin, harness, proof, first, draft, review, **extra)

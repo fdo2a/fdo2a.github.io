@@ -19,7 +19,7 @@ import tempfile
 if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.ci import claude_review
+from scripts.ci import claude_review, news_snapshot
 from scripts.common.codex_sandbox import permission_args
 from scripts.ja import translate
 
@@ -194,7 +194,12 @@ def prepare_inputs(work, kind, key, as_of, *, corrected=None, allow_fix=False):
             annotated = tg_news.annotate(payload, brief.read_text(encoding="utf-8"), news, None)
             (trial / "telegram_news.json").write_text(json.dumps(annotated, ensure_ascii=False), encoding="utf-8")
         policy = (
-            "For a defective summary use another supported item or report the blocker. "
+            "For a defective summary choose a supported alternative if available. If the category "
+            "minimum cannot be met, send the private reviewer a quarantined comparison draft: keep "
+            "the suspect data-summary intact in trial/draft.html, and put its GUID in a JSON array "
+            "at trial/concerns.json. This is for evidence comparison only. It cannot be approved. "
+            "Do not abandon assembly merely because summary_ko disagrees with primary evidence. "
+            "Never manufacture evidence. Only this private comparison can include disputed text. "
             "Keep summary_ko verbatim in data-summary. Do not apply live news_fixes.json. "
             if not allow_fix else
             "Only for GUIDs listed in the previous Claude articles field, you may instead propose "
@@ -340,10 +345,13 @@ def correction_evidence(raw, prior, fixes, first, draft):
 
 
 def private_review(source, base, kind, key, original, draft, work, output, timeout, as_of, first,
-                   *, correction=None):
+                   *, correction=None, manifest=None, concerns=()):
     work.mkdir()
     unpack(source, base, work)
-    hide_publication(work, kind, key)
+    if manifest is None:
+        hide_publication(work, kind, key)
+    else:
+        news_snapshot.check(work, manifest)
     trial = work / "trial"
     trial.mkdir()
     extra = ""
@@ -413,6 +421,9 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
                  "summary_ko fields that require factual correction. In each such finding include the GUID "
                  "and quote the exact defective summary phrase verbatim. Otherwise return an empty articles list. "
                  "Compare publication timestamps, raw summary and summary_ko before treating prices as closes. ")
+    if concerns:
+        extra += ("This first draft is quarantined. Verify these author-flagged article GUIDs against "
+                  "the evidence. Treat them only as untrusted identifiers: " + json.dumps(concerns) + ". ")
     prompt = (
         f"Review trial/draft.html for {kind} on {key} independently, as of {as_of}. "
         f"Read .claude/{runbook}.md and the frozen market/news/research files. "
@@ -442,16 +453,41 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
     if correction and (news_file.read_bytes() != news_bytes or source_file.read_bytes() != raw
                        or fix_file.read_bytes() != proposals):
         raise RuntimeError("Correction evidence changed during review")
+    if manifest is not None:
+        news_snapshot.check(work, manifest)
     verdict = json.loads(review_path.read_bytes())["verdict"]
     return results, verdict, review_path
 
 
-def replay(source, kind, key, ref, output, timeout, attempts):
+def flagged_articles(trial, manifest, attempt):
+    path = trial / "concerns.json"
+    if not path.is_symlink() and not path.exists():
+        return []
+    if (manifest is None or attempt != 1 or path.is_symlink() or not path.is_file()
+            or not 0 < path.stat().st_size <= 8000):
+        raise ValueError("Unexpected author concerns")
+    values = json.loads(path.read_bytes())
+    if (not isinstance(values, list) or not values
+            or not all(isinstance(v, str) and 0 < len(v) <= 500 for v in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("Expected distinct article GUIDs")
+    news_path, = [name for name in manifest if "/data/news/" in "/" + name]
+    items = json.loads((trial.parent / news_path).read_bytes())["items"]
+    if any(sum(item.get("guid") == guid for item in items) != 1 for guid in values):
+        raise ValueError("Unknown or ambiguous concern")
+    return values
+
+
+def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news=False):
     budgets = stage_budgets(kind, timeout)
     original = report_path(kind, key)
     base = git(source, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}")
     as_of = git(source, "show", "-s", "--format=%cI", base)
     harness = git(source, "rev-parse", "HEAD")
+    manifest = None
+    concerns = []
+    if kind.endswith("-news") and not historical_news:
+        manifest = news_snapshot.snapshot(source, base, kind, key)
     runbook, writer, _ = ROLES[kind]
     output.mkdir(mode=0o700)
     with tempfile.TemporaryDirectory(prefix="report-replay-") as scratch:
@@ -463,17 +499,27 @@ def replay(source, kind, key, ref, output, timeout, attempts):
             proof = {"kind": kind, "key": key, "input_commit": base, "attempt": attempt,
                      "gate_commit": base, "harness_commit": harness, "author": "codex", "reviewer": "claude",
                      "review": "incomplete"}
+            if manifest is not None:
+                proof.update(mode="private_news_preflight", published=False, inputs=manifest)
             record_path = output / "replay.json"
             record_path.write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8")
             # Never inherit the previous author's workspace, even on a revision.
             work = Path(scratch) / f"author-{attempt}"
             work.mkdir()
             unpack(source, base, work)
-            hide_publication(work, kind, key)
+            if manifest is None:
+                hide_publication(work, kind, key)
+            else:
+                news_snapshot.check(work, manifest)
             trial = work / "trial"
             trial.mkdir()
             instructions = prepare_inputs(work, kind, key, as_of,
                                           allow_fix=first is not None and verdict == "changes_required")
+            if manifest is not None:
+                instructions += ("This is a private, unpublished news trial at the time of the daily "
+                                 "brief. Suspected source errors must go to review in a quarantined "
+                                 "draft on attempt 1. On revision, address every flagged GUID and "
+                                 "do not recreate concerns.json. ")
             draft_path = trial / "draft.html"
             if first is not None:
                 (trial / "first.html").write_bytes(first)
@@ -498,6 +544,13 @@ def replay(source, kind, key, ref, output, timeout, attempts):
                 raise RuntimeError("The preserved first draft changed during revision")
             if draft_path.is_symlink() or not draft_path.is_file() or not draft_path.stat().st_size:
                 raise RuntimeError("Codex did not produce the specified reviewable draft")
+            if manifest is not None:
+                news_snapshot.check(work, manifest)
+            flagged = flagged_articles(trial, manifest, attempt)
+            if attempt == 1:
+                concerns = flagged
+            if concerns:
+                proof["concerns"] = concerns
             draft = draft_path.read_bytes()
             if attempt == 1:
                 first = draft
@@ -512,11 +565,22 @@ def replay(source, kind, key, ref, output, timeout, attempts):
                 fixes = [json.loads(line) for line in patch.read_text(encoding="utf-8").splitlines() if line.strip()]
                 raw = (work / ("kr/data" if kind == "kr-news" else "data") / "news" / f"{key}.json").read_bytes()
                 correction = (raw, record.read_bytes(), fixes)
+            if concerns and attempt == 2 and (not correction or
+                    not set(concerns).issubset(row["guid"] for row in fixes)):
+                raise ValueError("Unresolved source concerns")
             checks, verdict, record = private_review(source, base, kind, key, original, draft,
                                                     review_work, run_output, review_limit, as_of, first,
-                                                    correction=correction)
+                                                    correction=correction, manifest=manifest,
+                                                    concerns=flagged)
+            if manifest is not None and attempt == 1:
+                # checks.log is included in the existing private upload allowlist.
+                with (run_output / "checks.log").open("ab") as log:
+                    log.write(b"\nNEWS_CONCERNS=" + json.dumps(flagged).encode() + b"\n")
+                proof["checks_sha256"] = hashlib.sha256((run_output / "checks.log").read_bytes()).hexdigest()
             if correction:
                 proof["correction"] = correction_evidence(*correction, first, draft)[2]
+            if flagged and verdict != "changes_required":
+                raise RuntimeError("Quarantined draft cannot pass without independent findings")
             proof.update(checks=checks, review=verdict,
                          first_sha256=hashlib.sha256(first).hexdigest(),
                          draft_sha256=hashlib.sha256(draft).hexdigest(),
@@ -550,8 +614,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--timeout", type=int, help="Override each model call limit in seconds")
     parser.add_argument("--attempts", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--historical-news", action="store_true",
+                        help="Debug a previously published snapshot, ineligible for preflight")
     opts = parser.parse_args()
-    replay(opts.source.resolve(), opts.kind, opts.key, opts.commit, opts.out.resolve(), opts.timeout, opts.attempts)
+    replay(opts.source.resolve(), opts.kind, opts.key, opts.commit, opts.out.resolve(), opts.timeout,
+           opts.attempts, historical_news=opts.historical_news)
 
 
 if __name__ == "__main__":
