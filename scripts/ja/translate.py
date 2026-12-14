@@ -180,7 +180,10 @@ def _events(stdout):
 
 def call(prompt, payload, schema, effort, *, run=subprocess.run, timeout=CALL_TIMEOUT, kind="translate"):
     """Codex 한 번 → (구조화 출력 dict, usage dict)."""
-    from scripts.review.runner import is_limit_error
+    if __package__ == "ja":
+        from review.runner import is_limit_error
+    else:
+        from scripts.review.runner import is_limit_error
 
     env = child_env()
     check_env(env)

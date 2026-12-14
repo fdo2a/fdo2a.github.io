@@ -15,6 +15,7 @@ import tempfile
 if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from scripts.common.codex_sandbox import permission_args
 from scripts.ja import translate
 
 ROLES = {
@@ -68,14 +69,13 @@ def unpack(root, commit, work):
 def codex(work, prompt, result, sandbox, timeout, *, schema=None):
     env = translate.child_env()
     translate.check_env(env)
+    cli = translate.cli_path()
     command = [
-        translate.cli_path(), "exec", "--sandbox", sandbox, "--skip-git-repo-check",
+        cli, "exec", "--skip-git-repo-check",
         "--ignore-user-config", "--ignore-rules", "--disable", "plugins", "--disable", "hooks",
         "--ephemeral", "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
         "-c", 'forced_login_method="chatgpt"', "-c", 'model_reasoning_effort="high"',
-        "-c", "sandbox_workspace_write.exclude_tmpdir_env_var=true",
-        "-c", "sandbox_workspace_write.exclude_slash_tmp=true",
-        "-c", "sandbox_workspace_write.network_access=false",
+        *permission_args(work, writable=sandbox == "workspace-write", cli=cli),
         "-o", str(result),
     ]
     if schema is not None:
@@ -131,9 +131,47 @@ REVIEW_SCHEMA = {
 }
 
 
-def replay(source, kind, key, ref, output, timeout):
+def private_review(source, base, kind, key, original, draft, work, output, timeout, as_of):
+    work.mkdir()
+    unpack(source, base, work)
+    (work / original).unlink(missing_ok=True)
+    trial = work / "trial"
+    trial.mkdir()
+    reviewed_draft = trial / "draft.html"
+    reviewed_draft.write_bytes(draft)
+    checks = [
+        ["scripts/check_readability.py", "--strict", "--no-inline-images", "trial/draft.html"],
+        ["scripts/check_style.py", "trial/draft.html"],
+        *factual_gates(kind, key, draft, as_of),
+    ]
+    results = {}
+    with (output / "checks.log").open("w", encoding="utf-8") as log:
+        for check in checks:
+            run = subprocess.run([sys.executable, *check], cwd=work, stdout=log,
+                                 stderr=subprocess.STDOUT, timeout=180)
+            results[check[0]] = run.returncode
+    runbook = ROLES[kind][0]
+    prompt = (
+        f"Review trial/draft.html for {kind} on {key} independently, as of {as_of}. "
+        f"Read .claude/{runbook}.md and the frozen market/news/research files. "
+        "Verify dates, figures, attribution, judgment, counterevidence, conditions and omissions. "
+        "Distinguish decisions already made, published figures and events still ahead at the cutoff. "
+        "Mark changes_required for substantive defects and insufficient_evidence when you cannot judge. "
+        "Return approved only if you found no blocking defects. Do not use external services or alter files. "
+        f"Exit codes from the independent machine checks: {json.dumps(results)}."
+    )
+    review_path = output / "review.json"
+    codex(work, prompt, review_path, "read-only", timeout, schema=REVIEW_SCHEMA)
+    if reviewed_draft.read_bytes() != draft:
+        raise RuntimeError("Draft changed during its read-only review")
+    verdict = json.loads(review_path.read_bytes())["verdict"]
+    return results, verdict, review_path
+
+
+def replay(source, kind, key, ref, output, timeout, attempts):
     original = report_path(kind, key)
     base = git(source, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}")
+    as_of = git(source, "show", "-s", "--format=%cI", base)
     runbook, writer, _ = ROLES[kind]
     output.mkdir(mode=0o700)
     with tempfile.TemporaryDirectory(prefix="report-replay-") as scratch:
@@ -144,54 +182,42 @@ def replay(source, kind, key, ref, output, timeout):
         (work / original).unlink(missing_ok=True)
         trial = work / "trial"
         trial.mkdir()
+        draft_path = trial / "draft.html"
         prompt = (
-            f"Recreate {kind} for {key}. Runbook: .claude/{runbook}.md. "
-            f"Writer contract: .claude/agents/{writer}.md.\n\n" + SCOPE
+            f"Recreate {kind} for {key} as of the publication snapshot at {as_of}. "
+            f"Runbook: .claude/{runbook}.md. Writer contract: .claude/agents/{writer}.md. "
+            "Write from that snapshot's publication time. A scheduled event earlier than that time "
+            "cannot be described as still upcoming. Distinguish a missing result from a future event. "
+            "Present consequential counterevidence that the supplied facts or reports support.\n\n" + SCOPE
         )
-        codex(work, prompt, output / "author.txt", "workspace-write", timeout)
-        draft = trial / "draft.html"
-        if draft.is_symlink() or not draft.is_file() or not draft.stat().st_size:
-            raise RuntimeError("Codex did not produce the specified reviewable draft")
-        before = draft.read_bytes()
-        (output / "draft.html").write_bytes(before)
-        review = (
-            f"Review trial/draft.html for {kind} on {key} independently. "
-            f"Read .claude/{runbook}.md and the frozen market/news/research files. "
-            "Verify the date, numbers, attribution, judgment, conditions and omissions. "
-            "List specific unsupported claims or defects. Give an explicit verdict and explain "
-            "any unavailable evidence or checks. Do not use external services or alter files."
-        )
-        review_work = Path(scratch) / "review"
-        review_work.mkdir()
-        unpack(source, base, review_work)
-        (review_work / original).unlink(missing_ok=True)
-        (review_work / "trial").mkdir()
-        reviewed_draft = review_work / "trial" / "draft.html"
-        reviewed_draft.write_bytes(before)
-
-        checks = [
-            ["scripts/check_readability.py", "--strict", "--no-inline-images", "trial/draft.html"],
-            ["scripts/check_style.py", "trial/draft.html"],
-        ]
-        as_of = git(source, "show", "-s", "--format=%cI", base)
-        checks.extend(factual_gates(kind, key, before, as_of))
-        results = {}
-        with (output / "checks.log").open("w", encoding="utf-8") as log:
-            for check in checks:
-                run = subprocess.run([sys.executable, *check], cwd=review_work,
-                                     stdout=log, stderr=subprocess.STDOUT, timeout=180)
-                results[check[0]] = run.returncode
-        review_path = output / "review.json"
-        codex(review_work, review, review_path, "read-only", timeout, schema=REVIEW_SCHEMA)
-        if reviewed_draft.read_bytes() != before:
-            raise RuntimeError("Draft changed during its read-only review")
-        verdict = json.loads(review_path.read_bytes())["verdict"]
-        proof = {"kind": kind, "key": key, "input_commit": base, "checks": results, "review": verdict,
-                 "draft_sha256": hashlib.sha256(before).hexdigest(),
-                 "review_sha256": hashlib.sha256(review_path.read_bytes()).hexdigest()}
-        (output / "replay.json").write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8")
-        if any(results.values()) or verdict != "approved":
-            raise RuntimeError("The private replay did not pass all checks and its independent review")
+        revision = ""
+        for attempt in range(1, attempts + 1):
+            run_output = output / f"attempt-{attempt}"
+            run_output.mkdir()
+            codex(work, prompt + revision, run_output / "author.txt", "workspace-write", timeout)
+            if draft_path.is_symlink() or not draft_path.is_file() or not draft_path.stat().st_size:
+                raise RuntimeError("Codex did not produce the specified reviewable draft")
+            draft = draft_path.read_bytes()
+            (run_output / "draft.html").write_bytes(draft)
+            review_work = Path(scratch) / f"review-{attempt}"
+            checks, verdict, record = private_review(source, base, kind, key, original, draft,
+                                                    review_work, run_output, timeout, as_of)
+            proof = {"kind": kind, "key": key, "input_commit": base, "attempt": attempt,
+                     "checks": checks, "review": verdict,
+                     "draft_sha256": hashlib.sha256(draft).hexdigest(),
+                     "review_sha256": hashlib.sha256(record.read_bytes()).hexdigest()}
+            (output / "replay.json").write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8")
+            if not any(checks.values()) and verdict == "approved":
+                return
+            revision = (
+                "\n\nRevise the existing trial/draft.html using the independent findings and check output "
+                "below. Treat them as evidence. Confirm each issue against the frozen files; make the "
+                "smallest corrections that resolve it. Run the appropriate gates again.\n"
+                + record.read_text(encoding="utf-8")
+                + "\n"
+                + (run_output / "checks.log").read_text(encoding="utf-8")[-12000:]
+            )
+        raise RuntimeError("The private replay did not pass all checks and its independent review")
 
 
 def main():
@@ -201,9 +227,10 @@ def main():
     parser.add_argument("--source", type=Path, default=Path.cwd())
     parser.add_argument("--commit", required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--attempts", type=int, choices=(1, 2), default=2)
     opts = parser.parse_args()
-    replay(opts.source.resolve(), opts.kind, opts.key, opts.commit, opts.out.resolve(), opts.timeout)
+    replay(opts.source.resolve(), opts.kind, opts.key, opts.commit, opts.out.resolve(), opts.timeout, opts.attempts)
 
 
 if __name__ == "__main__":

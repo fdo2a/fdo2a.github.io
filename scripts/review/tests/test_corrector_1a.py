@@ -79,7 +79,7 @@ import json, subprocess, sys
 from pathlib import Path
 prompt = sys.stdin.read()
 assert 'HISTORICAL' in prompt
-assert sys.argv[sys.argv.index('--sandbox') + 1] == 'workspace-write'
+assert 'default_permissions="report-task"' in sys.argv
 Path('posts/2026-09-10.html').write_text('<p>fixed 2</p>')
 ''' + extra + ('''
 sha = subprocess.check_output(['git','hash-object','posts/2026-09-10.html'],text=True).strip()
@@ -459,7 +459,7 @@ def test_prompt_binds_verified_blob_and_disallows_model_commit(setup):
     러너가 이미 확인한 사실과 허용되는 명령 꼴을 알려 준다. 쓰기가 되는 `git hash-object` 는 열지 않는다."""
     root, remote, item, exe = setup
     _counting(exe, "assert 'already verified' in prompt and 'stage changes, commit' in prompt\n"
-                   "assert 'sandbox_workspace_write.network_access=false' in sys.argv\n"
+                   "assert 'permissions.report-task.network.enabled=false' in sys.argv\n"
                    "assert '--ignore-user-config' in sys.argv\n")
     base = git(root, 'rev-parse', 'HEAD')
     _, error = correct_one(root, item, 'wrong value', base, 10)

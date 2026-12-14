@@ -13,6 +13,7 @@ import tempfile
 
 from review import freshness
 from ja import translate
+from common.codex_sandbox import permission_args
 
 
 def _status(args, cwd, timeout=120, prompt=None, *, env=None):
@@ -471,14 +472,12 @@ END CODEX FINDINGS
 '''
             cli = os.environ.get('CODEX_CORRECTION_BIN') or translate.cli_path()
             command = [
-                cli, 'exec', '--sandbox', 'workspace-write', '--ephemeral',
+                cli, 'exec', '--ephemeral',
                 '--ignore-user-config', '--ignore-rules', '--disable', 'hooks',
                 '--disable', 'plugins', '--skip-git-repo-check',
                 '-c', 'approval_policy="never"', '-c', 'web_search="disabled"',
                 '-c', 'forced_login_method="chatgpt"', '-c', 'model_reasoning_effort="high"',
-                '-c', 'sandbox_workspace_write.exclude_tmpdir_env_var=true',
-                '-c', 'sandbox_workspace_write.exclude_slash_tmp=true',
-                '-c', 'sandbox_workspace_write.network_access=false',
+                *permission_args(clone, writable=True, cli=cli, read=[evidence]),
             ]
             model = os.environ.get('CODEX_CORRECTION_MODEL')
             if model:

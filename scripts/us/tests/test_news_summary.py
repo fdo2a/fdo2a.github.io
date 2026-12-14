@@ -694,43 +694,35 @@ def test_the_target_stays_where_haiku_already_writes():
     assert (NS.TARGET_MIN, NS.TARGET_MAX) == (270, 370)
 
 
-def test_openai_wif_does_not_fall_back_to_anthropic(monkeypatch):
-    env = {"NEWS_SUMMARY_PROVIDER": "openai", "ANTHROPIC_API_KEY": "existing"}
+
+def test_codex_configuration_does_not_fall_back_to_anthropic(monkeypatch):
+    env = {"NEWS_SUMMARY_PROVIDER": "codex", "ANTHROPIC_API_KEY": "existing"}
+    monkeypatch.setattr(NS.shutil, "which", lambda value: None)
     assert NS.credential_source(env) is None
+    assert NS.make_client(env) is None
+    monkeypatch.setattr(NS.shutil, "which", lambda value: value)
+    assert NS.credential_source(env) == "codex"
+    assert NS.configured_model("claude-haiku-5-5", env) == "codex"
+    assert isinstance(NS.make_client(env), NS._CodexSummaryClient)
+
+
+def test_codex_summary_and_structured_labels_use_the_same_isolated_transport(monkeypatch):
+    from ja import translate as T
 
     calls = []
-    env |= {k: "test-value" for k in NS._OPENAI_WIF_VARS + NS._GHA_VARS}
-    monkeypatch.setitem(__import__("sys").modules, "openai", types.SimpleNamespace(
-        OpenAI=lambda **options: calls.append(options),
-    ))
-    monkeypatch.setattr(NS, "github_oidc_token", lambda env, *, audience: "oidc:" + audience)
-    assert NS.credential_source(env) == "openai_wif"
-    client = NS.make_client(env)
-    assert isinstance(client, NS._OpenAISummaryClient)
-    config = calls[0]["workload_identity"]
-    assert config["provider"]["get_token"]() == "oidc:test-value"
-    assert calls[0]["api_key"] is None
-
-
-def test_openai_summary_keeps_a_completed_answer_and_rejects_truncation():
-    calls = []
-    replies = iter((
-        types.SimpleNamespace(status="completed", output_text=GOOD),
-        types.SimpleNamespace(status="incomplete", output_text=GOOD,
-                              incomplete_details=types.SimpleNamespace(reason="max_output_tokens")),
-    ))
-
-    def create(**options):
-        calls.append(options)
-        return next(replies)
-
-    api = types.SimpleNamespace(responses=types.SimpleNamespace(create=create))
-    client = NS._OpenAISummaryClient(api)
-    reply = client.messages.create(model=NS.OPENAI_MODEL, max_tokens=500, system="summary",
-                                   messages=[{"role": "user", "content": "news body"}])
+    def call(prompt, payload, schema, effort, **kwargs):
+        calls.append((prompt, payload, schema, effort, kwargs))
+        result = {"summary": GOOD} if schema == NS._CodexSummaryClient.SUMMARY else {"labels": []}
+        return result, {}
+    monkeypatch.setattr(T, "call", call)
+    client = NS._CodexSummaryClient()
+    reply = client.create(model="codex", max_tokens=500, system="summary",
+                          messages=[{"role": "user", "content": "news body"}])
     assert NS._text(reply) == GOOD
-    cutoff = client.messages.create(model=NS.OPENAI_MODEL, max_tokens=500, system="summary",
-                                    messages=[{"role": "assistant", "content": reply.content}])
-    assert cutoff.stop_reason == "max_tokens" and not cutoff.content
-    assert calls[0]["store"] is False and not calls[0]["tools"]
-    assert calls[1]["input"] == [{"role": "assistant", "content": GOOD}]
+    schema = {"type": "object"}
+    labels = client.create(model="codex", max_tokens=500, system="labels",
+                           messages=[{"role": "assistant", "content": reply.content}],
+                           output_config={"format": {"type": "json_schema", "schema": schema}})
+    assert NS._text(labels) == '{"labels": []}'
+    assert calls[1][1] == [{"role": "assistant", "content": GOOD}]
+    assert calls[1][2] == schema
