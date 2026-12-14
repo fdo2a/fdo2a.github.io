@@ -1,0 +1,63 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-14",
+ "status": "error",
+ "reason": "model_extract_is_error_x",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-14T11:00:03+00:00",
+ "cutoff_at": "2026-12-14T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "f19f5293e02343ea9bafce82b8d5380591d04813",
+  "sha256": "da3d574caaa340b93b8e7e2e6b6676e56ad4716cafabb9a6a97d0de22f42a9af",
+  "extra": {
+   "kr_econ.json": "5dcd1faf0085e0abf83133c1dbb2bef3afd9a8b25467a0a56716a385f1bb17ce",
+   "kr_flows.json": "3d1a7a1ccaed102f8071e459b334202f5bba6bdc300f731706ffb77db411c6d3",
+   "kr_session.json": "19e6429d2dd4f97c7c206fdc4356d95a4082be05b5f31b5b3440c3f4b39714d2"
+  }
+ },
+ "counts": {
+  "harvest": 594,
+  "candidates": 1,
+  "articles": [
+   3
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "mt": "short",
+   "sbs": "ok",
+   "yna": "blocked:robots",
+   "news1": "short",
+   "dailian": "short",
+   "chosun": "ok"
+  },
+  "notes": [
+   "discover:594",
+   "model_error: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jo"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 0,
+   "out": 0
+  }
+ },
+ "event": {
+  "topic_ko": "",
+  "query": "",
+  "trigger": []
+ },
+ "content_hash": "6cd3f045a27af9ec"
+}
