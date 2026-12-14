@@ -11,12 +11,18 @@ READ_TOOLS = 'Read,Glob,Grep'
 SETTINGS = {
     'permissions': {'blockReadsOutsideWorkingDirectories': True},
     'autoMemoryEnabled': False,
+    'disableAllHooks': True,
 }
 TIMEOUT = 1500
 
 
 class ReviewError(RuntimeError):
-    pass
+    """Keep private diagnostics out of logs. Only classify failed calls."""
+
+    def __init__(self, message, *, failure='', timed_out=False):
+        super().__init__(message)
+        self.failure = failure
+        self.timed_out = timed_out
 
 
 def review(root, prompt, *, model='sonnet', cli=None, timeout=TIMEOUT,
@@ -42,21 +48,26 @@ def review(root, prompt, *, model='sonnet', cli=None, timeout=TIMEOUT,
         completed = run(command, cwd=root, input=prompt, env=env, text=True,
                         capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired as exc:
-        raise ReviewError(f'Claude 검토가 {timeout}초 안에 끝나지 않았다') from exc
+        raise ReviewError(f'Claude 검토가 {timeout}초 안에 끝나지 않았다', timed_out=True) from exc
     except OSError as exc:
         raise ReviewError('Claude 검토 명령을 실행하지 못했다') from exc
-    if completed.returncode:
-        raise ReviewError(f'Claude 검토 명령 실패 (exit {completed.returncode})')
-    try:
-        response = json.loads(completed.stdout)
-    except ValueError as exc:
-        raise ReviewError('Claude 검토 응답이 JSON이 아니다') from exc
     if subscription_token and subscription_token in completed.stdout:
         raise ReviewError('Claude 검토 응답에 인증 정보가 포함됐다')
-    if isinstance(response, dict) and response.get('subtype') == 'success' and response.get('is_error') is False:
+    try:
+        response = json.loads(completed.stdout)
+    except ValueError:
+        response = None
+    if not isinstance(response, dict):
+        response = {}
+    if completed.returncode or response.get('is_error') is True:
+        reason = response.get('result') if response.get('is_error') is True else None
+        detail = reason if isinstance(reason, str) and reason else completed.stderr or ''
+        raise ReviewError(f'Claude 검토 실패 (종료 코드 {completed.returncode})',
+                          failure='' if subscription_token else detail)
+    if response.get('subtype') == 'success' and response.get('is_error') is False:
+        if response.get('permission_denials'):
+            raise ReviewError('Claude가 검토 파일에 접근하지 못했다')
         if schema is not None:
-            if response.get('permission_denials'):
-                raise ReviewError('Claude가 검토 파일에 접근하지 못했다')
             result = response.get('structured_output')
             if isinstance(result, dict):
                 return result
@@ -64,7 +75,7 @@ def review(root, prompt, *, model='sonnet', cli=None, timeout=TIMEOUT,
             output = response.get('result')
             if isinstance(output, str) and output.strip():
                 return output.strip()
-    raise ReviewError('Claude 검토 답변이 없거나 실행이 실패했다')
+    raise ReviewError('Claude 검토 답변이 비어 있거나 형식이 잘못됐다')
 
 
 def main(argv=None):

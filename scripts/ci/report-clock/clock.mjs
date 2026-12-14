@@ -24,6 +24,22 @@ export function scheduledLanes(timestamp) {
   return due;
 }
 
+function validKey(kind, key) {
+  if (typeof key !== 'string' || key.startsWith('0000')) return false;
+  if (!kind.endsWith('-weekly')) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+    const day = new Date(key + 'T00:00:00Z');
+    return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === key;
+  }
+  if (!/^\d{4}-W\d{2}$/.test(key)) return false;
+  const week = Number(key.slice(-2));
+  if (week !== 53) return week >= 1 && week <= 52;
+  // An ISO week belongs to the calendar year of its Thursday.
+  const year = key.slice(0, 4);
+  return new Date(year + '-01-01T00:00:00Z').getUTCDay() === 4
+    || new Date(year + '-12-31T00:00:00Z').getUTCDay() === 4;
+}
+
 export function planReplay(timestamp, cases) {
   const slot = new Date(timestamp).toISOString();
   const plans = [];
@@ -31,9 +47,8 @@ export function planReplay(timestamp, cases) {
     const configured = cases[kind];
     if (!configured || configured.slot !== slot) continue;
     const { key, commit } = configured;
-    const keyPattern = kind.endsWith('-weekly') ? /^\d{4}-W\d{2}$/ : /^\d{4}-\d{2}-\d{2}$/;
     if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)
-        || typeof key !== 'string' || !keyPattern.test(key)) {
+        || !validKey(kind, key)) {
       throw new Error('Invalid frozen replay input');
     }
     plans.push({ kind, key, commit, slot });

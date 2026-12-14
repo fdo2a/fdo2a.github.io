@@ -33,3 +33,18 @@ test('the clock sends only configured frozen cases to the private workflow', asy
   assert.throws(() => planReplay(Date.parse(slot), { kr: { ...cases.kr, key: '2026-W50' } }),
                 /Invalid frozen replay input/);
 });
+
+test('the clock rejects impossible calendar dates and ISO weeks before dispatch', () => {
+  function plan(kind, key) {
+    const slot = kind === 'kr' ? '2026-12-14T09:00:00.000Z' : '2026-12-19T06:00:00.000Z';
+    return planReplay(Date.parse(slot), { [kind]: { commit: 'a'.repeat(40), key, slot } });
+  }
+  for (const key of ['0000-01-01', '2026-02-29', '2026-04-31', '2026-13-01']) {
+    assert.throws(() => plan('kr', key), /Invalid frozen replay input/);
+  }
+  for (const key of ['0000-W01', '2026-W00', '2025-W53', '2026-W54']) {
+    assert.throws(() => plan('us-weekly', key), /Invalid frozen replay input/);
+  }
+  assert.equal(plan('kr', '2024-02-29').length, 1);
+  assert.equal(plan('us-weekly', '2026-W53').length, 1);
+});

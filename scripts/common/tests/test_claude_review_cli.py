@@ -58,3 +58,13 @@ def test_structured_review_uses_only_the_explicit_subscription_token(tmp_path, m
 
     assert review(tmp_path, "check the draft", schema=schema,
                   subscription_token="private-review", run=run)["verdict"] == "approved"
+
+
+def test_denied_evidence_is_not_a_completed_plain_review(tmp_path):
+    def run(command, **options):
+        return subprocess.CompletedProcess(command, 0, json.dumps({
+            'subtype': 'success', 'is_error': False, 'result': '지적 없음',
+            'permission_denials': [{'tool_name': 'Read'}]}), '')
+
+    with pytest.raises(ReviewError, match='접근'):
+        review(tmp_path, 'check the draft', run=run)
