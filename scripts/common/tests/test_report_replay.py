@@ -154,7 +154,7 @@ def test_unconfirmed_news_cannot_pass(kind, tmp_path, monkeypatch):
     monkeypatch.setattr(replay, "hide_publication", lambda *a: None)
     monkeypatch.setattr(replay, "prepare_inputs", lambda *a: "")
     monkeypatch.setattr(replay.subprocess, "run", lambda *a, **k: replay.subprocess.CompletedProcess([], 0))
-    monkeypatch.setattr(replay.claude_review, "review", lambda *a, **k: {"verdict":"approved","findings":[]})
+    monkeypatch.setattr(replay.claude_review, "review", lambda *a, **k: {"verdict":"approved","findings":[],"articles":[]})
     checks, _, _ = replay.private_review(tmp_path, "base", kind, "2026-12-14", "post.html",
                                          "확인필요".encode(), tmp_path / "work", tmp_path, 30, "cutoff", b"first")
     assert checks["unconfirmed"] == 1
@@ -180,3 +180,72 @@ def test_no_answer_in_the_publication_index_or_records(tmp_path, kind, key, fiel
     replay.hide_publication(tmp_path, kind, key)
     assert json.loads(index.read_bytes()) == [{field: "prior"}]
     assert not any(title in p.read_text() for p in tmp_path.rglob("*") if p.is_file())
+
+
+def _correction():
+    old, new = "장 마감 3만1000원", "장중 3만1000원"
+    item = {"guid": "a", "summary_ko": old}
+    news = {"items": [item]}
+    prior = {"verdict": "changes_required", "articles": ["a"], "findings": ["a: 장 마감"]}
+    fixes = [{"guid": "a", "wrong": "장 마감", "right": "장중"}]
+    def render(text):
+        return f'<div class="news-item" data-news="a"><p data-summary="a">{text}</p></div>'.encode()
+    return news, prior, fixes, render(old), render(new)
+
+
+def test_proposals_are_applied_only_to_a_fresh_copy():
+    news, prior, fixes, first, draft = _correction()
+    corrected = replay.corrected_news(news, prior, fixes, first, draft)
+    assert corrected["items"][0]["summary_ko"] == "장중 3만1000원"
+    assert news["items"][0]["summary_ko"] == "장 마감 3만1000원"
+
+
+@pytest.mark.parametrize("defect", ["duplicate", "guidless", "unreviewed", "wrong_time", "number",
+                                     "absent", "nonunique", "not_in_original", "not_in_final", "repeat"])
+def test_invalid_summary_patches_cannot_be_approved(defect):
+    news, prior, fixes, first, draft = _correction()
+    if defect == "duplicate":
+        news["items"] *= 2
+    elif defect == "guidless":
+        del fixes[0]["guid"]
+    elif defect == "unreviewed":
+        prior["articles"] = ["aa"]
+    elif defect == "wrong_time":
+        prior["verdict"] = "approved"
+    elif defect == "number":
+        fixes[0]["right"] = "장중 3만2000원"
+        draft = draft.replace(b"1000", b"2000")
+    elif defect == "absent":
+        fixes[0]["wrong"] = "없는 원문"
+    elif defect == "nonunique":
+        news["items"][0]["summary_ko"] *= 2
+    elif defect == "not_in_original":
+        first = b"<main></main>"
+    elif defect == "not_in_final":
+        draft = b"<main></main>"
+    elif defect == "repeat":
+        fixes *= 2
+    with pytest.raises(ValueError):
+        replay.corrected_news(news, prior, fixes, first, draft)
+
+
+@pytest.mark.parametrize("defect", ["tail", "other_article", "not_quoted", "unit", "whole_summary"])
+def test_bound_correction_cannot_rewrite_the_page(defect):
+    news, prior, fixes, first, draft = _correction()
+    if defect == "tail":
+        draft = draft.replace(b"</p>", b"extra</p>")
+    elif defect == "other_article":
+        draft += b"<p>New item</p>"
+    elif defect == "not_quoted":
+        prior["findings"] = ["a: unrelated issue"]
+    elif defect == "unit":
+        fixes[0]["wrong"], fixes[0]["right"] = "원", "엔"
+        prior["findings"] = ["a: 원"]
+        draft = first.replace("원".encode(), "엔".encode())
+    else:
+        fixes[0]["wrong"] = news["items"][0]["summary_ko"]
+        fixes[0]["right"] = "장중 3만1000원. 종가 미정."
+        prior["findings"] = ["a: " + fixes[0]["wrong"]]
+        draft = first.replace(fixes[0]["wrong"].encode(), fixes[0]["right"].encode())
+    with pytest.raises(ValueError):
+        replay.corrected_news(news, prior, fixes, first, draft)
