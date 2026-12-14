@@ -2,10 +2,16 @@
   "KOSPI": {
     "rows": [
       {
+        "date": "2026-12-14",
+        "individual": -3897,
+        "foreign": -9645,
+        "institution": 4180
+      },
+      {
         "date": "2026-12-11",
-        "individual": 23706,
-        "foreign": -27101,
-        "institution": -5367
+        "individual": 23093,
+        "foreign": -26647,
+        "institution": -5203
       },
       {
         "date": "2026-12-10",
@@ -54,16 +60,10 @@
         "individual": -13921,
         "foreign": 9571,
         "institution": -4366
-      },
-      {
-        "date": "2026-11-30",
-        "individual": -27870,
-        "foreign": 29596,
-        "institution": -10237
       }
     ],
-    "latest_date": "2026-12-11",
-    "flows_date": "2026-12-11",
+    "latest_date": "2026-12-14",
+    "flows_date": "2026-12-14",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -72,10 +72,16 @@
   "KOSDAQ": {
     "rows": [
       {
+        "date": "2026-12-14",
+        "individual": -2154,
+        "foreign": 1380,
+        "institution": 844
+      },
+      {
         "date": "2026-12-11",
-        "individual": 3921,
-        "foreign": -2440,
-        "institution": -1308
+        "individual": 3792,
+        "foreign": -2319,
+        "institution": -1309
       },
       {
         "date": "2026-12-10",
@@ -124,16 +130,10 @@
         "individual": -425,
         "foreign": 1485,
         "institution": -1032
-      },
-      {
-        "date": "2026-11-30",
-        "individual": -1921,
-        "foreign": -872,
-        "institution": 2881
       }
     ],
-    "latest_date": "2026-12-11",
-    "flows_date": "2026-12-11",
+    "latest_date": "2026-12-14",
+    "flows_date": "2026-12-14",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -141,8 +141,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-11",
-    "collected_at": "2026-12-11T18:12:01+09:00",
+    "as_of": "2026-12-14",
+    "collected_at": "2026-12-14T18:11:12+09:00",
     "source": "Naver 투자자별 매매동향",
     "response": "ok",
     "required_ok": true,

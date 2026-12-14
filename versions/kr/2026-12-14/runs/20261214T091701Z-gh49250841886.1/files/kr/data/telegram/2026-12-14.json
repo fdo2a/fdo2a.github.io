@@ -1,0 +1,354 @@
+{
+ "report_date": "2026-12-14",
+ "market": "kr",
+ "collected_utc": "2026-12-14T09:15:00+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-10T22:43:09+00:00",
+  "kwusa": "2026-12-10T23:02:43+00:00",
+  "lim_econ": "2026-12-10T22:40:45+00:00",
+  "d_ticker": "2026-12-11T00:59:48+00:00",
+  "aethersemiconductor": "2026-12-11T00:51:29+00:00",
+  "FastStockNews": "2026-12-11T01:14:25+00:00",
+  "FastStockNewsUSA": "2026-12-10T23:47:02+00:00",
+  "insidertracking": "2026-12-11T00:51:08+00:00"
+ },
+ "window_note": [
+  "hedgecat0301: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "kwusa: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "lim_econ: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "d_ticker: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "aethersemiconductor: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNews: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNewsUSA: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "insidertracking: 직전 커서가 72시간보다 오래돼 72시간만 읽음"
+ ],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 3027,
+   "last_dt": "2026-12-13T22:36:46+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 61939,
+   "last_dt": "2026-12-14T08:31:27+00:00",
+   "read": 5
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 2166,
+   "last_dt": "2026-12-13T22:42:35+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 4438,
+   "last_dt": "2026-12-14T08:28:46+00:00",
+   "read": 29
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 27697,
+   "last_dt": "2026-12-14T08:43:16+00:00",
+   "read": 51
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 129434,
+   "last_dt": "2026-12-14T08:53:37+00:00",
+   "read": 78
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 25349,
+   "last_dt": "2026-12-14T07:13:07+00:00",
+   "read": 41
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 9,
+   "truncated": false,
+   "from_dt": "2026-12-11T09:15:00.452386+00:00",
+   "last_id": 71682,
+   "last_dt": "2026-12-14T09:02:49+00:00",
+   "read": 176
+  }
+ },
+ "items": [
+  {
+   "id": "d_ticker/4408",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-11T13:21:22+00:00",
+   "url": "https://t.me/d_ticker/4408",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성전자의 클라우드 업무 시스템에서 내부 문서 수천 건이 유출된 정황이 포착됐고, 해커가 외주 협력사를 거쳐 침입한 것으로 알려졌다는 소식이 전해졌다. 이에 대해 대기업일수록 외부와 연결된 접점이 많아 취약점도 늘어난다는 시각이 제시됐다. 또한 삼성이 보안 투자를 확대하면 국내 기업 전반으로 확산될 수 있다는 의견과 함께, 보안 예산이 경영진 교체와 무관하게 지속적으로 유지될 수 있을지는 의문이라는 견해도 함께 나왔다."
+  },
+  {
+   "id": "aethersemiconductor/27647",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-11T13:45:46+00:00",
+   "url": "https://t.me/aethersemiconductor/27647",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 IBM의 퀀텀 데이 참석 후 장기 양자 사업 전망을 한층 낙관적으로 보고 비중확대 의견을 유지했으며, 2027년 12월 목표주가를 293달러로 올렸다는 시각을 밝혔다. 목표주가 상향의 배경으로는 장기 양자 옵션 가치, 소프트웨어 성장 가속, 동종 업체보다 나은 AI 인프라 노출이 꼽혔다. IBM의 양자 사업은 2030년 핵심 컴퓨팅만으로 연 50억 달러 수주, 10년 내 연 300억 달러 매출 잠재력이라는 목표가 제시됐다. 단기적으로는 양자내성암호가 추가 성장 동력이 될 것이라는 의견도 함께 전해졌다. 다만 대규모 투자 부담과 경쟁·거시 변수는 리스크로 지목됐다."
+  },
+  {
+   "id": "aethersemiconductor/27672",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-13T05:25:50+00:00",
+   "url": "https://t.me/aethersemiconductor/27672",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261213029200003",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "SK하이닉스와 삼성전자의 고대역폭 메모리(HBM) 시장 점유율 격차가 10% 안쪽으로 좁혀졌다고 카운터포인트리서치가 13일 밝혔다. 올해 3분기 글로벌 HBM 시장에서 매출액 기준 SK하이닉스 점유율은 44%로 여전히 1위였다. 카운터포인트리서치는 3분기부터 SK하이닉스, 삼성전자, 마이크론 3사 모두에서 HBM4 매출이 나오기 시작했다고 설명했다. 내년에는 HBM4가 각 사 매출에서 두 자릿수 비중을 차지할 것으로 전망됐으며, 삼성전자는 HBM4 출하가 늘면서 점유율이 계속 높아질 것으로 예상됐다. 최정구 책임연구원은 HBM 주력 제품이 바뀌고 시장이 커지면서 점유율에도 변화가 생기고 있다고 진단했다."
+  },
+  {
+   "id": "d_ticker/4426",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-13T13:07:50+00:00",
+   "url": "https://t.me/d_ticker/4426",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "애니컬러는 이번 2분기 실적에서 한 명의 버튜버에 기획을 더 늘리지 않고도 이익이 커질 수 있다는 점을 보여줬다는 시각이 나온다. 같은 공연에서 온라인 티켓과 굿즈 판매가 함께 늘고 공연 원가도 나아졌다는 것이다. 이에 따라 연간 영업이익 전망은 기존 180억~200억 엔에서 230억 엔으로 올랐고, 시장 추정치 216억 엔을 웃돈다. 다만 카드게임 〈니지산지 7 컬러스〉의 예약 흥행은 이번 상향에 반영되지 않았고, 관련 수익은 3분기 프로모션 매출 전망에만 담겼다는 점도 함께 짚인다."
+  },
+  {
+   "id": "FastStockNews/129371",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-13T22:30:01+00:00",
+   "url": "https://t.me/FastStockNews/129371",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "연말 주식 수급 개선 기대가 커지고 있다는 시각이 제시됐다. 나스닥100 편입·편출에 따른 패시브 리밸런싱, JP모건이 전망한 글로벌 기관의 약 1,000억 달러 규모 연말 순매수, 롱숏 헤지펀드와 CTA의 낮은 주식 익스포저가 수급 개선 요인으로 꼽혔다. 중동 긴장 완화 움직임과 유가 하락으로 물가 압력이 누그러질 수 있다는 기대, 카시카리 총재의 발언과 11월 생산자물가 둔화 전망에 따른 금리 인상 우려 완화 가능성도 언급됐다. 이 밖에 미·중 정상회담과 무역 휴전 연장 논의, 임시예산안 서명에 따른 셧다운 불확실성 해소, 러시아·우크라이나 연말 일시 휴전 소식이 지정학적 위험 완화 기대를 높인다는 의견이다."
+  },
+  {
+   "id": "hedgecat0301/3027",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-13T22:36:46+00:00",
+   "url": "https://t.me/hedgecat0301/3027",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "키움증권 한지영 연구원은 지난 금요일 미국 증시가 AI주 저가매수세에 힘입어 반등하고 유가와 금리가 급락한 점을 안도 요인으로 꼽았다. 이번 주 코스피는 미국 11월 PPI, G20 정상회의, 오라클과 마이크론 실적, 러트닉 상무장관 증언, SK하이닉스 자사주 매입 종료 이후 수급 변화 등을 거치며 지난 주 급락분을 만회할 것이라는 시각이다. 특히 지난 주 훼손된 주가 복원력이 회복될지가 핵심이라는 의견이며, 이번 주 예정된 주요 이벤트 결과가 이를 가를 것으로 보고 있다."
+  },
+  {
+   "id": "FastStockNews/129372",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-13T22:45:54+00:00",
+   "url": "https://t.me/FastStockNews/129372",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261210180900003?utm_source=chatgpt.com",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "삼성전자가 16일부터 하반기 글로벌 전략회의를 열어 내년 사업계획을 수립한다. DX 부문은 16~18일 MX·VD사업부와 전사 순으로 회의를 하며, 노태문 사장이 주재한다. 이번에는 해외법인장과 지역 총괄의 현장 참석이 예년보다 늘어날 것으로 전해졌다. 올해 메모리 가격 폭등 등으로 적자를 떠안은 만큼 내년에는 반드시 실적을 반등시켜야 한다는 위기의식이 반영된 것으로 풀이된다. 회의에서는 CES 2027에서 공개할 휴머노이드 로봇 점검과 최근 인수한 미국 모덱서스, 유럽 플랙트그룹을 활용한 AI 데이터센터 냉각 시장 공략 방안도 주요 의제로 다뤄진다. 스마트폰·TV·생활가전은 AI 프리미엄 제품 비중을 높여 수익성을 개선하고, 에이전틱 AI 신제품으로 중국 업체의 추격에 대응할 계획이다. DS 부문은 23일 전영현 부회장 주재로 회의를 열고, HBM4 공급 현황과 HBM4E 기술 경쟁력, 테일러 제1공장 수주와 가동률, 대중 수출 규제에 따른 중국 생산시설 운영 문제 등을 점검한다."
+  },
+  {
+   "id": "d_ticker/4429",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-13T23:42:47+00:00",
+   "url": "https://t.me/d_ticker/4429",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "ERCOT의 Batch Zero 감사 결과, 9월 잠정 포함 362건 중 344건(180GW)이 통과하고 18건(11GW)이 탈락했으며 탈락은 진행 중인 기본부하에 집중됐다는 내용이 전해졌다. 기본부하는 66GW에서 73GW로 늘었지만 감사는 서약의 진위만 확인했을 뿐 수요의 실재를 판정하지는 않아, 진짜 선별은 60일 내 접속계약과 자금 납입 단계에서 이뤄질 것이라는 시각이 제시됐다. 474GW 신청 대비 감사 후 생존 비율이 38%라는 점을 근거로, 계약 단계의 수율은 이보다 더 낮을 것이라는 의견도 담겼다. 데이터센터는 전력 확보 속도를 중시하는 반면 그리드는 비용분담을 요구하고 있어, 두 쪽의 간극을 메울 수단은 비용분담과 접속 조건이라는 해석이다."
+  },
+  {
+   "id": "d_ticker/4430",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-13T23:50:26+00:00",
+   "url": "https://t.me/d_ticker/4430",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "텍사스 대형부하 접속 신청 474GW 가운데 감사를 거쳐 살아남은 180GW(38%)는 AEP 오하이오의 43%와 비슷한 수준이라는 시각이다. 자가발전으로 2032년 피크를 감당할 수 있는 곳은 429곳 중 51곳뿐이어서 데이터센터도 결국 그리드 연결을 원한다는 의견이다. 감사는 서류의 진위를 가른 절차일 뿐이고, 실수요는 비용분담과 접속계약이 가린다는 기존 견해를 유지한다는 시각이다. 다만 장납기 기자재 발주까지 입증된 진행 중 기본부하는 31GW(17%)에 불과해 전력기기 비중확대 의견을 유지한다."
+  },
+  {
+   "id": "FastStockNews/129382",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-14T00:11:12+00:00",
+   "url": "https://t.me/FastStockNews/129382",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "뉴스핌",
+    "url": "https://www.newspim.com/news/view/20261214000092",
+    "basis": "link"
+   },
+   "article_date": "2026-12-14",
+   "summary_ko": "가온칩스가 퓨리오사AI의 3세대 데이터센터용 AI 가속기 개발 프로젝트에 참여한다고 14일 밝혔다. 앞서 공시된 주문형 반도체 설계·개발 계약의 상대방이 퓨리오사AI로 확인됐으며, 계약 규모는 약 296억원이고 계약 기간은 2028년 6월 30일까지다. 가온칩스는 계약 범위에 따라 반도체 설계와 통합 지원 업무를 맡는다. 퓨리오사AI는 3세대 제품에 독자 TCP 아키텍처를 멀티다이 기반 칩렛 시스템으로 고도화하고, 2나노 공정 컴퓨트 다이와 HBM4·HBM4E 고대역폭메모리를 적용할 계획이다. 초거대 AI 모델과 대규모 에이전틱 AI 서비스의 데이터 처리 수요에 대응하는 하이퍼스케일 AI 추론 플랫폼이 목표다. 퓨리오사AI는 올해 1월부터 2세대 AI 가속기 RNGD를 양산·공급하며 국내외 고객사로 상용화를 넓히고 있다. 가온칩스는 기존 AI 반도체 설계 경험을 살려 고객사 요구에 맞춘 개발을 수행하고, 데이터센터용 AI 반도체 설계 역량을 강화할 방침이다."
+  },
+  {
+   "id": "aethersemiconductor/27683",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T00:49:48+00:00",
+   "url": "https://t.me/aethersemiconductor/27683",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "시장은 뚜렷한 산타 랠리 없이 연말을 향해 횡보하고 있으며, 투자자 피로감이 오히려 성장주 할인을 만들었다는 시각이 제시됐다. JPM 전략가들은 VIX 매수 신호, 헤지펀드 숏 확대, 하이퍼스케일러의 낮은 상대 멀티플을 근거로 반등 여지가 있다고 봤다. 다만 단기 반등은 전술적 성격이 강하고, 1분기 이후에는 성장 정점 우려가 남아 있다는 의견이 함께 전해졌다. 성장주는 가치주 대비 5% 할인에 거래되며, 이는 글로벌 금융위기 이후 처음이라는 점도 짚였다."
+  },
+  {
+   "id": "FastStockNews/129420",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-14T05:26:50+00:00",
+   "url": "https://t.me/FastStockNews/129420",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "래블업의 플랫폼 '백엔드닷에이아이'가 엔비디아, AMD, 인텔은 물론 리벨리온·퓨리오사AI 등 국산 NPU까지 11종 이상의 AI 가속기를 한곳에서 운영할 수 있다는 점이 소개됐다. 고객사 도입 사례에서는 GPU 활용률이 30%에서 85%로 오르고 관련 예산이 40% 줄었다고 전해졌다. 보고서는 100MW급 데이터센터 한 곳의 연매출이 GPU 구독료 기준으로 245억원, 30% 할인을 가정하면 172억원에 이를 것이라는 시각을 내놓았다. 공헌이익률이 85%를 웃돌 것이라는 전망도 함께 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27691",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T06:28:29+00:00",
+   "url": "https://t.me/aethersemiconductor/27691",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4449453",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "과학기술정보통신부는 14일 SK텔레콤·카카오·KT와 '모두의 AI' 출시 행사를 열고 주요 서비스를 공개했다. '모두의 AI'는 대국민 서비스 경험이 있는 기업이 주도하고 정부가 지원하는 전 국민 대상 AI 프로젝트로, 15일 오전 10시부터 이용할 수 있다. SK텔레콤의 '에이닷올'은 앱 없이 전화나 문자로 이용하며, 이용자가 승인한 일상 업무를 대신 처리한다. KT의 '이음큐브'는 부동산·금융·교육·복지 등 7대 생활영역의 전문 AI 에이전트를 연결한다. 카카오 컨소시엄의 '톡톡박사'는 카카오톡에서 대화하듯 이용하며, 카카오의 '카나나'와 LG AI연구원의 '엑사원'을 기반 모델로 삼았다. 배경훈 부총리 겸 과기정통부 장관은 이용자가 많을수록 AI가 똑똑해진다며 '모두아이'라는 애칭으로 불리는 서비스를 국민이 함께 키워달라고 당부했다."
+  },
+  {
+   "id": "aethersemiconductor/27692",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T06:30:15+00:00",
+   "url": "https://t.me/aethersemiconductor/27692",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "배경훈 부총리 겸 과기정통부 장관은 AI는 많이 쓰일수록 똑똑해진다며, '모두의 AI'를 '모두아이'라는 애칭으로 부르고 국민이 함께 키워 달라고 말했다. 그는 이 AI가 국민 일상의 친구이자 멘토, 동료이자 도우미가 되리라고 강조했다. 이 소식과 함께 올라온 글쓴이는 AI 토큰을 악용해 이득을 보려는 생각을 떠올렸다가, AI가 그리 멍청하지 않으니 그럴 일은 없겠다는 가벼운 의견을 덧붙였다."
+  },
+  {
+   "id": "FastStockNews/129428",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-14T07:40:07+00:00",
+   "url": "https://t.me/FastStockNews/129428",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "서울경제",
+    "url": "https://m.sedaily.com/article/20126498",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "DB하이텍이 미국 메타의 AI 글라스 반도체 공급망에 진입했다. 미국 팹리스 오버로드랩스는 DB하이텍의 130나노 복합전력반도체(BCD) 공정으로 만든 배터리 관리 반도체 '제네시스'를 메타에 샘플로 공급하기 시작했으며, 올해 7월 첫 시제품이 기능 시험을 통과한 뒤 빠르게 샘플 공급 단계까지 왔다. 양산은 내년 하반기를 목표로 한다. AI 글라스는 좁은 안경테에 부품을 넣어야 하고 배터리 용량을 늘리면 무게가 늘어 배터리 효율이 경쟁력을 좌우하는데, 제네시스는 BCD에 차세대 메모리인 저항변화메모리(Re램)를 접목해 부품 공간과 전력 소모를 줄였다. 크기는 가로 2.6㎜, 세로 1.6㎜다. DB하이텍은 2023년 이스라엘 위비트나노와 Re램 기술 도입 계약을 맺었고 지난해 말 국제 기술 인증도 마쳤다. 올해 상반기 세계 AI 글라스 출하량은 420만 대로 전년보다 127% 늘었으며, 메타가 그중 80% 이상을 차지했다. 웨어러블용 전력관리반도체 시장도 2033년 약 5조 원 규모로 두 배 가까이 커질 전망이어서, 자동차·산업용 전력반도체 중심이던 DB하이텍의 새로운 성장 동력이 될 것으로 평가된다."
+  },
+  {
+   "id": "d_ticker/4438",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-14T08:28:46+00:00",
+   "url": "https://t.me/d_ticker/4438",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성전자가 HBM4E 양산 시점을 당초 내년 상반기에서 3월쯤으로 앞당겨 주요 협력사에 공유했다는 소식이다. 10월 3분기 실적 컨퍼런스콜에서는 내년 상반기 양산 착수를 밝혔으나, 이미 1c 기반 코어다이 웨이퍼 100장 이상을 투입해 수천 개를 생산했다고 전해졌다. 아울러 평택 P4 3번째 클린룸을 개소해 HBM 생산능력을 넓히고 있다는 점이 함께 거론되며, 이를 일정 단축의 배경으로 보는 시각이 담겼다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-14",
+  "collected_at": "2026-12-14T18:16:57+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 16,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
