@@ -71,7 +71,8 @@ def test_replay_does_not_accept_an_incomplete_approval(tmp_path, monkeypatch):
                               b"draft", tmp_path / "work", tmp_path, 30, "cutoff", b"first")
 
 
-def test_replay_refuses_recollected_telegram_input(tmp_path):
+@pytest.mark.parametrize("valid", [True, False])
+def test_replay_uses_only_verified_telegram_input(tmp_path, valid):
     key = "2026-12-14"
     path = f"kr/posts/{key}.html"
     (tmp_path / "kr/posts").mkdir(parents=True)
@@ -83,8 +84,20 @@ def test_replay_refuses_recollected_telegram_input(tmp_path):
               "post": {"path": path, "sha256": replay.hashlib.sha256(b"brief").hexdigest()},
               "inputs": {"files": [{"ref": f"repo:kr/data/telegram/{key}.json", "sha256": "0" * 64}]}}
     (tmp_path / f"verification/kr/{key}.json").write_text(json.dumps(record))
-    with pytest.raises(ValueError, match="Telegram"):
-        replay.prepare_inputs(tmp_path, "kr-news", key, "unused")
+    if not valid:
+        with pytest.raises(ValueError, match="Telegram"):
+            replay.prepare_inputs(tmp_path, "kr-news", key, "unused")
+        return
+    raw = (tmp_path / f"kr/data/telegram/{key}.json").read_bytes()
+    record["inputs"]["files"][0]["sha256"] = replay.hashlib.sha256(raw).hexdigest()
+    (tmp_path / f"verification/kr/{key}.json").write_text(json.dumps(record))
+    (tmp_path / "kr/data/news").mkdir()
+    (tmp_path / f"kr/data/news/{key}.json").write_text('{"items":[]}')
+    (tmp_path / "trial").mkdir()
+    replay.prepare_inputs(tmp_path, "kr-news", key, "unused")
+    out = json.loads((tmp_path / "trial/telegram_news.json").read_bytes())
+    assert out["news_input"]["news_file"] and out["news_input"]["usable"] == 0
+    assert (tmp_path / f"kr/data/telegram/{key}.json").read_bytes() == raw
 
 
 def test_automated_checks_do_not_receive_login_secrets(monkeypatch):

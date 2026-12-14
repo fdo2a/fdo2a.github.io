@@ -73,7 +73,12 @@ def build(market, day, repo, ref, news):
         return None, 'none(텔레그램 파일을 읽지 못했다)'
     if not isinstance(data, dict) or data.get('report_date') != day:
         return None, f'none(report_date {data.get("report_date") if isinstance(data, dict) else None} ≠ {day})'
-    cited = {tid for tid, _, _, _ in elements(strip_comments(brief.stdout))}
+    return annotate(data, brief.stdout, news, commit), None
+
+
+def annotate(data, brief, news, commit):
+    """Annotate freshly parsed Telegram data in place using the published brief."""
+    cited = {tid for tid, _, _, _ in elements(strip_comments(brief))}
     news_keys = {k for k in (pool_key(it) for it in (news or {}).get('items') or []) if k}
     counts = {r: 0 for r in REASONS}
     for it in data.get('items') or []:
@@ -85,7 +90,7 @@ def build(market, day, repo, ref, news):
             counts[why] += 1
     data['news_input'] = {'brief_commit': commit, 'news_file': news is not None, 'counts': counts,
                           'usable': sum(1 for it in data.get('items') or [] if it['news_use'])}
-    return data, None
+    return data
 
 
 def cmd_input(a):
