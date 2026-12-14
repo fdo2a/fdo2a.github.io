@@ -142,15 +142,15 @@ def test_before_hook_can_stop_a_codex_translation(monkeypatch):
         T.call("p", {}, {}, "medium", run=lambda *a, **k: pytest.fail("불렀다"))
 
 
-def test_claude_review_is_counted_even_when_it_fails(monkeypatch):
+def test_codex_review_is_counted_even_when_it_fails(monkeypatch):
     seen = []
     monkeypatch.setattr(T, "ON_CALL", lambda *a: seen.append(a[:2]))
 
     def fake_run(args, **kw):
-        assert args[1] == "-p" and "--json-schema" in args
+        assert args[1] == "exec" and "--output-schema" in args
         return subprocess.CompletedProcess(args, 1, stdout="", stderr="boom")
     with pytest.raises(RV.ReviewFailed):
-        RV._call("p", run=fake_run, timeout=5)
+        RV._call("p", {}, run=fake_run, timeout=5)
     assert seen == [("before", "review"), ("after", "review")]
 
 
@@ -338,12 +338,12 @@ def test_unknown_usage_is_charged_generously(env):
 
 @pytest.mark.parametrize("failure", [
     T.CapReached("review_cap", "하루 검토 상한"),
-    T.AuthExpired("Please run /login", provider="claude"),
+    T.AuthExpired("Run codex login"),
 ])
 def test_review_partial_rides_on_the_exception(monkeypatch, failure):
     n = {"calls": 0}
 
-    def fake_call(prompt, **kw):
+    def fake_call(prompt, payload, **kw):
         n["calls"] += 1
         if n["calls"] == 2:
             raise failure
@@ -466,7 +466,7 @@ def test_reviewed_ids_outside_the_asked_chunk_are_not_trusted(monkeypatch):
     """첫 조각의 답이 다른 조각의 단위까지 판정했다고 하고, 둘째 조각 전에 끊긴다."""
     n = {"calls": 0}
 
-    def fake_call(prompt, **kw):
+    def fake_call(prompt, payload, **kw):
         n["calls"] += 1
         if n["calls"] == 2:
             raise T.CapReached("review_cap", "하루 검토 상한")

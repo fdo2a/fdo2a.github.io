@@ -17,25 +17,24 @@ user-invocable: true
 
 ## US·KR 무인 정정 (사용자 지시 2026-09-10)
 
-**Claude 작성·최초 발행 → 로컬 러너의 Codex 읽기 전용 검토 → Claude 근거 검증·정정 → 검사·원장·커밋 → 러너 push** 순서다.
+**최초 발행 → 로컬 러너의 Codex 읽기 전용 검토 → 별도 Codex의 근거 검증·정정 → 러너 검사·커밋·push** 순서다.
 `python3 scripts/review_gate.py run --correct`가 기존 SHA 일치 초안과 새 초안을 모두 처리한다.
-Claude 세션을 사람이 열 필요는 없다. launchd는 매시 실행하며 맥이 잠들면 깨어난 뒤 이어진다.
-기본 `run`은 여전히 초안만 만든다. Codex와 Claude 호출 한도는 각각 US·KR 하루 2회다.
+launchd는 매시 실행하며 맥이 잠들면 깨어난 뒤 이어진다.
+기본 `run`은 여전히 초안만 만든다. 검토와 정정의 호출 한도는 각각 US·KR 하루 2회다.
 
-자동 정정의 Claude는 **원격 main의 임시 clone**에서만 작업한다. 사용자 작업 폴더는
-pull하거나 수정하지 않는다. 아래 수동 절차의 main 수정·push 대신, Claude는 그 clone에서
-검증·국소 정정·게이트·`mark`·커밋까지 하고 **Python 러너가 범위와 원장을 검증한 뒤 push**한다.
+정정용 Codex는 **원격 main의 임시 clone**에서만 작업한다. 사용자 작업 폴더는
+pull하거나 수정하지 않는다. 아래 수동 절차의 main 수정·push 대신, Codex는 그 clone에서 근거를 대조하고 국소 정정·게이트·`mark`까지 한다. Python 러너는 범위와 원장을 확인하고 검사를 다시 실행한 뒤 커밋·push한다.
 근거와 게이트 입력은 현재 날짜 데이터가 아니라 **대상 SHA의 발행 커밋 스냅샷**을 쓴다.
-Codex 초안 존재만으로 완료 처리하지 않는다. 지적 없음도 Claude가 확인한 뒤 기록한다.
+Codex 초안 존재만으로 완료 처리하지 않는다. 지적 없음도 정정용 Codex가 확인한 뒤 기록한다.
 
 **문체 수정(2026-09-27)**: 같은 Codex 호출이 `prose_in.txt` 의 문장을 고친다(루틴 STEP 2.5 대체, US·KR 일간).
 **2026-11-06 부터 codex 문체 몫은 지적만**(`review_gate.STYLE_REWRITE=False`) — 러너는 수정안을 만들지 않고, 문체 지적은 초안에서 떼어 `reviews/style_findings/`(git 제외)에 둔다. 정정 단계는 문체 지적을 받지 않는다. 그 전 2026-10-13-11-05 의 판은 **반영 중지(`style_pass.APPLY=False`)** — 러너는 수정안을 `reviews/style_proposals/` 에 기록만 하고 공개판 SHA 를 그대로 둔다. 초안 앞에는 「윤문은 공개되지 않았다」 안내가 붙으니, 인용이 공개판과 다르다는 이유로 지적을 기각하지 말고 공개판의 같은 자리 문장으로 확인한다. 아래는 반영을 다시 켰을 때의 절차다. 러너가 되꽂기·STEP 2.5 게이트를 통과시켜 `Style-Pass: codex` 트레일러로 먼저 푸시하고, 초안은 그 새 판의 이름을
 받는다. 정정은 새 판을 원래 발행 커밋의 데이터로 본다. 원장은 문체 커밋이 건드리지 않는다.
 설계 `docs/superpowers/specs/2026-09-27-post-publish-codex-style-pass.md`.
-**주간·일본(2026-10-01)**도 같은 문체 수정을 받지만 Claude 자동 정정은 없다 — 그 초안(`<발행일>-weekly|kr_weekly|japan_posts-<sha7>.md`)은 아래 수동 절차로 처리한다. 설계 `docs/superpowers/specs/2026-10-01-period-codex-style-pass.md`.
+**주간·일본(2026-10-01)**도 같은 문체 수정을 받지만 자동 정정은 없다 — 그 초안(`<발행일>-weekly|kr_weekly|japan_posts-<sha7>.md`)은 아래 수동 절차로 처리한다. 설계 `docs/superpowers/specs/2026-10-01-period-codex-style-pass.md`.
 
 실패·시간 초과·원격 변경은 정정 완료가 아니다. 초안을 보존하고 다음 tick에서 한도 내
-재시도한다. 이미 준비된 초안은 대기 중 날짜가 지나도 정정 대상에 남는다. `reviews/runner.json` 오류와 `reviews/pending/*.claude.txt`에 결과를 남긴다.
+재시도한다. 이미 준비된 초안은 대기 중 날짜가 지나도 정정 대상에 남는다. `reviews/runner.json` 오류와 `reviews/pending/*.correction.txt`에 결과를 남긴다.
 전체 수정 범위는 아래 3단계와 같다. 검증된 사실 오류만 정정하고 기각·보류 이유도 남긴다.
 재게시 여부는 push 결과와 GitHub Pages 배포 상태를 구분해 보고한다.
 

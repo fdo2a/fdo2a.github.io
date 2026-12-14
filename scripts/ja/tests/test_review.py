@@ -1,7 +1,8 @@
-"""review — Claude 호출 모양·검증(검토 실패 ≠ 지적 없음)·scope 나누기. 가짜 run 으로만."""
+"""review — Codex 호출 모양·검증(검토 실패 ≠ 지적 없음)·scope 나누기. 가짜 run 으로만."""
 import json
 import os
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -15,7 +16,7 @@ class Proc:
 
 
 class Fake:
-    """Claude JSON 응답을 만든다. answer(data) → dict|str|Proc."""
+    """Codex JSONL 응답과 구조화 마지막 답을 만든다. answer(data) → dict|str|Proc."""
 
     def __init__(self, answer=None):
         self.calls = []
@@ -26,12 +27,13 @@ class Fake:
         data = json.loads(input[i:])
         work = kw["cwd"]
         self.calls.append({"args": args, "data": data, "kw": kw, "work_files": os.listdir(work), "prompt": input[:i],
-                           "schema": json.loads(args[args.index("--json-schema") + 1])})
+                           "schema": json.loads(Path(args[args.index("--output-schema") + 1]).read_text())})
         a = self.answer(data)
         if isinstance(a, Proc):
             return a
-        return Proc(stdout=json.dumps({"type": "result", "subtype": "success", "is_error": False,
-                                       "structured_output": a}, ensure_ascii=False))
+        Path(args[args.index("-o") + 1]).write_text(json.dumps(a, ensure_ascii=False))
+        return Proc(stdout=json.dumps({"type": "turn.completed",
+                                       "usage": {"input_tokens": 12, "output_tokens": 3}}))
 
 
 UNITS = [{"id": i, "ko": f"{i}번 문장이다.", "ja": f"{i}番目の文だ。", "flags": []} for i in range(5)]
@@ -40,7 +42,7 @@ UNITS = [{"id": i, "ko": f"{i}번 문장이다.", "ja": f"{i}番目の文だ。"
 def test_call_shape_and_clean_workdir(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-x")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-y")
-    monkeypatch.setenv("CLAUDE_BIN", "/example/claude")
+    monkeypatch.setenv("JA_CODEX_BIN", "/example/codex")
     monkeypatch.setenv("CLAUDE_CODE_USE_BEDROCK", "1")
     run = Fake()
     out = R.review(UNITS, [1, 2], run=run)
@@ -49,9 +51,10 @@ def test_call_shape_and_clean_workdir(monkeypatch):
     assert "## 14. 최종 교정 체크리스트 (29개)" in c["prompt"]
     assert "助詞（は・が・を・に・で）" in c["prompt"]
     a = c["args"]
-    assert a[:4] == ["/example/claude", "-p", "--model", "sonnet"]
-    assert a[a.index("--tools") + 1] == a[a.index("--setting-sources") + 1] == ""
-    assert "--strict-mcp-config" in a and "--no-session-persistence" in a
+    assert a[:2] == ["/example/codex", "exec"]
+    assert a[a.index("--sandbox") + 1] == "read-only"
+    assert 'model_reasoning_effort="high"' in a and 'forced_login_method="chatgpt"' in a
+    assert "shell_tool" in a and "--ignore-user-config" in a and "--ephemeral" in a
     assert c["work_files"] == []
     assert c["schema"] == R.SCHEMA
     assert c["kw"]["timeout"] == R.TIMEOUT
@@ -125,18 +128,18 @@ def test_limit():
         R.review(UNITS, [1], run=Fake(lim))
 
 
-def test_monthly_spend_limit_from_claude_error_result():
-    message = "You've hit your monthly spend limit · your weekly limit resets 9am (Asia/Seoul)"
-    response = {"type": "result", "subtype": "success", "is_error": True, "result": message}
-    with pytest.raises(LimitReached, match="monthly spend limit"):
+def test_limit_from_failed_turn():
+    message = "You've hit your usage limit. Try again in 2 hours."
+    response = {"type": "turn.failed", "error": {"message": message}}
+    with pytest.raises(LimitReached, match="usage limit"):
         R.review(UNITS, [1], run=Fake(lambda d: Proc(stdout=json.dumps(response), returncode=1)))
 
 
-def test_claude_auth_expiry_is_distinct_from_a_review_error():
-    run = Fake(lambda d: Proc(returncode=1, stderr="Your login reached its time limit. Run claude auth login"))
+def test_codex_auth_expiry_is_distinct_from_a_review_error():
+    run = Fake(lambda d: Proc(returncode=1, stderr="Failed to refresh token. Run codex login"))
     with pytest.raises(AuthExpired) as error:
         R.review(UNITS, [1], run=run)
-    assert error.value.provider == "claude"
+    assert error.value.provider == "codex"
 
 
 def test_large_scope_is_split_with_full_context(monkeypatch):
@@ -168,7 +171,7 @@ def test_idioms_in_prompt_and_extendable(monkeypatch):
     assert run.calls[0]["prompt"].count("過去最高") == 1
 
 
-def test_history_reaches_claude_input():
+def test_history_reaches_codex_input():
     units = [dict(u) for u in UNITS]
     units[1]["history"] = [{"ja": "前の訳", "findings": [{"kind": "誤訳", "reason": "r", "suggestion": "案"}]}]
     run = Fake()
@@ -193,7 +196,7 @@ def test_adjudicate_shape_and_parse():
     assert c["schema"] == R.ADJ_SCHEMA
     assert "## 다국어 및 장르별 추가 검증" in c["prompt"]
     assert "助詞（は・が・を・に・で）" in c["prompt"]
-    assert c["args"][1] == "-p" and c["args"][c["args"].index("--tools") + 1] == ""
+    assert c["args"][1] == "exec" and "shell_tool" in c["args"]
     rows = c["data"]["units"]
     assert rows[0]["b"] == "訳B" and "b" not in rows[1]
     assert rows[0]["before"] == {"ko": "앞", "ja": "前"} and "after" not in rows[0]

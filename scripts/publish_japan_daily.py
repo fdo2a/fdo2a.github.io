@@ -210,7 +210,7 @@ def verified_prepub_record(run_dir, g, s):
         bad.append(f'facts_done={rec.get("facts_done")!r}')
     if rec.get('final_sha256') != g.get('html_sha256'):
         bad.append('final_sha256 ≠ gates.json 의 html_sha256(검토를 끝낸 판이 아니다)')
-    if g.get('native') and (rec.get('workflow') != 'jp-native' or rec.get('reviewer') != 'claude'
+    if g.get('native') and (rec.get('workflow') != 'jp-native' or rec.get('reviewer') != 'codex'
                             or rec.get('schedule_run_id') != g['run_id']
                             or rec.get('japanese_sha256') != g['native']['ja_sha256']
                             or rec.get('input_commit') != g.get('input_commit')):

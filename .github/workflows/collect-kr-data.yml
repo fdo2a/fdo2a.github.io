@@ -70,6 +70,11 @@ jobs:
         # ID 가 없으면 교환이 401 이다. 실패해도 그날 KR 뉴스 섹션만 빠진다.
         continue-on-error: true
         env:
+          NEWS_SUMMARY_PROVIDER: ${{ vars.NEWS_SUMMARY_PROVIDER }}
+          NEWS_OPENAI_MODEL: ${{ vars.NEWS_OPENAI_MODEL }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
@@ -78,7 +83,7 @@ jobs:
           # 국내/해외 필터(common/region_filter.py) — 없으면 정규식만, 오늘과 같다. 이 단계에만 들어간다
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
         run: |
-          pip install --quiet certifi 'anthropic>=1.8,<2'
+          pip install --quiet certifi 'anthropic>=1.8,<2' 'openai==3.68.0'
           RD=$(python -c "import json;print(json.load(open('kr/data/kr_market_data.json'))['report_date'])")
           python scripts/fetch_kr_news.py --datadir kr/data --bodydir _workspace/kr_news --date "$RD"
       - name: Fetch Telegram channels (non-core)
@@ -89,13 +94,18 @@ jobs:
         # 설계: docs/superpowers/specs/2026-11-06-telegram-source.md
         continue-on-error: true
         env:
+          NEWS_SUMMARY_PROVIDER: ${{ vars.NEWS_SUMMARY_PROVIDER }}
+          NEWS_OPENAI_MODEL: ${{ vars.NEWS_OPENAI_MODEL }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
         run: |
-          pip install --quiet certifi 'anthropic>=1.8,<2'
+          pip install --quiet certifi 'anthropic>=1.8,<2' 'openai==3.68.0'
           RD=$(python -c "import json;print(json.load(open('kr/data/kr_market_data.json'))['report_date'])")
           python scripts/fetch_telegram.py --market kr --datadir kr/data --bodydir _workspace/telegram --date "$RD"
       - name: Fetch Bank of Korea MPB documents (non-core)

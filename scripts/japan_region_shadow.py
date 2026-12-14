@@ -80,6 +80,11 @@ def jev_post(body, key):
 
 
 # ── 판정 ─────────────────────────────────────────────────────────────────
+def _region_model(model, env):
+    from us.news_summary import configured_model
+    return configured_model(model or env.get('REGION_SHADOW_MODEL') or R.HAIKU_MODEL, env)
+
+
 def _haiku_client(env):
     from us.news_summary import make_client
     client = make_client(env)
@@ -235,7 +240,7 @@ def classify(datadir, providers=R.PROVIDERS, env=None, haiku_client=_UNSET, jev_
     book.load(sessions or _sessions(datadir))
     out = {'bad_inputs': list(book.bad)}
     runs = {'haiku': lambda: _run_haiku(book, _haiku_client(env) if haiku_client is _UNSET else haiku_client,
-                                        haiku_model or env.get('REGION_SHADOW_MODEL') or R.HAIKU_MODEL,
+                                        _region_model(haiku_model, env),
                                         budgets['haiku'], now),
             'jev': lambda: _run_jev(book, env.get('TYPESAFE_API_KEY'), jev_model or R.JEV_MODEL,
                                     budgets['jev'], now, jev_post)}
@@ -275,7 +280,7 @@ def build_report(datadir, html_root='.', since=None, until=None, haiku_model=Non
     """일치율·적용 범위·단계별 수. 정확도는 아니다 — 셋이 같이 틀린 행은 여기서 보이지 않는다(#10).
     단계 수는 **캡처된 비공식 코호트 안**의 수다 — 공식 출처(일본은행) 발행분은 들어가지 않는다(#3)."""
     from us.news_summary import summary_problem
-    haiku_model = haiku_model or os.environ.get('REGION_SHADOW_MODEL') or R.HAIKU_MODEL
+    haiku_model = _region_model(haiku_model, os.environ)
     jev_model = jev_model or R.JEV_MODEL
     cfg = {'haiku': R.config_id('haiku', haiku_model), 'jev': R.config_id('jev', jev_model)}
     book = _Book(datadir)

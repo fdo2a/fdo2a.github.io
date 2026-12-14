@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""쟁점 분석 — 판단(사건 고르기·추출·검증)을 `claude -p`(구독)로 하고, 원문 대조·가지치기·조립은
+"""쟁점 분석 — 판단(사건 고르기·추출·검증)을 `codex exec`(구독)로 하고, 원문 대조·가지치기·조립은
 코드가 한다. 로컬 러너(`contested_local.py`)가 수집 묶음(`collect_contested.collect`)을 넘긴다.
 
 **모델 호출은 셋, 재생성 루프 없음.** 고르기(가벼운 모델) → 추출 → 검증(추출과 다른 호출).
@@ -14,16 +14,14 @@
 
 import copy
 import json
-import os
 import re
 import subprocess
 from collections import Counter
 
 from common import contested as C
+from ja import translate as T
 
-MODELS = {'pick': os.environ.get('CONTESTED_PICK_MODEL', 'sonnet'),
-          'extract': os.environ.get('CONTESTED_MODEL', 'opus'),
-          'verify': os.environ.get('CONTESTED_MODEL', 'opus')}
+EFFORT = {'pick': 'medium', 'extract': 'high', 'verify': 'high'}
 CALL_TIMEOUT = 900
 TRANSIENT = ('fail', 'robots_unavailable', 'time_cap')   # 수집 사유 가운데 다시 하면 달라질 수 있는 것
 
@@ -135,41 +133,19 @@ REPAIR_PROMPT = """너는 검증을 통과하지 못한 분석 항목만 고치�
 
 
 # ── 모델 호출 ────────────────────────────────────────────────────────────
-def claude(prompt, payload, schema, model, run=subprocess.run, diag=None):
-    """`claude -p` 한 번 — 구조화 출력(dict). 프로젝트 설정·훅·MCP 는 끈다(러너와 같은 격리)."""
-    cli = os.environ.get('CLAUDE_BIN', os.path.expanduser('~/.local/bin/claude'))
-    args = [cli, '-p', prompt, '--model', model, '--output-format', 'json',
-            '--json-schema', json.dumps(schema), '--tools', '', '--setting-sources', '',
-            '--strict-mcp-config', '--no-session-persistence']
+def codex(prompt, payload, schema, effort, run=subprocess.run, diag=None):
+    """Run one structured request using the local subscription."""
     try:
-        p = run(args, input=json.dumps(payload, ensure_ascii=False), capture_output=True, text=True,
-                timeout=CALL_TIMEOUT)
-    except subprocess.TimeoutExpired:
-        raise ModelError('timeout')
-    try:
-        out = json.loads(p.stdout or '')
-    except ValueError:
-        raise ModelError(f'exit_{p.returncode}')
+        result, usage = T.call(prompt, payload, schema, effort, run=run, timeout=CALL_TIMEOUT)
+    except T.LimitReached as exc:
+        raise ModelError('limit') from exc
+    except T.AuthExpired as exc:
+        raise ModelError('auth') from exc
+    except T.ModelError as exc:
+        raise ModelError('codex_response') from exc
     if diag is not None:
-        u = out.get('usage') or {}
-        diag.setdefault('tokens', {'in': 0, 'out': 0})
-        diag['tokens']['in'] += sum(int(u.get(k) or 0) for k in (
-            'input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens'))
-        diag['tokens']['out'] += int(u.get('output_tokens') or 0)
-    if out.get('is_error') or out.get('subtype') != 'success':
-        # is_error 인 채 subtype 이 success 면 이유가 「success」로만 남아 원인을 못 봤다(2026-11-19) —
-        # 이유는 짧게(is_error_<HTTP 상태>), CLI 가 낸 문장은 진단에 남긴다.
-        if out.get('is_error'):
-            why = f"is_error_{out.get('api_error_status') or 'x'}"
-            if diag is not None:
-                diag.setdefault('notes', []).append(f"model_error: {str(out.get('result') or '')[:200]}")
-        else:
-            why = str(out.get('subtype') or 'error')
-        raise ModelError(why[:30])
-    so = out.get('structured_output')
-    if not isinstance(so, dict):
-        raise ModelError('no_structured_output')
-    return so
+        T._add_usage(diag.setdefault('tokens', {'in': 0, 'out': 0}), usage)
+    return result
 
 
 # ── 고르기 ───────────────────────────────────────────────────────────────
@@ -179,11 +155,11 @@ def eligible(bundle):
             if len({a['origin_group'] for a in c['articles']}) >= C.MIN_ORIGINS]
 
 
-def ranker(call=claude, diag=None):
+def ranker(call=codex, diag=None):
     """수집기에 넘길 순위 함수 — 제목만 보고 사건 순서를 정한다(가벼운 모델, 실패하면 점수 순)."""
     def rank(views):
         try:
-            return call(PICK_PROMPT, {'candidates': views}, PICK_SCHEMA, MODELS['pick'],
+            return call(PICK_PROMPT, {'candidates': views}, PICK_SCHEMA, EFFORT['pick'],
                         diag=diag).get('order') or []
         except ModelError:
             return []
@@ -381,13 +357,13 @@ def repair(an, problems, issues, claims, pairs, obs, arts, report_date, call, di
         'claims': [{k: c.get(k) for k in ('claim_id', 'proposition_ko', 'modality', 'evidence_desc_ko')}
                    for c in claims.values()],
         'observations': [{k: o.get(k) for k in ('obs_id', 'kind', 'indicator_ko', 'entity', 'value', 'unit', 'as_of')}
-                         for o in obs.values()]}, REPAIR_SCHEMA, MODELS['extract'], diag=diag)
+                         for o in obs.values()]}, REPAIR_SCHEMA, EFFORT['extract'], diag=diag)
     merged = merge_repair(an, fixed, set(failed))
     if merged is None:
         rep['outcome'] = 'rejected'
         return None, problems
     v2 = call(VERIFY_PROMPT, copy.deepcopy(verify_payload(issues, claims, pairs, obs, merged, arts, topic)),
-              VERIFY_SCHEMA, MODELS['verify'], diag=diag)
+              VERIFY_SCHEMA, EFFORT['verify'], diag=diag)
     left = analysis_problems(merged, v2, claims, obs)        # 쌍·주장 판정은 1차 고정 — 2차 것은 쓰지 않는다
     rep['remaining'] = left
     rep['outcome'] = 'partial' if left else 'fixed'
@@ -438,7 +414,7 @@ def _dump(name, obj):
             json.dump(obj, fh, ensure_ascii=False, indent=1)
 
 
-def analyze(bundle, base, call=claude):
+def analyze(bundle, base, call=codex):
     """묶음 → 결과 dict(status 포함). 모델·대조·가지치기·조립·문체 검사까지."""
     diag = base['diagnostics']
     if bundle.get('status') != 'ok':
@@ -479,7 +455,7 @@ def analyze(bundle, base, call=claude):
         x = call(EXTRACT_PROMPT, {'report_date': base['report_date'], 'registry': {
             k: v['indicator_ko'] for k, v in reg.items()},
             'articles': [{k: a[k] for k in ('article_id', 'source', 'published_at', 'body')}
-                         for a in arts]}, EXTRACT_SCHEMA, MODELS['extract'], diag=diag)
+                         for a in arts]}, EXTRACT_SCHEMA, EFFORT['extract'], diag=diag)
     except ModelError as e:
         return dict(base, status='error', reason=f'model_extract_{e}'[:40], retryable=True)
     _dump('extract.json', x)
@@ -500,7 +476,7 @@ def analyze(bundle, base, call=claude):
     try:
         v = call(VERIFY_PROMPT, copy.deepcopy(verify_payload(issues, claims, pairs, obs, x.get('analysis'), arts,
                                                              topic)),
-                 VERIFY_SCHEMA, MODELS['verify'], diag=diag)
+                 VERIFY_SCHEMA, EFFORT['verify'], diag=diag)
     except ModelError as e:
         return dict(base, status='error', reason=f'model_verify_{e}'[:40], retryable=True)
     _dump('verify.json', v)

@@ -9,7 +9,7 @@
 - **Publish gates run in order** — each routine document holds the exact sequence; do not generalise one routine's order to another. US daily: `scripts/fill_numbers.py` → `scripts/apply_readability.py` (typography override — before any check) → `scripts/apply_colors.py` (US sign colours) → `scripts/run_gates.py check`. KR daily: the same without `apply_colors.py`. `run_gates.py` reads its per-market gate list from `config/prepub_gates.json` (`us`, `kr`, `us-news`). US news runs its own checkers (`.claude/ORCHESTRATOR.md` STEP 3.5) and writes the record with `run_gates.py record --market us-news`. Weekly (`check_period.py`, US weekly adds `--insight`), Japan weekly (`check_japan.py`), Japan daily (`check_japan_daily.py`, via its wrapper) and thesis (`check_thesis.py`) run their own gates as listed in their orchestrators. Note `check_style.py` takes a path only — it does not accept `--html`.
 - **Hand-edited posts**: `python3 scripts/verify_post.py posts/DATE.html` (compares the number multiset against git HEAD).
 - **Trigger data collection manually**: `gh workflow run collect-market-data.yml -f force=true` (same for `collect-kr-data.yml`, `collect-thesis-data.yml`).
-- **Check unreviewed posts**: `python3 scripts/review_gate.py pending --hook`. The SessionStart hook calls this automatically, but the hook ends in `|| true` and fails silently — run it by hand whenever the queue looks wrong. The 「조판만 바뀐 N건」 and 「판정 불가」 queues have their own handling — `.claude/REVIEW_GATE.md`. The hourly launchd runner (`review_gate.py run --correct`) reviews us/kr daily, weekly and Japan posts with Codex (`scripts/review/kinds.py`), then — for us/kr daily only — invokes Claude to verify, correct and republish from an isolated clone. Drafts in `reviews/pending/` alone never authorize `mark`; follow `.claude/REVIEW_GATE.md`.
+- **Check unreviewed posts**: `python3 scripts/review_gate.py pending --hook`. The SessionStart hook calls this automatically, but the hook ends in `|| true` and fails silently — run it by hand whenever the queue looks wrong. The 「조판만 바뀐 N건」 and 「판정 불가」 queues have their own handling — `.claude/REVIEW_GATE.md`. The hourly launchd runner (`review_gate.py run --correct`) reviews us/kr daily, weekly and Japan posts with Codex (`scripts/review/kinds.py`), then — for us/kr daily only — invokes a fresh Codex session to verify and correct in an isolated clone before the runner republishes. Drafts in `reviews/pending/` alone never authorize `mark`; follow `.claude/REVIEW_GATE.md`.
 
 ## Adding something new — keep this shape
 
@@ -77,18 +77,18 @@ Rationale and history live in the documents each rule points to. Only the rule i
 
 ## Work routine — 7 steps per command (user instruction, 2026-09-04)
 
-**Local development roles (2026-12-06): Codex designs, implements and fixes. Claude independently reviews through a read-only session.** In a Claude chat, return findings to the Codex implementer. Use these assignments for development wherever older local notes name the opposite roles. Operational report roles follow each pipeline’s instructions until that pipeline has passed its private trial and been switched.
+**Local development roles:** Codex designs, implements and fixes. A fresh Codex session independently reviews the brief and evidence with tools disabled. Operational report roles follow each pipeline’s instructions until its replacement has passed a private trial and been enabled.
 
 **Triage first — "who notices if this is wrong?"** Light (typo, wording, lookup): just do it. Normal (existing-module behaviour change, reproduced bug): steps 4–6. Heavy (new judgment logic, gates, data contracts, published figures, costly to undo): all 7. Constant or model-ID swaps: TDD + full tests. Unsure → heavy.
 
 1. **Design** — write the spec. Keep it out of `site/` until it has passed review; it lives in the task's `../plans/` file (step 3), and the lasting rationale goes to `docs/superpowers/specs/` once settled.
-2. **Design review** — have Claude review the brief and checkout before implementing. From the checkout, run `python3 scripts/ci/claude_review.py --out <result> < <brief>`. Supply the scope, acceptance criteria and known failure cases in the brief.
+2. **Design review** — run `python3 scripts/ci/codex_review.py --file <relevant-source> --out <result> < <brief>` before implementing. Supply the scope, acceptance criteria and known failure cases. Repeat `--file` for the relevant contracts and entry points.
 3. **Update the task's file in `../plans/`** (one per task, index `../plan.md`; outside `site/` to stay out of publish commits). Record each point of feedback as **accepted / rejected / partially accepted in a table** — rejected ones with the reason.
 4. **Implement** — TDD is the default here.
-5. **Implementation review** — send the checkout and exact diff to the same read-only Claude command. Include the tests and their observed results. This is the development pre-commit review.
-6. **Narrow fix** — Codex checks each Claude finding against the evidence, then fixes accepted findings in place.
+5. **Implementation review** — send the checkout and exact diff to the same independent Codex command. Include the tests and their observed results. This is the development pre-commit review.
+6. **Narrow fix** — Codex checks each review finding against the evidence, then fixes accepted findings in place.
 7. **Broad fix** — when it touches gates, data contracts, or pipeline boundaries, **restructure the findings into a written fix plan** and work through it in stages.
 
-The two review points are a local development rule. Scope repeated reviews to the same task and stage, and cap each stage at five reviews. If the same problem fails twice, bring the reproducer and remaining findings to the next Claude review. Codex remains responsible for changes and verification.
+The two review points are a local development rule. Scope repeated reviews to the same task and stage, and cap each stage at five reviews. If the same problem fails twice, bring the reproducer and remaining findings to the next review. Codex remains responsible for changes and verification.
 
 **Routine-published posts get a post-hoc gate**: when the SessionStart hook reports pending items via `scripts/review_gate.py pending --hook`, report it and follow the `review-gate` skill (`.claude/REVIEW_GATE.md`). Ledger: `reviews/index.json`.

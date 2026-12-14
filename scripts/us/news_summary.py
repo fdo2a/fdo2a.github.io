@@ -38,6 +38,7 @@ import re
 import unicodedata
 import urllib.parse
 import urllib.request
+from types import SimpleNamespace
 
 try:                        # Actions 에서만 설치한다(워크플로). 로컬 테스트는 가짜 클라이언트.
     import anthropic as _sdk
@@ -45,6 +46,8 @@ except ImportError:         # pragma: no cover - 환경에 따라
     _sdk = None
 
 DEFAULT_MODEL = 'claude-haiku-5-5'
+OPENAI_MODEL = 'gpt-5.4-mini-2026-03-17'
+_OPENAI_WIF_VARS = ('OPENAI_IDENTITY_PROVIDER_ID', 'OPENAI_SERVICE_ACCOUNT_ID', 'OPENAI_WIF_AUDIENCE')
 MAX_TOKENS = 4096                   # thinking 과 요약을 합친 상한
 EFFORT_MODELS = {'claude-haiku-5-5': 'low', 'claude-sonnet-5-5': 'low'}  # 정확히 일치할 때만 — 접두어 판정은 effort 미지원 모델에 샌다
 # 막힘 승격(2026-10-27): Haiku 가 고쳐 쓰기까지 검사에 걸리면 Sonnet 으로 한 번 더. 기본 모델을
@@ -149,6 +152,8 @@ _UUID = re.compile(r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}
 def credential_source(env=None):
     """'api_key' · 'wif' · None — SDK 우선순위처럼 키가 먼저다. 빈 문자열은 없는 것으로 본다."""
     env = os.environ if env is None else env
+    if env.get('NEWS_SUMMARY_PROVIDER') == 'openai':
+        return 'openai_wif' if all(env.get(k) for k in _OPENAI_WIF_VARS + _GHA_VARS) else None
     if env.get('ANTHROPIC_API_KEY'):
         return 'api_key'
     if all(env.get(k) for k in _WIF_VARS + _GHA_VARS):
@@ -209,12 +214,12 @@ def token_claims(jwt):
     return {k: data[k] for k in DIAG_CLAIMS if k in data}
 
 
-def github_oidc_token(env=None, opener=urllib.request.urlopen):
+def github_oidc_token(env=None, opener=urllib.request.urlopen, *, audience=AUDIENCE):
     """GitHub Actions OIDC 토큰을 **매번 새로** 받는다. 실패하면 예외를 올린다."""
     env = os.environ if env is None else env
     url, bearer = env['ACTIONS_ID_TOKEN_REQUEST_URL'], env['ACTIONS_ID_TOKEN_REQUEST_TOKEN']
     sep = '&' if '?' in url else '?'      # Actions 의 URL 에는 이미 ?api-version= 이 붙어 있다
-    req = urllib.request.Request(f'{url}{sep}audience={urllib.parse.quote(AUDIENCE, safe="")}',
+    req = urllib.request.Request(f'{url}{sep}audience={urllib.parse.quote(audience, safe="")}',
                                  headers={'Authorization': f'Bearer {bearer}'})
     with opener(req, timeout=20) as r:
         token = json.loads(r.read().decode('utf-8'))['value']
@@ -223,11 +228,64 @@ def github_oidc_token(env=None, opener=urllib.request.urlopen):
     return token
 
 
+class _OpenAISummaryClient:
+    """Keep the collector's text, refusal and truncation contract over Responses."""
+
+    def __init__(self, client):
+        self.client = client
+        self.messages = self
+
+    def with_options(self, **options):
+        return type(self)(self.client.with_options(**options))
+
+    def create(self, *, model, max_tokens, system, messages, output_config=None):
+        settings = output_config or {}
+        history = []
+        for message in messages:
+            content = message['content']
+            if not isinstance(content, str):
+                content = ''.join(block.text for block in content if block.type == 'text')
+            history.append({'role': message['role'], 'content': content})
+        options = {}
+        if 'format' in settings:
+            options['text'] = {'format': settings['format'] | {'name': 'region_labels', 'strict': True}}
+        answer = self.client.responses.create(
+            model=model, input=history, instructions=system, store=False,
+            max_output_tokens=max_tokens, tools=[], **options,
+        )
+        if answer.status == 'incomplete' and getattr(answer.incomplete_details, 'reason', '') == 'max_output_tokens':
+            return SimpleNamespace(stop_reason='max_tokens', content=[])
+        if answer.status != 'completed' or not answer.output_text:
+            return SimpleNamespace(stop_reason='refusal', content=[])
+        return SimpleNamespace(stop_reason='end_turn',
+                               content=[SimpleNamespace(type='text', text=answer.output_text)])
+
+
+def configured_model(model=None, env=None):
+    env = os.environ if env is None else env
+    if env.get('NEWS_SUMMARY_PROVIDER') == 'openai':
+        return env.get('NEWS_OPENAI_MODEL') or OPENAI_MODEL
+    return model or env.get('NEWS_SUMMARY_MODEL') or DEFAULT_MODEL
+
+
 def make_client(env=None, sdk=None):
     """자격 증명에 맞는 클라이언트. 자격 증명이나 SDK 가 없으면 None."""
     env = os.environ if env is None else env
-    sdk = sdk or _sdk
     source = credential_source(env)
+    if source == 'openai_wif':
+        from openai import OpenAI
+
+        audience = _v(env, 'OPENAI_WIF_AUDIENCE')
+        client = OpenAI(
+            workload_identity={
+                'identity_provider_id': _v(env, 'OPENAI_IDENTITY_PROVIDER_ID'),
+                'service_account_id': _v(env, 'OPENAI_SERVICE_ACCOUNT_ID'),
+                'provider': {'token_type': 'jwt', 'get_token': lambda: github_oidc_token(env, audience=audience)},
+            },
+            api_key=None, base_url='https://api.openai.com/v1', timeout=60.0, max_retries=3,
+        )
+        return _OpenAISummaryClient(client)
+    sdk = sdk or _sdk
     if source is None or sdk is None:
         return None
     if source == 'api_key':
@@ -477,9 +535,9 @@ def summarize_items(items, bodydir, model=None, client=None, log=print, system=N
         if client is None:
             why = 'anthropic 패키지 없음' if credential_source() else '자격 증명 없음'
             mark_all(why)
-            log(f'  요약 건너뜀 — {why} (WIF 변수 또는 ANTHROPIC_API_KEY)')
+            log(f'  요약 건너뜀 — {why}. 설정된 요약 공급자의 인증을 확인한다.')
             return 0
-    model = model or os.environ.get('NEWS_SUMMARY_MODEL') or DEFAULT_MODEL
+    model = configured_model(model)
 
     global _escalations, _escalate_off
     done = 0

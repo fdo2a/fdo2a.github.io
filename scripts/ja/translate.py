@@ -178,7 +178,7 @@ def _events(stdout):
     return completed, usage, errors
 
 
-def call(prompt, payload, schema, effort, *, run=subprocess.run, timeout=CALL_TIMEOUT):
+def call(prompt, payload, schema, effort, *, run=subprocess.run, timeout=CALL_TIMEOUT, kind="translate"):
     """Codex 한 번 → (구조화 출력 dict, usage dict)."""
     from scripts.review.runner import is_limit_error
 
@@ -196,14 +196,15 @@ def call(prompt, payload, schema, effort, *, run=subprocess.run, timeout=CALL_TI
                 "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
                 "-c", f"model_reasoning_effort={json.dumps(effort)}",
                 "-C", str(work), "--output-schema", str(schema_path), "-o", str(last_path), "-"]
-        hook("before", "translate")
+        hook("before", kind)
         try:
             p = run(args, input=prompt + "\n\n" + json.dumps(payload, ensure_ascii=False), cwd=work,
                     capture_output=True, text=True, timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
-            hook("after", "translate")
+            hook("after", kind)
             raise ModelError("codex timeout") from exc
         except OSError as exc:
+            hook("after", kind)
             raise ModelError(f"codex 실행 실패 ({args[0]})") from exc
 
         completed, usage, errors = _events(p.stdout)
@@ -211,15 +212,19 @@ def call(prompt, payload, schema, effort, *, run=subprocess.run, timeout=CALL_TI
             diagnostics = [*reversed(errors), (p.stderr or "")]
             for msg in diagnostics:
                 if is_limit_error(p.returncode or 1, "", msg):
+                    if kind == "review" or usage is not None:
+                        hook("after", kind, usage)
                     raise LimitReached(msg.strip()[:300])
             for msg in diagnostics:
                 if _AUTH.search(msg):
+                    if kind == "review" or usage is not None:
+                        hook("after", kind, usage)
                     raise AuthExpired(msg.strip()[:300])
-            hook("after", "translate", usage)
+            hook("after", kind, usage)
             why = next((msg.strip() for msg in diagnostics if msg.strip()), "")
             raise ModelError(f"codex exit {p.returncode}: {why[:200]}")
 
-        hook("after", "translate", usage)
+        hook("after", kind, usage)
         try:
             result = json.loads(last_path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:

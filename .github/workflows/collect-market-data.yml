@@ -212,6 +212,11 @@ jobs:
         # 피드가 죽으면 그날 뉴스 섹션이 빠질 뿐이므로 수집 잡을 세우지 않는다.
         continue-on-error: true
         env:
+          NEWS_SUMMARY_PROVIDER: ${{ vars.NEWS_SUMMARY_PROVIDER }}
+          NEWS_OPENAI_MODEL: ${{ vars.NEWS_OPENAI_MODEL }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
@@ -220,7 +225,7 @@ jobs:
           # 국내/해외 필터(common/region_filter.py) — 없으면 정규식만, 오늘과 같다. 이 단계에만 들어간다
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
         run: |
-          pip install --quiet 'anthropic>=1.8,<2'
+          pip install --quiet 'anthropic>=1.8,<2' 'openai==3.68.0'
           RD=$(python -c "import json;print(json.load(open('data/market_data.json'))['report_date'])" 2>/dev/null || date -u +%F)
           python scripts/fetch_news.py --datadir data --bodydir _workspace/news --date "$RD"
 
@@ -232,13 +237,18 @@ jobs:
         # 커밋한다. 요약이 있는 날 파일은 동결된다. 설계: docs/superpowers/specs/2026-11-06-telegram-source.md
         continue-on-error: true
         env:
+          NEWS_SUMMARY_PROVIDER: ${{ vars.NEWS_SUMMARY_PROVIDER }}
+          NEWS_OPENAI_MODEL: ${{ vars.NEWS_OPENAI_MODEL }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
         run: |
-          pip install --quiet 'anthropic>=1.8,<2'
+          pip install --quiet 'anthropic>=1.8,<2' 'openai==3.68.0'
           RD=$(python -c "import json;print(json.load(open('data/market_data.json'))['report_date'])" 2>/dev/null || date -u +%F)
           python scripts/fetch_telegram.py --market us --datadir data --bodydir _workspace/telegram --date "$RD"
 

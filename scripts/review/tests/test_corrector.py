@@ -57,7 +57,7 @@ print('layout passed')
     git(root, 'commit', '-m', 'gates')
     git(root, 'push', 'origin', 'main')
     executable = tmp_path / 'claude'
-    monkeypatch.setenv('CLAUDE_BIN', str(executable))
+    monkeypatch.setenv('CODEX_CORRECTION_BIN', str(executable))
     return root, remote, item, executable
 
 
@@ -79,15 +79,13 @@ import json, subprocess, sys
 from pathlib import Path
 prompt = sys.stdin.read()
 assert 'HISTORICAL' in prompt
-assert '--permission-mode' in sys.argv
+assert sys.argv[sys.argv.index('--sandbox') + 1] == 'workspace-write'
 Path('posts/2026-09-10.html').write_text('<p>fixed 2</p>')
 ''' + extra + ('''
 sha = subprocess.check_output(['git','hash-object','posts/2026-09-10.html'],text=True).strip()
 Path('reviews/index.json').write_text(json.dumps({'reviewed':{'posts/2026-09-10.html':{'sha':sha,'at':'now','findings':1}}}))
 ''' if mark else '') + '''
-subprocess.run(['git','add','.'],check=True)
-subprocess.run(['git','commit','-m','verified correction'],check=True)
-print('corrected and checked')
+Path(sys.argv[sys.argv.index('-o') + 1]).write_text('corrected and checked')
 ''')
     executable.chmod(0o755)
 
@@ -109,7 +107,7 @@ def test_success_keeps_user_checkout(setup):
 
 @pytest.mark.parametrize('extra,mark,reason', [
     ('', False, 'ledger'),
-    ("Path('unauthorized').write_text('no')\n", True, 'unauthorized'),
+    ("Path('data/evidence.json').write_text('no')\n", True, 'unauthorized'),
 ])
 def test_rejects_unmarked_or_unrelated(setup, extra, mark, reason):
     root, remote, item, exe = setup
@@ -254,7 +252,7 @@ def test_unrunnable_gate_stops_before_claude(setup, tmp_path, broken):
 def test_model_is_pinned(setup, monkeypatch):
     root, remote, item, exe = setup
     fake(exe, "i = sys.argv.index('--model'); assert sys.argv[i + 1] == 'test-model'\n")
-    monkeypatch.setenv('CLAUDE_CORRECTION_MODEL', 'test-model')
+    monkeypatch.setenv('CODEX_CORRECTION_MODEL', 'test-model')
     base = git(root, 'rev-parse', 'HEAD')
     _, error = correct_one(root, item, 'review', base, 10)
     assert error is None, error
@@ -457,14 +455,13 @@ def test_kr_numbers_gate_gets_the_post_date():
     assert '--date' not in corrector._kr_datadir_args('fund', 'p', 'd', 'kr/posts/2026-11-16.html')
 
 
-def test_prompt_says_blob_is_verified_and_names_the_allowed_command_form(setup):
+def test_prompt_binds_verified_blob_and_disallows_model_commit(setup):
     """10-23·10-29 KR: Claude 가 blob 을 다시 해시하려다(`git hash-object`·`python3 -c`) 거부당하고 커밋 없이 멈췄다.
     러너가 이미 확인한 사실과 허용되는 명령 꼴을 알려 준다. 쓰기가 되는 `git hash-object` 는 열지 않는다."""
     root, remote, item, exe = setup
-    _counting(exe, "assert 'already verified' in prompt and 'python3 -c' in prompt\n"
-                   "i = sys.argv.index('--allowedTools')\n"
-                   "assert 'Bash(git rev-parse *)' in sys.argv[i:]\n"
-                   "assert not any('hash-object' in a for a in sys.argv)\n")
+    _counting(exe, "assert 'already verified' in prompt and 'stage changes, commit' in prompt\n"
+                   "assert 'sandbox_workspace_write.network_access=false' in sys.argv\n"
+                   "assert '--ignore-user-config' in sys.argv\n")
     base = git(root, 'rev-parse', 'HEAD')
     _, error = correct_one(root, item, 'wrong value', base, 10)
     assert error is None, error
@@ -474,9 +471,9 @@ def test_no_commit_is_still_an_error(setup):
     """명령이 거부돼 커밋 없이 끝나도 오류로 남는다 — 정정 완화가 실패를 숨기지 않는다."""
     root, remote, item, exe = setup
     exe.write_text("#!/usr/bin/env python3\nimport sys\nsys.stdin.read()\n"
-                   "print('I stopped: every git and python3 command was denied. None is a factual error.')\n")
+                   "from pathlib import Path; Path(sys.argv[sys.argv.index('-o') + 1]).write_text('I stopped: commands were denied.')\n")
     exe.chmod(0o755)
     base = git(root, 'rev-parse', 'HEAD')
     out, error = correct_one(root, item, 'wrong value', base, 10)
-    assert error == 'expected exactly one correction commit'
+    assert error == 'missing reviewed ledger mark'
     assert 'denied' in out

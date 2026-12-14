@@ -1511,11 +1511,11 @@ def _correct_ready(root, args, state, errs):
         raise ValueError('정정할 origin/main 이 없다')
     if blocked_until(state, key=CORRECTION_BLOCK,
                      horizon_hours=CLAUDE_BLOCK_HORIZON_HOURS):
-        return state   # Claude 계정 한도 — 초기화 전에는 부르지 않는다
+        return state   # 공급자 계정 한도 — 초기화 전에는 부르지 않는다
     state.pop(CORRECTION_BLOCK, None)
     queue, published = _published_queue(root, oid)
     have = _drafts_on_disk(root)
-    # Claude 자동 정정은 일간만이다. 주간·월간·일본의 초안은 수동 review-gate 로 간다.
+    # Codex 자동 정정은 일간만이다. 주간·월간·일본의 초안은 수동 review-gate 로 간다.
     ready = [item for item in queue if item.section in kinds.DAILY and draft_name(item) in have]
     day = today_kst()
     quota = {'calls': state.get('correction_calls', {})}
@@ -1543,24 +1543,24 @@ def _correct_ready(root, args, state, errs):
         with open(draft, encoding='utf-8') as fh:
             text, why = correct_one(root, item, fh.read(), commit,
                                     args.correction_timeout)
-        # Keep the complete Claude report private, beside its Codex input.
-        with open(draft + '.claude.txt', 'w', encoding='utf-8') as fh:
+        # Keep the complete correction report private, beside its Codex input.
+        with open(draft + '.correction.txt', 'w', encoding='utf-8') as fh:
             fh.write(text or '')
             if why:
                 fh.write('\nERROR: ' + why + '\n')
-        if why and is_claude_limit(why):
+        if why and (is_limit_error(1, '', why) or is_claude_limit(why)):
             # 계정 한도 거부는 글의 결함이 아니고 토큰도 안 썼다 — 회차로 세지 않고
             # 예약을 되돌린 뒤, 초기화 시각까지 정정을 쉰다.
             quota = release(quota, day, item.section)
             state['correction_calls'] = quota['calls']
-            when = claude_retry_at(why)
+            when = retry_at(why) or claude_retry_at(why)
             if when:
                 state[CORRECTION_BLOCK] = when
             save_state(root, state)
             errs[key] = err(LIMIT, f'{item.path}: {why[-160:]}')
             break
         if why and freshness.DRIFT in why:
-            # Claude 를 부르기 전에 막혔다 — 글의 결함이 아니고 토큰도 안 썼다. 회차로 세지
+            # 모델을 부르기 전에 막혔다 — 글의 결함이 아니고 토큰도 안 썼다. 회차로 세지
             # 않고 예약을 되돌린다(codex 구현 검토 #3: 회차 3 이면 그 글의 자동 정정이 영영 선다).
             quota = release(quota, day, item.section)
             state['correction_calls'] = quota['calls']
@@ -1640,8 +1640,8 @@ def cmd_run(args):
         live, _expired = _split_expired(root, todo + unavailable, published)
         errs = drop_resolved(errs, {i.section for i in live})
         day = today_kst()
-        # 차단 대상은 **codex 신규 검토 호출만**이다. 준비된 초안의 정정(Claude)은 계속
-        # 돈다 — 공급자 한도는 codex 쪽 사정이고, 정정까지 멈추면 이미 읽어 둔 지적이
+        # 신규 검토가 일시 중단되어도 준비된 초안은 정정할 수 있다. 정정 호출은 자체
+        # 한도와 대기 시각을 적용한다. 신규 검토까지 기다리면 이미 읽은 지적이
         # 발행본에 반영되지 않은 채 남는다.
         wait = blocked_until(state)
         if wait:
