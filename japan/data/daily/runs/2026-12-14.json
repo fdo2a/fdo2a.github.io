@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-14-1797241083-17038",
+ "session": "2026-12-14",
+ "input_commit": "17298fea0aa55fb96a9bec33a9bd118d17703e7d",
+ "html_sha256": "6fbe5c1a49869a4aa09b1f938085340f58daf14b078ae963e8a680f59bd7058a",
+ "snapshot_sha256": "c833f59f96b79fa8fd150f0b1616c734acbe58f73332734b001d5c8243a59e52",
+ "news_sha256": "ce70df6a9de0cca8628bf9d7235383f727d8aebb24bc0e73ecc3ba0f56430c73",
+ "telegram_sha256": "bab695f1ea2994a21317567df51810801464e1c456a0b363eedc11c815892616",
+ "stock_news_sha256": "71deeb3c726aa80f6d0853aca7bd73495cd745b4a4a9dafe97c1bf6d904d53e1",
+ "title": "닛케이 평균 반등, 엔화는 달러 대비 하락",
+ "summary": "닛케이 평균은 전 영업일 급락분을 일부 만회했다. 국채 금리는 만기별로 방향이 엇갈렸고, 단기채와 엔화 움직임만으로는 일본은행의 다음 금리 인상이 시장 가격에 더 반영됐다고 판단할 근거가 부족했다.",
+ "research_sha256": "2b97c899c430dbfe6c41913c5dfdc775ae4bf1573b9357bc43a3c5388b7d3fd3",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "20ac56c03e8413e3e42d854e00fe7afd3f63371e47cc4998d900a326a6c03f84",
+  "ja_sha256": "6af36cdde27583deff4d8cc3fd31dd8eb9eecb87b7b9a683e1456e5efc5d4112",
+  "news_sha256": "2ec3d2aa1462a76575c4b137e05bbc59fc1f3180a51a4dd325809001e5c1d940"
+ },
+ "finished_at": "2026-12-14T09:49:23.727083+00:00",
+ "published_at": "2026-12-14T09:49:26.928207+00:00"
+}
