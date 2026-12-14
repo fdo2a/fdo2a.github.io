@@ -44,11 +44,11 @@ def test_news_post_does_not_repeat_its_head():
 
 def test_review_result_stays():
     text = D.show(post('kr/posts/2026-11-06.html', state='완료', findings=4))
-    assert ' · codex 검토: 끝 · 지적 4건(검토 기록 기준)' in text and '자동 검사 없음' not in text
+    assert ' · 발행 후 검토: 끝 · 지적 4건(검토 기록 기준)' in text and '자동 검사 없음' not in text
 
 
 def test_states_that_add_information_stay():
-    assert 'codex 검토: 검토 진행 중' in D.show(dict(post(state='대기', findings=None), draft=True))
+    assert '발행 후 검토: 검토 진행 중' in D.show(dict(post(state='대기', findings=None), draft=True))
     assert '기한 지남' in D.show(post(state='만료', findings=None))
     assert '판정 불가 — 사람이 확인해야 해요' in D.show(post(state='판정 불가', findings=None))
 
@@ -66,7 +66,7 @@ def test_prepub_detail_is_dropped_but_corrections_stay(tmp_path):
     assert '판정 통과' not in text and '설정된 검사 완료' not in text and '자동 재검사 없음' not in text
     assert text.count('[발행 전 기록]') == 1                      # 남는 것은 표 숫자 대조가 없었다는 한 줄뿐(d2 #2)
     assert '조판 외' in text and '2회' in text                    # 발행 뒤에 생긴 정보 — 발행 알림에는 없다
-    assert ' · codex 검토: 끝 · 지적 1건' in text
+    assert ' · 발행 후 검토: 끝 · 지적 1건' in text
 
 
 def test_prepub_anomaly_stays(tmp_path):
@@ -195,8 +195,8 @@ def test_review_state_stays_when_the_head_says_something_else():
     num = {'kind': 'warn', 'warnings': 1, 'violations': 0, 'counts': COUNTS}
     a = D.show(post(state='대기', findings=None, number=num))
     b = D.show(post(state='읽지 않음', findings=None, number=num))
-    assert a.startswith('■ US 일간 11/06 — 확인 필요') and 'codex 검토: 대기' in a
-    assert 'codex 검토: 범위에만 넣고 읽지 않음' in b and a != b
+    assert a.startswith('■ US 일간 11/06 — 확인 필요') and '발행 후 검토: 대기' in a
+    assert '발행 후 검토: 범위에만 넣고 읽지 않음' in b and a != b
 
 
 def test_unfinished_checks_stay_in_the_summary(tmp_path):

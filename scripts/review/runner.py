@@ -1,6 +1,6 @@
 """로컬 검토 러너의 순수 로직 — 무엇을 읽을지 고르고, 한도를 예약하고, 초안을 받을지 정한다.
 
-git·codex·파일 I/O 는 `review_gate.py` 의 `cmd_run` 이 한다. 여기 있는 것은 전부 인자만
+git·모델·파일 I/O 는 `review_gate.py` 의 `cmd_run` 이 한다. 여기 있는 것은 전부 인자만
 보고 답이 나오는 함수라 테스트가 프로세스를 안 띄운다.
 
 설계: docs/superpowers/specs/2026-09-10-local-review-runner-design.md
@@ -190,11 +190,12 @@ def _prune(calls, day, keep=7):
 
 
 def draft_name(item):
-    """`<날짜>-<섹션>-<sha7>.md`. 파일명이 「어느 판을 읽었나」를 들고 있어야, 사람이
+    """`<날짜>-<섹션>-<sha>.claude.md`. 파일명이 「어느 판을 읽었나」를 들고 있어야, 사람이
     정정할 때 현재 큐 SHA 와 대조해 낡은 초안을 버릴 수 있다."""
     when = _dated(item.path)
     stamp = when.isoformat() if when else 'undated'
-    return f'{stamp}-{item.section.replace("/", "_")}-{item.sha[:7]}.md'
+    suffix = f'{item.sha}.claude.md'
+    return f'{stamp}-{item.section.replace("/", "_")}-{suffix}'
 
 
 def accept_draft(returncode, text, sha_now, sha_want):
@@ -205,7 +206,7 @@ def accept_draft(returncode, text, sha_now, sha_want):
     이 설계의 1차 codex 검토가 한도로 끊겨 지적 목록 없이 토큰만 태웠다.
     """
     if returncode != 0:
-        return False, f'codex 종료 코드 {returncode}'
+        return False, f'검토 명령 종료 코드 {returncode}'
     if not (text or '').strip():
         return False, '출력이 비어 있다'
     if sha_now != sha_want:
@@ -333,7 +334,7 @@ _MONTHS = ('jan', 'feb', 'mar', 'apr', 'may', 'jun',
 
 
 def is_claude_limit(why):
-    """정정기의 Claude 호출이 계정 한도로 거부됐는가 — CLI 실패 줄의 머리에서만 인정한다."""
+    """검토기의 Claude 호출이 계정 한도로 거부됐는가 — CLI 실패 줄의 머리에서만 인정한다."""
     return bool(_CLAUDE_LIMIT.search(why or ''))
 
 

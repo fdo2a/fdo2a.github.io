@@ -852,17 +852,17 @@ def _number_line(num):
 def _review_line(p):
     state, n = p['state'], p.get('findings')
     if not p['auto'] and state != '완료':
-        return ' · codex 검토: 자동 검토 대상 아님 — 사람이 읽어야 해요'
+        return ' · 발행 후 검토: 자동 검토 대상 아님 — 사람이 읽어야 해요'
     if state == '대기' and p.get('draft'):
-        return ' · codex 검토: 검토 진행 중'        # 초안 파일 유무·이름은 적지 않는다(설계 v4·v7 #6)
+        return ' · 발행 후 검토: 검토 진행 중'        # 초안 파일 유무·이름은 적지 않는다(설계 v4·v7 #6)
     return {
-        '완료': f' · codex 검토: 끝 · 지적 {n if n is not None else "?"}건(검토 기록 기준)',
-        '대기': ' · codex 검토: 대기',
-        '만료': ' · codex 검토: 기한 지남 — 자동 검토가 더는 안 봐요',
-        '판정 불가': ' · codex 검토: 판정 불가 — 사람이 확인해야 해요',
-        '읽지 않음': ' · codex 검토: 범위에만 넣고 읽지 않음',
-        '기록 없음': ' · codex 검토: 기록 없음',
-    }.get(state, f' · codex 검토: {state}')
+        '완료': f' · 발행 후 검토: 끝 · 지적 {n if n is not None else "?"}건(검토 기록 기준)',
+        '대기': ' · 발행 후 검토: 대기',
+        '만료': ' · 발행 후 검토: 기한 지남 — 자동 검토가 더는 안 봐요',
+        '판정 불가': ' · 발행 후 검토: 판정 불가 — 사람이 확인해야 해요',
+        '읽지 않음': ' · 발행 후 검토: 범위에만 넣고 읽지 않음',
+        '기록 없음': ' · 발행 후 검토: 기록 없음',
+    }.get(state, f' · 발행 후 검토: {state}')
 
 
 PREPUB_UNREAD = ' · [발행 전 기록] 읽지 못했어요'
@@ -997,7 +997,7 @@ def _totals(posts):
     # 집계는 그대로 두고 찍을 때만 상한을 건다 — 정상 입력의 문장은 한 글자도 다르지 않다(3a §A 6)
     n, v, w, f, bad, todo = (shown(x, TOTAL_CAP) or '?' for x in (len(posts), v, w, f, bad, todo))
     return (f'최근 {WINDOW_DAYS}일: 글 {n}편 · 숫자 위반 {v}·경고 {w}(US 일간 자동 검사 범위 안) · '
-            f'codex 지적 {f}건(사실 오류로 확인된 수 아님) · 숫자 판정 불가 {bad} · 검토 미완료 {todo}')
+            f'검토 지적 {f}건(사실 오류로 확인된 수 아님) · 숫자 판정 불가 {bad} · 검토 미완료 {todo}')
 
 
 def _header(now):
@@ -1176,7 +1176,7 @@ REDACTED = '(내부 정보 — 생략)'
 # `sk-` 는 영숫자 바로 뒤에 오면 보지 않는다 — 'risk-off' 같은 낱말이 걸리면 그 글이 매일 되풀이된다.
 _SECRET = re.compile(
     r'/Users/|~/Library|/private/|\d{6,}:[A-Za-z0-9_-]{30,}|ghp_|(?<![A-Za-z0-9])sk-[A-Za-z0-9]'
-    r'|reviews/pending|\d{4}-\d{2}-\d{2}-[a-z_]+-[0-9a-f]{7}\.md|undated-[a-z_]+-[0-9a-f]{7}\.md')
+    r'|reviews/pending|\d{4}-\d{2}-\d{2}-[a-z_]+-(?:[0-9a-f]{7}|[0-9a-f]{40}\.claude)\.md|undated-[a-z_]+-(?:[0-9a-f]{7}|[0-9a-f]{40}\.claude)\.md')
 
 
 def scrub(text):

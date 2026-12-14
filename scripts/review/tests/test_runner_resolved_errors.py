@@ -39,13 +39,13 @@ def test_the_input_is_not_mutated():
 # ── tick 수준 ───────────────────────────────────────────────────────────────────
 import json  # noqa: E402
 
-from review.tests.test_run_cli import fake_codex, repo, run, state_of, write  # noqa: E402,F401
+from review.tests.test_run_cli import fake_claude, repo, run, state_of, write  # noqa: E402,F401
 
 
 def test_a_stale_error_from_a_section_that_left_the_queue_lets_last_ok_move(repo, tmp_path):
     stale = {'japan/posts': err(LIMIT, 'japan/posts/2026-W44.html: codex 종료 코드 1 — usage limit')}
     write(repo, 'reviews/runner.json', json.dumps({'errors': stale}))
-    run(repo, 'run', codex=fake_codex(tmp_path))
+    run(repo, 'run', claude=fake_claude(tmp_path))
     state = state_of(repo)
     assert 'japan/posts' not in (state.get('errors') or {})
     assert state.get('last_ok')

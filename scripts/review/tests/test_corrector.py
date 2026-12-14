@@ -1,4 +1,4 @@
-"""Real Git boundary checks with a fake Claude (no model/network calls)."""
+"""Real Git boundary checks with fake Codex and Claude (no model/network calls)."""
 import json
 from pathlib import Path
 import subprocess
@@ -15,6 +15,9 @@ def git(root, *args):
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
+    from ci import claude_review
+    monkeypatch.setattr(claude_review, 'review', lambda *a, **kw:
+                        {'verdict': 'approved', 'reason': 'checked against original evidence'})
     remote, root = tmp_path / 'remote.git', tmp_path / 'local'
     git(tmp_path, 'init', '--bare', str(remote))
     git(tmp_path, 'clone', str(remote), str(root))
@@ -477,3 +480,22 @@ def test_no_commit_is_still_an_error(setup):
     out, error = correct_one(root, item, 'wrong value', base, 10)
     assert error == 'missing reviewed ledger mark'
     assert 'denied' in out
+
+
+def test_claude_must_approve_the_actual_correction_before_push(setup, monkeypatch):
+    from ci import claude_review
+    root, remote, item, exe = setup
+    fake(exe)
+    base = git(root, 'rev-parse', 'HEAD')
+    calls = []
+    def reject(work, prompt, **kwargs):
+        calls.append(prompt)
+        assert (work / 'before.html').read_text() == '<p>old 1</p>'
+        assert (work / 'after.html').read_text() == '<p>fixed 2</p>'
+        assert (work / 'data/evidence.json').is_file()
+        assert 'wrong value' in prompt
+        return {'verdict': 'changes_required', 'reason': 'unsupported number'}
+    monkeypatch.setattr(claude_review, 'review', reject)
+    _, error = correct_one(root, item, 'wrong value', base, 10)
+    assert calls and error and 'unsupported number' in error
+    assert git(remote, 'rev-parse', 'main') == base

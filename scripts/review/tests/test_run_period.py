@@ -2,7 +2,7 @@
 
 가짜 codex 는 스냅샷에 그 글의 근거 파일(집계·recap·스코어카드·인사이트 / 일본 진단·뉴스)이
 놓였는지 보고 `prose_in.txt` 를 고친다. 게이트 명령은 실제 목록을 만들되, 그 근거 경로가 실제로
-꺼내져 있는지만 확인하고 돌리지는 않는다. 사실 정정(Claude)은 일간만이다.
+꺼내져 있는지만 확인하고 돌리지는 않는다. 사실 정정(Codex)은 일간만이다.
 """
 import json
 import os
@@ -21,6 +21,7 @@ from review.tests.test_run_correct import invoke
 @pytest.fixture(autouse=True)
 def _apply_on(monkeypatch):
     # 반영 경로의 계약 — 2026-10-13 부터 기본값은 반영 중지(test_run_style 이 본다).
+    monkeypatch.setattr(gate, '_claude_findings', lambda *a, **k: '주간 독립 검토')
     monkeypatch.setattr(style_pass, 'APPLY', True)
     monkeypatch.setattr(gate, 'STYLE_REWRITE', True)   # 옛 고쳐 쓰기 경로(2026-11-06 부터 기본은 지적만)
 

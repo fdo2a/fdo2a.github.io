@@ -1,4 +1,4 @@
-"""Real Git boundary checks with a fake Claude (no model/network calls)."""
+"""Real Git boundary checks with fake Codex and Claude (no model/network calls)."""
 import json
 from pathlib import Path
 import subprocess
@@ -15,6 +15,9 @@ def git(root, *args):
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
+    from ci import claude_review
+    monkeypatch.setattr(claude_review, 'review', lambda *a, **kw:
+                        {'verdict': 'approved', 'reason': 'checked against original evidence'})
     remote, root = tmp_path / 'remote.git', tmp_path / 'local'
     git(tmp_path, 'init', '--bare', str(remote))
     git(tmp_path, 'clone', str(remote), str(root))

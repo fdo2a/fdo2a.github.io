@@ -487,7 +487,7 @@ def test_health_integers_are_capped():
 def test_totals_cap_only_when_printing():
     a = post(number={'kind': 'ok', 'violations': 0, 'warnings': 0, 'counts': COUNTS})
     assert D._totals([a]) == ('최근 7일: 글 1편 · 숫자 위반 0·경고 0(US 일간 자동 검사 범위 안) · '
-                              'codex 지적 2건(사실 오류로 확인된 수 아님) · 숫자 판정 불가 0 · 검토 미완료 0')
+                              '검토 지적 2건(사실 오류로 확인된 수 아님) · 숫자 판정 불가 0 · 검토 미완료 0')
     b = post(number={'kind': 'ok', 'violations': 1.5, 'warnings': 10 ** 9, 'counts': COUNTS})
     assert '숫자 위반 ?·경고 99999 넘음(' in D._totals([b])
     c = post(number={'kind': 'ok', 'violations': '3', 'warnings': 0, 'counts': COUNTS})

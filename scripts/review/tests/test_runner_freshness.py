@@ -10,7 +10,7 @@ import os
 import subprocess
 
 from review import freshness
-from review.tests.test_run_cli import (POST, drafts, fake_codex, git, repo,  # noqa: F401
+from review.tests.test_run_cli import (POST, drafts, fake_claude, git, repo,  # noqa: F401
                                        run, state_of, write)
 
 
@@ -160,7 +160,7 @@ def _code_alarm(repo):
 def test_a_behind_checkout_is_not_pulled_and_stops_a_direct_run(repo, tmp_path):
     push_from_elsewhere(repo, tmp_path, {'scripts/x.py': 'x = 1\n'}, 'gate')
     head = git(repo, 'rev-parse', 'HEAD').stdout
-    out = run(repo, 'run', codex=fake_codex(tmp_path))
+    out = run(repo, 'run', claude=fake_claude(tmp_path))
     assert out.returncode == 1 and drafts(repo) == []
     assert git(repo, 'rev-parse', 'HEAD').stdout == head      # 자동으로 pull 하지 않는다
     assert '1커밋 뒤' in _code_alarm(repo)['detail']
@@ -169,7 +169,7 @@ def test_a_behind_checkout_is_not_pulled_and_stops_a_direct_run(repo, tmp_path):
 def test_a_stale_checkout_stops_the_tick_and_raises_the_alarm(repo, tmp_path):
     local_commit(repo)
     head = git(repo, 'rev-parse', 'HEAD').stdout
-    out = run(repo, 'run', codex=fake_codex(tmp_path))
+    out = run(repo, 'run', claude=fake_claude(tmp_path))
     assert out.returncode == 1
     assert drafts(repo) == []                                  # codex 를 부르지 않았다
     alarm = _code_alarm(repo)
@@ -180,10 +180,10 @@ def test_a_stale_checkout_stops_the_tick_and_raises_the_alarm(repo, tmp_path):
 
 def test_the_alarm_clears_only_once_the_checkout_matches(repo, tmp_path):
     local_commit(repo)
-    run(repo, 'run', codex=fake_codex(tmp_path))
+    run(repo, 'run', claude=fake_claude(tmp_path))
     assert _code_alarm(repo)
     git(repo, 'push', '-q', 'origin', 'main')
-    out = run(repo, 'run', codex=fake_codex(tmp_path))
+    out = run(repo, 'run', claude=fake_claude(tmp_path))
     assert out.returncode == 0, out.stdout + out.stderr
     assert _code_alarm(repo) is None and len(drafts(repo)) == 2
 
@@ -191,22 +191,22 @@ def test_the_alarm_clears_only_once_the_checkout_matches(repo, tmp_path):
 def test_a_failed_fetch_keeps_the_alarm(repo, tmp_path):
     # fetch 실패로 지우면 해결을 확인하지 않은 채 경보가 사라진다(codex #8).
     local_commit(repo)
-    run(repo, 'run', codex=fake_codex(tmp_path))
+    run(repo, 'run', claude=fake_claude(tmp_path))
     git(repo, 'remote', 'set-url', 'origin', str(tmp_path / 'gone.git'))
-    run(repo, 'run', codex=fake_codex(tmp_path))
+    run(repo, 'run', claude=fake_claude(tmp_path))
     assert _code_alarm(repo) and '러너' in state_of(repo)['errors']
 
 
 def test_the_hook_shows_the_alarm(repo, tmp_path):
     local_commit(repo)
-    run(repo, 'run', codex=fake_codex(tmp_path))
+    run(repo, 'run', claude=fake_claude(tmp_path))
     out = run(repo, 'pending', '--hook', '--no-fetch')
     assert '러너-코드' in out.stdout and '1커밋 앞' in out.stdout
 
 
 def test_the_hook_shows_the_alarm_even_when_the_queue_cannot_be_read(repo, tmp_path):
     local_commit(repo)
-    run(repo, 'run', codex=fake_codex(tmp_path))
+    run(repo, 'run', claude=fake_claude(tmp_path))
     write(repo, 'reviews/index.json', '{망가진')
     out = run(repo, 'pending', '--hook', '--no-fetch')
     assert out.returncode == 0
@@ -265,7 +265,7 @@ def test_a_drift_during_correction_does_not_use_a_round(repo, tmp_path, monkeypa
     # 신선도 실패는 Claude 를 부르기 전이다 — 회차 3 이면 그 글의 자동 정정이 영영 선다(codex #3).
     from review.tests.test_run_correct import invoke
     import review_gate as gate
-    run(repo, 'run', codex=fake_codex(tmp_path))
+    run(repo, 'run', claude=fake_claude(tmp_path))
     state = state_of(repo)
     state['rounds'] = {POST: 2}
     write(repo, 'reviews/runner.json', json.dumps(state))
@@ -345,7 +345,7 @@ def test_a_launched_tick_ignores_the_checkout_and_pins_the_snapshot_commit(repo,
     def correct(root, item, draft, commit, timeout):
         seen.append(dict(freshness.PINNED))
         return '검증 완료', None
-    out = run(repo, 'run', codex=fake_codex(tmp_path))   # 같은 환경변수 — 사본 경로로 초안을 낸다
+    out = run(repo, 'run', claude=fake_claude(tmp_path))   # 같은 환경변수 — 사본 경로로 초안을 낸다
     assert out.returncode == 0, out.stdout + out.stderr
     assert len(drafts(repo)) == 2
     assert invoke(repo, monkeypatch, correct) == 0
@@ -374,7 +374,7 @@ def test_an_automated_tick_ignores_a_half_edited_local_ledger(repo, tmp_path, mo
     # 자동 tick 은 공개판 원장만 본다(codex 구현 3차 #5). 실제 Claude 는 부르지 않는다.
     monkeypatch.setenv('CLAUDE_BIN', str(tmp_path / 'no-claude'))
     write(repo, 'reviews/index.json', '{WIP')
-    out = run(repo, 'run', '--correct', codex=fake_codex(tmp_path))
+    out = run(repo, 'run', '--correct', claude=fake_claude(tmp_path))
     assert 'JSONDecodeError' not in out.stdout + out.stderr
 
 

@@ -355,7 +355,7 @@ def test_totals_line():
     ps = [post(number={'kind': 'violation', 'violations': 2, 'warnings': 1, 'counts': COUNTS}),
           post('kr/posts/2026-11-06.html', findings=5)]
     text, _ = D.render(ps, {}, at(2026, 11, 9))
-    assert '최근 7일: 글 2편 · 숫자 위반 2·경고 1(US 일간 자동 검사 범위 안) · codex 지적 7건(사실 오류로 확인된 수 아님)' in text
+    assert '최근 7일: 글 2편 · 숫자 위반 2·경고 1(US 일간 자동 검사 범위 안) · 검토 지적 7건(사실 오류로 확인된 수 아님)' in text
 
 
 def test_totals_show_unchecked_and_unfinished():
@@ -823,7 +823,7 @@ def test_scrub_replaces_line_and_keeps_base_back(monkeypatch):
     a, b = post(), post('kr/posts/2026-11-06.html')
     real = D._review_line
     monkeypatch.setattr(D, '_review_line',
-                        lambda p: ' · codex 검토: /Users/x/reviews/pending 참고' if p is a else real(p))
+                        lambda p: ' · 발행 후 검토: /Users/x/reviews/pending 참고' if p is a else real(p))
     text, lines = D.render([a, b], {}, at(2026, 11, 9), extra_tail=['발행 알림: ~/Library 를 못 읽음'])
     assert '/Users/' not in text and '~/Library' not in text and text.count(D.REDACTED) == 2
     assert '2줄 생략 — 맥에서 확인' in text
@@ -1053,9 +1053,9 @@ def test_block_marks_other_day_data():
 def test_review_line_shows_draft():
     p = post('weekly/2026-W45.html', state='대기', findings=None)
     p['draft'] = True
-    assert 'codex 검토: 검토 진행 중' in D.block(p) and '초안' not in D.block(p)   # 초안 유무를 쓰지 않는다
+    assert '발행 후 검토: 검토 진행 중' in D.block(p) and '초안' not in D.block(p)   # 초안 유무를 쓰지 않는다
     q = post('posts/2026-11-06.html', state='대기', findings=None)
-    assert 'codex 검토: 대기' in D.block(q)
+    assert '발행 후 검토: 대기' in D.block(q)
 
 
 # ── CLI 제출 경로: 고정 → 제출 → 접수 → 전송 확인 뒤에만 기준 전진 ─────────────────────

@@ -1,14 +1,14 @@
 ---
 name: review-gate
-description: 발행 후 codex 미검토 발행본을 검토·정정하는 절차. 세션 시작 훅이 「codex 미검토 발행본 N건」을 알렸을 때, 또는 사용자가 검토 게이트·review_gate·미검토 발행본·발행본 검토를 언급할 때 사용한다. codex 는 읽기 전용으로만 돌리고, 지적 검증 → main 수정 → 게이트 재실행 → 원장 기록 → 커밋 순서를 따른다. 조판만 바뀐 건과 「판정 불가」 처리도 포함.
+description: Claude 검토가 남은 발행본을 확인하고 정정하는 절차. 세션 시작 훅이 「Claude 미검토 발행본 N건」을 알렸을 때, 또는 사용자가 검토 게이트·review_gate·미검토 발행본·발행본 검토를 언급할 때 사용한다. Claude는 읽기 전용으로만 돌리고, 지적 검증 → main 수정 → 게이트 재실행 → 원장 기록 → 커밋 순서를 따른다. 조판만 바뀐 건과 「판정 불가」 처리도 포함.
 user-invocable: true
 ---
 
-# 발행 후 codex 검토 게이트
+# 발행 후 Claude 검토 게이트
 
-세션 시작 훅이 「codex 미검토 발행본 N건」을 알리면 이 문서대로 한다.
+세션 시작 훅이 「Claude 미검토 발행본 N건」을 알리면 이 문서대로 한다.
 
-**진행 여부를 묻지 않는다** (사용자 지시 2026-09-10). codex 가 지적하고 내가 근거
+**진행 여부를 묻지 않는다** (사용자 지시 2026-09-10). Claude가 지적하고 Codex가 근거
 파일로 확인해 사실 오류로 판정한 것은 **정정·검사·`mark`·커밋·푸시까지 끝내고 결과만
 보고한다.** 중간 승인 게이트는 없다. 다만 무관한 작업을 하러 연 세션이면 그 일을 먼저
 하고, 검토는 그 뒤에 한다 — 훅은 알리기만 한다.
@@ -17,35 +17,32 @@ user-invocable: true
 
 ## US·KR 무인 정정 (사용자 지시 2026-09-10)
 
-**최초 발행 → 로컬 러너의 Codex 읽기 전용 검토 → 별도 Codex의 근거 검증·정정 → 러너 검사·커밋·push** 순서다.
-`python3 scripts/review_gate.py run --correct`가 기존 SHA 일치 초안과 새 초안을 모두 처리한다.
+**최초 발행 → 로컬 러너의 Claude 읽기 전용 검토 → Codex의 근거 검증·정정 → 러너 검사 → 본문이 바뀌면 Claude 재검토 → 커밋·push** 순서다.
+`python3 scripts/review_gate.py run --correct`는 검토 대상의 전체 SHA가 현재 공개판과 일치할 때만 Claude의 검토 결과를 사용한다.
 launchd는 매시 실행하며 맥이 잠들면 깨어난 뒤 이어진다.
-기본 `run`은 여전히 초안만 만든다. 검토와 정정의 호출 한도는 각각 US·KR 하루 2회다.
+기본 `run`은 여전히 초안만 만든다. 최초 검토와 정정은 시장별로 각각 하루 2회까지 시도한다. 정정으로 본문을 바꾼 경우에만 같은 정정 시도 안에서 Claude를 한 번 더 부른다.
 
 정정용 Codex는 **원격 main의 임시 clone**에서만 작업한다. 사용자 작업 폴더는
 pull하거나 수정하지 않는다. 아래 수동 절차의 main 수정·push 대신, Codex는 그 clone에서 근거를 대조하고 국소 정정·게이트·`mark`까지 한다. Python 러너는 범위와 원장을 확인하고 검사를 다시 실행한 뒤 커밋·push한다.
 근거와 게이트 입력은 현재 날짜 데이터가 아니라 **대상 SHA의 발행 커밋 스냅샷**을 쓴다.
-Codex 초안 존재만으로 완료 처리하지 않는다. 지적 없음도 정정용 Codex가 확인한 뒤 기록한다.
+검토 파일 첫 줄의 검토자, 대상 경로, 글의 전체 SHA, 발행 커밋과 검토 내용의 해시를 확인한다. 발행 근거를 찾지 못하면 한도를 쓰기 전에 멈춘다. 지적이 없어도 정정용 Codex가 확인한 뒤 기록한다. 본문이 바뀌면 Claude가 정정 전후와 목록 변경을 발행 근거에 대조한다. 승인한 파일이 커밋과 다르면 push하지 않는다.
 
-**문체 수정(2026-09-27)**: 같은 Codex 호출이 `prose_in.txt` 의 문장을 고친다(루틴 STEP 2.5 대체, US·KR 일간).
-**2026-11-06 부터 codex 문체 몫은 지적만**(`review_gate.STYLE_REWRITE=False`) — 러너는 수정안을 만들지 않고, 문체 지적은 초안에서 떼어 `reviews/style_findings/`(git 제외)에 둔다. 정정 단계는 문체 지적을 받지 않는다. 그 전 2026-10-13-11-05 의 판은 **반영 중지(`style_pass.APPLY=False`)** — 러너는 수정안을 `reviews/style_proposals/` 에 기록만 하고 공개판 SHA 를 그대로 둔다. 초안 앞에는 「윤문은 공개되지 않았다」 안내가 붙으니, 인용이 공개판과 다르다는 이유로 지적을 기각하지 말고 공개판의 같은 자리 문장으로 확인한다. 아래는 반영을 다시 켰을 때의 절차다. 러너가 되꽂기·STEP 2.5 게이트를 통과시켜 `Style-Pass: codex` 트레일러로 먼저 푸시하고, 초안은 그 새 판의 이름을
-받는다. 정정은 새 판을 원래 발행 커밋의 데이터로 본다. 원장은 문체 커밋이 건드리지 않는다.
-설계 `docs/superpowers/specs/2026-09-27-post-publish-codex-style-pass.md`.
-**주간·일본(2026-10-01)**도 같은 문체 수정을 받지만 자동 정정은 없다 — 그 초안(`<발행일>-weekly|kr_weekly|japan_posts-<sha7>.md`)은 아래 수동 절차로 처리한다. 설계 `docs/superpowers/specs/2026-10-01-period-codex-style-pass.md`.
+**문체는 지적만 한다**(`review_gate.STYLE_REWRITE=False`). 러너는 Claude의 문체 지적을
+`reviews/style_findings/`에 따로 보관한다. Codex는 사실 오류만 정정한다.
+주간과 일본 일간은 Claude가 검토한 뒤 아래 수동 절차를 따른다.
+예전 윤문 경로를 시험할 때도 Codex의 편집 결과와 독립적으로 Claude가 공개판을 다시 읽는다.
+설계는 `docs/superpowers/specs/2026-09-27-post-publish-codex-style-pass.md`와
+`docs/superpowers/specs/2026-10-01-period-codex-style-pass.md`에 있다.
 
 실패·시간 초과·원격 변경은 정정 완료가 아니다. 초안을 보존하고 다음 tick에서 한도 내
 재시도한다. 이미 준비된 초안은 대기 중 날짜가 지나도 정정 대상에 남는다. `reviews/runner.json` 오류와 `reviews/pending/*.correction.txt`에 결과를 남긴다.
 전체 수정 범위는 아래 3단계와 같다. 검증된 사실 오류만 정정하고 기각·보류 이유도 남긴다.
 재게시 여부는 push 결과와 GitHub Pages 배포 상태를 구분해 보고한다.
 
-## 대원칙 — codex는 읽기만 한다
+## 검토 권한
 
-**검토 경로에서 codex에 쓰기 권한을 주지 않는다.** `--write`를 붙이지 않으면
-codex-companion이 `sandbox: "read-only"`로 실행해 프로세스가 물리적으로 파일을 못 고친다.
-수정하는 손은 언제나 하나여야 코드가 안 엉킨다.
-
-막힌 문제를 codex에 **위임**할 때만 예외이고, 그때는 워크트리로 폴더와 브랜치를 가른다
-(맨 아래 「위임」 절).
+Claude는 발행 당시 근거와 대상 본문을 읽고 지적만 남긴다. 읽기 도구는 Read, Glob, Grep으로 제한한다.
+Claude가 근거 대조를 마쳤다고 명시하고 검토문을 반환해야 한다. 근거 파일 접근이 거부되거나 검토 중 공개판이 바뀌면 결과를 쓰지 않는다. Codex가 남긴 예전 검토 파일은 보존하되 자동 정정에 쓰지 않는다.
 
 ## 1. 최신 상태로 맞춘다
 
@@ -98,24 +95,20 @@ blob을 이 저장소에서 못 찾았다(force-push 뒤 gc, 얕은 클론). ①
 경로의 `accepted`가 지워진다.
 
 
-## 2. codex에 읽기 전용 검토를 시킨다
+## 2. Claude에 읽기 전용 검토를 시킨다
 
 ### 먼저 초안이 있는지 본다
 
-로컬 러너(`review_gate.py run`, launchd)가 us·kr 일간과 주간(weekly·kr/weekly)·일본(japan/posts·japan/daily) 발행본의 초안을 미리 만들어 둔다(`scripts/review/kinds.py`). Claude 자동 정정까지 하는 것은 us·kr 일간뿐이다.
+로컬 러너(`review_gate.py run`, launchd)가 us·kr 일간과 주간(weekly·kr/weekly)·일본(japan/posts·japan/daily) 발행본의 초안을 미리 만들어 둔다(`scripts/review/kinds.py`). Codex 자동 정정까지 하는 것은 us·kr 일간뿐이다.
 
 ```
-ls reviews/pending/          # <날짜>-<섹션>-<sha7>.md
+ls reviews/pending/          # <날짜>-<섹션>-<전체 SHA>.claude.md
 ```
 
-**파일명의 sha7이 현재 큐의 SHA와 같을 때만 그 초안을 쓴다** (`review_gate.py pending`
-이 `경로 @ sha7 — 사유`로 판을 함께 낸다). 다르면 그 사이 글이
-바뀐 것이므로 **버리고** 아래대로 직접 돌린다. 러너가 다루지 않는 섹션(thesis 등)은
-언제나 직접 돌린다.
+파일명의 전체 SHA와 `git rev-parse origin/main:<글 경로>`가 같아야 한다.
+다르면 새 판을 다시 검토한다. 자동 검토 대상 밖의 글은 직접 검토한다.
 
-**초안은 검토 완료가 아니다.** codex가 읽었다는 것뿐이고, 3단계(지적 검증)를 건너뛰거나
-초안이 있다는 이유로 `mark`하면 원장의 「읽었다」가 거짓이 된다. 원장은 **검증 담당 Claude가 근거와 함께 확인한**
-판을 가리켜야 한다.
+**초안은 검토 완료가 아니다.** Codex가 지적마다 근거를 확인한 뒤에만 `mark`한다.
 
 러너가 죽으면 초안이 안 늘어난다. 세션 시작 훅이 「미검토 N건 / 초안 준비됨 M건 / 러너
 마지막 성공 …」을 한 줄로 내므로, 큐만 길어지는 것이 보이면 러너를 본다:
@@ -123,8 +116,7 @@ ls reviews/pending/          # <날짜>-<섹션>-<sha7>.md
 
 ### 초안이 없으면 직접 돌린다
 
-한 번에 한 편. 아래 뼈대를 채워 `/usr/bin/timeout 1500 ~/.codex-pinned/bin/codex exec -s read-only -C <repo> -o <file> "<prompt>" < /dev/null` 로 보낸다(`/codex:rescue` 는 긴 답을 자른다). **읽기 전용임을 프롬프트에
-명시**한다.
+한 번에 한 편씩 아래 요청문을 채워 `python3 scripts/ci/claude_review.py --root <발행 당시 자료를 꺼낸 폴더> --out <결과 파일> < <요청 파일>`로 보낸다. 자료를 꺼내는 방법은 3절을 따른다. 요청문에 적는 경로는 그 폴더를 기준으로 맞춘다.
 
 > 읽기 전용으로 검토만 해 줘. 파일을 고치지 말고 지적만 목록으로 돌려줘.
 >
@@ -161,7 +153,7 @@ python3 - <<'EOF'
 import sys, os; sys.path.insert(0, 'scripts')
 import review_gate as g
 root = os.getcwd()
-path, sha = 'posts/2026-09-08.html', '<pending 이 찍은 40자리 sha>'
+path, sha = 'posts/2026-09-08.html', '<공개판의 전체 SHA>'
 c = g.publish_commit(root, path, sha)
 g.snapshot(root, c, (path, 'data'), '/tmp/snap')   # kr 이면 'kr/data'
 print(c)
@@ -175,14 +167,14 @@ EOF
 러너는 그 글을 자동 검토에서 빼고 훅에 `[사람검토] 근거` 로 띄운다 — 그 날짜의 데이터가
 담긴 커밋을 직접 찾아 위 스냅샷의 커밋 자리에 넣고 수동으로 검토한다.
 
-**codex 지적을 그대로 받아쓰지 않는다.** 근거 파일을 직접 열어 확인한 뒤 채택·기각을
-가른다. **이 확인이 유일한 게이트다** — 승인을 받는 자리가 아니라, 둘(codex 의 지적과
+**Claude 지적을 그대로 받아쓰지 않는다.** 근거 파일을 직접 열어 확인한 뒤 채택·기각을
+가른다. **이 확인이 유일한 게이트다** — 승인을 받는 자리가 아니라, 둘(Claude의 지적과
 근거 파일)이 같은 말을 하는지 내가 보는 자리다. 여기서 갈린 결과는 이렇게 처리한다.
 
 | 판정 | 처리 |
 |---|---|
 | 사실 오류 (근거 파일이 본문과 어긋난다) | **바로 정정하고 끝까지 밀어 커밋·푸시** |
-| 오인용 (codex 가 본문을 잘못 읽었다) | 고치지 않는다. 이유와 함께 **사후 보고** |
+| 오인용 (Claude가 본문을 잘못 읽었다) | 고치지 않는다. 이유와 함께 **사후 보고** |
 | 해석·문장 문제 (판단이 갈린다) | 고치지 않는다. **사후 보고** — 고칠지는 사용자가 정한다 |
 
 사실 오류만 정정 대상이라는 규칙은 그대로다. 바뀐 것은 **정정 전에 묻지 않는다**는 것뿐이고,
@@ -215,7 +207,7 @@ KR 발행본이면 `--datadir kr/data --market kr`로 바꾼다.
 움직이는 게 맞다. 출력에 나온 사라진 값·생긴 값이 의도한 정정과 일치하는지 눈으로
 대조하고 넘어간다. 의도하지 않은 값이 섞여 있으면 거기서 멈춘다.
 
-`mark`가 원장에 남기는 SHA는 **정정 후** 내용이다. codex가 읽은 것은 정정 전 판이므로
+`mark`가 원장에 남기는 SHA는 **정정 후** 내용이다. Claude가 읽은 것은 정정 전 판이므로
 **정정하면서 새로 넣은 오류는 아무도 다시 안 본다.** 그래서 4단계의 「최소 범위」가
 규칙이고, 반영한 지적은 하나씩 눈으로 확인한 뒤 넘어간다.
 
@@ -282,7 +274,7 @@ git commit && git push
 
 ## 위임 — 막힌 문제를 codex에 넘길 때
 
-같은 문제가 두 번 실패하면 먼저 `../COLLABORATION.md` 「모델 고르기와 막힘 승격」대로 Fable 서브에이전트에 한 번 넘기고, 그래도 막히면 codex 에 넘긴다. 이때만 codex가 쓰기를 한다.
+같은 문제가 두 번 실패하면 먼저 `../COLLABORATION.md` 「모델 고르기와 막힘 승격」대로 Fable 서브에이전트에 한 번 넘기고, 그래도 막히면 codex 에 넘긴다. 이 절은 별도 개발 작업을 위임할 때만 적용한다.
 
 ```
 git worktree add .claude/worktrees/fix-<topic> -b fix/<topic>

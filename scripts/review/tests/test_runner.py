@@ -172,7 +172,7 @@ def test_a_good_draft_is_accepted():
 
 def test_the_draft_name_carries_the_version_that_was_read():
     got = draft_name(item('kr/posts/2026-09-10.html', 'kr', 'abcdef1234'))
-    assert got == '2026-09-10-kr-abcdef1.md'
+    assert got == '2026-09-10-kr-abcdef1234.claude.md'
 
 
 def test_today_is_kst_not_the_machines_idea_of_a_day():
