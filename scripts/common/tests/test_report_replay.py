@@ -144,7 +144,7 @@ def test_author_can_only_write_in_trial(tmp_path, monkeypatch):
     monkeypatch.setattr(replay, "permission_args", permissions)
     result = tmp_path / "result.txt"
     result.write_text("done")
-    monkeypatch.setattr(replay.subprocess, "run", lambda *a, **k: replay.subprocess.CompletedProcess([], 0))
+    monkeypatch.setattr(replay, "run_author", lambda *a: 0)
     replay.codex(tmp_path, "write", result, 10)
 
 
@@ -249,3 +249,39 @@ def test_bound_correction_cannot_rewrite_the_page(defect):
         draft = first.replace(fixes[0]["wrong"].encode(), fixes[0]["right"].encode())
     with pytest.raises(ValueError):
         replay.corrected_news(news, prior, fixes, first, draft)
+
+
+def test_daily_initial_author_gets_more_time_within_workflow_deadline():
+    assert replay.stage_budgets("us", None) == (1200, 420, 600, 420)
+    assert replay.stage_budgets("kr", None) == (1200, 420, 600, 420)
+    assert replay.stage_budgets("kr-news", None) == (600,) * 4
+    assert replay.stage_budgets("us", 10) == (10,) * 4
+    for kind in replay.ROLES:
+        assert sum(replay.stage_budgets(kind, None)) <= 44 * 60
+
+
+def test_timed_out_cli_stops_its_child_before_directory_cleanup(tmp_path):
+    import sys
+    import time
+    marker = tmp_path / "orphan"
+    child = f"import time,pathlib;time.sleep(1.5);pathlib.Path({str(marker)!r}).touch()"
+    command = [sys.executable, "-c", "import subprocess,sys,time; "
+               "subprocess.Popen([sys.executable,'-c',sys.argv[1]]); time.sleep(8)", child]
+    with pytest.raises(TimeoutError, match="Codex"):
+        replay.run_author(command, tmp_path, {}, "", 1)
+    time.sleep(1)
+    assert not marker.exists()
+
+
+@pytest.mark.parametrize("status", [0, 1])
+def test_exited_wrapper_cannot_leave_a_writer_behind(tmp_path, status):
+    import sys
+    import time
+    marker = tmp_path / "orphan"
+    child = f"import time,pathlib;time.sleep(.3);pathlib.Path({str(marker)!r}).touch()"
+    command = [sys.executable, "-c", "import subprocess,sys; "
+               "subprocess.Popen([sys.executable,'-c',sys.argv[1]]);sys.exit(int(sys.argv[2]))",
+               child, str(status)]
+    assert replay.run_author(command, tmp_path, {}, "", 5) == status
+    time.sleep(.6)
+    assert not marker.exists()
