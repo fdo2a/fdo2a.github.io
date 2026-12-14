@@ -1,0 +1,26 @@
+xcheck NVDA 123.62000274658203 123.62000274658203
+xcheck SPX 6984.580078125 6984.580078125
+xcheck GEV 703.5800170898438 703.5800170898438
+power 12/11->12/14 0.865 optical -0.770 diff 1.635 ; to support -6.55 needs further -8.185, to weaken +6.55 remaining 4.915
+per-stock 12/14: {'GE Vernova': 2.723, 'Vertiv': -0.993, 'Marvell': -0.907, 'Coherent': -1.45, 'Lumentum': 0.047}
+SPX 12/11->12/14 -1.155
+SPX 12/10->12/14 -0.880
+2Y 12/14 4.719 bp -4.2 vs 12/10 4.769 chg -5.0bp to support 4.674: 4.5bp to weaken 4.864: 14.5bp
+ff_post_m1 4.35 2026-12-14 chg_1w 0.035
+ff_post_m2 4.5161 2026-12-14 chg_1w 0.024
+ff_implied_3m 4.425 2026-12-14 chg_1w 0.03
+ff_implied_6m 4.635 2026-12-14 chg_1w 0.0
+ff_gap_m1 22.5 2026-12-14 chg_1w 3.5
+ff_gap_6m 51.0 2026-12-14 chg_1w 0.0
+ff_post_m1 vs 12/11 4.34: +1.0bp ; vs 12/10 4.32: +3.0bp ; support needs <=4.27
+2Y 4.719 -4.2 wk -7.7
+5Y 4.689 -5.3 wk -14.3
+10Y 4.849 -4.4 wk -15.1
+30Y 5.233 -4.5 wk -13.1
+2s10s 13.0 5s30s 54.4
+8-basket 12/14 1d 0.513 NVDA 1d -3.066
+since 12/7: NVDA -5.540 basket 2.716 SPX -3.295
+NVDA - SPX 1d -1.911 ; since 12/7 -2.245
+windows 60 first end 2026-09-21 last end 2026-12-14 mean abs 4.776 median 3.684
+SPX 4-session mean abs 1.693
+history span 2026-07-13 2026-12-14 108
