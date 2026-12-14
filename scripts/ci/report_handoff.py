@@ -43,7 +43,7 @@ def confirm_job(runs, title, workflow_commit, run_id, attempt):
 
 
 def verify_trial(kind, key, data_commit, harness_commit, proof, first, draft, review,
-                 *, original=None, prior=None):
+                 *, original=None, prior=None, source=None):
     """Verify a private trial only. Get original from Git at data_commit, never from
     the author. Supply prior from the independently selected run's attempt-1/review.json.
     Hashes check integrity inside that trusted delivery, not its origin.
@@ -93,10 +93,19 @@ def verify_trial(kind, key, data_commit, harness_commit, proof, first, draft, re
     fields = {"verdict", "findings"}
     if kind.endswith("-news"):
         fields.add("articles")
+    if kind in ("us", "kr"):
+        if source is None:
+            raise Hold("Daily checks require the original repository")
+        fields.add("evidence")
+        if (not isinstance(verdict, dict) or not isinstance(verdict.get("evidence"), list)
+                or not verdict["evidence"]):
+            raise Hold("Missing daily evidence")
     if (not isinstance(verdict, dict) or set(verdict) != fields or verdict.get("articles", []) != []
             or verdict["verdict"] != "approved" or not isinstance(verdict["findings"], list)
             or not all(isinstance(f, str) for f in verdict["findings"])):
         raise Hold("Review does not confirm approval")
+    if kind in ("us", "kr"):
+        _verify_daily_sources(source, kind, key, data_commit, draft, verdict["evidence"])
     return draft
 
 
@@ -140,3 +149,19 @@ def verify_news_trial(source, ref, kind, key, pin, harness, proof, first, draft,
         path = ("kr/" if kind == "kr-news" else "") + f"data/news/{key}.json"
         extra = dict(original=ns._git(source, "cat-file", "blob", f"{pin}:{path}"), prior=prior)
     return verify_trial(kind, key, pin, harness, proof, first, draft, review, **extra)
+
+
+def _verify_daily_sources(source, kind, key, pin, draft, evidence):
+    """Independently re-read daily evidence from Git, never from the uploaded workspace."""
+    import tempfile
+    from pathlib import Path
+    from scripts.ci.codex_report_replay import unpack, validate_evidence, hide_publication
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        try:
+            unpack(source, pin, root)
+            hide_publication(root, kind, key)
+            validate_evidence(root, kind, draft, evidence)
+        except (ValueError, OSError) as exc:
+            raise Hold("Daily evidence cannot be reproduced") from exc

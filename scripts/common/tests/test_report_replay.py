@@ -285,3 +285,47 @@ def test_exited_wrapper_cannot_leave_a_writer_behind(tmp_path, status):
     assert replay.run_author(command, tmp_path, {}, "", 5) == status
     time.sleep(.6)
     assert not marker.exists()
+
+
+@pytest.mark.parametrize("kind", ["us", "kr"])
+def test_review_scope_names_local_files_and_preserves_permissions(kind):
+    text = replay.review_scope(kind, "2026-12-11")
+    assert "Read, Glob and Grep" in text and "/tmp" in text and "home" in text
+    assert f"research/{kind}/evidence/" in text and "data/news/2026-12-11.json" in text
+    assert "article cutoff" in text
+    assert ("kr/data/" in text) == (kind == "kr")
+
+
+@pytest.mark.parametrize("defect", ["none", "absolute", "missing", "parent", "other_market",
+                                     "unseen", "empty", "symlink", "irrelevant"])
+def test_reviewer_evidence_is_traceable_to_the_snapshot(tmp_path, defect):
+    source = tmp_path / "data/news/2026-12-11.json"
+    source.parent.mkdir(parents=True)
+    source.write_text("Senate procedural vote passed")
+    ref = dict(claim="절차 표결을 통과", path="data/news/2026-12-11.json", excerpt="procedural vote")
+    draft = "<p>상원이 절차 표결을 통과시켰다.</p>".encode()
+    if defect == "absolute":
+        ref["path"] = str(source)
+    elif defect == "missing":
+        ref["excerpt"] = "final vote"
+    elif defect == "parent":
+        ref["path"] = "data/../" + ref["path"]
+    elif defect in ("other_market", "irrelevant"):
+        ref["path"] = "kr/data/facts.json" if defect == "other_market" else "trial/first.html"
+        (tmp_path / ref["path"]).parent.mkdir(parents=True)
+        (tmp_path / ref["path"]).write_bytes(source.read_bytes())
+    elif defect == "unseen":
+        ref["claim"] = "최종 표결 결과"
+    elif defect == "symlink":
+        (tmp_path / "data/misleading").symlink_to(source)
+        ref["path"] = "data/misleading"
+    other = dict(claim="절차 표결을 통과", path="research/us/ledger.jsonl", excerpt="procedural vote")
+    (tmp_path / "research/us").mkdir(parents=True)
+    (tmp_path / other["path"]).write_text("procedural vote")
+    if defect == "none":
+        replay.validate_evidence(tmp_path, "us", draft, [ref, other])
+        with pytest.raises(ValueError):
+            replay.validate_evidence(tmp_path, "us", draft, [ref, ref])
+    else:
+        with pytest.raises(ValueError):
+            replay.validate_evidence(tmp_path, "us", draft, [] if defect == "empty" else [ref, other])

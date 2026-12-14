@@ -9,6 +9,10 @@ def packet(kind="kr-news"):
     key = "2026-W50" if kind.endswith("-weekly") else "2026-12-14"
     first, draft = b"first", b"corrected"
     review = b'{"verdict":"approved","findings":[]}'
+    if kind in ("us", "kr"):
+        review = (b'{"verdict":"approved","findings":[],"evidence":'
+                  b'[{"claim":"corrected","path":"data/info","excerpt":"matched"},'
+                  b'{"claim":"corrected","path":"research/us/ledger.jsonl","excerpt":"source"}]}')
     if kind.endswith("-news"):
         review = b'{"verdict":"approved","findings":[],"articles":[]}'
     proof = dict(kind=kind, key=key, input_commit="a"*40, harness_commit="b"*40,
@@ -27,7 +31,11 @@ def verify(values):
 @pytest.mark.parametrize("kind", H.KINDS)
 def test_approval_is_bound_to_each_artifact(kind):
     values = packet(kind)
-    assert verify(values) == values[2]
+    if kind in ("us", "kr"):
+        with pytest.raises(H.Hold, match="original repository"):
+            verify(values)
+    else:
+        assert verify(values) == values[2]
     for pos in (1, 2, 3):
         changed = list(values)
         changed[pos] += b" "
@@ -106,3 +114,25 @@ def test_recreate_corrected_input_from_pinned_evidence():
         with pytest.raises(H.Hold):
             H.verify_trial(*args, original=raw, prior=prior)
         proof["correction"][name] = saved
+
+
+def test_daily_receipt_rechecks_the_original_claim_and_source(tmp_path, monkeypatch):
+    from scripts.ci import codex_report_replay as replay
+    proof, first, draft, review = packet("us")
+    args = ("us", proof["key"], "a"*40, "b"*40, proof, first, draft, review)
+
+    def unpack(source, pin, root):
+        assert source == tmp_path and pin == "a"*40
+        (root / "data").mkdir()
+        (root / "data/info").write_text(source_text)
+        (root / "research/us").mkdir(parents=True)
+        (root / "research/us/ledger.jsonl").write_text("source")
+        (root / "posts").mkdir()
+        (root / "posts/2026-12-14.html").write_text("previous answer")
+
+    monkeypatch.setattr(replay, "unpack", unpack)
+    source_text = "matched"
+    assert H.verify_trial(*args, source=tmp_path) == draft
+    source_text = "other"
+    with pytest.raises(H.Hold):
+        H.verify_trial(*args, source=tmp_path)
