@@ -1,0 +1,52 @@
+{
+ "section": "jp-weekly",
+ "date": "2026-12-11",
+ "request_id": "jp-weekly-2026-12-11-83a6e9ea574b",
+ "draft_sha": "ff7eb7cba9548523a2938b0906648b2d5bccc755",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 6,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-14T14:12:46Z",
+ "facts_done": true,
+ "final_sha256": "c464e4f31b802e6f26cbfb773c09ffe7e13ec7ccab609cc627d804e54fcd1af0",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "엔화 고리는 인상의 혜택을 받지 못했다",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

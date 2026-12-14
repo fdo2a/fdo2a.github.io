@@ -1,0 +1,304 @@
+{
+ "key": "2026-W50",
+ "start_date": "2026-12-07",
+ "end_date": "2026-12-11",
+ "core": {
+  "jgb10y": {
+   "label": "JGB 10년",
+   "value": 2.586,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -19.7,
+   "chg_4w_bp": -31.3,
+   "pctile_1y": 43
+  },
+  "ust10y": {
+   "label": "미 국채 10년",
+   "value": 4.893,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -12.3,
+   "chg_4w_bp": null,
+   "pctile_1y": 76,
+   "source": "us_weekly"
+  },
+  "jgb2y": {
+   "label": "JGB 2년",
+   "value": 1.796,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -5.6,
+   "chg_4w_bp": -8.6,
+   "pctile_1y": 76
+  },
+  "usjp2y": {
+   "label": "미·일 2년 금리차",
+   "value": 2.965,
+   "asof": "2026-12-11",
+   "asof_us": "2026-12-11",
+   "asof_jp": "2026-12-11",
+   "asof_gap_days": 0,
+   "chg_1w_bp": 1.3,
+   "chg_4w_bp": null,
+   "pctile_1y": 98,
+   "source": "us_weekly"
+  },
+  "usdjpy": {
+   "value": 161.387,
+   "asof": "2026-12-11",
+   "pct_1w": 0.44,
+   "pct_4w": 1.0
+  }
+ },
+ "curve": [
+  {
+   "label": "JGB 2년",
+   "value": 1.796,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -5.6,
+   "chg_4w_bp": -8.6,
+   "pctile_1y": 76
+  },
+  {
+   "label": "JGB 5년",
+   "value": 2.022,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -14.8,
+   "chg_4w_bp": -24.0,
+   "pctile_1y": 61
+  },
+  {
+   "label": "JGB 10년",
+   "value": 2.586,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -19.7,
+   "chg_4w_bp": -31.3,
+   "pctile_1y": 43
+  },
+  {
+   "label": "JGB 20년",
+   "value": 3.536,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -18.1,
+   "chg_4w_bp": -22.1,
+   "pctile_1y": 47
+  },
+  {
+   "label": "JGB 30년",
+   "value": 3.895,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -14.8,
+   "chg_4w_bp": -14.3,
+   "pctile_1y": 56
+  },
+  {
+   "label": "JGB 40년",
+   "value": 3.969,
+   "asof": "2026-12-11",
+   "chg_1w_bp": -14.7,
+   "chg_4w_bp": -9.8,
+   "pctile_1y": 71
+  }
+ ],
+ "curve_10s30s": {
+  "label": "JGB 10-30년 차",
+  "value": 1.309,
+  "asof": "2026-12-11",
+  "chg_1w_bp": 4.9,
+  "chg_4w_bp": 17.0,
+  "pctile_1y": 88
+ },
+ "flows": {
+  "week_start": "2026-11-29",
+  "week_end": "2026-12-05",
+  "res_foreign_ltdebt_net": -7896,
+  "res_foreign_ltdebt_4w": -8082,
+  "net_selling_weeks_of_4": 3,
+  "nonres_jp_equity_net": -2608,
+  "nonres_jp_equity_4w": -15365,
+  "res_foreign_equity_net": 6826,
+  "unit": "억 엔",
+  "recent": [
+   {
+    "week_end": "2026-11-14",
+    "bonds": -4358,
+    "jp_equity": -2380
+   },
+   {
+    "week_end": "2026-11-21",
+    "bonds": 4540,
+    "jp_equity": -5707
+   },
+   {
+    "week_end": "2026-11-28",
+    "bonds": -368,
+    "jp_equity": -4670
+   },
+   {
+    "week_end": "2026-12-05",
+    "bonds": -7896,
+    "jp_equity": -2608
+   }
+  ],
+  "res_foreign_ltdebt_word": "순매도",
+  "res_foreign_ltdebt_4w_word": "순매도",
+  "nonres_jp_equity_word": "순매도"
+ },
+ "hedged": {
+  "approx": true,
+  "ust_10y": 4.93,
+  "bill_3m": 4.25,
+  "jgb_1y": 1.681,
+  "jgb_10y": 2.586,
+  "hedge_cost": 2.569,
+  "hedged_ust10": 2.361,
+  "gap_vs_jgb10": -0.225,
+  "asof": {
+   "ust": "2026-12-10",
+   "bill": "2026-12-10",
+   "jgb": "2026-12-11"
+  }
+ },
+ "positioning": {
+  "date": "2026-12-08",
+  "lev_net": -644,
+  "lev_net_chg": 24868,
+  "pct_3y": 85,
+  "lev_net_chg_4w": 16211,
+  "nc_net": 40557
+ },
+ "equities": [
+  {
+   "name": "Nikkei 225",
+   "label": "닛케이 225",
+   "code": null,
+   "value": 57564.609,
+   "asof": "2026-12-11",
+   "pct_1w": -3.97,
+   "pct_4w": -5.85,
+   "rel_topix_4w": -1.37
+  },
+  {
+   "name": "TOPIX ETF",
+   "label": "TOPIX",
+   "code": "1306",
+   "value": 396.9,
+   "asof": "2026-12-11",
+   "pct_1w": -3.48,
+   "pct_4w": -4.48
+  },
+  {
+   "name": "TOPIX Banks ETF",
+   "label": "은행",
+   "code": "1615",
+   "value": 643.4,
+   "asof": "2026-12-11",
+   "pct_1w": -6.78,
+   "pct_4w": -11.94,
+   "rel_topix_4w": -7.46
+  },
+  {
+   "name": "J-REIT ETF",
+   "label": "REIT",
+   "code": "1343",
+   "value": 1776.5,
+   "asof": "2026-12-11",
+   "pct_1w": 1.57,
+   "pct_4w": -0.89,
+   "rel_topix_4w": 3.59
+  },
+  {
+   "name": "TOPIX Autos ETF",
+   "label": "자동차",
+   "code": "1622",
+   "value": 36740.0,
+   "asof": "2026-12-11",
+   "pct_1w": -1.47,
+   "pct_4w": -1.92,
+   "rel_topix_4w": 2.56
+  }
+ ],
+ "signals": {
+  "items": [
+   {
+    "key": "jgb2y_4w",
+    "label": "JGB 2년 4주 변화",
+    "value": -8.6,
+    "unit": "bp",
+    "threshold": 5.0,
+    "side": "B",
+    "why": "BOJ 정책 기대에 가장 민감하다. 오르면 추가 인상을 가격에 넣는 중"
+   },
+   {
+    "key": "usjp2y_4w",
+    "label": "미·일 2년 금리차 4주 변화",
+    "value": null,
+    "unit": "bp",
+    "threshold": -10.0,
+    "side": "보류",
+    "why": "좁혀지면(음수) 엔 캐리 매력이 줄어 인상 지속과 같은 방향"
+   },
+   {
+    "key": "usdjpy_4w",
+    "label": "엔·달러 4주 변화",
+    "value": 1.0,
+    "unit": "%",
+    "threshold": -1.5,
+    "side": "중립",
+    "why": "엔 강세(음수)가 인상 지속과 같은 방향"
+   },
+   {
+    "key": "banks_rel_4w",
+    "label": "은행주 − TOPIX 4주",
+    "value": -7.46,
+    "unit": "%p",
+    "threshold": 2.0,
+    "side": "B",
+    "why": "금리 수혜 업종이 앞서면 시장이 금리 상승 지속에 베팅"
+   },
+   {
+    "key": "yen_lev_4w",
+    "label": "엔 레버리지 순포지션 4주 변화",
+    "value": 16211,
+    "unit": "계약",
+    "threshold": 0.0,
+    "side": "A",
+    "why": "엔 매수 쪽으로 늘면 인상 지속 쪽"
+   }
+  ],
+  "tally": {
+   "A": 1,
+   "B": 2,
+   "중립": 1,
+   "보류": 1
+  }
+ },
+ "next_events": [
+  {
+   "date": "2026-12-14",
+   "time_jst": "08:50",
+   "name_ko": "단칸(12월 조사)",
+   "source": "https://www.boj.or.jp/en/statistics/outline/tkohyos.xlsx",
+   "watch": "대기업 제조업·비제조업 업황, 설비투자 계획, 기업 물가 전망"
+  },
+  {
+   "date": "2026-12-17",
+   "time_jst": null,
+   "name_ko": "BOJ 금융정책결정회의(12월 17-18일)",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "watch": "정책금리"
+  },
+  {
+   "date": "2026-12-18",
+   "time_jst": "08:30",
+   "name_ko": "전국 소비자물가지수(11월)",
+   "source": "https://www.stat.go.jp/english/data/cpi/1582.html",
+   "watch": "결정 당일 아침에 나오는 근원 물가"
+  },
+  {
+   "date": "2026-12-25",
+   "time_jst": "08:30",
+   "name_ko": "도쿄도 구부 소비자물가지수(12월 중순 속보)",
+   "source": "https://www.stat.go.jp/english/data/cpi/1582.html",
+   "watch": "전국 물가의 선행 신호"
+  }
+ ],
+ "fetch_status": {}
+}
