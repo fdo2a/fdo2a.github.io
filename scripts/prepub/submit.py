@@ -21,6 +21,7 @@ from urllib.parse import urlencode
 BRANCH = 'drafts'
 RUNNER_REPO = 'fdo2a/review-runner'
 WORKFLOW = 'review.yml'
+CLAUDE_WORKFLOW = 'claude-prepub-review.yml'
 
 
 class SubmitError(Exception):
@@ -184,9 +185,9 @@ def _dispatch_failure(code, output, error, attempt):
     return "unknown", None, None
 
 
-def _matching_runs(rid, since, run):
+def _matching_runs(rid, since, run, workflow=WORKFLOW):
     query = urlencode({"branch": "main", "event": "workflow_dispatch", "created": f">={since}", "per_page": 100})
-    data, _ = _api("GET", f"actions/workflows/{WORKFLOW}/runs?{query}", run, timeout=RUN_LOOKUP_TIMEOUT)
+    data, _ = _api("GET", f"actions/workflows/{workflow}/runs?{query}", run, timeout=RUN_LOOKUP_TIMEOUT)
     rows = data.get("workflow_runs") if isinstance(data, dict) else None
     total = data.get("total_count") if isinstance(data, dict) else None
     if not isinstance(rows, list) or type(total) is not int or total != len(rows):
@@ -197,9 +198,12 @@ def _matching_runs(rid, since, run):
     return sum(row["display_title"] == f"prepub-review {rid}" for row in rows)
 
 
-def dispatch(rid, draft_sha, run=subprocess.run, *, sleep=time.sleep):
+def dispatch(rid, draft_sha, run=subprocess.run, *, sleep=time.sleep, reviewer=None):
     since = (datetime.now(timezone.utc) - timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    command = ["gh", "api", "-X", "POST", f"repos/{RUNNER_REPO}/actions/workflows/{WORKFLOW}/dispatches",
+    if reviewer not in (None, "codex", "claude"):
+        raise ValueError("Unsupported prepublication reviewer")
+    workflow = CLAUDE_WORKFLOW if reviewer == "claude" else WORKFLOW
+    command = ["gh", "api", "-X", "POST", f"repos/{RUNNER_REPO}/actions/workflows/{workflow}/dispatches",
                "--include", "-f", "ref=main", "-f", f"inputs[request_id]={rid}", "-f", f"inputs[draft_sha]={draft_sha}"]
     for attempt in range(1, DISPATCH_ATTEMPTS + 1):
         code, output, error = _run(command, run, timeout=DISPATCH_TIMEOUT)
@@ -209,11 +213,11 @@ def dispatch(rid, draft_sha, run=subprocess.run, *, sleep=time.sleep):
         if delay is None or delay > MAX_RETRY_DELAY:
             raise DispatchError(kind, http, attempt)
         sleep(max(1, delay))
-        count = _matching_runs(rid, since, run)
+        count = _matching_runs(rid, since, run, workflow)
         # The run list can lag behind acceptance. Check twice on ambiguous errors.
         if count == 0 and kind != "rate_limit":
             sleep(12)
-            count = _matching_runs(rid, since, run)
+            count = _matching_runs(rid, since, run, workflow)
         if count == 1:
             return
         if count is None or count > 1:
@@ -234,7 +238,7 @@ def fetch_result(rid, run=subprocess.run):
 
 
 def wait(rid, draft_sha, deadline_sec, run=subprocess.run, sleep=time.sleep, clock=time.monotonic,
-         every=20):
+         every=20, *, reviewer=None):
     """→ (상태, 결과 dict 또는 None). 상태: reviewed|limit|failed|…|timeout|mismatch."""
     end = clock() + deadline_sec
     while True:
@@ -243,6 +247,8 @@ def wait(rid, draft_sha, deadline_sec, run=subprocess.run, sleep=time.sleep, clo
             return 'timeout', None   # 마감 뒤에 온 결과는 버린다
         if res is not None:
             if res.get('request_id') != rid or res.get('draft_sha') != draft_sha:
+                return 'mismatch', res
+            if reviewer and res.get('reviewer', 'codex') != reviewer:
                 return 'mismatch', res
             return res.get('status') or 'failed', res
         if clock() + every > end:

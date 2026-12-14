@@ -1091,3 +1091,21 @@ def test_contested_codex_limit_is_classified_without_exposing_the_response():
     out = json.dumps({"type": "turn.failed", "error": {"message": "You've hit your usage limit."}})
     with pytest.raises(Bld.ModelError, match='^limit$'):
         Bld.codex('p', {}, {}, 'high', run=lambda args, **kw: CompletedProcess(args, 1, out, ""))
+
+
+def test_contested_authoring_and_verification_use_different_providers(monkeypatch):
+    calls = []
+
+    def author(prompt, payload, schema, effort, diag=None):
+        calls.append(("codex", schema))
+        return {"author": True}
+
+    def verify(prompt, *, run, timeout, schema):
+        calls.append(("claude", schema))
+        return {"review": True}
+
+    monkeypatch.setattr(Bld, "codex", author)
+    monkeypatch.setattr(Bld.reviewer, "_call", verify)
+    assert Bld.models("write", {}, Bld.EXTRACT_SCHEMA, "high") == {"author": True}
+    assert Bld.models("review", {}, Bld.VERIFY_SCHEMA, "high") == {"review": True}
+    assert calls == [("codex", Bld.EXTRACT_SCHEMA), ("claude", Bld.VERIFY_SCHEMA)]
