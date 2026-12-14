@@ -524,19 +524,22 @@ def test_throttled_is_retried_by_the_next_tick_within_the_cap():
     assert p['reason'] == 'gdelt_throttled' and p['retryable']
 
 
-def test_claude_cli_parsing():
-    class P:
-        def __init__(self, out, rc=0):
-            self.stdout, self.returncode = out, rc
-    ok = json.dumps({'is_error': False, 'subtype': 'success', 'structured_output': {'a': 1},
-                     'usage': {'input_tokens': 10, 'output_tokens': 2}})
+def test_codex_cli_parsing_and_usage():
+    from pathlib import Path
+    from subprocess import CompletedProcess
+
+    def run(args, **kwargs):
+        assert args[1] == "exec" and "--output-schema" in args
+        Path(args[args.index("-o") + 1]).write_text('{"a":1}')
+        usage = {"input_tokens": 10, "output_tokens": 2, "cached_input_tokens": 4}
+        return CompletedProcess(args, 0, json.dumps({"type": "turn.completed", "usage": usage}), "")
+
     diag = {}
-    assert Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P(ok), diag=diag) == {'a': 1}
+    assert Bld.codex('p', {}, {}, 'high', run=run, diag=diag) == {'a': 1}
     assert diag['tokens'] == {'in': 10, 'out': 2}
-    with pytest.raises(Bld.ModelError):
-        Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P('not json', 1))
-    with pytest.raises(Bld.ModelError):
-        Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P(json.dumps({'is_error': True})))
+    for stdout, rc in [('not json', 1), ('{"type":"error","message":"bad output"}', 0)]:
+        with pytest.raises(Bld.ModelError, match='codex_response'):
+            Bld.codex('p', {}, {}, 'high', run=lambda args, **kw: CompletedProcess(args, rc, stdout, ""))
 
 
 # ── 로컬 러너 계획 ───────────────────────────────────────────────────────
@@ -1082,15 +1085,9 @@ def test_verifier_callback_cannot_edit_published_text():
     assert seq.payloads[3][1]['result']['topic_ko'] == '프랑스 시위'      # 재검증에도 같은 제목
 
 
-def test_claude_error_keeps_the_cli_message():
-    """is_error 인데 subtype 이 success 면 이유가 「success」 한 낱말로만 남았다(2026-11-19 실측) — 이유와 진단에 무엇이 났는지 남긴다."""
-    class P:
-        def __init__(self, out, rc=0):
-            self.stdout, self.returncode = out, rc
-    out = json.dumps({'is_error': True, 'subtype': 'success', 'api_error_status': 429,
-                      'result': 'Claude AI usage limit reached|1763560800'})
-    diag = {}
-    with pytest.raises(Bld.ModelError) as e:
-        Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P(out), diag=diag)
-    assert str(e.value) == 'is_error_429'
-    assert any('usage limit reached' in n for n in diag['notes'])
+def test_contested_codex_limit_is_classified_without_exposing_the_response():
+    from subprocess import CompletedProcess
+
+    out = json.dumps({"type": "turn.failed", "error": {"message": "You've hit your usage limit."}})
+    with pytest.raises(Bld.ModelError, match='^limit$'):
+        Bld.codex('p', {}, {}, 'high', run=lambda args, **kw: CompletedProcess(args, 1, out, ""))
