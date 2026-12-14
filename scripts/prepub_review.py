@@ -91,6 +91,23 @@ def cmd_submit(a):
             kw['workspace'] = a.datadir                # 뉴스 글 — 작업 공간 파일을 근거 커밋과 맞댄다
         if a.stance_next:
             kw['stance_next'] = a.stance_next          # KR 일간 — 오늘 글의 새 판단(근거 커밋에는 어제 판단뿐이다)
+        delivery = getattr(a, "news_delivery", None)
+        if delivery:
+            import hashlib
+            from pathlib import Path
+            if a.section != "kr-news" or a.reviewer != "claude" or not a.data_commit:
+                raise bundle_mod.BundleError("KR 뉴스 원고와 독립 검토자가 필요하다")
+            folder = Path(delivery)
+            request = json.loads((folder / "request.json").read_bytes())
+            if (request["pin"] != a.data_commit or request["day"] != a.date
+                    or Path(a.html).read_bytes() != (folder / "draft.html").read_bytes()):
+                raise bundle_mod.BundleError("검토 자료와 작성 결과의 판이 다르다")
+            fixes = (folder / "news_fixes.json").read_bytes()
+            derived = (folder / "derived/news" / f"{a.date}.json").read_bytes()
+            kw["news_corrections"] = [json.loads(line) for line in fixes.splitlines()]
+            status["news_author"] = {"author": "codex", "input_commit": request["pin"],
+                                     "fixes_sha256": hashlib.sha256(fixes).hexdigest(),
+                                     "derived_sha256": hashlib.sha256(derived).hexdigest()}
         man = bundle_mod.build(ROOT, a.section, a.date, a.html, os.path.join(a.out, 'bundle'),
                                notes_path=notes, **kw)
         status['request_id'] = rid = man['request_id']
@@ -98,7 +115,12 @@ def cmd_submit(a):
         step = 'upload'
         status['draft_sha'] = sha = submit_mod.push_bundle(ROOT, os.path.join(a.out, 'bundle'), rid)
         step = 'dispatch'
-        submit_mod.dispatch(rid, sha)
+        reviewer = getattr(a, 'reviewer', None)
+        if reviewer:
+            status['reviewer'] = reviewer
+            submit_mod.dispatch(rid, sha, reviewer=reviewer)
+        else:
+            submit_mod.dispatch(rid, sha)
     except (bundle_mod.BundleError, submit_mod.SubmitError, OSError) as exc:
         status.update(state='submit_failed', submit_step=step, reason=str(exc)[:300])
         if isinstance(exc, submit_mod.DispatchError):
@@ -125,7 +147,8 @@ def cmd_wait(a):
         return 0 if status.get('state') == 'reviewed' else FALLBACK
     left = float(status.get('deadline', 0)) - _now()
     budget = min(left, a.minutes * 60)
-    state, res = (submit_mod.wait(status['request_id'], status['draft_sha'], budget)
+    reviewer = {'reviewer': status['reviewer']} if status.get('reviewer') else {}
+    state, res = (submit_mod.wait(status['request_id'], status['draft_sha'], budget, **reviewer)
                   if budget > 0 else ('timeout', None))
     if res is not None:
         _write(os.path.join(a.dir, 'result.json'), res)
@@ -779,6 +802,15 @@ def cmd_record(a):
            'recorded_at': __import__('datetime').datetime.now(
                __import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'facts_done': True, 'final_sha256': final}
+    if status.get('reviewer') in ('codex', 'claude'):
+        rec['reviewer'] = status['reviewer']
+    if status.get("news_author"):
+        if (a.section != "kr-news" or status.get("reviewer") != "claude"
+                or final != status.get("source_html_sha256")):
+            print("prepub: fallback facts_unmarked — 독립 검토 후 뉴스가 바뀌었다")
+            return FALLBACK
+        rec.update({k: status["news_author"][k] for k in
+                    ("author", "input_commit", "fixes_sha256", "derived_sha256")})
     if isinstance(split, dict) and 'clarity' in split:
         # 덧붙이는 칸이다 — 만들다 무슨 일이 나도 지금 형식의 기록으로 내린다. 발행을 막거나 되돌리는 값이 아니다.
         try:
@@ -813,6 +845,8 @@ def main(argv=None):
     p.add_argument('--notes', default=None, help='작성자가 읽은 research_notes.md')
     p.add_argument('--out', required=True)
     p.add_argument('--deadline-min', type=int, default=25)
+    p.add_argument('--news-delivery', help='검증한 한국 뉴스 전달 폴더')
+    p.add_argument('--reviewer', choices=('codex', 'claude'), default=None)
     p.add_argument('--data-commit', default=None,
                    help='늦은 글 — 근거를 꺼낼 그날 수집 커밋(late_workspace.py 가 찍은 C). 없으면 HEAD. '
                         '뉴스 글(us-news·kr-news)은 늘 — 브리프 발행 커밋 P, US 늦은 글은 C. '

@@ -162,29 +162,38 @@ cp <워크스페이스 루트>/kr_stance_next.json <repo>/kr/data/kr_stance.json
    push 거절되면 `git pull --rebase` 한다 — `kr/posts.json`·`sitemap.xml` 에서 충돌하면 원격 판을 받고(`git checkout --ours <파일>` — rebase 중에는 `--ours` 가 upstream(원격), `--theirs` 는 재적용 중인 로컬 커밋이다) 이 날짜 항목만 STEP 3 의 2·3번으로 다시 넣은 뒤 `git add` → `git rebase --continue`. 그다음 같은 확인을 하고 다시 push 한다. 글 파일 자체가 충돌하면 다른 런이 발행한 것이니 `git rebase --abort` 하고 끝낸다. 푸시 실패 시 나머지 진행 후 최종 메시지·푸시알림에 명확히 보고(클라우드 푸시는 GitHub App Installed 권한 필요).
    **브리프 push 가 성공하면 바로** `bash scripts/ci/run_lock.sh renew "$(cat /tmp/kr-lock-key)" clear` — STEP 2.7 의 판정 표시를 뗀다(브리프가 나간 뒤에 세션이 죽어도 뉴스 이어 쓰기가 막히지 않게). exit 3 이면 STEP 3.5 를 하지 않는다.
 
-## STEP 3.5 — KR 뉴스 글 (subagent: kr-news-writer) — 브리프를 발행한 **뒤에** (2026-11-06 부터)
+## STEP 3.5 — KR 뉴스 글 (Codex 작성·수정, Claude 검토) — 브리프를 발행한 **뒤에** (2026-11-06 부터)
 
 2026-11-05 사용자 지시 「한국 레포트 칸에도 미국처럼 뉴스탭을 새로 만들어 분리해서 발행하자. 미국처럼 정치, 매크로, 특정 이슈가 있는 산업으로 각각 최소 3개씩」. US STEP 3.5 와 같은 모양이다. **브리프가 먼저다** — 이 단계는 STEP 3 커밋·푸시 다음에 시작하고, 이 글이 게이트를 끝내 못 넘으면 이 글만 빼고 최종 보고·알림에 사유를 적는다. 브리프를 다시 열지 않는다.
 
 0. **멱등 가드·입력** — `kr/news/[DATE].html` 이 이미 커밋돼 있으면 건너뛴다. 아니면 `python3 scripts/ci/routine_due.py kr-news-input [DATE] <workspace>/kr_news_data` 로 **브리프 발행 커밋의** 뉴스 수집분을 `<workspace>/kr_news_data/news/[DATE].json` 에 꺼낸다(발행 뒤 재수집이 `kr/data` 를 바꿔도 이 판이 근거다). 출력이 `expected` 가 아니면 이 글을 만들지 않고, 최종 보고에 그 줄과 수집분의 `summary_note`·`notes` 를 옮긴다(`error …` 는 근거를 못 읽은 것이다 — 재시도 루틴이 다음 회차에 다시 본다)(재시도 판정도 같은 판으로 그날 뉴스 글을 기다리지 않는다). 아래에서 `<NEWSDATA>` = `<workspace>/kr_news_data`.
 0-1. **쟁점 분석 결과** — `python3 scripts/contested_ready.py --market kr --date [DATE] --out <workspace>/contested.json`, 마지막 줄 `contested: …` 를 최종 보고에 옮긴다. 루틴은 기다리지도 수집하지도 않는다.
 0-2. **텔레그램 입력**(2026-11-12) — `python3 scripts/tg_news.py input --market kr --date [DATE] --repo . --news <NEWSDATA>/news/[DATE].json --out <workspace>/kr_telegram_news.json`. 브리프 **발행 커밋**의 텔레그램 파일에 뉴스 글용 표시(`news_use`)를 달아 꺼낸다 — 같은 런이든 재개든 이 명령 하나다(워크스페이스의 `telegram.json` 을 넘기지 않는다). `--news` 는 **이 단계의 작성자와 `check_news.py` 가 쓰는 바로 그 파일**이다. 마지막 줄 `tg-news: …` 를 최종 보고에 옮긴다. **그 줄이 `tg-news: 쓸 수 있는 …` 일 때만** `<workspace>/kr_telegram_news.json` 경로를 작성자 프롬프트에 적는다. `none`·`error` 면 「텔레그램 없음」이라고 적는다 — 이 글을 막지 않는다. 종료 코드 1(옛 출력 파일을 못 지움)이면 그 파일이 남아 있다: 「텔레그램 없음」으로 하고, 아래 `check_telegram.py` 의 `--tg` 에는 그 파일 대신 없는 경로(`<workspace>/kr_telegram_news.json.none`)를 준다.
-1. Agent 도구로 subagent_type `kr-news-writer` 를 `model: "opus"` 로 동기 실행한다(없으면 general-purpose 에 `.claude/agents/kr-news-writer.md` 를 읽으라고 경로를 주어 `model: "opus"` 로). 프롬프트: 기준일, 레포 경로, 뉴스 데이터 폴더 `<NEWSDATA>`(파일은 `<NEWSDATA>/news/[DATE].json`), `kr_telegram_news.json`(0-2 에서 생겼으면 경로, 아니면 「텔레그램 없음」), 산출 `kr_news_[DATE].html`. 합친 직후 `python3 scripts/render_contested.py --html kr_news_[DATE].html --json <workspace>/contested.json --market kr --date [DATE]`.
-2. **게이트** — 실패하면 출력을 그대로 넘겨 위반 문단만 고치게 한다(두 번 연속 같은 위반이면 STEP 2 의 「작성자 모델」 규칙대로). 쟁점 섹션은 고치지 않는다 — 그 섹션 때문에 막히면 `render_contested.py … --omit gate_failed` 로 빼고 다시 돌린다.
+1. **뉴스만 비공개 작업으로 보낸다.** 일간은 바꾸지 않는다. 기존 잠금을 유지한다. `W`는 이번 실행의 비공개 작업 폴더다. `D`는 일간 기준일이다. 아래 명령은 레포 루트에서 실행한다. `start`는 한 번만 실행한다. `finish`가 11이면 같은 경로로 `finish`만 다시 호출한다. 한 번에 최대 6분씩 기다리고 잠금을 갱신한다. 통신이 끊겨도 요청 파일이 있으면 같은 요청을 조회한다. 승인된 결과가 없거나 잠금을 잃으면 발행하지 않는다. 다른 작성자를 부르지 않는다.
+
    ```bash
-   python3 scripts/apply_readability.py kr_news_[DATE].html
-   python3 scripts/check_news.py --html kr_news_[DATE].html --datadir <NEWSDATA> --market kr-news --date [DATE]
-   python3 scripts/check_telegram.py --html kr_news_[DATE].html --tg <workspace>/kr_telegram_news.json --news <NEWSDATA>/news/[DATE].json --date [DATE] --layout news
-   python3 scripts/check_contested.py --html kr_news_[DATE].html --json <workspace>/contested.json --market kr --date [DATE]
-   python3 scripts/check_readability.py --strict --no-inline-images kr_news_[DATE].html
-   python3 scripts/check_style.py kr_news_[DATE].html
-   grep -c '확인필요' kr_news_[DATE].html     # 0
+   N="$W/kr-news-candidate"
+   python3 -m scripts.ci.kr_news_delivery start "$D" "$N"
+   python3 -m scripts.ci.kr_news_delivery finish "$D" "$N"
    ```
-   `--market kr-news` 는 정치·정책·매크로·산업에 **하한 3건**을 건다(그날 실을 수 있는 기사가 3건 이상인 갈래만). 색은 칠하지 않는다(KR). `python3 scripts/scan_translationese.py kr_news_[DATE].html | tail -1` 을 최종 보고에 옮긴다.
-2-1. **텔레그램 섹션 — 실패 처리와 다시 읽기**(2026-11-12) — `check_telegram.py … --layout news` 가 실패하면 출력을 작성자에게 넘겨 지목된 표식·잇는 말만 고치게 한다(최대 2회 — 메시지가 고치는 법을 말한다). 그래도 실패하면 `python3 scripts/tg_news.py strip --html kr_news_[DATE].html` 로 「증권사 견해·시장 의견」 섹션만 빼고 **같은 `<workspace>/kr_telegram_news.json` 로 위 게이트를 전부 다시** 돌린다. 섹션을 빼고도 「표식 밖 문장이 텔레그램 요약과 겹친다」가 남으면 그 문장을 작성자가 지운다 — 그래도 안 되면 이 글은 내지 않는다. 섹션을 뺐으면 최종 보고에 적는다.
-   **다시 읽기는 2-2(발행 전 검토) 앞의 마지막 일이다**(2-2 에서 고쳤으면 한 번 더). 게이트를 전부 통과한 최종판에서 `check_telegram.py` 가 찍은 것을 오케스트레이터가 직접 읽는다(작성자에게 맡기지 않는다). **① 문단**(글 순서 그대로 — `[id]` 뒤가 그 항목의 문장, 나머지가 잇는 말): 문장마다 누구의 말로 읽히는지(이름·「같은 보도는」·「시장에서는」이 어디까지 가리키는지, 앞 문장 안에 다른 화자가 나올 때), 「반면」 같은 관계어가 맞는지, 잇는 말이 요약에 없는 사실·평가·전망을 말하지 않는지. 「경고: … 띄어 쓴 이름처럼 보이는 글자」 줄이 있으면 그 잇는 말이 매체·증권사·연구원을 가리키는지 보고, 가리키면 지운다. **② 항목별 `문장 / 요약` 쌍**: 뜻이 같은지, 요약에 없는 평가·날짜·기간을 덧붙이지 않았는지(`날짜:` 줄이 찍힌 항목은 표기만 바꾼 것인지 본다). 틀린 것은 고쳐 쓰지 않고 지운다 — 틀린 항목은 그 `<span data-tg>` 와 앞뒤에 붙은 잇는 말을 같이, 틀린 잇는 말은 그것만. 지운 자리 뒤의 표식이 「같은 보도는」「한 연구원은」으로 시작하고 있었으면 게이트가 이름 누락으로 잡는다 — 그 표식에 이름을 직접 단다(이것만은 고쳐 쓴다). 그렇게 해도 문단이 말이 안 되면(관계어만 남는다, 여는 말이 가리킬 것이 없다) 그 `<p>` 를 통째로 지운다. 표식이 하나도 안 남으면 `strip`. 지운 뒤 게이트 전부 → 다시 읽기. 읽은 뒤에는 2-2 로 간다 — 2-2 가 판정을 마친(`facts-done`) 판이 올라갈 판이고, 그 뒤 글이 바뀌면 2-2 의 대조를 다시 한다. 이 글은 발행 뒤 자동 검토 대상이 아니라 화자 귀속의 뜻 확인은 이 읽기가 맡는다.
-2-2. **발행 전 codex 검토**(2026-11-30) — `.claude/PREPUB_REVIEW.md` §7-2(섹션 `kr-news`, 근거 커밋 = 브리프 발행 커밋 P, 작업 공간 `<NEWSDATA>`). **검토를 끝내지 못하면 이 글을 내지 않는다** — §7-2 의 세우기로 이 글만 세우고 STEP 4 로 간다. 받아들인 수정 뒤에는 위 2 의 게이트 전부 → 2-1 다시 읽기 → §7-2 의 `check-fixes` → `facts-done`.
-3. **발행 (이 글만의 커밋)** — `kr_news_[DATE].html` 을 `kr/news/[YYYY-MM-DD].html` 로 복사하고(주입 없음, `post-shell-v1` 확인) `python3 scripts/update_archives.py --root . --kind kr-news --key [YYYY-MM-DD] --title "[meta.json 의 title 에서 「 | DATE」 를 뗀 것]" --headline "[그 글의 h1]"`. 그다음 **발행 전 검사 기록** `python3 scripts/prepub_review.py record --dir "$KR_NEWS_PREPUB_DIR" --html kr/news/[YYYY-MM-DD].html --section kr-news --date [YYYY-MM-DD]`(PREPUB_REVIEW §7-2 — 세우기면 이 글만 세운다. 요약을 고친 날만 그다음 `cp <NEWSDATA>/news/[DATE].json kr/data/news/[DATE].json` 하고 아래 `git add` 에 더한 뒤 `cmp` 로 같은지 본다). 커밋 직전 `git fetch -q origin main && ! git cat-file -e origin/main:kr/news/[YYYY-MM-DD].html` 일 때만 `git add kr/news/ kr/news.json sitemap.xml reviews/prepublish/kr-news/ && git commit -m "Add KR news [YYYY-MM-DD]" && git push` — 거절되면 `git pull --rebase` 후 다시 push 한다(`kr/news.json`·`sitemap.xml` 충돌은 STEP 3 의 6번과 같은 방법 — 원격 판을 받고(`git checkout --ours <파일>`) 위 `update_archives.py --kind kr-news` 를 다시 돌려 `git add` → `git rebase --continue`).
+
+   성공한 뒤 `H="$W/kr_news_$D.html"`로 정하고 `cp "$N/draft.html" "$H"`로 복사한다. 이 원고는 이미 조립·조판과 Claude 재검토를 마쳤다. 원본 `NEWSDATA="$N/original"`은 §7-2 제출에, `<NEWSDATA>` 자리는 아래 검사에만 `$N/derived`를 쓴다. `cp "$N/news_fixes.json" "$W/news_fixes.json"` 뒤에 0-2의 텔레그램 주석을 `$N/derived/news/$D.json` 기준으로 다시 만든다.
+2. **게이트** — 아래 검사는 `$W`의 원고를 대상으로 한다. 고쳐야 할 문구나 쟁점이 남으면 §7-2의 보류 절차로 간다. 승인 뒤에는 본문을 수정하지 않는다.
+   ```bash
+   python3 scripts/apply_readability.py "$H"
+   python3 scripts/check_news.py --html "$H" --datadir "$N/derived" --market kr-news --date [DATE]
+   python3 scripts/check_telegram.py --html "$H" --tg "$W/kr_telegram_news.json" --news "$N/derived/news/$D.json" --date [DATE] --layout news
+   python3 scripts/check_contested.py --html "$H" --json "$W/contested.json" --market kr --date [DATE]
+   python3 scripts/check_readability.py --strict --no-inline-images "$H"
+   python3 scripts/check_style.py "$H"
+   grep -c '확인필요' "$H"     # 0
+   ```
+   `--market kr-news` 는 정치·정책·매크로·산업에 **하한 3건**을 건다(그날 실을 수 있는 기사가 3건 이상인 갈래만). 색은 칠하지 않는다(KR). `python3 scripts/scan_translationese.py "$H" | tail -1` 을 최종 보고에 옮긴다.
+2-1. **다시 읽기** — `cmp "$N/draft.html" "$H"`로 대조한다. 검사 출력의 각 문단에서 발언자와 인용 범위, 연결어가 맞는지, 항목별 문장과 요약에서 평가·날짜·기간이 같은지 직접 확인한다. 화자 혼동, 잘못된 관계어, 출처에 없는 사실이 있으면 보류한다.
+2-2. **Claude 발행 전 검토** — `.claude/PREPUB_REVIEW.md` §7-2를 따른다. 최초 수집판을 제출하고, 정정안과 정정된 문구를 독립 검토한다. 승인과 `facts-done`을 마친 판만 올린다.
+3. **발행** — `$H`를 `kr/news/[YYYY-MM-DD].html`로 복사한다. `post-shell-v1`을 확인한다. `python3 scripts/update_archives.py --root . --kind kr-news --key [YYYY-MM-DD] --title "[title에서 날짜 접미사를 뺀 것]" --headline "[h1]"`에 원고의 title과 h1을 쓴다. 이어서 `python3 scripts/prepub_review.py record --dir "$KR_NEWS_PREPUB_DIR" --html kr/news/[YYYY-MM-DD].html --section kr-news --date [YYYY-MM-DD]`를 실행한다. 어느 한 단계라도 실패하면 §7-2대로 보류한다.
+
+   `git add kr/news/[YYYY-MM-DD].html kr/news.json sitemap.xml reviews/prepublish/kr-news/[YYYY-MM-DD].json` 뒤 §7-2의 정정본을 필요할 때만 추가한다. 커밋 직전 `python3 -m scripts.ci.kr_news_delivery verify "$D" "$N"`으로 원격판·잠금·검토 근거를 확인하고 `git show ":kr/news/$D.html" | cmp - "$N/draft.html"`로 스테이징된 원고를 대조한다. 성공하면 이 글만 커밋한다. push 직전 다시 verify 한다. 거절이나 응답 유실 시 원격 본문과 검토 기록을 함께 대조한다. 둘 다 같으면 완료다. 어느 한 쪽이라도 다른 판이면 중단한다. 원격에 없으면 최신 판에서 같은 승인 원고로 목록과 기록을 다시 만들고 verify 후 재시도한다. 일간은 다시 발행하지 않는다.
 
 ## STEP 4 — 알림
 PushNotification으로 헤드라인 + `https://fdo2a.github.io/kr/posts/YYYY-MM-DD.html`, `검증 기록:` 한 줄(record 의 「판정 … · 발행 …」, 없으면 「검증 기록 없음 — 사유」), `발행 전 검토 — …` 한 줄, 그리고 KR 뉴스 글 URL(`https://fdo2a.github.io/kr/news/YYYY-MM-DD.html`) 또는 내지 않은 사유와 `발행 전 검토(뉴스) — …` 한 줄(PREPUB_REVIEW §7). 쟁점 분석은 `contested: …` 한 줄(실렸으면 주제, 아니면 상태·사유)을 붙인다.

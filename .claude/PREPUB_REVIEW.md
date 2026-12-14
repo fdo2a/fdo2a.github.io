@@ -210,35 +210,15 @@ KR 두 글도 검토를 끝내야 올린다. 위 1-5 를 섹션 `kr`(일간)·`k
 
 ### 7-2. KR 뉴스 (`kr-news`, STEP 3.5 2-2)
 
-§6(US 뉴스)과 같은 모양이다. 다른 곳만 적는다.
+한국 뉴스는 Codex가 작성·수정하고 Claude가 읽기 전용으로 검토한다. 아래 절차는 STEP 3.5의 승인 원고에만 적용한다. 일간 §7-1과 구분한다.
 
-- **자리**: STEP 3.5 의 2-1(다시 읽기) 뒤, 3(발행) 앞. `H` = `kr_news_[DATE].html`, `NEWSDATA` = `$W/kr_news_data`,
-  `export KR_NEWS_PREPUB_DIR=$(mktemp -d /tmp/prepub-krnews.XXXXXX)`.
-- **근거 커밋**: `P=$(git log -1 --diff-filter=A --format=%H -- "kr/posts/$D.html")`(같은 런·뉴스만 이어 쓰기 둘 다).
-  `python3 scripts/prepub_review.py submit --section kr-news --date "$D" --html "$H" --out "$KR_NEWS_PREPUB_DIR" --data-commit "$P" --datadir "$NEWSDATA"`
-  (`--notes "$W/research_notes.md"` 는 그 파일이 있을 때만). `$NEWSDATA/news/[DATE].json` 이 P 의 판과 **내용**이 다르면 묶지
-  않는다 — exit 10 → §5(아래 세우기).
-- **판정 표시를 달지 않는다** — 기다리는 동안과 고치는 동안 9분마다 표시 없는 `renew` 만(브리프 push 뒤 `clear` 했다).
-  `split --section kr-news` 는 늘 `style candidates 0` 이다.
-- **판정**은 근거 파일(`$NEWSDATA/news/[DATE].json` 의 제목·게시 시각·`summary_ko`, `$W/kr_telegram_news.json`,
-  `kr/data/kr_market_data.json`)을 직접 열어 가른다:
-
-| 블록 | 받아들인 지적 |
-|---|---|
-| 작성자가 다시 쓴 제목·잇는 말·머리 산문·헤드라인 카드·시세 문장 | 작성자가 그 문장만 고친다 |
-| 기사 블록의 요약 문단 — `summary_ko` 에서 온 오류 | `$NEWSDATA/news/[DATE].json` 의 그 기사 `summary_ko` 를 같은 글자로 고치고, 작성자가 그 문장만 고친다. `$W/news_fixes.json` 에 한 줄 `{"guid": …, "wrong": …, "right": …}`(틀린 글자는 그 기사 안에서 그 자리만 가리키게 앞뒤 낱말을 붙인다). 근거가 갈려 정할 수 없으면 그 블록을 뺀다 |
-| 「증권사 견해·시장 의견」 | 고쳐 쓰지 않고 지운다(STEP 3.5 2-1 의 다시 읽기 규칙) |
-
-  고친 뒤 STEP 3.5-2 의 게이트 전부 → 2-1 다시 읽기. 작성자가 실패하거나 게이트가 끝내 통과하지 못하면 → 세우기 `--state recovery_needed`.
-- **정정 대조**: `python3 scripts/prepub_review.py check-fixes --fixes "$W/news_fixes.json" --news "$NEWSDATA/news/$D.json" --html "$H"`
-  — exit 10 이면 §5(아래 세우기) `--state recovery_needed`. exit 0 이면 `facts-done --dir "$KR_NEWS_PREPUB_DIR" --html "$H" --applied <n> --rejected <n>`.
-  판정 뒤 글이 또 바뀌면(다시 읽기의 지우기, `render_contested --omit`, `tg_news strip`) `check-fixes` 와 `facts-done` 을 다시 한다.
-- **기록·발행**(STEP 3.5-3): 복사·`update_archives` 뒤
-  `python3 scripts/prepub_review.py record --dir "$KR_NEWS_PREPUB_DIR" --html kr/news/[DATE].html --section kr-news --date "$D"`
-  — exit 10 → §5(아래 세우기). 요약을 고쳤으면(`news_fixes.json` 에 줄이 있다) 그다음 `cp "$NEWSDATA/news/$D.json" kr/data/news/$D.json`,
-  고치지 않았으면 레포 파일을 건드리지 않는다. `git add` 에 `reviews/prepublish/kr-news/` 와 (고쳤으면) `kr/data/news/[DATE].json`.
-  add 뒤 `cmp "$NEWSDATA/news/$D.json" kr/data/news/$D.json` 이 다르면(고친 날) 커밋하지 않고 → 세우기 `--state recovery_needed`.
-  (발행판 동결이 그날 밤 main 끝의 요약을 P 의 값으로 되돌린다 — 발행 커밋의 스냅샷에는 남는다. 받은 한계다.)
+- `N="$W/kr-news-candidate"`, `H="$W/kr_news_$D.html"`, `NEWSDATA="$N/original"`. 미리 `export KR_NEWS_PREPUB_DIR=$(mktemp -d /tmp/prepub-krnews.XXXXXX)`로 폴더를 만든다.
+- `P=$(git log -1 --diff-filter=A --format=%H origin/main -- "kr/posts/$D.html")`로 일간 최초 발행판을 찾는다. 원본 뉴스와 P가 일치해야 한다.
+  `python3 scripts/prepub_review.py submit --section kr-news --date "$D" --html "$H" --out "$KR_NEWS_PREPUB_DIR" --data-commit "$P" --datadir "$NEWSDATA" --reviewer claude --news-delivery "$N"`을 실행한다. 일간 작업의 `$W/research_notes.md`가 있으면 `--notes "$W/research_notes.md"`도 준다.
+- §1의 wait와 §2의 split을 `kr-news`로 실행한다. 대기 중 8분마다 `bash scripts/ci/run_lock.sh renew "kr-$D"`만 한다. 판정 표시를 붙이지 않는다. 검토 미완료는 §5로 넘긴다. split은 `style candidates 0`이어야 한다.
+- 기사 원문·발행 시각·수집 요약, 텔레그램 주석, 시황 자료로 지적을 판정한다. 정정안을 포함한 검토 결과가 수집판 복원을 요구하더라도 원본 오류를 되살리지 않는다. 실제로 더 고쳐야 하는 부분이 있거나 판정하지 못하면 `--state recovery_needed`로 보류한다. 승인 원고에 손대거나 다른 작성자로 교체하지 않는다.
+- `python3 scripts/prepub_review.py check-fixes --fixes "$W/news_fixes.json" --news "$N/derived/news/$D.json" --html "$H"`를 실행한다. 실패하면 보류한다. 통과하면 `python3 scripts/prepub_review.py facts-done --dir "$KR_NEWS_PREPUB_DIR" --html "$H" --applied 0 --rejected <기각 수>`로 판정을 기록한다. 요약 정정은 앞선 작성 단계에서 별도로 남겼다.
+- STEP 3.5-3의 record 뒤 `$N/news_fixes.json`이 비어 있지 않을 때만 `cp "$N/derived/news/$D.json" "kr/data/news/$D.json"` 후 이 파일도 추가한다. `git show ":kr/data/news/$D.json" | cmp - "$N/derived/news/$D.json"`으로 대조하고 실패하면 보류한다. 정정이 없으면 수집 파일은 그대로 둔다.
 - **세우기**: §5 그대로 `--dir "$KR_NEWS_PREPUB_DIR" --section kr-news --html "$H"` — 기록은 `reviews/prepublish/kr-news/[DATE].json`
   하나만 밀린다(일간 기록은 건드리지 않는다). 잠금도 §5-3 그대로. PushNotification 은 `[KR 뉴스 막힘] [DATE] · <reason> · 다음: …`,
   그리고 STEP 3.5 의 나머지만 하지 않고 STEP 4 로 간다(알림에 내지 않은 사유로 적는다). 사람이 지우는 기록은 `reviews/prepublish/kr-news/<D>.json`.
