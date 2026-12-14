@@ -205,6 +205,8 @@ def dispatch(rid, draft_sha, run=subprocess.run, *, sleep=time.sleep, reviewer=N
     workflow = CLAUDE_WORKFLOW if reviewer == "claude" else WORKFLOW
     command = ["gh", "api", "-X", "POST", f"repos/{RUNNER_REPO}/actions/workflows/{workflow}/dispatches",
                "--include", "-f", "ref=main", "-f", f"inputs[request_id]={rid}", "-f", f"inputs[draft_sha]={draft_sha}"]
+    if reviewer == "claude":
+        command += ["-F", "inputs[deliver]=true"]
     for attempt in range(1, DISPATCH_ATTEMPTS + 1):
         code, output, error = _run(command, run, timeout=DISPATCH_TIMEOUT)
         if not code:

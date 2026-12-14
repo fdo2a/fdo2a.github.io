@@ -272,6 +272,7 @@ def test_dispatch_and_wait_bind_the_requested_claude_reviewer():
     gh = FakeGh([{}])
     submit.dispatch(RID, DRAFT_SHA, run=gh, reviewer='claude')
     assert any(part.endswith('/claude-prepub-review.yml/dispatches') for part in gh.calls[0])
+    assert 'inputs[deliver]=true' in gh.calls[0]
 
     matching = {'request_id': RID, 'draft_sha': DRAFT_SHA, 'status': 'reviewed'}
     for provider, expected in (({}, 'mismatch'), ({'reviewer': 'claude'}, 'reviewed')):

@@ -51,8 +51,12 @@ def review(root, prompt, *, model='sonnet', cli=None, timeout=TIMEOUT,
         response = json.loads(completed.stdout)
     except ValueError as exc:
         raise ReviewError('Claude 검토 응답이 JSON이 아니다') from exc
+    if subscription_token and subscription_token in completed.stdout:
+        raise ReviewError('Claude 검토 응답에 인증 정보가 포함됐다')
     if isinstance(response, dict) and response.get('subtype') == 'success' and response.get('is_error') is False:
         if schema is not None:
+            if response.get('permission_denials'):
+                raise ReviewError('Claude가 검토 파일에 접근하지 못했다')
             result = response.get('structured_output')
             if isinstance(result, dict):
                 return result
