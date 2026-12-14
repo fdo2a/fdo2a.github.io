@@ -335,27 +335,23 @@ def test_auth_trial_failing_again_rearms(env):
     assert any(b.startswith("로그인 만료") for b in rep.brakes)
 
 
-def test_review_auth_stays_latched_until_codex_answers(env):
-    def expired(*args, **kwargs):
-        raise AuthExpired("Run codex login")
+@pytest.mark.parametrize("legacy", [False, True])
+def test_review_auth_stays_latched_until_claude_answers(env, legacy):
+    def claude_expired(*args, **kwargs):
+        raise AuthExpired("Please run /login", provider="claude")
 
-    rep, _ = run(env, fr=expired)
+    rep, _ = run(env, fr=claude_expired)
     auth_path = env["cache"] / "auth.json"
     auth = json.loads(auth_path.read_text(encoding="utf-8"))
-    assert auth["provider"] == "codex" and rep.auth
-    rep, _ = run(env, ft=no_call, fr=FR(), now=NOW + timedelta(hours=7))
+    assert auth["provider"] == "claude" and rep.auth
+    if legacy:
+        auth.pop("provider")
+        auth_path.write_text(json.dumps(auth), encoding="utf-8")
+
+    retry_at = NOW + timedelta(hours=7)
+    rep, _ = run(env, ft=no_call, fr=FR(), now=retry_at)
     assert rep.pages.get(PATH) == "published"
     assert not rep.auth and not auth_path.exists()
-
-
-@pytest.mark.parametrize("record", [{}, {"provider": "claude"}])
-def test_old_claude_auth_does_not_block_codex(env, record):
-    auth_path = env["cache"] / "auth.json"
-    R.Local(env["cache"]).put("auth.json", {"since": NOW.isoformat(),
-        "until": (NOW + timedelta(hours=6)).isoformat(), **record})
-    rep, _ = run(env, now=NOW + timedelta(hours=1))
-    assert rep.pages.get(PATH) == "published"
-    assert not rep.auth and auth_path.exists()
 
 
 def test_retry_auth_clears_the_brake(env):

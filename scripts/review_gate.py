@@ -1515,7 +1515,7 @@ def _correct_ready(root, args, state, errs):
     state.pop(CORRECTION_BLOCK, None)
     queue, published = _published_queue(root, oid)
     have = _drafts_on_disk(root)
-    # Codex 자동 정정은 일간만이다. 주간·월간·일본의 초안은 수동 review-gate 로 간다.
+    # 자동 정정은 일간만이다. 주간·월간·일본의 초안은 수동 review-gate 로 간다.
     ready = [item for item in queue if item.section in kinds.DAILY and draft_name(item) in have]
     day = today_kst()
     quota = {'calls': state.get('correction_calls', {})}

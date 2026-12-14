@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""쟁점 분석 — 판단(사건 고르기·추출·검증)을 `codex exec`(구독)로 하고, 원문 대조·가지치기·조립은
-코드가 한다. 로컬 러너(`contested_local.py`)가 수집 묶음(`collect_contested.collect`)을 넘긴다.
+"""쟁점 분석에서 Codex는 사건을 고르고 초안을 쓴다. Claude는 별도 호출로 근거를 검토한다.
+원문 대조·가지치기·조립은 코드가 한다. 로컬 러너(`contested_local.py`)가 수집 묶음(`collect_contested.collect`)을 넘긴다.
 
 **모델 호출은 셋, 재생성 루프 없음.** 고르기(가벼운 모델) → 추출 → 검증(추출과 다른 호출).
 검증을 못 넘긴 쌍·관측치·분석은 버리고, 남은 것으로 자격을 다시 판정한다(설계 검토 N02).
@@ -20,7 +20,7 @@ import subprocess
 from collections import Counter
 
 from common import contested as C
-from ja import translate as T
+from ja import review as reviewer, translate as T
 
 EFFORT = {'pick': 'medium', 'extract': 'high', 'verify': 'high'}
 CALL_TIMEOUT = 900
@@ -147,6 +147,20 @@ def codex(prompt, payload, schema, effort, run=subprocess.run, diag=None):
     if diag is not None:
         T._add_usage(diag.setdefault('tokens', {'in': 0, 'out': 0}), usage)
     return result
+
+
+def models(prompt, payload, schema, effort, diag=None):
+    if schema is not VERIFY_SCHEMA:
+        return codex(prompt, payload, schema, effort, diag=diag)
+    try:
+        return reviewer._call(prompt + "\n\n" + json.dumps(payload, ensure_ascii=False),
+                              run=subprocess.run, timeout=CALL_TIMEOUT, schema=schema)
+    except T.LimitReached as exc:
+        raise ModelError("review_limit") from exc
+    except T.AuthExpired as exc:
+        raise ModelError("review_auth") from exc
+    except reviewer.ReviewFailed as exc:
+        raise ModelError("review_response") from exc
 
 
 # ── 고르기 ───────────────────────────────────────────────────────────────
@@ -415,7 +429,7 @@ def _dump(name, obj):
             json.dump(obj, fh, ensure_ascii=False, indent=1)
 
 
-def analyze(bundle, base, call=codex):
+def analyze(bundle, base, call=models):
     """묶음 → 결과 dict(status 포함). 모델·대조·가지치기·조립·문체 검사까지."""
     diag = base['diagnostics']
     if bundle.get('status') != 'ok':

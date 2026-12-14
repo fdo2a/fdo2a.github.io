@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """쟁점 분석 로컬 러너 — Mac 의 launchd 가 15분마다 부른다(`runner_launch.py contested run`).
 
-판단은 Mac에 로그인된 Codex(`codex exec`, 구독)가 하고, 이 러너는 수집·대조·조립·발행을 맡는다. 클라우드 루틴은
+Mac에서 Codex가 분석 초안을 쓰고 Claude가 검토한다. 이 러너는 수집·대조·조립·발행을 맡는다. 클라우드 루틴은
 결과 JSON 을 읽어 섹션을 찍기만 한다.
 
 한 tick 이 하는 일(대부분의 tick 은 할 일이 없어 몇 초 만에 끝난다):
@@ -488,7 +488,7 @@ def _base(date, attempts, market='us'):
     return {'schema_version': C.SCHEMA_VERSION, 'market': market, 'span': 'daily', 'report_date': date,
             'status': 'error', 'reason': 'unknown', 'retryable': True, 'attempts': attempts,
             'collected_at': now, 'cutoff_at': now,
-            'model': {k: f'codex:{Bld.EFFORT[k]}' for k in (('pick', 'extract', 'verify') if market == 'us'
+            'model': {k: ('claude:sonnet' if k == 'verify' else f'codex:{Bld.EFFORT[k]}') for k in (('pick', 'extract', 'verify') if market == 'us'
                                                  else ('extract', 'verify'))},
             'prompt_version': C.PROMPT_VERSION, 'market_snapshot': None, 'counts': {},
             'diagnostics': {'runner': 'local'}, 'event': {'topic_ko': '', 'query': '', 'trigger': []}}
@@ -618,7 +618,7 @@ def tick(root, date=None, dry=False, markets=None):
             return 'dry-run: ' + ' / '.join(notes)
         mk = sorted({f.split('/')[2] for f in files if f.startswith('data/contested/')}) or ['page']
         msg = f'data: contested analysis {"+".join(mk)} — ' + ' / '.join(notes) + \
-            '\n\n로컬 러너(Codex 구독)가 만든 쟁점 분석 결과.'
+            '\n\nCodex 작성·Claude 검토를 거친 쟁점 분석 결과.'
         return ' / '.join(notes) + ' · ' + push(clone, sorted(set(files)), msg, shas)
 
 

@@ -5,6 +5,7 @@ import argparse
 from datetime import date
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -15,6 +16,7 @@ import tempfile
 if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from scripts.ci import claude_review
 from scripts.common.codex_sandbox import permission_args
 from scripts.ja import translate
 
@@ -66,7 +68,7 @@ def unpack(root, commit, work):
             files.extractall(work, filter="data")
 
 
-def codex(work, prompt, result, sandbox, timeout, *, schema=None):
+def codex(work, prompt, result, timeout):
     env = translate.child_env()
     translate.check_env(env)
     cli = translate.cli_path()
@@ -75,19 +77,15 @@ def codex(work, prompt, result, sandbox, timeout, *, schema=None):
         "--ignore-user-config", "--ignore-rules", "--disable", "plugins", "--disable", "hooks",
         "--ephemeral", "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
         "-c", 'forced_login_method="chatgpt"', "-c", 'model_reasoning_effort="high"',
-        *permission_args(work, writable=sandbox == "workspace-write", cli=cli),
-        "-o", str(result),
+        *permission_args(work, writable=True, cli=cli),
+        "-o", str(result), "-",
     ]
-    if schema is not None:
-        schema_path = result.with_suffix(".schema.json")
-        schema_path.write_text(json.dumps(schema), encoding="utf-8")
-        command += ["--output-schema", str(schema_path)]
-    call = subprocess.run([*command, "-"], cwd=work, env=env, input=prompt, text=True,
+    call = subprocess.run(command, cwd=work, env=env, input=prompt, text=True,
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout)
     if call.returncode:
-        raise RuntimeError(f"Codex {sandbox} stage exited {call.returncode}")
+        raise RuntimeError(f"Codex writing stage exited {call.returncode}")
     if not result.is_file() or not result.read_text(encoding="utf-8").strip():
-        raise RuntimeError(f"Codex {sandbox} stage returned no final response")
+        raise RuntimeError("Codex writing stage returned no final response")
 
 
 def factual_gates(kind, key, draft, as_of):
@@ -161,7 +159,9 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
         f"Exit codes from the independent machine checks: {json.dumps(results)}."
     )
     review_path = output / "review.json"
-    codex(work, prompt, review_path, "read-only", timeout, schema=REVIEW_SCHEMA)
+    result = claude_review.review(work, prompt, timeout=timeout, schema=REVIEW_SCHEMA,
+                                  subscription_token=os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"))
+    review_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if reviewed_draft.read_bytes() != draft:
         raise RuntimeError("Draft changed during its read-only review")
     verdict = json.loads(review_path.read_bytes())["verdict"]
@@ -178,7 +178,7 @@ def replay(source, kind, key, ref, output, timeout, attempts):
         work = Path(scratch) / "author"
         work.mkdir()
         unpack(source, base, work)
-        # The published report is withheld from both Codex sessions.
+        # Both sessions receive the same frozen inputs with the published report removed.
         (work / original).unlink(missing_ok=True)
         trial = work / "trial"
         trial.mkdir()
@@ -194,7 +194,7 @@ def replay(source, kind, key, ref, output, timeout, attempts):
         for attempt in range(1, attempts + 1):
             run_output = output / f"attempt-{attempt}"
             run_output.mkdir()
-            codex(work, prompt + revision, run_output / "author.txt", "workspace-write", timeout)
+            codex(work, prompt + revision, run_output / "author.txt", timeout)
             if draft_path.is_symlink() or not draft_path.is_file() or not draft_path.stat().st_size:
                 raise RuntimeError("Codex did not produce the specified reviewable draft")
             draft = draft_path.read_bytes()
@@ -203,7 +203,7 @@ def replay(source, kind, key, ref, output, timeout, attempts):
             checks, verdict, record = private_review(source, base, kind, key, original, draft,
                                                     review_work, run_output, timeout, as_of)
             proof = {"kind": kind, "key": key, "input_commit": base, "attempt": attempt,
-                     "checks": checks, "review": verdict,
+                     "checks": checks, "review": verdict, "author": "codex", "reviewer": "claude",
                      "draft_sha256": hashlib.sha256(draft).hexdigest(),
                      "review_sha256": hashlib.sha256(record.read_bytes()).hexdigest()}
             (output / "replay.json").write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8")
