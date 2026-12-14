@@ -686,3 +686,82 @@ def test_haiku_model_must_be_the_requested_id_or_its_snapshot(model):
     assert R.safe_claude_model(model, R.HAIKU_MODEL) == 'other'
     assert R.safe_claude_model('claude-haiku-5-5', R.HAIKU_MODEL) == 'claude-haiku-5-5'
     assert R.safe_claude_model('claude-haiku-5-5-20261001', R.HAIKU_MODEL) == 'claude-haiku-5-5-20261001'
+
+
+def test_codex_requires_deliberate_selection_and_own_bucket(tmp_path, monkeypatch):
+    from us import news_summary as NS
+    from ja import translate
+    inp = _seed(tmp_path, ['日銀が政策金利を据え置き'])
+    C.classify(str(tmp_path), providers=('haiku',), env={}, haiku_client=FakeHaiku('foreign'))
+    before = C.build_report(str(tmp_path), html_root=str(tmp_path))
+    calls = []
+    def answer(system, history, schema, effort, **kw):
+        calls.append((system, schema, effort, kw['timeout']))
+        return {'items': [{'id': '0', 'label': 'domestic'}]}, {}
+    monkeypatch.setattr(translate, 'call', answer)
+    monkeypatch.setattr(C, '_codex_version', lambda: '0.166.0')
+    monkeypatch.setattr(NS, 'make_client', lambda env: NS._CodexSummaryClient())
+    env = {'NEWS_SUMMARY_PROVIDER': 'codex'}
+    out = C.classify(str(tmp_path), providers=('codex',), env=env)
+    assert out['codex']['done'] == 1 and calls[0][-1] == C.REQUEST_TIMEOUT['codex']
+    assert C.build_report(str(tmp_path), html_root=str(tmp_path)) == before
+    out = C.classify(str(tmp_path), providers=('codex',), env=env)
+    assert out['codex']['done'] == 0 and len(calls) == 1
+    rep = C.build_report(str(tmp_path), html_root=str(tmp_path), with_codex=True)
+    assert set(rep['models']) == {'codex', 'jev'}
+    assert rep['actual_models']['codex'] == {'codex': 1}
+    assert 'haiku' not in json.dumps(rep)
+    assert rep['coverage']['codex'] == {'done': 1, 'missing': 0}
+    monkeypatch.setattr(C, '_codex_version', lambda: '0.167.0')
+    changed = C.build_report(str(tmp_path), html_root=str(tmp_path), with_codex=True)
+    assert changed['coverage']['codex']['missing'] == 1 and changed['other_configs']['codex'] == 1
+
+
+def test_no_codex_result_can_be_labeled_haiku(tmp_path, monkeypatch):
+    from us import news_summary as NS
+    _seed(tmp_path, ['日銀が政策金利を据え置き'])
+    env = {'NEWS_SUMMARY_PROVIDER': 'codex'}
+    monkeypatch.setattr(NS._CodexSummaryClient, 'create', lambda *a, **k: pytest.fail('must not call'))
+    assert C._haiku_client(env) is None
+    blocked = C.classify(str(tmp_path), providers=('haiku',), env=env)
+    assert blocked['haiku']['stopped'] == 'codex_env'
+    blocked = C.classify(str(tmp_path), providers=('haiku',), env={}, haiku_client=NS._CodexSummaryClient())
+    assert blocked['haiku']['stopped'] == 'codex_env'
+    with pytest.raises(ValueError):
+        C.classify(str(tmp_path), providers=('codex',), env={})
+    with pytest.raises(ValueError):
+        C.classify(str(tmp_path), providers=('codx',), env={})
+    assert not (tmp_path / 'news/region_shadow/result').exists()
+
+
+def test_partial_codex_batch_fails_and_keeps_its_verified_rows(tmp_path, monkeypatch):
+    from ja import translate
+    from us import news_summary as NS
+    _seed(tmp_path, ['일본 은행', '미국 연준'])
+    monkeypatch.setattr(C, '_codex_version', lambda: '0.166.0')
+    monkeypatch.setenv('NEWS_SUMMARY_PROVIDER', 'codex')
+    monkeypatch.setattr(NS, 'make_client', lambda env: NS._CodexSummaryClient())
+    monkeypatch.setattr(translate, 'call', lambda *a, **k:
+                        ({'items': [{'id': '0', 'label': 'domestic'}]}, {}))
+    assert C.main(['classify', '--providers', 'codex', '--datadir', str(tmp_path)]) == 1
+    rep = C.build_report(str(tmp_path), html_root=str(tmp_path), with_codex=True)
+    assert rep['coverage']['codex'] == {'done': 1, 'missing': 1}
+
+
+def test_codex_env_keeps_jev_available_and_rejects_repository_data(tmp_path, monkeypatch):
+    from pathlib import Path
+    env = {'NEWS_SUMMARY_PROVIDER': 'codex'}
+    out = C.classify(str(tmp_path), env=env)
+    assert out['haiku']['stopped'] == 'codex_env'
+    assert out['jev']['stopped'] == 'no_key'
+    with pytest.raises(ValueError, match='저장소'):
+        C.classify(str(Path(C.__file__).resolve().parents[1]/'japan/data'), providers=('codex',), env=env)
+
+
+def test_region_report_requires_a_known_codex_runtime(tmp_path, monkeypatch, capsys):
+    def missing():
+        raise C.ConfigurationError('missing CLI')
+    monkeypatch.setattr(C, '_codex_version', missing)
+    with pytest.raises(SystemExit) as exit:
+        C.main(['report', '--datadir', str(tmp_path), '--with-codex'])
+    assert exit.value.code == 2 and 'missing CLI' in capsys.readouterr().err

@@ -26,6 +26,7 @@ HAIKU_MODEL = 'claude-haiku-5-5'
 JEV_MODEL = L.JEV_MODEL
 BATCH = 25
 PROVIDERS = ('haiku', 'jev')
+SUPPORTED = PROVIDERS + ('codex',)
 
 # 두 모델이 같은 정의를 읽는다(#8) — 정의·질문·Jev 요청·응답 검증은 `common/region_labels.py`(세 시장 공용).
 DEFINITIONS = L.MARKETS['japan']['definitions']
@@ -48,8 +49,12 @@ safe_claude_model, title_key, SchemaError, parse_jev, _unit = (
 
 def config_id(provider, model):
     """라벨 정의·프롬프트·요청 모델의 지문. 하나라도 바뀌면 다른 실험이다."""
+    system = HAIKU_SYSTEM if provider == 'haiku' else None
+    if provider == 'codex':
+        from us.news_summary import CODEX_SUFFIX, CODEX_EFFORT
+        system = [HAIKU_SYSTEM + CODEX_SUFFIX, HAIKU_SCHEMA, CODEX_EFFORT]
     blob = json.dumps({'v': LABELS_VERSION, 'defs': DEFINITIONS, 'inst': INSTRUCTIONS,
-                       'sys': HAIKU_SYSTEM if provider == 'haiku' else None,
+                       'sys': system,
                        'provider': provider, 'model': model}, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode('utf-8')).hexdigest()[:12]
 
@@ -124,7 +129,7 @@ def valid_result(res):
     if not isinstance(res, dict) or not isinstance(res.get('results'), dict):
         return False
     for provider, by_cfg in res['results'].items():
-        if provider not in PROVIDERS or not isinstance(by_cfg, dict):
+        if provider not in SUPPORTED or not isinstance(by_cfg, dict):
             return False
         for verdicts in by_cfg.values():
             if not isinstance(verdicts, dict):
