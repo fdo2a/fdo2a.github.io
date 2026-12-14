@@ -20,9 +20,9 @@ from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
 FLOW = "codex-report-replay.yml"
-AUTHOR = "bb457502c7261bda5de9d31f17f8b3c93762d529"
+AUTHOR = "1c19a26abaf1764752eb6706a6a3f0722faabae4"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "7e7a034a713ac45ee24cb04a6830c7dddfcf58f6",
+    ".github/workflows/codex-report-replay.yml": "13408b44b8b5fc4d9ca3c2bea9861d73ec192238",
     "bin/news_delivery.py": "fb5f2551d36a6525c0746b4d0e3e7a1044b217b0",
     ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
     "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
