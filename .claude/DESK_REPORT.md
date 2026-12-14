@@ -24,8 +24,10 @@ If factual review sends a passage back for correction, apply the checklist to th
 edited passage before rerunning those checks.
 
 Verify claims against the sources and snapshots permitted by the report's runbook.
-Use the skill's references for the report's language and genre. Follow the runbook's
-source language and translation direction.
+Use the skill's references for the report's language and genre. For Korean
+market research, also read [the desk examples for Korean financial research](agents/STYLE_EXEMPLARS.md#한국어-금융-리서치).
+Follow the runbook's source language and translation direction. A first-time
+reader is new to this report series and knows the standard terms of the market.
 Preserve facts, figures, attribution, and the strength of causal claims and judgments.
 Write the whole report for a reader who has read none of the earlier editions.
 Name the market, asset, evidence, and current judgment in the relevant section.
