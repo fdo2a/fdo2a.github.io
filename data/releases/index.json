@@ -1,12 +1,12 @@
 {
-  "report_date": "2026-12-11",
-  "run_id": "48883318624-1",
+  "report_date": "2026-12-14",
+  "run_id": "49401747254-1",
   "status": "complete",
   "releases": [],
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-11",
-    "collected_at": "2026-12-12T06:53:53+09:00",
+    "as_of": "2026-12-14",
+    "collected_at": "2026-12-15T06:53:44+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
