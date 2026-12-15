@@ -129,3 +129,48 @@ def test_exit_codes(tmp_path,monkeypatch,status):
         raise (wire.LostLease if status==12 else Hold)("blocked")
     monkeypatch.setattr(d,"finish",finish)
     assert d.main()==status
+
+
+def test_rework_requires_the_same_original_and_only_one_request(tmp_path, monkeypatch):
+    parent = tmp_path/"parent"
+    parent.mkdir()
+    previous = dict(REQ,deadline=4000,lock="us-"+KEY)
+    (parent/"request.json").write_text(json.dumps(previous))
+    (parent/"input.json").write_bytes(b"{}")
+    monkeypatch.setattr(d,"current",lambda req:None)
+    monkeypatch.setattr(wire,"worker_version",lambda *a, **kw:REQ["workflow"])
+    monkeypatch.setattr(wire,"lookup",lambda req:{"id":12,"status":"completed"})
+    monkeypatch.setattr(wire,"receive",lambda *a, **kw:{})
+    monkeypatch.setattr(d,"candidate",lambda *a:({"draft.html":b"original"},{}))
+    monkeypatch.setattr(d.time,"time",lambda:3600)
+    box = tmp_path/"box"
+    box.mkdir()
+    for name, data in (("original.html",b"wrong"), ("review.md",b"review"), ("facts.md",b"facts"),
+                       ("status.json",b"{}"), ("result.json",b'{"review":"review"}'),
+                       ("split.json",b"{}")):
+        (box/name).write_bytes(data)
+    (box/"bundle").mkdir()
+    (box/"bundle/manifest.json").write_bytes(b"{}")
+    monkeypatch.setattr(d.daily,"revise",lambda *a:b"correction")
+    with pytest.raises(Hold):
+        d.correction(parent,box,KEY,REQ["pin"],b"changed")
+    with pytest.raises(Hold):
+        d.correction(parent,box,KEY,REQ["pin"],b"{}")
+    (box/"original.html").write_bytes(b"original")
+    assert d.correction(parent,box,KEY,REQ["pin"],b"{}")==b"correction"
+    with pytest.raises(Hold):
+        d.correction(parent,box,KEY,REQ["pin"],b"{}")
+
+
+def test_correction_cli_preserves_parent_and_new_folder(tmp_path, monkeypatch):
+    cfg = tmp_path/"flag"
+    cfg.write_text('{"us":true}')
+    monkeypatch.setattr(d, "CONFIG", cfg)
+    monkeypatch.setattr(d.sys, "argv", ["tool", "start", KEY, "new",
+                        "--cycle", "cycle", "--notes", "notes", "--parent", "first", "--review", "review"])
+    calls = []
+    monkeypatch.setattr(d, "start", lambda *args: calls.append(tuple(map(str, args))))
+    assert d.main() == 0
+    assert calls == [("new", KEY, "cycle", "notes", "first", "review")]
+    cfg.write_text('{"us":false}')
+    assert d.main() == 10 and len(calls) == 1

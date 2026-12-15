@@ -18,10 +18,10 @@ from scripts.ci.report_handoff import Hold
 from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
-AUTHOR = "ea3e466bd8ba6cb3bece911d568f6557bc93866e"
+AUTHOR = "7b744ddab94a5639ee8d21b00085c587def4d4a8"
 WORKER_FILES = {
     **wire.WORKER_FILES,
-    ".github/workflows/codex-report-replay.yml": "dee3c17374a12521567eab7e36648dd61a4ac907",
+    ".github/workflows/codex-report-replay.yml": "7a233bf4b63438f5b29faff34a7f7737fc1db76f",
     "bin/weekly_delivery.py": "e1428a9ac91d4249f127744f8d9af7964be285fe",
 }
 LOCK_KEY = Path("/tmp/us-lock-key")
@@ -83,6 +83,14 @@ def candidate(req, files, raw):
             if actual != item["writer"]:
                 raise Hold("Inconsistent writer result")
     packet = json.loads(raw)
+    rev = daily.revision(packet)
+    if rev:
+        original = rev["files"]["first.html"].encode()
+        if (digest(original) != proof["inputs"]["first_ever_sha256"]
+                or rev["run"] != proof["inputs"]["revision_of"]
+                or draft == rev["files"]["draft.html"].encode()):
+            raise Hold("Inconsistent original submission or uncorrected draft")
+        outputs["first.html"] = original
     outputs["review-notes.md"] = (packet["notes"] + "\n\nSTEP 1 research ledger (source material):\n"
                                   + packet["delta"] + "\nCodex proposed macro book (review target):\n"
                                   + proof["writer"]["macro_next.json"]).encode()
@@ -128,12 +136,44 @@ def current(req):
         raise Hold("New remote revision. Recheck collection and publication before retrying")
 
 
-def start(folder, day, cycle, notes):
+def correction(parent, box, day, pin, raw):
+    req = json.loads((parent / "request.json").read_bytes())
+    if (day != req["key"] or req["pin"] != pin or req["kind"] != "us"
+            or raw != (parent / "input.json").read_bytes() or "revision" in json.loads(raw)
+            or time.time() > req["deadline"] + 7200):
+        raise Hold("Stale or repeated correction")
+    current(req)
+    job = wire.lookup(req)
+    if not job or job["status"] != "completed":
+        raise Hold("Missing private approval")
+    wire.worker_version(req["workflow"], expected=WORKER_FILES)
+    files = wire.receive(job, req, unpacker=unpack_result)
+    outputs, _ = candidate(req, files, raw)
+    status = json.loads((box / "status.json").read_bytes())
+    result = json.loads((box / "result.json").read_bytes())
+    if ((box / "original.html").read_bytes() != outputs["draft.html"]
+            or result["review"] != (box / "review.md").read_text()
+            or not (box / "split.json").is_file()):
+        raise Hold("Supplementary review is not for this submission")
+    revised = daily.revise(raw, outputs, status, result, (box / "facts.md").read_text(),
+                           job["id"], (box / "bundle/manifest.json").read_bytes())
+    try:
+        (parent / "correction-requested").touch(exist_ok=False)
+    except FileExistsError as exc:
+        raise Hold("Already requested a correction") from exc
+    return revised
+
+
+def start(folder, day, cycle, notes, parent=None, review=None):
     pin = wire.git("rev-parse", "HEAD")
     req = dict(pin=pin, kind="us", key=day, delivery=secrets.token_hex(16),
                lock="us-" + day, workflow=wire.worker_version(expected=WORKER_FILES))
     current(req)
     raw = daily.build(ROOT, pin, day, cycle, notes.read_text(encoding="utf-8"))
+    if bool(parent) != bool(review):
+        raise Hold("Missing parent or review")
+    if parent:
+        raw = correction(parent, review, day, pin, raw)
     req["research"] = digest(raw)
     with TemporaryDirectory() as tmp:
         tree = Path(tmp)
@@ -198,6 +238,8 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--notes", type=Path)
     parser.add_argument("--cycle")
+    parser.add_argument("--parent", type=Path)
+    parser.add_argument("--review", type=Path)
     args = parser.parse_args()
     try:
         report_path("us", args.day)
@@ -206,7 +248,7 @@ def main():
         if args.action == "start":
             if not args.cycle or not args.notes:
                 raise Hold("Missing STEP 1 inputs")
-            start(args.folder, args.day, args.cycle, args.notes)
+            start(args.folder, args.day, args.cycle, args.notes, args.parent, args.review)
             return 0
         return finish(args.folder, args.day, args.action)
     except wire.LostLease as exc:

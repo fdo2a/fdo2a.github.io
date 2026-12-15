@@ -136,7 +136,19 @@ python3 -m scripts.ci.us_daily_delivery finish "$D" "$N"
 - `start`는 한 번만 실행한다. 응답이 끊겨도 요청 파일이 있으면 같은 폴더에서 `finish`로 조회한다. 종료 코드 11이면 같은 명령을 반복한다. 12는 잠금 상실이다. 뉴스까지 중단한다. 다른 실패도 발행을 막는다. 원고를 받기 전 실패라면 최초 잠금을 해제하고 이유를 알려 기존 재시도에 맡긴다. 검토 중단은 PREPUB_REVIEW §5로 보낸다. 검토 후 판정 표시가 붙은 잠금을 풀지 않는다.
 - 비공개 실행에서 Codex가 집필·수정하고 Claude가 별도 사본에서 원고와 새 거시경제 판단을 검토한다. 직접 작성·수정하거나 다른 작성자를 부르지 않는다. 승인된 파일을 복사한다. `draft.html`은 `$H`, `first.html`은 `$WS/numsrc_first.html`, `macro_next.json`은 `$WS/macro_next.json`으로 둔다. `$N/removed.json`이 있으면 작업 공간에 같은 이름으로 복사한다. 이전 실행의 삭제 목록을 재사용하지 않는다. 첫 제출판도 덮어쓰지 않는다.
 - 기존 STEP 2의 편집 기준·문장 수치 표본 대조·수치 출처·연구·색상·조판·문체·`run_gates.py check`를 모두 확인한다. 수치 채우기와 조판은 비공개 작성자가 마쳤다. 재검사 후 원고가 달라지면 중단한다. 승인 후 수정이 필요한 별도 편집이나 편집자 노트가 있으면 검토를 거치지 않은 판을 내지 않는다.
-- STEP 2.7과 PREPUB_REVIEW §1의 추가 검토는 `submit --section us`에 `--reviewer claude`를 붙이고 `--notes "$N/review-notes.md"`를 쓴다. §2의 근거 대조·잠금 표시를 유지한다. 사실 지적 중 하나라도 수정이 필요하면 §5의 `recovery_needed`로 보낸다. 기각 근거를 기록하고 수정이 없을 때만 실제 기각 수와 반영 0으로 `facts-done`을 실행한다. 문체 후보는 기록한다. STEP 2.6이 켜져 있다면 편집으로 판을 바꾸지 말고 보류한다.
+- STEP 2.7과 PREPUB_REVIEW §1의 추가 검토는 `submit --section us`에 `--reviewer claude`를 붙이고 `--notes "$N/review-notes.md"`를 쓴다. §2의 근거 대조·잠금 표시를 유지한다. 기각 근거를 기록한다. 수정할 사실 지적이 없으면 실제 기각 수와 반영 0으로 `facts-done`을 실행한다. 수정이 필요하면 다음 절차를 한 번만 진행한다. 문체 후보는 기록한다. STEP 2.6이 켜져 있다면 편집으로 판을 바꾸지 말고 보류한다.
+- 추가 검토가 사실 오류를 찾았다면 `facts-done` 전에 아래 명령으로 같은 작성자에게 돌려보낸다. 최초 자료와 연구 노트를 변경하지 않는다. 최초 검토 폴더와 원고는 그대로 남긴다.
+
+  ```bash
+  bash scripts/ci/run_lock.sh renew "$(cat /tmp/us-lock-key)" fixing
+  PARENT="$N"
+  EARLIER="$PREPUB_DIR"
+  N="$BASE/correction"
+  python3 -m scripts.ci.us_daily_delivery start "$D" "$N" --cycle "$CYCLE_ID" --notes "$WS/research_notes.md" --parent "$PARENT" --review "$EARLIER"
+  python3 -m scripts.ci.us_daily_delivery finish "$D" "$N"
+  ```
+
+  `finish`와 잠금 규칙은 첫 요청과 같다. 수정 요청에 실패하거나 보류 판정을 받으면 §5로 넘어간다. 승인되면 기존 첫 원고와 `$N/first.html`이 같은지 먼저 확인한다. 수정 원고와 판단·삭제 내역을 다시 복사해 위 검사를 전부 반복한다. 최초 지적이 모두 해결됐을 때만 새 `PREPUB_DIR`로 수정본을 Claude에게 다시 제출한다. 이전 검토문과 섞지 않는다. 새 지적이 남으면 더 고치지 말고 §5의 `recovery_needed`로 보낸다. 통과하면 새 검토의 실제 기각 수와 반영 0으로 수정본에 `facts-done`을 찍고 첫 검토에서 고친 내용과 건수는 최종 보고에 따로 적는다.
 - STEP 3에서 이 경로에 한해 `prepub_review.py record`에 `--us-codex-author`를 붙인다. 원고·차트·매크로 승격, 목록·사이트맵 갱신, 두 검증 기록 생성을 유지한다. 커밋 전에 원격판이 달라졌다면 덮어쓰지 않는다. `run_gates.py record`와 `verify --index`가 모두 0인 경우에만 `python3 -m scripts.ci.us_daily_delivery staged "$D" "$N"`을 실행한다. 통과하면 커밋한다. `verify --rev HEAD`가 0이면 푸시 직전에 같은 명령의 `staged`를 `committed`로 바꿔 한 번 더 대조한다. 실패하면 발행·뉴스를 중단한다. 재배치·강제 푸시 없이 수집판의 자식 커밋만 일반 푸시한다.
 - 응답 유실·거절 때는 원격을 다시 받아 내 발행 커밋이 원격 이력에 있고 해당 날짜의 글과 두 기록이 내 커밋의 바이트와 같을 때만 완료로 본다. 판정이 모호하면 재전송하지 않고 중단해 기존 복구 절차로 보낸다. 성공하면 STEP 3의 잠금 표시 해제 뒤 STEP 3.5부터 기존 뉴스를 이어 간다. 다음 정규 실행부터 기존 방식으로 복귀하려면 설정을 false로 되돌린다. 발행한 글은 다시 쓰지 않는다.
 
