@@ -196,6 +196,7 @@ def test_japan_preflight_rebuilds_diagnostic_and_news(tmp_path, monkeypatch):
     assert required_checks("jp-weekly") == {"scripts/check_japan.py", "scripts/check_style.py",
                                             "scripts/check_readability.py"}
     (tmp_path / "japan/data").mkdir(parents=True)
+    (tmp_path / "japan/data/calendar.json").write_text('{"events":[]}')
     (tmp_path / "japan/posts.json").write_text("[]")
     (tmp_path / "data/weekly_ext").mkdir(parents=True)
     (tmp_path / "data/weekly_ext/2026-W50.json").write_text("{}")
@@ -222,3 +223,14 @@ def test_japan_preflight_rebuilds_diagnostic_and_news(tmp_path, monkeypatch):
     (tmp_path / "japan/posts/2026-W50.html").touch()
     with pytest.raises(ValueError):
         W.prepare(*args)
+
+
+def test_japan_upcoming_uses_the_frozen_tokyo_time_instead_of_friday():
+    events = [{"date": "2026-12-14", "time_jst": "08:50"},
+              {"date": "2026-12-14", "time_jst": None},
+              {"date": "2026-12-17", "time_jst": None},
+              {"date": "2026-12-28", "time_jst": "08:50"},
+              {"date": "2026-12-29", "time_jst": "08:50"}]
+    assert W.japan_upcoming(events, "2026-12-13T23:49:00+00:00") == [events[0], *events[2:4]]
+    assert W.japan_upcoming(events, "2026-12-14T08:50:00+09:00") == events[2:4]
+    assert W.japan_upcoming(events, "2026-12-14T23:12:46+09:00") == events[2:4]

@@ -612,7 +612,11 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
     if week is not None and kind == "jp-weekly":
         extra += ("Verify the BOJ and JGB interpretation, rate spreads with separate as-of dates, "
                   "flow directions, the calendar and digest selections against the Japan diagnostic, "
-                  "news and external snapshot. ")
+                  "news and external snapshot. Check daily Japan news through the cutoff, including "
+                  "counterevidence such as intervention. Compare the actual exchange rate and spread "
+                  "changes separately from examples in captions. Verify conflicting source names "
+                  "against original headlines and related articles. A digest item must be reliable "
+                  "as printed; check any alternative against the claims it supports. ")
     elif week is not None:
         extra += ("Search individual posts/YYYY-MM-DD.html and kr/posts/YYYY-MM-DD.html in the "
                   "aggregate date range, including the financial conditions tables, and verify any "
@@ -813,6 +817,15 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
                            "draft.html. Use the japan-report-writer contract, japan/data/" + key +
                            ".json and the corresponding .news.json. Select only digest=true news. "
                            "Check dates and flow signs. Preserve NEWS placeholders for assembly. "
+                           "Read the latest japan/data/news/daily files and japan/daily through the "
+                           "cutoff. Separate the week’s close from subsequent releases. Check today’s "
+                           "calendar even if the upcoming table omits elapsed or untimed events. "
+                           "Discuss price expectations and other material counterevidence, including "
+                           "intervention risk, actual spread moves and dated policy comments. "
+                           "Distinguish your forecast from decisions and reconcile conflicting signals. "
+                           "Prioritize the direct sources of your main claims in the digest. Check each "
+                           "full summary for inconsistent names and claims before selecting. Use a sound "
+                           "same-event alternative or omit unsupported claims. Never edit summaries. "
                            "The runner assembles and checks the draft. Revise only body and meta. ")
             elif weekly_preflight:
                 prompt += ("Use only verifiable claims. Cite the day and source for each spread, rate "

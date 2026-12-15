@@ -1,5 +1,6 @@
 """Regenerate the weekly inputs before either model sees the private snapshot."""
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -95,10 +96,33 @@ def digests(work, names):
     return {name: sha256((work / name).read_bytes()).hexdigest() for name in names}
 
 
+def japan_upcoming(events, as_of):
+    """Keep scheduled times still ahead in Tokyo through the 14th calendar day."""
+    instant = datetime.fromisoformat(as_of)
+    if instant.tzinfo is None:
+        raise ValueError("Japan calendar needs a frozen timezone")
+    now = instant.astimezone(ZoneInfo("Asia/Tokyo"))
+    result = []
+    for event in events:
+        day = date.fromisoformat(event["date"])
+        if day == now.date():
+            # No release time means the same-day status needs separate evidence.
+            if not event.get("time_jst") or time.fromisoformat(event["time_jst"]) <= now.time():
+                continue
+        if now.date() <= day <= now.date() + timedelta(days=14):
+            result.append(event)
+    return result
+
+
 def prepare(work, kind, key, as_of):
     agg = validate(work, kind, key, as_of)
     if kind == "jp-weekly":
         run(work, "scripts/build_japan_weekly.py", "diag", "--key", key)
+        diagnostic = work / f"japan/data/{key}.json"
+        data = json.loads(diagnostic.read_bytes())
+        calendar = json.loads((work / "japan/data/calendar.json").read_bytes())
+        data["next_events"] = japan_upcoming(calendar["events"], as_of)
+        diagnostic.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         return digests(work, [f"japan/data/{key}.json", f"japan/data/{key}.news.json",
                               f"data/weekly_ext/{key}.json"])
     market = kind[:2]
