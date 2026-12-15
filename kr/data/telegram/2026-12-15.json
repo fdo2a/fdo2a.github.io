@@ -1,0 +1,328 @@
+{
+ "report_date": "2026-12-15",
+ "market": "kr",
+ "collected_utc": "2026-12-15T04:42:47+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-13T22:36:46+00:00",
+  "kwusa": "2026-12-14T08:31:27+00:00",
+  "lim_econ": "2026-12-13T22:42:35+00:00",
+  "d_ticker": "2026-12-14T08:28:46+00:00",
+  "aethersemiconductor": "2026-12-14T08:43:16+00:00",
+  "FastStockNews": "2026-12-14T08:53:37+00:00",
+  "FastStockNewsUSA": "2026-12-14T07:13:07+00:00",
+  "insidertracking": "2026-12-14T09:02:49+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-13T22:36:46+00:00",
+   "last_id": 3028,
+   "last_dt": "2026-12-14T22:46:18+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-14T08:31:27+00:00",
+   "last_id": 61941,
+   "last_dt": "2026-12-14T22:43:35+00:00",
+   "read": 2
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-13T22:42:35+00:00",
+   "last_id": 2167,
+   "last_dt": "2026-12-14T22:39:50+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-14T08:28:46+00:00",
+   "last_id": 4451,
+   "last_dt": "2026-12-15T04:34:17+00:00",
+   "read": 13
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-14T08:43:16+00:00",
+   "last_id": 27717,
+   "last_dt": "2026-12-15T03:54:41+00:00",
+   "read": 18
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-14T08:53:37+00:00",
+   "last_id": 129485,
+   "last_dt": "2026-12-15T04:33:06+00:00",
+   "read": 50
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-14T07:13:07+00:00",
+   "last_id": 25363,
+   "last_dt": "2026-12-15T03:48:41+00:00",
+   "read": 14
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-14T09:02:49+00:00",
+   "last_id": 71748,
+   "last_dt": "2026-12-15T04:39:42+00:00",
+   "read": 62
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27698",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T09:29:36+00:00",
+   "url": "https://t.me/aethersemiconductor/27698",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-14",
+   "summary_ko": "정부가 내년 '모두의 AI' 사업 예산으로 2500억원을 책정했고, 그중 1700억원은 GPU 등 연산자원 지원에 쓰인다는 소식이 전해졌다. 이에 대해 사주·타로, 세금 환급, 집값 확인 같은 일상형 AI 에이전트에 이 큰 예산을 쓰는 것은 과하다는 비판적 시각이 나왔다. 아울러 같은 예산을 독자 파운데이션 모델 개발 사업(독파모)에 투입하는 편이 낫다는 의견도 제기됐다."
+  },
+  {
+   "id": "aethersemiconductor/27702",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T09:36:05+00:00",
+   "url": "https://t.me/aethersemiconductor/27702",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "정부가 내년 '모두의 AI' 사업 예산으로 2500억원을 책정했고, 그중 1700억원은 GPU 등 연산자원 지원에 쓰인다는 소식이 전해졌다. 이에 대해 사주·세금 신고·집값 확인 같은 소비자용 AI 에이전트에 이만한 예산을 쓰는 것은 과하고, 차라리 독자 AI 모델 개발 사업인 독파모에 투입하는 편이 낫다는 비판적 시각이 제기됐다. 다만 글쓴이는 독파모 사업에서 나온 AI들이 이 사업에도 포함돼 있다는 점을 뒤늦게 확인하며 해당 비판을 일부 정정했다."
+  },
+  {
+   "id": "aethersemiconductor/27708",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T12:00:38+00:00",
+   "url": "https://t.me/aethersemiconductor/27708",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "웰스파고는 오픈 모델이 격차를 좁힌 뒤 앤트로픽이 경쟁 모델 대비 역량 격차를 다시 벌릴 것이라는 장기 강세 시나리오를 제시하며 목표주가 150달러와 비중확대 의견으로 커버리지를 개시했다. 이 회사는 컴퓨트 공급 충격이 수익화 능력이 가장 높은 앤트로픽에 유리하게 작용하고, 증류 및 수출 통제가 강화되면 오픈 모델이 후퇴할 것이라는 시각을 덧붙였다. 2031년 앤트로픽 점유율이 현재 3%에서 35%로 높아질 것이라는 전망도 함께 담겼다는 의견이다. BofA 증권은 목표주가 148달러와 매수 의견으로 커버리지를 개시하면서, 앤트로픽이 기술 리더십과 초기 엔터프라이즈 도입 우위를 바탕으로 기업용 AI 지출에서 선도적 점유율을 확보할 수 있다는 견해를 밝혔다."
+  },
+  {
+   "id": "d_ticker/4439",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-14T13:39:39+00:00",
+   "url": "https://t.me/d_ticker/4439",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "일본 참의원이 14일 본회의에서 식료품 소비세율을 2027년 4월부터 2028년도까지 8%에서 1%로 낮추는 소비세 감세법을 찬성 126표, 반대 117표로 가결했다는 소식이다. 경기 조항 없이 재정 건전성 회복 기간인 2년만 적용하고, 연 6000억 엔을 들여 소비지원금을 함께 지급해 실질 세율을 사실상 0%로 만든다는 방침이다. 2029년 이후 세율이 8%로 돌아갈 때는 지원금 규모를 2조 엔 후반대로 늘리고 1인당 최대 82만 원을 지급할 계획이라고 한다. 외식 업계에는 7% 할인 소비쿠폰을, 농가에는 세전 매출의 5.4%를 현금으로 지원하기로 했다. 글쓴이는 이 법안이 중의원 선거 공약인 식료품 소비세 제로화를 이행해 국정 주도권을 잡으려는 정치적 계산에서 추진됐다는 시각을 보인다. 아울러 연간 4.3조~5.0조 엔의 세수 공백으로 방위비 배정액이 당초 예상(70조~80조 엔)보다 낮은 66.3조 엔으로 정해지는 등 파급 효과가 나타날 것이라는 의견도 제시된다."
+  },
+  {
+   "id": "d_ticker/4442",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-14T13:57:00+00:00",
+   "url": "https://t.me/d_ticker/4442",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "어플라이드디지털(APLD)이 자회사 APLD ComputeCo 4 LLC를 통해 14억 9천만 달러 규모의 2031년 만기 선순위담보부 회사채를 사모로 발행했다는 소식이 전해졌다. 쿠폰 금리는 8.5%이며 발행가는 액면가보다 약 4.4% 낮았다. 이를 만기수익률로 환산하면 약 9.5% 수준이라는 계산이 제시돼, 회사가 고금리로 자금을 조달했다는 시각이 나온다."
+  },
+  {
+   "id": "aethersemiconductor/27714",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T22:04:54+00:00",
+   "url": "https://t.me/aethersemiconductor/27714",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "오라클의 F2Q27 실적은 매출 220.9억 달러로 컨센서스 213.2억 달러를 웃돌았고, non-GAAP EPS도 2.04달러로 컨센서스 1.89달러를 상회했다는 소식이다. 반면 RPO는 6,380억 달러로 컨센서스 6,918억 달러에 못 미쳤다. 이번 분기 CapEx는 308.3억 달러로 컨센서스 197억 달러를 크게 넘어섰다. 다음 분기 매출 성장률과 FY27 매출 가이던스는 컨센서스 수준으로 제시됐으며, FY27 EPS 가이던스는 8.10달러로 기존보다 하향됐다. 한편 FY27 FCF는 하반기에 약 50억 달러 적자가 예상되지만 FY28 하반기까지 흑자 전환이 이어질 것이라는 시각이 제시됐고, 이 과정에서 약 1,100억 달러의 초기 현금 지출이 이연될 것으로 보고 있다."
+  },
+  {
+   "id": "aethersemiconductor/27715",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T22:10:56+00:00",
+   "url": "https://t.me/aethersemiconductor/27715",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "SK하이닉스가 일본 미야기현에 반도체 조립·검사를 맡는 후공정 공장을 새로 세울 방침이며, 2027년 중 계획을 발표하는 것을 염두에 두고 한일 양국 정부와 조율을 진행 중이라고 전해졌다. 이는 AI 수요 증가에 대응해 가까운 이웃 나라이자 제조장비와 소재의 조달처인 일본에 양산 체제를 갖추려는 움직임이라는 시각이 제시됐다."
+  },
+  {
+   "id": "hedgecat0301/3028",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-14T22:46:18+00:00",
+   "url": "https://t.me/hedgecat0301/3028",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "키움증권 한지영 애널리스트는 미국 증시가 AI·반도체 약세와 금리 인상 우려 속에 전강후약 흐름으로 밀린 가운데, 오라클 실적은 매출과 클라우드 성장률 가속 등 긍정 요인에 무게를 둘 만하다고 봤다. 다만 RPO 감소와 FCF 부진, 매출 가이던스의 소폭 하회는 부담으로 짚었다. 국내 증시는 AI 밸류체인의 상단이 제한되고 비반도체 업종으로 순환매가 이어질 것으로 전망했다. 또 SK하이닉스 자사주 매입 종료로 수급 공백이 생길 수 있으나 방향성을 비관할 필요는 없으며, 코스피 선행 PBR 0.93배 수준을 근거로 이번 변동성은 일시적에 그칠 것이라고 판단했다."
+  },
+  {
+   "id": "FastStockNews/129442",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-14T22:50:56+00:00",
+   "url": "https://t.me/FastStockNews/129442",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "Oracle은 FY2Q27 OCI 매출이 100억 달러로 전년 대비 146% 늘었다고 밝혔고, 이는 AI 인프라 수요가 여전히 강하다는 시각으로 읽힌다. 미 상원은 대중 AI 칩 수출허가 자료를 요구했으며 12월 17일 청문회에는 러트닉 상무장관이 증인으로 나선다. 중국 상무부는 미국의 신규 반도체·양자 기술 수출통제가 자국에 미치는 영향을 평가해 대응하겠다는 입장이다. FT는 AI 칩을 담보로 한 금융 거래 규모가 12월까지 총 2,320억 달러에 달했다고 집계했다. 국내에서는 과기정통부가 국산 모델 기반 무료 AI 서비스 공개 시험을 시작했으며, 2027년 사업 예산 약 2,500억원 중 약 1,700억원이 GPU 등 연산 자원에 배정됐다."
+  },
+  {
+   "id": "d_ticker/4445",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-15T00:03:20+00:00",
+   "url": "https://t.me/d_ticker/4445",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "SK하이닉스가 일본 미야기현에 후공정 시설을 세우는 방안을 두고 한일 양국 정부와 조율 중이라는 소식이다. 2027년 중 계획을 발표하는 것을 염두에 두고 있으며, 실현되면 한국 반도체 제조사가 일본에 처음 세우는 생산 거점이 된다고 전해졌다. 이에 대해 SK 측은 메모리 사업의 경쟁력을 높이기 위해 추가 생산 거점 구축을 포함한 여러 방안을 검토하고 있으나 현재 확정된 사항은 없다고 밝혔다. 또한 글로벌 연구개발 역량과 인재 확보를 지속적으로 강화할 방침이라는 입장을 내놓았다."
+  },
+  {
+   "id": "FastStockNews/129454",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-15T00:10:18+00:00",
+   "url": "https://t.me/FastStockNews/129454",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성E&A가 삼성전자와 2.57조원 규모의 단일판매·공급계약을 체결했다는 공시 내용이 전해졌다. 계약 내용은 P5 FAB Ph1 복합동, 그린동, 변전소, 대기방지 및 초순수 마감공사이며, 공사 기간은 2026년 6월 16일부터 2027년 7월 31일까지로 약 1년 2개월이다. 계약금은 공사 진행에 따라 청구·지급되는 조건이다. 공시상 계약금액은 최근 매출 대비 28.49%, 기간 대비로는 24.42%에 해당한다는 수치가 함께 제시됐다. 이번 계약이 회사 실적에 미칠 영향에 대해서는 긍정적으로 보는 시각이 있을 수 있으나, 원문에는 그에 대한 별도의 해석이 담겨 있지 않다."
+  },
+  {
+   "id": "FastStockNews/129465",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-15T01:48:18+00:00",
+   "url": "https://t.me/FastStockNews/129465",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디일렉",
+    "url": "https://www.thelec.kr/news/articleView.html?idxno=66850",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "액스비스가 국내 대기업 계열 부품 기업과 FC-BGA 기판용 레이저 드릴링 장비 공급 계약을 맺었다고 15일 업계가 전했다. 이 기업이 기판용 레이저 드릴링 장비를 처음 들여오는 것으로, 강자들을 제치고 단독 공급사로 채택됐다. 수주 물량은 파일럿 장비 1대다. 고객사는 3개 업체 장비를 평가해 액스비스 장비를 택했고, 파일럿 라인 검증을 통과하면 내년 하반기부터 수년간 양산 장비를 단독 공급할 것으로 업계는 보고 있다. FC-BGA는 레이저로 미세 구멍을 뚫고 구리로 도금해 층간 회로를 잇는 기판으로, 정밀도 요구가 높아 진입 장벽이 높다. AI 서버용은 PC용보다 면적과 층수가 크게 늘어 드릴링 속도가 생산량을 좌우하는데, 고객사는 가공 품질과 속도를 함께 보고 액스비스 장비를 골랐다. 2009년 설립된 액스비스는 배터리·모빌리티 레이저 장비로 매출을 내왔으며, 3분기 누적 매출은 455억원으로 29% 늘었다. 이번 수주로 고부가 반도체 기판 시장에 진출할 길을 열었다."
+  },
+  {
+   "id": "FastStockNews/129479",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-15T03:40:30+00:00",
+   "url": "https://t.me/FastStockNews/129479",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-15",
+   "summary_ko": "호남권 반도체 국가산업단지가 438만 평 규모로 확정됐다는 속보가 전해졌다. 아울러 이 사업을 예비타당성조사 면제 대상으로 추진한다는 내용도 함께 알려졌다. 다만 원문은 짧은 속보 제목과 링크만 담고 있어, 사업의 세부 추진 일정이나 투자 규모 등은 확인할 수 없다."
+  },
+  {
+   "id": "FastStockNews/129485",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-15T04:33:06+00:00",
+   "url": "https://t.me/FastStockNews/129485",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "삼성전자 시가총액이 장중 1천조 원 아래로 떨어졌고 SK하이닉스도 6%대 급락했다는 속보가 전해졌다. 기사 제목은 개인투자자들의 손실을 우려하는 분위기를 담아 이 상황을 강조했다. 다만 원문은 제목과 링크뿐이어서 하락의 구체적인 원인이나 이후 흐름은 확인할 수 없다."
+  },
+  {
+   "id": "d_ticker/4451",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-15T04:34:17+00:00",
+   "url": "https://t.me/d_ticker/4451",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "오라클은 GPU를 예정보다 일찍 가동해 분기 매출이 가이던스 중앙값을 0.8B달러 웃돌았지만, 이는 매출 인식 시점이 앞당겨진 효과일 뿐이라 연간 매출 가이던스 900억 달러 이상은 그대로 유지됐다는 평가다. 다만 매출 인식을 서두른 만큼 현금 지출도 앞당겨져 2QFY27 잉여현금흐름이 한 분기 만에 -50억 달러에서 -244억 달러로 크게 확대됐다는 시각이 제시됐다. 하반기에는 CAPEX가 2분기보다 줄어 FCF가 -50억 달러로 다소 개선될 것으로 보인다는 의견이다. 향후 현금흐름의 관건으로는 텍사스 섀클퍼드 데이터센터의 루빈 GPU 인도 속도와 매출 반영 시점, 그리고 계약 선급금 입금 시기가 꼽혔다. 반면 미국의 첨단 칩 원격 접근 규제로 일부 계약이 빠지면서 RPO는 전분기 대비 260억 달러 줄었으나, 12월 초까지 신규 계약으로 해당 금액을 모두 메웠다는 점이 위안으로 언급됐다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-15",
+  "collected_at": "2026-12-15T13:43:59+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 15,
+  "summarized": 15,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

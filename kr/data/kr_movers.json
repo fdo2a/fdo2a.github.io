@@ -1,112 +1,136 @@
 {
-  "report_date": "2026-12-14",
+  "report_date": "2026-12-15",
   "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
       "industry": "반도체와반도체장비",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "SK하이닉스",
+          "change_pct": -6.05,
+          "close": 1119000,
+          "value": 2399303
+        },
+        {
+          "name": "삼성전자",
+          "change_pct": -3.25,
+          "close": 169800,
+          "value": 2042224
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "IT서비스",
       "direction": "up",
       "reasons": [
         "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "SK하이닉스",
-          "change_pct": 2.23,
-          "close": 1191000,
-          "value": 3041390
-        }
-      ]
-    },
-    {
-      "id": "g2",
-      "industry": "전기제품",
-      "direction": "up",
-      "reasons": [
-        "지수 기여 상위",
-        "이상 등락"
-      ],
-      "members": [
-        {
-          "name": "LG에너지솔루션",
-          "change_pct": 4.85,
-          "close": 346000,
-          "value": 100800
-        },
-        {
-          "name": "삼성SDI",
-          "change_pct": 6.84,
-          "close": 484500,
-          "value": 255866
+          "name": "삼성에스디에스",
+          "change_pct": 0.36,
+          "close": 279000,
+          "value": 100409
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "반도체와반도체장비",
-      "direction": "down",
+      "industry": "자동차부품",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "삼성전자",
-          "change_pct": -0.23,
-          "close": 175500,
-          "value": 2656327
+          "name": "한국타이어앤테크놀로지",
+          "change_pct": 0.96,
+          "close": 63200,
+          "value": 64198
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "생명보험",
+      "industry": "은행",
       "direction": "down",
-      "reasons": [
-        "지수 기여 하위"
-      ],
-      "members": [
-        {
-          "name": "삼성생명",
-          "change_pct": -1.53,
-          "close": 257000,
-          "value": 46634
-        }
-      ]
-    },
-    {
-      "id": "g5",
-      "industry": "항공사",
-      "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "대한항공",
-          "change_pct": 5.11,
-          "close": 32900,
-          "value": 179501
+          "name": "하나금융지주",
+          "change_pct": -10.48,
+          "close": 102500,
+          "value": 208625
         },
         {
-          "name": "제주항공",
-          "change_pct": 8.38,
-          "close": 10610,
-          "value": 42236
+          "name": "KB금융",
+          "change_pct": -8.39,
+          "close": 132200,
+          "value": 137705
         },
         {
-          "name": "진에어",
-          "change_pct": 10.84,
-          "close": 9610,
-          "value": 31916
+          "name": "신한지주",
+          "change_pct": -9.08,
+          "close": 78650,
+          "value": 102764
+        },
+        {
+          "name": "우리금융지주",
+          "change_pct": -8.54,
+          "close": 27850,
+          "value": 92765
+        },
+        {
+          "name": "기업은행",
+          "change_pct": -6.48,
+          "close": 17320,
+          "value": 41481
+        },
+        {
+          "name": "JB금융지주",
+          "change_pct": -8.97,
+          "close": 21300,
+          "value": 38829
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "제약",
+      "direction": "down",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "셀트리온",
+          "change_pct": -6.4,
+          "close": 212000,
+          "value": 108497
+        },
+        {
+          "name": "삼성바이오로직스",
+          "change_pct": -8.42,
+          "close": 1392000,
+          "value": 65036
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-14",
-    "collected_at": "2026-12-14T18:10:58+09:00",
+    "as_of": "2026-12-15",
+    "collected_at": "2026-12-15T13:38:03+09:00",
     "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
     "response": "ok",
     "required_ok": true,
