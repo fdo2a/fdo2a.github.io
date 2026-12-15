@@ -27,7 +27,7 @@ FLOW = "codex-report-replay.yml"
 REPORT_AUTHOR = "84bff30eefbc99b0c06b2076ad271344a6a8eca2"
 AUTHOR = "187b2bc4aa742422857635b6d610b0e603949915"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "0d159bf4fb83d5021181cd8dde83477f591da52f",
+    ".github/workflows/codex-report-replay.yml": "5a94d24a7a2d4e8c68c799ee264dc56abbe9edf2",
     "bin/weekly_delivery.py": "4ed718ec68de4359544ea34aa8747f89f2c93259",
     ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
     "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
