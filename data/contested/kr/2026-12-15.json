@@ -4,60 +4,35 @@
  "span": "daily",
  "report_date": "2026-12-15",
  "status": "error",
- "reason": "fetch_incomplete",
+ "reason": "search_failed",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-15T11:41:25+00:00",
- "cutoff_at": "2026-12-15T20:00:00+09:00",
+ "attempts": 3,
+ "collected_at": "2026-12-15T15:55:00+00:00",
+ "cutoff_at": "2026-12-15T15:55:00+00:00",
  "model": {
   "extract": "opus",
   "verify": "opus"
  },
  "prompt_version": "2026-11-04.1",
- "market_snapshot": {
-  "path": "kr/data/kr_market_data.json",
-  "commit": "254115fdcb1f3fcd87128c25644743380f32cd91",
-  "sha256": "6bdeea0578685ef31cbfac118b45a5e7b0ae3e8bf35428a87bf6de56a3bd25d1",
-  "extra": {
-   "kr_econ.json": "137d3f9d708476ede9aaaec5f9e99bbaa093d4626745aa148580b84fcea43f32",
-   "kr_flows.json": "027f12a59e65ffec647cc2b0f6823aaf9fe23b4332bc34b48fc44003b374531f",
-   "kr_session.json": "8d8168332a24a0d9e8cbe48298d9eeda93a1b2772163940712896ee8e89bf935"
-  }
- },
+ "market_snapshot": null,
  "counts": {
-  "harvest": 570,
-  "candidates": 1,
-  "articles": [
-   6
-  ]
+  "harvest": null,
+  "candidates": 0,
+  "articles": []
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
-  "discovery": "truncated",
-  "hosts": {
-   "mk": "ok",
-   "hankyung": "ok",
-   "ytn": "short",
-   "nocut": "ok",
-   "khan": "ok",
-   "inews24": "ok",
-   "dailian": "ok"
-  },
-  "notes": [
-   "discover:570"
-  ],
+  "runs": 3,
+  "discovery": "failed",
+  "hosts": {},
+  "notes": [],
   "source": "naver",
-  "source_switch": "",
-  "tokens": {
-   "in": 38966,
-   "out": 10607
-  }
+  "source_switch": ""
  },
  "event": {
-  "topic_ko": "코픽스 2년11개월 만의 최고치와 변동형 주담대 금리 상승",
-  "query": "코픽스 주담대 2년",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "content_hash": "7e6ccf344230eeda"
+ "content_hash": "8145520a4c845c46"
 }
