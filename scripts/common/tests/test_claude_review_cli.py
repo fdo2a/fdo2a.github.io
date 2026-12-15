@@ -42,3 +42,29 @@ def test_failed_or_empty_response_is_not_review(tmp_path, code, stdout):
 
     with pytest.raises(ReviewError, match='검토'):
         review(tmp_path, 'check the implementation', run=run)
+
+
+def test_structured_review_uses_only_the_explicit_subscription_token(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "outer-session")
+    schema = {"type": "object"}
+    def run(command, **options):
+        assert json.loads(command[command.index("--json-schema") + 1]) == schema
+        assert options["env"]["CLAUDE_CODE_OAUTH_TOKEN"] == "private-review"
+        assert "GH_TOKEN" not in options["env"]
+        return subprocess.CompletedProcess(command, 0, json.dumps({
+            "subtype": "success", "is_error": False,
+            "structured_output": {"verdict": "approved", "findings": []},
+        }), "")
+
+    assert review(tmp_path, "check the draft", schema=schema,
+                  subscription_token="private-review", run=run)["verdict"] == "approved"
+
+
+def test_denied_evidence_is_not_a_completed_plain_review(tmp_path):
+    def run(command, **options):
+        return subprocess.CompletedProcess(command, 0, json.dumps({
+            'subtype': 'success', 'is_error': False, 'result': '지적 없음',
+            'permission_denials': [{'tool_name': 'Read'}]}), '')
+
+    with pytest.raises(ReviewError, match='접근'):
+        review(tmp_path, 'check the draft', run=run)

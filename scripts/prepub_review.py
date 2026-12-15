@@ -98,7 +98,12 @@ def cmd_submit(a):
         step = 'upload'
         status['draft_sha'] = sha = submit_mod.push_bundle(ROOT, os.path.join(a.out, 'bundle'), rid)
         step = 'dispatch'
-        submit_mod.dispatch(rid, sha)
+        reviewer = getattr(a, 'reviewer', None)
+        if reviewer:
+            status['reviewer'] = reviewer
+            submit_mod.dispatch(rid, sha, reviewer=reviewer)
+        else:
+            submit_mod.dispatch(rid, sha)
     except (bundle_mod.BundleError, submit_mod.SubmitError, OSError) as exc:
         status.update(state='submit_failed', submit_step=step, reason=str(exc)[:300])
         if isinstance(exc, submit_mod.DispatchError):
@@ -125,7 +130,8 @@ def cmd_wait(a):
         return 0 if status.get('state') == 'reviewed' else FALLBACK
     left = float(status.get('deadline', 0)) - _now()
     budget = min(left, a.minutes * 60)
-    state, res = (submit_mod.wait(status['request_id'], status['draft_sha'], budget)
+    reviewer = {'reviewer': status['reviewer']} if status.get('reviewer') else {}
+    state, res = (submit_mod.wait(status['request_id'], status['draft_sha'], budget, **reviewer)
                   if budget > 0 else ('timeout', None))
     if res is not None:
         _write(os.path.join(a.dir, 'result.json'), res)
@@ -779,6 +785,17 @@ def cmd_record(a):
            'recorded_at': __import__('datetime').datetime.now(
                __import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'facts_done': True, 'final_sha256': final}
+    if status.get('reviewer') in ('codex', 'claude'):
+        rec['reviewer'] = status['reviewer']
+    daily_author = getattr(a, "us_codex_author", False)
+    if daily_author and (a.section != "us" or status.get("reviewer") != "claude"):
+        print("prepub: fallback wrong daily author or reviewer")
+        return FALLBACK
+    if daily_author or (status.get("reviewer") == "claude" and a.section in ("kr-weekly", "us-weekly")):
+        if final != status.get("source_html_sha256"):
+            print("prepub: fallback facts_unmarked — 독립 검토 후 원고가 바뀌었다")
+            return FALLBACK
+        rec["author"] = "codex"
     if isinstance(split, dict) and 'clarity' in split:
         # 덧붙이는 칸이다 — 만들다 무슨 일이 나도 지금 형식의 기록으로 내린다. 발행을 막거나 되돌리는 값이 아니다.
         try:
@@ -813,6 +830,7 @@ def main(argv=None):
     p.add_argument('--notes', default=None, help='작성자가 읽은 research_notes.md')
     p.add_argument('--out', required=True)
     p.add_argument('--deadline-min', type=int, default=25)
+    p.add_argument('--reviewer', choices=('codex', 'claude'), default=None)
     p.add_argument('--data-commit', default=None,
                    help='늦은 글 — 근거를 꺼낼 그날 수집 커밋(late_workspace.py 가 찍은 C). 없으면 HEAD. '
                         '뉴스 글(us-news·kr-news)은 늘 — 브리프 발행 커밋 P, US 늦은 글은 C. '
@@ -839,6 +857,7 @@ def main(argv=None):
     p.add_argument('--second', required=True)
     p.add_argument('--out', required=True)
     p = sub.add_parser('record')
+    p.add_argument('--us-codex-author', action='store_true')
     p.add_argument('--dir', required=True)
     p.add_argument('--html', required=True, help='실제로 올릴 파일(posts/[DATE].html) — 판정을 마친 판과 같아야 한다')
     p.add_argument('--section', required=True, choices=SECTIONS)

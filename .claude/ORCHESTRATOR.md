@@ -115,7 +115,44 @@ Gate before proceeding: market_data.json parses as JSON with non-null indices/se
 
 **Completeness gate (사용자 지시 2026-07-14 — 완성본만 발행)**: the canonical dataset must be COMPLETE before STEP 2 — indices 6종(3대 지수+러셀+Growth/Value), sectors 11종 전부(XLRE 포함) + sector_performance 5기간, yields 2Y/5Y/10Y/30Y + curve chart, FX 4종, commodities 4종(두 그룹은 그날 16:00 ET 컷 행, `basis: close_1600_et` — 일봉으로 채운 행은 `missing` 에 `…/basis` 로 남는다), memory 6종, AI infra 5종. "미확인이라 표에서 제외" 처리는 발행 사유가 아니라 발행 중단 사유다. Yields are the **16:00 ET cut** (2026-11-07, `scripts/us/yield_cut.py`): per tenor the Naver intraday snapshot nearest 16:00 ET within 15:45–16:15, all four from one vendor (Naver, else CNBC/Tradeweb), prior session and week-ago picked by the same rule from `data/yields_1600.json`. **Never fill from closes, Yahoo (^TNX ends 15:00 ET) or FRED** — a mixed basis is the Brent bug. The gate requires level, `basis: cut_1600_et`, prior-session `bp` and `week_ago` per tenor (`yields/<T>`, `…/basis`, `…/prev`, `…/week_ago`). If primary sources (yfinance/FRED) are blocked, retry via alternative canonical routes (FRED CSV via curl, exchange sites — not for yields) until complete. If the dataset still cannot be completed, DO NOT publish a partial report to any channel — send a PushNotification listing exactly which fields are missing and why, and stop.
 
-## STEP 2 — 리포트 작성 (subagent: brief-report-writer)
+## STEP 2 — 리포트 작성
+
+### 정규 미국 일간의 Codex 작성과 Claude 검토
+
+STEP 0에서 미국 일간이 아직 없고 정규 세션의 STEP 1을 마친 경우에만 `config/us_daily_roles.json`의 `us`를 확인한다. 설정을 읽지 못하면 중단한다. false면 기존 STEP 2부터 그대로 진행한다. 이미 발행된 일간과 이어 쓰는 뉴스, LATE, 수동 복구는 대상에서 제외한다.
+
+**true이면 다음 절차가 STEP 2~3의 작성자 호출·수정·검토·푸시 지시보다 우선한다.** STEP 1의 연구 원장을 마무리하고 최초 잠금 키와 수집 커밋을 유지한다. STEP 2의 텔레그램 파일을 고정하고, 최초 작성 전과 커밋 전 잠금을 갱신한다. `D`는 수집판의 거래 날짜, `WS`는 레포 밖의 기존 작업 공간, `CYCLE_ID`는 STEP 1에서 방금 만든 연구 주기다. 레포 루트에서 아래 명령을 한 줄씩 실행한다.
+
+```bash
+BASE=$(mktemp -d /tmp/us-author.XXXXXX)
+N="$BASE/candidate"
+H="$WS/morning_brief_$D.html"
+git show HEAD:data/market_data.json | cmp - "$WS/market_data.json"
+git show HEAD:data/macro.json | cmp - "$WS/macro.json"
+python3 -m scripts.ci.us_daily_delivery start "$D" "$N" --cycle "$CYCLE_ID" --notes "$WS/research_notes.md"
+python3 -m scripts.ci.us_daily_delivery finish "$D" "$N"
+```
+
+- `start`는 한 번만 실행한다. 응답이 끊겨도 요청 파일이 있으면 같은 폴더에서 `finish`로 조회한다. 종료 코드 11이면 같은 명령을 반복한다. 12는 잠금 상실이다. 뉴스까지 중단한다. 다른 실패도 발행을 막는다. 원고를 받기 전 실패라면 최초 잠금을 해제하고 이유를 알려 기존 재시도에 맡긴다. 검토 중단은 PREPUB_REVIEW §5로 보낸다. 검토 후 판정 표시가 붙은 잠금을 풀지 않는다.
+- 비공개 실행에서 Codex가 집필·수정하고 Claude가 별도 사본에서 원고와 새 거시경제 판단을 검토한다. 직접 작성·수정하거나 다른 작성자를 부르지 않는다. 승인된 파일을 복사한다. `draft.html`은 `$H`, `first.html`은 `$WS/numsrc_first.html`, `macro_next.json`은 `$WS/macro_next.json`으로 둔다. `$N/removed.json`이 있으면 작업 공간에 같은 이름으로 복사한다. 이전 실행의 삭제 목록을 재사용하지 않는다. 첫 제출판도 덮어쓰지 않는다.
+- 기존 STEP 2의 편집 기준·문장 수치 표본 대조·수치 출처·연구·색상·조판·문체·`run_gates.py check`를 모두 확인한다. 수치 채우기와 조판은 비공개 작성자가 마쳤다. 재검사 후 원고가 달라지면 중단한다. 승인 후 수정이 필요한 별도 편집이나 편집자 노트가 있으면 검토를 거치지 않은 판을 내지 않는다.
+- STEP 2.7과 PREPUB_REVIEW §1의 추가 검토는 `submit --section us`에 `--reviewer claude`를 붙이고 `--notes "$N/review-notes.md"`를 쓴다. §2의 근거 대조·잠금 표시를 유지한다. 기각 근거를 기록한다. 수정할 사실 지적이 없으면 실제 기각 수와 반영 0으로 `facts-done`을 실행한다. 수정이 필요하면 다음 절차를 한 번만 진행한다. 문체 후보는 기록한다. STEP 2.6이 켜져 있다면 편집으로 판을 바꾸지 말고 보류한다.
+- 추가 검토가 사실 오류를 찾았다면 `facts-done` 전에 아래 명령으로 같은 작성자에게 돌려보낸다. 최초 자료와 연구 노트를 변경하지 않는다. 최초 검토 폴더와 원고는 그대로 남긴다.
+
+  ```bash
+  bash scripts/ci/run_lock.sh renew "$(cat /tmp/us-lock-key)" fixing
+  PARENT="$N"
+  EARLIER="$PREPUB_DIR"
+  N="$BASE/correction"
+  python3 -m scripts.ci.us_daily_delivery start "$D" "$N" --cycle "$CYCLE_ID" --notes "$WS/research_notes.md" --parent "$PARENT" --review "$EARLIER"
+  python3 -m scripts.ci.us_daily_delivery finish "$D" "$N"
+  ```
+
+  `finish`와 잠금 규칙은 첫 요청과 같다. 수정 요청에 실패하거나 보류 판정을 받으면 §5로 넘어간다. 승인되면 기존 첫 원고와 `$N/first.html`이 같은지 먼저 확인한다. 수정 원고와 판단·삭제 내역을 다시 복사해 위 검사를 전부 반복한다. 최초 지적이 모두 해결됐을 때만 새 `PREPUB_DIR`로 수정본을 Claude에게 다시 제출한다. 이전 검토문과 섞지 않는다. 새 지적이 남으면 더 고치지 말고 §5의 `recovery_needed`로 보낸다. 통과하면 새 검토의 실제 기각 수와 반영 0으로 수정본에 `facts-done`을 찍고 첫 검토에서 고친 내용과 건수는 최종 보고에 따로 적는다.
+- STEP 3에서 이 경로에 한해 `prepub_review.py record`에 `--us-codex-author`를 붙인다. 원고·차트·매크로 승격, 목록·사이트맵 갱신, 두 검증 기록 생성을 유지한다. 커밋 전에 원격판이 달라졌다면 덮어쓰지 않는다. `run_gates.py record`와 `verify --index`가 모두 0인 경우에만 `python3 -m scripts.ci.us_daily_delivery staged "$D" "$N"`을 실행한다. 통과하면 커밋한다. `verify --rev HEAD`가 0이면 푸시 직전에 같은 명령의 `staged`를 `committed`로 바꿔 한 번 더 대조한다. 실패하면 발행·뉴스를 중단한다. 재배치·강제 푸시 없이 수집판의 자식 커밋만 일반 푸시한다.
+- 응답 유실·거절 때는 원격을 다시 받아 내 발행 커밋이 원격 이력에 있고 해당 날짜의 글과 두 기록이 내 커밋의 바이트와 같을 때만 완료로 본다. 판정이 모호하면 재전송하지 않고 중단해 기존 복구 절차로 보낸다. 성공하면 STEP 3의 잠금 표시 해제 뒤 STEP 3.5부터 기존 뉴스를 이어 간다. 다음 정규 실행부터 기존 방식으로 복귀하려면 설정을 false로 되돌린다. 발행한 글은 다시 쓰지 않는다.
+
+### 기본 작성 절차 (brief-report-writer)
 
 **시황 브리프에는 오늘의 뉴스·메모리/DRAM·AI 인프라·MLCC 가 없다**(2026-09-26 사용자 지시) — 네 섹션은 STEP 3.5 의 둘째 글 「뉴스·산업 브리프」로 옮겨 갔다. 작성자에게 그 섹션을 쓰라고 하지 않는다.
 
@@ -170,7 +207,9 @@ python3 scripts/run_gates.py check --market us --date [DATE] --html <workspace>/
 
 2026-10-22 사용자 지시 「발간 직전에 번역투만 점검·수정」은 **작성자 지시문의 「번역투 점검 — 마감의 첫 단계」** 가 맡는다. 작성자가 `scripts/scan_translationese.py` 로 자리를 찾아 자기 문장을 고치고, 그 판이 STEP 2 게이트를 지난다. **오케스트레이터는 대신 고치지 않는다** — 근거와 문맥을 가진 작성자만 「에 대한」을 지워도 뜻이 그대로인지 안다. 게이트를 다 통과한 판으로 `python3 scripts/scan_translationese.py <html> | tail -1` 을 돌려 남은 개수를 최종 보고에 옮긴다(발행을 막지 않는다). 설계와 거절된 세 안: `docs/superpowers/specs/2026-10-22-pre-publish-translationese.md`.
 
-## STEP 2.7 — 발행 전 codex 검토 (STEP 2.6 보다 먼저, 2026-11-07 시범)
+## STEP 2.7 — 발행 전 검토 (STEP 2.6 보다 먼저)
+
+미국 일간 설정이 true인 정규 실행은 STEP 2의 Claude 검토 지시를 따른다. 아래 기본 검토는 그 외의 경우에 적용한다.
 
 `.claude/PREPUB_REVIEW.md` 를 따른다 — 초안을 비공개 레포 `fdo2a/review-runner` 의 codex 검토에 보내고(REST 로 띄운다), 받은 지적을 근거와 대조해 고친 뒤 발행한다. **검토를 끝내지 못하면(실패·한도·25분 마감·고치다 막힘) 발행하지 않는다** — PREPUB_REVIEW §5 로 글을 세우고 끝낸다(STEP 2.6·3·3.5·4 없음, 뉴스·산업 브리프도 내지 않는다, 2026-11-22). 기다리는 동안 9분마다 `bash scripts/ci/run_lock.sh renew "$(cat /tmp/us-lock-key)"`. STEP 2.7 에서 STYLE_CLOSE 를 탔으면 STEP 2.6 은 건너뛴다. **판정 표시(`renew … judging`)를 단 뒤에는 STEP 3 이 「커밋하지 않고 잠금 해제」·`run_lock.sh release` 라고 하는 모든 자리가 PREPUB_REVIEW §5(세우기)다** — 그 문서의 판정 표시 절.
 
