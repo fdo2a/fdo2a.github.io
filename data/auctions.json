@@ -1,6 +1,6 @@
 {
   "report_date": "2026-12-15",
-  "generated": "2026-12-16 01:13 KST",
+  "generated": "2026-12-16 06:54 KST",
   "source": "TreasuryDirect TA_WS",
   "ok": true,
   "error": null,
@@ -40,7 +40,15 @@
       "demand_ko": "수요 강함",
       "tail_bp": null,
       "tail_status": "no_wi_source",
-      "yield_ref": null
+      "yield_ref": {
+        "tenor": "30Y",
+        "level": 5.233,
+        "bp": 0.0,
+        "date": "2026-12-15",
+        "source": "naver",
+        "basis": "cut_1600_et",
+        "stamp_et": "15:59"
+      }
     },
     {
       "date": "2026-12-08",
@@ -74,7 +82,15 @@
       "demand_ko": "수요 강함",
       "tail_bp": null,
       "tail_status": "no_wi_source",
-      "yield_ref": null
+      "yield_ref": {
+        "tenor": "10Y",
+        "level": 4.831,
+        "bp": -1.8,
+        "date": "2026-12-15",
+        "source": "naver",
+        "basis": "cut_1600_et",
+        "stamp_et": "15:59"
+      }
     }
   ],
   "next": [],
@@ -87,7 +103,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-15",
-    "collected_at": "2026-12-16T01:13:33+09:00",
+    "collected_at": "2026-12-16T06:54:54+09:00",
     "source": "TreasuryDirect TA_WS",
     "response": "ok",
     "required_ok": true,
