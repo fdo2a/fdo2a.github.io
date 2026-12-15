@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-15T11:03:36+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-15T11:41:25+00:00",
  "cutoff_at": "2026-12-15T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 585,
+  "harvest": 570,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
    "mk": "ok",
@@ -45,19 +45,19 @@
    "dailian": "ok"
   },
   "notes": [
-   "discover:585"
+   "discover:570"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 13478,
-   "out": 5307
+   "in": 38966,
+   "out": 10607
   }
  },
  "event": {
-  "topic_ko": "코픽스 3개월 연속 상승과 변동형 주담대 금리 역전",
+  "topic_ko": "코픽스 2년11개월 만의 최고치와 변동형 주담대 금리 상승",
   "query": "코픽스 주담대 2년",
   "trigger": []
  },
- "content_hash": "d73d948cc2358fdd"
+ "content_hash": "7e6ccf344230eeda"
 }
