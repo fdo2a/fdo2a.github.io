@@ -1,0 +1,33 @@
+# Arithmetic for us-2026-12-15 research cycle. Inputs: data/history/market.jsonl (daily closes), ws market_data.json, macro_lens.json
+import json, sys
+H = '/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows = {}
+for l in open(H):
+    r = json.loads(l); rows[r['report_date']] = r
+def px(d, grp, n): return rows[d][grp][n]
+def ret(d0, d1, grp, n): return (px(d1,grp,n)/px(d0,grp,n)-1)*100
+D = '2026-12-15'
+print('dates present:', [d for d in ('2026-12-10','2026-12-11','2026-12-14',D) if d in rows])
+spx = lambda d0: ret(d0, D, 'indices', 'S&P 500')
+# 1) NVDA guarantor hypothesis: 12/14 close -> 12/15 close
+nv = ret('2026-12-14', D, 'memory', 'Nvidia'); sp = spx('2026-12-14')
+eight = [('memory','Micron'),('memory','Western Digital'),('memory','Seagate'),('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum'),('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+e8 = sum(ret('2026-12-14', D, g, n) for g, n in eight)/8
+print(f'NVDA 12/14->12/15 {nv:.3f}% SPX {sp:.3f}% diff {nv-sp:.3f}pp ; 8 EW {e8:.3f}% ; threshold -4.78/+4.78')
+# 2) buildout vs chips: 12/11 close -> 12/15 close
+pw = [('ai_infra','GE Vernova'),('ai_infra','Vertiv')]; op = [('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+for g,n in pw+op: print(f'  {n} 12/11->12/15 {ret("2026-12-11",D,g,n):.3f}%')
+p = sum(ret('2026-12-11', D, g, n) for g, n in pw)/2; o = sum(ret('2026-12-11', D, g, n) for g, n in op)/3
+print(f'power EW {p:.3f}% optical EW {o:.3f}% diff {p-o:.3f}pp ; SPX 12/11->12/15 {spx("2026-12-11"):.3f}% ; threshold +-6.55')
+pd = sum(ret('2026-12-14', D, g, n) for g, n in pw)/2; od = sum(ret('2026-12-14', D, g, n) for g, n in op)/3
+print(f'  12/15 day: power {pd:.3f}% optical {od:.3f}% diff {pd-od:.3f}pp')
+# 3) PPI/retail hypothesis: 2Y cut
+md = json.load(open('/home/user/ws/market_data.json')); ml = json.load(open('/home/user/ws/macro_lens.json'))
+y2 = md['yields']['2Y']; print('2Y cut', y2['level'], y2['date'], y2['stamp_et'], y2['basis'], 'bp', round(y2['bp'],1))
+print(f'2Y vs 12/10 cut 4.769: {(y2["level"]-4.769)*100:.1f}bp ; gap to support 4.674: {(y2["level"]-4.674)*100:.1f}bp ; to weaken 4.864: {(4.864-y2["level"])*100:.1f}bp')
+print('ff_post_m1', ml['rows']['ff_post_m1']['value'], ml['rows']['ff_post_m1']['observed_at'], 'vs 4.27 cond; 12/14 4.35')
+print('ff_implied_6m', ml['rows']['ff_implied_6m']['value'], 'gap_6m', ml['rows']['ff_gap_6m']['value'])
+print(f'SPX 12/10->12/15 {spx("2026-12-10"):.3f}% (5% undecidable band)')
+y = md['yields']; print('curve bp', {k: round(y[k]['bp'],1) for k in y}, '2s10s', round(md['spread_2s10s_bp'],1), '5s30s', round(md['spread_5s30s_bp'],1))
+# day context
+print('8EW 12/15 vs SPX', round(e8-sp,3))

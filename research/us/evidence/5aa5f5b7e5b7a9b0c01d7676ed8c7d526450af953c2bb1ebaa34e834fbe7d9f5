@@ -1,0 +1,16 @@
+dates present: ['2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15']
+NVDA 12/14->12/15 -3.559% SPX -1.305% diff -2.255pp ; 8 EW -0.194% ; threshold -4.78/+4.78
+  GE Vernova 12/11->12/15 3.100%
+  Vertiv 12/11->12/15 -2.362%
+  Marvell 12/11->12/15 0.202%
+  Coherent 12/11->12/15 -1.814%
+  Lumentum 12/11->12/15 1.827%
+power EW 0.369% optical EW 0.072% diff 0.297pp ; SPX 12/11->12/15 -2.444% ; threshold +-6.55
+  12/15 day: power -0.508% optical 0.843% diff -1.351pp
+2Y cut 4.681 2026-12-15 15:59 cut_1600_et bp -3.8
+2Y vs 12/10 cut 4.769: -8.8bp ; gap to support 4.674: 0.7bp ; to weaken 4.864: 18.3bp
+ff_post_m1 4.345 2026-12-15 vs 4.27 cond; 12/14 4.35
+ff_implied_6m 4.615 gap_6m 49.0
+SPX 12/10->12/15 -2.173% (5% undecidable band)
+curve bp {'2Y': -3.8, '5Y': -2.7, '10Y': -1.8, '30Y': 0.0} 2s10s 15.0 5s30s 57.1
+8EW 12/15 vs SPX 1.111
