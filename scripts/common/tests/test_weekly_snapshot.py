@@ -1,0 +1,128 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.ci import weekly_snapshot as W
+
+KEY = "2026-W50"
+STAMP = "2026-12-12T06:07:00+00:00"
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value))
+
+
+def fixture(root):
+    for m, base in (("us", ""), ("kr", "kr/")):
+        write(root / (base + "weekly.json"), [])
+        write(root / f"{base}data/weekly/{KEY}.json", dict(key=KEY, complete=True, span="weekly",
+              start_date="2026-12-07", end_date="2026-12-11"))
+    write(root / "data/market_holidays.json", {m: dict(dates=[], valid_through="2026-12-31")
+                                              for m in ("us", "kr")})
+    write(root / f"data/weekly_ext/{KEY}.json", dict(key=KEY, end_date="2026-12-11"))
+
+
+@pytest.mark.parametrize("kind", ["kr-weekly", "us-weekly"])
+def test_weekly_prepublication_requires_closed_sessions(tmp_path, kind):
+    fixture(tmp_path)
+    assert W.validate(tmp_path, kind, KEY, STAMP)["end_date"] == "2026-12-11"
+    with pytest.raises(ValueError):
+        W.validate(tmp_path, kind, KEY, "2026-12-11T01:00:00+00:00")
+
+
+@pytest.mark.parametrize("path", [".git", f"weekly/{KEY}.html", f"data/weekly_ext/{KEY}.insight.json",
+                                 "reviews/prepublish/us-weekly/2026-12-11.json"])
+def test_reject_published_answers(tmp_path, path):
+    fixture(tmp_path)
+    write(tmp_path / path, {})
+    with pytest.raises(ValueError):
+        W.validate(tmp_path, "us-weekly", KEY, STAMP)
+
+
+def test_kr_retry_has_own_listing_and_does_not_require_us_diagnosis(tmp_path):
+    fixture(tmp_path)
+    write(tmp_path / "weekly.json", [dict(key=KEY)])
+    (tmp_path / f"data/weekly_ext/{KEY}.json").unlink()
+    W.validate(tmp_path, "kr-weekly", KEY, STAMP)
+    write(tmp_path / "kr/weekly.json", [dict(key=KEY)])
+    with pytest.raises(ValueError):
+        W.validate(tmp_path, "kr-weekly", KEY, STAMP)
+
+
+def test_stale_scorecard_week(tmp_path):
+    fixture(tmp_path)
+    write(tmp_path / f"data/weekly/{KEY}.json", dict(key="2026-W49"))
+    with pytest.raises(ValueError):
+        W.validate(tmp_path, "kr-weekly", KEY, STAMP)
+
+
+def test_writer_cannot_substitute_files(tmp_path):
+    (tmp_path / "trial").mkdir()
+    (tmp_path / "draft").write_text("not the draft")
+    (tmp_path / "trial/body.html").symlink_to(tmp_path / "draft")
+    (tmp_path / "trial/meta.json").write_text("{}")
+    with pytest.raises(ValueError):
+        W.writer_files(tmp_path, "us-weekly")
+
+
+def test_weekly_mode_is_explicit_and_only_weekly(tmp_path):
+    from scripts.ci import codex_report_replay as R
+    with pytest.raises(ValueError, match="weekly mode"):
+        R.replay(tmp_path, "us", "2026-12-11", "pin", tmp_path, None, 1, weekly_preflight=True)
+
+
+@pytest.mark.parametrize("change", ["writer", "inputs", "clock", "mode", "published", None])
+def test_independent_assembly_must_match(monkeypatch, tmp_path, change):
+    reference = dict(mode=W.MODE, published=False, as_of=STAMP, writer={"body.html": "original"},
+                     inputs={"recap": "expected"})
+    mutation = dict(writer={}, inputs={}, as_of="bad", mode="historical", published=True)
+    if change:
+        key = "as_of" if change == "clock" else change
+        reference[key] = mutation[key]
+    monkeypatch.setattr(W, "prepare", lambda *a: {"recap": "expected"})
+    monkeypatch.setattr(W, "assemble", lambda *a: b"ok" if a[-1] else b"bad")
+    monkeypatch.setattr(W, "digests", lambda *a: {"recap": "expected"})
+    if change:
+        with pytest.raises(ValueError):
+            W.verify(tmp_path, "us-weekly", KEY, STAMP, reference, b"ok")
+    else:
+        assert W.verify(tmp_path, "us-weekly", KEY, STAMP, reference, b"ok") == reference["inputs"]
+
+
+def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
+    from scripts.ci import codex_report_replay as R, report_handoff as H
+    pin = "1"*40
+    monkeypatch.setattr(R, "git", lambda root, *args: STAMP if args[0] == "show" else pin)
+    monkeypatch.setattr(R, "unpack", lambda *a: None)
+    monkeypatch.setattr(R, "prepare_inputs", lambda *a, **kw: "prepared")
+    monkeypatch.setattr(W, "prepare", lambda *a: {})
+    monkeypatch.setattr(W, "assemble", lambda work, kind, key, fields: fields["body.html"].encode())
+    monkeypatch.setattr(R.subprocess, "run", lambda cmd, **kw: R.subprocess.CompletedProcess(cmd, 0))
+
+    def author(work, prompt, result, timeout):
+        body = work / "trial/body.html"
+        if body.exists():
+            assert body.read_bytes() == (work / "trial/first.html").read_bytes() == b"first"
+            body.write_text("corrected")
+        else:
+            body.write_text("first")
+            (work / "trial/meta.json").write_text("{}")
+
+    def review(work, prompt, **kw):
+        revised = (work / "trial/draft.html").read_bytes() == b"corrected"
+        return dict(verdict="approved" if revised else "changes_required", findings=[])
+
+    monkeypatch.setattr(R, "codex", author)
+    monkeypatch.setattr(R.claude_review, "review", review)
+    out = tmp_path / "result"
+    R.replay(tmp_path, "us-weekly", KEY, pin, out, 10, 2, weekly_preflight=True)
+    proof = json.loads((out / "replay.json").read_bytes())
+    files = [out / f"attempt-{i}/{name}" for name, i in
+             (("draft.html", 1), ("draft.html", 2), ("review.json", 2), ("review.json", 1))]
+    args = (tmp_path, "us-weekly", KEY, pin, pin, proof, *(f.read_bytes() for f in files))
+    assert H.verify_weekly_trial(*args) == b"corrected"
+    proof["first_attempt"]["writer"]["body.html"] = "substituted"
+    with pytest.raises(H.Hold):
+        H.verify_weekly_trial(*args)

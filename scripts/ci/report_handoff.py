@@ -173,3 +173,38 @@ def _verify_daily_sources(source, kind, key, pin, draft, evidence):
             validate_evidence(root, kind, draft, evidence)
         except (ValueError, OSError) as exc:
             raise Hold("Daily evidence cannot be reproduced") from exc
+
+
+def verify_weekly_trial(source, kind, key, pin, harness, proof, first, draft, review, prior):
+    """Rebuild both weekly submissions from a prepublication archive. Never publish here."""
+    import tempfile
+    from pathlib import Path
+    from scripts.ci import weekly_snapshot as weekly
+    from scripts.ci.codex_report_replay import git, unpack
+
+    verify_trial(kind, key, pin, harness, proof, first, draft, review)
+    if kind not in weekly.KINDS or proof.get("mode") != weekly.MODE:
+        raise Hold("Not a weekly preflight")
+    as_of = git(source, "show", "-s", "--format=%cI", pin)
+    pairs = [(proof, draft)]
+    try:
+        if proof["attempt"] == 2:
+            initial = proof["first_attempt"]
+            if (initial["attempt"] != 1 or initial["review_sha256"] != sha256(prior).hexdigest()
+                    or initial["review"] != json.loads(prior)["verdict"]
+                    or initial["review"] not in {"changes_required", "approved"}
+                    or initial["draft_sha256"] != proof["first_sha256"]
+                    or any(initial[k] != proof[k] for k in ("kind", "key", "inputs", "input_commit",
+                           "harness_commit", "gate_commit", "author", "reviewer", "first_sha256"))):
+                raise Hold("Invalid initial submission")
+            pairs.append((initial, first))
+        elif prior != review:
+            raise Hold("Unexpected first verdict")
+        for receipt, html in pairs:
+            with tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                unpack(source, pin, work)
+                weekly.verify(work, kind, key, as_of, receipt, html)
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        raise Hold("Could not reconstruct weekly evidence") from exc
+    return draft
