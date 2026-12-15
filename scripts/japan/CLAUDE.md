@@ -11,7 +11,7 @@ One post per week, on the day MOF posts Friday's JGB curve (next Tokyo business 
 | `core.py` | Core rows, curve, flows, hedged proxy, positioning, equities, fixed A/B signals. Pure |
 | `render.py` | Tables, body contract (`SECTIONS`, `<!--T:name-->`), assembly |
 | `gate.py` | Publish gate; CLI `scripts/check_japan.py` |
-| `news.py` + `scripts/fetch_japan_news.py` | 「이번 주 뉴스」: Yahoo!ファイナンス category lists (`__PRELOADED_STATE__`, paged) + BOJ + NLI → `japan/data/news/<date>.json`, summaries only. Actions `collect-japan-news.yml` |
+| `news.py` + `scripts/fetch_japan_news.py` | 「이번 주 뉴스」: Yahoo!ファイナンス category lists (`__PRELOADED_STATE__` or `self.__next_f` category data, paged) + BOJ + NLI → `japan/data/news/<date>.json`, summaries only. Actions `collect-japan-news.yml` |
 
 ## Invariants
 
