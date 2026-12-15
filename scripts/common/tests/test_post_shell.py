@@ -231,3 +231,15 @@ def test_a_normal_post_is_byte_identical_with_or_without_late_false():
 def test_a_late_post_needs_a_later_publish_date(bad):
     meta = dict({'title': _META['us'].format(d='2026-11-24'), 'summary': '요약.'}, **bad)
     assert any('late' in e for e in S.validate('us', '2026-11-24', meta, _BODY))
+
+
+def test_us_daily_blank_lines_are_spaced_only_inside_prose():
+    body = ('<h1>시황</h1><p>주식<br/><br/>채권<br/>금리</p><table><tr><td>가<br><br>나</td></tr></table>'
+            '<!--<p>가<br><br>나</p>-->')
+    spaced = S._space_paragraphs(body)
+    assert spaced == body.replace('<br/><br/>', '<span class="prose-break"><br/><br/></span>')
+    assert S._space_paragraphs(spaced) == spaced
+    meta = {'title': '시장', 'summary': '시황'}
+    assert spaced in S.render('us', '2026-12-15', meta, body)
+    for market in ('news', 'kr'):
+        assert body in S.render(market, '2026-12-15', meta, body)

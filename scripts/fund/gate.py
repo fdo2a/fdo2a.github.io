@@ -113,9 +113,8 @@ class _Doc(HTMLParser):
     def __init__(self, html, block_attr):
         super().__init__(convert_charrefs=True)
         self.html, self.block_attr = html, block_attr
-        self.offsets = [0]
-        for line in html.splitlines(keepends=True):
-            self.offsets.append(self.offsets[-1] + len(line))
+        # HTMLParser.getpos() counts LF only, even in text containing U+2028 or a bare CR.
+        self.offsets = [0] + [m.end() for m in re.finditer('\n', html)]
         self.stack, self.nodes, self.void_dups = [], [], []
         self.feed(html)
         self.close()

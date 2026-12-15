@@ -10,6 +10,7 @@
 - 어림선 `|lvl` 은 쓴 유효 자리로 내린다(7,323.63 → 「7,300선」).
 - 단위는 칸의 허용 집합·환산표(`Fact.units`·`Fact.conv`) 안에서만. 배율(억·B)은 쓴 배율 그대로.
 - 관측일이 글 날짜와 다른 칸(stale)은 채우고 바로 뒤에 기준일을 찍는다(`<span data-asof="D">(M월 D일 기준)</span>`).
+  미국 일간에서는 같은 문장의 연속된 같은 날짜를 첫 칸에만 표시하고 나머지 수치 바로 뒤에도 글자 없는 data-asof를 단다.
   표 칸(td·th) 안은 찍지 않는다 — 표는 기준일 열과 표 대조(`check_numbers`)가 맡는다.
 - invalid·풀 수 없는 칸·표식 하나에 수량이 정확히 하나가 아닌 것은 채우지 않고 되돌린다.
 - 제목·og 설명: meta.json 의 `title_refs`·`summary_refs`(숫자 순서대로의 칸 이름) → og:title·og:description meta 의
@@ -54,8 +55,23 @@ def asof_text(date):
     return f'({int(date[5:7])}월 {int(date[8:10])}일 기준)'
 
 
-def asof_span(date):
-    return f'<span data-asof="{date}">{asof_text(date)}</span>'
+def asof_span(date, *, repeat=False):
+    label = '' if repeat else asof_text(date)
+    return f'<span data-asof="{date}">{label}</span>'
+
+
+ASOF_SHARE_FROM = '2026-12-15'
+# 문장 끝과 다른 날짜를 건너지 않는다. 1주간·5거래일은 관측일이 아닌 비교 기간이다.
+_DATE_BREAK = re.compile(r'[!?。！？…]|(?<!\d)\.|\.(?!\d)|\d\s*(?:년|월|일(?!간))|\d{1,4}[-/]\d')
+
+
+def share_asof(market, date):
+    return market == 'us' and date >= ASOF_SHARE_FROM
+
+
+def same_asof_sentence(gap):
+    # 두 칸 사이의 원문. 다른 태그가 끼면 보수적으로 날짜를 다시 표시한다.
+    return '<' not in gap and not _DATE_BREAK.search(S.norm(_html.unescape(gap)))
 
 
 def note_text(note):
@@ -256,6 +272,8 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
     masked = _masked(html)
     sections = P.top_sections(html)
     out, pos = [], 0
+    sharing = share_asof(market, date)
+    previous_asof = None
     for m in _REF.finditer(masked):
         s, e = m.start(), m.end()
         raw = html[s:e]
@@ -272,7 +290,8 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
         zname, mode = Z.zone_of(zones, sec)
         slot = {'where': 'body', 'section': sec, 'zone': zname, 'mode': mode, 'ref': ref,
                 'written': _html.unescape(inner)}
-        out.append(html[pos:s])
+        gap = html[pos:s]
+        out.append(gap)
         pos = e
         new_inner, asof, note = inner, None, ''
         try:
@@ -294,8 +313,16 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
         if old:
             pos += old.end()
         if asof:
-            out.append(asof_span(asof))
+            repeat = previous_asof == asof and same_asof_sentence(gap)
+            out.append(asof_span(asof, repeat=repeat))
             slot['asof'] = asof
+            if repeat:
+                slot['asof_shared'] = True
+        previous_asof = None
+        if sharing and asof:
+            start = _para_at(masked, s)
+            if start is not None and re.match(r'<p\b', masked[start:start + 3], re.I):
+                previous_asof = asof
         # 표지(「당일 잠정」) — 코드가 찍은 옛 표지는 늘 지우고(멱등), 손으로 쓴 같은 글자는 그 표지 칸 뒤에서만 맡는다.
         # 한 문단에 한 번(첫 칸 뒤) — 그 문단의 오늘 행은 모두 같은 상태다
         old = _NOTE.match(html[pos:])
@@ -324,6 +351,7 @@ def fill(html, datadir, date, repo, meta=None, ledger=None, terms=None, zones=No
                       'changed': sum(1 for x in slots if not x.get('problem') and x.get('filled') != x.get('written')),
                       'stale_stamped': sum(1 for x in slots if x.get('asof')), 'problems': len(problems),
                       'blocking': sum(1 for x in problems if x.get('blocking')),
+                      **({'asof_shared': sum(1 for x in slots if x.get('asof_shared'))} if sharing else {}),
                       **({'note_stamped': sum(1 for x in slots if x.get('note'))} if market in ('kr', 'kr-weekly') else {})},
            'problems': problems, 'slots': slots}
     return new, rep

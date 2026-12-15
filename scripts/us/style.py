@@ -620,6 +620,12 @@ def is_desk_register(html):
     return bool(_BODY_REGISTER.search(html or ''))
 
 
+# 미국 일간에서 실제로 반복된 표현. 같은 문구도 문단마다 따로 보여 준다.
+_US_FINANCE = re.compile(
+    r'\d{1,2}월 (?:금리 )?인[상하] 가격|선물이 넣은|같은 비중 수익률|판단을 다시 연다|'
+    r'매크로가 (?:가장 강하게 )?미는|방향을 (?:올린다|내린다)')
+
+
 def _desk_findings(html, texts):
     out = []
     prose_sentences = [sent for text in texts for sent in sentences(text)]
@@ -683,6 +689,13 @@ def _desk_findings(html, texts):
 
     # 기사 요약(KR `data-news` 블록)은 작성자의 분석 언어가 아니다 — 기사 속 후보·질문은 제 뜻이다.
     own = [_text(p) for p in _prose_html(_NEWS_ITEM.sub(' ', html))]
+    if re.search(r'<div\b[^>]*\sdata-asset-view\b', body, re.I):
+        for i, paragraph in enumerate(own, 1):
+            matches = _US_FINANCE.findall(paragraph)
+            if matches:
+                phrases = ', '.join(f'「{x}」' for x in matches)
+                out.append(_finding('us_finance', len(matches),
+                                    f'미국 일간 본문 {i}번째 문단의 금융 표현 {phrases}', 'warn'))
     research = [h for t in own for h in _research_hits(t)]
     allowance = research_allowance(' '.join(own))
     if len(research) > allowance:

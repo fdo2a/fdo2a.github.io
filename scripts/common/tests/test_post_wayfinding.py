@@ -278,3 +278,33 @@ def test_current_chip_is_scrolled_into_view_on_mobile(browser):
         return [a.getAttribute('href'), r.left >= m.left, r.right <= m.right]; }""")
     assert got == ['#s5', True, True]
     page.close()
+
+
+@pytest.mark.parametrize('width', [390, 560, 561, 820, 1023, 1024, 1280])
+def test_asset_view_matches_body_spacing(browser, width):
+    body = ('<h1>시장</h1><div class="card" data-asset-view><h3>전망</h3>'
+            '<p>첫 문단</p><p>다음 문단</p><div class="mt-strip"></div>'
+            '<p><strong>주식</strong> 전망</p><p>채권 전망</p><table></table>'
+            '<ul><li>주식 전망</li><li>채권 전망</li></ul></div>'
+            '<ul><li>다른 목록</li></ul>'
+            '<div class="fed-quote"><p class="fed-trans">인용</p><p class="caption">출처</p></div>'
+            '<p id="split"><span>앞</span><br><br><span>뒤</span></p>')
+    html = colorize.apply(R.enhance_html(S.render('us', '2026-12-15', META, body)))
+    page = _open(browser, html, width)
+    try:
+        styles = page.locator('[data-asset-view] p, [data-asset-view] li').evaluate_all("""els =>
+          els.map(el => {
+            const s = getComputedStyle(el)
+            return [s.fontSize, s.lineHeight, s.maxWidth, el.offsetLeft, parseFloat(s.marginBottom)]
+          })""")
+        assert len(styles) == 6 and all(s[:-1] == styles[0][:-1] for s in styles)
+        full = 13 if width <= 560 else 15
+        assert [s[-1] for s in styles] == [full / 2, full] * 3
+        assert page.locator('[data-asset-view] + ul').evaluate('el => getComputedStyle(el).listStyleType') != 'none'
+        assert page.locator('.fed-trans').evaluate('el => getComputedStyle(el).marginBottom') == '6px'
+        ratio = page.locator('#split').evaluate("""el =>
+          (el.lastElementChild.getBoundingClientRect().top - el.firstElementChild.getBoundingClientRect().top)
+          / parseFloat(getComputedStyle(el).lineHeight)""")
+        assert ratio == pytest.approx(1.5, abs=.05)
+    finally:
+        page.close()

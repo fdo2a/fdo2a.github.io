@@ -261,6 +261,7 @@ class Classifier:
         if self.news_slots:
             self._titles, self._rows = titles, _table_rows(blocks)
         for b, qs in per_block:
+            previous_asof = None
             sents = S.sentences(b.text)
             for q in qs:
                 self._fact = None
@@ -270,7 +271,7 @@ class Classifier:
                 it = S.Item(q, cls, why, 'body', key, idx,
                             full_sentence=' '.join(b.text[a:e].split()), in_code=_in_code(b, q))
                 if self.blocking:
-                    self._annotate(it, b, q, titles)
+                    previous_asof = self._annotate(it, b, q, titles, previous_asof)
                 items.append(it)
         # 제목·메타 — 같은 인쇄 꼴의 본문 수량 칸을 물려받는다(U·X 이면 U)
         shown = {}
@@ -314,7 +315,8 @@ class Classifier:
 
     # ── 막는 판(숫자는 코드가 채운다 1차) ──
 
-    def _annotate(self, it, b, q, titles):
+    def _annotate(self, it, b, q, titles, previous_asof):
+        from us import fill as FL
         segs = b.segs_in(q.start, q.end)
         stack = segs[0].stack if segs else []
         sec = next((n for n in stack if n.tag == 'section'), None)
@@ -326,17 +328,34 @@ class Classifier:
         it.detail.update(zone=(name, mode))
         it.detail['ref'] = any('data-ref' in n.attrs for st in S.markers_over(b, q) for n in st)
         self._take_fact(it)
-        if it.detail.get('stale') and not any(n.tag in ('td', 'th') for n in stack):
-            # 관측일이 글 날짜와 다른 칸 — 숫자 바로 뒤에 코드가 찍은 기준일이 있어야 한다(fill_numbers)
-            nxt = b.segs_in(q.end, q.end + 1)
-            ok = bool(nxt) and any(n.attrs.get('data-asof') == it.detail['stale'] for n in nxt[0].stack) and \
-                b.text[q.end:].startswith(_asof_text(it.detail['stale']))
+        stale = it.detail.get('stale')
+        marker = next((n for n in stack if 'data-ref' in n.attrs), None)
+        prior = previous_asof
+        if it.detail['ref']:
+            previous_asof = None
+        if stale and not any(n.tag in ('td', 'th') for n in stack):
+            # 수치마다 원자료의 관측일과 바로 뒤 표식을 대조한다. 빈 표식은 같은 문장의
+            # 직전 칸이 같은 날짜로 검증됐을 때만 인정한다. 다른 칸이나 문단에서 연결이 끊긴다.
+            if marker and FL.share_asof(self.inp.market, self.inp.date):
+                stamp = FL.asof_span(stale)
+                in_p = any(n.tag == 'p' for n in stack)
+                if not self.html.startswith(stamp, marker.end) and in_p and prior and prior[0] == stale:
+                    if FL.same_asof_sentence(self.html[prior[1]:marker.start]):
+                        stamp = FL.asof_span(stale, repeat=True)
+                ok = (marker.tag == 'span' and self.html.endswith('</span>', 0, marker.end)
+                      and self.html.startswith(stamp, marker.end))
+                if ok and in_p:
+                    previous_asof = (stale, marker.end + len(stamp))
+            else:
+                ok = (any(n.attrs.get('data-asof') == stale for n in b.stack_at(q.end))
+                      and b.text.startswith(_asof_text(stale), q.end))
             if not ok:
                 it.detail['no_asof'] = True
         note = it.detail.get('note')
         if note and not any(n.tag in ('td', 'th') for n in stack) and not self._note_in_block(b, note):
             # KR 「당일 잠정」 — 채우기가 그 문단의 첫 칸 뒤에 한 번 찍는다. 문단 안에 코드가 찍은 표지가 있어야 한다
             it.detail['no_note'] = True
+        return previous_asof
 
     @staticmethod
     def _note_in_block(b, note):

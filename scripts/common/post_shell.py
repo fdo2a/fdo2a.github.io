@@ -94,10 +94,18 @@ def plain(fragment):
     return re.sub(r'\s+', ' ', unescape(_TAG.sub('', fragment))).strip()
 
 
-def css(market):
+def _daily_spacing(market, date):
+    return market == 'us' and date and date >= '2026-12-15'
+
+
+def css(market, date=None):
     name = MARKETS.get(market, {}).get('css', market)
-    return ((CSS_DIR / f'{name}.css').read_text(encoding='utf-8')
+    base = ((CSS_DIR / f'{name}.css').read_text(encoding='utf-8')
             + (CSS_DIR / 'wayfinding.css').read_text(encoding='utf-8'))
+    # US news and both Japan renderers also use the undated base stylesheet.
+    if _daily_spacing(market, date):
+        base += (CSS_DIR / 'us_daily.css').read_text(encoding='utf-8')
+    return base
 
 
 # Stylesheets earlier posts were published with. Gates that trust "what the shell renders"
@@ -234,7 +242,7 @@ def validate(market, date, meta, body):
     n = len(_H1.findall(body))
     if n != 1:
         errors.append(f'<h1> 은 헤드라인 카드에 정확히 하나다 (지금 {n}개)')
-    base = _selectors(css(market))
+    base = _selectors(css(market, date))
     for block in _STYLE.findall(body):
         clash = sorted(_selectors(block) & base)
         if clash:
@@ -267,9 +275,27 @@ def late_note(meta):
             f'{pub.year}년 {pub.month}월 {pub.day}일</p>')
 
 
+_PROSE_BREAK = re.compile(r'<br\s*/?>\s*<br\s*/?>', re.I)
+
+
+def _space_paragraphs(body):
+    """Keep both line breaks in the source, but size their blank line as a block."""
+    masked = post_parts._blank(body)
+    out, start = [], 0
+    for p in re.finditer(r'<p\b[^>]*>(.*?)</p>', masked, re.I | re.S):
+        for m in _PROSE_BREAK.finditer(masked, *p.span(1)):
+            pair = body[m.start():m.end()]
+            if _PROSE_BREAK.fullmatch(pair) and not body.endswith('<span class="prose-break">', 0, m.start()):
+                out.extend((body[start:m.start()], '<span class="prose-break">', pair, '</span>'))
+                start = m.end()
+    return ''.join(out) + body[start:]
+
+
 def render(market, date, meta, body):
     """The complete document. Call `validate` first; this does not re-check."""
     cfg = MARKETS[market]
+    if _daily_spacing(market, date):
+        body = _space_paragraphs(body)
     if post_parts.applies(market, date):
         body = post_parts.mark(body, market)
     day = _date.fromisoformat(date)
@@ -315,7 +341,7 @@ def render(market, date, meta, body):
         f'<meta property="og:description" content="{escape(summary)}">\n'
         f'<title>{escape(title)}</title>\n'
         f'<script type="application/ld+json">\n{ld_text}\n</script>\n'
-        f'{MARKER}\n{FONT_LINK}\n<style>\n{css(market)}</style>\n{ANALYTICS}\n</head>\n'
+        f'{MARKER}\n{FONT_LINK}\n<style>\n{css(market, date)}</style>\n{ANALYTICS}\n</head>\n'
         # US·KR 일간은 PM 이 읽는 -다 문서다 — check_style 이 이 선언을 보고 데스크 검사를 건다.
         f'<body data-register="da">\n<div class="topbar">{topbar}</div>\n{nav}\n'
         f'<div class="doc">{body}</div>\n{footer(market, date)}\n</body>\n</html>\n'

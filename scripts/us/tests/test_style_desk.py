@@ -341,3 +341,17 @@ def test_inline_source_is_a_warning_not_a_block():
 def test_outlet_name_that_is_also_a_common_noun_is_only_flagged_in_brackets():
     assert 'inline_source' not in keys(desk('<p>한국경제는 수출 회복에도 내수가 부진하다.</p>'))
     assert 'inline_source' in keys(desk('<p>내수가 부진하다는 분석이 나왔다(한국경제).</p>'), 'warn')
+
+
+def test_us_daily_repeated_finance_wording_is_advisory_and_located():
+    body = ('<div data-asset-view><p>선물이 넣은 1월 인상 가격이다.</p>'
+            '<p>같은 비중 수익률과 1월 인상 가격을 비교했다.</p></div>')
+    def notes(doc):
+        return [f for f in findings(doc) if f['key'] == 'us_finance']
+    assert not notes(desk(body.replace('data-asset-view', '')))
+    assert not notes(plain(body))
+    hits = notes(desk(body))
+    assert len(hits) == 2 and all(f['level'] == 'warn' for f in hits)
+    assert all('1월 인상 가격' in f['message'] for f in hits)
+    assert hits[0]['message'] != hits[1]['message']
+    assert not notes(desk('<div data-asset-view><p>선물에 반영된 금리 인상 기대와 동일가중 수익률을 비교했다.</p></div>'))

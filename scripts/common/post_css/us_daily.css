@@ -1,0 +1,12 @@
+/* Consecutive paragraphs under one heading. Preserve the space before tables and headings. */
+.doc { --prose-gap:7.5px; }
+.doc p:not([class]):has(+ p:not([class])), [data-asset-view] li:has(+ li) { margin-bottom:var(--prose-gap); }
+.doc p .prose-break { display:block; height:0.9em; height:0.5lh; }
+
+/* Asset outlooks normally use paragraphs. Give a list the same metrics. */
+[data-asset-view] > :is(ul, ol) { list-style:none; margin:0; padding:0; }
+[data-asset-view] li { line-height:1.78; margin:0 0 15px; font-size:16px; }
+@media (max-width:560px) {
+  .doc { --prose-gap:6.5px; }
+  [data-asset-view] li { line-height:1.72; margin-bottom:13px; }
+}

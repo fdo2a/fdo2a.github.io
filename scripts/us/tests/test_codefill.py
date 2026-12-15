@@ -775,3 +775,59 @@ def test_check_set_threshold_outside_condition_paragraph_is_invalid_in_new_layou
     assert res['declared_set'] == ['5.5bp']
     # 막는 구역(주식)의 것은 위반으로 서고, 새 섹션 머리 문단의 것은 선언 목록에 못 든다(구역이 아직 막는 판이 아니다)
     assert [v.split(' [')[0] for v in res['violations']] == ['선언 무효'] and '7,300' in res['violations'][0]
+
+
+def test_asof_share_only_with_valid_date_in_same_sentence(tmp_path, monkeypatch):
+    monkeypatch.setattr(FL, "ASOF_SHARE_FROM", ON)
+    wd, d = wd_from(tmp_path, '2026-11-17_market_data.json')
+    a = span('md:session.global_close.asia.rows[닛케이].pct|abs', '2.42%')
+    b = span('md:session.global_close.asia.rows[항셍].pct', '+0.49%')
+    today = span('md:session.global_close.europe.rows[FTSE100].pct|abs', '1.76%')
+    stamp = FL.asof_span('2026-11-16')
+    share = '<span data-asof="2026-11-16"></span>'
+
+    def make(gap):
+        return do_fill(wd, d, section('오늘의 장', f'<p>{a}{gap}{b}였다.</p>'))[0]
+
+    filled = make('와 ')
+    assert filled.count(stamp) == filled.count(share) == 1
+    assert a + stamp in filled and b + share in filled
+    assert not check(wd, d, filled)['violations']
+    old = filled.replace(share, stamp)
+    assert not check(wd, d, filled, first=old)['violations']
+    assert not check(wd, d, old)['violations']
+    assert FL.fill(old, str(wd), d, REPO, ledger=[])[0] == filled
+    for bad in [filled.replace(stamp, ''), filled.replace(share, ''),
+                filled.replace(share, '<span data-asof="2026-11-15"></span>'),
+                filled.replace(share, ' ' + share), filled.replace(stamp, share),
+                filled.replace(stamp, ' ' + stamp),
+                filled.replace('11월 16일 기준', '11월 17일 기준')]:
+        assert '기준일 없음' in kinds(check(wd, d, bad))
+    for gap in ('였다. 이어 ', '다.<b>이후</b> ', '<br>', '</p><p>', ', 11월 15일에는 ', f', {today}, '):
+        split = filled.replace('와 ', gap)
+        assert '기준일 없음' in kinds(check(wd, d, split))
+        fixed = make(gap)
+        assert fixed.count(stamp) == 2 and share not in fixed
+        assert not check(wd, d, fixed)['violations']
+        assert FL.fill(split, str(wd), d, REPO, ledger=[])[0] == fixed
+    triple = make(f', {b}, ')
+    assert triple.count(stamp) == 1 and triple.count(share) == 2
+    assert len(check(wd, d, triple)['fills']) == 3
+    assert not check(wd, d, triple)['violations']
+    assert FL.fill(triple, str(wd), d, REPO, ledger=[])[0] == triple
+
+    from us.number_audit import _Stream
+    for sep in ('\r', '\u2028', '\r\n'):
+        shifted = filled.replace('<body', '앞' + sep + '뒤\n<body')
+        assert not check(wd, d, shifted)['violations']
+        first = next(n for n in _Stream(shifted).nodes if 'data-ref' in n.attrs)
+        assert shifted[first.start:first.end] == a
+    assert make('로 5거래일간 ').count(stamp) == 1
+    assert make('와 1주간 ').count(stamp) == 1
+    assert make('와 1개월간 ').count(stamp) == 1
+    assert not FL.share_asof('kr', d) and not FL.share_asof('us-news', d)
+    assert not FL.share_asof('us-weekly', d)
+    monkeypatch.undo()
+    assert FL.share_asof('us', '2026-12-15') and not FL.share_asof('us', '2026-12-14')
+    assert make('와 ') == old
+    assert '기준일 없음' in kinds(check(wd, d, filled))
