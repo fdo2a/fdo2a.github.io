@@ -581,3 +581,18 @@ def test_digest_lines_off_when_disabled_on_origin(env):
     git(env["work"], "fetch", "-q", "origin")
     got = R.digest_lines(env["work"], NOW, cache_dir=env["cache"])
     assert got[0].startswith("일본어판 — 지난 하루 발행 0편")
+
+
+def test_cloud_digest_uses_live_workflow_not_mac_or_trial(env, monkeypatch):
+    commit(env["work"], {"ja/config.json": json.dumps({"enabled": True, "executor": "cloud"})})
+    git(env["work"], "fetch", "-q", "origin")
+    runs = [{"displayTitle": "Japanese translations (trial)", "conclusion": "success"},
+            {"displayTitle": "Japanese translations (live)", "createdAt": NOW.isoformat(),
+             "conclusion": "failure", "status": "completed"}]
+    monkeypatch.setattr(R, "cloud_runs", lambda: runs)
+    got = " ".join(R.digest_lines(env["work"], NOW, cache_dir=env["cache"]))
+    assert "실패" in got and "하루 넘게" not in got
+    runs[1]["conclusion"] = "success"
+    assert "하루 넘게" in " ".join(R.cloud_summary({}, NOW + timedelta(days=2)))
+    runs.clear()
+    assert "확인하지 못" in " ".join(R.cloud_summary({}, NOW))

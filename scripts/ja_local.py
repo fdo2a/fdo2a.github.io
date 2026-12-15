@@ -158,19 +158,25 @@ def cmd_status(argv) -> int:
     a = ap.parse_args(argv)
     cfg = runner.load_config(a.root)
     ledger, why = state.load_ledger(a.root)
-    last, _ = state.read_json(Path(cache_dir()) / "last.json")
     now = datetime.now(KST)
     print(f"설정: {'켜짐' if cfg.enabled else '꺼짐 — ' + cfg.why}, start={cfg.start}")
     if why:
         print(f"원장: {why}")
-    for line in runner.summary(ledger, now, last if isinstance(last, dict) else None,
-                               runner.Local(cache_dir()).get("attempts.json")):
+    if cfg.executor == "cloud":
+        lines = runner.cloud_summary(ledger, now)
+    else:
+        last, _ = state.read_json(Path(cache_dir()) / "last.json")
+        lines = runner.summary(ledger, now, last if isinstance(last, dict) else None,
+                               runner.Local(cache_dir()).get("attempts.json"))
+    for line in lines:
         print(line)
     pages = ledger.get("pages") or {}
     for st in ("held", "pending", "notice"):
         for p, e in sorted(pages.items()):
             if isinstance(e, dict) and e.get("status") == st:
                 print(f"  {st:8} {p}  {e.get('reason') or ''}  ({e.get('updated') or '-'})")
+    if cfg.executor == "cloud":
+        return 0
     loc = runner.Local(cache_dir())
     att = loc.get("attempts.json")
     for name in ("budget.json", "limit.json", "ko_limit.json", "ko_missing.json", "auth.json", "review_calls.json"):
@@ -191,6 +197,9 @@ def cmd_retry(argv) -> int:
     ap.add_argument("path", nargs="?")
     ap.add_argument("--auth", action="store_true", help="로그인 만료 브레이크를 푼다(만료된 서비스에 다시 로그인한 뒤)")
     a = ap.parse_args(argv)
+    if not os.environ.get(CACHE_ENV) and runner.load_config(ROOT).executor == "cloud":
+        print("[ja] 클라우드 운영 중입니다. Mac의 재시도 기록은 변경하지 않았습니다.", file=sys.stderr)
+        return 1
     if a.auth:
         done = runner.clear_auth(cache_dir())
         print("[ja] 로그인 만료 브레이크를 풀었다 — 다음 tick 이 다시 부른다" if done else "[ja] 걸린 로그인 만료 브레이크가 없다")
