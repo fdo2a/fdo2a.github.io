@@ -109,3 +109,13 @@ def test_paired_review_of_original_restarts_japanese_approval(monkeypatch, tmp_p
     workflow.build(None, tmp_path, None, "test-input", prepared=tmp_path)
     assert calls[0] == (tmp_path, None, "")
     assert calls[1] == (None, {"rejected_draft": original, "review_required_changes": findings}, "recheck-1-")
+
+
+def test_repeated_unbound_figure_goes_back_to_the_author():
+    from scripts import jp_native_daily as flow
+    failure = "어느 원본에도 없는 수치가 본문에 있다: 8000 — 스냅샷 값만 쓴다"
+    assert not flow.repeated_unbound([failure])
+    assert flow.repeated_unbound([failure, failure.replace('8000', '15')]) == ["15", "8000"]
+    assert not flow.repeated_unbound([failure, "번역 오류"])
+    assert not flow.repeated_unbound(["번역 오류", "번역 오류"])
+    assert flow.repeated_unbound([failure, "다른 문제\n" + failure]) == ["8000"]
