@@ -139,7 +139,65 @@ def verify(work, kind, key, as_of, receipt, draft):
     if (receipt.get("mode") != MODE or receipt.get("published") is not False
             or receipt.get("as_of") not in allowed or prepare(work, kind, key, as_of) != receipt["inputs"]):
         raise ValueError("Weekly evidence mismatch")
+    if kind == "us-weekly" and receipt.get("guide_sha256") != sha256(us_sources(work, key).encode()).hexdigest():
+        raise ValueError("US weekly source guide mismatch")
     rebuilt = assemble(work, kind, key, receipt["writer"])
     if rebuilt is not None and rebuilt != draft:
         raise ValueError("Weekly assembly mismatch")
     return digests(work, receipt["inputs"])
+
+
+def us_sources(work, key):
+    """A compact reading guide to original, date-bounded observations on this pin."""
+    work = work.resolve()
+    def read(path):
+        file = work/path
+        if file.resolve() != file or not file.is_file():
+            raise ValueError("Missing or linked source")
+        return file.read_bytes()
+
+    def load(path):
+        return json.loads(read(path))
+
+    agg = load(f"data/weekly/{key}.json")
+    start, end = agg["start_date"], agg["end_date"]
+    data = load("data/market_data.json")
+    lens = load("data/macro_lens.json")
+    ext = f"data/weekly_ext/{key}.json"
+    external = load(ext)
+    if data["report_date"] != end or lens["report_date"] != end:
+        raise ValueError("Missing week-end research data")
+    drivers = data["yield_drivers"]["rows"]
+    def recent(rows, field):
+        dated = [row for row in rows if date.fromisoformat(row[field]) <= date.fromisoformat(end)]
+        if not dated:
+            raise ValueError("Unverified external series")
+        return sorted(dated, key=lambda row: row[field])[-8:]
+
+    quotes = load("data/yields_1600.json")
+    index = {}
+    for line in read("research/us/ledger.jsonl").splitlines():
+        row = json.loads(line)
+        day = row.get("report_date", "")
+        if not start <= day <= end:
+            continue
+        for item in row["sources"]:
+            name = item["sha256"]
+            if (len(name) != 64 or any(c not in "0123456789abcdef" for c in name)
+                    or item["snapshot"] != "evidence/"+name):
+                raise ValueError("Invalid weekly evidence address")
+            if sha256(read("research/us/evidence/"+name)).hexdigest() != name:
+                raise ValueError("Missing or altered weekly evidence")
+            index.setdefault(day, set()).add(name)
+    guide = {
+        "data/market_data.json yield_drivers.rows": {k: drivers[k] for k in ("hy_spread", "real_10y")},
+        "data/macro_lens.json rows.nfci": lens["rows"]["nfci"],
+        "data/yields_1600.json": {k: v for k,v in quotes.items() if start <= k <= end},
+        ext+" jgb": recent(external["jgb"], "date"),
+        ext+" mof_flows": recent(external["mof_flows"], "week_end"),
+        "research/us/evidence/ by ledger date": {k: sorted(v) for k,v in index.items()},
+    }
+    encoded = json.dumps(guide, ensure_ascii=False, sort_keys=True)
+    if not all(guide.values()) or len(encoded.encode()) > 32000:
+        raise ValueError("Incomplete or oversized US weekly source guide")
+    return encoded

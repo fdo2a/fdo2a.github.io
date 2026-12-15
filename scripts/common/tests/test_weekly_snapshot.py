@@ -75,7 +75,9 @@ def test_weekly_mode_is_explicit_and_only_weekly(tmp_path):
 
 @pytest.mark.parametrize("change", ["writer", "inputs", "clock", "mode", "published", None])
 def test_independent_assembly_must_match(monkeypatch, tmp_path, change):
-    reference = dict(mode=W.MODE, published=False, as_of=STAMP, writer={"body.html": "original"},
+    from hashlib import sha256
+    monkeypatch.setattr(W,"us_sources",lambda *args: "guide")
+    reference = dict(guide_sha256=sha256(b"guide").hexdigest(),mode=W.MODE, published=False, as_of=STAMP, writer={"body.html": "original"},
                      inputs={"recap": "expected"})
     mutation = dict(writer={}, inputs={}, as_of="bad", mode="historical", published=True)
     if change:
@@ -93,6 +95,7 @@ def test_independent_assembly_must_match(monkeypatch, tmp_path, change):
 
 def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
     from scripts.ci import codex_report_replay as R, report_handoff as H
+    monkeypatch.setattr(W, "us_sources", lambda *args: "unique test source guide")
     pin = "1"*40
     monkeypatch.setattr(R, "git", lambda root, *args: STAMP if args[0] == "show" else pin)
     monkeypatch.setattr(R, "unpack", lambda *a: None)
@@ -102,6 +105,7 @@ def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
     monkeypatch.setattr(R.subprocess, "run", lambda cmd, **kw: R.subprocess.CompletedProcess(cmd, 0))
 
     def author(work, prompt, result, timeout):
+        assert "unique test source guide" in prompt
         body = work / "trial/body.html"
         if body.exists():
             assert body.read_bytes() == (work / "trial/first.html").read_bytes() == b"first"
@@ -111,6 +115,7 @@ def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
             (work / "trial/meta.json").write_text("{}")
 
     def review(work, prompt, **kw):
+        assert "unique test source guide" in prompt
         revised = (work / "trial/draft.html").read_bytes() == b"corrected"
         return dict(verdict="approved" if revised else "changes_required", findings=[])
 
@@ -123,6 +128,11 @@ def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
              (("draft.html", 1), ("draft.html", 2), ("review.json", 2), ("review.json", 1))]
     args = (tmp_path, "us-weekly", KEY, pin, pin, proof, *(f.read_bytes() for f in files))
     assert H.verify_weekly_trial(*args) == b"corrected"
+    original = proof["guide_sha256"]
+    proof["guide_sha256"] = "substituted"
+    with pytest.raises(H.Hold):
+        H.verify_weekly_trial(*args)
+    proof["guide_sha256"] = original
     proof["first_attempt"]["writer"]["body.html"] = "substituted"
     with pytest.raises(H.Hold):
         H.verify_weekly_trial(*args)
@@ -146,3 +156,34 @@ def test_git_utc_spelling_reverse(monkeypatch, tmp_path):
     record = dict(mode=W.MODE, published=False, as_of=STAMP, writer={}, inputs={})
     monkeypatch.setattr(W, "prepare", lambda *a: {})
     assert W.verify(tmp_path, "kr-weekly", KEY, "2026-12-12T06:07:00Z", record, b"body") == {}
+
+
+def test_weekly_source_guide(tmp_path):
+    from hashlib import sha256
+    raw=b"original evidence"
+    name=sha256(raw).hexdigest()
+    for p in ["research/us/evidence","data/weekly_ext","data/weekly"]:
+        (tmp_path/p).mkdir(parents=True,exist_ok=True)
+    def save(path,obj):
+        (tmp_path/path).write_text(json.dumps(obj))
+    save(f"data/weekly/{KEY}.json",{"start_date":"2026-12-07","end_date":"2026-12-11"})
+    save(f"data/weekly_ext/{KEY}.json",{"jgb":[{"date":"2026-12-08","2Y":1.2}],"mof_flows":[{"week_end":"2026-12-05"}]})
+    save("data/market_data.json",{"report_date":"2026-12-11","yield_drivers":{"rows":{"hy_spread":{"level":3.76},"real_10y":{"level":2.8}}}})
+    save("data/macro_lens.json",{"report_date":"2026-12-11","rows":{"nfci":{"value":-0.422}}})
+    save("data/yields_1600.json",{"2026-12-11":{"source":"naver"},"2026-12-14":{"source":"never"}})
+    save("research/us/ledger.jsonl",{"report_date":"2026-12-11","sources":[{"snapshot":"evidence/"+name,"sha256":name}]})
+    blob=tmp_path/"research/us/evidence"/name
+    blob.write_bytes(raw)
+    guide=W.us_sources(tmp_path,KEY)
+    assert "3.76" in guide and "-0.422" in guide and name in guide
+    assert "never" not in guide and "original evidence" not in guide
+    alias = tmp_path/"alias"
+    alias.symlink_to(tmp_path, target_is_directory=True)
+    assert W.us_sources(alias,KEY)==guide
+    blob.rename(tmp_path/"saved")
+    blob.symlink_to(tmp_path/"saved")
+    with pytest.raises(ValueError): W.us_sources(tmp_path,KEY)
+    blob.unlink()
+    with pytest.raises(ValueError): W.us_sources(tmp_path,KEY)
+    blob.write_bytes(b"modified")
+    with pytest.raises(ValueError): W.us_sources(tmp_path,KEY)
