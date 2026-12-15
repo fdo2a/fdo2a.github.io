@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-14",
+  "report_date": "2026-12-15",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
@@ -8,48 +8,19 @@
       "industry": "Semiconductors",
       "direction": "down",
       "reasons": [
-        "지수 기여 하위",
-        "이상 등락"
+        "지수 기여 하위"
       ],
       "members": [
         {
           "name": "Nvidia (NVDA)",
-          "change_pct": -3.07,
-          "close": 123.62,
-          "value": 25773835881.82
-        },
-        {
-          "name": "Intel (INTC)",
-          "change_pct": -5.11,
-          "close": 51.86,
-          "value": 4504196996.03
-        },
-        {
-          "name": "Texas Instruments (TXN)",
-          "change_pct": -5.08,
-          "close": 261.85,
-          "value": 1759792555.07
+          "change_pct": -1.91,
+          "close": 121.26,
+          "value": 6857809340.43
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "down",
-      "reasons": [
-        "지수 기여 하위"
-      ],
-      "members": [
-        {
-          "name": "Apple Inc. (AAPL)",
-          "change_pct": -1.77,
-          "close": 332.67,
-          "value": 15321050269.07
-        }
-      ]
-    },
-    {
-      "id": "g3",
       "industry": "Automobile Manufacturers",
       "direction": "up",
       "reasons": [
@@ -58,49 +29,50 @@
       "members": [
         {
           "name": "Tesla, Inc. (TSLA)",
-          "change_pct": 3.84,
-          "close": 362.57,
-          "value": 14916253375.12
+          "change_pct": 2.92,
+          "close": 373.17,
+          "value": 4066633223.48
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": -0.77,
+          "close": 330.11,
+          "value": 1920567597.86
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "Broadline Retail",
+      "industry": "Application Software",
       "direction": "up",
       "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "Amazon (AMZN)",
-          "change_pct": 0.35,
-          "close": 253.28,
-          "value": 9544397304.08
-        }
-      ]
-    },
-    {
-      "id": "g5",
-      "industry": "Aerospace & Defense",
-      "direction": "down",
-      "reasons": [
+        "지수 기여 상위",
         "이상 등락"
       ],
       "members": [
         {
-          "name": "Boeing (BA)",
-          "change_pct": -5.44,
-          "close": 151.17,
-          "value": 2746152977.38
+          "name": "Oracle Corporation (ORCL)",
+          "change_pct": 9.17,
+          "close": 107.64,
+          "value": 3849521789.1
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-14",
-    "collected_at": "2026-12-15T06:53:40+09:00",
+    "as_of": "2026-12-15",
+    "collected_at": "2026-12-16T00:13:14+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
