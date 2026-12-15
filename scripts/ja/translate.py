@@ -179,7 +179,7 @@ def _events(stdout):
     return completed, usage, errors
 
 
-def call(prompt, payload, schema, effort, *, run=subprocess.run, timeout=CALL_TIMEOUT):
+def call(prompt, payload, schema, effort, *, model=None, run=subprocess.run, timeout=CALL_TIMEOUT):
     """Codex 한 번 → (구조화 출력 dict, usage dict)."""
     from scripts.review.runner import is_limit_error
 
@@ -191,7 +191,8 @@ def call(prompt, payload, schema, effort, *, run=subprocess.run, timeout=CALL_TI
         schema_path = Path(directory) / "schema.json"
         last_path = Path(directory) / "last.json"
         schema_path.write_text(json.dumps(schema), encoding="utf-8")
-        args = [cli_path(), "exec", "--ignore-user-config", "--ignore-rules", "--disable", "plugins",
+        args = [cli_path(), "exec", *(["--model", model] if model else []),
+                "--ignore-user-config", "--ignore-rules", "--disable", "plugins",
                 "--disable", "hooks", "--disable", "shell_tool", "--sandbox", "read-only",
                 "--skip-git-repo-check", "--ephemeral", "--json", "-c", 'forced_login_method="chatgpt"',
                 "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',

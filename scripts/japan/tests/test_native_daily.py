@@ -119,3 +119,17 @@ def test_repeated_unbound_figure_goes_back_to_the_author():
     assert not flow.repeated_unbound([failure, "번역 오류"])
     assert not flow.repeated_unbound(["번역 오류", "번역 오류"])
     assert flow.repeated_unbound([failure, "다른 문제\n" + failure]) == ["8000"]
+
+
+@pytest.mark.parametrize("label", ["fixed-ja-1", "author-1", "author-2", "translate-1", "translate-2"])
+def test_native_calls_pin_astra_high(tmp_path, monkeypatch, label):
+    from scripts import jp_native_daily as flow
+    from scripts.ja.tests.test_translate import Fake, ok
+
+    run = Fake([ok({"title": "日本"})])
+    call = flow.translate.call
+    monkeypatch.setattr(flow.translate, "call", lambda *a, **kw: call(*a, **kw, run=run))
+    flow.Models(tmp_path).codex(label, "title", {"title": "test"}, ["title"])
+    args = run.calls[0]["args"]
+    assert args.count("--model") == 1 and args[args.index("--model") + 1] == "gpt-6.3-astra"
+    assert [a for a in args if a.startswith("model_reasoning_effort=")] == ['model_reasoning_effort="high"']

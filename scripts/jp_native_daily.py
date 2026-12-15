@@ -179,7 +179,8 @@ class Models:
             prompt += writing_guidance("japanese")
         elif "translate-" in label:
             prompt += writing_guidance("korean", translation=True)
-        result, usage = translate.call(prompt, payload, object_schema(keys), "medium", timeout=300)
+        result, usage = translate.call(prompt, payload, object_schema(keys), "high",
+                                       model="gpt-6.3-astra", timeout=420)
         write_json(self.output / f"{label}.json", result)
         write_json(self.output / f"{label}.usage.json", usage)
         print(f"{label}: Codex complete", flush=True)

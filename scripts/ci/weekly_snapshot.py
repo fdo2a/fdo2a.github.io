@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from scripts.ci import routine_due as due
 
 MODE = "private_weekly_preflight"
-KINDS = ("us-weekly", "kr-weekly")
+KINDS = ("us-weekly", "kr-weekly", "jp-weekly")
 
 
 def contains_relay(draft):
@@ -35,15 +35,22 @@ def validate(work, kind, key, as_of):
     market = kind[:2]
     base = "kr/" if market == "kr" else ""
     friday = date.fromisoformat(key + "-5").isoformat()
-    forbidden = [".git", f"{base}weekly/{key}.html", f"reviews/prepublish/{kind}/{friday}.json",
+    posts = "japan/posts" if market == "jp" else f"{base}weekly"
+    forbidden = [".git", f"{posts}/{key}.html", f"reviews/prepublish/{kind}/{friday}.json",
                  f"verification/{kind}/{friday}.json"]
     if market == "us":
         forbidden.append(f"data/weekly_ext/{key}.insight.json")
     if any((work / name).exists() or (work / name).is_symlink() for name in forbidden):
         raise ValueError("Weekly snapshot contains a published answer")
-    if any(row.get("key") == key for row in json.loads((work / f"{base}weekly.json").read_bytes())):
+    if any(row.get("key") == key for row in json.loads((work / f"{posts}.json").read_bytes())):
         raise ValueError("Weekly report already listed")
     cal = json.loads((work / "data/market_holidays.json").read_bytes())
+    if market == "jp":
+        post = due.japan_post_day(key, cal["jp"]["dates"])
+        if now.astimezone(due.SEOUL).date() < post or post > date.fromisoformat(cal["jp"]["valid_through"]):
+            raise ValueError("Missing MOF publication date or calendar coverage")
+        run(work, "scripts/ci/snapshot_ready.py", "japan", "--key", key, "--end", friday)
+        return
     markets = {"us", market}
     calendars = {m: (cal[m]["dates"], cal[m]["valid_through"]) for m in markets}
     aggs = {}
@@ -90,6 +97,10 @@ def digests(work, names):
 
 def prepare(work, kind, key, as_of):
     agg = validate(work, kind, key, as_of)
+    if kind == "jp-weekly":
+        run(work, "scripts/build_japan_weekly.py", "diag", "--key", key)
+        return digests(work, [f"japan/data/{key}.json", f"japan/data/{key}.news.json",
+                              f"data/weekly_ext/{key}.json"])
     market = kind[:2]
     prefix = "kr/" if market == "kr" else ""
     recap = f"recap_{market}.json"
@@ -127,7 +138,7 @@ def assemble(work, kind, key, fields):
         if fields != {}:
             raise ValueError("Unexpected US inputs")
         return
-    if (kind != "us-weekly" or set(fields) != {"body.html", "meta.json"}
+    if (kind not in ("us-weekly", "jp-weekly") or set(fields) != {"body.html", "meta.json"}
             or any(not isinstance(s, str) or not 0 < len(s.encode()) <= 250000 for s in fields.values())):
         raise ValueError("Invalid assembly input")
     # Only read the two approved strings. Never execute the writer's files.
@@ -136,7 +147,8 @@ def assemble(work, kind, key, fields):
         for name, value in fields.items():
             (folder / name).write_bytes(value.encode())
         out = folder / "assembled.html"
-        run(work, "scripts/build_weekly_insight.py", "assemble", "--key", key,
+        builder = "build_japan_weekly" if kind == "jp-weekly" else "build_weekly_insight"
+        run(work, f"scripts/{builder}.py", "assemble", "--key", key,
             "--body", folder / "body.html", "--meta", folder / "meta.json", "--out", out)
         run(work, "scripts/apply_readability.py", out)
         return out.read_bytes()

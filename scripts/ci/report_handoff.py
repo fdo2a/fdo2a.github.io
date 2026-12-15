@@ -5,7 +5,7 @@ import re
 
 from scripts.ci.codex_report_replay import correction_evidence, report_path
 
-KINDS = ("us", "kr", "us-news", "kr-news", "us-weekly", "kr-weekly")
+KINDS = ("us", "kr", "us-news", "kr-news", "us-weekly", "kr-weekly", "jp-weekly")
 
 
 class Hold(ValueError):
@@ -19,6 +19,8 @@ def required_checks(kind):
     if kind.endswith("-news"):
         checks.update({"unconfirmed", "scripts/check_news.py", "scripts/check_telegram.py",
                        "scripts/check_contested.py"})
+    elif kind == "jp-weekly":
+        checks.add("scripts/check_japan.py")
     elif kind.endswith("-weekly"):
         checks.add("scripts/check_period.py")
         if kind == "us-weekly":

@@ -62,6 +62,7 @@ def test_call_isolation_and_env_scrub(monkeypatch):
     assert out.texts == {0: "JA:첫 문장이다."}
     a = run.calls[0]["args"]
     assert a[:2] == ["/x/codex", "exec"]
+    assert "--model" not in a
     assert a[a.index("--sandbox") + 1] == "read-only"
     for flag in ("--json", "--output-schema", "--ignore-user-config", "--ephemeral"):
         assert flag in a

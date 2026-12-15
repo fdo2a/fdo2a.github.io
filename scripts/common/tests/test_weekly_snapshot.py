@@ -187,3 +187,38 @@ def test_weekly_source_guide(tmp_path):
     with pytest.raises(ValueError): W.us_sources(tmp_path,KEY)
     blob.write_bytes(b"modified")
     with pytest.raises(ValueError): W.us_sources(tmp_path,KEY)
+
+
+def test_japan_preflight_rebuilds_diagnostic_and_news(tmp_path, monkeypatch):
+    from scripts.ci import weekly_snapshot as W
+    from scripts.ci.report_handoff import required_checks
+    assert "jp-weekly" in W.KINDS
+    assert required_checks("jp-weekly") == {"scripts/check_japan.py", "scripts/check_style.py",
+                                            "scripts/check_readability.py"}
+    (tmp_path / "japan/data").mkdir(parents=True)
+    (tmp_path / "japan/posts.json").write_text("[]")
+    (tmp_path / "data/weekly_ext").mkdir(parents=True)
+    (tmp_path / "data/weekly_ext/2026-W50.json").write_text("{}")
+    (tmp_path / "data/market_holidays.json").write_text('{"jp":{"valid_through":"2027-12-31","dates":[]}}')
+    calls = []
+    def run(work, *args):
+        calls.append(args)
+        if "diag" in args:
+            for ext in (".json", ".news.json"):
+                (work / f"japan/data/2026-W50{ext}").write_text("{}")
+    monkeypatch.setattr(W, "run", run)
+    args = (tmp_path, "jp-weekly", "2026-W50", "2026-12-14T21:00:00+09:00")
+    with pytest.raises(ValueError, match="MOF"):
+        W.prepare(*args[:3], "2026-12-13T21:00:00+09:00")
+    assert set(W.prepare(*args)) == {"japan/data/2026-W50.json", "japan/data/2026-W50.news.json",
+                                     "data/weekly_ext/2026-W50.json"}
+    assert calls == [("scripts/ci/snapshot_ready.py", "japan", "--key", "2026-W50", "--end", "2026-12-11"),
+                     ("scripts/build_japan_weekly.py", "diag", "--key", "2026-W50")]
+    (tmp_path / "japan/posts.json").write_text('[{"key":"2026-W50"}]')
+    with pytest.raises(ValueError):
+        W.prepare(*args)
+    (tmp_path / "japan/posts.json").write_text("[]")
+    (tmp_path / "japan/posts").mkdir()
+    (tmp_path / "japan/posts/2026-W50.html").touch()
+    with pytest.raises(ValueError):
+        W.prepare(*args)
