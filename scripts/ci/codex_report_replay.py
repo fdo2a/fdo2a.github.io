@@ -21,6 +21,7 @@ if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.ci import claude_review, news_snapshot, weekly_snapshot as weekly
+from scripts.ci import us_daily_snapshot as daily
 from scripts.common.codex_sandbox import permission_args
 from scripts.ja import translate
 
@@ -449,10 +450,21 @@ def review_once_or_recheck(source, base, kind, key, original, draft, work, outpu
 
 
 def private_review(source, base, kind, key, original, draft, work, output, timeout, as_of, first,
-                   *, correction=None, manifest=None, concerns=(), earlier=None, week=None, deadline=None):
+                   *, correction=None, manifest=None, concerns=(), earlier=None, week=None, deadline=None, session=None):
     work.mkdir()
     unpack(source, base, work)
-    if week is not None:
+    if session is not None:
+        raw, digest, info, files = session
+        if kind != "us" or daily.prepare(work, raw, digest, base, key) != info:
+            raise ValueError("Daily inputs changed during review")
+        git(work, "init", "--quiet", "--template=")
+        for name, text in files.items():
+            if name not in ("macro_next.json", "removed.json"):
+                raise ValueError("Unexpected daily file")
+            (work / "data" / name).write_bytes(text.encode())
+        if daily.writer_files(work/"data", key, info["cycle"], draft) != files:
+            raise ValueError("Changed daily decision")
+    elif week is not None:
         frozen = weekly.verify(work, kind, key, as_of, week, draft)
     elif manifest is None:
         hide_publication(work, kind, key)
@@ -461,7 +473,12 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
     trial = work / "trial"
     trial.mkdir()
     extra = ""
-    if correction:
+    if session is not None:
+        inputs = daily.instructions(info["cycle"])
+        extra = ("Review the new data/macro_next.json independently against data/macro.json, "
+                 "the cycle ledger and research_notes.md. Do not use the new decision as evidence. "
+                 "Review the brief for clock, dates, release vs. prior values and calculation errors. ")
+    elif correction:
         if not kind.endswith("-news"):
             raise ValueError("Unexpected summary correction")
         raw, prior, fixes = correction
@@ -580,6 +597,8 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
     if (reviewed_draft.read_bytes() != draft or (trial / "first.html").read_bytes() != first
             or (kind in ("us", "kr") and (trial / f"brief_{key}.html").read_bytes() != draft)):
         raise RuntimeError("Draft changed during its read-only review")
+    if session is not None and daily.writer_files(work/"data", key, info["cycle"], draft) != files:
+        raise ValueError("Daily book changed during review")
     if correction and (news_file.read_bytes() != news_bytes or source_file.read_bytes() != raw
                        or fix_file.read_bytes() != proposals):
         raise RuntimeError("Correction evidence changed during review")
@@ -611,7 +630,9 @@ def flagged_articles(trial, manifest, attempt):
 
 
 def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news=False,
-           weekly_preflight=False):
+           weekly_preflight=False, daily_input=None):
+    if daily_input is not None and (kind != "us" or weekly_preflight or historical_news):
+        raise ValueError("Invalid US daily mode")
     if weekly_preflight and (kind not in weekly.KINDS or historical_news):
         raise ValueError("Invalid weekly mode")
     budgets = stage_budgets(kind, timeout)
@@ -642,7 +663,15 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
             work = Path(scratch) / f"author-{attempt}"
             work.mkdir()
             unpack(source, base, work)
-            if weekly_preflight:
+            if daily_input is not None:
+                raw, digest = daily_input
+                info = daily.prepare(work, raw, digest, base, key)
+                from datetime import datetime
+                if datetime.fromisoformat(info["as_of"]) < datetime.fromisoformat(git(source, "show", "-s", "--format=%cI", base)):
+                    raise ValueError("Research predates the US collection pin")
+                as_of = info["as_of"]
+                proof.update(mode=daily.MODE, published=False, inputs=info)
+            elif weekly_preflight:
                 proof.update(mode=weekly.MODE, published=False, as_of=as_of,
                              inputs=weekly.prepare(work, kind, key, as_of))
             elif manifest is None:
@@ -651,8 +680,14 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
                 news_snapshot.check(work, manifest)
             trial = work / "trial"
             trial.mkdir()
-            instructions = prepare_inputs(work, kind, key, as_of,
-                                          allow_fix=first is not None and verdict == "changes_required")
+            if daily_input is not None:
+                git(work, "init", "--quiet", "--template=")
+                instructions = daily.instructions(info["cycle"])
+                if first is not None:
+                    (trial / "macro_next.json").write_bytes(first_proof["writer"]["macro_next.json"].encode())
+            else:
+                instructions = prepare_inputs(work, kind, key, as_of,
+                                              allow_fix=first is not None and verdict == "changes_required")
             if manifest is not None:
                 instructions += ("This is a private, unpublished news trial at the time of the daily "
                                  "brief. Suspected source errors must go to review in a quarantined "
@@ -718,6 +753,8 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
             if concerns:
                 proof["concerns"] = concerns
             draft = draft_path.read_bytes()
+            if daily_input is not None:
+                proof["writer"] = daily.writer_files(trial, key, info["cycle"], draft)
             if attempt == 1:
                 if manifest is not None and kind == "kr-news":
                     data = json.loads((work / f"kr/data/news/{key}.json").read_bytes())
@@ -749,7 +786,9 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
                                                     review_work, run_output, review_limit, as_of, first,
                                                     correction=correction, manifest=manifest,
                                                     concerns=flagged, week=proof if weekly_preflight else None,
-                                                    earlier=record.read_bytes() if attempt == 2 else None)
+                                                    earlier=record.read_bytes() if attempt == 2 else None,
+                                                    session=(raw, digest, info, proof["writer"])
+                                                    if daily_input is not None else None)
             if manifest is not None and attempt == 1:
                 # checks.log is included in the existing private upload allowlist.
                 with (run_output / "checks.log").open("ab") as log:
@@ -793,9 +832,15 @@ def main():
     parser.add_argument("--historical-news", action="store_true",
                         help="Debug a previously published snapshot, ineligible for preflight")
     parser.add_argument("--weekly-preflight", action="store_true")
+    parser.add_argument("--us-research", type=Path)
+    parser.add_argument("--research-sha256")
     opts = parser.parse_args()
+    if bool(opts.us_research) != bool(opts.research_sha256):
+        parser.error("US research and digest must be supplied together")
+    session = (opts.us_research.read_bytes(), opts.research_sha256) if opts.us_research else None
     replay(opts.source.resolve(), opts.kind, opts.key, opts.commit, opts.out.resolve(), opts.timeout,
-           opts.attempts, historical_news=opts.historical_news, weekly_preflight=opts.weekly_preflight)
+           opts.attempts, historical_news=opts.historical_news, weekly_preflight=opts.weekly_preflight,
+           daily_input=session)
 
 
 if __name__ == "__main__":
