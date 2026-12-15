@@ -32,35 +32,46 @@ def lock_file(market):
     return Path(f"/tmp/{market}-lock-key")
 
 
-def translations_only(pin, remote):
-    return (wire.git("merge-base", pin, remote) == pin
-            and not wire.git("diff", "--name-only", "--no-renames", pin, remote, "--", ".", ":(exclude)ja/**"))
-
-
 def compatible(kind, pin, remote):
+    """Only linear Japan updates may intervene. Never hide a reverted edit."""
+    if kind not in KINDS:
+        return False
+    allowed = [":(exclude)japan/data/**"]
     if kind == "us-news":
-        return translations_only(pin, remote)
-    # A scheduled Japan collection often lands while Korea is being written.
-    # Check every intervening commit, including edits that were reverted.
-    span = f"{pin}..{remote}"
-    return (kind in ("kr", "kr-news") and wire.git("merge-base", pin, remote) == pin
-            and not wire.git("rev-list", "-1", "--merges", span)
-            and not wire.git("rev-list", "-1", "--full-history", span, "--", ".", ":(exclude)japan/data/**"))
+        allowed.append(":(exclude)ja/**")
+    parent = pin
+    for row in wire.git("rev-list", "--reverse", "--parents", f"{pin}..{remote}").splitlines():
+        commit, *parents = row.split()
+        if parents != [parent] or wire.git("diff", "--no-renames", "--name-only",
+                                           parent, commit, "--", ".", *allowed):
+            return False
+        parent = commit
+    return parent == remote
+
+
+def fast_forward(head, pin, remote):
+    if (wire.git("merge-base", pin, head) != pin or wire.git("merge-base", head, remote) != head
+            or wire.git("rev-parse", "HEAD") != head):
+        raise Hold("Unexpected local base")
+    try:
+        wire.git("merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", remote)
+    except subprocess.CalledProcessError as exc:
+        raise Hold("Cannot safely fast-forward") from exc
+    if wire.git("rev-parse", "HEAD") != remote:
+        raise Hold("Unexpected fast-forward result")
 
 
 def advance(kind, pin, remote):
     head = wire.git("rev-parse", "HEAD")
     if head == remote:
         return
-    if kind != "us-news" and head != pin:
-        raise Hold("Unexpected local base")
     allowed = [":(exclude)research/kr/**"] if kind == "kr" else []
     if (wire.git("diff", "--cached", "--name-only")
             or wire.git("diff", "--name-only", "--no-renames", "--", ".", *allowed)):
         raise Hold("Cannot fast-forward a modified checkout")
-    wire.git("merge", "--ff-only", remote)
-    if wire.git("rev-parse", "HEAD") != remote or wire.git("diff", "--cached", "--name-only"):
-        raise Hold("Unexpected fast-forward result")
+    fast_forward(head, pin, remote)
+    if wire.git("diff", "--cached", "--name-only"):
+        raise Hold("Unexpected staged files")
 
 
 def current(req, *, before_copy=False):
@@ -219,6 +230,42 @@ def confirm(kind, day, expected, read):
             raise Hold("Publication not verified")
 
 
+def inspect_tree(kind, day, expected, base, tree):
+    changed = wire.git("diff", "--no-renames", "--name-only", base, tree).splitlines()
+    scope(kind, day, expected, changed)
+
+    def read(name):
+        if not wire.git("ls-tree", "--name-only", tree, "--", name):
+            return None
+        return news._git(ROOT, "show", f"{tree}:{name}")
+    confirm(kind, day, expected, read)
+
+
+def check_publication(req, expected, base, action):
+    kind, day = req["kind"], req["key"]
+    if action == "committed":
+        if wire.git("rev-parse", "HEAD^") != base:
+            raise Hold("Changed publication base")
+        inspect_tree(kind, day, expected, base, "HEAD")
+        return
+    head, tree = wire.git("rev-parse", "HEAD"), wire.git("write-tree")
+    inspect_tree(kind, day, expected, head, tree)
+    if head == base:
+        return
+    if not compatible(kind, req["pin"], base) or wire.git("diff", "--name-only"):
+        raise Hold("Cannot move staged publication")
+
+    # Compare paths, file modes and full blob IDs, including archive and sitemap.
+    def changes(parent, snapshot):
+        return news._git(ROOT, "diff", "--raw", "--no-abbrev", "--no-renames", "-z", parent, snapshot)
+    before = changes(head, tree)
+    fast_forward(head, req["pin"], base)
+    updated = wire.git("write-tree")
+    if changes(base, updated) != before:
+        raise Hold("Changed staged publication")
+    inspect_tree(kind, day, expected, base, updated)
+
+
 def finish(folder, kind, day, action):
     req = json.loads((folder/"request.json").read_bytes())
     if req["kind"] != kind or req["key"] != day:
@@ -242,17 +289,7 @@ def finish(folder, kind, day, action):
                 if path.is_symlink() or path.read_bytes() != data:
                     raise Hold("Changed approved file")
             if action != "finish":
-                ref = "" if action == "staged" else "HEAD"
-                if wire.git("rev-parse", "HEAD" if not ref else "HEAD^") != base:
-                    raise Hold("Changed publication base")
-                tree = wire.git("write-tree") if not ref else ref
-                changed = wire.git("diff", "--no-renames", "--name-only", base, tree).splitlines()
-                scope(kind, day, expected, changed)
-                def read(name):
-                    if not wire.git("ls-tree", "--name-only", tree, "--", name):
-                        return None
-                    return news._git(ROOT, "show", f"{tree}:{name}")
-                confirm(kind, day, expected, read)
+                check_publication(req, expected, base, action)
             if current(req) != base:
                 raise Hold("Remote moved during verification")
             if time.time() >= deadline:
