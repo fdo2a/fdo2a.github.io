@@ -22,7 +22,7 @@ def test_final_bytes(kind,bad):
     digest=sha256(b'article').hexdigest()
     record=dict(section=kind, date=DAY, author="claude" if bad=="author" else "codex",
                 reviewer="codex" if bad=="reviewer" else "claude", state="reviewed",
-                facts_done=True, final_sha256="x" if bad=="sha" else digest)
+                facts_done=True, facts_applied=0, facts_rejected=1, accuracy_findings=1, final_sha256="x" if bad=="sha" else digest)
     check=dict(market=kind,date=DAY,post=dict(path=path,sha256=digest),
                summary=dict(verified=True,publish_ok=bad!="verification"))
     data={path:b"article", "input":b"changed" if bad=="evidence" else b"article",
@@ -43,7 +43,7 @@ def test_bad_lease_and_remote_drift(tmp_path,kind,monkeypatch):
     lock.write_text(kind[:2]+"-"+DAY)
     monkeypatch.setattr(d.subprocess,"run",lambda *a,**k:None)
     monkeypatch.setattr(wire,"remote_head",lambda:"b"*40)
-    monkeypatch.setattr(d,"translations_only",lambda *a:False)
+    monkeypatch.setattr(d,"compatible",lambda *a:False)
     with pytest.raises(Hold, match="Remote"): d.current(req)
 
 
@@ -87,3 +87,94 @@ def test_only_own_news_article_and_source(kind,index):
     for wrong in ("kr/posts.json","data/market_data.json",d.report_path(kind[:2],DAY)):
         with pytest.raises(Hold):
             d.scope(kind,DAY,{},allowed|{wrong})
+
+
+@pytest.mark.parametrize("kind", ["kr", "kr-news"])
+def test_korean_collection_overlap(tmp_path, monkeypatch, kind):
+    import subprocess
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=tmp_path).decode().strip()
+
+    git("init", "-q")
+    def commit(name):
+        f = tmp_path/name
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(name)
+        git("add", name)
+        git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", name)
+        return git("rev-parse", "HEAD")
+
+    pin = commit("research/kr/ledger.jsonl")
+    git("branch", "first")
+    collected = commit("japan/data/daily/candidate/2026-12-14.json")
+    git("switch", "-q", "first")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "merge", "-q", "--no-ff", collected, "-m", "merge")
+    merged = git("rev-parse", "HEAD")
+    git("checkout", "-q", "--detach", collected)
+    mixed = commit("kr/data/kr_market_data.json")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "revert", "--no-edit", mixed)
+    reverted = git("rev-parse", "HEAD")
+    git("checkout", "-q", "--detach", pin)
+    shared = commit("sitemap.xml")
+    git("checkout", "-q", "--detach", pin)
+    translation = commit("ja/posts.json")
+    git("checkout", "-q", "--detach", pin)
+    (tmp_path/"japan/data").mkdir(parents=True, exist_ok=True)
+    git("mv", "research/kr/ledger.jsonl", "japan/data/renamed")
+    commit("japan/data/moved")
+    moved = git("rev-parse", "HEAD")
+    git("checkout", "-q", "--detach", pin)
+    monkeypatch.setattr(wire, "git", git)
+    assert d.compatible(kind, pin, collected)
+    assert not d.compatible("us-news", pin, collected)
+    for bad in (mixed, reverted, shared, translation, moved, merged):
+        assert not d.compatible(kind, pin, bad)
+    assert not d.compatible(kind, collected, pin)
+    with pytest.raises(Hold):
+        d.advance(kind, shared, collected)
+    ledger = tmp_path/"research/kr/ledger.jsonl"
+    ledger.write_text("pending cycle")
+    git("add", str(ledger))
+    with pytest.raises(Hold):
+        d.advance(kind, pin, collected)
+    git("restore", "--staged", str(ledger))
+    if kind == "kr-news":
+        with pytest.raises(Hold):
+            d.advance(kind, pin, collected)
+        git("restore", str(ledger))
+    d.advance(kind, pin, collected)
+    assert git("rev-parse", "HEAD") == collected
+    if kind == "kr":
+        assert ledger.read_text() == "pending cycle"
+    assert not git("diff", "--cached", "--name-only")
+
+
+@pytest.mark.parametrize("changes", [None, {"facts_applied": 1}, {"facts_applied": True},
+                                     {"facts_applied": "0"}, {"facts_rejected": 0}])
+def test_missing_or_inconsistent_review(changes):
+    post = d.report_path("kr-news", DAY)
+    digest = d.digest(b"post")
+    rec = dict(section="kr-news", date=DAY, author="codex", reviewer="claude", state="reviewed",
+               facts_done=True, final_sha256=digest, facts_applied=0, facts_rejected=1, accuracy_findings=1)
+    payload = None if changes is None else json.dumps({**rec, **changes}).encode()
+    with pytest.raises(Hold):
+        d.confirm("kr-news", DAY, {post: digest}, lambda path: b"post" if path == post else payload)
+
+
+def test_kr_news_uses_original_brief_after_collection(tmp_path, monkeypatch):
+    pin, tip = "a"*40, "b"*40
+    called = []
+    def git(*args):
+        if args == ("rev-parse", "HEAD"):
+            return tip
+        assert args[-1] == "kr/posts/" + DAY + ".html"
+        return pin
+    monkeypatch.setattr(wire, "git", git)
+    monkeypatch.setattr(d, "compatible", lambda k, p, t: (k, p, t) == ("kr-news", pin, tip))
+    monkeypatch.setattr(wire, "worker_version", lambda: "c"*40)
+    monkeypatch.setattr(d, "current", lambda req: called.append(req["pin"]))
+    monkeypatch.setattr(d.news, "select_brief", lambda root, k, day, p: called.append(p))
+    monkeypatch.setattr(d.news, "snapshot", lambda root, p, k, day: called.append(p))
+    monkeypatch.setattr(wire, "api", lambda url, data: called.append(data["inputs"]["commit"]))
+    d.start(tmp_path/"candidate", "kr-news", DAY)
+    assert called == [pin]*5
