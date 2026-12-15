@@ -342,3 +342,62 @@ def test_reviewer_evidence_is_traceable_to_the_snapshot(tmp_path, defect):
     else:
         with pytest.raises(ValueError):
             replay.validate_evidence(tmp_path, "us", draft, [] if defect == "empty" else [ref, other])
+
+
+@pytest.mark.parametrize("final", ["approved", "bad", "changes_required", "no_time"])
+def test_first_daily_review_bad_quote_gets_one_fresh_bounded_check(tmp_path, monkeypatch, final):
+    seen = []
+    def check(*args, **kwargs):
+        seen.append((args, kwargs))
+        (args[7] / "checks.log").write_text("new gates\n")
+        if len(seen) == 1 or final == "bad":
+            raise replay.QuoteMismatch(1, "claim")
+        return final
+    monkeypatch.setattr(replay, "private_review", check)
+    def invoke():
+        return replay.review_once_or_recheck(tmp_path, "pin", "kr", "2026-12-14", "post", b"draft",
+                                            tmp_path / "review", tmp_path, 90 if final == "no_time" else 420,
+                                            "cutoff", b"draft", earlier=None)
+    if final in ("bad", "no_time"):
+        with pytest.raises(replay.QuoteMismatch):
+            invoke()
+    else:
+        assert invoke() == final
+    assert len(seen) == (1 if final == "no_time" else 2)
+    if len(seen) == 2:
+        assert seen[0][0][6] != seen[1][0][6] and seen[1][0][8] < 420
+        assert seen[1][1]["earlier"] is None
+    assert "invalid citation" in (tmp_path / "checks.log").read_text()
+
+
+@pytest.mark.parametrize("failure", ["gate", "time", "prior", "invalid", "none"])
+def test_daily_approval_rechecks_only_the_eligible_draft(tmp_path, monkeypatch, failure):
+    calls = []
+    monkeypatch.setattr(replay, "unpack", lambda *a: None)
+    monkeypatch.setattr(replay, "hide_publication", lambda *a: None)
+    monkeypatch.setattr(replay, "prepare_inputs", lambda *a: "")
+    monkeypatch.setattr(replay.subprocess, "run",
+                        lambda cmd, **kw: replay.subprocess.CompletedProcess(cmd, int(failure == "gate")))
+    clock = [0]
+    monkeypatch.setattr(replay.time, "monotonic", lambda: clock[0])
+    def review(work, prompt, **kw):
+        calls.append(work)
+        clock[0] += 270 if failure == "time" else 90
+        return {"verdict": "approved", "findings": [], "evidence": [len(calls)]}
+    def check(*a):
+        if len(calls) == 1 or failure == "invalid":
+            raise replay.QuoteMismatch(1, "excerpt")
+    monkeypatch.setattr(replay, "validate_evidence", check)
+    monkeypatch.setattr(replay.claude_review, "review", review)
+    def run():
+        return replay.review_once_or_recheck(tmp_path, "base", "kr", "2026-12-14", "post.html",
+                                            b"draft", tmp_path / "source", tmp_path, 420, "cutoff", b"draft",
+                                            earlier=b'{"findings":[]}' if failure == "prior" else None)
+    if failure == "none":
+        assert run()[1] == "approved"
+        assert json.loads((tmp_path / "review.json").read_bytes())["evidence"] == [2]
+    else:
+        with pytest.raises(ValueError):
+            run()
+        assert not (tmp_path / "review.json").exists()
+    assert len(set(calls)) == len(calls) == (2 if failure in ("invalid", "none") else 1)
