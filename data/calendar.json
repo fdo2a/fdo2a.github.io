@@ -1,6 +1,6 @@
 {
   "report_date": "2026-12-15",
-  "generated": "2026-12-16 00:50 KST",
+  "generated": "2026-12-16 01:13 KST",
   "horizon_days": 10,
   "events": [
     {
@@ -44,6 +44,20 @@
       "watch": ""
     },
     {
+      "key": "auction-20261216-17-Week",
+      "kind": "auction",
+      "name_ko": "17-Week 국채 입찰 750억 달러",
+      "date": "2026-12-16",
+      "time_et": "11:30",
+      "time_kst": "2026-12-17 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
+    },
+    {
       "key": "release-claims-20261217",
       "kind": "release",
       "name_ko": "신규 실업수당 청구",
@@ -82,6 +96,34 @@
       "source": "Alternative Markets.AI",
       "assets": [],
       "watch": ""
+    },
+    {
+      "key": "auction-20261217-4-Week",
+      "kind": "auction",
+      "name_ko": "4-Week 국채 입찰 1,000억 달러",
+      "date": "2026-12-17",
+      "time_et": "11:30",
+      "time_kst": "2026-12-18 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
+    },
+    {
+      "key": "auction-20261217-8-Week",
+      "kind": "auction",
+      "name_ko": "8-Week 국채 입찰 950억 달러",
+      "date": "2026-12-17",
+      "time_et": "11:30",
+      "time_kst": "2026-12-18 01:30",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
     },
     {
       "key": "expiry-202612",
@@ -320,7 +362,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-15",
-    "collected_at": "2026-12-16T00:50:30+09:00",
+    "collected_at": "2026-12-16T01:13:30+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
     "response": "ok",
     "required_ok": true,
