@@ -7,7 +7,7 @@
 - `<html lang>` → ja, `<body data-register="da">` → ja.
 - `</head>` 앞에 `<style id="ja-typography">` 한 덩어리(일본어 줄바꿈·글꼴). 원본 body 규칙이
   `</head>` 뒤 `<style>` 에도 있어서(실물 112곳) 선택자를 `html[lang="ja"] body` 로 높여 이긴다.
-  원본 `word-break:keep-all` 은 지우지 않는다(뼈대 불변). `overflow-wrap: anywhere` 는 글 문단에만 —
+  원본 `word-break:keep-all` 은 지우지 않는다(뼈대 불변). `overflow-wrap: anywhere` 는 글 문단과 지표 설명에만 —
   표 칸(td·th)에 걸면 좁은 화면에서 숫자가 중간에 끊길 수 있어 원본 `break-word` 를 둔다.
 - canonical·og:url·og:locale(ja_JP)·JSON-LD `url`/`mainEntityOfPage` → 일본어판 주소, `inLanguage` → ja,
   hreflang ko/ja 링크.
@@ -33,7 +33,7 @@ from . import gate
 
 # 조립 규칙의 판. 이 파일(또는 extract·news 의 조립 결과)을 바꿔 이미 나간 일본어 글을 다시 조립해야 하면
 # 사람이 올린다 — 러너는 원장의 renderer 가 이 값과 다르면 모델 호출 없이 다시 조립한다.
-RENDERER = "r3"
+RENDERER = "r4"
 JA_BASE = "https://fdo2a.github.io/ja/"
 JA_FONTS = "'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic'"
 DEFAULT_STACK = "-apple-system,BlinkMacSystemFont,sans-serif"
@@ -128,10 +128,13 @@ def _font_stack(source_html: str) -> str:
 
 def typography_block(source_html: str) -> str:
     stack = _font_stack(source_html)
+    caption = ('html[lang="ja"] .ax-strip .ax-item .sub { white-space: normal; overflow-wrap: anywhere; }\n'
+               if 'class="ax-strip"' in source_html else '')
     return ('<style id="ja-typography">\n'
             'html[lang="ja"] body, html[lang="ja"] body * { word-break: normal; line-break: strict; }\n'
             'html[lang="ja"] body :is(p, li, h1, h2, h3, h4, summary, blockquote, .caption) '
             '{ overflow-wrap: anywhere; }\n'
+            f'{caption}'
             f'html[lang="ja"] body {{ font-family: {JA_FONTS}, {stack}; }}\n'
             '.ja-lang-bar { max-width: 1120px; margin: 8px auto 0; padding: 0 16px; text-align: right; font-size: 13px; }\n'
             '.ja-notice { max-width: 1120px; margin: 8px auto; padding: 10px 16px; border-radius: 10px; '

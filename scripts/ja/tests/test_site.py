@@ -301,3 +301,20 @@ def test_names_match_the_glossary_and_translation_prompt(built):
         assert bad not in text, bad
     assert "大引けブリーフ" in text and "ニュース・産業" in text
     assert G.DICT["뉴스·산업"] == "ニュース・産業" and "大引けブリーフ" in T.PROMPT
+
+
+@pytest.mark.parametrize("width", [390, 1280])
+def test_japanese_labor_caption_fits_viewport(browser, width):
+    from scripts.ja import assemble
+
+    source = src("posts/2026-12-14.html")
+    styles = "".join(re.findall(r"<style[^>]*>.*?</style>", source, re.S))
+    page = browser.new_page(viewport={"width": width, "height": 900})
+    page.set_content(f"""<!doctype html><html lang="ja"><head>{styles}{assemble.typography_block(source)}</head>
+      <body><section style="margin:0 32px"><div class="ax-strip">
+      <span class="ax-item"><b>雇用</b><span data-axis="Labor">横ばい</span>
+      <span class="sub">七つのうち三つが改善、一つが悪化、三つは横ばい</span></span>
+      </div></section></body></html>""")
+    assert page.evaluate("document.documentElement.scrollWidth") == width
+    assert page.locator(".ax-item").evaluate("e => e.offsetWidth <= e.parentNode.clientWidth")
+    page.close()
