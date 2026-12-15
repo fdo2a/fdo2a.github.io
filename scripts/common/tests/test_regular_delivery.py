@@ -229,7 +229,7 @@ def test_late_collection_keeps_exact_staged_bytes(tmp_path, monkeypatch, kind):
 
 
 def test_us_weekly_source_guide_is_isolated():
-    assert wire.author_for("us-weekly") == "d908e61843c04c69290dbab1b0d6d42b8aff043d"
+    assert wire.author_for("us-weekly") == "ea43b972cc8d6062887f2d4bf36c9cf0fd1aff6c"
     assert wire.author_for("kr-weekly") == "187b2bc4aa742422857635b6d610b0e603949915"
     assert wire.author_for("kr-news") == "f3cb8f4443bb5219d815aa99ef7cead98c8b5f69"
     assert wire.author_for("kr") == wire.author_for("us-news") == "84bff30eefbc99b0c06b2076ad271344a6a8eca2"

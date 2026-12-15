@@ -27,7 +27,7 @@ FLOW = "codex-report-replay.yml"
 REPORT_AUTHOR = "84bff30eefbc99b0c06b2076ad271344a6a8eca2"
 AUTHOR = "187b2bc4aa742422857635b6d610b0e603949915"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "1e9cbcd06055b07121e8957f7f3a5d993667e225",
+    ".github/workflows/codex-report-replay.yml": "0d159bf4fb83d5021181cd8dde83477f591da52f",
     "bin/weekly_delivery.py": "4ed718ec68de4359544ea34aa8747f89f2c93259",
     ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
     "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
@@ -58,7 +58,7 @@ def author_for(kind):
     if kind == "kr-weekly":
         return AUTHOR
     if kind == "us-weekly":
-        return "d908e61843c04c69290dbab1b0d6d42b8aff043d"
+        return "ea43b972cc8d6062887f2d4bf36c9cf0fd1aff6c"
     if kind == "kr-news":
         return "f3cb8f4443bb5219d815aa99ef7cead98c8b5f69"
     if kind in ("kr", "us-news"):
