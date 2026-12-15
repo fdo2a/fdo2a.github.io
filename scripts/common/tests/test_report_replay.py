@@ -121,6 +121,11 @@ def test_news_replay_requires_unchanged_collected_summaries(tmp_path):
     assert "kr/data/news/2026-12-14.json" in prompt
     assert "summary_ko" in prompt and "data-summary" in prompt
     assert "news_fixes.json" in prompt
+    writer = replay.news_attribution("kr-news")
+    assert "headline card" in writer and "speaker" in writer and "JSON-LD" in writer
+    assert "wider group" in replay.news_attribution("kr-news", review=True)
+    for review in (True, False):
+        assert replay.news_attribution("us-news", review=review) == ""
 
 
 def test_review_and_revision_see_bounded_failures_even_before_long_logs(tmp_path, monkeypatch):
@@ -167,7 +172,11 @@ def test_unconfirmed_news_cannot_pass(kind, tmp_path, monkeypatch):
     monkeypatch.setattr(replay, "hide_publication", lambda *a: None)
     monkeypatch.setattr(replay, "prepare_inputs", lambda *a: "")
     monkeypatch.setattr(replay.subprocess, "run", lambda *a, **k: replay.subprocess.CompletedProcess([], 0))
-    monkeypatch.setattr(replay.claude_review, "review", lambda *a, **k: {"verdict":"approved","findings":[],"articles":[]})
+    def review(work, prompt, **kw):
+        assert ("wider group" in prompt) == (kind == "kr-news")
+        assert "lead with a specific verified action" not in prompt
+        return {"verdict":"approved","findings":[],"articles":[]}
+    monkeypatch.setattr(replay.claude_review, "review", review)
     checks, _, _ = replay.private_review(tmp_path, "base", kind, "2026-12-14", "post.html",
                                          "확인필요".encode(), tmp_path / "work", tmp_path, 30, "cutoff", b"first")
     assert checks["unconfirmed"] == 1

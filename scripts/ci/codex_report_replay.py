@@ -146,6 +146,21 @@ def codex(work, prompt, result, timeout):
         raise RuntimeError("Codex writing stage returned no final response")
 
 
+def news_attribution(kind, *, review=False):
+    if kind != "kr-news":
+        return ""
+    surfaces = "the headline card, rewritten titles, description, Open Graph and JSON-LD"
+    if review:
+        return (f"Check every assertion in {surfaces} against the original item and its summary. "
+                "Report the supporting GUID and speaker in findings. Require changes for attributing "
+                "a wider group's view to one speaker, or inferring a forecast or cause that the source "
+                "does not state. Distinguish author prose from errors in the collected summary. ")
+    return (f"In {surfaces}, preserve the exact speaker and scope of each reported judgment. "
+            "Use only explicit source claims. Never assign a general concern to a named firm based "
+            "on sentence proximity, or add your own forecast or causal link. If attribution is unclear, "
+            "lead with a specific verified action or event from the same item. ")
+
+
 def prepare_inputs(work, kind, key, as_of, *, corrected=None, allow_fix=False):
     """Rebuild derived inputs independently on each side of the review."""
     report_path(kind, key)
@@ -581,6 +596,7 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
                  "summary_ko fields that require factual correction. In each such finding include the GUID "
                  "and quote the exact defective summary phrase verbatim. Otherwise return an empty articles list. "
                  "Compare publication timestamps, raw summary and summary_ko before treating prices as closes. ")
+    extra += news_attribution(kind, review=True)
     if week is not None and kind == "us-weekly":
         extra += weekly_guide(weekly.us_sources(work, key))
     if week is not None:
@@ -751,6 +767,8 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
                                  "draft on attempt 1. On revision, address every flagged GUID and "
                                  "do not recreate concerns.json. ")
             if manifest is not None and kind == "kr-news":
+                if first is None:
+                    instructions += news_attribution(kind)
                 instructions += ("All selected articles must use expand_news_items.py with no linking "
                                  "sentence. Each news-item must contain only its standard news-head "
                                  "and data-summary paragraph. No commentary in or after summaries. ")
