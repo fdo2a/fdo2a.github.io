@@ -5,17 +5,17 @@
   "groups": [
     {
       "id": "g1",
-      "industry": "Technology Hardware, Storage & Peripherals",
-      "direction": "down",
+      "industry": "Semiconductors",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Apple Inc. (AAPL)",
-          "change_pct": -1.15,
-          "close": 328.85,
-          "value": 2938082427.28
+          "name": "Micron Technology (MU)",
+          "change_pct": 4.75,
+          "close": 774.78,
+          "value": 12630158774.27
         }
       ]
     },
@@ -29,42 +29,57 @@
       "members": [
         {
           "name": "Nvidia (NVDA)",
-          "change_pct": -1.71,
-          "close": 121.51,
-          "value": 11764649927.07
+          "change_pct": -1.36,
+          "close": 121.94,
+          "value": 13568001169.96
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "Application Software",
-      "direction": "up",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "down",
       "reasons": [
-        "지수 기여 상위",
-        "이상 등락"
+        "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Oracle Corporation (ORCL)",
-          "change_pct": 9.91,
-          "close": 108.38,
-          "value": 4708012878.0
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": -0.78,
+          "close": 330.07,
+          "value": 3574860512.24
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "Automobile Manufacturers",
+      "industry": "Interactive Media & Services",
       "direction": "up",
       "reasons": [
         "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Tesla, Inc. (TSLA)",
-          "change_pct": 2.26,
-          "close": 370.76,
-          "value": 5325608644.59
+          "name": "Meta Platforms (META)",
+          "change_pct": 1.95,
+          "close": 671.97,
+          "value": 2921206671.8
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "Application Software",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Oracle Corporation (ORCL)",
+          "change_pct": 9.67,
+          "close": 108.13,
+          "value": 5148767472.76
         }
       ]
     }
@@ -72,7 +87,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-15",
-    "collected_at": "2026-12-16T00:49:50+09:00",
+    "collected_at": "2026-12-16T01:12:51+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,

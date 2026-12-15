@@ -5,10 +5,10 @@
  "report_date": "2026-12-15",
  "status": "error",
  "reason": "search_failed",
- "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-15T15:55:00+00:00",
- "cutoff_at": "2026-12-15T15:55:00+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-15T16:33:47+00:00",
+ "cutoff_at": "2026-12-15T16:33:47+00:00",
  "model": {
   "extract": "opus",
   "verify": "opus"
@@ -22,7 +22,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 5,
   "discovery": "failed",
   "hosts": {},
   "notes": [],
@@ -34,5 +34,5 @@
   "query": "",
   "trigger": []
  },
- "content_hash": "8145520a4c845c46"
+ "content_hash": "9d8bc33068d8bd62"
 }
