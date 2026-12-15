@@ -74,9 +74,9 @@ def test_only_translation_changes(tmp_path,monkeypatch):
     translated=commit("ja/posts.json")
     drift=commit("data/other")
     monkeypatch.setattr(wire,"git",git)
-    assert d.translations_only(pin,translated)
-    assert not d.translations_only(pin,drift)
-    assert not d.translations_only(translated,pin)
+    assert d.compatible("us-news", pin,translated)
+    assert not d.compatible("us-news", pin,drift)
+    assert not d.compatible("us-news", translated,pin)
 
 
 @pytest.mark.parametrize("kind,index", [("kr-news","kr/news.json"), ("us-news","news.json")])
@@ -126,7 +126,7 @@ def test_korean_collection_overlap(tmp_path, monkeypatch, kind):
     git("checkout", "-q", "--detach", pin)
     monkeypatch.setattr(wire, "git", git)
     assert d.compatible(kind, pin, collected)
-    assert not d.compatible("us-news", pin, collected)
+    assert d.compatible("us-news", pin, collected)
     for bad in (mixed, reverted, shared, translation, moved, merged):
         assert not d.compatible(kind, pin, bad)
     assert not d.compatible(kind, collected, pin)
@@ -178,3 +178,51 @@ def test_kr_news_uses_original_brief_after_collection(tmp_path, monkeypatch):
     monkeypatch.setattr(wire, "api", lambda url, data: called.append(data["inputs"]["commit"]))
     d.start(tmp_path/"candidate", "kr-news", DAY)
     assert called == [pin]*5
+
+
+@pytest.mark.parametrize("kind", ["us-news", "kr-news", "kr"])
+def test_late_collection_keeps_exact_staged_bytes(tmp_path, monkeypatch, kind):
+    import subprocess
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=Test", "-c",
+                                        "user.email=test@example.invalid", *args], cwd=tmp_path).decode().strip()
+    monkeypatch.setattr(wire, "git", git)
+    monkeypatch.setattr(d, "ROOT", tmp_path)
+    git("init", "-q")
+    git("commit", "-qm", "original", "--allow-empty")
+    pin = git("rev-parse", "HEAD")
+    for folder in ["japan/data", "ja" if kind == "us-news" else "japan/data"]:
+        name = tmp_path/folder/"item"
+        name.parent.mkdir(parents=True, exist_ok=True)
+        name.write_text(git("rev-parse", "HEAD"))
+        git("add", folder)
+        git("commit", "-qm", "parallel")
+    remote = git("rev-parse", "HEAD")
+    git("checkout", "-q", "--detach", remote+"^")
+    head = git("rev-parse", "HEAD")
+    post = d.report_path(kind, DAY)
+    (tmp_path/post).parent.mkdir(parents=True)
+    (tmp_path/post).write_text("approved")
+    git("add", post)
+    assert d.compatible(kind, pin, remote)
+    calls = []
+    def inspect(k, day, expected, base, tree):
+        calls.append(base)
+        d.scope(k, day, expected, git("diff", "--name-only", base, tree).splitlines())
+        assert git("show", tree+":"+post) == "approved"
+    monkeypatch.setattr(d, "inspect_tree", inspect)
+    req = dict(kind=kind, key=DAY, pin=pin)
+    with pytest.raises(Hold):
+        d.check_publication(req, {}, remote, "committed")
+    (tmp_path/post).write_text("unreviewed")
+    with pytest.raises(Hold):
+        d.check_publication(req, {}, remote, "staged")
+    git("restore", post)
+    assert git("rev-parse", "HEAD") == head
+    calls.clear()
+    d.check_publication(req, {}, remote, "staged")
+    assert calls == [head, remote]
+    assert git("rev-parse", "HEAD") == remote
+    assert git("diff", "--cached", "--name-only") == post
+    git("commit", "-qm", "news")
+    d.check_publication(req, {}, remote, "committed")
