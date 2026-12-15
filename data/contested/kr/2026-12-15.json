@@ -1,0 +1,63 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-15",
+ "status": "error",
+ "reason": "fetch_incomplete",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-15T11:03:36+00:00",
+ "cutoff_at": "2026-12-15T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "254115fdcb1f3fcd87128c25644743380f32cd91",
+  "sha256": "6bdeea0578685ef31cbfac118b45a5e7b0ae3e8bf35428a87bf6de56a3bd25d1",
+  "extra": {
+   "kr_econ.json": "137d3f9d708476ede9aaaec5f9e99bbaa093d4626745aa148580b84fcea43f32",
+   "kr_flows.json": "027f12a59e65ffec647cc2b0f6823aaf9fe23b4332bc34b48fc44003b374531f",
+   "kr_session.json": "8d8168332a24a0d9e8cbe48298d9eeda93a1b2772163940712896ee8e89bf935"
+  }
+ },
+ "counts": {
+  "harvest": 585,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "mk": "ok",
+   "hankyung": "ok",
+   "ytn": "short",
+   "nocut": "ok",
+   "khan": "ok",
+   "inews24": "ok",
+   "dailian": "ok"
+  },
+  "notes": [
+   "discover:585"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 13478,
+   "out": 5307
+  }
+ },
+ "event": {
+  "topic_ko": "코픽스 3개월 연속 상승과 변동형 주담대 금리 역전",
+  "query": "코픽스 주담대 2년",
+  "trigger": []
+ },
+ "content_hash": "d73d948cc2358fdd"
+}
