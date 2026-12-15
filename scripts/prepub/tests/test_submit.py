@@ -266,3 +266,16 @@ def test_upload_recovers_a_confirmed_commit_when_push_response_is_lost(b, tmp_pa
     sha = submit.push_bundle(str(tmp_path), str(b), RID, run=run)
     assert git(remote, 'rev-parse', 'refs/heads/drafts') == sha
     assert len(pushes) == 1
+
+
+def test_dispatch_and_wait_bind_the_requested_claude_reviewer():
+    gh = FakeGh([{}])
+    submit.dispatch(RID, DRAFT_SHA, run=gh, reviewer='claude')
+    assert any(part.endswith('/claude-prepub-review.yml/dispatches') for part in gh.calls[0])
+    assert 'inputs[deliver]=true' in gh.calls[0]
+
+    matching = {'request_id': RID, 'draft_sha': DRAFT_SHA, 'status': 'reviewed'}
+    for provider, expected in (({}, 'mismatch'), ({'reviewer': 'claude'}, 'reviewed')):
+        state, _ = submit.wait(RID, DRAFT_SHA, 30, run=FakeGh([matching | provider]),
+                               clock=lambda: 0, reviewer='claude')
+        assert state == expected

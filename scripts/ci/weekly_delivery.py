@@ -1,0 +1,289 @@
+"""Receive a private weekly candidate under the existing weekly lease. Never push a post."""
+import argparse
+from base64 import b64decode
+from datetime import datetime, timezone
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+import time
+from urllib.parse import urlencode
+from zipfile import BadZipFile, ZipFile
+
+from scripts.ci import news_snapshot as ns, report_handoff as H
+from scripts.ci.codex_report_replay import report_path, unpack
+from scripts.ci import weekly_snapshot as weekly
+from tempfile import TemporaryDirectory
+from datetime import date
+from scripts.ci.report_handoff import Hold
+from scripts.prepub import submit
+
+ROOT = Path(__file__).resolve().parents[2]
+FLOW = "codex-report-replay.yml"
+AUTHOR = "c6e220d148ef821f9ff33b2f98112aa81b03e2bb"
+WORKER_FILES = {
+    ".github/workflows/codex-report-replay.yml": "c2dadc086a22e0eb8ff242f38f67b1e21a21af0a",
+    "bin/weekly_delivery.py": "fce1ebb5912f7374393c06a32070c55e1fc01f59",
+    ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
+    "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
+    "bin/assemble.py": "5cc97e4543f8d2dd72946df7cd16998810d84e78",
+    "bin/run_review.py": "c59cd6da815b618a05ef0b8dbdf7fa11020de453",
+}
+CONFIG = ROOT / "config/weekly_roles.json"
+
+
+def api(path, body=None):
+    result, error = submit._api("POST" if body else "GET", path, subprocess.run, body=body)
+    if result is None:
+        raise Hold(f"Could not confirm private handoff: {error[:100]}")
+    return result
+
+
+def worker_version(ref="main"):
+    # The private main branch advances whenever it receives a review result.
+    commit = api(f"commits/{ref}")
+    tree = api("git/trees/" + commit["commit"]["tree"]["sha"] + "?recursive=1")
+    files = {f["path"]: f["sha"] for f in tree["tree"] if f["type"] == "blob"}
+    if tree["truncated"] or not all(files.get(name) == oid for name, oid in WORKER_FILES.items()):
+        raise Hold("Unrecognized private workflow or verifier")
+    return commit["sha"]
+
+
+def title(request):
+    if not re.fullmatch("[0-9a-f]{32}", request["delivery"]):
+        raise Hold("Invalid delivery ID")
+    return f'Weekly {request["kind"]} {request["key"]} {request["delivery"]}'
+
+
+def match(runs, request):
+    rows = [r for r in runs if r.get("display_title") == title(request)]
+    if not rows:
+        return None
+    row = rows[0]
+    if (len(rows) != 1 or row["head_branch"] != "main" or row["run_attempt"] != 1
+            or row["path"] != f".github/workflows/{FLOW}" or row["event"] != "workflow_dispatch"
+            or row["head_sha"] != request["workflow"] or row["created_at"] < request["since"]):
+        raise Hold("Duplicate, stale or unrecognized job")
+    if row["status"] == "completed":
+        H.confirm_job(rows, title(request), request["workflow"], row["id"], 1)
+    return row
+
+
+def lookup(request):
+    query = urlencode(dict(branch="main", event="workflow_dispatch", per_page=100,
+                           created=">=" + request["since"]))
+    result = api(f"actions/workflows/{FLOW}/runs?{query}")
+    if result["total_count"] != len(result["workflow_runs"]):
+        raise Hold("Incomplete job listing")
+    return match(result["workflow_runs"], request)
+
+
+def unpack_result(data, digest, request):
+    if not 0 < len(data) <= 1_000_000 or sha256(data).hexdigest() != digest:
+        raise Hold("Private candidate archive mismatch")
+    try:
+        with ZipFile(BytesIO(data)) as archive:
+            if any(not 0 < x.file_size <= 5_000_000 for x in archive.infolist()):
+                raise Hold("Invalid file size")
+            proof = json.loads(archive.read("replay.json"))
+            if (proof["kind"] != request["kind"] or proof["key"] != request["key"]
+                    or proof["mode"] != weekly.MODE or proof["published"] is not False
+                    or proof["input_commit"] != request["pin"] or proof["harness_commit"] != AUTHOR):
+                raise Hold("Different weekly submission")
+            n = proof["attempt"]
+            if type(n) is not int or n not in (1, 2):
+                raise Hold("Invalid author attempt")
+            expected = ["replay.json", "delivery.txt"] + [f"attempt-{i}/{file}"
+                        for i in range(1, n+1) for file in ("draft.html", "review.json", "checks.log")]
+            if sorted(expected) != sorted(archive.namelist()):
+                raise Hold("Unexpected private handoff contents")
+            files = {name: archive.read(name) for name in expected}
+            if files["delivery.txt"] != request["delivery"].encode():
+                raise Hold("Wrong private request")
+            return files
+    except (KeyError, BadZipFile, TypeError, ValueError) as exc:
+        raise Hold("Invalid delivery archive") from exc
+
+
+def receive(job, request):
+    run = job["id"]
+    jobs = api(f"actions/runs/{run}/attempts/1/jobs")["jobs"]
+    digests = [m[1] for j in jobs if j["name"] == "Deliver private weekly" and j["conclusion"] == "success"
+               for step in j["steps"] if step["conclusion"] == "success"
+               and (m := re.fullmatch(r"Store weekly ZIP ([0-9a-f]{64})", step["name"]))]
+    if len(digests) != 1:
+        raise Hold("Missing independent result digest")
+    response = api(f"contents/result.zip?ref=weekly-result-{run}-1")
+    if response.get("encoding") != "base64" or not 0 < response["size"] <= 1_000_000:
+        raise Hold("Invalid result metadata")
+    blob = b64decode("".join(response["content"].split()), validate=True)
+    if len(blob) != response["size"]:
+        raise Hold("Truncated archive")
+    files = unpack_result(blob, digests[0], request)
+    again = lookup(request)
+    if not again or again["id"] != run or again["status"] != "completed":
+        raise Hold("Run changed during delivery")
+    return files
+
+
+def git(*args):
+    return ns._git(ROOT, *args).decode().strip()
+
+
+def enabled(kind):
+    return kind in weekly.KINDS and json.loads(CONFIG.read_bytes()).get(kind) is True
+
+
+class LostLease(Hold):
+    """No market can publish until a new run owns the weekly lock."""
+
+
+def renew(key):
+    try:
+        subprocess.run(["bash", "scripts/ci/run_lock.sh", "renew", "weekly-" + key],
+                       cwd=ROOT, check=True, timeout=120)
+    except (subprocess.SubprocessError, OSError) as exc:
+        raise LostLease("Cannot confirm the weekly lock") from exc
+
+
+def remote_head():
+    subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, check=True, timeout=120)
+    return git("rev-parse", "origin/main")
+
+
+def current(request):
+    kind, key, pin = (request[k] for k in ("kind", "key", "pin"))
+    renew(key)
+    if remote_head() != pin or git("ls-tree", "--name-only", pin, "--", report_path(kind, key)):
+        raise Hold("Remote changed or post already exists")
+
+
+def start(folder, kind, key):
+    pin = git("rev-parse", "HEAD")
+    request = dict(pin=pin, kind=kind, key=key, delivery=secrets.token_hex(16),
+                   workflow=worker_version(), deadline=time.time()+3600,
+                   since=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    current(request)
+    folder.mkdir(mode=0o700)
+    (folder / "request.json").write_text(json.dumps(request))
+    api(f"actions/workflows/{FLOW}/dispatches", dict(ref="main", inputs=dict(
+        kind=kind, key=key, commit=pin, delivery_id=request["delivery"])))
+
+
+def candidate(request, files):
+    pin, kind, key = (request[name] for name in ("pin", "kind", "key"))
+    proof = json.loads(files["replay.json"])
+    n = proof["attempt"]
+    first = files["attempt-1/draft.html"]
+    html = H.verify_weekly_trial(ROOT, kind, key, pin, AUTHOR, proof, first,
+                                 files[f"attempt-{n}/draft.html"], files[f"attempt-{n}/review.json"],
+                                 files["attempt-1/review.json"])
+    outputs = {"draft.html": html, "first.html": first, "as_of.txt": proof["as_of"].encode()}
+    inputs = dict(proof["inputs"])
+    if kind == "us-weekly":
+        with TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            unpack(ROOT, pin, tree)
+            weekly.verify(tree, kind, key, proof["as_of"], proof, html)
+            diag = f"data/weekly_ext/{key}.insight.json"
+            outputs["insight.json"] = (tree / diag).read_bytes()
+            inputs[diag] = sha256(outputs["insight.json"]).hexdigest()
+    return outputs, inputs
+
+
+def confirm_bytes(request, outputs, inputs, action):
+    kind, key = request["kind"], request["key"]
+    for name, digest in inputs.items():
+        if action == "finish" and name.endswith(".insight.json"):
+            continue
+        if sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            raise Hold("Weekly workspace changed")
+    if action == "finish":
+        return
+    ref = "" if action == "staged" else "HEAD"
+    pin = request["pin"]
+    if git("rev-parse", "HEAD" if not ref else "HEAD^") != pin:
+        raise Hold("Unexpected publication base")
+    for name, digest in inputs.items():
+        if sha256(ns._git(ROOT, "show", f"{ref}:{name}")).hexdigest() != digest:
+            raise Hold("Mismatched staged evidence")
+    post = ns._git(ROOT, "show", f"{ref}:{report_path(kind, key)}")
+    day = date.fromisoformat(key + "-5").isoformat()
+    record = json.loads(ns._git(ROOT, "show", f"{ref}:reviews/prepublish/{kind}/{day}.json"))
+    if (post != outputs["draft.html"] or record.get("final_sha256") != sha256(post).hexdigest()
+            or record.get("state") != "reviewed" or record.get("facts_done") is not True
+            or record.get("reviewer") != "claude" or record.get("author") != "codex"
+            or record.get("section") != kind or record.get("date") != day):
+        raise Hold("Publication differs from approved weekly submission")
+
+
+def finish(folder, kind, key, action):
+    req = json.loads((folder / "request.json").read_bytes())
+    if (req["key"] != key or req["kind"] != kind or not all(
+            re.fullmatch("[0-9a-f]{40}", req[k]) for k in ("pin", "workflow"))):
+        raise Hold("Changed weekly request")
+    current(req)
+    # A later byte check may follow the other market and the independent review.
+    deadline = req["deadline"] if action == "finish" else req["deadline"] + 7200
+    end = min(time.time() + 360, deadline)
+    while time.time() < end:
+        job = lookup(req)
+        if job and job["status"] == "completed":
+            worker_version(req["workflow"])
+            outputs, inputs = candidate(req, receive(job, req))
+            confirm_bytes(req, outputs, inputs, action)
+            current(req)
+            if time.time() >= deadline:
+                raise Hold("Late weekly result")
+            for name, data in outputs.items():
+                path = folder / name
+                if path.is_symlink():
+                    raise Hold("Unexpected output link")
+                if action == "finish" and not path.exists():
+                    with path.open("xb") as out:
+                        out.write(data)
+                if path.read_bytes() != data:
+                    raise Hold("Changed candidate")
+            print("Weekly candidate verified")
+            return 0
+        if action != "finish":
+            raise Hold("Missing weekly approval")
+        time.sleep(20)
+    if action != "finish" or time.time() >= deadline:
+        raise Hold("Weekly worker timed out")
+    return 11
+
+
+def command():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("start", "finish", "staged", "committed"))
+    parser.add_argument("kind", choices=weekly.KINDS)
+    parser.add_argument("key")
+    parser.add_argument("folder", type=Path)
+    args = parser.parse_args()
+    report_path(args.kind, args.key)
+    if not enabled(args.kind):
+        raise Hold("Market not enabled for weekly delivery")
+    if args.action == "start":
+        start(args.folder, args.kind, args.key)
+        return 0
+    return finish(args.folder, args.kind, args.key, args.action)
+
+
+def main():
+    try:
+        return command()
+    except LostLease as exc:
+        print(str(exc), file=sys.stderr)
+        return 12
+    except Hold as exc:
+        print(str(exc), file=sys.stderr)
+        return 10
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
