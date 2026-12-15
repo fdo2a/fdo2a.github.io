@@ -43,12 +43,12 @@ def api(path, body=None):
     return result
 
 
-def worker_version(ref="main"):
+def worker_version(ref="main", *, expected=WORKER_FILES):
     # The private main branch advances whenever it receives a review result.
     commit = api(f"commits/{ref}")
     tree = api("git/trees/" + commit["commit"]["tree"]["sha"] + "?recursive=1")
     files = {f["path"]: f["sha"] for f in tree["tree"] if f["type"] == "blob"}
-    if tree["truncated"] or not all(files.get(name) == oid for name, oid in WORKER_FILES.items()):
+    if tree["truncated"] or not all(files.get(name) == oid for name, oid in expected.items()):
         raise Hold("Unrecognized private workflow or verifier")
     return commit["sha"]
 
@@ -56,6 +56,8 @@ def worker_version(ref="main"):
 def title(request):
     if not re.fullmatch("[0-9a-f]{32}", request["delivery"]):
         raise Hold("Invalid delivery ID")
+    if request["kind"] == "us":
+        return f'US daily {request["key"]} {request["delivery"]}'
     return f'Weekly {request["kind"]} {request["key"]} {request["delivery"]}'
 
 
@@ -82,7 +84,7 @@ def lookup(request):
     return match(result["workflow_runs"], request)
 
 
-def unpack_result(data, digest, request):
+def unpack_result(data, digest, request, *, mode=weekly.MODE, author=AUTHOR):
     if not 0 < len(data) <= 1_000_000 or sha256(data).hexdigest() != digest:
         raise Hold("Private candidate archive mismatch")
     try:
@@ -91,9 +93,9 @@ def unpack_result(data, digest, request):
                 raise Hold("Invalid file size")
             proof = json.loads(archive.read("replay.json"))
             if (proof["kind"] != request["kind"] or proof["key"] != request["key"]
-                    or proof["mode"] != weekly.MODE or proof["published"] is not False
-                    or proof["input_commit"] != request["pin"] or proof["harness_commit"] != AUTHOR):
-                raise Hold("Different weekly submission")
+                    or proof["mode"] != mode or proof["published"] is not False
+                    or proof["input_commit"] != request["pin"] or proof["harness_commit"] != author):
+                raise Hold("Different private submission")
             n = proof["attempt"]
             if type(n) is not int or n not in (1, 2):
                 raise Hold("Invalid author attempt")
@@ -109,21 +111,24 @@ def unpack_result(data, digest, request):
         raise Hold("Invalid delivery archive") from exc
 
 
-def receive(job, request):
+def receive(job, request, *, unpacker=unpack_result):
+    daily = request["kind"] == "us"
+    series = "daily" if daily else "weekly"
+    label = "Deliver private US daily" if daily else "Deliver private weekly"
     run = job["id"]
     jobs = api(f"actions/runs/{run}/attempts/1/jobs")["jobs"]
-    digests = [m[1] for j in jobs if j["name"] == "Deliver private weekly" and j["conclusion"] == "success"
+    digests = [m[1] for j in jobs if j["name"] == label and j["conclusion"] == "success"
                for step in j["steps"] if step["conclusion"] == "success"
-               and (m := re.fullmatch(r"Store weekly ZIP ([0-9a-f]{64})", step["name"]))]
+               and (m := re.fullmatch(r"Store " + series + r" ZIP ([0-9a-f]{64})", step["name"]))]
     if len(digests) != 1:
         raise Hold("Missing independent result digest")
-    response = api(f"contents/result.zip?ref=weekly-result-{run}-1")
+    response = api(f"contents/result.zip?ref={series}-result-{run}-1")
     if response.get("encoding") != "base64" or not 0 < response["size"] <= 1_000_000:
         raise Hold("Invalid result metadata")
     blob = b64decode("".join(response["content"].split()), validate=True)
     if len(blob) != response["size"]:
         raise Hold("Truncated archive")
-    files = unpack_result(blob, digests[0], request)
+    files = unpacker(blob, digests[0], request)
     again = lookup(request)
     if not again or again["id"] != run or again["status"] != "completed":
         raise Hold("Run changed during delivery")

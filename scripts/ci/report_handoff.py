@@ -43,7 +43,7 @@ def confirm_job(runs, title, workflow_commit, run_id, attempt):
 
 
 def verify_trial(kind, key, data_commit, harness_commit, proof, first, draft, review,
-                 *, original=None, prior=None, source=None):
+                 *, original=None, prior=None, source=None, daily_input=None):
     """Verify a private trial only. Get original from Git at data_commit, never from
     the author. Supply prior from the independently selected run's attempt-1/review.json.
     Hashes check integrity inside that trusted delivery, not its origin.
@@ -105,7 +105,7 @@ def verify_trial(kind, key, data_commit, harness_commit, proof, first, draft, re
             or not all(isinstance(f, str) for f in verdict["findings"])):
         raise Hold("Review does not confirm approval")
     if kind in ("us", "kr"):
-        _verify_daily_sources(source, kind, key, data_commit, draft, verdict["evidence"])
+        _verify_daily_sources(source, kind, key, data_commit, draft, verdict["evidence"], daily_input)
     return draft
 
 
@@ -159,7 +159,7 @@ def verify_news_trial(source, ref, kind, key, pin, harness, proof, first, draft,
     return verified
 
 
-def _verify_daily_sources(source, kind, key, pin, draft, evidence):
+def _verify_daily_sources(source, kind, key, pin, draft, evidence, daily_input=None):
     """Independently re-read daily evidence from Git, never from the uploaded workspace."""
     import tempfile
     from pathlib import Path
@@ -169,7 +169,13 @@ def _verify_daily_sources(source, kind, key, pin, draft, evidence):
         root = Path(tmp)
         try:
             unpack(source, pin, root)
-            hide_publication(root, kind, key)
+            if daily_input is None:
+                hide_publication(root, kind, key)
+            else:
+                from scripts.ci import us_daily_snapshot as daily
+                raw, digest, inputs = daily_input
+                if kind != "us" or daily.prepare(root, raw, digest, pin, key) != inputs:
+                    raise Hold("Daily evidence changed")
             validate_evidence(root, kind, draft, evidence)
         except (ValueError, OSError) as exc:
             raise Hold("Daily evidence cannot be reproduced") from exc

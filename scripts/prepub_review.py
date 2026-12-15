@@ -787,9 +787,13 @@ def cmd_record(a):
            'facts_done': True, 'final_sha256': final}
     if status.get('reviewer') in ('codex', 'claude'):
         rec['reviewer'] = status['reviewer']
-    if status.get("reviewer") == "claude" and a.section in ("kr-weekly", "us-weekly"):
+    daily_author = getattr(a, "us_codex_author", False)
+    if daily_author and (a.section != "us" or status.get("reviewer") != "claude"):
+        print("prepub: fallback wrong daily author or reviewer")
+        return FALLBACK
+    if daily_author or (status.get("reviewer") == "claude" and a.section in ("kr-weekly", "us-weekly")):
         if final != status.get("source_html_sha256"):
-            print("prepub: fallback facts_unmarked — 독립 검토 후 주간 원고가 바뀌었다")
+            print("prepub: fallback facts_unmarked — 독립 검토 후 원고가 바뀌었다")
             return FALLBACK
         rec["author"] = "codex"
     if isinstance(split, dict) and 'clarity' in split:
@@ -853,6 +857,7 @@ def main(argv=None):
     p.add_argument('--second', required=True)
     p.add_argument('--out', required=True)
     p = sub.add_parser('record')
+    p.add_argument('--us-codex-author', action='store_true')
     p.add_argument('--dir', required=True)
     p.add_argument('--html', required=True, help='실제로 올릴 파일(posts/[DATE].html) — 판정을 마친 판과 같아야 한다')
     p.add_argument('--section', required=True, choices=SECTIONS)
