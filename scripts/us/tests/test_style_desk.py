@@ -355,3 +355,9 @@ def test_us_daily_repeated_finance_wording_is_advisory_and_located():
     assert all('1월 인상 가격' in f['message'] for f in hits)
     assert hits[0]['message'] != hits[1]['message']
     assert not notes(desk('<div data-asset-view><p>선물에 반영된 금리 인상 기대와 동일가중 수익률을 비교했다.</p></div>'))
+
+
+def test_anida_is_plain_register_even_in_a_long_daily():
+    html = desk('<p>상승한 것은 아니다. 금리만의 영향은 아니다. 주도주는 아니다.</p>')
+    assert 'register' not in keys(html)
+    assert 'register' in keys(desk('<p>아닙니다. 올랐습니다. 내렸습니다.</p>'))

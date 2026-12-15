@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 import requests
 
-from scripts.japan.native_daily import Invalid, source_packet
+from scripts.japan.native_daily import Invalid, source_packet, validate_closing
 from common.cb_collect import pdf_text
 from japan.daily_prices import NIKKEI_CSV
 from japan.news import extract_body
@@ -191,7 +191,7 @@ def company_candidate(news, session, previous, fetch=download):
     return None
 
 
-def closing_candidate(news, session, snapshot):
+def _closing_candidates(news, session, snapshot):
     items = _day_items(news, session)
     status = snapshot.get("fetch_status", {})
     nikkei = snapshot.get("indices", {}).get("nikkei", {})
@@ -207,11 +207,17 @@ def closing_candidate(news, session, snapshot):
         if (row.get("category") == "market" and row.get("url") and
                 re.search(r"(?:日経平均|東京株式).*(?:続伸|続落|反発|反落|大引け)", title)):
             # The pinned snapshot already contains the collector's verified CSV close.
-            return {"news_url": row["url"], "official_url": NIKKEI_CSV,
+            yield {"news_url": row["url"], "official_url": NIKKEI_CSV,
                     "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
                     "official_published": session,
                     "official_text": ("収集時に照合した公式CSVの当日行（終値）: "
                                       f"{day.year}年{day.month}月{day.day}日 {close:,.2f}円")}
+
+
+def closing_candidate(news, session, snapshot):
+    candidate = next(_closing_candidates(news, session, snapshot), None)
+    if candidate:
+        return candidate
     raise Invalid("公表原文と照合できる当日のニュースがない")
 
 
@@ -283,7 +289,7 @@ def collect(spec, session, fetch=download):
     return packet
 
 
-def collect_daily(news, snapshot, session, fetch=download):
+def _primary(news, snapshot, session, fetch):
     cabinet = cabinet_candidate(news, session)
     if cabinet:
         return collect(cabinet, session, fetch)
@@ -293,6 +299,31 @@ def collect_daily(news, snapshot, session, fetch=download):
             return collect(gdp, session, fetch)
         except Invalid as exc:
             print(f"GDP source could not be verified: {exc}", flush=True)
-    selected = (company_candidate(news, session, snapshot["prev_session"], fetch)
-                or closing_candidate(news, session, snapshot))
-    return collect(selected, session, fetch)
+    selected = company_candidate(news, session, snapshot["prev_session"], fetch)
+    if selected:
+        return collect(selected, session, fetch)
+    if "desk" not in snapshot:
+        return collect(closing_candidate(news, session, snapshot), session, fetch)
+    return None
+
+
+def collect_daily(news, snapshot, session, fetch=download):
+    primary = _primary(news, snapshot, session, fetch)
+    if "desk" not in snapshot:
+        return primary
+    urls = [item.get("url") for item in news["items"]]
+    for spec in _closing_candidates(news, session, snapshot):
+        url = spec["news_url"]
+        if urls.count(url) != 1 or (primary and primary["news_url"] == url):
+            continue
+        try:
+            close = collect(spec, session, fetch)
+            validate_closing(close, session)
+        except ValueError as exc:
+            print(f"JP_CLOSE_SOURCE skipped {type(exc).__name__}", flush=True)
+            continue
+        return primary | {"closing": close} if primary else close
+    if not primary:
+        raise Invalid("公表原文と照合できる大引け記事がない")
+    print("JP_CLOSE_SOURCE absent: no verified supplementary closing article", flush=True)
+    return primary

@@ -14,10 +14,22 @@ APPROVED_NEWS = "native-news.json"
 
 
 def metadata(packet):
-    return {key: packet[key] for key in SOURCE_FIELDS}
+    result = {key: packet[key] for key in SOURCE_FIELDS}
+    if "closing" in packet:
+        result["closing"] = {k: packet["closing"][k] for k in N.CLOSING_FIELDS}
+    return result
 
 
 def approved_news(session, collected, source, korean):
+    if "closing" in source:
+        close = source["closing"]
+        if set(close) != set(N.CLOSING_FIELDS):
+            raise N.Invalid("Invalid closing article metadata")
+        N.validate_closing(close, session)
+        urls = [r.get("url") for r in collected["items"]]
+        if close["news_url"] == source["news_url"] or urls.count(close["news_url"]) != 1:
+            raise N.Invalid("Closing article does not match frozen collection")
+        source = {k: v for k, v in source.items() if k != "closing"}
     if set(source) != set(SOURCE_FIELDS):
         raise N.Invalid("Invalid source metadata fields")
     # Use the same URL and calendar checks without transferring the original bodies.

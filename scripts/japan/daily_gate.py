@@ -46,7 +46,7 @@ _H2 = re.compile(r'<h2\b[^>]*>(.*?)</h2>', re.S)
 _MACRO_VIEW = re.compile(r'<p data-macro-view>(.*?)</p>', re.S)
 _REF = re.compile(r'<span\b[^>]*\bdata-ref="([^"]+)"[^>]*>(.*?)</span>', re.S)
 _NUM = re.compile(r'-?\d[\d,]*(?:\.\d+)?')
-_TIME = re.compile(r'\b\d{1,2}:\d{2}\b')
+_TIME = re.compile(r'\b\d{1,2}:\d{2}\b|\b(?:[01]?\d|2[0-3]):[0-5]\d(?=[가-힣])')
 _UNITS = ('%p', '%', 'bp', '엔', '원', '포인트')
 _CONSENSUS = re.compile(r'컨센서스|예상치|시장\s*예상|전망치|예상(?:을|보다|과|에)\s*(?:크게\s*)?(?:상회|하회|웃|밑)')
 _SIGNALS = re.compile(r'[AB]\s*경로|신호\s*집계|임계값|인상\s*지속\s*쪽|인상\s*중단\s*쪽')
@@ -124,6 +124,9 @@ def _allowed_units(path, snap=None):
         return {'%'}
     if head == 'fx':
         return {'원'} if 'krw' in path else {'엔'}
+    if head == 'desk' and snap is not None:
+        fact = resolve(snap, '.'.join(path.split('.')[:-1])) or {}
+        return {'%': {'%'}, 'points': {'포인트'}}.get(fact.get('unit'), set())
     if head == 'indices':
         return {'포인트'}
     if head == 'macro' and snap is not None:
@@ -336,7 +339,7 @@ def _without_v2(snap):
         if isinstance(o, list):
             return [strip(v) for v in o]
         return o
-    out = strip({k: v for k, v in snap.items() if k not in ('contrib', 'macro_board')})
+    out = strip({k: v for k, v in snap.items() if k not in ('contrib', 'macro_board', 'desk')})
     if MB.has_board(snap):
         # 표 판(2026-12-04): 표 값은 허용 숫자가 아니다 — 오늘 발표(released) 항목의 값·직전 값만 남는다
         out['macro'] = [m for m in out.get('macro') or [] if m.get('status') == 'released']
@@ -691,6 +694,8 @@ def _b_pairs(text):
 def _b_path_unit(path, snap):
     """경로마다 붙일 수 있는 단위 하나(%·bp) 또는 '' — 지수·환율·주가 수준에는 %·%p·bp·배 를 붙이지 않는다."""
     last, head = path.split('.')[-1], path.split('.')[0]
+    if head == 'desk':
+        return '%' if '%' in _allowed_units(path, snap) else ''
     if last == 'chg_bp':
         return 'bp'
     if last in ('chg_pct', 'change_pct', 'yoy'):
@@ -1005,6 +1010,13 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
     for inner in re.findall(r'<p\b[^>]*\bdata-mover\b[^>]*>(.*?)</p>', rest, flags=re.S):
         v.append(f'움직인 종목 문단(data-mover)이 본문 절 밖에 있다 — 주식 절 등 산문 절 안에만 쓴다: 「{_plain(inner)[:40]}」')
     rest = re.sub(r'<(script|style|head)\b.*?</\1>', ' ', rest, flags=re.S)
+    # Desk numbers are valid only in bound prose. Keep dates, codes and other
+    # metadata out of the set of figures allowed elsewhere in the report.
+    if 'desk' in snap:
+        for inner in allp:
+            for ref in _REF.finditer(inner):
+                if ref[1].startswith('desk.facts.'):
+                    rest = rest.replace(ref[0], ' ', 1)
     v += _invented(rest)
     if v2:
         v += _invented(' '.join(_head_texts(html)))      # <title>·meta description 도 작성자 글이다
