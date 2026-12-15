@@ -165,3 +165,41 @@ def test_retry_with_corrupt_attempts_says_so(tmp_path, monkeypatch, capsys):
     (tmp_path / "attempts.json").write_text("{", encoding="utf-8")
     assert L.main(["retry", PATH]) == 1
     assert "깨졌다" in capsys.readouterr().err and (tmp_path / "attempts.json").read_text() == "{"
+
+
+def test_run_reuses_objects_but_reads_only_remote_main(tmp_path, monkeypatch):
+    from pathlib import Path
+    from scripts.ja.tests import test_runner as TR
+
+    root = tmp_path / "local"
+    root.mkdir()
+    TR.git(root, "init", "-q", "-b", "main")
+    TR._ident(root)
+    (root / "ja").mkdir()
+    (root / "ja/config.json").write_text('{"enabled": true}')
+    (root / "article").write_text("published")
+    TR.git(root, "add", ".")
+    TR.git(root, "commit", "-qm", "published")
+    remote = tmp_path / "remote.git"
+    TR.git(tmp_path, "clone", "--bare", "-q", str(root), str(remote))
+    TR.git(root, "remote", "add", "origin", str(remote))
+    (root / "article").write_text("unpublished")
+    TR.git(root, "commit", "-qam", "private draft")
+    local = TR.git(root, "rev-parse", "HEAD")
+    (root / "article").write_text("staged")
+    TR.git(root, "add", "article")
+    (root / "article").write_text("in progress")
+
+    def inspect_clone(_root, clone, **kwargs):
+        assert (Path(clone) / "article").read_text() == "published"
+        assert local not in TR.git(clone, "rev-list", "--all")
+        refs = Path(clone, ".git/objects/info/alternates").read_text().splitlines()
+        assert (root / ".git/objects").resolve() in [Path(p).resolve() for p in refs]
+        return L.runner.Report()
+
+    monkeypatch.setattr(L.runner, "tick", inspect_clone)
+    monkeypatch.chdir(root)
+    assert L.main(["run", "--code-root", str(root)]) == 0
+    assert TR.git(root, "rev-parse", "HEAD") == local
+    assert TR.git(root, "show", ":article") == "staged"
+    assert (root / "article").read_text() == "in progress"

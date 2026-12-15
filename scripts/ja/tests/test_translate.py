@@ -279,3 +279,21 @@ def test_prompt_does_not_push_gyakko_for_standing_alone():
     assert "逆行安" not in tail and "「突出して下落した」" in tail
     assert "反対に動いたと原文にあるときだけ" in T.PROMPT
     assert "「마감브리프」は「大引けブリーフ」" in T.PROMPT            # C5
+
+
+def test_model_list_connection_failure_is_retryable_and_metered(monkeypatch):
+    calls = []
+    monkeypatch.setattr(T, "ON_CALL", lambda *args: calls.append(args))
+    diagnostic = "ERROR codex_models_manager::manager: failed to refresh available models: Connection failed"
+    proc = Proc(stderr=diagnostic, returncode=1)
+    with pytest.raises(T.ModelError) as exc:
+        T.translate([U(0, "하나")], context=[], names={}, run=Fake([proc]))
+    assert not isinstance(exc.value, T.AuthExpired)
+    assert calls == [("before", "translate", None), ("after", "translate", None)]
+
+
+@pytest.mark.parametrize("reason", ["Failed to refresh your access token", "Failed to refresh token",
+                                    "failed to refresh available models: status 401 Unauthorized"])
+def test_auth_refresh_denied_still_stops_translation(reason):
+    with pytest.raises(T.AuthExpired):
+        T.translate([U(0, "하나")], context=[], names={}, run=Fake([error(reason)]))

@@ -202,6 +202,10 @@ _JA_SCALE = re.compile(r"[十百千万億兆]+")
 # · 법 조항 — 「무역법 301조」(조 = 조항).
 _KO_NAMED = re.compile(r"[A-Za-z&가-힣](?<![십백천만억조])$")
 _KO_ARTICLE = re.compile(r"법\s?$")
+# 「러셀 2000만 0.68% 올라」의 조사와 「301조 관세」의 조항. 실제 수량은 그대로 센다.
+_KO_RUSSELL = re.compile(r"(?<!\w)러셀\s+$")
+_KO_INDEX_MOVE = re.compile(r"만\s+(?:[+−-]?\d+(?:\.\d+)?\s*%|올랐|올라|오르|내렸|내려|상승|하락)")
+_KO_TARIFF_SECTION = re.compile(r"(?:122|301)조\s+관세")
 
 
 def scaled_numbers(s: str, ja: bool = False) -> list:
@@ -214,8 +218,11 @@ def scaled_numbers(s: str, ja: bool = False) -> list:
         if sc is None and not ja:
             sc = _JA_SCALE.match(t, m.end())
         if sc is not None and not ja:
-            head = t[max(0, m.start() - 3):m.start()]
-            if _KO_NAMED.search(head) or (sc.group(0) == "조" and _KO_ARTICLE.search(head)):
+            head = t[:m.start()]
+            if (_KO_NAMED.search(head)
+                    or (sc.group(0) == "조" and _KO_ARTICLE.search(head))
+                    or _KO_TARIFF_SECTION.match(t, m.start())
+                    or (m.group() == "2000" and _KO_RUSSELL.search(head) and _KO_INDEX_MOVE.match(t, m.end()))):
                 sc = None
         out.append((m.group(0).replace(",", ""), _scale(sc.group(0)) if sc else ""))
     return out

@@ -127,7 +127,9 @@ def cmd_run(argv) -> int:
     try:
         with tempfile.TemporaryDirectory(prefix="ja-runner-") as temp:
             clone = os.path.join(temp, "repo")
-            _git(temp, "clone", "-q", "--no-local", "--single-branch", "--branch", "main", "--depth",
+            # 이미 받은 객체만 재사용한다. 체크아웃할 main은 매번 원격에서 확인한다.
+            _git(temp, "clone", "-q", "--no-local", "--reference-if-able", root,
+                 "--single-branch", "--branch", "main", "--depth",
                  str(CLONE_DEPTH), remote, clone, timeout=300)
             rep = runner.tick(root, clone, now=now, cfg=runner.load_config(clone),
                               translate=pipeline.real_translate(), review=pipeline.real_review(),

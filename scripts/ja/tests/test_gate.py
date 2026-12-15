@@ -239,3 +239,18 @@ def test_names_and_articles_are_not_scales(ko, ja):
 def test_real_scales_still_count(ko, ja, wrong):
     assert [p for p in GT.check_unit(ko, ja) if p.code == "scale"] == []
     assert [p for p in GT.check_unit(ko, wrong) if p.code == "scale"] != []
+
+
+@pytest.mark.parametrize("ko,ja,wrong", [
+    ("러셀 2000만 ⟦a⟧0.68%⟦/a⟧ 올라", "ラッセル2000だけが⟦a⟧0.68%⟦/a⟧上昇",
+     "ラッセル2000万が⟦a⟧0.68%⟦/a⟧上昇"),
+    ("새 301조 관세 소송 검토", "新たな301条関税を巡り提訴を検討", "新たな301兆関税を巡り提訴を検討"),
+    ("122조 관세 사건", "122条関税訴訟", "122兆関税訴訟"),
+    ("러셀 2000만 달러", "ラッセル2000万ドル", "ラッセル2000ドル"),
+    ("러셀 2000만 주", "ラッセル2000万株", "ラッセル2000株"),
+    ("122조 원의 관세", "122兆ウォンの関税", "122ウォンの関税"),
+    ("보험료 2000만 원", "保険料2000万ウォン", "保険料2000ウォン"),
+])
+def test_index_particle_and_tariff_sections_preserve_amounts(ko, ja, wrong):
+    assert "scale" not in codes(ko, ja, soft=False)
+    assert "scale" in codes(ko, wrong, soft=False)

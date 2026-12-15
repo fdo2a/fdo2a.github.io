@@ -146,7 +146,8 @@ def cli_path() -> str:
 
 
 _AUTH = re.compile(r"status(?: code)?[ :]+401|unauthorized|"
-                   r"failed to (?:refresh|authenticate)|codex login|"
+                   r"failed to authenticate|codex login|"
+                   r"failed to refresh (?:your |the )?(?:(?:access|oauth|auth) )?(?:token|credentials)\b|"
                    r"(?:access|refresh|oauth) token (?:has )?expired|not logged in|"
                    r"login method .*not (?:allowed|permitted)", re.I)
 
