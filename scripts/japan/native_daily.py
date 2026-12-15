@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from scripts import build_japan_daily as J
 from scripts.common import analytics, cb_gate, cb_quote, research_ledger
 from scripts.ja import assemble, extract, gate, glossary
-from scripts.japan import daily_gate, daily_news_gate
+from scripts.japan import daily_gate, daily_news_gate, daily_prices as PR, desk
 from scripts.japan.native_news import Invalid, digest, news_row as _news_row
 from scripts.us import news_expand, readability, style
 
@@ -19,6 +19,27 @@ R = J.R
 JST = timezone(timedelta(hours=9))
 BASE_FIELDS = ("title", "summary", "headline", "lead", "comment", "today", "equity",
                "bonds", "yen", "macro", "next")
+PARAGRAPHS = {
+    "comment": ("comment_evidence", "comment_mechanism", "comment_check", "comment_alternative",
+                "comment_review", "comment_other", "comment_strategy"),
+    "today": ("today_turn", "today_breadth", "today_cross"),
+}
+OPTIONAL = {"comment_alternative", "comment_review", "comment_other", "today_turn"}
+CLOSING_FIELDS = ("news_url", "news_title", "news_published")
+
+
+def validate_closing(source, session):
+    if not _http(source.get("news_url")) or not source.get("news_title"):
+        raise Invalid("大引け記事の出所を確認できない")
+    try:
+        stamp = datetime.fromisoformat(source["news_published"])
+    except (TypeError, KeyError, ValueError) as exc:
+        raise Invalid("大引け記事の時刻を確認できない") from exc
+    local = stamp.astimezone(JST) if stamp.tzinfo else None
+    if not local or local.date().isoformat() != session or not time(15, 30) <= local.time() <= time(16, 30):
+        raise Invalid("大引け記事は当日15:30–16:30 JSTに限る")
+
+
 REF = re.compile(r"\{\{([a-z][a-z_0-9]*)\}\}")
 DECIMAL = re.compile(r"[+−-]?\d[\d,]*(?:\.\d+)?")
 HANGUL = re.compile(r"[가-힣]")
@@ -69,6 +90,9 @@ def refs_for(snapshot):
         val = daily_gate.resolve(snapshot, path)
         if isinstance(val, (int, float)) and not isinstance(val, bool) and daily_gate._finite(val):
             refs[key] = (path, str(val), ja, ko)
+    for key, item in snapshot.get("desk", {}).get("facts", {}).items():
+        if item["status"] == "current" and item["observation_date"] == snapshot["session"]:
+            refs[key] = (f"desk.facts.{key}.value", str(item["value"]), *desk.UNITS[item["unit"]])
     return refs
 
 
@@ -78,6 +102,8 @@ def check_prose(unit_text, expected, lang, refs):
     for key, value in unit_text.items():
         if not isinstance(value, str) or not value.strip() or any(x in value for x in ("<", ">", "NATIVEUNIT_")):
             raise Invalid(f"{key}: 本文は空でない平文に限る")
+        if "OMIT" in value and (key not in OPTIONAL or value != "OMIT"):
+            raise Invalid(f"{key}: 省略できない段落")
         if lang == "ja" and HANGUL.search(value):
             raise Invalid(f"{key}: 日本語原稿にハングルが残っている")
         if lang == "ko" and KANA.search(value):
@@ -98,9 +124,15 @@ def check_translation(ja, ko):
     if set(ja) != set(ko):
         raise Invalid("翻訳の段落IDが異なる")
     for key, original in ja.items():
+        if (original == "OMIT") != (ko[key] == "OMIT"):
+            raise Invalid(f"{key}: 省略段落が一致しない")
         if Counter(REF.findall(original)) != Counter(REF.findall(ko[key])):
             raise Invalid(f"{key}: 数値参照が変わった")
-        problems = gate.check_unit(REF.sub("", ko[key]), REF.sub("", original))
+        # The shared checker understands Japanese word signs but only Korean
+        # symbols. Normalize for the comparison, never modify the reviewed copy.
+        translated = re.sub(r"(플러스|마이너스)\s*(?=\d)",
+                            lambda m: " +" if m[1] == "플러스" else " -", REF.sub("", ko[key]))
+        problems = gate.check_unit(translated, REF.sub("", original))
         kinds = [p.code for p in problems if p.code in {"number", "order", "scale", "currency", "sign"}]
         if kinds:
             raise Invalid(f"{key}: 数値・通貨・規模・符号が変わった ({', '.join(kinds)})")
@@ -151,6 +183,12 @@ def source_packet(value, session):
         if (not _http(extra.get("url")) or not extra.get("text") or not extra.get("title")
                 or date.fromisoformat(extra["date"]) > cutoff.date()):
             raise Invalid("追加公表原文の出所・日付を確認できない")
+    if "closing" in value:
+        close = value["closing"]
+        validate_closing(close, session)
+        if close["news_url"] == packet["news_url"] or not close.get("news_text"):
+            raise Invalid("独立した大引け記事の本文が必要")
+        packet["closing"] = {k: close[k] for k in (*CLOSING_FIELDS, "news_text")}
     packet["additional_official"] = extras
     return packet
 
@@ -303,13 +341,21 @@ class Daily:
             raise Invalid("当日の市場判断記録が必要")
         self.hypotheses = list(dict.fromkeys(
             (self.cycle or {}).get("reviewed_ids", []) + (self.cycle or {}).get("candidate_ids", [])))
+        self.expanded = "desk" in snapshot
+        self.research = []
+        if self.expanded and self.cycle:
+            by_id = {row["id"]: row for row in records}
+            ids = self.hypotheses + [x["hypothesis_id"] for x in self.cycle.get("unresolved", [])]
+            self.hypotheses = list(dict.fromkeys(by_id[k].get("hypothesis_id", k) for k in ids))
+            self.research = [by_id[k] for k in dict.fromkeys(ids + self.hypotheses)]
         self.refs = refs_for(snapshot)
         self.observation_dates = {}
         for key, (path, *_value) in self.refs.items():
             period = daily_gate._period_of(snapshot, path)
             if period and period != self.session:
                 self.observation_dates[key] = period
-        self.keys = (*BASE_FIELDS, "news_head", "news_body",
+        extra = [k for group in PARAGRAPHS.values() for k in group] if self.expanded else []
+        self.keys = (*BASE_FIELDS, *extra, "news_head", "news_body",
                      *(f"hypothesis_{i}" for i in range(len(self.hypotheses))), *self.central_bank.keys)
         self.row = _news_row(self.packet, _marker("news_body"))
         self.frame = finalize_page(self._frame())
@@ -324,6 +370,10 @@ class Daily:
                 "packet": self.packet, "previous": self.previous, "cycle": self.cycle,
                 "market_refs": self.refs, "reference_dates_shown_with_values": self.observation_dates,
                 "hypothesis_fields": {f"hypothesis_{i}": h for i, h in enumerate(self.hypotheses)}}
+        if self.expanded:
+            out.update(desk=self.snapshot["desk"], research=self.research,
+                       closing_article="closing" if "closing" in self.packet else
+                       "news_text" if self.packet["official_url"] == PR.NIKKEI_CSV else "absent")
         if self.central_bank.events:
             out |= {"boj_events": self.central_bank.events, "boj_fields": self.central_bank.fields,
                     "boj_diffs": self.central_bank.diffs}
@@ -348,6 +398,8 @@ class Daily:
         order = R.order(snapshot["calendar"].get("event_day"), boj=bool(self.central_bank.events))
         for key in order:
             body = [f'<p{" data-macro-view" if key == "macro" else ""}>{p(key)}</p>']
+            if self.expanded:
+                body += [f'<p>{p(field)}</p>' for field in PARAGRAPHS.get(key, ())]
             body = [f'<!--G:{x}-->' for x in locations.get(key, ()) if x in gen] + body
             body += [f'<!--T:{x}-->' for x in tables.get(key, ())]
             if key == "comment":
@@ -402,6 +454,9 @@ class Daily:
 
     def render(self, prose, lang, frame=None, *, original=None):
         check_prose(prose, self.keys, lang, self.refs)
+        if (prose.get("comment_review") == "OMIT"
+                and any((self.previous or {}).get(k) for k in ("comment", "next"))):
+            raise Invalid("前回の見方と今回確認できた範囲を明記する")
         page = self.frame if frame is None else frame
         for key in self.keys:
             if key in self.central_bank.fields:
@@ -409,6 +464,12 @@ class Daily:
             word = _marker(key)
             if word not in page:
                 raise Invalid(f"組み立て時に段落を失った: {key}")
+            if prose[key] == "OMIT":
+                paragraph = f"<p>{word}</p>"
+                if page.count(paragraph) != 1:
+                    raise Invalid(f"{key}: 省略段落が見つからない")
+                page = page.replace(paragraph, "")
+                continue
             if key in ("title", "summary"):
                 text = escape(prose[key], quote=True)
             else:

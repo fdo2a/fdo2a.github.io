@@ -68,13 +68,15 @@ def replay_research(run_dir, rec, request):
 
 
 def previous_macro(root, pinned, rec, session):
-    native = release.previous_macro(root, session, commit=rec["input_commit"])
+    path = N.J.snapshot_path(pinned / "root", session)
+    expanded = path.exists() and "desk" in json.loads(path.read_bytes())
+    native = release.previous_macro(root, session, commit=rec["input_commit"], expanded=expanded)
     rel = rec["previous_daily"]
     if rel:
         prior_day = Path(rel).stem
         if native and native["session"] == prior_day:
             return native
-        return release.previous_korean_macro(pinned / "root", rel)
+        return release.previous_korean_macro(pinned / "root", rel, expanded=expanded)
     return native
 
 

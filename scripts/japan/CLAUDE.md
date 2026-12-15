@@ -32,6 +32,8 @@ When changing this: read `docs/superpowers/specs/2026-09-26-weekly-insight-and-j
 
 ## Japan daily close brief (2026-10-27)
 
+- **Strategy and session coverage**. A pinned `desk` enables the multi-paragraph Japanese original, prior strategy and next conditions, Nikkei participation and recovery, Tokyo intraday observations, and an optional additional closing article. Older snapshots retain the prior format. When changing this: read `docs/superpowers/specs/2026-12-15-japan-daily-depth.md` before touching `japan/desk.py`, `japan/native_daily.py`, `japan/native_sources.py` or `jp_native_daily.py`.
+
 - **Japanese-first publication**. The existing schedule pins the market inputs and validates the research ledger. `scripts/jp_native_scheduled.py` sends the private worker a request for that run, checks the returned approvals against the pin, and calls the existing publication gates and publisher. The publisher adds both editions, their listings, and the approval record in one commit. `config/jp_native.json` selects the Japanese-first route. The raw news collection stays at its collector path.
 
 

@@ -29,6 +29,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from common import weekly_sources as WS  # noqa: E402
+from japan import desk  # noqa: E402
 from japan import daily_b as BD  # noqa: E402
 from japan import daily_board as MB  # noqa: E402
 from japan import daily_calendar as CAL  # noqa: E402
@@ -520,6 +521,14 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
         'news_file': f'japan/data/news/daily/{session}.json',
         'facts': JF.build(session, prev, index, jgb, raw, curve),
     }
+    try:
+        bars = fetch.fx_bars('^N225')
+    except Exception as exc:
+        status['nikkei_intraday'] = _why(exc)
+        bars = []
+    snap['desk'] = desk.build(snap, prev_snap, bars)
+    count = len(set(desk.BARS.values()).intersection(snap['desk']['facts']))
+    status.setdefault('nikkei_intraday', 'ok' if count == len(desk.BARS) else f'{count} samples')
     _add_b(snap, root, session)
     _add_perf(snap, root, session, fetch)
     path = os.path.join(root, DAILY_DIR, 'candidate', f'{session}.json')

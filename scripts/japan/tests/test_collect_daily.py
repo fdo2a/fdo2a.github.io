@@ -106,6 +106,8 @@ def test_noncore_failure_drops_block_only(tmp_path):
     snap = _run(tmp_path, Fake(fx_fail=True))
     assert snap['complete'] and snap['fx'] == {} and 'fx' in snap['fetch_status']
     assert snap['fetch_status']['fx'] != 'ok'
+    assert 'TimeoutError' in snap['fetch_status']['nikkei_intraday']
+    assert 'am_first' not in snap['desk']['facts']
 
 
 def test_stale_quote_excluded(tmp_path):

@@ -468,7 +468,7 @@ def _first_use_unglossed(prose_sentences, term):
 _BODY_REGISTER = re.compile(r'<body\b[^>]*\bdata-register\s*=\s*["\']da["\']', re.I)
 
 # 합쇼체·해요체 종결. -다 문서에 섞이면 한 글이 두 목소리가 된다.
-_POLITE = re.compile(r'(니다|세요|[어아해여]요|죠|지요)[.!?]?$')
+_POLITE = re.compile(r'((?<!아)니다|세요|[어아해여]요|죠|지요)[.!?]?$')
 # 문장 끝의 닫는 따옴표·괄호. 「…했습니다.」·(…어땠을까?) 도 그 문장의 종결로 본다.
 _CLOSERS = '"\'」』)]’”'
 # 폭 없는 문자로 「원\u200b장」처럼 낱말을 쪼개면 화면에는 붙어 보이고 검사에서는 갈린다.

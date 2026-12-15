@@ -63,6 +63,8 @@ def _run(tmp_path, fake):
 def test_contrib_day_uses_225_contribution_groups(tmp_path):
     fake = FakeC()
     snap = _run(tmp_path, fake)
+    facts = snap['desk']['facts']
+    assert sum(facts[k]['value'] for k in ('advances', 'declines', 'unchanged')) == 225
     c = snap['contrib']
     assert c['ok'] and abs(c['sum'] - c['index_change']) <= 0.01 and snap['fetch_status']['contrib'] == 'ok'
     assert snap['movers']['basis'] == 'contrib' and snap['movers']['universe'] == '닛케이 225'

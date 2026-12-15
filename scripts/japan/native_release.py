@@ -48,7 +48,14 @@ def owner(root, commit, session):
     return json.loads(raw) if raw is not None else None
 
 
-def previous_macro(root, session, *, commit=None):
+def _prior_sections(page):
+    sections = dict(daily_gate._SEC.findall(page))
+    return {key: [unescape(re.sub(r"<[^>]+>", "", body)).strip()
+                  for _, body in daily_gate._P.findall(sections[key])]
+            for key in ("comment", "next") if key in sections}
+
+
+def previous_macro(root, session, *, commit=None, expanded=False):
     tip = commit or preview_tip(root)
     if not tip:
         return None
@@ -65,11 +72,11 @@ def previous_macro(root, session, *, commit=None):
     m = re.search(r"<p data-macro-view>(.*?)</p>", page, re.S)
     if not m:
         raise N.Invalid("前回の日本語原本にマクロ判断がない")
-    return {"session": day, "path": file, "lang": "ja", "macro": re.sub(r"<[^>]+>", "", m[1]),
+    return {**(_prior_sections(page) if expanded else {}), "session": day, "path": file, "lang": "ja", "macro": re.sub(r"<[^>]+>", "", m[1]),
             "macro_sha256": record["approvals"]["ja"]["macro_sha256"]}
 
 
-def previous_korean_macro(frozen, rel):
+def previous_korean_macro(frozen, rel, *, expanded=False):
     """Read the pinned Korean outlook, including editions before the macro marker."""
     if not rel:
         return None
@@ -84,7 +91,7 @@ def previous_korean_macro(frozen, rel):
     text = "\n".join(unescape(re.sub(r"<[^>]+>", "", p)).strip() for p in paragraphs)
     if not text.strip():
         return None
-    return {"session": Path(rel).stem, "path": rel, "lang": "ko", "macro": text}
+    return {**(_prior_sections(page) if expanded else {}), "session": Path(rel).stem, "path": rel, "lang": "ko", "macro": text}
 
 
 def _json(value):
