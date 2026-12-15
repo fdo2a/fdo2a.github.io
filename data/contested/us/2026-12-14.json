@@ -1,0 +1,109 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-14",
+ "status": "none",
+ "reason": "analysis_unverified",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-15T07:56:52+00:00",
+ "cutoff_at": "2026-12-15T07:56:52+00:00",
+ "model": {
+  "pick": "sonnet",
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "a04e3ff74d26ca401b5836a31a779ddf1e9c25ac",
+  "sha256": "4a237146dbbbdaeb2e254b11065e9368ffed7b5e20012add2f5ec46d374c2ad0"
+ },
+ "counts": {
+  "harvest": 180,
+  "candidates": 1,
+  "articles": [
+   5
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 46339,
+   "out": 11088
+  },
+  "discovery": "ok",
+  "hosts": {
+   "cnbc.com": "ok",
+   "aljazeera.com": "short",
+   "bbc.co.uk": "ok",
+   "economictimes.indiatimes.com": "short",
+   "dw.com": "ok",
+   "straitstimes.com": "ok"
+  },
+  "notes": [],
+  "gdelt": "ok",
+  "grounded": {
+   "claims": "5/5",
+   "pairs": "1/1",
+   "obs": "4/4"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 4,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "edges[1]",
+    "edges[2]",
+    "memo[0]",
+    "memo[1]",
+    "memo[2]",
+    "structure",
+    "worry.moderate[0]",
+    "worry.most[0]",
+    "worry.unlikely[0]"
+   ],
+   "outcome": "skipped_threshold",
+   "remaining": [
+    "structure:dangling",
+    "edges[0]:dangling",
+    "edges[1]:dangling",
+    "edges[2]:dangling",
+    "memo[0]:dangling",
+    "memo[1]:dangling",
+    "memo[2]:dangling",
+    "worry.most[0]:dangling",
+    "worry.moderate[0]:unverified",
+    "worry.moderate[0]:dangling",
+    "worry.unlikely[0]:dangling"
+   ]
+  }
+ },
+ "event": {
+  "topic_ko": "미·인도 잠정 무역협정의 이익 배분과 이행 조건",
+  "query": "india trump trade",
+  "trigger": []
+ },
+ "problems": [
+  "structure:dangling",
+  "edges[0]:dangling",
+  "edges[1]:dangling",
+  "edges[2]:dangling",
+  "memo[0]:dangling",
+  "memo[1]:dangling",
+  "memo[2]:dangling",
+  "worry.most[0]:dangling",
+  "worry.moderate[0]:unverified",
+  "worry.moderate[0]:dangling",
+  "worry.unlikely[0]:dangling"
+ ],
+ "content_hash": "409b60f23b2e6dbd"
+}
