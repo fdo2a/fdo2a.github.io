@@ -3,9 +3,9 @@
     "rows": [
       {
         "date": "2026-12-15",
-        "individual": 14650,
-        "foreign": -21082,
-        "institution": 342
+        "individual": 16084,
+        "foreign": -24175,
+        "institution": 690
       },
       {
         "date": "2026-12-14",
@@ -73,9 +73,9 @@
     "rows": [
       {
         "date": "2026-12-15",
-        "individual": 2085,
-        "foreign": -1886,
-        "institution": -148
+        "individual": 1182,
+        "foreign": -1549,
+        "institution": 420
       },
       {
         "date": "2026-12-14",
@@ -142,7 +142,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-15",
-    "collected_at": "2026-12-15T13:38:16+09:00",
+    "collected_at": "2026-12-15T14:34:30+09:00",
     "source": "Naver 투자자별 매매동향",
     "response": "ok",
     "required_ok": true,

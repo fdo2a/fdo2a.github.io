@@ -1,0 +1,141 @@
+{
+  "report_date": "2026-12-15",
+  "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "반도체와반도체장비",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "SK하이닉스",
+          "change_pct": -4.62,
+          "close": 1136000,
+          "value": 2937394
+        },
+        {
+          "name": "삼성전자",
+          "change_pct": -2.91,
+          "close": 170400,
+          "value": 2508886
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "IT서비스",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "삼성에스디에스",
+          "change_pct": 1.62,
+          "close": 282500,
+          "value": 124217
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "전기제품",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "LG에너지솔루션",
+          "change_pct": 0.43,
+          "close": 347500,
+          "value": 68963
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "은행",
+      "direction": "down",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "하나금융지주",
+          "change_pct": -9.78,
+          "close": 103300,
+          "value": 248515
+        },
+        {
+          "name": "KB금융",
+          "change_pct": -7.83,
+          "close": 133000,
+          "value": 170573
+        },
+        {
+          "name": "신한지주",
+          "change_pct": -8.55,
+          "close": 79100,
+          "value": 125560
+        },
+        {
+          "name": "우리금융지주",
+          "change_pct": -8.05,
+          "close": 28000,
+          "value": 110810
+        },
+        {
+          "name": "기업은행",
+          "change_pct": -5.78,
+          "close": 17450,
+          "value": 49095
+        },
+        {
+          "name": "JB금융지주",
+          "change_pct": -7.69,
+          "close": 21600,
+          "value": 46705
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "손해보험",
+      "direction": "down",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "삼성화재",
+          "change_pct": -5.66,
+          "close": 500000,
+          "value": 125230
+        },
+        {
+          "name": "DB손해보험",
+          "change_pct": -6.36,
+          "close": 148800,
+          "value": 81507
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-15",
+    "collected_at": "2026-12-15T14:34:19+09:00",
+    "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 57,
+    "expected": 60
+  }
+}

@@ -8,21 +8,20 @@
       "industry": "반도체와반도체장비",
       "direction": "down",
       "reasons": [
-        "지수 기여 하위",
-        "이상 등락"
+        "지수 기여 하위"
       ],
       "members": [
         {
           "name": "SK하이닉스",
-          "change_pct": -6.05,
-          "close": 1119000,
-          "value": 2399303
+          "change_pct": -4.62,
+          "close": 1136000,
+          "value": 2937394
         },
         {
           "name": "삼성전자",
-          "change_pct": -3.25,
-          "close": 169800,
-          "value": 2042224
+          "change_pct": -2.91,
+          "close": 170400,
+          "value": 2508886
         }
       ]
     },
@@ -36,25 +35,25 @@
       "members": [
         {
           "name": "삼성에스디에스",
-          "change_pct": 0.36,
-          "close": 279000,
-          "value": 100409
+          "change_pct": 1.62,
+          "close": 282500,
+          "value": 124217
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "자동차부품",
+      "industry": "전기제품",
       "direction": "up",
       "reasons": [
         "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "한국타이어앤테크놀로지",
-          "change_pct": 0.96,
-          "close": 63200,
-          "value": 64198
+          "name": "LG에너지솔루션",
+          "change_pct": 0.43,
+          "close": 347500,
+          "value": 68963
         }
       ]
     },
@@ -68,61 +67,61 @@
       "members": [
         {
           "name": "하나금융지주",
-          "change_pct": -10.48,
-          "close": 102500,
-          "value": 208625
+          "change_pct": -9.78,
+          "close": 103300,
+          "value": 248515
         },
         {
           "name": "KB금융",
-          "change_pct": -8.39,
-          "close": 132200,
-          "value": 137705
+          "change_pct": -7.83,
+          "close": 133000,
+          "value": 170573
         },
         {
           "name": "신한지주",
-          "change_pct": -9.08,
-          "close": 78650,
-          "value": 102764
+          "change_pct": -8.55,
+          "close": 79100,
+          "value": 125560
         },
         {
           "name": "우리금융지주",
-          "change_pct": -8.54,
-          "close": 27850,
-          "value": 92765
+          "change_pct": -8.05,
+          "close": 28000,
+          "value": 110810
         },
         {
           "name": "기업은행",
-          "change_pct": -6.48,
-          "close": 17320,
-          "value": 41481
+          "change_pct": -5.78,
+          "close": 17450,
+          "value": 49095
         },
         {
           "name": "JB금융지주",
-          "change_pct": -8.97,
-          "close": 21300,
-          "value": 38829
+          "change_pct": -7.69,
+          "close": 21600,
+          "value": 46705
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "제약",
+      "industry": "손해보험",
       "direction": "down",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "셀트리온",
-          "change_pct": -6.4,
-          "close": 212000,
-          "value": 108497
+          "name": "삼성화재",
+          "change_pct": -5.66,
+          "close": 500000,
+          "value": 125230
         },
         {
-          "name": "삼성바이오로직스",
-          "change_pct": -8.42,
-          "close": 1392000,
-          "value": 65036
+          "name": "DB손해보험",
+          "change_pct": -6.36,
+          "close": 148800,
+          "value": 81507
         }
       ]
     }
@@ -130,7 +129,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-15",
-    "collected_at": "2026-12-15T13:38:03+09:00",
+    "collected_at": "2026-12-15T14:34:19+09:00",
     "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
     "response": "ok",
     "required_ok": true,
