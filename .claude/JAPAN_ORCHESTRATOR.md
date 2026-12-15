@@ -28,6 +28,31 @@ python3 scripts/build_japan_weekly.py diag --key <KEY>
 
 ## STEP 2 — 작성과 조립
 
+### 정기 발행
+
+STEP 1을 마치면 `config/weekly_roles.json`의 `jp-weekly`를 읽는다. 정기 발행과 그 재시도에서 값이 true이면 이 절을 따른다. false이거나 늦은 글·수동 복구이면 「기존 작성」으로 간다. 설정이 없거나 형식이 잘못됐으면 발행을 중단한다.
+
+1. STEP 0에서 정한 값으로 `KEY`를 설정한다. 일본 주간 잠금을 유지하고 아래 명령을 순서대로 실행한다. Codex가 GPT-6.3 Astra High로 뉴스 선정을 포함한 원고를 작성·수정하고 Claude가 독립 검토한다.
+
+   ```bash
+   BASE=$(mktemp -d /tmp/japan-weekly.XXXXXX)
+   N="$BASE/candidate"
+   python3 -m scripts.ci.weekly_delivery start jp-weekly "$KEY" "$N"
+   python3 -m scripts.ci.weekly_delivery finish jp-weekly "$KEY" "$N"
+   ```
+
+   요청마다 `start`는 한 번만 실행한다. 응답이 끊겼어도 요청 파일이 있으면 같은 폴더에서 `finish`만 실행한다. 종료 코드 11이면 같은 명령으로 이어간다. 12이면 잠금을 잃었으므로 즉시 멈춘다. 그 밖의 오류는 발행을 멈추고 이유를 알린다. 잠금이 남아 있으면 STEP 0에 따라 해제한다. 다른 모델이나 직접 작성으로 대체하지 않는다.
+
+2. `$N/diagnostic.json`을 `japan/data/<KEY>.json`에 복사한다. 이 파일은 기준 시각에 이미 지난 일정을 제외하고 앞으로 14일의 일정을 담는다. 승인받은 `$N/draft.html`을 `japan_<KEY>.html`로 복사한다. 기존 작성과 조립을 건너뛰고 STEP 3의 검사를 모두 실행한 뒤 `cmp "$N/draft.html" "japan_${KEY}.html"`로 대조한다. 실패하면 발행하지 않는다. STEP 3.5의 `submit`에는 반드시 `--reviewer claude`를 추가한다. 추가 검토에서 수정이 필요하면 STEP 3.5의 `recovery_needed`로 보류한다. 승인 후 원고는 고치지 않는다. 근거를 확인해 기각한 지적만 있다면 반영 수는 0, 기각 수는 실제 건수로 기록한다.
+
+3. STEP 4의 잠금 갱신, 원격 중복 확인, 원고 이동과 검토 기록까지 마친다. 목록은 `$N/posts.json`을 `japan/posts.json`에 복사한다. 원고·목록·진단·뉴스·검토 기록 다섯 파일만 스테이징하고 커밋 전 `python3 -m scripts.ci.weekly_delivery staged jp-weekly "$KEY" "$N"`으로 검증한다. 한 번 커밋한 뒤 `python3 -m scripts.ci.weekly_delivery committed jp-weekly "$KEY" "$N"`을 실행한다. 두 검사 모두 통과한 경우에만 `git push origin HEAD:main`을 한 번 실행한다. 검증에 실패하면 발행을 중단한다. 이 경로에서는 재조립, 자동 rebase, 강제 푸시를 하지 않는다.
+
+4. 푸시 응답이 끊기거나 거절되면 원격 main을 다시 읽고 다섯 파일을 커밋과 대조한다. 모두 일치하면 발행 완료다. 다른 판이나 일부 파일만 있으면 덮어쓰지 않고 알린다. 새 글과 검토 기록 모두 없으면 잠금을 풀고 기존 재시도 절차를 따른다. 확인된 발행만 STEP 4에 따라 알리고 종료한다.
+
+### 기존 작성
+
+아래 작성자 지정과 직접 수정은 기존 작성 경로에만 적용한다.
+
 오케스트레이터가 본문을 직접 쓰거나 고치는 경우 `.claude/DESK_REPORT.md`의 「Writing review for publication」을 적용한다.
 
 **작성자 모델(2026-10-27)** — 작성자(`japan-report-writer`)를 부르는 모든 Agent 호출 — 첫 작성, 게이트·조립 실패로 되돌려 고치기, general-purpose 폴백 — 에 `model: "opus"` 를 적는다. 에이전트 머리말에도 같은 값이 있지만 폴백에서는 머리말이 빠진다. 수집 담당 등 다른 서브에이전트는 모델을 적지 않는다(본체 모델 상속). **본체가 직접 쓰거나 고치는 모든 단계는 이 루틴의 모델이 Opus 일 때만 한다** — Agent 도구가 없을 때의 폴백, 작성자 타입이 없을 때의 직접 작성, 「같은 위반 두 번 → 오케스트레이터가 직접 고친다」. 본체가 Opus 가 아니면: 작성자 타입이 없으면 general-purpose 를 `model: "opus"` 로 부르고, 직접 고치는 대신 작성자를 `model: "opus"` 로 한 번 더 부르며, Agent 도구가 없거나 그래도 남으면 잠금을 풀고 중단을 보고한다 — 이 중단은 「중단은 completeness 실패뿐」의 예외다. 설계: `docs/superpowers/specs/2026-10-27-model-routing.md`.
@@ -50,9 +75,9 @@ python3 scripts/check_style.py $(pwd)/japan_<KEY>.html
 
 위반은 목록 그대로 writer 에게 돌려준다. `check_japan.py` 의 `! 경고` 줄은 발행을 막지 않는다 — exit 0 이면 writer 를 다시 부르지 않고 다음 게이트로 가며 경고 줄은 최종 보고에 옮긴다. 위반으로 writer 에게 돌려보낼 때만 경고 줄을 함께 붙인다. 윤문은 루틴에서 하지 않는다(2026-10-01). 발행 뒤 codex 문체 몫은 2026-11-06 부터 지적만 남기고 공개판을 바꾸지 않는다(`review_gate.STYLE_REWRITE`). 번역투는 writer 가 마감에서 고친다(2026-10-22, `scripts/scan_translationese.py`) — 게이트를 다 통과한 판으로 `python3 scripts/scan_translationese.py <html> | tail -1` 을 돌려 남은 개수를 최종 보고에 옮긴다. US 주간 STEP 4-b 참고.
 
-## STEP 3.5 — 발행 전 codex 검토 (2026-12-03, PREPUB_REVIEW §1-3·§9)
+## STEP 3.5 — 발행 전 검토 (2026-12-03, PREPUB_REVIEW §1-3·§9)
 
-검토를 끝내지 못한 글은 발행하지 않는다. 판정은 §2·§9 의 표대로 이 루틴이 한다.
+정기 Codex 작성 경로는 아래 제출 명령에 `--reviewer claude`를 추가하고, 작성자에게 수정을 되돌리는 대신 보류한다. 검토를 끝내지 못한 글은 발행하지 않는다. 판정은 §2·§9 의 표대로 이 루틴이 한다.
 
 ```bash
 WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)
@@ -87,7 +112,7 @@ PushNotification `[일본 주간 막힘] <KEY> · <reason> · 다음: …`.
 python3 scripts/prepub_review.py record --dir "$JPW_DIR" --html japan/posts/<KEY>.html --section jp-weekly --date "$WD"
 ```
 
-`japan/posts.json` 맨 앞에 `{key, title, headline, start_date, end_date}` 를 넣는다. 진단·뉴스 파일·`reviews/prepublish/jp-weekly/$WD.json` 과 함께 **한 커밋**으로(스냅샷은 Actions 가 커밋했다 — 넣지 않는다) `bash scripts/ci/push_with_retry.sh`. PushNotification 으로 URL 을 보낸다.
+정기 Codex 작성 경로는 여기서 STEP 2 「정기 발행」 3번으로 돌아간다. 기존 작성 경로에서는 `japan/posts.json` 맨 앞에 `{key, title, headline, start_date, end_date}` 를 넣는다. 진단·뉴스 파일·`reviews/prepublish/jp-weekly/$WD.json` 과 함께 **한 커밋**으로(스냅샷은 Actions 가 커밋했다 — 넣지 않는다) `bash scripts/ci/push_with_retry.sh`. PushNotification 으로 URL 을 보낸다.
 
 ## 늦은 글 — 재시도 루틴의 `LATE <KEY>` (2026-12-03)
 

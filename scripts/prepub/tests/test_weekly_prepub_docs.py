@@ -145,3 +145,12 @@ def test_prepub_review_doc_has_the_weekly_section():
     s9 = _sec(doc, '## 9. 주간 3종', None)
     for word in ('us-weekly', 'kr-weekly', 'jp-weekly', '[US 주간 막힘]', '[KR 주간 막힘]', '[일본 주간 막힘]', 'LATE'):
         assert word in s9, word
+
+
+def test_japan_regular_codex_route_is_explicit_and_checked_before_push():
+    doc = _doc("JAPAN_ORCHESTRATOR.md")
+    route = _sec(doc, "### 정기 발행", "### 기존 작성")
+    assert "config/weekly_roles.json" in route and "jp-weekly" in route
+    assert "start jp-weekly" in route and "finish jp-weekly" in route
+    assert "--reviewer claude" in route and "posts.json" in route
+    assert route.index("staged jp-weekly") < route.index("committed jp-weekly") < route.index("git push")

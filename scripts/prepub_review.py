@@ -795,7 +795,7 @@ def cmd_record(a):
     if regular and (a.section not in ("kr", "us-news", "kr-news") or status.get("reviewer") != "claude"):
         print("prepub: fallback wrong regular author or reviewer")
         return FALLBACK
-    if regular or daily_author or (status.get("reviewer") == "claude" and a.section in ("kr-weekly", "us-weekly")):
+    if regular or daily_author or (status.get("reviewer") == "claude" and a.section in ("kr-weekly", "us-weekly", "jp-weekly")):
         if final != status.get("source_html_sha256"):
             print("prepub: fallback facts_unmarked — 독립 검토 후 원고가 바뀌었다")
             return FALLBACK

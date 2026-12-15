@@ -26,9 +26,10 @@ ROOT = Path(__file__).resolve().parents[2]
 FLOW = "codex-report-replay.yml"
 REPORT_AUTHOR = "84bff30eefbc99b0c06b2076ad271344a6a8eca2"
 AUTHOR = "187b2bc4aa742422857635b6d610b0e603949915"
+JAPAN_AUTHOR = "6a172b8e62f489a053e1a8a80a6f8f3be3785789"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "5a94d24a7a2d4e8c68c799ee264dc56abbe9edf2",
-    "bin/weekly_delivery.py": "4ed718ec68de4359544ea34aa8747f89f2c93259",
+    ".github/workflows/codex-report-replay.yml": "cde0b117bb198b877aa05e7a9953952af4a2c2e7",
+    "bin/weekly_delivery.py": "86618793cb5bf07192d2f8e6bc9be8dd0434281a",
     ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
     "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
     "bin/assemble.py": "5cc97e4543f8d2dd72946df7cd16998810d84e78",
@@ -55,6 +56,8 @@ def worker_version(ref="main", *, expected=WORKER_FILES):
 
 
 def author_for(kind):
+    if kind == "jp-weekly":
+        return JAPAN_AUTHOR
     if kind == "kr-weekly":
         return AUTHOR
     if kind == "us-weekly":
@@ -166,9 +169,10 @@ class LostLease(Hold):
     """No market can publish until a new run owns the weekly lock."""
 
 
-def renew(key):
+def renew(key, kind=None):
+    prefix = "japan-" if kind == "jp-weekly" else "weekly-"
     try:
-        subprocess.run(["bash", "scripts/ci/run_lock.sh", "renew", "weekly-" + key],
+        subprocess.run(["bash", "scripts/ci/run_lock.sh", "renew", prefix + key],
                        cwd=ROOT, check=True, timeout=120)
     except (subprocess.SubprocessError, OSError) as exc:
         raise LostLease("Cannot confirm the weekly lock") from exc
@@ -181,7 +185,7 @@ def remote_head():
 
 def current(request):
     kind, key, pin = (request[k] for k in ("kind", "key", "pin"))
-    renew(key)
+    renew(key, kind)
     if remote_head() != pin or git("ls-tree", "--name-only", pin, "--", report_path(kind, key)):
         raise Hold("Remote changed or post already exists")
 
@@ -198,6 +202,17 @@ def start(folder, kind, key):
         kind=kind, key=key, commit=pin, delivery_id=request["delivery"])))
 
 
+def japan_index(key, title, rows):
+    from scripts.common.datelabel import range_ko
+    if not title.strip() or any(row["key"] == key for row in rows):
+        raise Hold("Empty Japan headline or duplicate week")
+    start = date.fromisoformat(key + "-1").isoformat()
+    end = date.fromisoformat(key + "-5").isoformat()
+    item = dict(key=key, title="일본 시장 주간 — " + title, headline=title,
+                start_date=start, end_date=end, label=range_ko(start, end))
+    return (json.dumps([item, *rows], ensure_ascii=False, indent=2) + "\n").encode()
+
+
 def candidate(request, files):
     pin, kind, key = (request[name] for name in ("pin", "kind", "key"))
     proof = json.loads(files["replay.json"])
@@ -208,20 +223,36 @@ def candidate(request, files):
                                  files["attempt-1/review.json"])
     outputs = {"draft.html": html, "first.html": first, "as_of.txt": proof["as_of"].encode()}
     inputs = dict(proof["inputs"])
-    if kind == "us-weekly":
+    if kind == "jp-weekly":
+        rows = json.loads(ns._git(ROOT, "show", f"{pin}:japan/posts.json"))
+        title = json.loads(proof["writer"]["meta.json"])["title"].strip()
+        outputs["posts.json"] = japan_index(key, title, rows)
+    if kind in ("jp-weekly", "us-weekly"):
         with TemporaryDirectory() as tmp:
             tree = Path(tmp)
             unpack(ROOT, pin, tree)
             weekly.verify(tree, kind, key, proof["as_of"], proof, html)
-            diag = f"data/weekly_ext/{key}.insight.json"
-            outputs["insight.json"] = (tree / diag).read_bytes()
-            inputs[diag] = sha256(outputs["insight.json"]).hexdigest()
+            if kind == "jp-weekly":
+                # The public diag command starts its calendar on Friday. Use the
+                # independently rebuilt calendar at the frozen publication time.
+                diag = f"japan/data/{key}.json"
+                outputs["diagnostic.json"] = (tree / diag).read_bytes()
+                if sha256(outputs["diagnostic.json"]).hexdigest() != inputs[diag]:
+                    raise Hold("Japan diagnostic changed during reconstruction")
+            else:
+                diag = f"data/weekly_ext/{key}.insight.json"
+                outputs["insight.json"] = (tree / diag).read_bytes()
+                inputs[diag] = sha256(outputs["insight.json"]).hexdigest()
     return outputs, inputs
 
 
 def confirm_bytes(request, outputs, inputs, action):
     kind, key = request["kind"], request["key"]
     for name, digest in inputs.items():
+        if action == "finish" and kind == "jp-weekly" and name == f"japan/data/{key}.json":
+            if sha256(outputs["diagnostic.json"]).hexdigest() != digest:
+                raise Hold("Japan calendar differs from the reviewed diagnostic")
+            continue
         if action == "finish" and name.endswith(".insight.json"):
             continue
         if sha256((ROOT / name).read_bytes()).hexdigest() != digest:
@@ -237,7 +268,21 @@ def confirm_bytes(request, outputs, inputs, action):
             raise Hold("Mismatched staged evidence")
     post = ns._git(ROOT, "show", f"{ref}:{report_path(kind, key)}")
     day = date.fromisoformat(key + "-5").isoformat()
-    record = json.loads(ns._git(ROOT, "show", f"{ref}:reviews/prepublish/{kind}/{day}.json"))
+    record_path = f"reviews/prepublish/{kind}/{day}.json"
+    record = json.loads(ns._git(ROOT, "show", f"{ref}:{record_path}"))
+    if kind == "jp-weekly":
+        if action == "committed" and git("show", "-s", "--format=%P", "HEAD") != pin:
+            raise Hold("Japan weekly publication must have exactly one parent")
+        if ns._git(ROOT, "show", f"{ref}:japan/posts.json") != outputs["posts.json"]:
+            raise Hold("Japan weekly index changed")
+        evidence = {f"japan/data/{key}.json", f"japan/data/{key}.news.json"}
+        expected = {report_path(kind, key), "japan/posts.json", record_path, *evidence}
+        target = "--cached" if action == "staged" else "HEAD"
+        diff = git("diff", "--raw", "--no-renames", pin, target, "--")
+        modes = {path: meta.split()[1] for meta, path in
+                 (line.split("\t", 1) for line in diff.splitlines())}
+        if not evidence.issubset(inputs) or modes != dict.fromkeys(expected, "100644"):
+            raise Hold("Unexpected Japan weekly publication files")
     if (post != outputs["draft.html"] or record.get("final_sha256") != sha256(post).hexdigest()
             or record.get("state") != "reviewed" or record.get("facts_done") is not True
             or record.get("reviewer") != "claude" or record.get("author") != "codex"

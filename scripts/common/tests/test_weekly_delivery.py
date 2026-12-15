@@ -70,11 +70,11 @@ def test_wrong_weekly_receipt(changed):
 
 
 def test_remote_drift_or_superseded_lease(monkeypatch):
-    monkeypatch.setattr(D, "renew", lambda key: None)
+    monkeypatch.setattr(D, "renew", lambda key, kind: None)
     monkeypatch.setattr(D, "remote_head", lambda: "e"*40)
     with pytest.raises(Hold):
         D.current(request())
-    monkeypatch.setattr(D, "renew", lambda key: (_ for _ in ()).throw(Hold("lost")))
+    monkeypatch.setattr(D, "renew", lambda key, kind: (_ for _ in ()).throw(Hold("lost")))
     with pytest.raises(Hold, match="lost"):
         D.current(request())
 
@@ -146,3 +146,101 @@ def test_existing_approval_can_be_checked_after_other_market(tmp_path, monkeypat
     assert D.finish(tmp_path, "kr-weekly", "2026-W50", "staged") == 0
     with pytest.raises(Hold):
         D.finish(tmp_path, "kr-weekly", "2026-W50", "finish")
+
+
+@pytest.mark.parametrize("kind,lock", [("us-weekly", "weekly"), ("kr-weekly", "weekly"), ("jp-weekly", "japan")])
+def test_use_the_markets_own_lease(kind, lock, monkeypatch):
+    calls = []
+    monkeypatch.setattr(D.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    monkeypatch.setattr(D, "remote_head", lambda: request()["pin"])
+    monkeypatch.setattr(D, "git", lambda *args: "")
+    D.current(dict(request(), kind=kind))
+    assert calls == [["bash", "scripts/ci/run_lock.sh", "renew", lock + "-2026-W50"]]
+
+
+def test_japan_author_and_prior_pins():
+    assert D.author_for("jp-weekly") == "6a172b8e62f489a053e1a8a80a6f8f3be3785789"
+    assert D.author_for("kr-weekly") == "187b2bc4aa742422857635b6d610b0e603949915"
+    assert D.author_for("us-weekly") == "ea43b972cc8d6062887f2d4bf36c9cf0fd1aff6c"
+
+
+def test_japan_index_preserves_history_and_rejects_duplicates():
+    rows = [{"key": "2026-W49"}]
+    entries = json.loads(D.japan_index("2026-W50", "금리와 엔", rows))
+    assert entries[0]["headline"] == "금리와 엔"
+    assert entries[0]["key"] == "2026-W50"
+    assert entries[0]["end_date"] == "2026-12-11"
+    assert entries[1:] == rows
+    with pytest.raises(Hold):
+        D.japan_index("2026-W50", "금리와 엔", entries)
+
+
+def test_japan_candidate_uses_the_frozen_listing_and_approved_title(monkeypatch):
+    req = dict(request(), kind="jp-weekly")
+    proof = dict(attempt=1, as_of="frozen", inputs={"japan/data/2026-W50.json": sha256(b"rebuilt calendar").hexdigest()}, writer={"meta.json": json.dumps({"title": " 엔화 "})})
+    files = {"replay.json": json.dumps(proof).encode(), "attempt-1/draft.html": b"approved",
+             "attempt-1/review.json": b"review"}
+    monkeypatch.setattr(D.H, "verify_weekly_trial", lambda *args: b"approved")
+    def read(root, command, path):
+        assert command == "show" and path == req["pin"] + ":japan/posts.json"
+        return b'[{"key":"2026-W49"}]'
+    monkeypatch.setattr(D.ns, "_git", read)
+    def unpack(root, pin, tree):
+        path = tree / "japan/data/2026-W50.json"
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"rebuilt calendar")
+    monkeypatch.setattr(D, "unpack", unpack)
+    monkeypatch.setattr(D.weekly, "verify", lambda *a: None)
+    outputs, _ = D.candidate(req, files)
+    assert outputs["diagnostic.json"] == b"rebuilt calendar"
+    assert outputs["posts.json"] == D.japan_index("2026-W50", "엔화", [{"key": "2026-W49"}])
+
+
+@pytest.mark.parametrize("defect", ["extra", "missing", "listing", "post", "merge", "mode", "data", "news", None])
+def test_japan_staged_and_committed_trees(tmp_path, monkeypatch, defect):
+    import subprocess
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                                        "-c", "commit.gpgsign=false", *args], cwd=tmp_path, text=True).strip()
+    git("init", "-q", "--template=")
+    git("commit", "-qm", "snapshot", "--allow-empty")
+    pin = git("rev-parse", "HEAD")
+    monkeypatch.setattr(D, "ROOT", tmp_path)
+    req = dict(request(), pin=pin, kind="jp-weekly")
+    out = {"draft.html": b"approved", "posts.json": b"[]"}
+    rec = dict(section="jp-weekly", date="2026-12-11", author="codex", reviewer="claude",
+               facts_done=True, state="reviewed", final_sha256=sha256(out["draft.html"]).hexdigest())
+    files = {"japan/posts/2026-W50.html": b"edited" if defect == "post" else out["draft.html"],
+             "japan/posts.json": b"[1]" if defect == "listing" else out["posts.json"],
+             "reviews/prepublish/jp-weekly/2026-12-11.json": json.dumps(rec).encode(),
+             "japan/data/2026-W50.json": b"{}", "japan/data/2026-W50.news.json": b"[]"}
+    inputs = {name: sha256(data).hexdigest() for name, data in files.items() if name.startswith("japan/data/")}
+    if defect in ("news", "data"):
+        suffix = ".news.json" if defect == "news" else ".json"
+        files["japan/data/2026-W50" + suffix] = b"changed"
+    if defect == "extra":
+        files["other"] = b"x"
+    if defect == "missing":
+        files.pop("japan/data/2026-W50.news.json")
+        inputs.pop("japan/data/2026-W50.news.json")
+    for name, data in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_bytes(data)
+    git("add", ".")
+    if defect == "mode":
+        git("update-index", "--chmod=+x", "japan/posts.json")
+    for phase in ("staged", "committed"):
+        if phase == "committed":
+            if defect == "merge":
+                tree = git("write-tree")
+                other = git("commit-tree", tree, "-m", "unrelated")
+                merge = git("commit-tree", tree, "-p", pin, "-p", other, "-m", "merge")
+                git("update-ref", "HEAD", merge, pin)
+            else:
+                git("commit", "-qm", "publication")
+        if defect is None or (phase == "staged" and defect == "merge"):
+            D.confirm_bytes(req, out, inputs, phase)
+        else:
+            with pytest.raises(Hold):
+                D.confirm_bytes(req, out, inputs, phase)
