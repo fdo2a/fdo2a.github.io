@@ -5,38 +5,6 @@
   "groups": [
     {
       "id": "g1",
-      "industry": "Semiconductors",
-      "direction": "down",
-      "reasons": [
-        "지수 기여 하위"
-      ],
-      "members": [
-        {
-          "name": "Nvidia (NVDA)",
-          "change_pct": -1.91,
-          "close": 121.26,
-          "value": 6857809340.43
-        }
-      ]
-    },
-    {
-      "id": "g2",
-      "industry": "Automobile Manufacturers",
-      "direction": "up",
-      "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "Tesla, Inc. (TSLA)",
-          "change_pct": 2.92,
-          "close": 373.17,
-          "value": 4066633223.48
-        }
-      ]
-    },
-    {
-      "id": "g3",
       "industry": "Technology Hardware, Storage & Peripherals",
       "direction": "down",
       "reasons": [
@@ -45,14 +13,30 @@
       "members": [
         {
           "name": "Apple Inc. (AAPL)",
-          "change_pct": -0.77,
-          "close": 330.11,
-          "value": 1920567597.86
+          "change_pct": -1.15,
+          "close": 328.85,
+          "value": 2938082427.28
         }
       ]
     },
     {
-      "id": "g4",
+      "id": "g2",
+      "industry": "Semiconductors",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Nvidia (NVDA)",
+          "change_pct": -1.71,
+          "close": 121.51,
+          "value": 11764649927.07
+        }
+      ]
+    },
+    {
+      "id": "g3",
       "industry": "Application Software",
       "direction": "up",
       "reasons": [
@@ -62,9 +46,25 @@
       "members": [
         {
           "name": "Oracle Corporation (ORCL)",
-          "change_pct": 9.17,
-          "close": 107.64,
-          "value": 3849521789.1
+          "change_pct": 9.91,
+          "close": 108.38,
+          "value": 4708012878.0
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "Automobile Manufacturers",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "Tesla, Inc. (TSLA)",
+          "change_pct": 2.26,
+          "close": 370.76,
+          "value": 5325608644.59
         }
       ]
     }
@@ -72,7 +72,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-15",
-    "collected_at": "2026-12-16T00:13:14+09:00",
+    "collected_at": "2026-12-16T00:49:50+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
