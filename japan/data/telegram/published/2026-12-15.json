@@ -1,0 +1,55 @@
+{
+ "report_date": "2026-12-15",
+ "market": "jp",
+ "collected_utc": "2026-12-15T09:43:53+00:00",
+ "window": {
+  "floor": "2026-12-14T16:30:00+09:00",
+  "ceiling": "2026-12-15T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27715",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-14T22:10:56+00:00",
+   "url": "https://t.me/aethersemiconductor/27715",
+   "market_basis": "country",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "article_date": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "summary_ko": "SK하이닉스가 일본 미야기현에 반도체 조립·검사를 맡는 후공정 공장을 새로 세울 방침이며, 2027년 중 계획을 발표하는 것을 염두에 두고 한일 양국 정부와 조율을 진행하고 있다고 전해졌다. 이번 투자는 AI 수요 증가에 대응해 가까운 이웃 나라이자 제조장비와 소재의 조달처인 일본에 양산 체제를 갖추려는 움직임으로 소개됐다. 다만 이는 보도에 담긴 계획과 방향이며, 공장 규모나 투자 금액 등 세부 내용은 원문에서 확인되지 않는다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 40,
+  "outside": 16,
+  "chatter": 5,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 18,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 1,
+  "summarized": 1,
+  "news_use": 1
+ },
+ "usable": true
+}
