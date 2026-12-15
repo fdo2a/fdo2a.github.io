@@ -8,13 +8,39 @@
   "tickers": {
     "005930.KS": {
       "corp_code": "00126380",
-      "events": [],
+      "events": [
+        {
+          "rcept_no": "20261215000185",
+          "date": "2026-12-15",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "임봉근",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000185",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        }
+      ],
       "axes": [],
       "confirmed_count": 0
     },
     "000660.KS": {
       "corp_code": "00164779",
-      "events": [],
+      "events": [
+        {
+          "rcept_no": "20261215801205",
+          "date": "2026-12-15",
+          "title": "주주명부폐쇄기간또는기준일설정",
+          "corp": "SK하이닉스",
+          "filer": "SK하이닉스",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801205",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        }
+      ],
       "axes": [],
       "confirmed_count": 0
     },
