@@ -21,6 +21,8 @@ def required_checks(kind):
                        "scripts/check_contested.py"})
     elif kind.endswith("-weekly"):
         checks.add("scripts/check_period.py")
+        if kind == "us-weekly":
+            checks.add("weekly_relay")
     else:
         checks.add("scripts/run_gates.py")
     return checks
@@ -86,6 +88,10 @@ def verify_trial(kind, key, data_commit, harness_commit, proof, first, draft, re
         if (not isinstance(data, bytes) or not data.strip()
                 or sha256(data).hexdigest() != proof.get(f"{name}_sha256")):
             raise Hold(f"Changed {name} artifact")
+    if kind == "us-weekly":
+        from scripts.ci.weekly_snapshot import contains_relay
+        if contains_relay(draft):
+            raise Hold("Unexpected relay attribution in US weekly")
     try:
         verdict = json.loads(review)
     except ValueError as exc:
@@ -203,6 +209,10 @@ def verify_weekly_trial(source, kind, key, pin, harness, proof, first, draft, re
                     or any(initial[k] != proof[k] for k in ("kind", "key", "inputs", "input_commit",
                            "harness_commit", "gate_commit", "author", "reviewer", "first_sha256"))):
                 raise Hold("Invalid initial submission")
+            if kind == "us-weekly":
+                relay = initial["checks"]["weekly_relay"]
+                if type(relay) is not int or relay != int(weekly.contains_relay(first)):
+                    raise Hold("Invalid first relay check")
             pairs.append((initial, first))
         elif prior != review:
             raise Hold("Unexpected first verdict")

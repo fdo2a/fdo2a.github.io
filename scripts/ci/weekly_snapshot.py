@@ -13,6 +13,19 @@ MODE = "private_weekly_preflight"
 KINDS = ("us-weekly", "kr-weekly")
 
 
+def contains_relay(draft):
+    """Weekly attribution names the original speaker, never an intermediary."""
+    from html import unescape
+    from urllib.parse import unquote
+    from scripts.common.telegram_gate import BANNED, CHANNEL_WORDS, TAG_RE, word_violations
+
+    html = draft.decode("utf-8")
+    raw = unescape(unquote(html)).casefold()
+    text = raw + "\n" + TAG_RE.sub("", raw)
+    return bool(BANNED.search(text) or any(w.casefold() in text for w in CHANNEL_WORDS)
+                or word_violations(html))
+
+
 def validate(work, kind, key, as_of):
     if kind not in KINDS or date.fromisoformat(key + "-1").strftime("%G-W%V") != key:
         raise ValueError("Unknown weekly market or key")

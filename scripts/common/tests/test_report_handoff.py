@@ -136,3 +136,57 @@ def test_daily_receipt_rechecks_the_original_claim_and_source(tmp_path, monkeypa
     source_text = "other"
     with pytest.raises(H.Hold):
         H.verify_trial(*args, source=tmp_path)
+
+
+@pytest.mark.parametrize("raw", [
+    '<p>텔레그램 채널</p>', '<meta content="Tele&#103;ram">',
+    '<a href="https://t.me/s/example">note</a>',
+    '<script type="application/ld+json">{"name":"TELEGRAM"}</script>',
+    '<p>텔레<b>그램</b></p>', '<meta name="description" content="KWUSA">',
+])
+def test_us_weekly_rejects_relay_even_with_a_passing_receipt(raw):
+    proof, first, _, review = packet("us-weekly")
+    draft = raw.encode()
+    proof["draft_sha256"] = sha256(draft).hexdigest()
+    with pytest.raises(H.Hold, match="relay"):
+        verify((proof, first, draft, review))
+
+
+def test_us_weekly_requires_fresh_relay_check_on_final_only():
+    proof, _, draft, review = packet("us-weekly")
+    first = b"telegram"
+    proof["first_sha256"] = sha256(first).hexdigest()
+    assert verify((proof, first, draft, review)) == draft
+    assert "weekly_relay" not in H.required_checks("kr-weekly")
+    del proof["checks"]["weekly_relay"]
+    with pytest.raises(H.Hold):
+        verify((proof, first, draft, review))
+
+
+@pytest.mark.parametrize("code", [1, 0, True, None])
+def test_weekly_revision_rechecks_initial_relay(tmp_path, monkeypatch, code):
+    from scripts.ci import codex_report_replay as replay, weekly_snapshot as weekly
+    proof, _, draft, review = packet("us-weekly")
+    first = b"Telegram"
+    proof.update(first_sha256=sha256(first).hexdigest(), inputs={}, mode=weekly.MODE)
+    proof["first_attempt"] = dict(proof, attempt=1, draft_sha256=proof["first_sha256"],
+                                  review="changes_required", checks={"weekly_relay": code})
+    prior = b'{"verdict":"changes_required"}'
+    proof["first_attempt"]["review_sha256"] = sha256(prior).hexdigest()
+    monkeypatch.setattr(replay, "git", lambda *args: "cutoff")
+    monkeypatch.setattr(replay, "unpack", lambda *args: None)
+    monkeypatch.setattr(weekly, "verify", lambda *args: None)
+    args = tmp_path, proof["kind"], proof["key"], "a"*40, "b"*40, proof, first, draft, review, prior
+    if type(code) is int and code == 1:
+        assert H.verify_weekly_trial(*args) == draft
+    else:
+        with pytest.raises(H.Hold):
+            H.verify_weekly_trial(*args)
+
+
+@pytest.mark.parametrize("invalid", [False, None, 0.0, "0", 1])
+def test_final_weekly_relay_requires_integer_zero(invalid):
+    values = packet("us-weekly")
+    values[0]["checks"]["weekly_relay"] = invalid
+    with pytest.raises(H.Hold, match="failed independent check"):
+        verify(values)
