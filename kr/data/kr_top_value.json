@@ -4,8 +4,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 2937394,
-    "volume": 2573651,
+    "value": 3748431,
+    "volume": 3279488,
     "members": [
       "SK하이닉스"
     ]
@@ -15,8 +15,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 2508886,
-    "volume": 14567933,
+    "value": 3525433,
+    "volume": 20502842,
     "members": [
       "삼성전자"
     ]
@@ -26,8 +26,8 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": "반도체",
-    "value": 960549,
-    "volume": 49356575,
+    "value": 1097112,
+    "volume": 56372334,
     "members": [
       "KODEX 반도체레버리지",
       "TIGER 반도체TOP10",
@@ -42,31 +42,21 @@
       "ACE AI반도체TOP3+",
       "TIGER 반도체TOP10커버드콜액티브",
       "SOL 반도체후공정",
-      "TIGER AI반도체핵심공정",
       "ACE K반도체TOP2+",
+      "TIGER AI반도체핵심공정",
       "TIGER 반도체",
       "HANARO 반도체핵심공정주도주",
-      "KODEX 반도체타겟위클리커버드콜",
       "PLUS AI반도체소부장액티브",
+      "KODEX 반도체타겟위클리커버드콜",
       "RISE 비메모리반도체액티브",
       "ACE 반도체Plus전략산업",
       "RISE AI반도체TOP10",
-      "PLUS 코리아HBM반도체",
       "RISE 반도체소부장액티브",
+      "PLUS 코리아HBM반도체",
       "KODEX 아시아AI반도체exChina액티브",
       "FOCUS AI반도체위클리고정커버드콜",
+      "KODEX 한중반도체(합성)",
       "FOCUS 금융반도체지주채권혼합50액티브"
-    ]
-  },
-  {
-    "label": "삼성전기",
-    "kind": "stock",
-    "direction": null,
-    "theme": null,
-    "value": 369485,
-    "volume": 412022,
-    "members": [
-      "삼성전기"
     ]
   },
   {
@@ -74,10 +64,21 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 333484,
-    "volume": 2281517,
+    "value": 482704,
+    "volume": 3307123,
     "members": [
       "삼성전자우"
+    ]
+  },
+  {
+    "label": "삼성전기",
+    "kind": "stock",
+    "direction": null,
+    "theme": null,
+    "value": 448698,
+    "volume": 499458,
+    "members": [
+      "삼성전기"
     ]
   },
   {
@@ -85,8 +86,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 251624,
-    "volume": 378735,
+    "value": 353408,
+    "volume": 529727,
     "members": [
       "SK스퀘어"
     ]
@@ -96,8 +97,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 248515,
-    "volume": 2385207,
+    "value": 295670,
+    "volume": 2834138,
     "members": [
       "하나금융지주"
     ]
@@ -107,34 +108,21 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": null,
-    "value": 244201,
-    "volume": 227247,
+    "value": 265048,
+    "volume": 246647,
     "members": [
       "KODEX CD금리액티브(합성)"
     ]
   },
   {
-    "label": "2차전지 테마 ETF",
-    "kind": "sector_theme_etf",
-    "direction": "long",
-    "theme": "2차전지",
-    "value": 184966,
-    "volume": 96280777,
+    "label": "KB금융",
+    "kind": "stock",
+    "direction": null,
+    "theme": null,
+    "value": 236247,
+    "volume": 1757580,
     "members": [
-      "KODEX 2차전지산업레버리지",
-      "KODEX 2차전지산업",
-      "TIGER 2차전지TOP10",
-      "KODEX 전고체배터리ESS TOP2플러스",
-      "TIGER 2차전지소재Fn",
-      "SOL 전고체배터리&실리콘음극재",
-      "TIGER 2차전지TOP10레버리지",
-      "TIGER 2차전지테마",
-      "KODEX 2차전지핵심소재10",
-      "RISE 2차전지TOP10",
-      "RISE 2차전지액티브",
-      "SOL 2차전지소부장Fn",
-      "ACE 2차전지&친환경차액티브",
-      "RISE 배터리 리사이클링"
+      "KB금융"
     ]
   },
   {
@@ -142,8 +130,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 183736,
-    "volume": 392170,
+    "value": 230462,
+    "volume": 490515,
     "members": [
       "삼성SDI"
     ]
