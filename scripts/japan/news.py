@@ -139,7 +139,7 @@ def _flight_articles(html, feed, page):
         for row in articles:
             link = row.get('link') if isinstance(row, dict) else None
             if (not isinstance(link, str) or not isinstance(row.get('isPaidArticle'), bool)
-                    or not _DETAIL_ID.fullmatch(re.split(r'[?#]', link, 1)[0].removeprefix('https://finance.yahoo.co.jp'))):
+                    or not _DETAIL_ID.fullmatch(re.split(r'[?#]', link, maxsplit=1)[0].removeprefix('https://finance.yahoo.co.jp'))):
                 raise ValueError('기사 주소 또는 유료 여부 불명')
         found.append(articles)
     if len(found) != 1:

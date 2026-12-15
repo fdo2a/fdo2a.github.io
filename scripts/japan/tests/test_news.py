@@ -246,7 +246,8 @@ def test_flight_only_returns_requested_category_and_preserves_payment():
 
 @pytest.mark.parametrize('page', [_flight_page(feed='fx'), _flight_page(page=1),
                                   _flight_page(failed=True), _flight_page(articles=[]),
-                                  _flight_page() + _flight_page(), _flight_page(articles=[{'link': '/news/detail/' + ID1}])])
+                                  _flight_page() + _flight_page(), _flight_page(articles=[{'link': '/news/detail/' + ID1}])],
+                         ids=['feed', 'page', 'api-error', 'empty', 'duplicate', 'no-payment-flag'])
 def test_invalid_flight_data_cannot_end_a_feed(page):
     with pytest.raises(ValueError):
         N.parse_list(page, 'market', page=2)
