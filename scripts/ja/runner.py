@@ -1317,6 +1317,34 @@ def summary(ledger, now, last=None, attempts=None) -> list:
     return out
 
 
+def cloud_runs():
+    try:
+        result = subprocess.run(["gh", "run", "list", "-R", "fdo2a/review-runner", "--branch", "main",
+                                 "-w", "ja-cloud.yml", "-L", "50", "--json",
+                                 "displayTitle,createdAt,status,conclusion"], capture_output=True,
+                                text=True, check=True, timeout=15)
+        data = json.loads(result.stdout)
+        return data if isinstance(data, list) else []
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
+
+
+def cloud_summary(ledger, now):
+    lines = summary(ledger, now)
+    run = next((r for r in cloud_runs() if isinstance(r, dict)
+                and r.get("displayTitle") == "Japanese translations (live)"), {})
+    at = _parse_ts(run.get("createdAt"))
+    if not at:
+        lines.append("일본어판 클라우드 실행 기록을 확인하지 못했습니다.")
+    else:
+        if now - at > STALE_LAST:
+            lines.append("일본어판 클라우드 작업이 하루 넘게 시작되지 않았습니다.")
+        labels = {"success": "완료", "cancelled": "취소", "skipped": "건너뜀"}
+        label = labels.get(run.get("conclusion"), "실패") if run.get("status") == "completed" else "대기 또는 진행 중"
+        lines.append(f"일본어판 클라우드 작업 {_hm(at)} 접수 · {label}")
+    return lines
+
+
 def digest_lines(root, now, cache_dir=None, rev="origin/main") -> list:
     """매일 아침 요약에 넣을 줄 — origin/main 의 설정이 꺼져 있으면 빈 목록."""
     def show(rel):
@@ -1332,6 +1360,8 @@ def digest_lines(root, now, cache_dir=None, rev="origin/main") -> list:
     if not cfg.enabled:
         return []
     ledger = show("ja/state.json")
+    if cfg.executor == "cloud":
+        return cloud_summary(ledger if isinstance(ledger, dict) else {}, now)
     cache = Path(cache_dir or cache_dir_default())
     last, _ = state.read_json(cache / "last.json")
     attempts = Local(cache).get("attempts.json")         # 깨졌으면 빈 것 — 깨진 사실은 last.json 의 corrupt 줄로
