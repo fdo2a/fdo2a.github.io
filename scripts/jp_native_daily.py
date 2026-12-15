@@ -35,6 +35,9 @@ news_head と news_body は当日の記事と関連する一次資料を混同�
 年限・日付・発表内容の数量も算用数字で書く（例「10年債」）。原文をそのまま引用する欄は表記を保つ。
 数値参照をタイトル、リードの見出し、summary、news には書かない。決算・公表の数値はニュース本文に
 限定し、アラビア数字で書く。日付の範囲を示すときは年を明記し、通貨・%・上限・単位は原文どおり。
+市況本文・見出しには、記事にしかない場中の節目や当日の日にちを
+単独の数字で書かない。「一時下げ幅を広げた」「この日」のように事実を述べる。ニュース原文の数値は
+ニュース本文の範囲でのみ示す。市場の終値・変化幅には提供された参照だけを使う。
 表が扱うTOPIX、17業種、金利スプレッド、日経平均への寄与額や、共通の動きは自由文で繰り返さない。
 市場判断は動きと同時に起きたこと、確認済みの材料、推測を区別する。推測のまま株価反応を断定しない。
 公表があったかどうかを自由文で宣言しない。因果が不明なら値動きと資料をそれぞれ肯定形で説明する。
@@ -156,6 +159,15 @@ def review_evidence(daily):
     return daily.evidence()
 
 
+def repeated_unbound(errors):
+    """An unchanged figure cannot be dropped from just one side of the pair."""
+    if len(errors) < 2:
+        return []
+    pattern = r"어느 원본에도 없는 수치가 본문에 있다: ([-0-9.]+) —"
+    previous, current = (set(re.findall(pattern, text)) for text in errors[-2:])
+    return sorted(previous | current) if previous and current else []
+
+
 class OriginalNeedsRevision(N.Invalid):
     def __init__(self, author, findings):
         super().__init__(json.dumps(findings, ensure_ascii=False))
@@ -247,6 +259,7 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
         translation_inputs["boj_names"] = [
             {"ja": f"{m.family}{m.given}", "ko": f"{m.ko_family} {m.ko_given}"}
             for m in glossary.BOJ_BOARD["members"]]
+    translation_errors = []
     ko_binding = binding(author) | {"original_approval_sha256": N.digest(ja_approval)}
     for i in range(1, 5):
         N.check_approval(ja_approval, author, ja_html, binding(author))
@@ -267,8 +280,17 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
             raise
         except N.Invalid as exc:
             errors.append(str(exc))
+            translation_errors.append(str(exc))
             print(f"JP_NATIVE_TRANSLATION_CHECK {translation_failure_type(exc)}", flush=True)
             print(f"{prefix}translate-{i} held: {exc}", flush=True)
+            unbound = repeated_unbound(translation_errors)
+            if unbound:
+                raise OriginalNeedsRevision(author, [{
+                    "edition": "ja", "field": "market prose",
+                    "problem": "韓国語版で数値の出所を二度続けて確認できなかった。日本語原稿も再確認し、"
+                               "本文では市場データ参照を使う。裏付けのない数字は使わず、記事だけの数字はニュース本文に限る。",
+                    "evidence": ", ".join(unbound),
+                }]) from exc
             translation_inputs |= {"rejected_ko": korean, "review_required_changes": str(exc)}
             continue
         break
