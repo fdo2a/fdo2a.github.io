@@ -244,3 +244,22 @@ def test_trading_day_idiom_is_listed():
     # C2 는 받지 않는다 — 「N거래일」↔「N営業日」은 일본 시황 관용이라 取引日 로 바꾸라고 하지 않게
     assert any(ko.startswith("N거래일") and "N営業日" in ja for ko, ja in R.IDIOMS)
     assert "N営業日" in R.build_prompt() and "取引日" in R.build_prompt()
+
+
+def test_meaning_only_keeps_errors_and_all_review_ids():
+    fake = Fake(lambda d: {"findings": [
+        {"id": i, "kind": kind, "reason": "이유", "suggestion": "候補"}
+        for i, kind in enumerate(R.KINDS)], "reviewed_ids": d["scope"]})
+    out = R.review(UNITS, range(5), run=fake, meaning_only=True, subscription_token="test-login")
+    assert [f.kind for f in out.findings] == ["誤訳"]
+    assert out.reviewed == set(range(5))
+    assert fake.calls[0]["kw"]["env"]["CLAUDE_CODE_OAUTH_TOKEN"] == "test-login"
+    assert "오역" in fake.calls[0]["prompt"] and "1단계" not in fake.calls[0]["prompt"]
+    with pytest.raises(R.ReviewFailed):
+        R.review(UNITS, [1], run=Fake(lambda d: {"findings": [], "reviewed_ids": []}), meaning_only=True)
+
+
+def test_subscription_adjudication():
+    fake = Fake(lambda d: {"verdicts": [{"id": 1, "choice": "A", "reason": "같음"}]})
+    R.adjudicate([{"id": 1, "ko": "달러", "a": "ドル"}], run=fake, subscription_token="test-login")
+    assert fake.calls[0]["kw"]["env"]["CLAUDE_CODE_OAUTH_TOKEN"] == "test-login"

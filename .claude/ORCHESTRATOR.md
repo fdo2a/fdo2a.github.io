@@ -247,6 +247,7 @@ Site base URL: https://fdo2a.github.io/
    **모든 `git push` 직전**(pull --rebase 뒤 포함) `python3 scripts/run_gates.py verify --market us --date [DATE] --repo . --rev HEAD --datadir <workspace> --tg <workspace>/telegram.json` — 밀어 올릴 커밋 안의 글·검사 코드와 지금 입력이 기록과 짝인지 본다. exit 0 → push. exit 1 → record → `git add -A` → `git commit --amend --no-edit` → 다시 verify. exit 4 → record 가 4 였을 때만, `--record-file <fallback_record 경로>` 를 붙여 0 이면 push. exit 2 → push 하지 않고 중단.
    If the push fails, continue with remaining steps and report the failure clearly in your final message and PushNotification.
    **브리프 push 가 성공하면 바로** `bash scripts/ci/run_lock.sh renew "$(cat /tmp/us-lock-key)" clear` — STEP 2.7 의 판정 표시를 뗀다(브리프가 나간 뒤에 세션이 죽어도 뉴스 이어 쓰기가 막히지 않게). exit 3 이면 STEP 3.5 를 하지 않는다.
+   시황 브리프를 main에 올린 직후 `gh api -X POST repos/fdo2a/review-runner/actions/workflows/ja-cloud.yml/dispatches -f ref=main`을 한 번 실행한다. 일본어판 호출이 실패해도 한국어판은 다시 올리지 않는다. 예약 실행이 누락분을 처리하므로 다음 단계로 진행한다.
 
 ## STEP 3.5 — 뉴스·산업 브리프 (subagent: news-industry-writer) — 브리프를 발행한 **뒤에**
 
@@ -278,6 +279,7 @@ Site base URL: https://fdo2a.github.io/
    **발행 전 검사 기록(2026-11-28)** — `python3 scripts/prepub_review.py record --dir "$NEWS_PREPUB_DIR" --html news/[DATE].html --section us-news --date [DATE]`(PREPUB_REVIEW §6). 결과가 세우기면 §6 의 세우기로 이 글만 세운다. 요약을 고친 날만 그다음 `cp <workspace>/news/[DATE].json data/news/[DATE].json`.
    **발행 전 기록(2026-11-20)** — 실제로 올릴 `news/[DATE].html` 로 `python3 scripts/run_gates.py record --market us-news --date [DATE] --html news/[DATE].html --datadir <workspace> --repo . --tg <workspace>/telegram_news.json --contested <workspace>/contested.json --first-html <workspace>/numsrc_first_news.html --out verification/us-news/[DATE].json`(텔레그램이 없는 날 `--tg` 는 위 2 의 없는 경로). 목록은 위 2 의 검사기와 숫자 출처 검사(참고)다. exit 0 → 다음. exit 1 → 위 2 의 고리로 돌아가고(글을 고쳤으면 2-2 의 대조·`facts-done` 을 다시 하고 위 검사 기록부터), 끝내 1 이면 이 글을 내지 않는다(이 글만 빼고 보고). exit 4 → `fallback_record` 를 적고 아래 verify 에 `--record-file`. exit 5 → 이 글을 내지 않는다.
    그리고 `git add news/ news.json sitemap.xml verification/us-news/ reviews/prepublish/us-news/`(요약을 고친 날은 `data/news/[DATE].json` 도 — 그 뒤 `cmp <workspace>/news/[DATE].json data/news/[DATE].json` 이 다르면 커밋하지 않고 §6 의 세우기) → `python3 scripts/run_gates.py verify --market us-news --date [DATE] --repo . --index --datadir <workspace> --tg <workspace>/telegram_news.json --contested <workspace>/contested.json` 이 exit 0 일 때만 `git commit -m "Add [YYYY-MM-DD] news-industry brief"`. push 직전마다(거절 뒤 `git pull --rebase` 포함) 같은 verify 를 `--rev HEAD` 로 — exit 0 이면 `git push`, 1 이면 record → add → `git commit --amend --no-edit` → 다시 verify, 2 면 push 하지 않고 보고.
+   뉴스·산업 브리프를 main에 올린 직후 `gh api -X POST repos/fdo2a/review-runner/actions/workflows/ja-cloud.yml/dispatches -f ref=main`을 한 번 실행한다. 일본어판 호출이 실패해도 한국어판은 다시 올리지 않는다. 예약 실행이 누락분을 처리하므로 다음 단계로 진행한다.
 
 ## STEP 4 — Notify
 
