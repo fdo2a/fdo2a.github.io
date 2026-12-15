@@ -174,7 +174,7 @@ def _verify_daily_sources(source, kind, key, pin, draft, evidence, daily_input=N
             else:
                 from scripts.ci import us_daily_snapshot as daily
                 raw, digest, inputs = daily_input
-                if kind != "us" or daily.prepare(root, raw, digest, pin, key) != inputs:
+                if daily.prepare(root, raw, digest, pin, key, market=kind) != inputs:
                     raise Hold("Daily evidence changed")
             validate_evidence(root, kind, draft, evidence)
         except (ValueError, OSError) as exc:

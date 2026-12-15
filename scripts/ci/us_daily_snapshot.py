@@ -1,4 +1,4 @@
-"""Supply only the in-progress US research cycle to an unpublished collector snapshot."""
+"""Supply only the in-progress daily research cycle to an unpublished collector snapshot."""
 from base64 import b64decode, b64encode
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
@@ -19,10 +19,10 @@ def encode(pin, day, cycle, delta, evidence, notes):
                       sort_keys=True, ensure_ascii=False).encode()
 
 
-def referenced(rows, day):
+def referenced(rows, day, market="us"):
     names = set()
     for row in rows:
-        if row["market"] != "us" or row["report_date"] != day:
+        if row["market"] != market or row["report_date"] != day:
             raise ValueError("Unexpected research market or session")
         for item in row["sources"]:
             name = item["sha256"]
@@ -32,53 +32,65 @@ def referenced(rows, day):
     return names
 
 
-def build(root, pin, day, cycle, notes):
+def paths(market):
+    if market not in ("us", "kr"):
+        raise ValueError("Invalid daily market")
+    return ("kr/" if market == "kr" else ""), f"research/{market}/ledger.jsonl"
+
+
+def build(root, pin, day, cycle, notes, *, market="us"):
+    _, ledger = paths(market)
     root = root.resolve()
-    before = _git(root, "show", f"{pin}:{LEDGER}")
-    updated = (root / LEDGER).read_bytes()
+    before = _git(root, "show", f"{pin}:{ledger}")
+    updated = (root / ledger).read_bytes()
     if not updated.startswith(before) or len(updated) == len(before):
         raise ValueError("Daily research must append to the original ledger")
     delta = updated[len(before):].decode()
-    names = referenced([json.loads(x) for x in delta.splitlines()], day)
+    names = referenced([json.loads(x) for x in delta.splitlines()], day, market)
     evidence = {}
     for name in sorted(names):
-        path = root / "research/us/evidence" / name
+        path = root / f"research/{market}/evidence" / name
         if not path.is_file() or path.resolve() != path.absolute():
             raise ValueError("Missing research source or unexpected link")
         evidence[name] = path.read_bytes()
     return encode(pin, day, cycle, delta, evidence, notes)
 
 
-def prepare(root, raw, digest, pin, day):
+def prepare(root, raw, digest, pin, day, *, market="us"):
+    prefix, ledger_name = paths(market)
+    kr = market == "kr"
     root = root.resolve()
     if (not 0 < len(raw) <= 12_000_000 or sha256(raw).hexdigest() != digest
             or not re.fullmatch("[0-9a-f]{40}", pin) or date.fromisoformat(day).isoformat() != day):
         raise ValueError("Wrong or oversized daily input")
     p = json.loads(raw)
+    if kr and "revision" in p:
+        raise ValueError("Unexpected Korean revision packet")
     rev = revision(p)
     if (set(p) - {"revision"} != {"pin", "day", "cycle", "delta", "evidence", "notes"}
             or p["pin"] != pin or p["day"] != day or not re.fullmatch("[a-zA-Z0-9_-]+", p["cycle"])
             or not isinstance(p["notes"], str) or not p["notes"].strip()):
         raise ValueError("Wrong research packet")
-    forbidden = (".git", "trial", f"posts/{day}.html", f"verification/us/{day}.json",
-                 f"reviews/prepublish/us/{day}.json", "data/macro_next.json", "data/removed.json",
-                 "research_notes.md")
+    forbidden = (".git", "trial", f"{prefix}posts/{day}.html", f"verification/{market}/{day}.json",
+                 f"reviews/prepublish/{market}/{day}.json", f"{prefix}data/removed.json",
+                 "kr/data/kr_stance_next.json" if kr else "data/macro_next.json", "research_notes.md")
     if any((root / x).exists() or (root / x).is_symlink() for x in forbidden):
-        raise ValueError("Unexpected prior output at the US publication pin")
+        raise ValueError("Unexpected prior output at daily publication pin")
     def load(name):
         return json.loads((root/name).read_bytes())
-    market = load("data/market_data.json")
-    if (market.get("complete") is not True or market.get("report_date") != day
-            or date.fromisoformat(load("data/macro.json")["report_date"]) >= date.fromisoformat(day)
-            or any(row["date"] >= day for row in load("posts.json"))):
-        raise ValueError("Stale, incomplete or already published US session")
+    collection = load("kr/data/kr_market_data.json" if kr else "data/market_data.json")
+    prior = load("kr/data/kr_stance.json")["date"] if kr else load("data/macro.json")["report_date"]
+    if (collection.get("complete") is not True or collection.get("report_date") != day
+            or date.fromisoformat(prior) >= date.fromisoformat(day)
+            or any(row["date"] >= day for row in load(prefix + "posts.json"))):
+        raise ValueError("Stale, incomplete or already published session")
     if not p["delta"].endswith("\n"):
         raise ValueError("Incomplete ledger delta")
     entries = [json.loads(x) for x in p["delta"].splitlines()]
     if (not entries or entries[-1]["type"] != "cycle" or entries[-1]["id"] != p["cycle"]
-            or referenced(entries, day) != set(p["evidence"])):
+            or referenced(entries, day, market) != set(p["evidence"])):
         raise ValueError("Unexpected evidence or cycle")
-    ledger = root / LEDGER
+    ledger = root / ledger_name
     if ledger.resolve() != ledger or not ledger.is_file():
         raise ValueError("Untrusted ledger path")
     for name, encoded in p["evidence"].items():
@@ -97,21 +109,26 @@ def prepare(root, raw, digest, pin, day):
         raise ValueError("Invalid final cycle")
     start = datetime.combine(date.fromisoformat(day), time(16, 45), ZoneInfo("America/New_York"))
     end = start + timedelta(hours=16, minutes=45)
+    if kr:
+        start = datetime.combine(date.fromisoformat(day), time(17), ZoneInfo("Asia/Seoul"))
+        end = start + timedelta(hours=16)
     for entry in entries:
         stamp = datetime.fromisoformat(entry["recorded_at"])
         if stamp.tzinfo is None or not start <= stamp < end:
-            raise ValueError("Research outside the regular US run window")
+            raise ValueError("Research outside the regular daily run window")
     (root / "research_notes.md").write_text(p["notes"], encoding="utf-8")
     extra = dict(first_ever_sha256=rev["first_ever_sha256"], revision_of=rev["run"]) if rev else {}
     return dict(cycle=p["cycle"], as_of=last["recorded_at"], research_sha256=digest, **extra,
                 ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
 
 
-def writer_files(trial, day, cycle, draft):
+def writer_files(trial, day, cycle, draft, *, market="us"):
+    paths(market)
+    kr = market == "kr"
     if f'data-research-cycle="{cycle}"'.encode() not in draft or "확인필요".encode() in draft:
         raise ValueError("Missing daily cycle or unresolved text")
     files = {}
-    for name, size in (("macro_next.json", 256000), ("removed.json", 64000)):
+    for name, size in (("kr_stance_next.json" if kr else "macro_next.json", 256000), ("removed.json", 64000)):
         path = trial / name
         if name == "removed.json" and not path.exists() and not path.is_symlink():
             continue
@@ -122,12 +139,21 @@ def writer_files(trial, day, cycle, draft):
         # The complete macro and removal-history checks run in run_gates on a fresh copy.
         if name == "removed.json":
             numsrc.load_removed(path)
-        elif json.loads(files[name]).get("report_date") != day:
-            raise ValueError("Expected today's new macro book")
+        elif json.loads(files[name]).get("date" if kr else "report_date") != day:
+            raise ValueError("Expected today's new decision")
     return files
 
 
-def instructions(cycle):
+def instructions(cycle, market="us"):
+    if market == "kr":
+        return (f"KR STEP 1 is complete. The active research cycle is {cycle}. Read research_notes.md "
+                "and research/kr/ledger.jsonl. kr/data/kr_stance.json is the prior stance. Create the new "
+                "trial/kr_stance_next.json and trial/draft.html with today's stance and an exact cycle marker. "
+                "Use trial/ for scratch files and --workspace, kr/data as --datadir. Render the report, "
+                "fill numbers, apply readability, and check gates. For gate commands use a dated HTML "
+                "copy and --stance-next trial/kr_stance_next.json. Preserve trial/first.html on revision, "
+                "record any removed numbers in trial/removed.json. Never change the original data. ")
+
     return (f"US daily STEP 1 is complete. Use the active cycle {cycle} from research/us/ledger.jsonl "
             "and research_notes.md. data/macro.json is the PREVIOUS session's book. Write a NEW "
             "trial/macro_next.json for today's session as well as trial/draft.html. Do not change "
