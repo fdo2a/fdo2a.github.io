@@ -114,6 +114,9 @@ def cmd_run(argv) -> int:
     ap.add_argument("--code-root", default=str(ROOT), help=argparse.SUPPRESS)   # 시험용 — 설정을 먼저 읽는 자리
     a = ap.parse_args(argv)
     pre = runner.load_config(a.code_root)
+    if pre.executor == "cloud":
+        print("[ja] 클라우드에서 실행 중이므로 Mac 예약은 건너뜁니다.")
+        return 0
     if not pre.enabled:
         print(f"[ja] 꺼짐 — {pre.why}")
         return 0
@@ -131,7 +134,10 @@ def cmd_run(argv) -> int:
             _git(temp, "clone", "-q", "--no-local", "--reference-if-able", root,
                  "--single-branch", "--branch", "main", "--depth",
                  str(CLONE_DEPTH), remote, clone, timeout=300)
-            rep = runner.tick(root, clone, now=now, cfg=runner.load_config(clone),
+            cfg = runner.load_config(clone)
+            if cfg.executor == "cloud":
+                return 0
+            rep = runner.tick(root, clone, now=now, cfg=cfg,
                               translate=pipeline.real_translate(), review=pipeline.real_review(),
                               cache_dir=cache_dir(), push=not a.dry_run)
     except Interrupted:

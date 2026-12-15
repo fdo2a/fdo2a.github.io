@@ -102,6 +102,7 @@ class Cfg:
     max_review_calls_per_day: int = 16    # Claude 검토+판정, KST 날짜
     windows_kst: tuple = ((10, 15), (23, 29))
     week_reset: tuple = (5, 9)       # (요일 월=0, 시) KST
+    executor: str = "local"
     why: str = ""                    # 꺼진 까닭(깨진 설정 등)
 
 
@@ -117,6 +118,9 @@ def parse_config(obj) -> Cfg:
     try:
         if not isinstance(obj.get("enabled", False), bool):
             raise ValueError("enabled")
+        c.executor = obj.get("executor", "local")
+        if c.executor not in ("local", "cloud"):
+            raise ValueError("executor")
         st = obj.get("start")
         if st is not None:
             if not isinstance(st, str):

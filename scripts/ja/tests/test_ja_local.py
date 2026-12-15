@@ -203,3 +203,11 @@ def test_run_reuses_objects_but_reads_only_remote_main(tmp_path, monkeypatch):
     assert TR.git(root, "rev-parse", "HEAD") == local
     assert TR.git(root, "show", ":article") == "staged"
     assert (root / "article").read_text() == "in progress"
+
+
+def test_cloud_owner_stops_mac(tmp_path, monkeypatch):
+    (tmp_path / "ja").mkdir()
+    (tmp_path / "ja/config.json").write_text('{"enabled": true, "executor": "cloud"}')
+    monkeypatch.setattr(L, "_git", lambda *a, **k: pytest.fail("Mac started"))
+    assert L.main(["run", "--code-root", str(tmp_path)]) == 0
+    assert not L.runner.parse_config({"enabled": True, "executor": "other"}).enabled
