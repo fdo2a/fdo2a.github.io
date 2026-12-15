@@ -55,7 +55,8 @@ def prepare(root, raw, digest, pin, day):
             or not re.fullmatch("[0-9a-f]{40}", pin) or date.fromisoformat(day).isoformat() != day):
         raise ValueError("Wrong or oversized daily input")
     p = json.loads(raw)
-    if (set(p) != {"pin", "day", "cycle", "delta", "evidence", "notes"}
+    rev = revision(p)
+    if (set(p) - {"revision"} != {"pin", "day", "cycle", "delta", "evidence", "notes"}
             or p["pin"] != pin or p["day"] != day or not re.fullmatch("[a-zA-Z0-9_-]+", p["cycle"])
             or not isinstance(p["notes"], str) or not p["notes"].strip()):
         raise ValueError("Wrong research packet")
@@ -101,7 +102,8 @@ def prepare(root, raw, digest, pin, day):
         if stamp.tzinfo is None or not start <= stamp < end:
             raise ValueError("Research outside the regular US run window")
     (root / "research_notes.md").write_text(p["notes"], encoding="utf-8")
-    return dict(cycle=p["cycle"], as_of=last["recorded_at"], research_sha256=digest,
+    extra = dict(first_ever_sha256=rev["first_ever_sha256"], revision_of=rev["run"]) if rev else {}
+    return dict(cycle=p["cycle"], as_of=last["recorded_at"], research_sha256=digest, **extra,
                 ledger_sha256=sha256(ledger.read_bytes()).hexdigest())
 
 
@@ -134,3 +136,52 @@ def instructions(cycle):
             "Run the mandatory render, number fill, readability and colors steps. Use trial/first.html "
             "as the first submitted draft on revision, record removed numbers in trial/removed.json. "
             "Reviewers get a fresh copy of STEP 1, the new book and the HTML. ")
+
+
+def revise(raw, approved, status, result, facts, run, manifest):
+    """Attach one real Claude supplemental review to an already verified private candidate."""
+    packet = json.loads(raw)
+    if "revision" in packet:
+        raise ValueError("A second supplementary correction requires recovery")
+    files = {k: approved[k].decode() for k in ("first.html", "draft.html", "macro_next.json", "removed.json")
+             if k in approved}
+    packet["revision"] = dict(files=files, depth=1, run=run, status=status, result=result, facts=facts,
+                              manifest=manifest.decode(),
+                              hashes={name:sha256(value.encode()).hexdigest() for name, value in files.items()},
+                              first_ever_sha256=sha256(approved["first.html"]).hexdigest(),
+                              parent_sha256=sha256(raw).hexdigest())
+    revision(packet)
+    return json.dumps(packet, sort_keys=True, ensure_ascii=False).encode()
+
+
+def revision(packet):
+    try:
+        return _revision(packet)
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError("Malformed correction") from exc
+
+
+def _revision(packet):
+    if "revision" not in packet:
+        return None
+    prior = packet.copy()
+    rev = prior.pop("revision")
+    files, status, result = rev["files"], rev["status"], rev["result"]
+    manifest = json.loads(rev["manifest"])
+    if (sha256(rev["manifest"].encode()).hexdigest() != result["manifest_sha256"]
+            or manifest["data_commit"] != packet["pin"] or manifest["request_id"] != result["request_id"]
+            or manifest["source_html_sha256"] != status["source_html_sha256"]
+            or rev["hashes"] != {k:sha256(v.encode()).hexdigest() for k, v in files.items()}
+            or rev["depth"] != 1 or type(rev["run"]) is not int or rev["run"] < 1
+            or rev["parent_sha256"] != sha256(json.dumps(prior, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            or set(files) - {"first.html", "draft.html", "macro_next.json", "removed.json"}
+            or sha256(files["first.html"].encode()).hexdigest() != rev["first_ever_sha256"]
+            or sha256(files["draft.html"].encode()).hexdigest() != status["source_html_sha256"]
+            or status["state"] != "reviewed" or result["status"] != "reviewed"
+            or result["reviewer"] != "claude" or status["reviewer"] != "claude"
+            or status["section"] != "us" or status["date"] != packet["day"]
+            or any(result[k] != status[k] for k in ("request_id", "draft_sha"))
+            or not result["review"].strip() or not rev["facts"].strip()
+            or json.loads(files["macro_next.json"])["report_date"] != packet["day"]):
+        raise ValueError("Invalid or stale supplemental review")
+    return rev

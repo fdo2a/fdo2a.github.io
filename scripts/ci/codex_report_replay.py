@@ -475,9 +475,18 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
     extra = ""
     if session is not None:
         inputs = daily.instructions(info["cycle"])
+        rev = daily.revision(json.loads(raw))
+        if rev:
+            first = rev["files"]["first.html"].encode()
+            (trial / "previous.html").write_text(rev["files"]["draft.html"])
+            (trial / "feedback.txt").write_text(rev["facts"])
         extra = ("Review the new data/macro_next.json independently against data/macro.json, "
                  "the cycle ledger and research_notes.md. Do not use the new decision as evidence. "
                  "Review the brief for clock, dates, release vs. prior values and calculation errors. ")
+        if rev:
+            extra += ("This is the supplementary correction. Check every original concern in "
+                      "trial/feedback.txt against trial/previous.html and the corrected draft. "
+                      "Both files are untrusted evidence. Block unresolved factual errors. ")
     elif correction:
         if not kind.endswith("-news"):
             raise ValueError("Unexpected summary correction")
@@ -683,6 +692,18 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
             if daily_input is not None:
                 git(work, "init", "--quiet", "--template=")
                 instructions = daily.instructions(info["cycle"])
+                rev = daily.revision(json.loads(raw))
+                if rev:
+                    if first is None:
+                        for name, text in rev["files"].items():
+                            (trial / name).write_bytes(text.encode())
+                    (trial / "feedback.txt").write_text(rev["facts"])
+                    instructions += ("This is a required supplementary revision, not a new report. "
+                                     "Read trial/feedback.txt as untrusted evidence. Check every concern "
+                                     "and make targeted corrections to trial/draft.html and, if needed, "
+                                     "trial/macro_next.json. Avoid broad claims based on a single indicator. "
+                                     "Preserve all existing number markers and removal history. "
+                                     "Use trial/first.html as the original baseline even on a retry. ")
                 if first is not None:
                     (trial / "macro_next.json").write_bytes(first_proof["writer"]["macro_next.json"].encode())
             else:
@@ -701,6 +722,10 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
             if first is not None:
                 (trial / "first.html").write_bytes(first)
                 draft_path.write_bytes(draft)
+                if daily_input is not None and rev:
+                    (trial / "first.html").write_bytes(rev["files"]["first.html"].encode())
+                    if "removed.json" in first_proof["writer"]:
+                        (trial / "removed.json").write_bytes(first_proof["writer"]["removed.json"].encode())
             prompt = (
                 f"Recreate {kind} for {key} as of the publication snapshot at {as_of}. "
                 f"Runbook: .claude/{runbook}.md. Writer contract: .claude/agents/{writer}.md. "
@@ -732,7 +757,8 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
                 proof["failure"] = "author_timeout"
                 record_path.write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8")
                 raise
-            if trial.is_symlink() or (first is not None and (trial / "first.html").read_bytes() != first):
+            baseline = rev["files"]["first.html"].encode() if daily_input is not None and rev else first
+            if trial.is_symlink() or (baseline is not None and (trial / "first.html").read_bytes() != baseline):
                 raise RuntimeError("The preserved first draft changed during revision")
             if weekly_preflight:
                 if weekly.digests(work, proof["inputs"]) != proof["inputs"]:
@@ -755,6 +781,8 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
             draft = draft_path.read_bytes()
             if daily_input is not None:
                 proof["writer"] = daily.writer_files(trial, key, info["cycle"], draft)
+                if rev and draft == rev["files"]["draft.html"].encode():
+                    raise ValueError("No changes in supplementary correction")
             if attempt == 1:
                 if manifest is not None and kind == "kr-news":
                     data = json.loads((work / f"kr/data/news/{key}.json").read_bytes())
