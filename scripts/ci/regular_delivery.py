@@ -37,6 +37,32 @@ def translations_only(pin, remote):
             and not wire.git("diff", "--name-only", "--no-renames", pin, remote, "--", ".", ":(exclude)ja/**"))
 
 
+def compatible(kind, pin, remote):
+    if kind == "us-news":
+        return translations_only(pin, remote)
+    # A scheduled Japan collection often lands while Korea is being written.
+    # Check every intervening commit, including edits that were reverted.
+    span = f"{pin}..{remote}"
+    return (kind in ("kr", "kr-news") and wire.git("merge-base", pin, remote) == pin
+            and not wire.git("rev-list", "-1", "--merges", span)
+            and not wire.git("rev-list", "-1", "--full-history", span, "--", ".", ":(exclude)japan/data/**"))
+
+
+def advance(kind, pin, remote):
+    head = wire.git("rev-parse", "HEAD")
+    if head == remote:
+        return
+    if kind != "us-news" and head != pin:
+        raise Hold("Unexpected local base")
+    allowed = [":(exclude)research/kr/**"] if kind == "kr" else []
+    if (wire.git("diff", "--cached", "--name-only")
+            or wire.git("diff", "--name-only", "--no-renames", "--", ".", *allowed)):
+        raise Hold("Cannot fast-forward a modified checkout")
+    wire.git("merge", "--ff-only", remote)
+    if wire.git("rev-parse", "HEAD") != remote or wire.git("diff", "--cached", "--name-only"):
+        raise Hold("Unexpected fast-forward result")
+
+
 def current(req, *, before_copy=False):
     kind, day = req["kind"], req["key"]
     market = kind[:2]
@@ -49,20 +75,18 @@ def current(req, *, before_copy=False):
         raise wire.LostLease("Cannot confirm original lock") from exc
     remote = wire.remote_head()
     if remote != req["pin"]:
-        if kind != "us-news" or not translations_only(req["pin"], remote):
+        if not compatible(kind, req["pin"], remote):
             raise Hold("Remote changed. Check for an existing publication")
-        if before_copy and wire.git("rev-parse", "HEAD") != remote:
-            if wire.git("status", "--porcelain", "--untracked-files=no"):
-                raise Hold("Cannot fast-forward a modified checkout")
-            wire.git("merge", "--ff-only", remote)
+        if before_copy:
+            advance(kind, req["pin"], remote)
     return remote
 
 
 def start(folder, kind, day, notes=None, cycle=None):
     pin = wire.git("rev-parse", "HEAD")
-    if kind == "us-news":
-        original = wire.git("log", "-1", "--diff-filter=A", "--format=%H", pin, "--", report_path("us", day))
-        if not original or (original != pin and not translations_only(original, pin)):
+    if kind in ("us-news", "kr-news"):
+        original = wire.git("log", "-1", "--diff-filter=A", "--format=%H", pin, "--", report_path(kind[:2], day))
+        if not original or (original != pin and not compatible(kind, original, pin)):
             raise Hold("News must use the original daily publication")
         pin = original
     req = dict(kind=kind, key=day, pin=pin, delivery=secrets.token_hex(16), workflow=wire.worker_version())
@@ -172,13 +196,23 @@ def confirm(kind, day, expected, read):
         raw = read(name)
         if (None if raw is None else digest(raw)) != value:
             raise Hold("Approved publication or evidence changed")
-    rec = json.loads(read(f"reviews/prepublish/{kind}/{day}.json"))
-    if (rec.get("date") != day or rec.get("section") != kind or rec.get("state") != "reviewed"
+    def record(folder):
+        try:
+            item = json.loads(read(f"{folder}/{kind}/{day}.json"))
+        except (TypeError, ValueError) as exc:
+            raise Hold("Missing or invalid publication record") from exc
+        if not isinstance(item, dict):
+            raise Hold("Invalid publication record")
+        return item
+    rec = record("reviews/prepublish")
+    counts = [rec.get(key) for key in ("facts_applied", "facts_rejected", "accuracy_findings")]
+    if (any(type(n) is not int or n < 0 for n in counts) or counts[0] or counts[1] < counts[2]
+            or rec.get("date") != day or rec.get("section") != kind or rec.get("state") != "reviewed"
             or rec.get("author") != "codex" or rec.get("reviewer") != "claude"
             or rec.get("facts_done") is not True or rec.get("final_sha256") != expected[post]):
         raise Hold("Missing independent approval")
     if kind != "kr-news":
-        checks = json.loads(read(f"verification/{kind}/{day}.json"))
+        checks = record("verification")
         if (checks.get("market") != kind or checks.get("date") != day or checks["post"]["path"] != post
                 or checks["post"]["sha256"] != expected[post] or checks["summary"]["verified"] is not True
                 or checks["summary"]["publish_ok"] is not True):

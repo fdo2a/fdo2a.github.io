@@ -111,13 +111,52 @@ def preloaded_state(html):
 _DETAIL_ID = re.compile(r'/news/detail/([0-9a-f]{40})\b')
 
 
-def parse_list(html, feed):
+def _flight_articles(html, feed, page):
+    """Yahoo의 새 목록에서 해당 분류·페이지의 초기 데이터만 읽는다. 스크립트는 실행하지 않는다."""
+    decoder = json.JSONDecoder()
+    chunks = []
+    for match in re.finditer(r'<script\b[^>]*>\s*self\.__next_f\.push\(\s*(?=\[1,)', html or ''):
+        pair, _ = decoder.raw_decode(html, match.end())
+        if len(pair) != 2 or not isinstance(pair[1], str):
+            raise ValueError('뉴스 목록 조각 형식 오류')
+        chunks.append(pair[1])
+    payload = ''.join(chunks)
+    found = []
+    for match in re.finditer(r'\{\s*"query"\s*:\s*\{\s*"kind"\s*:\s*"category"', payload):
+        props, _ = decoder.raw_decode(payload, match.start())
+        query = props['query']
+        if query.get('categoryId') != feed or query.get('articleFeeType') != 'all':
+            continue
+        data = props.get('initialData')
+        if not isinstance(data, dict) or data.get('isApiError') is not False:
+            raise ValueError('뉴스 목록 응답 오류')
+        paging, articles = data.get('paging'), data.get('articles')
+        if (not isinstance(paging, dict) or paging.get('page') != query.get('page')
+                or (page is not None and query.get('page') != page)):
+            raise ValueError('뉴스 목록 페이지 불일치')
+        if not isinstance(articles, list) or (not articles and paging.get('hasNext') is not False):
+            raise ValueError('뉴스 목록 누락')
+        for row in articles:
+            link = row.get('link') if isinstance(row, dict) else None
+            if (not isinstance(link, str) or not isinstance(row.get('isPaidArticle'), bool)
+                    or not _DETAIL_ID.fullmatch(re.split(r'[?#]', link, maxsplit=1)[0].removeprefix('https://finance.yahoo.co.jp'))):
+                raise ValueError('기사 주소 또는 유료 여부 불명')
+        found.append(articles)
+    if len(found) != 1:
+        raise ValueError('해당 분류의 뉴스 목록을 하나로 확인할 수 없다')
+    return found[0]
+
+
+def parse_list(html, feed, page=None):
     """카테고리 쪽 -> [{guid, url, title, source, created, paid, feed}]. 경로가 없으면 ValueError."""
-    state = preloaded_state(html)
-    try:
-        articles = state['mainNewsCategory']['news']['articles']
-    except (KeyError, TypeError):
-        raise ValueError('mainNewsCategory.news.articles 가 없다 — 목록 모양이 바뀌었다') from None
+    if not re.search(r'__PRELOADED_STATE__\s*=', html or ''):
+        articles = _flight_articles(html, feed, page)
+    else:
+        state = preloaded_state(html)
+        try:
+            articles = state['mainNewsCategory']['news']['articles']
+        except (KeyError, TypeError):
+            raise ValueError('mainNewsCategory.news.articles 가 없다 — 목록 모양이 바뀌었다') from None
     if not isinstance(articles, list):
         raise ValueError('articles 가 목록이 아니다')
     if articles and not any(_DETAIL_ID.search((a or {}).get('link') or '') for a in articles):

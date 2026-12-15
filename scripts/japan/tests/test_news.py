@@ -225,3 +225,29 @@ def test_a_page_whose_links_all_fail_to_parse_is_a_shape_change():
     page = _list_page([{'headline': 'x', 'link': '/news/other/1', 'createTime': '10/16'}])
     with pytest.raises(ValueError):
         N.parse_list(page, 'bus_all')
+
+
+def _flight_page(feed='market', page=2, failed=False, articles=None):
+    query = {'kind': 'category', 'categoryId': feed, 'page': page, 'articleFeeType': 'all'}
+    data = {'isApiError': failed, 'articles': [_art(ID1, '日経平均が反落', created='15:50'),
+                                               _art(ID2, '有料記事', paid=True)] if articles is None else articles,
+            'paging': {'page': page, 'hasNext': True}}
+    payload = '2:["$",null,' + json.dumps({'query': query, 'initialData': data}) + ']\n'
+    return ''.join('<script>self.__next_f.push(' + json.dumps([1, chunk]) + ')</script>'
+                   for chunk in ['9:' + json.dumps(_art(ID3, 'おすすめ')), payload[:37], payload[37:]])
+
+
+def test_flight_only_returns_requested_category_and_preserves_payment():
+    rows = N.parse_list('<!-- __PRELOADED_STATE__ -->' + _flight_page(), 'market', page=2)
+    assert [r['guid'] for r in rows] == [ID1, ID2]
+    assert rows[0]['created'] == '15:50' and rows[1]['paid']
+    assert [r['guid'] for r in N.screen(rows)[0]] == [ID1]
+
+
+@pytest.mark.parametrize('page', [_flight_page(feed='fx'), _flight_page(page=1),
+                                  _flight_page(failed=True), _flight_page(articles=[]),
+                                  _flight_page() + _flight_page(), _flight_page(articles=[{'link': '/news/detail/' + ID1}])],
+                         ids=['feed', 'page', 'api-error', 'empty', 'duplicate', 'no-payment-flag'])
+def test_invalid_flight_data_cannot_end_a_feed(page):
+    with pytest.raises(ValueError):
+        N.parse_list(page, 'market', page=2)

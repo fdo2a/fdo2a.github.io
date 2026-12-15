@@ -115,7 +115,7 @@ def harvest(oldest, today, ctx, fetch=None, gap=GAP, max_pages=N.MAX_PAGES):
             if gap:
                 time.sleep(gap)
             try:
-                got = N.parse_list(fetch(N.LIST_URL.format(feed=feed, page=page), ctx), feed)
+                got = N.parse_list(fetch(N.LIST_URL.format(feed=feed, page=page), ctx), feed, page=page)
             except Exception as e:
                 notes.append(f'{feed} {page}쪽: {_why(e)} {str(e)[:160]}')
                 r['ok'] = False
