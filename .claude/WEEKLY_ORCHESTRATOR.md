@@ -81,7 +81,29 @@ python3 scripts/build_scorecard.py --agg data/weekly/<KEY>.json --datadir data \
 
 아래 US 명령의 `<AS_OF>`는 같은 고정 시각이다. KR 실행에서는 모든 입력 경로와 `--research-root research/kr --market kr`를 함께 바꾼다. 발행 전 `check_research.py check`도 workflow대로 수행한다.
 
+## 정규 주간의 작성자와 검토자
+
+STEP 1을 통과한 시장마다 `config/weekly_roles.json`을 읽는다. `us-weekly` 또는 `kr-weekly`가 **true인 시장만** 아래 절차로 작성한다. 해당 시장의 STEP 4 또는 5에서 작성자 호출·대체 작성·직접 수정 지시를 건너뛴다. STEP 4-R 또는 5-R의 제출에는 반드시 `--reviewer claude`를 추가한다. false인 시장, 늦은 글과 수동 복구는 기존 절차를 따른다. 설정을 읽지 못하면 중단한다.
+
+1. STEP 1-b와 2·3을 마치고, 미국은 진단까지 끝낸 뒤 진행한다. 그 시장의 순서가 됐을 때 실행한다. `KEY`는 STEP 0의 주차, `KIND`는 해당 설정 키다. `OUT`은 미국이면 `weekly_${KEY}.html`, 한국이면 `kr_weekly_${KEY}.html`이다. 처음 한 번만 `start`를 실행한다. 시장별로 별도 임시 폴더를 쓰고 STEP 6까지 그 경로를 보관한다.
+
+   ```bash
+   BASE=$(mktemp -d /tmp/weekly-author.XXXXXX)
+   N="$BASE/candidate"
+   python3 -m scripts.ci.weekly_delivery start "$KIND" "$KEY" "$N"
+   python3 -m scripts.ci.weekly_delivery finish "$KIND" "$KEY" "$N"
+   ```
+
+   `finish`가 11이면 같은 폴더로 `finish`만 반복한다. 잠금은 호출할 때마다 갱신한다. 통신이 끊겨도 요청 파일이 있으면 같은 요청을 조회한다. 수신은 요청 뒤 60분 안에 마쳐야 한다. 수신한 파일의 스테이징·커밋 검증은 요청 뒤 3시간까지 허용한다. 종료 코드 12는 잠금 상실이다. 다른 예기치 않은 오류와 마찬가지로 전체 발행을 멈춘다. 10이면 해당 시장만 빼고 이유를 알린다. 어느 시장도 발행할 수 없고 별도 보류 기록도 없다면 `bash scripts/ci/run_lock.sh release "weekly-$KEY"`를 실행한다. 원고를 받지 못한 시장은 발행 기록을 만들지 않는다. 다른 작성자로 대체하지 않는다.
+
+2. Codex가 작성·수정하고 Claude가 승인한 `$N/draft.html`을 `$OUT`에 복사한다. `$N/first.html`은 `${OUT%.html}.first.html`에 복사한다. 미국은 `$N/insight.json`을 `data/weekly_ext/$KEY.insight.json`에 복사한다. 이미 조립된 원고이므로 조립기를 다시 돌리지 않는다. 해당 시장의 연구 기준 시각을 `AS_OF=$(cat "$N/as_of.txt")`로 고정한다. 이 시각으로 연구 요약을 다시 만들고 해당 시장의 숫자·연구·기간·조판·문체 검사를 모두 수행한다. `cmp "$N/draft.html" "$OUT"`도 통과해야 한다. 집계를 다시 만들거나 원고를 고쳐야 하면 이번 판을 발행하지 않는다.
+3. 추가 검토를 Claude로 제출하고 기다린다. 해결하지 못한 사실 지적이 있으면 원고를 수정하지 않고 그 시장만 STEP 6의 보류 절차로 보낸다. 기각한 지적은 검증한 근거를 기록한다. 통과하면 `facts-done`에서 반영 수는 0, 기각 수는 실제 건수로 적는다. 검토를 건너뛰거나 담당을 바꾸지 않는다.
+4. STEP 6의 기록·목록·스테이징 뒤, 커밋 전에 통과한 각 시장에 대해 해당 시장의 `KIND`와 `N`으로 `python3 -m scripts.ci.weekly_delivery staged "$KIND" "$KEY" "$N"`을 실행한다. 한 번 커밋한 뒤 푸시 직전에 같은 인자로 `staged` 대신 `committed`를 실행한다. 하나라도 실패하면 이 커밋을 보내지 않는다. 원격 기준판의 자식 커밋만 일반 push한다. 이 경로에서는 STEP 0의 자동 rebase 재시도를 하지 않는다. 강제 push도 금지한다.
+5. 응답 유실·거절 시 원격을 다시 읽고 시장별로 본문과 검토 기록을 커밋한 두 파일과 바이트 단위로 대조한다. 둘 다 같으면 그 시장은 완료다. 다른 판이 있거나 한쪽만 있으면 덮어쓰지 않고 알린다. 둘 다 없으면 잠금을 풀고 기존 재시도 절차에 맡긴다. 상대 시장에서 발행한 글은 다시 만들지 않는다. 설정을 false로 바꾸면 다음 정규 실행부터 기존 방식으로 돌아간다. 이미 올라간 글은 자동으로 되돌리지 않는다. 정정이 필요하면 글과 검토 기록을 함께 대조한다.
+
 ## STEP 4 — US 주간 인사이트
+
+정규 주간에서 미국 설정이 true면 위 「정규 주간의 작성자와 검토자」가 우선한다.
 
 **4-0. 진단.** 요약이 아니라 진단을 쓰는 형식이라(2026-09-26) STEP 1-b 의 스냅샷을 쓴다. 진단은 커밋된 파일만 읽는다(네트워크 없음).
 
@@ -139,7 +161,7 @@ python3 scripts/check_style.py $(pwd)/weekly_<KEY>.html
 
 통과하면 아래 4-R 로 간다 — 글을 `weekly/<KEY>.html` 로 옮기는 것은 STEP 6 이다.
 
-## STEP 4-R — US 발행 전 codex 검토 (2026-12-03, PREPUB_REVIEW §1-3·§9)
+## STEP 4-R — US 발행 전 검토 (2026-12-03, PREPUB_REVIEW §1-3·§9)
 
 검토를 끝내지 못한 글은 발행하지 않는다. 판정은 §2·§9 의 표대로 이 루틴이 한다(근거는 작업 공간의 같은 파일).
 
@@ -162,6 +184,8 @@ python3 scripts/prepub_review.py facts-done --dir "$USW_DIR" --html weekly_<KEY>
 
 ## STEP 5 — KR 주간 정리
 
+정규 주간에서 한국 설정이 true면 위 「정규 주간의 작성자와 검토자」가 우선한다.
+
 STEP 4와 같되 `market=kr`, 입력 `recap_kr.json`·`kr/data/weekly/<KEY>.json`, 산출 `kr_weekly_<KEY>.html` → `kr/weekly/<KEY>.html`. 게이트도 같은 인자로 돈다. **STEP 4 의 「숫자 칸」 문단(us-weekly)은 KR 에 쓰지 않는다** — KR 은 아래 명령이다.
 
 **숫자 칸(2026-12-03 「숫자는 코드가 채운다」 KR 주간 — 스위치 `numsrc.KR_WEEKLY_FILL_EFFECTIVE` 꺼짐).** writer 산출 직후, 발행 게이트 전에:
@@ -177,7 +201,7 @@ python3 scripts/check_number_sources.py --market kr-weekly --key <KEY> --html kr
 
 **발행 게이트 `check_period.py --market kr` 는 스위치와 무관하게 집계 주간 등락을 지수 원장으로 검산한다**(2026-12-03, W42 발행본 사고). 「집계 주간 등락이 원장과 다르다」가 나오면 writer 에게 돌려주지 않는다 — `python3 scripts/kr/period.py --refinalize <KEY>` 로 집계를 다시 만들고(수집 없음, 그 주 `_sessions` + 지금 원장), **다시 만든 `kr/data/weekly/<KEY>.json` 을 발행 커밋에 넣는다**. 바뀐 지수 값이 본문·성과표·제목에 있으면 writer 에게 새 값으로 고치게 한 뒤 게이트를 처음부터 다시 돈다. 「원장을 읽지 못해」가 나오면 발행하지 않고 알린다.
 
-## STEP 5-R — KR 발행 전 codex 검토 (2026-12-03, PREPUB_REVIEW §9)
+## STEP 5-R — KR 발행 전 검토 (2026-12-03, PREPUB_REVIEW §9)
 
 STEP 4-R 과 같다. 다시 만든 집계(`--refinalize`)는 그 판 그대로 근거에 실린다 — 손대지 않는다. KR 은 조립기가 없어 수정은 같은
 작성자가 `kr_weekly_<KEY>.html` 의 그 문단만 고치고, 숫자 칸과 STEP 5 게이트를 다시 돈다.

@@ -69,6 +69,8 @@ python3 scripts/check_research.py check --span daily --html <새 초안> --root 
 
 ## STEP 2 — 리포트 작성 (subagent: kr-report-writer)
 
+정규 실행에서는 `config/regular_roles.json`의 `kr`를 확인한다. true이면 `.claude/REGULAR_DELIVERY.md`를 읽고 그 문서의 작성·검토·발행 절차를 우선한다. false이면 기존 절차를 따른다. 설정을 읽지 못하면 중단한다. 늦은 글과 수동 복구는 기존 절차를 유지한다.
+
 **텔레그램(2026-11-06)** — 작성자를 부르기 직전에 한 번, 어느 경로로 왔든 같은 방법으로: `W=<워크스페이스 루트>; rm -f $W/kr_telegram.json; C=$(git -C <repo> rev-parse --verify HEAD) && [ -n "$C" ] && git -C <repo> show "$C:kr/data/kr_market_data.json" | cmp -s - <repo>/kr/data/kr_market_data.json && { git -C <repo> show "$C:kr/data/telegram/<DATE>.json" > $W/kr_telegram.json 2>/dev/null || rm -f $W/kr_telegram.json; }`. 작성자가 읽는 `kr/data/kr_market_data.json` 이 그 커밋의 것과 **바이트까지 같을 때만** 쓴다(로컬 `collect_kr_data.py` 폴백이면 텔레그램 없음). `report_date` 가 `<DATE>` 가 아니면 지운다(다른 날짜로 대체 금지). 이 스냅샷 경로를 작성자 프롬프트에 **명시**하고 게이트도 같은 파일을 쓴다. `stats` 한 줄을 최종 보고에 옮긴다. 규칙: `.claude/agents/kr-report-writer.md` 「텔레그램 견해·의견」.
 
 Agent 도구로 `kr-report-writer` 동기 실행. 프롬프트: report_date, kr/data 입력 목록(**kr_flows_intraday.json/.png·kr_program.json·kr_technical.json 포함**), research_notes.md, 산출 파일명 `kr_brief_[YYYY-MM-DD].html`(작성자는 `.body.html`·`.meta.json` 만 쓰고 `scripts/render_post.py --market kr` 로 합친다 — head·CSS·상단 바·nav 는 셸이 만든다), 그리고 **writer 스펙의 섹션 순서를 그대로 따르라**는 지시(「시장 판단 및 전략」은 헤드라인 바로 다음 — 옛 「전략 코멘트」·「시장 판단과 복기」는 쓰지 않는다, 테마 섹션 없음, 장중 수급·프로그램 매매는 수급 서브블록, 기술적 분석은 일봉 차트 바로 아래). Agent 미지원 시 general-purpose 에이전트에게 `.claude/agents/kr-report-writer.md` 를 먼저 Read 하라고 경로를 주어 위임하거나 직접 수행(폴백).
@@ -163,6 +165,8 @@ cp <워크스페이스 루트>/kr_stance_next.json <repo>/kr/data/kr_stance.json
    **브리프 push 가 성공하면 바로** `bash scripts/ci/run_lock.sh renew "$(cat /tmp/kr-lock-key)" clear` — STEP 2.7 의 판정 표시를 뗀다(브리프가 나간 뒤에 세션이 죽어도 뉴스 이어 쓰기가 막히지 않게). exit 3 이면 STEP 3.5 를 하지 않는다.
 
 ## STEP 3.5 — KR 뉴스 글 (subagent: kr-news-writer) — 브리프를 발행한 **뒤에** (2026-11-06 부터)
+
+정규 실행에서는 `config/regular_roles.json`의 `kr-news`를 확인한다. true이면 `.claude/REGULAR_DELIVERY.md`를 읽고 그 문서의 작성·검토·발행 절차를 우선한다. false이면 기존 절차를 따른다. 설정을 읽지 못하면 중단한다. 늦은 글과 수동 복구는 기존 절차를 유지한다.
 
 2026-11-05 사용자 지시 「한국 레포트 칸에도 미국처럼 뉴스탭을 새로 만들어 분리해서 발행하자. 미국처럼 정치, 매크로, 특정 이슈가 있는 산업으로 각각 최소 3개씩」. US STEP 3.5 와 같은 모양이다. **브리프가 먼저다** — 이 단계는 STEP 3 커밋·푸시 다음에 시작하고, 이 글이 게이트를 끝내 못 넘으면 이 글만 빼고 최종 보고·알림에 사유를 적는다. 브리프를 다시 열지 않는다.
 

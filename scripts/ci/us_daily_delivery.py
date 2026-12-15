@@ -19,11 +19,7 @@ from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
 AUTHOR = "7b744ddab94a5639ee8d21b00085c587def4d4a8"
-WORKER_FILES = {
-    **wire.WORKER_FILES,
-    ".github/workflows/codex-report-replay.yml": "7a233bf4b63438f5b29faff34a7f7737fc1db76f",
-    "bin/weekly_delivery.py": "e1428a9ac91d4249f127744f8d9af7964be285fe",
-}
+WORKER_FILES = wire.WORKER_FILES
 LOCK_KEY = Path("/tmp/us-lock-key")
 CONFIG = ROOT / "config/us_daily_roles.json"
 

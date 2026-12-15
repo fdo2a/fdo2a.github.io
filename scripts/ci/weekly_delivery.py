@@ -24,10 +24,11 @@ from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
 FLOW = "codex-report-replay.yml"
-AUTHOR = "c6e220d148ef821f9ff33b2f98112aa81b03e2bb"
+REPORT_AUTHOR = "84bff30eefbc99b0c06b2076ad271344a6a8eca2"
+AUTHOR = "187b2bc4aa742422857635b6d610b0e603949915"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "c2dadc086a22e0eb8ff242f38f67b1e21a21af0a",
-    "bin/weekly_delivery.py": "fce1ebb5912f7374393c06a32070c55e1fc01f59",
+    ".github/workflows/codex-report-replay.yml": "3860adceea4ff6dad2cd30607094b7a9a2d2a821",
+    "bin/weekly_delivery.py": "4ed718ec68de4359544ea34aa8747f89f2c93259",
     ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
     "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
     "bin/assemble.py": "5cc97e4543f8d2dd72946df7cd16998810d84e78",
@@ -53,11 +54,21 @@ def worker_version(ref="main", *, expected=WORKER_FILES):
     return commit["sha"]
 
 
+def author_for(kind):
+    if kind == "kr-weekly":
+        return AUTHOR
+    if kind in ("us-weekly", "kr", "us-news", "kr-news"):
+        return REPORT_AUTHOR
+    raise Hold("No regular author for this kind")
+
+
 def title(request):
     if not re.fullmatch("[0-9a-f]{32}", request["delivery"]):
         raise Hold("Invalid delivery ID")
     if request["kind"] == "us":
         return f'US daily {request["key"]} {request["delivery"]}'
+    if request["kind"] in ("kr", "us-news", "kr-news"):
+        return f'Report {request["kind"]} {request["key"]} {request["delivery"]}'
     return f'Weekly {request["kind"]} {request["key"]} {request["delivery"]}'
 
 
@@ -84,7 +95,9 @@ def lookup(request):
     return match(result["workflow_runs"], request)
 
 
-def unpack_result(data, digest, request, *, mode=weekly.MODE, author=AUTHOR):
+def unpack_result(data, digest, request, *, mode=weekly.MODE, author=None):
+    if author is None:
+        author = author_for(request["kind"])
     if not 0 < len(data) <= 1_000_000 or sha256(data).hexdigest() != digest:
         raise Hold("Private candidate archive mismatch")
     try:
@@ -115,6 +128,8 @@ def receive(job, request, *, unpacker=unpack_result):
     daily = request["kind"] == "us"
     series = "daily" if daily else "weekly"
     label = "Deliver private US daily" if daily else "Deliver private weekly"
+    if request["kind"] in ("kr", "us-news", "kr-news"):
+        series, label = "report", "Deliver private report"
     run = job["id"]
     jobs = api(f"actions/runs/{run}/attempts/1/jobs")["jobs"]
     digests = [m[1] for j in jobs if j["name"] == label and j["conclusion"] == "success"
@@ -184,7 +199,7 @@ def candidate(request, files):
     proof = json.loads(files["replay.json"])
     n = proof["attempt"]
     first = files["attempt-1/draft.html"]
-    html = H.verify_weekly_trial(ROOT, kind, key, pin, AUTHOR, proof, first,
+    html = H.verify_weekly_trial(ROOT, kind, key, pin, author_for(kind), proof, first,
                                  files[f"attempt-{n}/draft.html"], files[f"attempt-{n}/review.json"],
                                  files["attempt-1/review.json"])
     outputs = {"draft.html": html, "first.html": first, "as_of.txt": proof["as_of"].encode()}
