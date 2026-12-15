@@ -1,0 +1,102 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-15",
+  "titles": {
+    "ja": {
+      "date": "2026-12-15",
+      "title": "日経平均が反落、半導体株や銀行株に売り　長期金利は上昇、円は対ドルで下落",
+      "headline": "前日の米株安を受けて半導体関連株の一角が下げ、銀行株や商社株にも売りが広がった。国内の短中期金利は上昇したが、円は対ドルで下落し、日銀の利上げ観測が強まったかは見極めにくい。"
+    },
+    "ko": {
+      "date": "2026-12-15",
+      "title": "닛케이평균 반락, 반도체주·은행주에 매도세…장기금리 상승, 엔화는 달러 대비 하락",
+      "headline": "전날 미국 증시 약세로 일부 반도체 관련주가 하락했고 은행주와 상사주로도 매도세가 확산됐다. 일본 단기·중기 금리는 상승했지만 엔화는 달러 대비 하락해 일본은행의 금리 인상 기대가 강해졌는지 판단하기 어렵다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/658184355839d8366de093bc17d1ad2c18126fad",
+    "news_title": "日経平均は小反落、一時5万8000円割れ　半導体株や主力株安い",
+    "news_published": "2026-12-15T16:08:31+09:00",
+    "official_url": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
+    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+    "official_published": "2026-12-15"
+  },
+  "news_body": "로이터에 따르면 도쿄 증시에서 닛케이평균은 전날 미국 증시 약세로 하락 출발해 오후장 초반까지 낙폭을 키웠다. 반도체 관련주 중에서는 어드반테스트와 레이저테크에 매도세가 몰렸고 은행과 상사 업종의 주도주도 하락했다. 미국 오라클의 호실적이 증시를 지지한 가운데 미국 마이크론테크놀로지의 실적을 확인하려는 분위기가 확산됐다. 매도세가 일단락되자 닛케이평균은 저점에서 반등했지만 거래는 한산했고 이후 등락을 거듭했다. 오카산증권의 수석 전략가는 그동안 반도체주에 매도세가 몰릴 때 자금이 유입됐던 저평가주와 경기방어주도 이날은 약세를 보였다며 포지션 청산 매물이 나온 것으로 봤다. 도쿄증권거래소의 33개 업종 중 25개 업종이 하락한 반면 프라임시장에서는 상승 735종목, 하락 737종목, 보합 79종목으로 상승·하락 종목 수가 팽팽했다. 도쿄증권거래소 그로스시장에 신규 상장한 스마트뉴스는 공모가를 7.5% 밑도는 1295엔에 시초가를 형성했고 종가는 시초가보다 더 낮았다. 니혼게이자이신문사의 일별 데이터로 확인한 닛케이평균 종가는 로이터가 보도한 종가와 일치했다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "df3a55e99cf650a7c66526f0d48f48387f5dee48461402b95a6d5d8b3ee214aa",
+      "html_sha256": "5085cfe0923da9ad38e67a77dcfabfa098559ea190ee8652759c928bfb7fc19f",
+      "units": [
+        "bonds",
+        "comment",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "yen"
+      ],
+      "session": "2026-12-15",
+      "snapshot_sha256": "9638dfed0ae723bc69dc83110913d7ab5bf4d1e159267edfb5979c0a5b5e9e25",
+      "sources_sha256": "e231582ac734a11b9b42c866f5a151edb412dbd4f4e9379c3c5104815a1e805f",
+      "research_sha256": "c258ddb43bf07709803142aadca22d550c8c0c9e0600c50106440d4545f6960d",
+      "previous_sha256": "8a3b5def5d104958565cecabf73a7cf929cc25225f177ef05aeaccf69be6b324",
+      "hypotheses": [],
+      "macro_sha256": "8e38c15696be17701097478e8ba29639b19039b46e09b8e987da8617c85caad3",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "37db7377cc0a3be95b54d7d91e52af46a999d293",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "18984983ba2341843eb35f9a671685b3204a34f9faec05ffe5a36ee2babde743",
+      "schedule_run_id": "jpd-2026-12-15-1797330100-4387",
+      "script_commit": "37db7377cc0a3be95b54d7d91e52af46a999d293",
+      "research_ledger_sha256": "b93d0c2dcb7d46d8d20abbf693833459cba0e55512466ca2ed8c09087902b941",
+      "verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc",
+      "review_input_sha256": "8b6ada106d8a34fa6893c1531c705814cb633a0cdeb43bfc1d9324d992d0198b"
+    },
+    "ko": {
+      "prose_sha256": "24543caf107f928be27e473d0820f3d408a1881696f19f1cab52623c7ba4485d",
+      "html_sha256": "3a845827667300638740948156976b545e980808cb760da4571254d290672283",
+      "units": [
+        "bonds",
+        "comment",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "yen"
+      ],
+      "session": "2026-12-15",
+      "snapshot_sha256": "9638dfed0ae723bc69dc83110913d7ab5bf4d1e159267edfb5979c0a5b5e9e25",
+      "sources_sha256": "e231582ac734a11b9b42c866f5a151edb412dbd4f4e9379c3c5104815a1e805f",
+      "research_sha256": "c258ddb43bf07709803142aadca22d550c8c0c9e0600c50106440d4545f6960d",
+      "previous_sha256": "8a3b5def5d104958565cecabf73a7cf929cc25225f177ef05aeaccf69be6b324",
+      "hypotheses": [],
+      "macro_sha256": "8e38c15696be17701097478e8ba29639b19039b46e09b8e987da8617c85caad3",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "37db7377cc0a3be95b54d7d91e52af46a999d293",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "18984983ba2341843eb35f9a671685b3204a34f9faec05ffe5a36ee2babde743",
+      "schedule_run_id": "jpd-2026-12-15-1797330100-4387",
+      "script_commit": "37db7377cc0a3be95b54d7d91e52af46a999d293",
+      "research_ledger_sha256": "b93d0c2dcb7d46d8d20abbf693833459cba0e55512466ca2ed8c09087902b941",
+      "original_approval_sha256": "f654ba5ca4729cfa4263c6ca7145a88bf8e0b9e63ff126e9c420e5d475eb46e5",
+      "verdict_sha256": "36a063e7fd46ba5dad76d0598c46d6a64fb066a582cc221c7fdf3d1820e633bc",
+      "review_input_sha256": "b4fcb91d9c38ba7082ba5b6d5197ac05f945bde67052f11a48357847fdc22323"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}

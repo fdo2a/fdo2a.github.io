@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-15-1797330100-4387",
+ "session": "2026-12-15",
+ "input_commit": "37db7377cc0a3be95b54d7d91e52af46a999d293",
+ "html_sha256": "3a845827667300638740948156976b545e980808cb760da4571254d290672283",
+ "snapshot_sha256": "c8dee94390a9e43a3611f438625dc05cdcbfc8b9d30eab45259fb7f7e525e12b",
+ "news_sha256": "c5de6df29b41f8e7f69dcba86eae37c55e3a29ca29c23118432d9244a1c271d5",
+ "telegram_sha256": "1a19af97a47c3ef2859ff1346b07aaf815acc5e9c0c0c62955b25373b0342c9f",
+ "stock_news_sha256": "0f29728fbfacc8982394ccf3621990178e32c01f36560f7460f679b55b27f843",
+ "title": "닛케이평균 반락, 반도체주·은행주에 매도세…장기금리 상승, 엔화는 달러 대비 하락",
+ "summary": "전날 미국 증시 약세로 일부 반도체 관련주가 하락했고 은행주와 상사주로도 매도세가 확산됐다. 일본 단기·중기 금리는 상승했지만 엔화는 달러 대비 하락해 일본은행의 금리 인상 기대가 강해졌는지 판단하기 어렵다.",
+ "research_sha256": "b93d0c2dcb7d46d8d20abbf693833459cba0e55512466ca2ed8c09087902b941",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "034ac6b8ebdd9bf9301da8f1dcfecdc742c0bd4177b61a258c688d5d618804cc",
+  "ja_sha256": "5085cfe0923da9ad38e67a77dcfabfa098559ea190ee8652759c928bfb7fc19f",
+  "news_sha256": "c0e50cfb382226bf01305e7c55548d7b7a1ba67da819b216d9a9104a8b863b66"
+ },
+ "finished_at": "2026-12-15T10:27:45.931136+00:00",
+ "published_at": "2026-12-15T10:27:49.017442+00:00"
+}
