@@ -267,7 +267,10 @@ def test_bound_correction_cannot_rewrite_the_page(defect):
 def test_daily_initial_author_gets_more_time_within_workflow_deadline():
     assert replay.stage_budgets("us", None) == (1200, 420, 600, 420)
     assert replay.stage_budgets("kr", None) == (1200, 420, 600, 420)
-    assert replay.stage_budgets("kr-news", None) == (600,) * 4
+    assert replay.stage_budgets("kr-weekly", None) == (840, 600, 600, 600)
+    for kind in ("us-news", "kr-news", "us-weekly", "jp-weekly"):
+        assert replay.stage_budgets(kind, None) == (600,) * 4
+    assert replay.stage_budgets("kr-weekly", 10) == (10,) * 4
     assert replay.stage_budgets("us", 10) == (10,) * 4
     for kind in replay.ROLES:
         assert sum(replay.stage_budgets(kind, None)) <= 44 * 60

@@ -103,6 +103,8 @@ def stage_budgets(kind, override):
     # 50-minute private workflow. Reserve six minutes for setup, gates and delivery.
     if kind in ("us", "kr"):
         return (1200, 420, 600, 420)
+    if kind == "kr-weekly":
+        return (840, 600, 600, 600)
     return (600,) * 4
 
 
