@@ -7,8 +7,8 @@
  "reason": "gdelt_throttled",
  "retryable": true,
  "attempts": 4,
- "collected_at": "2026-12-16T08:36:07+00:00",
- "cutoff_at": "2026-12-16T08:36:07+00:00",
+ "collected_at": "2026-12-16T09:47:01+00:00",
+ "cutoff_at": "2026-12-16T09:47:01+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -20,23 +20,23 @@
   "harvest": 204,
   "candidates": 3,
   "articles": [
-   1,
    3,
-   1
+   1,
+   2
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 5,
+  "runs": 6,
   "tokens": {
-   "in": 4480,
-   "out": 64
+   "in": 4341,
+   "out": 61
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "short",
-   "aljazeera.com": "short",
-   "bbc.co.uk": "ok"
+   "bbc.co.uk": "ok",
+   "theguardian.com": "ok"
   },
   "notes": [],
   "gdelt": "throttled",
@@ -47,5 +47,5 @@
   "query": "",
   "trigger": []
  },
- "content_hash": "cbb44cfdd59f0a19"
+ "content_hash": "b7dbf704350717ab"
 }
