@@ -35,6 +35,7 @@ from datetime import date, datetime, time, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import retry_release as release  # noqa: E402
 import routine_due as rd  # noqa: E402
 
 FIRE_URL = 'https://api.anthropic.com/v1/claude_code/routines/{}/fire'
@@ -132,7 +133,7 @@ def session_key(kind, now, holidays):
     raise ValueError(kind)
 
 
-def action(kind, line, now, holidays, mode):
+def action(kind, line, now, holidays, mode, *, immediate=False):
     """(행동, 이유). 행동: fire · would-fire · early · boundary · noop · held."""
     word = line.split(' ', 1)[0]
     # LATE(US 늦은 글, 2026-11-27) = 현재 세션은 이미 DONE·HOLD 이고 지난 세션 하나가 빠졌다 — DUE 처럼 쏘되
@@ -152,6 +153,8 @@ def action(kind, line, now, holidays, mode):
     if session_key(kind, now + BOUNDARY_MARGIN, holidays) != session_key(kind, now, holidays):
         return 'boundary', f'세션 경계 {int(BOUNDARY_MARGIN.total_seconds() // 60)}분 안 — 다음 틱·안전망이 본다'
     nb = not_before(kind, now, holidays)
+    if immediate and kind != 'japan':
+        nb -= GRACE
     if now < nb and not late:
         return 'early', f'본 런 전 — {nb.isoformat()} 부터'
     return ('would-fire' if mode == 'check' else 'fire'), word
@@ -210,6 +213,7 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
     p.add_argument('--schedule')
     p.add_argument('--kinds')
     p.add_argument('--mode', choices=('check', 'gate', 'force'))
+    p.add_argument('--released', default='')
     a = p.parse_args(argv)
 
     def say(s):
@@ -227,6 +231,9 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
         if not kinds or bad:
             say(f'::error::종류를 모른다: {bad or "(없음)"} — {", ".join(ROUTINES)}')
             return 1
+    if a.released and (a.schedule or len(kinds) != 1 or mode == 'force'):
+        say('::error::invalid release request')
+        return 1
     opener = opener or DEFAULT_OPENER
     clock = clock or ((lambda: now) if now else (lambda: datetime.now(timezone.utc)))
     fixed_holidays = holidays
@@ -241,6 +248,9 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
         before = clock()
         try:
             line = run_due(kind)
+            if a.released and not release.valid(kind, a.released, line):
+                say(f'retry-gate {kind}: {line} → noop (해제된 대상과 불일치)')
+                continue
         except Exception as e:                 # noqa: BLE001 — 판정 실패는 쏘지 않고 빨갛게
             say(f'::error::retry-gate {kind}: 판정 실패 — {e}')
             failed = True
@@ -254,7 +264,7 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
         if mode != 'force' and session_key(kind, before, holidays) != session_key(kind, after, holidays):
             say(f'retry-gate {kind}: {line} → noop (판정 중 세션이 넘어감 — 다음 틱이 다시 본다)')
             continue
-        act, why = action(kind, line, after, holidays, mode)
+        act, why = action(kind, line, after, holidays, mode, immediate=bool(a.released))
         if act == 'held':
             say(f'::error::retry-gate {kind}: {line} → held ({why})')
             failed = True

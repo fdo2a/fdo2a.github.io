@@ -61,6 +61,14 @@ own="${gitdir}/run_lock_${name}"
 seen="refs/run_lock/${name}"     # 원격 끝을 받아 두는 로컬 ref — FETCH_HEAD 는 다른 fetch 와 섞인다
 push_err= read_err=              # set -u: 실패 경로가 읽기 전에 늘 정의돼 있어야 한다
 
+after_release() {
+  # A confirmed release remains successful even if the retry service is unavailable.
+  if [ "$word" = released ] && [ "$remote" = origin ]; then
+    python3 "$(dirname "$0")/retry_release.py" "$name" "$sha" ||
+      echo "run_lock: immediate retry unavailable for ${name}; scheduled retries remain" >&2
+  fi
+}
+
 new_commit() {
   # $1 = lock | released. nonce: 서로 다른 컨테이너가 같은 초·같은 pid 로 같은 SHA 를 만들면
   # 둘 다 push 에 성공한 것으로 보인다(codex 설계 검토 #4).
@@ -240,6 +248,7 @@ hold | release)
   if push_err=$(git push -q --force-with-lease="${ref}:${mine}" "$remote" "${sha}:${ref}" 2>&1); then
     rm -f "$own"
     echo "run_lock: ${done_msg}"
+    after_release
     exit 0
   fi
   if ! read_tip; then
@@ -251,6 +260,7 @@ hold | release)
     # push 는 적용됐는데 클라이언트가 실패로 받았다.
     rm -f "$own"
     echo "run_lock: ${done_msg}"
+    after_release
   elif [ -z "$tip" ]; then
     rm -f "$own"
     echo "run_lock: ${name} is already gone — nothing to release"

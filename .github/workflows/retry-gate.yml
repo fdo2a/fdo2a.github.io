@@ -28,6 +28,10 @@ on:
         description: 'us,kr,jp_daily,japan,weekly 중 쉼표로'
         required: true
         default: 'us,kr,jp_daily,japan,weekly'
+      released:
+        description: '자동 재시도 전용. 해제한 잠금 이름/시도 번호/커밋'
+        type: string
+        required: false
       mode:
         description: 'check = 판정만, gate = DUE 면 발화, force = 판정과 무관하게 발화(토큰 시험)'
         type: choice
@@ -41,7 +45,7 @@ permissions:
 # 예약 문자열마다 따로 — 같은 시각의 다른 슬롯 실행이 대기 중인 실행을 밀어내 취소하지 않게. push 는 push 끼리
 # (대기 중인 push 실행은 더 새 push 실행이 대신한다 — 새 push 도 세움 뒤에 왔다).
 concurrency:
-  group: retry-gate-${{ github.event.schedule || github.event_name }}
+  group: retry-gate-${{ inputs.released || github.event.schedule || github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -84,6 +88,7 @@ jobs:
       - name: Judge and fire
         # 표준 라이브러리만(pip 없음). 토큰은 루틴마다 하나 — 웹 화면에서 만든 값을 레포 비밀값에 넣는다.
         env:
+          RELEASED: ${{ inputs.released }}
           SCHEDULE: ${{ github.event.schedule }}
           KINDS: ${{ github.event_name == 'push' && 'us,kr,jp_daily,weekly,japan' || github.event.inputs.kinds }}
           MODE: ${{ github.event_name == 'push' && 'gate' || github.event.inputs.mode }}
@@ -97,5 +102,5 @@ jobs:
           if [ -n "$SCHEDULE" ]; then
             python3 scripts/ci/retry_gate.py --schedule "$SCHEDULE"
           else
-            python3 scripts/ci/retry_gate.py --kinds "$KINDS" --mode "${MODE:-check}"
+            python3 scripts/ci/retry_gate.py --kinds "$KINDS" --mode "${MODE:-check}" --released "$RELEASED"
           fi

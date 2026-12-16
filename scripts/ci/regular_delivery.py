@@ -33,10 +33,13 @@ def lock_file(market):
 
 
 def compatible(kind, pin, remote):
-    """Only linear Japan updates may intervene. Never hide a reverted edit."""
+    """Only linear changes outside the requested report inputs may intervene."""
     if kind not in KINDS:
         return False
     allowed = [":(exclude)japan/data/**"]
+    if kind == "kr":
+        # The separate news article owns these records, never the Korean close.
+        allowed.append(":(exclude,glob)data/contested/kr/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json")
     if kind == "us-news":
         allowed.append(":(exclude)ja/**")
     parent = pin
