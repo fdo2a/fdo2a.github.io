@@ -16,6 +16,8 @@ KEY=$(bash scripts/ci/run_lock.sh key jp_daily)                 # jpd-<S>
 
 **세션 `S` 는 여기서 한 번 정하고 끝까지 그대로 쓴다** — 자정을 넘긴 재시도가 날짜 산술로 다시 만들면 다른 세션이 된다. `bash scripts/ci/run_lock.sh acquire "$KEY" 120` — exit 3 이면 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **exit 6 이면 발행 전 검토가 이 세션을 세워 두었다**(STEP 3.5 — 2026-12-03) — 아무것도 읽거나 쓰지 말고 「held」와 출력 줄만 보고하고 끝낸다(일본은 판정 표시를 달지 않으니 넘겨받는 길은 없다).
 
+**세 번 실패한 글의 복구** — 잠금 획득에 성공하고 출력에 `run_lock: repair`와 방금 잡은 이름이 함께 있으면 즉시 `.claude/REPORT_RECOVERY.md`를 읽고 그 회차에 적용한다. 진단에 따라 원인을 고친 뒤 이 문서의 검토와 발행을 마친다. 신호가 없으면 평소 절차를 따른다.
+
 **잠금을 얻은 직후 — `run_id`·실행 폴더·시작 가드(2026-11-19).**
 
 ```bash

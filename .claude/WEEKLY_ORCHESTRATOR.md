@@ -18,6 +18,8 @@ python3 -c "import sys,json;sys.path.insert(0,'scripts');from us.period import w
 
 **선점 잠금과 부분 발행 이어받기**(2026-09-27 — 한도 뒤 재시도 루틴이 뜬다. 2026-11-19 부터는 Actions 재시도 관문이 토 18시-일 06시 KST 에 판정해 `DUE` 일 때만 깨우고, 일 05:30 KST 안전망이 한 번 더 있다). `bash scripts/ci/run_lock.sh acquire weekly-<KEY> 240` — exit 3 이면 다른 런이 작성 중이니 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **exit 6 이면 발행 전 검토가 세운 주다**(2026-12-03) — 「held」만 보고하고 끝낸다(고친 코드 push 나 사람이 푼다, PREPUB_REVIEW §9). 잡았으면 `WD=$(python3 scripts/ci/routine_due.py week-friday <KEY>)` — 발행 전 검토의 날짜 칸(그 주 금요일)이다. **STEP 4·5 의 작성자를 부르기 직전과 돌아온 직후, STEP 6 커밋 직전에 `bash scripts/ci/run_lock.sh renew weekly-<KEY>`** 를 한다 — exit 3 이면 잠금을 잃은 것이니(갱신 없이 240분이 지나 재시도가 넘겨받았다) 커밋하지 않고 끝낸다. 쓰지 않고 끝나는 경로에서는 `release weekly-<KEY>` 로 풀고 끝낸다. **release 는 ref 를 지우지 않고 `released` 표시 커밋으로 바꾼다**(클라우드는 ref 삭제 push 를 거부한다 — 2026-10-20). release 가 **exit 4·5 면 잠금이 남아 재시도 루틴이 stale 까지 BUSY 로 막힌다** — 이 가드가 평소 알리지 않고 끝나는 경로라도 release 출력을 붙여 PushNotification 으로 보고한다. exit 0 은 풀렸거나 이미 남의 것이다.
 
+**세 번 실패한 글의 복구** — 잠금 획득에 성공하고 출력에 `run_lock: repair`와 방금 잡은 이름이 함께 있으면 즉시 `.claude/REPORT_RECOVERY.md`를 읽고 그 회차에 적용한다. 진단에 따라 원인을 고친 뒤 이 문서의 검토와 발행을 마친다. 신호가 없으면 평소 절차를 따른다.
+
 **먼저 데이터가 밀렸는지 본다** — 금요일 수집이 실패해 `report_date` 가 지난주에 머물면 지난주 키가 나와 아래 가드가 「already published」로 끝낸다. 그러니 가드보다 먼저 `python3 scripts/ci/routine_due.py week-key`(휴장일 달력으로 정한 이번 주 키)를 `<KEY>` 와 맞대고, **다르면** 발행하지 않고 그 사실을 PushNotification 으로 알린 뒤(잠금을 풀고) 끝낸다. 이번 주 집계가 아예 없어도 이것으로 잡힌다. 재시도 판정(`routine_due.py weekly`)은 달력으로 이번 주 키를 정하므로 계속 미발행으로 본다.
 
 그다음:

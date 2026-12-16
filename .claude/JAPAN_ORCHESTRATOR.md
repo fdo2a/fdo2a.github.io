@@ -14,6 +14,8 @@ python3 scripts/ci/routine_due.py japan-key    # → <KEY> <그 주 금요일> <
 
 **선점 잠금 — 다른 파일을 읽기 전에.** `bash scripts/ci/run_lock.sh acquire japan-<KEY> 240` — exit 3 이면 다른 런이 작성 중이니 「locked by another run」만 보고하고 끝낸다(exit 4 도 진행하지 않는다). **exit 6 이면 발행 전 검토가 세운 주다**(2026-12-03) — 「held」만 보고하고 끝낸다(PREPUB_REVIEW §9). 재시도 판정이 `HOLD` 면 이 런은 뜨지 않는다. 재시도 루틴 Step 1 의 줄이 `LATE <KEY> …` 면 맨 끝 「늦은 글」 절로 간다. STEP 2 작성자를 부르기 직전과 돌아온 직후, STEP 4 커밋 직전에 `bash scripts/ci/run_lock.sh renew japan-<KEY>` — exit 3 이면 잠금을 잃었으니 커밋하지 않고 끝낸다. 쓰지 않고 끝나는 경로(가드·수집 실패)에서는 `bash scripts/ci/run_lock.sh release japan-<KEY>` 로 풀고 끝낸다. **release 는 ref 를 지우지 않고 `released` 표시 커밋으로 바꾼다**(클라우드는 ref 삭제 push 를 거부한다 — 2026-10-20). release 가 **exit 4·5 면 잠금이 남아 재시도 루틴이 stale 까지 BUSY 로 막힌다** — 이 가드가 평소 알리지 않고 끝나는 경로라도 release 출력을 붙여 PushNotification 으로 보고한다. exit 0 은 풀렸거나 이미 남의 것이다.
 
+**세 번 실패한 글의 복구** — 잠금 획득에 성공하고 출력에 `run_lock: repair`와 방금 잡은 이름이 함께 있으면 즉시 `.claude/REPORT_RECOVERY.md`를 읽고 그 회차에 적용한다. 진단에 따라 원인을 고친 뒤 이 문서의 검토와 발행을 마친다. 신호가 없으면 평소 절차를 따른다.
+
 ## STEP 1 — 스냅샷과 진단
 
 **스냅샷은 루틴 안에서 받지 않는다**(2026-10-02 — 루틴 환경은 Yahoo·MOF·CFTC·FRED 모두 연결 실패, yfinance 없음). `collect-weekly-data.yml`(Actions)이 받아 `data/weekly_ext/<KEY>.json` 을 커밋하고, **그 파일의 주인은 그 워크플로 하나다** — 루틴은 읽기만 하고 발행 커밋에 넣지 않는다.

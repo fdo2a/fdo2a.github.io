@@ -61,7 +61,7 @@ def test_release_only_if_ours_and_not_held(repo):
 def test_exact_release_claimed_once_and_capped(repo, monkeypatch):
     sent = []
     monkeypatch.setattr(release, 'dispatch', lambda *args: sent.append(args))
-    for n in range(1, 5):
+    for n in range(1, 6):
         lock('acquire')
         lock('release')
         sha = git('rev-parse', 'origin/locks/' + KEY)
@@ -71,7 +71,7 @@ def test_exact_release_claimed_once_and_capped(repo, monkeypatch):
         assert len(sent) == n-1
         for _ in range(2):
             release.request(KEY, sha, lambda k: LINE)
-        assert len(sent) == min(n, 3)
+        assert len(sent) == min(n, 4)
         if n <= 3:
             assert sent[-1] == ('kr', f'{KEY}/{n}/{sha}')
             assert release.valid('kr', sent[-1][1], LINE)
@@ -79,7 +79,7 @@ def test_exact_release_claimed_once_and_capped(repo, monkeypatch):
         assert not release.valid('kr', sent[-1][1], LINE)
         lock('release')
         release.request(KEY, sha, lambda k: LINE)
-        assert len(sent) == min(n, 3)
+        assert len(sent) == min(n, 4)
 
 
 @pytest.mark.parametrize('kind,name,key,utc', [
@@ -164,3 +164,46 @@ def test_dispatch_diagnostic_preserves_status_only():
     err = subprocess.CalledProcessError(1, ['gh', 'api'], stderr='gh: sensitive details (HTTP 403)')
     assert release.diagnostic(err) == 'workflow_dispatch HTTP 403'
     assert release.diagnostic(subprocess.TimeoutExpired(['git', 'push'], 10)) == 'git timeout'
+
+
+def test_repair_is_once_after_three_retries_even_if_dispatch_response_lost(repo, monkeypatch):
+    calls = []
+    monkeypatch.setattr(release, 'dispatch', lambda *args: calls.append(args))
+    for slot in ('1', '2', '3', 'repair'):
+        result = lock('acquire')
+        assert 'run_lock: repair ' not in result.stdout
+        lock('release')
+        sha = git('rev-parse', 'origin/locks/' + KEY)
+        for _ in range(2):
+            release.request(KEY, sha, lambda kind: LINE)
+        ticket = f'{KEY}/{slot}/{sha}'
+        assert calls[-1] == ('kr', ticket)
+        assert release.valid('kr', ticket, LINE)
+    assert len(calls) == 4
+    assert not release.valid('kr', ticket, 'DONE '+DAY)
+    assert not release.valid('kr', ticket, 'DUE 2026-12-17')
+    # A scheduled acquisition can consume the same pending repair.
+    won = lock('acquire')
+    assert 'run_lock: repair ' + KEY in won.stdout
+    assert not release.valid('kr', ticket, LINE)
+    lost = subprocess.run(['bash', str(LOCK), 'acquire', KEY], text=True, capture_output=True)
+    assert lost.returncode == 3 and 'run_lock: repair ' not in lost.stdout
+    lock('release')
+    release.request(KEY, git('rev-parse', 'origin/locks/' + KEY), lambda kind: LINE)
+    assert len(calls) == 4
+    assert 'run_lock: repair ' not in lock('acquire').stdout
+
+
+def test_repair_cannot_skip_retry_slots_or_follow_unhold(repo):
+    lock('acquire')
+    lock('release')
+    sha = git('rev-parse', 'origin/locks/' + KEY)
+    git('push', 'origin', sha + ':refs/heads/immediate/' + KEY + '/repair')
+    assert not release.valid('kr', f'{KEY}/repair/{sha}', LINE)
+    assert 'run_lock: repair ' not in lock('acquire').stdout
+    lock('renew', KEY, 'judging')
+    lock('release')
+    lock('unhold')
+    sha = git('rev-parse', 'origin/locks/' + KEY)
+    git('push', 'origin', sha + ':refs/heads/immediate/' + KEY + '/1')
+    assert not release.valid('kr', f'{KEY}/1/{sha}', LINE)

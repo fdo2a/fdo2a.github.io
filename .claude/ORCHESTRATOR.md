@@ -21,6 +21,8 @@ A GitHub Actions workflow (.github/workflows/collect-market-data.yml) collects c
    bash scripts/ci/run_lock.sh acquire "$(cat /tmp/us-lock-key)" 120
    ```
 
+**세 번 실패한 글의 복구** — 잠금 획득에 성공하고 출력에 `run_lock: repair`와 방금 잡은 이름이 함께 있으면 즉시 `.claude/REPORT_RECOVERY.md`를 읽고 그 회차에 적용한다. 진단에 따라 원인을 고친 뒤 이 문서의 검토와 발행을 마친다. 신호가 없으면 평소 절차를 따른다.
+
    키는 뉴욕 기준 세션 날짜라 KST 자정을 넘겨도 같은 세션은 같은 이름이다. **이후 모든 잠금 명령은 `/tmp/us-lock-key` 의 이름을 쓴다** — 다시 계산하지 않는다. **exit 3 이면 다른 런이 작성 중이다 — 아무것도 읽거나 쓰지 말고, PushNotification 도 보내지 말고 「locked by another run」만 보고하고 끝낸다.** exit 4(원격 확인 실패)도 진행하지 않고 그 사실을 보고한다. **exit 6 이면 발행 전 검사가 이 세션을 세워 두었다**(PREPUB_REVIEW §5 — 받아들인 수정을 고치다 멈췄다). 단 출력이 `died while judging or fixing` 이고 `git fetch -q origin main && git cat-file -e "origin/main:posts/$(cut -d- -f2- /tmp/us-lock-key).html"` 가 성공하면(브리프는 이미 나갔다 — 표시를 떼기 전에 죽은 흔적) `bash scripts/ci/run_lock.sh acquire "$(cat /tmp/us-lock-key)" 120 brief-out` 로 넘겨받아 아래로 진행한다(뉴스 이어 쓰기). 그 밖의 exit 6 은 아무것도 읽거나 쓰지 말고 출력 줄을 PushNotification 으로 보내고 끝낸다(사람이 `unhold` 한다). exit 0 이면 아래로 진행한다.
 
    **살아 있다는 표시**: STEP 2 작성 시작 전과 STEP 3 발행 커밋 직전에 `bash scripts/ci/run_lock.sh renew "$(cat /tmp/us-lock-key)"` 를 한다. **renew 가 exit 3 이면 잠금을 잃은 것이다 — 다른 런이 넘겨받았으니 커밋·푸시하지 말고 끝낸다.** 갱신 없이 120분이 지나면 다음 런이 넘겨받는다(한도로 죽은 런의 잠금).

@@ -4,8 +4,11 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 MAX_RETRIES = 3
+RETRIES = tuple(str(i) for i in range(1, MAX_RETRIES + 1))
+REPAIR = 'repair'
 REPO = 'fdo2a/fdo2a.github.io'
 KEY = re.compile(r'(?:(us|kr|jpd)-(\d{4}-\d\d-\d\d)|(weekly|japan)-(\d{4}-W\d\d))')
 OID = re.compile('[0-9a-f]{40}')
@@ -35,7 +38,40 @@ def tips(name):
     prefix = f'refs/heads/immediate/{name}/'
     refs = {ref: oid for oid, ref in (row.split() for row in
             git('ls-remote', 'origin', lock, prefix+'*').splitlines())}
-    return refs.get(lock), {str(i): refs.get(prefix+str(i)) for i in range(1, MAX_RETRIES+1)}
+    return refs.get(lock), {s: refs.get(prefix+s) for s in (*RETRIES, REPAIR)}
+
+
+def exhausted(slots):
+    previous = [slots[s] for s in RETRIES]
+    return all(previous) and len(set(previous)) == MAX_RETRIES and slots[REPAIR] not in previous
+
+
+def released(name, sha):
+    subject = git('log', '-1', '--format=%s', sha)
+    return subject.startswith('released '+name+' ') and not subject.endswith(' unhold')
+
+
+def lease_file(name):
+    return Path(git('rev-parse', '--git-dir')) / ('run_lock_'+name)
+
+
+def acquired(name, previous, owner):
+    # The compare-and-swap winner knows the exact release it replaced. A scheduled
+    # acquisition can take over if the dispatch response was lost.
+    if not target(name)[0] or not OID.fullmatch(previous):
+        return
+    tip, slots = tips(name)
+    if (tip != owner or slots[REPAIR] != previous or not exhausted(slots)
+            or not released(name, previous)):
+        return
+    lease_file(name).with_suffix('.repair').write_text(previous)
+    print(f'run_lock: repair {name} — .claude/REPORT_RECOVERY.md', flush=True)
+    try:
+        report = subprocess.run([sys.executable, '-m', 'scripts.ci.report_recovery', 'diagnose', name],
+                                timeout=55, check=True, capture_output=True, text=True)
+        print(report.stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        print('repair:', *target(name), 'REPRODUCE')
 
 
 def dispatch(kind, ticket):
@@ -53,9 +89,9 @@ def request(name, sha, due):
     tip, slots = tips(name)
     if tip != sha or sha in slots.values():
         return
-    slot = next((s for s, used in slots.items() if not used), None)
-    if not slot:
-        print(f'immediate: {name} 즉시 재시도 {MAX_RETRIES}회 소진, 예약 유지', file=sys.stderr)
+    slot = next((s for s in RETRIES if not slots[s]), REPAIR)
+    if slots[REPAIR] or (slot == REPAIR and (not exhausted(slots) or not released(name, sha))):
+        print(f'immediate: {name} 추가 즉시 실행 중단, 예약 유지', file=sys.stderr)
         return
     ref = f'refs/heads/immediate/{name}/{slot}'
     # Only the creator dispatches. A concurrent identical push can return "up to date".
@@ -63,7 +99,8 @@ def request(name, sha, due):
     if not any(row.startswith('*\t') for row in result.splitlines()):
         return
     dispatch(kind, f'{name}/{slot}/{sha}')
-    print(f'immediate: {name} 즉시 재시도 요청 {slot}/{MAX_RETRIES}')
+    action = '원인 진단과 복구' if slot == REPAIR else f'즉시 재시도 {slot}/{MAX_RETRIES}'
+    print(f'immediate: {name} {action} 요청')
 
 
 def valid(kind, ticket, line):
@@ -76,11 +113,10 @@ def valid(kind, ticket, line):
     if kind != expected or not OID.fullmatch(sha) or not matches(line, key):
         return False
     tip, slots = tips(name)
-    if tip != sha or slots.get(slot) != sha:
+    if tip != sha or slots.get(slot) != sha or (slot == REPAIR and not exhausted(slots)):
         return False
     git('fetch', '-q', 'origin', 'refs/heads/locks/'+name)
-    return (git('rev-parse', 'FETCH_HEAD') == sha
-            and git('log', '-1', '--format=%s', sha).startswith('released '+name+' '))
+    return git('rev-parse', 'FETCH_HEAD') == sha and released(name, sha)
 
 
 def main(name, sha):
@@ -110,7 +146,10 @@ def diagnostic(exc):
 
 if __name__ == '__main__':
     try:
-        main(*sys.argv[1:])
+        if sys.argv[1] == '--acquired':
+            acquired(*sys.argv[2:])
+        else:
+            main(*sys.argv[1:])
     except (OSError, subprocess.SubprocessError, ValueError) as exc:
         print(f'immediate: {diagnostic(exc)}, 즉시 재시도 확인 실패, 예약 유지', file=sys.stderr)
         sys.exit(1)

@@ -87,7 +87,10 @@ read_tip() {
   # 같은 클론의 다른 호출이 $seen 을 덮을 수 있으니 SHA 를 먼저 고정하고 그 커밋에서만 읽는다.
   local out
   tip= tip_subject= tip_time= read_err=
-  out=$(git ls-remote "$remote" "$ref" 2>&1) || { read_err=$out; return 1; }
+  repair_tip=
+  local repair_ref="refs/heads/immediate/${name}/repair"
+  out=$(git ls-remote "$remote" "$ref" "$repair_ref" 2>&1) || { read_err=$out; return 1; }
+  repair_tip=$(printf '%s\n' "$out" | awk -v r="$repair_ref" '$2 == r {print $1}')
   [ -n "$(printf '%s\n' "$out" | awk -v r="$ref" '$2 == r')" ] || return 0
   out=$(git fetch -q "$remote" "+${ref}:${seen}" 2>&1) || { read_err=$out; return 1; }
   out=$(git rev-parse --verify -q "${seen}^{commit}" 2>&1) || { read_err="cannot resolve ${seen}"; tip=; return 1; }
@@ -129,6 +132,7 @@ acquire)
   # 원격이 움직이면(누가 먼저 넘겨받았다·풀었다) 다시 본다. 세 번이면 경합 중이니 물러난다.
   for attempt in 1 2 3; do
     if push_err=$(git push -q "$remote" "${sha}:${ref}" 2>&1); then
+      rm -f "$own.repair"
       echo "$sha" >"$own"
       echo "run_lock: acquired ${name}"
       exit 0
@@ -173,9 +177,16 @@ acquire)
       ;;
     esac
     if push_err=$(git push -q --force-with-lease="${ref}:${tip}" "$remote" "${sha}:${ref}" 2>&1); then
+      rm -f "$own.repair"
       echo "$sha" >"$own"
       case "$why" in
-      previous*) echo "run_lock: acquired ${name} (${why})" ;;
+      previous*)
+        echo "run_lock: acquired ${name} (${why})"
+        if [ "$remote" = origin ] && [ "$tip" = "$repair_tip" ]; then
+          python3 "$(dirname "$0")/retry_release.py" --acquired "$name" "$tip" "$sha" ||
+            echo "run_lock: repair check unavailable for ${name}" >&2
+        fi
+        ;;
       *) echo "run_lock: took over ${name} (${why})" ;;
       esac
       exit 0
@@ -246,7 +257,7 @@ hold | release)
   fi
   sha=$(new_commit "$word" "$tail") || { echo "run_lock: cannot build a ${word} commit for ${name} — NOT ${word}" >&2; exit 4; }
   if push_err=$(git push -q --force-with-lease="${ref}:${mine}" "$remote" "${sha}:${ref}" 2>&1); then
-    rm -f "$own"
+    rm -f "$own" "$own.repair"
     echo "run_lock: ${done_msg}"
     after_release
     exit 0
@@ -258,11 +269,11 @@ hold | release)
   fi
   if [ "$tip" = "$sha" ]; then
     # push 는 적용됐는데 클라이언트가 실패로 받았다.
-    rm -f "$own"
+    rm -f "$own" "$own.repair"
     echo "run_lock: ${done_msg}"
     after_release
   elif [ -z "$tip" ]; then
-    rm -f "$own"
+    rm -f "$own" "$own.repair"
     echo "run_lock: ${name} is already gone — nothing to release"
     [ "$cmd" = hold ] && exit 4
   elif [ "$tip" = "$mine" ]; then
@@ -270,7 +281,7 @@ hold | release)
     say_err "$push_err"
     exit 5
   else
-    rm -f "$own"
+    rm -f "$own" "$own.repair"
     echo "run_lock: ${name} was taken over by another run — left it alone"
     [ "$cmd" = hold ] && exit 4
   fi
