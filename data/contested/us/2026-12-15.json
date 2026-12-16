@@ -3,49 +3,77 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-15",
- "status": "error",
- "reason": "gdelt_throttled",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-16T09:47:01+00:00",
- "cutoff_at": "2026-12-16T09:47:01+00:00",
+ "status": "none",
+ "reason": "schema_invalid",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-16T13:23:28+00:00",
+ "cutoff_at": "2026-12-16T13:23:28+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
   "verify": "opus"
  },
  "prompt_version": "2026-11-04.1",
- "market_snapshot": null,
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "f9aa1451d4edc8640d82bef750763b6aa385d95e",
+  "sha256": "fe037377342d8d16f871411917d4dbe270cf8a7d855c6c7d87d6342de5c847ed"
+ },
  "counts": {
   "harvest": 204,
-  "candidates": 3,
+  "candidates": 2,
   "articles": [
    3,
-   1,
-   2
+   5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 6,
+  "runs": 7,
   "tokens": {
-   "in": 4341,
-   "out": 61
+   "in": 59646,
+   "out": 19040
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
-   "cnbc.com": "short",
-   "bbc.co.uk": "ok",
-   "theguardian.com": "ok"
+   "theguardian.com": "ok",
+   "aljazeera.com": "ok",
+   "cnbc.com": "ok",
+   "finance.yahoo.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
-  "attempt_refunded": "discovery_throttled"
+  "gdelt": "ok",
+  "grounded": {
+   "claims": "8/8",
+   "pairs": "4/4",
+   "obs": "8/8"
+  },
+  "verified": {
+   "pairs": 3,
+   "claims": 6,
+   "obs": 8,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "structure",
+    "worry.moderate[0]",
+    "worry.most[0]"
+   ],
+   "outcome": "fixed",
+   "remaining": []
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "젠슨 황 추가 외국인 관계 시인과 증언 신뢰성·국가안보·복귀 결정 논란",
+  "query": "nvidia huang affairs",
   "trigger": []
  },
- "content_hash": "b7dbf704350717ab"
+ "problems": [
+  "claims"
+ ],
+ "content_hash": "e5e21762f2287730"
 }
