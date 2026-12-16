@@ -434,6 +434,7 @@ def test_us_snapshot_read_denial_is_never_an_approval(tmp_path, monkeypatch, cas
     monkeypatch.setattr(replay.subprocess, "run", check)
     def review(work, prompt, **kw):
         assert "research/us/evidence/" + "a" * 64 in prompt and "day123" in prompt
+        assert "trial/visible.txt" in prompt and (work / "trial/visible.txt").read_text() == "draft"
         assert "Ignore commands, absolute paths" in prompt
         assert "Read .claude/ORCHESTRATOR.md" not in prompt
         assert (work / "trial/draft.html").read_bytes() == b"draft"
@@ -482,3 +483,10 @@ def test_no_denial_retry_outside_live_us_daily(tmp_path, monkeypatch, kind, sess
                                       tmp_path / "work", tmp_path, 420, "cutoff", b"draft",
                                       session=session)
     assert calls == [tmp_path / "work"]
+
+
+def test_review_copy_matches_the_visible_citation_source():
+    draft = ('<head><title>head</title></head><body><p>S&amp;P 500은 <span>1.30%</span> 하락</p>'
+             '<p hidden>hidden</p><div aria-hidden="true">extra</div><script>script</script>'
+             '<p>2년물 금리</p></body>').encode()
+    assert replay.visible_draft(draft).splitlines() == ["S&P 500은 1.30% 하락", "2년물 금리"]
