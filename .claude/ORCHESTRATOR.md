@@ -91,6 +91,8 @@ A GitHub Actions workflow (.github/workflows/collect-market-data.yml) collects c
 
 **리서치 인계:** `.claude/TRADER_LEARNING.md`를 반드시 읽고 Research handoff를 수행한다. 수집·작성 담당에게 해당 문서 경로, 직전 발행본 요약 파일 경로, `research_notes.md`의 `학습·복기` 절을 전달한다. STEP 2 초안 뒤에 그 문서의 Editorial check를 수행하고, 위반 문단을 수정한 뒤 기존 발행 게이트를 통과시킨다. 요약 파일은 STEP 1 전에 레포 클론 루트에서 `python3 scripts/prev_post_digest.py --market us --date [DATE] --repo . --out <workspace>/prev_post.html` 로 만든다 — 커밋된 직전 글에서 코드가 제목·「시장 판단 및 전략」 섹션 통째(2026-12-07 전 글은 전략 코멘트·복기 절)만 글자 그대로 잘라 낸 것이라 글 전체(60-110 KB)를 읽히지 않는다. **직전 판단의 확인 조건·출발 값·기한은 요약의 문장에서 옮기지 않는다 — TRADER_LEARNING Research handoff 1 대로 연구 원장(`research/us`)에서 그 글의 cycle id(`data-research-cycle`)로 찾는다.** 마지막 줄이 `prev_post: bootstrap` 이면 bootstrap 이다. **exit 0 이 아니면(`prev_post: error`) 요약 파일 대신 지금까지처럼 직전 발행본 경로(없으면 bootstrap)를 전달하고** 그 줄을 최종 보고에 옮긴다.
 
+**미국 정규 일간의 가설 비교** — 수집 담당에게 아래 연구 절차의 「미국 정규 일간의 비교 근거」를 맡긴다. 새 가설을 등록할 때 시장 기대와 자체 전망이 갈리는 관측을 확인하고, 주식 비교가 가능하면 원래 가설에 비교 근거를 함께 보존한다. STEP 2의 us_daily_delivery가 전일까지 등록된 가설의 보조 계산을 작성자와 검토자에게 전달한다. 수정 때도 최초 STEP 1 메모를 그대로 사용한다. 발행 전에 보조 계산과 원장 판정이 구분됐는지, 관측으로 가릴 수 없는 원인을 단정하지 않았는지 확인한다. 계산할 수 없는 비교가 있어도 기존 발행 검사는 전부 수행한다.
+
 **앞으로 작성하는 보고서:** `.claude/RESEARCH_WORKFLOW.md`를 읽고 증거 → 가설·복기 기록 → 당일 cycle 순서로 진행한다. 원장은 `research/us`, 원장·증거 파일을 새 발행본과 함께 커밋한다. 기존 발행본은 이 변경의 대상이 아니다. 작성자에게 cycle ID와 모든 미해결 가설을 전달하고, 초안이 아래 검사를 통과해야 한다. 새 자료가 추가되면 cycle도 다시 기록한다.
 
 ```bash

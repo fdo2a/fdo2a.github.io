@@ -55,6 +55,20 @@ roll and financing costs in `trade`. `risk_limit`/`exit` govern the proposed exp
 notionals, expected returns or execution data to complete an idea. An observation
 or insight may stop short of a trade. Record nonexecution explicitly.
 
+## 미국 정규 일간의 비교 근거
+
+미국 정규 일간에서만 적용한다. 지연 발행과 기존 원장에는 소급하지 않는다.
+
+- 새 가설을 등록하기 전에 시장가격·설문·보도된 견해 중 무엇을 어느 시점에 관측했는지 밝힌다. 같은 기간에 대한 자체 전망과 대조한다. 자료가 없으면 기대는 미상이다. 두 설명이 서로 다른 결과를 예측하는 관측과 반대 증거, 기한 안에 구할 수 있는 출처를 기존 필드에 적는다. 예를 들어 자금조달 부담이 큰 고객만 주문을 늦추는지, 자금 여력이 있는 고객까지 발주를 줄이는지 같은 회계기간의 공시로 확인한다. 가격 방향만으로 원인을 지지하지 않는다.
+- 주가 비교가 연구 질문에 맞고 기산일 종가와 비교군을 정할 수 있으면 가설을 처음 등록할 때 작은 JSON 파일을 기존 sources에 한 건 추가한다. source id는 `us_comparison_v1`이다. 공개 가능한 비교 설계이며 별도로 실제 자료의 출처도 기록한다. provenance에는 선택 근거를, published_at과 observed_at에는 실제 작성·확인 시각을 쓴다. 기존 출처 시각 규칙을 지킨다. 파일에는 아래 세 필드만 둔다.
+
+```json
+{"start":"2026-12-14","target":["memory/Nvidia"],"peer":["sectors/Technology"]}
+```
+
+- 예시 날짜를 복사하지 않는다. start는 가설의 미국 거래일 이상, 시험 시작 거래일 이전의 종가 기준일이다. 시험 시작일과 기한은 원장을 따른다. 종목명은 `scripts/us/daily_research.py`의 ASSETS에 있는 원본 키만 쓴다. 대상과 비교군을 겹치지 않게 선택한다. S&P 500 대비 차이는 자동으로 계산한다. 적절한 비교군이 없으면 이 파일을 만들지 않는다.
+- 복기에서는 사전에 정한 방향과 원인 기준을 그대로 적용한다. 원인 판단을 유보했다면 필수 자료 공백, 전제 미충족, 유보 범위, 동시 사건, 두 설명이 같은 결과를 예측한 경우 중 실제 이유와 다음에 확인할 자료를 rationale에 적는다. 발표 직후 시세가 없으면 종가로 그 반응을 추정하지 않는다. 근거가 달라진 부분만 본문에 반영한다.
+
 ## Daily — register, revisit, write, check
 
 Use separate roots to avoid US/KR publication branches appending the same file:

@@ -1,6 +1,7 @@
 """Receive an unpublished US brief under the original cloud routine's lock. Never publish."""
 import argparse
 import json
+import os
 import re
 import secrets
 import subprocess
@@ -160,20 +161,52 @@ def correction(parent, box, day, pin, raw):
     return revised
 
 
+RESEARCH_MARKER = "\n\n## 미국 일간 가설 비교 (작성·검토용)\n"
+
+
+def research_notes(tree, day, original, parent):
+    if RESEARCH_MARKER in original:
+        raise Hold("Unexpected comparison section in STEP 1 notes")
+    if parent:
+        # correction() subsequently compares the complete rebuilt packet, including this suffix.
+        saved = json.loads((parent / "input.json").read_bytes())["notes"]
+        if saved.partition(RESEARCH_MARKER)[0] != original:
+            raise Hold("Changed STEP 1 research notes")
+        return saved
+    if not original.strip() or os.getenv("US_DAILY_COMPARISON") == "off":
+        return original
+    started = time.monotonic()
+    try:
+        from scripts.us.daily_research import memo
+        extra = memo(tree, day)
+        if not extra or len(extra.encode()) > 24000:
+            raise ValueError("Invalid memo size")
+    except Exception as exc:
+        print(f"US comparison skipped: {type(exc).__name__}", file=sys.stderr)
+        return original
+    print(f"US comparison {digest(extra.encode())} ({time.monotonic()-started:.2f}s)", file=sys.stderr)
+    return original + RESEARCH_MARKER + extra
+
+
 def start(folder, day, cycle, notes, parent=None, review=None):
     pin = wire.git("rev-parse", "HEAD")
     req = dict(pin=pin, kind="us", key=day, delivery=secrets.token_hex(16),
                lock="us-" + day, workflow=wire.worker_version(expected=WORKER_FILES))
     current(req)
-    raw = daily.build(ROOT, pin, day, cycle, notes.read_text(encoding="utf-8"))
     if bool(parent) != bool(review):
         raise Hold("Missing parent or review")
-    if parent:
-        raw = correction(parent, review, day, pin, raw)
-    req["research"] = digest(raw)
     with TemporaryDirectory() as tmp:
         tree = Path(tmp)
         unpack(ROOT, pin, tree)
+        text = research_notes(tree, day, notes.read_text(encoding="utf-8"), parent)
+        raw = daily.build(ROOT, pin, day, cycle, text)
+        if parent:
+            raw = correction(parent, review, day, pin, raw)
+        elif len(raw) > daily.MAX_PACKET_BYTES and RESEARCH_MARKER in text:
+            # Never displace required evidence with the optional comparison.
+            print("US comparison skipped: packet limit", file=sys.stderr)
+            raw = daily.build(ROOT, pin, day, cycle, text.partition(RESEARCH_MARKER)[0])
+        req["research"] = digest(raw)
         daily.prepare(tree, raw, req["research"], pin, day)
     folder.mkdir(mode=0o700)
     path = folder / "input.json"

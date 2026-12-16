@@ -11,6 +11,7 @@ from scripts.ci.news_snapshot import _git
 
 MODE = "private_us_daily_preflight"
 LEDGER = "research/us/ledger.jsonl"
+MAX_PACKET_BYTES = 12_000_000
 
 
 def encode(pin, day, cycle, delta, evidence, notes):
@@ -60,7 +61,7 @@ def prepare(root, raw, digest, pin, day, *, market="us"):
     prefix, ledger_name = paths(market)
     kr = market == "kr"
     root = root.resolve()
-    if (not 0 < len(raw) <= 12_000_000 or sha256(raw).hexdigest() != digest
+    if (not 0 < len(raw) <= MAX_PACKET_BYTES or sha256(raw).hexdigest() != digest
             or not re.fullmatch("[0-9a-f]{40}", pin) or date.fromisoformat(day).isoformat() != day):
         raise ValueError("Wrong or oversized daily input")
     p = json.loads(raw)

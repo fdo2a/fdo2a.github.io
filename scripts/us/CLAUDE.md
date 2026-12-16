@@ -5,6 +5,10 @@
 
 Publishes a US equity morning brief automatically every trading day.
 
+## 정규 일간 가설 비교
+
+`scripts/ci/us_daily_delivery.py`가 고정 수집판에서 `scripts/us/daily_research.py`의 보조 분석을 작성·검토 메모에 추가한다. 원장과 판정 규칙은 그대로 둔다. 대상과 비교군은 `.claude/RESEARCH_WORKFLOW.md`의 「미국 정규 일간의 비교 근거」, 날짜 검증과 비공개 비교는 `docs/superpowers/specs/2026-12-16-us-research-review.md`를 따른다.
+
 ## Components
 
 - **Collection = GitHub Actions**: the cloud routine environment gets 403 from every finance host, so collection cannot run there. `.github/workflows/collect-market-data.yml` runs `scripts/collect_market_data.py` (batched yfinance + FRED, certifi SSL fallback) and commits `data/market_data.json`, `data/intraday.json`, `data/econ_indicators.json`, `data/sector_performance.html` (11 sectors, 1D/1W/1M/6M/1Y return bars — **the writer inserts this verbatim and must not touch the numbers**), and `data/yield_curve.png`, carrying the `report_date` / `complete` / `missing` gate fields. Each `sector_performance` row carries its own `date`, and `check_sector_perf.py` blocks a sector table from another session than `sectors` (read `docs/superpowers/specs/2026-10-13-sector-perf-staleness.md` before touching `us/sector_perf_gate.py`). FX and commodity rows are the 16:00 ET 30-minute cut for today and the prior session (`basis: close_1600_et`), never daily bars; read `docs/superpowers/specs/2026-10-14-close-cut-basis.md` before touching `us/close_cut.py`. **Cron slots 05:50/06:50 KST are the same 16:50 ET** under EDT/EST (16:20 ET until 2026-11-23) (plus 07:30 KST as a safety net) — cron does not know DST, so both fire and the later one exits without work when that `report_date` is already complete. Manual run: `gh workflow run collect-market-data.yml -f force=true`.
