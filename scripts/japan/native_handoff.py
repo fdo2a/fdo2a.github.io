@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from scripts.japan import native_daily as N
+from scripts.japan import brokers as BR, native_daily as N
 from scripts.japan.native_news import read_published_record
 
 SOURCE_FIELDS = ("news_url", "news_title", "news_published", "official_url",
@@ -15,12 +15,20 @@ APPROVED_NEWS = "native-news.json"
 
 def metadata(packet):
     result = {key: packet[key] for key in SOURCE_FIELDS}
+    if packet.get("brokers"):
+        result["brokers"] = {k: BR.metadata(row) for k, row in packet["brokers"].items()}
     if "closing" in packet:
         result["closing"] = {k: packet["closing"][k] for k in N.CLOSING_FIELDS}
     return result
 
 
 def approved_news(session, collected, source, korean):
+    if "brokers" in source:
+        for key, row in source["brokers"].items():
+            if (row != collected.get("brokers", {}).get(key) or set(row) != set(BR.META)
+                    or not BR.eligible(row, session)):
+                raise N.Invalid("Research does not match frozen collection")
+        source = {k: v for k, v in source.items() if k != "brokers"}
     if "closing" in source:
         close = source["closing"]
         if set(close) != set(N.CLOSING_FIELDS):

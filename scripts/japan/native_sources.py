@@ -308,6 +308,16 @@ def _primary(news, snapshot, session, fetch):
 
 
 def collect_daily(news, snapshot, session, fetch=download):
+    packet = _market_sources(news, snapshot, session, fetch)
+    if news.get("brokers"):
+        from scripts.japan.broker_collect import reopen
+        reports = reopen(news, session, fetch)
+        if reports:
+            packet["brokers"] = reports
+    return packet
+
+
+def _market_sources(news, snapshot, session, fetch):
     primary = _primary(news, snapshot, session, fetch)
     if "desk" not in snapshot:
         return primary

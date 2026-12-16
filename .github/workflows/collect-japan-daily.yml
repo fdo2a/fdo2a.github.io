@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install deps
-        run: pip install --quiet yfinance pandas requests certifi curl_cffi pypdf pytest 'anthropic>=1.8,<2'
+        run: pip install --quiet beautifulsoup4 yfinance pandas requests certifi curl_cffi pypdf pytest 'anthropic>=1.8,<2'
       - name: Run unit tests
         run: python -m pytest scripts/japan/tests scripts/common/tests/test_routine_due_jp_daily.py -q
       - name: Resolve session
@@ -69,6 +69,13 @@ jobs:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           S: ${{ steps.when.outputs.session }}
         run: python scripts/fetch_japan_news.py --datadir japan/data --bodydir _workspace/japan_news --daily-session "$S"
+      - name: Collect Japanese research for the close
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          S: ${{ steps.when.outputs.session }}
+          P: ${{ steps.when.outputs.prev }}
+        run: python scripts/fetch_japan_research.py --session "$S" --prev "$P"
       - name: Collect
         env:
           S: ${{ steps.when.outputs.session }}

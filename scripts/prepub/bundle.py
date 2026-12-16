@@ -538,7 +538,7 @@ EVIDENCE_DESC = {
     'kr/data/kr_flows.json': '마지막 수집일의 투자자별 수급(당일 잠정 포함)',
     'data/weekly/{pk}.json': '지난주 집계',
     'kr/data/weekly/{pk}.json': '지난주 집계',
-    'japan/data/{key}.json': '이번 주 진단(금리·엔·주식·재무성 증권투자·CFTC·다음 주 일정)',
+    'japan/data/{key}.json': '이번 주 진단(금리·엔·주식·재무성 증권투자·CFTC·다음 주 일정). brokers가 있으면 기관별 근거와 결론, 작성자와 발행일, 연결된 원문을 해당 요약과 대조한다',
     'japan/data/{key}.news.json': '이번 주 뉴스 후보(제목·주소·`summary_ko`) — 「이번 주 뉴스」 기사 문단은 그 기사의 `summary_ko` 를 옮긴 것',
     'japan/data/{pk}.json': '지난주 진단',
     'japan/posts/{pk}.html': '지난주 글',

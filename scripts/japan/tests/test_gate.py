@@ -129,3 +129,9 @@ def test_cli_reads_the_data_dir_it_is_given(tmp_path):
                         '--key', '2099-W01', '--datadir', str(data)],
                        capture_output=True, text=True, cwd=str(tmp_path))
     assert 'FATAL' not in p.stdout + p.stderr and 'unrecognized' not in p.stderr
+
+
+def test_research_estimates_and_article_urls_never_authorize_market_numbers():
+    diag = _diag(brokers={'broker_dir_0': {'url':'https://www.dir.co.jp/54328', 'summary_ko':'3.7% 전망'}})
+    for n in ('3.7', '54328'):
+        assert any(n in v for v in G.check(_html(boj=f'물가가 {n}% 올랐다.'), diag))

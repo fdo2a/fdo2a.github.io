@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from scripts import build_japan_daily as J
 from scripts.common import analytics, cb_gate, cb_quote, research_ledger
 from scripts.ja import assemble, extract, gate, glossary
-from scripts.japan import daily_gate, daily_news_gate, daily_prices as PR, desk
+from scripts.japan import brokers as BR, daily_gate, daily_news_gate, daily_prices as PR, desk
 from scripts.japan.native_news import Invalid, digest, news_row as _news_row
 from scripts.us import news_expand, readability, style
 
@@ -96,7 +96,7 @@ def refs_for(snapshot):
     return refs
 
 
-def check_prose(unit_text, expected, lang, refs):
+def check_prose(unit_text, expected, lang, refs, brokers=None):
     if set(unit_text) != set(expected):
         raise Invalid("本文の段落IDが異なる")
     for key, value in unit_text.items():
@@ -110,7 +110,10 @@ def check_prose(unit_text, expected, lang, refs):
             raise Invalid(f"{key}: 韓国語原稿に仮名が残っている")
         keys = REF.findall(value)
         plain = REF.sub("", value)
-        if not set(keys) <= refs.keys() or "{{" in plain or "}}" in plain:
+        citations = BR.TOKEN.findall(value)
+        if citations and not (key in ("comment", "today") or key.startswith(("comment_", "today_"))):
+            raise Invalid(f"{key}: リサーチの引用は市場判断か本日の相場に限る")
+        if not set(keys) <= refs.keys() | (brokers or {}).keys() or "{{" in plain or "}}" in plain:
             raise Invalid(f"{key}: 確認できない市場データ参照")
         if keys and (key in ("title", "summary", "headline") or key.startswith("news_")):
             raise Invalid(f"{key}: この項目では市場データ参照を使えない")
@@ -126,6 +129,8 @@ def check_translation(ja, ko):
     for key, original in ja.items():
         if (original == "OMIT") != (ko[key] == "OMIT"):
             raise Invalid(f"{key}: 省略段落が一致しない")
+        if BR.TOKEN.findall(original) != BR.TOKEN.findall(ko[key]):
+            raise Invalid(f"{key}: 引用した機関や順序が変わった")
         if Counter(REF.findall(original)) != Counter(REF.findall(ko[key])):
             raise Invalid(f"{key}: 数値参照が変わった")
         # The shared checker understands Japanese word signs but only Korean
@@ -142,9 +147,11 @@ def finalize_page(page):
     return analytics.inject(readability.enhance_html(page))
 
 
-def render_text(text, lang, refs, observation_dates=None):
+def render_text(text, lang, refs, observation_dates=None, brokers=None):
     def ref(match):
         key = match[1]
+        if key in (brokers or {}):
+            return BR.citation(brokers[key], lang)
         path, number, ja, ko = refs[key]
         value = f'<span data-ref="{path}">{escape(number)}</span>{ja if lang == "ja" else ko}'
         period = (observation_dates or {}).get(key)
@@ -189,6 +196,12 @@ def source_packet(value, session):
         if close["news_url"] == packet["news_url"] or not close.get("news_text"):
             raise Invalid("独立した大引け記事の本文が必要")
         packet["closing"] = {k: close[k] for k in (*CLOSING_FIELDS, "news_text")}
+    if value.get("brokers"):
+        for key, row in value["brokers"].items():
+            if (not key.startswith("broker_") or not BR.eligible(row, session)
+                    or not row.get("text") or digest(row["text"]) != row["sha256"]):
+                raise Invalid("リサーチの本文または公表日時が一致しない")
+        packet["brokers"] = value["brokers"]
     packet["additional_official"] = extras
     return packet
 
@@ -453,7 +466,8 @@ class Daily:
         return page
 
     def render(self, prose, lang, frame=None, *, original=None):
-        check_prose(prose, self.keys, lang, self.refs)
+        brokers = self.packet.get("brokers")
+        check_prose(prose, self.keys, lang, self.refs, brokers)
         if (prose.get("comment_review") == "OMIT"
                 and any((self.previous or {}).get(k) for k in ("comment", "next"))):
             raise Invalid("前回の見方と今回確認できた範囲を明記する")
@@ -473,7 +487,7 @@ class Daily:
             if key in ("title", "summary"):
                 text = escape(prose[key], quote=True)
             else:
-                text = render_text(prose[key], lang, self.refs, self.observation_dates)
+                text = render_text(prose[key], lang, self.refs, self.observation_dates, brokers)
             page = page.replace(word, text)
         if self.central_bank.events:
             if page.count(BOJ_SLOT) != 1:

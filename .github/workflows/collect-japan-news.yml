@@ -64,6 +64,17 @@ jobs:
           [ -n "${IN_DATE:-}" ] && ARGS+=(--date "$IN_DATE")
           [ "${IN_REFRESH:-false}" = "true" ] && ARGS+=(--refresh)
           python scripts/fetch_japan_news.py --datadir japan/data --bodydir _workspace/japan_news "${ARGS[@]}"
+      - name: Collect Japanese research including weekend releases
+        if: inputs.date == ''
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
+        run: python scripts/fetch_japan_research.py
       - name: Commit data
         run: |
           git config user.name  'github-actions[bot]'

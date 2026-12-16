@@ -13,6 +13,12 @@ One post per week, on the day MOF posts Friday's JGB curve (next Tokyo business 
 | `gate.py` | Publish gate; CLI `scripts/check_japan.py` |
 | `news.py` + `scripts/fetch_japan_news.py` | 「이번 주 뉴스」: Yahoo!ファイナンス category lists (`__PRELOADED_STATE__` or `self.__next_f` category data, paged) + BOJ + NLI → `japan/data/news/<date>.json`, summaries only. Actions `collect-japan-news.yml` |
 
+## Local research for daily and weekly reports
+
+`scripts/fetch_japan_research.py` collects optional public analysis. `broker_collect.py` reads the six sources. `brokers.py` selects eligible reports and renders dated links. Keep research out of the news digest and the market number allowlist. Daily metadata goes in the frozen news file and the original text stays private. Weekly summaries go in the diagnostic under `brokers`.
+
+When changing this: read `docs/superpowers/specs/2026-12-16-japan-broker-research.md` before touching `broker_collect.py` or `brokers.py`.
+
 ## Invariants
 
 - **Spreads subtract each leg's own latest value**, never the date intersection — a Japanese holiday week leaves no common date and the intersection prints a fake "0bp" (W39: 9/21-23). `leg_spread()` keeps both as-of dates.

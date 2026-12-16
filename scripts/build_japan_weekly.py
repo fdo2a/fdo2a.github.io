@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT))
+from japan import brokers as BR
 from japan import core as C  # noqa: E402
 from japan import news as JN  # noqa: E402
 from japan import render as R  # noqa: E402
@@ -89,6 +90,9 @@ def cmd_diag(args):
     hol = Path('data/market_holidays.json')
     us_cal = C.us_calendar(_load(hol)) if hol.exists() else None
     d = C.build(snap, cal, args.key, us_agg, us_prev=us_prev, us_calendar=us_cal)
+    brokers = BR.week(args.key)
+    if brokers:
+        d["brokers"] = brokers
     Path('japan/data').mkdir(parents=True, exist_ok=True)
     Path(f'japan/data/{args.key}.json').write_text(json.dumps(d, ensure_ascii=False, indent=1),
                                                     encoding='utf-8')
@@ -129,6 +133,11 @@ def cmd_assemble(args):
     news_path = Path(f'japan/data/{args.key}.news.json')
     rows = _load(news_path) if news_path.exists() else []
     # 「이번 주 뉴스」 자리표시를 수집 요약으로 채운다 — 후보는 게재 자격(digest) 행만
+    try:
+        body = BR.expand(body, d.get("brokers", {}))
+    except ValueError as exc:
+        print(exc)
+        return 1
     body, errs = expand(body, {'items': [r for r in rows if r.get('digest')]})
     if errs:
         for e in errs:

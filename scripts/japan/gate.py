@@ -275,7 +275,8 @@ def check(html, diag, news_texts=(), digest=None):
         if not any(k in nxt for k in keys):
             v.append('다음 일정 절이 일정표의 어느 일정도 다루지 않았다')
 
-    allowed = _numbers(diag)
+    # Report URLs and analyst estimates are not observed market data.
+    allowed = _numbers({k: v for k, v in diag.items() if k != "brokers"})
     for t in news_texts:
         allowed |= _numbers({'t': t}) | _text_figures(t)
     allowed |= {str(y) for y in range(2020, 2036)}
