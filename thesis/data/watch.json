@@ -1,15 +1,13 @@
 {
   "as_of": "2026-12-16",
-  "collected_at": "2026-12-16T16:14:17+09:00",
+  "collected_at": "2026-12-17T04:06:23+09:00",
   "sessions": {
     "kr": "2026-12-16",
     "us": "2026-12-15"
   },
-  "complete": false,
+  "complete": true,
   "missing": [],
-  "stale": [
-    "MU 주가가 2026-12-14 것이다 — 기대 세션 2026-12-15"
-  ],
+  "stale": [],
   "tickers": {
     "005930.KS": {
       "name": "삼성전자",
@@ -90,12 +88,12 @@
     "MU": {
       "name": "Micron",
       "currency": "USD",
-      "price": 739.65,
-      "price_date": "2026-12-14",
-      "observed_at": "2026-12-16T16:14:17+09:00",
-      "chg_20d_pct": -4.97,
-      "pct_from_52w_high": -39.03,
-      "market_cap": 843551277056.0,
+      "price": 743.26,
+      "price_date": "2026-12-15",
+      "observed_at": "2026-12-17T04:06:23+09:00",
+      "chg_20d_pct": 3.37,
+      "pct_from_52w_high": -38.73,
+      "market_cap": 907493441536.0,
       "eps_fy0": 175.04932,
       "eps_fy1": 203.7682,
       "eps_fy1_low": 128.49,
@@ -104,8 +102,8 @@
       "bvps": 122.35,
       "bvps_as_of": "2026-08-31",
       "bvps_source": "yfinance",
-      "pb": 6.05,
-      "pe_fy1": 3.63,
+      "pb": 6.07,
+      "pe_fy1": 3.65,
       "next_earnings_date": "2026-12-17",
       "fair_value": {
         "method": "blended",
@@ -117,10 +115,10 @@
         "band2": 779
       },
       "position": {
-        "vs_weighted_pct": -35.5,
-        "vs_base_pct": -23.1,
-        "upside_bull_pct": 181.3,
-        "downside_bear_pct": -51.7,
+        "vs_weighted_pct": -35.1,
+        "vs_base_pct": -22.7,
+        "upside_bull_pct": 180.0,
+        "downside_bear_pct": -52.0,
         "in_band1": true,
         "in_band2": true
       }
