@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-15",
  "status": "none",
- "reason": "topic_too_long",
+ "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-15T22:21:53+00:00",
- "cutoff_at": "2026-12-15T22:21:53+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-16T07:01:25+00:00",
+ "cutoff_at": "2026-12-16T07:01:25+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -22,34 +22,89 @@
  },
  "counts": {
   "harvest": 202,
-  "candidates": 3,
+  "candidates": 2,
   "articles": [
-   2,
    2,
    5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 4,
   "tokens": {
-   "in": 51286,
-   "out": 10629
+   "in": 41355,
+   "out": 12423
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
-   "aljazeera.com": "ok",
+   "aljazeera.com": "short",
    "theguardian.com": "ok",
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "throttled"
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "5/5",
+   "pairs": "2/2",
+   "obs": "9/9"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 9,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "edges[1]",
+    "edges[2]",
+    "memo[0]",
+    "memo[1]",
+    "structure",
+    "worry.moderate[0]",
+    "worry.most[0]"
+   ],
+   "outcome": "skipped_threshold",
+   "remaining": [
+    "structure:unverified",
+    "structure:dangling",
+    "edges[0]:unverified",
+    "edges[0]:dangling",
+    "edges[1]:unverified",
+    "edges[1]:dangling",
+    "edges[2]:unverified",
+    "memo[0]:unverified",
+    "memo[0]:dangling",
+    "memo[1]:dangling",
+    "worry.most[0]:unverified",
+    "worry.most[0]:dangling",
+    "worry.moderate[0]:unverified"
+   ]
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "BP의 북해 자산 Serica 매각과 영국 북해 생산의 앞날",
+  "query": "sea north exit",
   "trigger": []
  },
- "content_hash": "fe6efaa04527ccbc"
+ "problems": [
+  "structure:unverified",
+  "structure:dangling",
+  "edges[0]:unverified",
+  "edges[0]:dangling",
+  "edges[1]:unverified",
+  "edges[1]:dangling",
+  "edges[2]:unverified",
+  "memo[0]:unverified",
+  "memo[0]:dangling",
+  "memo[1]:dangling",
+  "worry.most[0]:unverified",
+  "worry.most[0]:dangling",
+  "worry.moderate[0]:unverified"
+ ],
+ "content_hash": "ab8528cbaebaebef"
 }
