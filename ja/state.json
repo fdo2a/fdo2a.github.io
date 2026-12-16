@@ -1648,11 +1648,11 @@
    },
    "reason": "",
    "renderer": "r4",
-   "rounds": 1,
-   "source_blob": "6c8d99649c69b119136a0063e42cfba9e430386a",
+   "rounds": 2,
+   "source_blob": "9a84aa7028946dcbe73a7b9b5c8fa372417a26bf",
    "status": "published",
    "text_hash": "e62cc3b26e86c990",
-   "updated": "2026-12-16T16:17:52+09:00"
+   "updated": "2026-12-17T03:01:54+09:00"
   },
   "posts/2026-11-16.html": {
    "deps": {
@@ -2458,13 +2458,13 @@
     "japan/data/news/daily/2026-12-09.json": "5bd0751e9533e1ad09a428c13a3b136dbeafe626",
     "list:posts.json": "6e39429c53a9473e"
    },
-   "reason": "기계 검사 1단위(#177)",
-   "renderer": "r3",
-   "rounds": 1,
+   "reason": "",
+   "renderer": "r4",
+   "rounds": 2,
    "source_blob": "7457e850e277b92ce855e84a44a62939a8ce39e0",
-   "status": "held",
+   "status": "published",
    "text_hash": "5bfc060634597ca9",
-   "updated": "2026-12-14T23:41:43+09:00"
+   "updated": "2026-12-17T03:01:54+09:00"
   },
   "posts/2026-12-10.html": {
    "deps": {
@@ -2653,11 +2653,11 @@
    },
    "reason": "",
    "renderer": "r4",
-   "rounds": 1,
-   "source_blob": "3056f7e912fe162f4401a5173e0935783f4a6d08",
+   "rounds": 2,
+   "source_blob": "1f42082eddf1311c385938a0ede511c0e3adb7b4",
    "status": "published",
-   "text_hash": "8135b218656fbde6",
-   "updated": "2026-12-16T16:17:52+09:00"
+   "text_hash": "36ea9372061d2d35",
+   "updated": "2026-12-17T03:01:54+09:00"
   }
  },
  "version": 1
