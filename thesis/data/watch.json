@@ -1,23 +1,25 @@
 {
-  "as_of": "2026-12-15",
-  "collected_at": "2026-12-16T12:55:11+09:00",
+  "as_of": "2026-12-16",
+  "collected_at": "2026-12-16T16:14:17+09:00",
   "sessions": {
-    "kr": "2026-12-15",
-    "us": "2026-12-14"
+    "kr": "2026-12-16",
+    "us": "2026-12-15"
   },
-  "complete": true,
+  "complete": false,
   "missing": [],
-  "stale": [],
+  "stale": [
+    "MU 주가가 2026-12-14 것이다 — 기대 세션 2026-12-15"
+  ],
   "tickers": {
     "005930.KS": {
       "name": "삼성전자",
       "currency": "KRW",
-      "price": 171700.0,
-      "price_date": "2026-12-15",
-      "observed_at": "2026-12-16T12:55:11+09:00",
-      "chg_20d_pct": -9.77,
-      "pct_from_52w_high": -51.76,
-      "market_cap": 1131121781768192.0,
+      "price": 174000.0,
+      "price_date": "2026-12-16",
+      "observed_at": "2026-12-16T16:14:17+09:00",
+      "chg_20d_pct": -10.63,
+      "pct_from_52w_high": -51.11,
+      "market_cap": 1133075320799232.0,
       "eps_fy0": 47394.066,
       "eps_fy1": 75393.29,
       "eps_fy1_low": 59021.707,
@@ -26,8 +28,8 @@
       "bvps": 98030.17,
       "bvps_as_of": "2026-Q2",
       "bvps_source": "dart",
-      "pb": 1.75,
-      "pe_fy1": 2.28,
+      "pb": 1.77,
+      "pe_fy1": 2.31,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
@@ -39,10 +41,10 @@
         "band2": 272936
       },
       "position": {
-        "vs_weighted_pct": -57.2,
-        "vs_base_pct": -50.6,
-        "upside_bull_pct": 303.3,
-        "downside_bear_pct": -13.2,
+        "vs_weighted_pct": -56.6,
+        "vs_base_pct": -49.9,
+        "upside_bull_pct": 297.9,
+        "downside_bear_pct": -14.4,
         "in_band1": true,
         "in_band2": true
       }
@@ -50,12 +52,12 @@
     "000660.KS": {
       "name": "SK하이닉스",
       "currency": "KRW",
-      "price": 1155000.0,
-      "price_date": "2026-12-15",
-      "observed_at": "2026-12-16T12:55:11+09:00",
-      "chg_20d_pct": 7.23,
-      "pct_from_52w_high": -59.66,
-      "market_cap": 834220020727808.0,
+      "price": 1176000.0,
+      "price_date": "2026-12-16",
+      "observed_at": "2026-12-16T16:14:17+09:00",
+      "chg_20d_pct": 4.79,
+      "pct_from_52w_high": -58.92,
+      "market_cap": 829283828236288.0,
       "eps_fy0": 358591.6,
       "eps_fy1": 529541.7,
       "eps_fy1_low": 387400.8,
@@ -64,8 +66,8 @@
       "bvps": 433817.66,
       "bvps_as_of": "2026-Q3",
       "bvps_source": "dart",
-      "pb": 2.66,
-      "pe_fy1": 2.18,
+      "pb": 2.71,
+      "pe_fy1": 2.22,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
@@ -77,10 +79,10 @@
         "band2": 1682277
       },
       "position": {
-        "vs_weighted_pct": -53.3,
-        "vs_base_pct": -44.9,
-        "upside_bull_pct": 282.2,
-        "downside_bear_pct": -28.7,
+        "vs_weighted_pct": -52.5,
+        "vs_base_pct": -43.9,
+        "upside_bull_pct": 275.4,
+        "downside_bear_pct": -29.9,
         "in_band1": true,
         "in_band2": true
       }
@@ -90,12 +92,12 @@
       "currency": "USD",
       "price": 739.65,
       "price_date": "2026-12-14",
-      "observed_at": "2026-12-16T12:55:11+09:00",
+      "observed_at": "2026-12-16T16:14:17+09:00",
       "chg_20d_pct": -4.97,
       "pct_from_52w_high": -39.03,
       "market_cap": 843551277056.0,
       "eps_fy0": 175.04932,
-      "eps_fy1": 203.72305,
+      "eps_fy1": 203.7682,
       "eps_fy1_low": 128.49,
       "eps_fy1_high": 318.18,
       "eps_fy1_analysts": 35.0,
@@ -107,8 +109,8 @@
       "next_earnings_date": "2026-12-17",
       "fair_value": {
         "method": "blended",
-        "bull": 2080,
-        "base": 961,
+        "bull": 2081,
+        "base": 962,
         "bear": 357,
         "weighted": 1146,
         "band1": 917,
@@ -116,8 +118,8 @@
       },
       "position": {
         "vs_weighted_pct": -35.5,
-        "vs_base_pct": -23.0,
-        "upside_bull_pct": 181.2,
+        "vs_base_pct": -23.1,
+        "upside_bull_pct": 181.3,
         "downside_bear_pct": -51.7,
         "in_band1": true,
         "in_band2": true
