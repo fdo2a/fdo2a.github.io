@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-16-1797417774-17964",
+ "session": "2026-12-16",
+ "input_commit": "6a530565303f54651b7d7cd417e468fff2be03db",
+ "html_sha256": "9123e8c3d4b8156202bda78ef37bd9948e352d6fbf4dc7da21bd02bc830e626a",
+ "snapshot_sha256": "fa8094663c847e971076908b93e55f30c9117e3365048e77257679b0e409483f",
+ "news_sha256": "13c6039c70ee3b61bc75cc6e6b71d3c169087dc335d87644b6c63a228c0b49b4",
+ "telegram_sha256": "c58ed212dd8cdbb764cc568355a1d177d699624ea042ea6e6ba979890ad28b3c",
+ "stock_news_sha256": "ee837c72b3841889da862431eb513a84ba3576afc9ffe8a465a2f8ad10b21643",
+ "title": "닛케이지수 연일 하락, AI·반도체주 반등에 오후 한때 상승 전환",
+ "summary": "미국 증시 하락 여파로 내림세를 보인 닛케이지수는 소프트뱅크그룹 등이 오르면서 낙폭을 줄였다. 일본은행 회의를 앞두고 거래가 부진한 가운데 장 마감에 가까워지면서 다시 약세를 보였다. 엔화는 달러 대비 하락했고 장기금리는 내렸다.",
+ "research_sha256": "f13242bd365a94fbd0e84623f2b98421766e5f8665add9a7fd7436684382a853",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "d530be65877d00c6c10cd54fb5f3da6a9f87b1818d3c9e6b4f00f7dfb7910a7a",
+  "ja_sha256": "0a8d5ef675e9b56b128b20846beb4c7a390c2f67fba6f769a57dfb44daa6f6a8",
+  "news_sha256": "272b41512891ce823320eb3c55dac61ba0eedb18a9f179ee216b5b81ef1fdf04"
+ },
+ "finished_at": "2026-12-16T10:51:00.410748+00:00",
+ "published_at": "2026-12-16T10:51:02.712991+00:00"
+}
