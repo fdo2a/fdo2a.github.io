@@ -12,7 +12,7 @@ def test_distinct_regular_kinds(kind):
     assert wire.title(req)==f"Report {kind} {DAY} "+req["delivery"]
     assert not d.enabled("us")
     assert wire.author_for("kr-weekly")!=wire.author_for("us-weekly")
-    assert us.AUTHOR=="62c6f0a54aa590f341bbb320258ea94fdd826483"
+    assert us.AUTHOR=="949fb684b72dfc8833bf4d638cfd9450ecf6d949"
     assert us.WORKER_FILES==wire.WORKER_FILES
 
 @pytest.mark.parametrize("kind", ["kr","us-news","kr-news"])
