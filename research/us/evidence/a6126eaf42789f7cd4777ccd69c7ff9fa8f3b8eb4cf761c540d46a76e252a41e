@@ -1,0 +1,13 @@
+dates present [True, True, True, True]
+2Y 12/10 4.769 12/15 4.681 diff -8.8bp ; to support 4.674: 0.7bp ; to weaken 4.864: 18.3bp
+SPX 12/10->12/15 -2.173%
+power {'GE Vernova': 3.1, 'Vertiv': -2.362} 0.369 optics {'Marvell': 0.202, 'Coherent': -1.814, 'Lumentum': 1.827} 0.072 diff 0.297
+SPX 12/11->12/15 -2.444%
+NVDA -3.559 SPX -1.305 diff -2.255pp ; 8 EW -0.194 ; {'Micron': 0.488, 'Western Digital': -0.694, 'Seagate': -2.857, 'GE Vernova': 0.367, 'Vertiv': -1.384, 'Marvell': 1.119, 'Coherent': -0.369, 'Lumentum': 1.779}
+NVDA 12/14 123.62000274658203 12/15 119.22000122070312 SPX 12/14 6984.580078125 12/15 6893.4599609375
+curve 12/15 {'2Y': 4.681, '5Y': 4.662, '10Y': 4.831, '30Y': 5.233} chg bp {'2Y': -3.8, '5Y': -2.7, '10Y': -1.8, '30Y': 0.0}
+2s10s 15.0 prev 13.0 2s30s 55.2 prev 51.4
+ORCL - NVDA spread 13.42
+XLE 56.959999084472656 -2.2649274579139678
+MU-SPX 1d abs mean 60 sessions 2026-09-22 .. 2026-12-15 3.947 median 2.984
+MU 12/15 743.260009765625

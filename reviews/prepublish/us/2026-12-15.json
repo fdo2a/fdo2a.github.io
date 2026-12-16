@@ -1,12 +1,87 @@
 {
  "section": "us",
  "date": "2026-12-15",
- "request_id": "us-2026-12-15-8a8e71bc078c",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-16T06:35:52Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "us-2026-12-15-d7420616866c",
+ "draft_sha": "b25031910d597b4d0fc47377100bc9278972ba17",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 2,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 8,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "낮아지는지 확인할 필요가 있다"
+  }
+ ],
+ "recorded_at": "2026-12-16T07:01:30Z",
+ "facts_done": true,
+ "final_sha256": "897f8c84f9e2f052b05130480c653b6855e6303bc0d3d3c4d2cccb78333c2a98",
+ "reviewer": "claude",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "한 차례 인상에서 동결로 전망을 바꿨다",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "비용압박 국면은 유지한다",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "용어",
+   "quote": "성장 점수는 0.104로 보합권이다",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "6월물 금리 하락이 10일 이후 2년물 강세를 얼마나 설명하는지는 알기 ",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "추가 인상 근거지만 1월 인상분을 이미 상당 부분 반영한 선물 가격을 감",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "판단할 단서다",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "다만 장비 납품이 앞당겨졌다면",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }

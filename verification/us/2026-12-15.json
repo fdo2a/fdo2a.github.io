@@ -1,0 +1,5376 @@
+{
+ "code": {
+  "dirty": false,
+  "dirty_sha256": null,
+  "head": "06e0e44343aacea7115ed73c2c626f3ab9336903",
+  "python": "3.13.5"
+ },
+ "created_at": {
+  "kst": "2026-12-16T16:01:57+09:00",
+  "utc": "2026-12-16T07:01:57+00:00"
+ },
+ "date": "2026-12-15",
+ "disabled": [
+  {
+   "name": "check_news",
+   "since": "2026-09-26",
+   "why": "뉴스·산업 브리프(STEP 3.5) 전용 — 시황 브리프 목록 밖"
+  }
+ ],
+ "format": "prepub-record/1",
+ "gates": [
+  {
+   "argv": [],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "structure",
+   "name": "unconfirmed",
+   "note": null,
+   "output_sha256": null,
+   "reason": "",
+   "required": true,
+   "script_sha256": null,
+   "seconds": 0.0,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_macro.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "매크로 게이트 통과"
+   ],
+   "kind": "structure",
+   "name": "check_macro",
+   "note": null,
+   "output_sha256": "15214a1d6318c231d1e97c464567b99243c3a2f3332146edbe7a799c8b4559a4",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2ababedde7a2d8e251b1220435130355c1fd4ef64f9643414da960a08e413ff5",
+   "seconds": 0.06,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_price_context.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "price context gate: OK"
+   ],
+   "kind": "numbers",
+   "name": "check_price_context",
+   "note": null,
+   "output_sha256": "cb8b7a0160393d199c3606d566d83d8f024384d9c02a4a573f87ea6a4ff2287c",
+   "reason": "",
+   "required": true,
+   "script_sha256": "29fddbcbc8b0ed8357c60b816d28bc8ea925c8bfa483c0f8c53235ff6402188d",
+   "seconds": 0.04,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_sector_perf.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "sector performance gate: OK"
+   ],
+   "kind": "numbers",
+   "name": "check_sector_perf",
+   "note": null,
+   "output_sha256": "86aac4e52c882362fd94b7961c6a2606040ba89905a156cd50c498593ea0804a",
+   "reason": "",
+   "required": true,
+   "script_sha256": "5fd4c795c06c95ba208c4dbb69ec3e14bb6e3a0be896069b7cebbe40bf6ece9b",
+   "seconds": 0.03,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_session.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "us"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "session gate: OK"
+   ],
+   "kind": "numbers",
+   "name": "check_session",
+   "note": null,
+   "output_sha256": "b48111753af34051b1878f227f883fe95706998e0b3dadd74250368fddf2aa45",
+   "reason": "",
+   "required": true,
+   "script_sha256": "fda357035a1ec614464521cb006200a2b229ef4798a0f1229db9ed7d71da99c6",
+   "seconds": 0.03,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_fed.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "연준 이벤트 없음 — 섹션 없이 발행 (OK)"
+   ],
+   "kind": "structure",
+   "name": "check_fed",
+   "note": null,
+   "output_sha256": "effb405f89659c4367f21926b56382f9767563f373f94334d43773ce13d219f7",
+   "reason": "",
+   "required": true,
+   "script_sha256": "9fff5beb6f26f1149aa3039ab371542cc9ea7d3d95de6bdb929444bd272d12fa",
+   "seconds": 0.03,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_auction.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "structure",
+   "name": "check_auction",
+   "note": null,
+   "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4add8a962f89402169df2b4c46b0def4427a2a91aa62c899ececb616b4691dd5",
+   "seconds": 0.05,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_liquidity.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "liquidity gate: OK"
+   ],
+   "kind": "structure",
+   "name": "check_liquidity",
+   "note": null,
+   "output_sha256": "90db4a299dd8c368cd0f938f3bad4bf04e9e8b07928af59a758afd50da1e4a86",
+   "reason": "",
+   "required": true,
+   "script_sha256": "480c29e53f736304ce41226b4fe03919c1b61d484765131b084c55f74fe98344",
+   "seconds": 0.15,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_calendar.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "calendar gate: OK"
+   ],
+   "kind": "structure",
+   "name": "check_calendar",
+   "note": null,
+   "output_sha256": "00a24c417bcb6d3d5065048448d5002f9b198df55489d5205c02dd8cd2bd0480",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d9a2ee6fc433f72eb9dbe70662f3a7ca34c6ee9f344b4cdfd45a0a86f5b547dc",
+   "seconds": 0.03,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_sources.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:55+09:00",
+   "exit": 0,
+   "items": [
+    "source gate: OK"
+   ],
+   "kind": "structure",
+   "name": "check_sources",
+   "note": null,
+   "output_sha256": "b090ac5d7b16265b85b9d2e7df7cb987f5947b9906e2829a7e7551708c3521fa",
+   "reason": "",
+   "required": true,
+   "script_sha256": "374170dd00bd66c5adb2cfb4fe0c6ad1d8ba200d9ec7ec5fdf86c9f493048b9b",
+   "seconds": 0.03,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_telegram.py",
+    "--html",
+    "{html}",
+    "--tg",
+    "{tg}",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-16T16:01:56+09:00",
+   "exit": 0,
+   "items": [
+    "텔레그램 인용 이상 없음 — <html>"
+   ],
+   "kind": "structure",
+   "name": "check_telegram",
+   "note": null,
+   "output_sha256": "effdbbfcff6217b532dab74041b3ccf8e577683fbf5e0f5be0da818ff49a4eb5",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d021abadb1a5efdd7133fad9a15568cee40be1d675d1336edbf304ca77ad5805",
+   "seconds": 0.62,
+   "started": "2026-12-16T16:01:55+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_weight.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "us"
+   ],
+   "ended": "2026-12-16T16:01:56+09:00",
+   "exit": 0,
+   "items": [
+    "분량: 본문 9067자 · 뉴스 요약 0자 · 전체 9067자 (공백 제외)",
+    "경고: 시황군 2383자 < 판단군 8802자 — 중요한 분석이 몰린 날이 아니면 주요 자산의 움직임·큰 변동의 원인·자산 간 연결이 빠졌는지 점검한다(비율을 맞추려고 시황을 덧붙이지 않는다)",
+    "OK — 무게중심 게이트 통과 (축약일)"
+   ],
+   "kind": "structure",
+   "name": "check_weight",
+   "note": null,
+   "output_sha256": "32b6b86d6696523b645a17471cf6047d74b9d192e533c72e59a4f67a6613f093",
+   "reason": "",
+   "required": true,
+   "script_sha256": "b6dd71f130329cdf9dacdf7d5150c6dcbf9d1d083704e4d0616af3a220bea267",
+   "seconds": 0.05,
+   "started": "2026-12-16T16:01:56+09:00",
+   "status": "warn",
+   "timed_out": false,
+   "warn_count": 1
+  },
+  {
+   "argv": [
+    "scripts/check_movers.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:56+09:00",
+   "exit": 0,
+   "items": [
+    "움직인 종목 이상 없음 — <html>"
+   ],
+   "kind": "numbers",
+   "name": "check_movers",
+   "note": null,
+   "output_sha256": "efbf25e882ef65b0e892ceac2865fbc79de645e97513212cfcd4e31c86a7a096",
+   "reason": "",
+   "required": true,
+   "script_sha256": "3bb587c6d26bb4ecdbfb2ec7407513474d10b51d7ba13a65a6ef600f7049b522",
+   "seconds": 0.04,
+   "started": "2026-12-16T16:01:56+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_fund.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "us"
+   ],
+   "ended": "2026-12-16T16:01:56+09:00",
+   "exit": 0,
+   "items": [
+    "펀드 섹션 이상 없음 — <html>"
+   ],
+   "kind": "structure",
+   "name": "check_fund",
+   "note": null,
+   "output_sha256": "3a1a7c75b1bd6ca19189925443204ac4768288052424b4a194fd0b9240d70c10",
+   "reason": "",
+   "required": true,
+   "script_sha256": "61e0d1336497161684c1b7c81f3e81314f4e3239a51e9a8bf892eb4d2c17e4cd",
+   "seconds": 0.05,
+   "started": "2026-12-16T16:01:56+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_numbers.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}"
+   ],
+   "ended": "2026-12-16T16:01:56+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_numbers",
+   "note": null,
+   "numbers": {
+    "delegated": 419,
+    "excluded": 28,
+    "prose_judged": 4,
+    "table_cells": 69,
+    "tokens_seen": 769,
+    "unverified": 249,
+    "unverified_by": {
+     "매크로 칸(수치 둘 이상·형식 불일치)": 2,
+     "매크로 표(예상치·표식 없는 행)": 97,
+     "보도·인용 문장": 1,
+     "사전 밖 자산": 13,
+     "시점·구간 단서": 11,
+     "자산 없음": 90,
+     "자산 후보 둘 이상": 6,
+     "자산과 수치 사이가 멀다": 15,
+     "지표 해부": 14
+    }
+   },
+   "output_sha256": "e25dfc64c4f0f497b5a96fc7ebcb2e99aff628dc5b93b6609598c99299be9de1",
+   "reason": "",
+   "required": true,
+   "script_sha256": "b3c40a2c664d647bb1756a4b00d830f1e0f126a4b6d6c787cb46a03d00b01472",
+   "seconds": 0.15,
+   "started": "2026-12-16T16:01:56+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_number_sources.py",
+    "--market",
+    "us",
+    "--date",
+    "{date}",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-16T16:01:57+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_number_sources",
+   "note": null,
+   "output_sha256": "60b42b902c06347213653a5d3e476bba0fc464cad22912d85b5f110f098f5fce",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ec15c9daea30cde8fc846ad56029dd615b2d3a8f78bc45cfb0f9effa44aaaea",
+   "seconds": 0.65,
+   "sources": {
+    "blocking": true,
+    "counts": {
+     "article": 0,
+     "data": 193,
+     "excluded": 450,
+     "level": 0,
+     "table": 658,
+     "telegram": 1,
+     "total": 1461,
+     "unknown": 150,
+     "web": 9
+    },
+    "declared": [
+     "8곳"
+    ],
+    "declared_set": [
+     "3.95%p",
+     "4.674%",
+     "4.27%",
+     "4.864%",
+     "4.864%",
+     "25bp",
+     "0.3%",
+     "25bp",
+     "0.4%",
+     "50bp",
+     "5.4%",
+     "50",
+     "3%",
+     "3.95%p"
+    ],
+    "detail": {
+     "abs_refs": 24,
+     "article_common": 0,
+     "dv": 4,
+     "excluded_code": 435,
+     "excluded_enum": 1,
+     "invalid_refs": 0,
+     "lvl": 0,
+     "marker_empty": 0,
+     "stale_refs": 15,
+     "zone_contested": 0,
+     "zone_note": 0
+    },
+    "dv_list": [
+     "diff(md:yields.10Y.bp,md:yields.2Y.bp)",
+     "diff(md:yields.2Y.level,md:yields.2Y.week_ago)",
+     "diff(md:yields.10Y.level,md:yields.10Y.week_ago)",
+     "diff(md:commodities.Brent.last,md:commodities.WTI.last)"
+    ],
+    "fills": [
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "indices",
+      "ref": "md:indices.SP500.pct|abs",
+      "text": "1.30%",
+      "value": -1.3045897701549625
+     },
+     {
+      "asset": "2Y",
+      "date": "2026-12-15",
+      "field": "bp",
+      "group": "yields",
+      "ref": "md:yields.2Y.bp|abs",
+      "text": "3.8bp",
+      "value": -3.8000000000000256
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m1.value",
+      "text": "4.345%",
+      "value": 4.345
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.value",
+      "text": "22bp",
+      "value": 22.0
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.chg_1w|abs",
+      "text": "5bp",
+      "value": -5.0
+     },
+     {
+      "asset": "Micron",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "memory",
+      "ref": "md:memory.Micron.pct",
+      "text": "0.49%",
+      "value": 0.48806668456777835
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.value",
+      "text": "49bp",
+      "value": 49.0
+     },
+     {
+      "asset": "ES",
+      "date": "2026-12-15",
+      "field": "low",
+      "group": "futures",
+      "ref": "md:session.futures.contracts.ES.low",
+      "text": "7,038.75",
+      "value": 7038.75
+     },
+     {
+      "asset": "ES",
+      "date": "2026-12-15",
+      "field": "high",
+      "group": "futures",
+      "ref": "md:session.futures.contracts.ES.high",
+      "text": "7,126",
+      "value": 7126.0
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "futures_gap",
+      "ref": "md:session.futures.gap.SP500",
+      "text": "0.49%",
+      "value": 0.49
+     },
+     {
+      "asset": "Nasdaq",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "futures_gap",
+      "ref": "md:session.futures.gap.Nasdaq",
+      "text": "0.91%",
+      "value": 0.91
+     },
+     {
+      "asset": "VIX",
+      "date": "2026-12-15",
+      "field": "change",
+      "group": "moves",
+      "ref": "md:price_context.moves.VIX.change",
+      "text": "+0.79p",
+      "value": 0.79
+     },
+     {
+      "asset": "VIX",
+      "date": "2026-12-15",
+      "field": "days",
+      "group": "levels",
+      "ref": "md:price_context.levels.VIX.plain.days",
+      "text": "40일",
+      "value": 40.0
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-15",
+      "field": "last",
+      "group": "indices",
+      "ref": "md:indices.SP500.last",
+      "text": "6,893.46",
+      "value": 6893.4599609375
+     },
+     {
+      "asset": "Energy",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "sectors",
+      "ref": "md:sectors.Energy.pct|abs",
+      "text": "2.26%",
+      "value": -2.2649274579139678
+     },
+     {
+      "asset": "Materials",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "sectors",
+      "ref": "md:sectors.Materials.pct|abs",
+      "text": "2.24%",
+      "value": -2.2403228275065357
+     },
+     {
+      "asset": "Energy",
+      "date": "2026-12-15",
+      "field": "1W",
+      "group": "sector_performance",
+      "ref": "md:sector_performance.Energy.1W|abs",
+      "text": "9.10%",
+      "value": -9.1
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-15",
+      "field": "open",
+      "group": "bar",
+      "ref": "id:S&P 500.open",
+      "text": "7,019",
+      "value": 7019.080078125
+     },
+     {
+      "asset": "S&P 500",
+      "date": "2026-12-15",
+      "field": "open_to_low_pct",
+      "group": "bar",
+      "ref": "id:S&P 500.open_to_low_pct|abs",
+      "text": "1.79%",
+      "value": -1.7894096699036632
+     },
+     {
+      "asset": "Nasdaq",
+      "date": "2026-12-15",
+      "field": "open_to_low_pct",
+      "group": "bar",
+      "ref": "id:Nasdaq.open_to_low_pct|abs",
+      "text": "1.76%",
+      "value": -1.7642018924951097
+     },
+     {
+      "asset": "Energy",
+      "date": "2026-12-15",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Energy].contribution",
+      "text": "-0.07%p",
+      "value": -0.07
+     },
+     {
+      "asset": "Technology",
+      "date": "2026-12-15",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Technology].contribution",
+      "text": "-0.26%p",
+      "value": -0.26
+     },
+     {
+      "asset": "Consumer Discretionary",
+      "date": "2026-12-15",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Consumer Discretionary].contribution",
+      "text": "-0.21%p",
+      "value": -0.21
+     },
+     {
+      "asset": "Financials",
+      "date": "2026-12-15",
+      "field": "contribution",
+      "group": "contrib_row",
+      "ref": "md:price_context.sector_contribution.rows[Financials].contribution",
+      "text": "-0.17%p",
+      "value": -0.17
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "index_change",
+      "group": "contrib",
+      "ref": "md:price_context.sector_contribution.index_change",
+      "text": "-1.30%",
+      "value": -1.3
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "residual",
+      "group": "contrib",
+      "ref": "md:price_context.sector_contribution.residual",
+      "text": "-0.19%p",
+      "value": -0.19
+     },
+     {
+      "asset": "equity_rates",
+      "date": "2026-12-15",
+      "field": "prior",
+      "group": "corr",
+      "ref": "md:price_context.correlations[equity_rates].prior",
+      "text": "-0.385",
+      "value": -0.385
+     },
+     {
+      "asset": "equity_rates",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "corr",
+      "ref": "md:price_context.correlations[equity_rates].value",
+      "text": "+0.316",
+      "value": 0.316
+     },
+     {
+      "asset": "2Y",
+      "date": "2026-12-15",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.2Y.level",
+      "text": "4.681%",
+      "value": 4.681
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-15",
+      "field": "bp",
+      "group": "yields",
+      "ref": "md:yields.10Y.bp|abs",
+      "text": "1.8bp",
+      "value": -1.7999999999999794
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-15",
+      "field": "level",
+      "group": "yields",
+      "ref": "md:yields.10Y.level",
+      "text": "4.831%",
+      "value": 4.831
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.10Y.bp,md:yields.2Y.bp)",
+      "text": "2.0bp",
+      "value": 2.000000000000046
+     },
+     {
+      "asset": "spread_2s10s_bp",
+      "date": "2026-12-15",
+      "field": "spread_2s10s_bp",
+      "group": "spread",
+      "ref": "md:spread_2s10s_bp",
+      "text": "15.0bp",
+      "value": 15.000000000000036
+     },
+     {
+      "asset": "spread_5s30s_bp",
+      "date": "2026-12-15",
+      "field": "spread_5s30s_bp",
+      "group": "spread",
+      "ref": "md:spread_5s30s_bp",
+      "text": "57.1bp",
+      "value": 57.09999999999997
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.2Y.level,md:yields.2Y.week_ago)|abs",
+      "text": "14.5bp",
+      "value": -0.14499999999999957
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:yields.10Y.level,md:yields.10Y.week_ago)|abs",
+      "text": "18.9bp",
+      "value": -0.18899999999999917
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-14",
+      "field": "nominal_chg_1d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.nominal_chg_1d_bp|abs",
+      "text": "2bp",
+      "value": -2.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-14",
+      "field": "real_chg_1d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.real_chg_1d_bp|abs",
+      "text": "1bp",
+      "value": -1.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-14",
+      "field": "breakeven_chg_1d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.breakeven_chg_1d_bp|abs",
+      "text": "1bp",
+      "value": -1.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-14",
+      "field": "nominal_chg_5d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.nominal_chg_5d_bp|abs",
+      "text": "15bp",
+      "value": -15.0
+     },
+     {
+      "asset": "10Y",
+      "date": "2026-12-14",
+      "field": "real_chg_5d_bp",
+      "group": "decomp",
+      "ref": "md:yield_drivers.decomposition.10Y.real_chg_5d_bp|abs",
+      "text": "11bp",
+      "value": -11.0
+     },
+     {
+      "asset": "",
+      "date": "2026-12-14",
+      "field": "nominal",
+      "group": "5y5y",
+      "ref": "md:price_context.forward_5y5y.nominal",
+      "text": "5.02%",
+      "value": 5.02
+     },
+     {
+      "asset": "",
+      "date": "2026-12-14",
+      "field": "real",
+      "group": "5y5y",
+      "ref": "md:price_context.forward_5y5y.real",
+      "text": "2.93%",
+      "value": 2.93
+     },
+     {
+      "asset": "DXY",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "fx",
+      "ref": "md:fx.DXY.pct|abs",
+      "text": "0.12%",
+      "value": -0.11707884499878585
+     },
+     {
+      "asset": "USD/KRW",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "fx",
+      "ref": "md:fx.USD/KRW.pct",
+      "text": "1.23%",
+      "value": 1.2314590354523203
+     },
+     {
+      "asset": "USD/KRW",
+      "date": "2026-12-15",
+      "field": "last",
+      "group": "fx",
+      "ref": "md:fx.USD/KRW.last",
+      "text": "1,340.76원",
+      "value": 1340.760009765625
+     },
+     {
+      "asset": "USD/KRW",
+      "date": "2026-12-15",
+      "field": "chg",
+      "group": "fx",
+      "ref": "md:fx.USD/KRW.chg",
+      "text": "16.31원",
+      "value": 16.31005859375
+     },
+     {
+      "asset": "USD/KRW",
+      "date": "2026-12-15",
+      "field": "multiple",
+      "group": "moves",
+      "ref": "md:price_context.moves.USD/KRW.multiple",
+      "text": "2.1배",
+      "value": 2.1
+     },
+     {
+      "asset": "USD/JPY",
+      "date": "2026-12-15",
+      "field": "high",
+      "group": "bar",
+      "ref": "id:USD/JPY.high",
+      "text": "162.14엔",
+      "value": 162.13999938964844
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.chg_1w|abs",
+      "text": "12.5bp",
+      "value": -12.5
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-15",
+      "field": "pct",
+      "group": "commodities",
+      "ref": "md:commodities.WTI.pct|abs",
+      "text": "2.03%",
+      "value": -2.0281711018536486
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-15",
+      "field": "last",
+      "group": "commodities",
+      "ref": "md:commodities.WTI.last",
+      "text": "75.84달러",
+      "value": 75.83999633789062
+     },
+     {
+      "asset": "WTI",
+      "date": "2026-12-15",
+      "field": "low",
+      "group": "bar",
+      "ref": "id:WTI.low",
+      "text": "75.57달러",
+      "value": 75.56999969482422
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "diff",
+      "group": "diff",
+      "ref": "dv:diff(md:commodities.Brent.last,md:commodities.WTI.last)",
+      "text": "5.80달러",
+      "value": 5.8000030517578125
+     },
+     {
+      "asset": "Gold",
+      "date": "2026-12-15",
+      "field": "low",
+      "group": "bar",
+      "ref": "id:Gold.low",
+      "text": "3,693달러",
+      "value": 3693.0
+     },
+     {
+      "asset": "Gold",
+      "date": "2026-12-15",
+      "field": "high",
+      "group": "bar",
+      "ref": "id:Gold.high",
+      "text": "3,748.20달러",
+      "value": 3748.199951171875
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "growth_score",
+      "group": "score",
+      "ref": "mm:growth_score",
+      "text": "0.104",
+      "value": 0.104
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "inflation_score",
+      "group": "score",
+      "ref": "mm:inflation_score",
+      "text": "0.60",
+      "value": 0.6
+     },
+     {
+      "asset": "spy_trailing_pe",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "ratio",
+      "ref": "ml:rows.spy_trailing_pe.value",
+      "text": "20.89배",
+      "value": 20.8883
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.move.value",
+      "text": "92.60",
+      "value": 92.6031
+     },
+     {
+      "asset": "spread_jp_2y",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_2y.value",
+      "text": "286.1bp",
+      "value": 286.1
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.value",
+      "text": "2.81달러",
+      "value": 2.81
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.chg_1m|abs",
+      "text": "4.09달러",
+      "value": -4.09
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.gvz.value",
+      "text": "29.15",
+      "value": 29.15
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.move.value",
+      "text": "92.60",
+      "value": 92.6031
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-15",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.move.pctile",
+      "text": "69%",
+      "value": 68.8
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.move.chg_1w",
+      "text": "-0.91",
+      "value": -0.9069
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.move.chg_1m",
+      "text": "-6.19",
+      "value": -6.1869
+     },
+     {
+      "asset": "move",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.move.prev",
+      "text": "92.36",
+      "value": 92.36
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.gvz.value",
+      "text": "29.15",
+      "value": 29.15
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-15",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.gvz.pctile",
+      "text": "84%",
+      "value": 84.4
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.gvz.chg_1w",
+      "text": "-0.49",
+      "value": -0.49
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.gvz.chg_1m",
+      "text": "+3.80",
+      "value": 3.8
+     },
+     {
+      "asset": "gvz",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.gvz.prev",
+      "text": "30.58",
+      "value": 30.58
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.value",
+      "text": "+167bp",
+      "value": 166.7
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.chg_1w",
+      "text": "-13bp",
+      "value": -12.5
+     },
+     {
+      "asset": "spread_jp_2y",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_2y.value",
+      "text": "+286bp",
+      "value": 286.1
+     },
+     {
+      "asset": "spread_jp_2y",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.spread_jp_2y.chg_1w",
+      "text": "-12bp",
+      "value": -12.1
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.vix.value",
+      "text": "25.40",
+      "value": 25.4
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-15",
+      "field": "pctile",
+      "group": "pctile",
+      "ref": "ml:rows.vix.pctile",
+      "text": "92%",
+      "value": 92.1
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "index",
+      "ref": "ml:rows.vix.chg_1w",
+      "text": "+3.57",
+      "value": 3.57
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.vix.chg_1m",
+      "text": "+6.10",
+      "value": 6.1
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.vix.prev",
+      "text": "24.61",
+      "value": 24.61
+     },
+     {
+      "asset": "spy_trailing_pe",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "ratio",
+      "ref": "ml:rows.spy_trailing_pe.value",
+      "text": "20.89배",
+      "value": 20.8883
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.value",
+      "text": "+2.81달러",
+      "value": 2.81
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.chg_1w",
+      "text": "-1.93달러",
+      "value": -1.93
+     },
+     {
+      "asset": "wti_m1_m6",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "usd",
+      "ref": "ml:rows.wti_m1_m6.chg_1m",
+      "text": "-4.09달러",
+      "value": -4.09
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.value",
+      "text": "3.63%",
+      "value": 3.6257
+     },
+     {
+      "asset": "core_pce_6m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_6m.value",
+      "text": "2.99%",
+      "value": 2.985
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.value",
+      "text": "4.24%",
+      "value": 4.2354
+     },
+     {
+      "asset": "PPI Final Demand MoM",
+      "date": "2026-12-15",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[PPI Final Demand MoM].actual",
+      "text": "-0.13%",
+      "value": -0.13
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.value",
+      "text": "3.63%",
+      "value": 3.6257
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.core_pce_3m.gap",
+      "text": "+1.63%p",
+      "value": 1.6257
+     },
+     {
+      "asset": "core_pce_3m",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_3m.prev",
+      "text": "2.99%",
+      "value": 2.9874
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_yoy.value",
+      "text": "3.26%",
+      "value": 3.2611
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_yoy.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.core_pce_yoy.gap",
+      "text": "+1.26%p",
+      "value": 1.2611
+     },
+     {
+      "asset": "core_pce_yoy",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.core_pce_yoy.prev",
+      "text": "3.14%",
+      "value": 3.1424
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.value",
+      "text": "4.24%",
+      "value": 4.2354
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.benchmark",
+      "text": "2.00%",
+      "value": 2.0
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.supercore_pce_3m.gap",
+      "text": "+2.24%p",
+      "value": 2.2354
+     },
+     {
+      "asset": "supercore_pce_3m",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.supercore_pce_3m.prev",
+      "text": "3.32%",
+      "value": 3.3192
+     },
+     {
+      "asset": "infl_exp_1y",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.infl_exp_1y.value",
+      "text": "3.31%",
+      "value": 3.3146
+     },
+     {
+      "asset": "infl_exp_1y",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.infl_exp_1y.prev",
+      "text": "3.04%",
+      "value": 3.0441
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.unrate.value",
+      "text": "4.0%",
+      "value": 4.0
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.unrate.gap|abs",
+      "text": "0.2%p",
+      "value": -0.2
+     },
+     {
+      "asset": "share_health",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.share_health.value",
+      "text": "61.3%",
+      "value": 61.3475
+     },
+     {
+      "asset": "u6",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.u6.prev",
+      "text": "7.9%",
+      "value": 7.9
+     },
+     {
+      "asset": "u6",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.u6.value",
+      "text": "7.5%",
+      "value": 7.5
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.unrate.value",
+      "text": "4.00%",
+      "value": 4.0
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "pct",
+      "ref": "ml:rows.unrate.benchmark",
+      "text": "4.20%",
+      "value": 4.2
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "pp",
+      "ref": "ml:rows.unrate.gap",
+      "text": "-0.20%p",
+      "value": -0.2
+     },
+     {
+      "asset": "unrate",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.unrate.prev",
+      "text": "4.10%",
+      "value": 4.1
+     },
+     {
+      "asset": "vu_ratio",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "ratio",
+      "ref": "ml:rows.vu_ratio.value",
+      "text": "1.09배",
+      "value": 1.0949
+     },
+     {
+      "asset": "vu_ratio",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "ratio",
+      "ref": "ml:rows.vu_ratio.prev",
+      "text": "1.06배",
+      "value": 1.0585
+     },
+     {
+      "asset": "payroll_3m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "persons_k",
+      "ref": "ml:rows.payroll_3m.value",
+      "text": "+141K",
+      "value": 141.0
+     },
+     {
+      "asset": "payroll_3m",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "persons_k",
+      "ref": "ml:rows.payroll_3m.prev",
+      "text": "+333K",
+      "value": 333.0
+     },
+     {
+      "asset": "eci_wages_yoy",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.eci_wages_yoy.value",
+      "text": "3.12%",
+      "value": 3.1175
+     },
+     {
+      "asset": "eci_wages_yoy",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.eci_wages_yoy.prev",
+      "text": "3.14%",
+      "value": 3.1383
+     },
+     {
+      "asset": "gdpnow",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.gdpnow.value",
+      "text": "1.51%",
+      "value": 1.508
+     },
+     {
+      "asset": "gdpnow",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.gdpnow.value",
+      "text": "1.51%",
+      "value": 1.508
+     },
+     {
+      "asset": "saving_rate",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.saving_rate.value",
+      "text": "4.10%",
+      "value": 4.1
+     },
+     {
+      "asset": "saving_rate",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.saving_rate.prev",
+      "text": "3.60%",
+      "value": 3.6
+     },
+     {
+      "asset": "mortgage30",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.mortgage30.value",
+      "text": "7.23%",
+      "value": 7.23
+     },
+     {
+      "asset": "mortgage30",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.mortgage30.prev",
+      "text": "7.21%",
+      "value": 7.21
+     },
+     {
+      "asset": "ism_manufacturing",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.ism_manufacturing.value",
+      "text": "55.4",
+      "value": 55.4
+     },
+     {
+      "asset": "ism_manufacturing",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "index",
+      "ref": "ml:rows.ism_manufacturing.benchmark",
+      "text": "50.0",
+      "value": 50.0
+     },
+     {
+      "asset": "ism_manufacturing",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "index",
+      "ref": "ml:rows.ism_manufacturing.gap",
+      "text": "+5.4",
+      "value": 5.4
+     },
+     {
+      "asset": "ism_manufacturing",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.ism_manufacturing.prev",
+      "text": "55.5",
+      "value": 55.5
+     },
+     {
+      "asset": "ism_services",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.ism_services.value",
+      "text": "55.8",
+      "value": 55.8
+     },
+     {
+      "asset": "ism_services",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "index",
+      "ref": "ml:rows.ism_services.benchmark",
+      "text": "50.0",
+      "value": 50.0
+     },
+     {
+      "asset": "ism_services",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "index",
+      "ref": "ml:rows.ism_services.gap",
+      "text": "+5.8",
+      "value": 5.8
+     },
+     {
+      "asset": "ism_services",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.ism_services.prev",
+      "text": "54.5",
+      "value": 54.5
+     },
+     {
+      "asset": "sp_manufacturing",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.sp_manufacturing.value",
+      "text": "53.8",
+      "value": 53.8
+     },
+     {
+      "asset": "sp_manufacturing",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "index",
+      "ref": "ml:rows.sp_manufacturing.benchmark",
+      "text": "50.0",
+      "value": 50.0
+     },
+     {
+      "asset": "sp_manufacturing",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "index",
+      "ref": "ml:rows.sp_manufacturing.gap",
+      "text": "+3.8",
+      "value": 3.8
+     },
+     {
+      "asset": "sp_manufacturing",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.sp_manufacturing.prev",
+      "text": "54.9",
+      "value": 54.9
+     },
+     {
+      "asset": "sp_services",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.sp_services.value",
+      "text": "53.8",
+      "value": 53.8
+     },
+     {
+      "asset": "sp_services",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "index",
+      "ref": "ml:rows.sp_services.benchmark",
+      "text": "50.0",
+      "value": 50.0
+     },
+     {
+      "asset": "sp_services",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "index",
+      "ref": "ml:rows.sp_services.gap",
+      "text": "+3.8",
+      "value": 3.8
+     },
+     {
+      "asset": "sp_services",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.sp_services.prev",
+      "text": "56.1",
+      "value": 56.1
+     },
+     {
+      "asset": "sp_composite",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.sp_composite.value",
+      "text": "53.7",
+      "value": 53.7
+     },
+     {
+      "asset": "sp_composite",
+      "date": "2026-12-15",
+      "field": "benchmark",
+      "group": "index",
+      "ref": "ml:rows.sp_composite.benchmark",
+      "text": "50.0",
+      "value": 50.0
+     },
+     {
+      "asset": "sp_composite",
+      "date": "2026-12-15",
+      "field": "gap",
+      "group": "index",
+      "ref": "ml:rows.sp_composite.gap",
+      "text": "+3.7",
+      "value": 3.7
+     },
+     {
+      "asset": "sp_composite",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.sp_composite.prev",
+      "text": "55.9",
+      "value": 55.9
+     },
+     {
+      "asset": "cb_confidence",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.cb_confidence.value",
+      "text": "103.3",
+      "value": 103.3
+     },
+     {
+      "asset": "cb_confidence",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.cb_confidence.prev",
+      "text": "91.9",
+      "value": 91.9
+     },
+     {
+      "asset": "real_ahe_yoy",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.real_ahe_yoy.value|abs",
+      "text": "0.73%",
+      "value": -0.7322
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-14",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.chg_1m",
+      "text": "58bp",
+      "value": 58.0
+     },
+     {
+      "asset": "real_policy_rate",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.real_policy_rate.value",
+      "text": "0.83%",
+      "value": 0.8254
+     },
+     {
+      "asset": "policy_vs_rstar",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pp",
+      "ref": "ml:rows.policy_vs_rstar.value",
+      "text": "-0.57%p",
+      "value": -0.5746
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-14",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.value",
+      "text": "1,374bp",
+      "value": 1374.0
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-14",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.chg_1w",
+      "text": "+10bp",
+      "value": 10.0
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-14",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.chg_1m",
+      "text": "+58bp",
+      "value": 58.0
+     },
+     {
+      "asset": "ccc_oas",
+      "date": "2026-12-14",
+      "field": "prev",
+      "group": "bp",
+      "ref": "ml:rows.ccc_oas.prev",
+      "text": "1,380bp",
+      "value": 1380.0
+     },
+     {
+      "asset": "sloos_ci_large",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.sloos_ci_large.value",
+      "text": "1.70%",
+      "value": 1.7
+     },
+     {
+      "asset": "sloos_ci_large",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "pct",
+      "ref": "ml:rows.sloos_ci_large.prev",
+      "text": "0.00%",
+      "value": 0.0
+     },
+     {
+      "asset": "nfci",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "index",
+      "ref": "ml:rows.nfci.value",
+      "text": "-0.42",
+      "value": -0.422
+     },
+     {
+      "asset": "nfci",
+      "date": "2026-12-15",
+      "field": "prev",
+      "group": "index",
+      "ref": "ml:rows.nfci.prev",
+      "text": "-0.42",
+      "value": -0.423
+     },
+     {
+      "asset": "fed_target_lower",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_lower.value",
+      "text": "4.00%",
+      "value": 4.0
+     },
+     {
+      "asset": "fed_target_upper",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.fed_target_upper.value",
+      "text": "4.25%",
+      "value": 4.25
+     },
+     {
+      "asset": "real_policy_rate",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.real_policy_rate.value",
+      "text": "0.83%",
+      "value": 0.8254
+     },
+     {
+      "asset": "r_star_sep",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.r_star_sep.value",
+      "text": "1.40%",
+      "value": 1.4
+     },
+     {
+      "asset": "Core CPI MoM",
+      "date": "2026-12-15",
+      "field": "actual",
+      "group": "ind",
+      "ref": "mm:indicators[Core CPI MoM].actual",
+      "text": "0.24%",
+      "value": 0.24
+     },
+     {
+      "asset": "ff_post_m2",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m2.value",
+      "text": "4.511%",
+      "value": 4.5111
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_implied_6m.value",
+      "text": "4.615%",
+      "value": 4.615
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.value",
+      "text": "49bp",
+      "value": 49.0
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_post_m1.value",
+      "text": "4.35%",
+      "value": 4.345
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.ff_post_m1.chg_1w",
+      "text": "+0.03%p",
+      "value": 0.025
+     },
+     {
+      "asset": "ff_post_m1",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "pp",
+      "ref": "ml:rows.ff_post_m1.chg_1m",
+      "text": "+0.01%p",
+      "value": 0.005
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.value",
+      "text": "+22bp",
+      "value": 22.0
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.chg_1w",
+      "text": "+3bp",
+      "value": 2.5
+     },
+     {
+      "asset": "ff_gap_m1",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_m1.chg_1m",
+      "text": "+1bp",
+      "value": 0.5
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "pct",
+      "ref": "ml:rows.ff_implied_6m.value",
+      "text": "4.62%",
+      "value": 4.615
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "pp",
+      "ref": "ml:rows.ff_implied_6m.chg_1w",
+      "text": "-0.05%p",
+      "value": -0.05
+     },
+     {
+      "asset": "ff_implied_6m",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "pp",
+      "ref": "ml:rows.ff_implied_6m.chg_1m",
+      "text": "-0.06%p",
+      "value": -0.06
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.value",
+      "text": "+49bp",
+      "value": 49.0
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-15",
+      "field": "chg_1w",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.chg_1w",
+      "text": "-5bp",
+      "value": -5.0
+     },
+     {
+      "asset": "ff_gap_6m",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_6m.chg_1m",
+      "text": "-6bp",
+      "value": -6.0
+     },
+     {
+      "asset": "ff_gap_3m",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.ff_gap_3m.value",
+      "text": "29.5bp",
+      "value": 29.5
+     },
+     {
+      "asset": "vix",
+      "date": "2026-12-15",
+      "field": "chg_1m",
+      "group": "index",
+      "ref": "ml:rows.vix.chg_1m",
+      "text": "6.1",
+      "value": 6.1
+     },
+     {
+      "asset": "spread_de_2y",
+      "date": "2026-12-15",
+      "field": "value",
+      "group": "bp",
+      "ref": "ml:rows.spread_de_2y.value",
+      "text": "166.7bp",
+      "value": 166.7
+     },
+     {
+      "asset": "",
+      "date": "2026-12-15",
+      "field": "held",
+      "group": "regime",
+      "ref": "fb:market_regime.sessions_held",
+      "text": "21거래일",
+      "value": 21.0
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-15",
+      "field": "rel_3m_chg_pp",
+      "group": "units",
+      "ref": "fb:units[software].rel_3m_chg_pp|abs",
+      "text": "5.07%p",
+      "value": -5.07
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-15",
+      "field": "rel_3m",
+      "group": "units",
+      "ref": "fb:units[software].rel_3m",
+      "text": "+0.49%p",
+      "value": 0.49
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-15",
+      "field": "rank_5d",
+      "group": "units",
+      "ref": "fb:units[software].rank_5d",
+      "text": "8위",
+      "value": 8.0
+     },
+     {
+      "asset": "software",
+      "date": "2026-12-15",
+      "field": "rank",
+      "group": "units",
+      "ref": "fb:units[software].rank",
+      "text": "13위",
+      "value": 13.0
+     },
+     {
+      "asset": "energy",
+      "date": "2026-12-15",
+      "field": "rel_3m_chg_pp",
+      "group": "units",
+      "ref": "fb:units[energy].rel_3m_chg_pp|abs",
+      "text": "3.32%p",
+      "value": -3.32
+     },
+     {
+      "asset": "semis",
+      "date": "2026-12-15",
+      "field": "rel_3m_chg_pp",
+      "group": "units",
+      "ref": "fb:units[semis].rel_3m_chg_pp",
+      "text": "5.14%p",
+      "value": 5.14
+     },
+     {
+      "asset": "semis",
+      "date": "2026-12-15",
+      "field": "rel_3m",
+      "group": "units",
+      "ref": "fb:units[semis].rel_3m",
+      "text": "-16.47%p",
+      "value": -16.47
+     },
+     {
+      "asset": "semis",
+      "date": "2026-12-15",
+      "field": "rank",
+      "group": "units",
+      "ref": "fb:units[semis].rank",
+      "text": "24위",
+      "value": 24.0
+     },
+     {
+      "asset": "hy_spread",
+      "date": "2026-12-14",
+      "field": "chg_5d_bp",
+      "group": "risk",
+      "ref": "fb:risk.hy_spread.chg_5d_bp",
+      "text": "22bp",
+      "value": 22.0
+     }
+    ],
+    "first_sha256": "f923a698a15f6c545177536508a0ce792441f6d5f73fa894459ad090e8358b2a",
+    "history": {
+     "ambiguous": 46,
+     "first_unknown": 152,
+     "fixed": 0,
+     "gone": 8,
+     "gone_printed": [
+      "-3.56%",
+      "2030회",
+      "0.3%",
+      "0.1%",
+      "0.4%",
+      "64.8%",
+      "0bp",
+      "0.2%"
+     ],
+     "still": 98
+    },
+    "history_why": "",
+    "removal": {
+     "ambiguous_absent": 0,
+     "followed": 345,
+     "gone": 15,
+     "listed": 38,
+     "matched": 15,
+     "reasons": {
+      "문장 고쳐 씀": 37,
+      "출처 없음": 1
+     },
+     "unlisted": []
+    },
+    "runs": {
+     "article": 0,
+     "data": 193,
+     "excluded": 652,
+     "level": 0,
+     "table": 675,
+     "telegram": 1,
+     "total": 1675,
+     "unknown": 145,
+     "web": 9
+    },
+    "unknown": [
+     {
+      "text": "4.35% — 연방기금 선물에 반영된 1월 27일 회의 직후 금리는 전날 ·에서 ·로 소폭 내렸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "8.8bp — 2년물은 그날보다 · 하락했지만 1월 회의 직후 내재금리는 당시 ·보다 오히려 높다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4.32% — 2년물은 그날보다 · 하락했지만 1월 회의 직후 내재금리는 당시 ·보다 오히려 높다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2.255%p — 15일 엔비디아 수익률은 S&P 500을 · 밑돌았고, 메모리·저장장치·광통신·전력설비 업체 ·의 동일가중",
+      "why": "표식 없음"
+     },
+     {
+      "text": "-0.194% — 15일 엔비디아 수익률은 S&P 500을 · 밑돌았고, 메모리·저장장치·광통신·전력설비 업체 ·의 동일가중",
+      "why": "표식 없음"
+     },
+     {
+      "text": "0.297%p — 15일에는 전력설비주가 뒤처졌지만 11일 종가부터 누적하면 오히려 · 앞선다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "10 — 12월 ·~15일 미 국채 2년물 변화는 (· − ·) × · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4.681% — 12월 ·~15일 미 국채 2년물 변화는 (· − ·) × · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4.769% — 12월 ·~15일 미 국채 2년물 변화는 (· − ·) × · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "100 — 12월 ·~15일 미 국채 2년물 변화는 (· − ·) × · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "-8.8bp — 12월 ·~15일 미 국채 2년물 변화는 (· − ·) × · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "14 — ·~15일 엔비디아와 S&P 500의 수익률 차이는 (· ÷ · − · ÷ ·) × · ≈ ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "119.22 — ·~15일 엔비디아와 S&P 500의 수익률 차이는 (· ÷ · − · ÷ ·) × · ≈ ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "123.62 — ·~15일 엔비디아와 S&P 500의 수익률 차이는 (· ÷ · − · ÷ ·) × · ≈ ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6,893.46 — ·~15일 엔비디아와 S&P 500의 수익률 차이는 (· ÷ · − · ÷ ·) × · ≈ ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6,984.58 — ·~15일 엔비디아와 S&P 500의 수익률 차이는 (· ÷ · − · ÷ ·) × · ≈ ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "100 — ·~15일 엔비디아와 S&P 500의 수익률 차이는 (· ÷ · − · ÷ ·) × · ≈ ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "-2.255%p — ·~15일 엔비디아와 S&P 500의 수익률 차이는 (· ÷ · − · ÷ ·) × · ≈ ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5개 — 공급망 수익률은 마이크론·웨스턴디지털·시게이트와 아래 전력설비·광통신 ·사의 등락률을 단순 평균했다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "11 — ·~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차",
+      "why": "표식 없음"
+     },
+     {
+      "text": "0.369% — ·~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차",
+      "why": "표식 없음"
+     },
+     {
+      "text": "0.072% — ·~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차",
+      "why": "표식 없음"
+     },
+     {
+      "text": "0.297%p — ·~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4.769% — 2년물 · → ·, 1월 내재금리 · → ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4.681% — 2년물 · → ·, 1월 내재금리 · → ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4.32% — 2년물 · → ·, 1월 내재금리 · → ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4.345% — 2년물 · → ·, 1월 내재금리 · → ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4.674% — 2년물 · 이하면 하락 전망 지지, · 이상이면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4.864% — 2년물 · 이하면 하락 전망 지지, · 이상이면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4.27% — 정책 기대 변화는 1월 내재금리 · 이하도 필요하다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "+0.297%p — 11일 종가 이후 광통신·네트워크 대비 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "두 업종 — ·의 동일가중 누적 수익률 차이가 · 이하면 지지, · 이상이면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "-6.55%p — ·의 동일가중 누적 수익률 차이가 · 이하면 지지, · 이상이면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "+6.55%p — ·의 동일가중 누적 수익률 차이가 · 이하면 지지, · 이상이면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "123.62달러 — 14일 종가 ·, S&P 500은 ·에서 출발해 상대수익률 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "6,984.58 — 14일 종가 ·, S&P 500은 ·에서 출발해 상대수익률 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "-2.255%p — 14일 종가 ·, S&P 500은 ·에서 출발해 상대수익률 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "-4.78%p — S&P 500 대비 · 이하면 지지, · 이상이면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "+4.78%p — S&P 500 대비 · 이하면 지지, · 이상이면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "8개 — 엔비디아에 위험이 집중됐다면 공급망 ·사의 동일가중 수익률도 엔비디아보다 높아야 한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "+3.95%p — S&P 500 대비 · 이상이면 지지, · 이하면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "-3.95%p — S&P 500 대비 · 이상이면 지지, · 이하면 약화한다.",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "30분 — S&P 500 시가는 ·였으나 마지막 ·에는 시가보다 · 낮은 수준까지 밀렸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "8 — 12월 ·~15일에는 2년물 금리가 ·, 10년물은 · 하락해 두 만기 사이에서는 불 플래트닝이 나타났다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2 — 주가 하락과 함께 매수세가 몰렸다고 보도된 만기는 ·~5년물이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "-3.56% — 엔비디아(·)는 S&P 500보다 낙폭이 컸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1.50% — 애플은 · 하락했다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "+9.86% — 오라클(·)은 14일 장 마감 후 발표한 실적에서 클라우드 매출이 전년 동기보다 · 늘어 시장 예상을 웃돌았",
+      "why": "표식 없음"
+     },
+     {
+      "text": "+1.00% — 테슬라(·)는 유럽연합 회원국 다수가 운전자 보조 시스템 사용에 찬성표를 던졌다는 소식에 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "일곱 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "셋 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "셋 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "9개 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4개 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2개 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1개 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3개 — 고용 보합 · 중 ·이 개선, 하나가 악화, ·은 보합 생산·활동 악화 · 중 · 소비 개선 · 중 · 물가",
+      "why": "표식 없음"
+     },
+     {
+      "text": "87 — 주식 중립 ·영업일 채권 우호 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4 — 주식 중립 ·영업일 채권 우호 ·영업일 FX 중립 ·영업일 에너지 중립 ·영업일 귀금속 중립 ·영업일 메모리",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_all": [
+     {
+      "n": "4.35%",
+      "s": "연방기금 선물에 반영된 1월 27일 회의 직후 금리는 전날 4.35%에서 4.345%로 소폭 내렸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "8.8bp",
+      "s": "2년물은 그날보다 8.8bp 하락했지만 1월 회의 직후 내재금리는 당시 4.32%보다 오히려 높다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.32%",
+      "s": "2년물은 그날보다 8.8bp 하락했지만 1월 회의 직후 내재금리는 당시 4.32%보다 오히려 높다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2.255%p",
+      "s": "15일 엔비디아 수익률은 S&P 500을 2.255%p 밑돌았고, 메모리·저장장치·광통신·전력설비 업체 8곳의 동일가중 수익률은 -0.194%에 그쳤다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "-0.194%",
+      "s": "15일 엔비디아 수익률은 S&P 500을 2.255%p 밑돌았고, 메모리·저장장치·광통신·전력설비 업체 8곳의 동일가중 수익률은 -0.194%에 그쳤다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0.297%p",
+      "s": "15일에는 전력설비주가 뒤처졌지만 11일 종가부터 누적하면 오히려 0.297%p 앞선다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "10",
+      "s": "12월 10~15일 미 국채 2년물 변화는 (4.681% − 4.769%) × 100 = -8.8bp다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.681%",
+      "s": "12월 10~15일 미 국채 2년물 변화는 (4.681% − 4.769%) × 100 = -8.8bp다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.769%",
+      "s": "12월 10~15일 미 국채 2년물 변화는 (4.681% − 4.769%) × 100 = -8.8bp다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "100",
+      "s": "12월 10~15일 미 국채 2년물 변화는 (4.681% − 4.769%) × 100 = -8.8bp다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "-8.8bp",
+      "s": "12월 10~15일 미 국채 2년물 변화는 (4.681% − 4.769%) × 100 = -8.8bp다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "14",
+      "s": "14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "119.22",
+      "s": "14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "123.62",
+      "s": "14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6,893.46",
+      "s": "14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6,984.58",
+      "s": "14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "100",
+      "s": "14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "-2.255%p",
+      "s": "14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5개",
+      "s": "공급망 수익률은 마이크론·웨스턴디지털·시게이트와 아래 전력설비·광통신 5개사의 등락률을 단순 평균했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "11",
+      "s": "11~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차이는 0.369% − 0.072% = 0.297%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0.369%",
+      "s": "11~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차이는 0.369% − 0.072% = 0.297%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0.072%",
+      "s": "11~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차이는 0.369% − 0.072% = 0.297%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0.297%p",
+      "s": "11~15일 전력설비(GE 버노바·버티브)와 광통신·네트워크(마벨·코히런트·루멘텀)의 동일가중 누적 수익률 차이는 0.369% − 0.072% = 0.297%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.769%",
+      "s": "2년물 4.769% → 4.681%, 1월 내재금리 4.32% → 4.345%",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.681%",
+      "s": "2년물 4.769% → 4.681%, 1월 내재금리 4.32% → 4.345%",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.32%",
+      "s": "2년물 4.769% → 4.681%, 1월 내재금리 4.32% → 4.345%",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.345%",
+      "s": "2년물 4.769% → 4.681%, 1월 내재금리 4.32% → 4.345%",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.674%",
+      "s": "2년물 4.674% 이하면 하락 전망 지지, 4.864% 이상이면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.864%",
+      "s": "2년물 4.674% 이하면 하락 전망 지지, 4.864% 이상이면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4.27%",
+      "s": "정책 기대 변화는 1월 내재금리 4.27% 이하도 필요하다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+0.297%p",
+      "s": "11일 종가 이후 광통신·네트워크 대비 +0.297%p",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "두 업종",
+      "s": "두 업종의 동일가중 누적 수익률 차이가 -6.55%p 이하면 지지, +6.55%p 이상이면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-6.55%p",
+      "s": "두 업종의 동일가중 누적 수익률 차이가 -6.55%p 이하면 지지, +6.55%p 이상이면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+6.55%p",
+      "s": "두 업종의 동일가중 누적 수익률 차이가 -6.55%p 이하면 지지, +6.55%p 이상이면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "123.62달러",
+      "s": "14일 종가 123.62달러, S&P 500은 6,984.58에서 출발해 상대수익률 -2.255%p",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "6,984.58",
+      "s": "14일 종가 123.62달러, S&P 500은 6,984.58에서 출발해 상대수익률 -2.255%p",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-2.255%p",
+      "s": "14일 종가 123.62달러, S&P 500은 6,984.58에서 출발해 상대수익률 -2.255%p",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-4.78%p",
+      "s": "S&P 500 대비 -4.78%p 이하면 지지, +4.78%p 이상이면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+4.78%p",
+      "s": "S&P 500 대비 -4.78%p 이하면 지지, +4.78%p 이상이면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "8개",
+      "s": "엔비디아에 위험이 집중됐다면 공급망 8개사의 동일가중 수익률도 엔비디아보다 높아야 한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+3.95%p",
+      "s": "S&P 500 대비 +3.95%p 이상이면 지지, -3.95%p 이하면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-3.95%p",
+      "s": "S&P 500 대비 +3.95%p 이상이면 지지, -3.95%p 이하면 약화한다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "30분",
+      "s": "S&P 500 시가는 7,019였으나 마지막 30분에는 시가보다 1.79% 낮은 수준까지 밀렸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "8",
+      "s": "12월 8~15일에는 2년물 금리가 14.5bp, 10년물은 18.9bp 하락해 두 만기 사이에서는 불 플래트닝이 나타났다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2",
+      "s": "주가 하락과 함께 매수세가 몰렸다고 보도된 만기는 2~5년물이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "-3.56%",
+      "s": "엔비디아(-3.56%)는 S&P 500보다 낙폭이 컸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1.50%",
+      "s": "애플은 1.50% 하락했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+9.86%",
+      "s": "오라클(+9.86%)은 14일 장 마감 후 발표한 실적에서 클라우드 매출이 전년 동기보다 80% 늘어 시장 예상을 웃돌았다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+1.00%",
+      "s": "테슬라(+1.00%)는 유럽연합 회원국 다수가 운전자 보조 시스템 사용에 찬성표를 던졌다는 소식에 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "일곱",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "셋",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "셋",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "9개",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4개",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2개",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1개",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3개",
+      "s": "고용 보합 일곱 중 셋이 개선, 하나가 악화, 셋은 보합 생산·활동 악화 9개 중 4개 소비 개선 2개 중 1개 물가 재가속 6개 중 3개",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "87",
+      "s": "주식 중립 87영업일 채권 우호 4영업일 FX 중립 26영업일 에너지 중립 87영업일 귀금속 중립 26영업일 메모리 우호 87영업일 AI 인프라 중립 87영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4",
+      "s": "주식 중립 87영업일 채권 우호 4영업일 FX 중립 26영업일 에너지 중립 87영업일 귀금속 중립 26영업일 메모리 우호 87영업일 AI 인프라 중립 87영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "26",
+      "s": "주식 중립 87영업일 채권 우호 4영업일 FX 중립 26영업일 에너지 중립 87영업일 귀금속 중립 26영업일 메모리 우호 87영업일 AI 인프라 중립 87영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "87",
+      "s": "주식 중립 87영업일 채권 우호 4영업일 FX 중립 26영업일 에너지 중립 87영업일 귀금속 중립 26영업일 메모리 우호 87영업일 AI 인프라 중립 87영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "26",
+      "s": "주식 중립 87영업일 채권 우호 4영업일 FX 중립 26영업일 에너지 중립 87영업일 귀금속 중립 26영업일 메모리 우호 87영업일 AI 인프라 중립 87영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "87",
+      "s": "주식 중립 87영업일 채권 우호 4영업일 FX 중립 26영업일 에너지 중립 87영업일 귀금속 중립 26영업일 메모리 우호 87영업일 AI 인프라 중립 87영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "87",
+      "s": "주식 중립 87영업일 채권 우호 4영업일 FX 중립 26영업일 에너지 중립 87영업일 귀금속 중립 26영업일 메모리 우호 87영업일 AI 인프라 중립 87영업일",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.864%",
+      "s": "16일 2년물 금리가 4.864% 이상이면 이 전망을 철회하고 30년물이 5.4%를 넘어 5거래일간 머물면 장기물도 경계한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5.4%",
+      "s": "16일 2년물 금리가 4.864% 이상이면 이 전망을 철회하고 30년물이 5.4%를 넘어 5거래일간 머물면 장기물도 경계한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3%",
+      "s": "달러지수가 20거래일간 3% 이상 하락하거나 연준의 금리 인하 가능성이 다시 부각되면 달러 전망을 낮춘다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "8개",
+      "s": "물가 축은 8개 지표 중 6개로 산출했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개",
+      "s": "물가 축은 8개 지표 중 6개로 산출했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2개",
+      "s": "2025년 10월 CPI 비교 기준값이 공식적으로 제공되지 않아 2026년 10월 전년 동월 대비 지표 2개를 계산에서 제외했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "+0.60",
+      "s": "물가축 +0.60",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-0.1%",
+      "s": "-0.1%",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0.1%",
+      "s": "미 노동통계국(BLS)이 15일 발표한 11월 최종수요 생산자물가지수(PPI)는 전월 대비 0.1% 하락해 다우존스 설문 예상과 일치했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "5.7%",
+      "s": "전년 대비 상승률은 5.7%로 예상치 6.0%를 밑돌았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "6.0%",
+      "s": "전년 대비 상승률은 5.7%로 예상치 6.0%를 밑돌았다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "7",
+      "s": "BLS는 지연 응답과 정정을 반영해 7~10월 수치를 수정했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0.1%",
+      "s": "수정 후 10월 최종수요 PPI는 전월 대비 0.1% 올랐다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "1.4%",
+      "s": "상품 가격은 1.4% 하락했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "15.6%",
+      "s": "BLS는 휘발유 가격이 15.6% 떨어져 상품 하락분의 80% 이상을 차지했다고 밝혔다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "80%",
+      "s": "BLS는 휘발유 가격이 15.6% 떨어져 상품 하락분의 80% 이상을 차지했다고 밝혔다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0.5%",
+      "s": "반대로 서비스 가격은 0.5% 올랐다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "27.4%",
+      "s": "연료·윤활유 소매 마진이 27.4% 늘면서 서비스 상승분의 40% 이상을 설명했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "40%",
+      "s": "연료·윤활유 소매 마진이 27.4% 늘면서 서비스 상승분의 40% 이상을 설명했다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "0.4%",
+      "s": "BLS에 따르면 11월 식품·에너지·무역서비스 제외 지수는 0.4% 올랐다.",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+0.216",
+      "s": "고용축 +0.216",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6천 개",
+      "s": "11월 비농업 일자리는 전월보다 6천 개 줄었고, 11월까지 석 달간 순증한 일자리 중 61.3%가 보건·사회복지에 집중됐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-0.323",
+      "s": "생산·활동축 -0.323",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-120.27",
+      "s": "-120.27$B",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "-104.53",
+      "s": "-104.53$B",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "11",
+      "s": "2026-11 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "+0.42",
+      "s": "소비축 +0.42",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "48",
+      "s": "48",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "2026",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10",
+      "s": "2026-10 기준월",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "25bp",
+      "s": "연준은 12월 9일 만장일치로 정책금리를 25bp 인상했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "64.8%",
+      "s": "12월 FOMC 전인 12월 7일 보도는 1월 27일 회의에서 금리를 올릴 확률을 64.8%로 전했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "80%",
+      "s": "10일 소비자물가 발표 후에는 약 80%, 14일에는 80%를 넘었다는 보도가 나왔다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "80%",
+      "s": "10일 소비자물가 발표 후에는 약 80%, 14일에는 80%를 넘었다는 보도가 나왔다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "25bp",
+      "s": "12월 16일자 외환시장 기사 등에서 인용한 1월 25bp 인상 확률은 약 81.5%~82%다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2%",
+      "s": "10월 근원 PCE의 3개월 연율이 연준 목표인 2%를 웃돌고 11월 실업률도 연준의 장기 전망보다 낮다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0bp",
+      "s": "우리는 연준이 앞으로 6개월 동안 정책금리를 동결할 것으로 본다(누적 0bp). 12월 10일 발표된 11월 근원 소비자물가 상승률이 전월 대비 0.2%로 낮아져 한 차례 인상에서 동결로 전망을 바꿨다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "0.2%",
+      "s": "우리는 연준이 앞으로 6개월 동안 정책금리를 동결할 것으로 본다(누적 0bp). 12월 10일 발표된 11월 근원 소비자물가 상승률이 전월 대비 0.2%로 낮아져 한 차례 인상에서 동결로 전망을 바꿨다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.125%",
+      "s": "동결을 가정한 목표 범위 중간값은 4.125%로 6월물보다 49bp 낮다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.1%",
+      "s": "12월 연준 경제전망에서 2027년 말 정책금리 중간값은 9월 전망 4.1%에서 4.6%로 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4.6%",
+      "s": "12월 연준 경제전망에서 2027년 말 정책금리 중간값은 9월 전망 4.1%에서 4.6%로 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2.5%",
+      "s": "내년 성장률 전망은 2.5%로 장기 전망 2.2%를 웃돈다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2.2%",
+      "s": "내년 성장률 전망은 2.5%로 장기 전망 2.2%를 웃돈다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "두 업종",
+      "s": "투자 기대가 두 업종의 주가에 얼마나 반영됐는지 추정하기 어렵다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "17",
+      "s": "12월 16일 09:15 ET(12월 16일 23:15 KST) · 산업생산(G.17)",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "17주",
+      "s": "12월 16일 11:30 ET(12월 17일 01:30 KST) · 17주물 재정증권 입찰",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4주",
+      "s": "12월 17일 11:30 ET(12월 18일 01:30 KST) · 4주물 재정증권 입찰",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "8주",
+      "s": "12월 17일 11:30 ET(12월 18일 01:30 KST) · 8주물 재정증권 입찰",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_by": {
+     "코드 블록(표식 없음)": 75,
+     "표식 없음": 75
+    },
+    "unknown_total": 150,
+    "violations": 0,
+    "web_by": {
+     "web_search": 9
+    },
+    "zones": {
+     "(제목 없음)": {
+      "data": 1,
+      "mode": "warn",
+      "total": 9,
+      "unknown": 0
+     },
+     "금리": {
+      "data": 15,
+      "mode": "warn",
+      "total": 64,
+      "unknown": 2
+     },
+     "매크로": {
+      "data": 127,
+      "mode": "warn",
+      "total": 633,
+      "unknown": 101
+     },
+     "세계 지수": {
+      "data": 6,
+      "mode": "warn",
+      "total": 39,
+      "unknown": 0
+     },
+     "세계 지수·업종": {
+      "data": 15,
+      "mode": "warn",
+      "total": 52,
+      "unknown": 1
+     },
+     "시장 판단 및 전략": {
+      "data": 6,
+      "mode": "warn",
+      "total": 121,
+      "unknown": 42
+     },
+     "업종": {
+      "data": 0,
+      "mode": "block",
+      "total": 61,
+      "unknown": 0
+     },
+     "움직인 종목": {
+      "data": 0,
+      "mode": "warn",
+      "total": 16,
+      "unknown": 4
+     },
+     "원자재": {
+      "data": 6,
+      "mode": "block",
+      "total": 19,
+      "unknown": 0
+     },
+     "펀드 점검판": {
+      "data": 10,
+      "mode": "warn",
+      "total": 423,
+      "unknown": 0
+     },
+     "환율": {
+      "data": 7,
+      "mode": "block",
+      "total": 24,
+      "unknown": 0
+     }
+    }
+   },
+   "started": "2026-12-16T16:01:56+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_research.py",
+    "check",
+    "--span",
+    "daily",
+    "--html",
+    "{html}",
+    "--root",
+    "research/us",
+    "--market",
+    "us",
+    "--date",
+    "{date}",
+    "--cycle",
+    "{cycle}"
+   ],
+   "ended": "2026-12-16T16:01:57+09:00",
+   "exit": 0,
+   "items": [
+    "RESEARCH_OK"
+   ],
+   "kind": "structure",
+   "name": "check_research",
+   "note": null,
+   "output_sha256": "b07ae556f94f4f1cfa887f6909d5974d37234606485396e81f20c0f23646bbde",
+   "reason": "",
+   "required": true,
+   "script_sha256": "519b2794b4a1e759e13a2d7b0ed1e55bb68117d2b42d0e53c6c67928e8ae0a1f",
+   "seconds": 0.08,
+   "started": "2026-12-16T16:01:57+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_style.py",
+    "{html}"
+   ],
+   "ended": "2026-12-16T16:01:57+09:00",
+   "exit": 0,
+   "items": [
+    "경고 4건(발행은 막지 않는다) — <html>",
+    "· 서술어 없는 명사형 머리말이 7개다 — 다시 읽어 보고, 자연스러우면 그대로 둔다",
+    "· 문단이 「11월」로 시작한 것이 8번이다 — 다시 읽어 보고, 자연스러우면 그대로 둔다",
+    "· 문단이 「12월」로 시작한 것이 7번이다 — 다시 읽어 보고, 자연스러우면 그대로 둔다",
+    "· 문장 안에 매체 출처가 있다 — 「파이낸셜타임스」 — 다시 읽어 보고, 자연스러우면 그대로 둔다"
+   ],
+   "kind": "format",
+   "name": "check_style",
+   "note": null,
+   "output_sha256": "4ac0f7d6309806d4a5b8993769e7847b520e811bdf626714c84504ee6a9824f2",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ffd7ef01b1b78a44d60afab21a10479758e3b54404214f30baf75077484a4a9",
+   "seconds": 0.04,
+   "started": "2026-12-16T16:01:57+09:00",
+   "status": "warn",
+   "timed_out": false,
+   "warn_count": 1
+  },
+  {
+   "argv": [
+    "scripts/check_readability.py",
+    "--strict",
+    "--no-inline-images",
+    "{html}"
+   ],
+   "ended": "2026-12-16T16:01:57+09:00",
+   "exit": 0,
+   "items": [
+    "== <html>",
+    "문장 240 · 중앙 48자 · P90 72자 · 120자 초과 1문장 · 수치 중앙 0개/P90 2개 · 문단 P90 237자",
+    "note 수치 8개 문장 (6개 넘음 — 읽기 어려우면 표로) · 14~15일 엔비디아와 S&P 500의 수익률 차이는 (119.22 ÷ 123.62 − 6,893.46 ÷ 6,984.58) × 100 ≈ -2.255%p다.",
+    "note 산문 과잉 정밀 1,340.76원 — 판정 경계 값이 아니면 반올림을 생각해 본다",
+    "note 산문 과잉 정밀 16.31원 — 판정 경계 값이 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 1,340.76 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 3,748.20 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 6,893.46 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 6,984.58 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 7,038.75 — 호가가 아니면 반올림을 생각해 본다",
+    "info 138자 문장 · 17일 장 마감 후 마이크론이 직전 분기 실적보다 높은 다음 분기 매출 전망을 내놓거나 메모리 가격 상승이 이어진다고 밝히고, 이튿날 주가 수익률이 S&P 500…",
+    "기준 — 세는 대상: 본문 <p> 가운데 20자 넘는 문단의 문장. 표·차트, 그리고 caption·sub·muted·footer-note·source(s)·note·disclaimer·fed-trans·cb-trans 클래스 문단은 세지 않는다.",
+    "수치: 숫자 토큰(%·bp·원·억원·조원·달러·엔·건·배 단위 포함). 연도·날짜·시각, 「20일선·10년물·30분봉」 같은 기간 표기, 한 자리 수는 빼고 센다.",
+    "note(문체 참고): 문장당 수치 6개 초과, 산문의 과잉 정밀(원 단위 소수·백만 이상 값의 소수)·천 단위+소수, 헤드라인 80자 초과·수치 4개 초과.",
+    "note 는 발행을 막지 않는다(--strict 도 세지 않는다) — 다시 읽어 보고, 자연스러우면 그대로 둔다.",
+    "FAIL 은 조판이 깨지는 구조 문제뿐이다: 섹션 경계를 넘는 div, 인라인 이미지(--no-inline-images), 조판 미적용."
+   ],
+   "kind": "structure",
+   "name": "check_readability",
+   "note": null,
+   "output_sha256": "f18b02d337211f997ac0d3cd940e29086f1389f81be9d1af198d9c54282bb0f6",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2a3dbeb2e5e018c7879a70567adc7ebbff4a71f0a078f2bb477df9a1fb07b007",
+   "seconds": 0.04,
+   "started": "2026-12-16T16:01:57+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/apply_colors.py",
+    "--check",
+    "{html}"
+   ],
+   "ended": "2026-12-16T16:01:57+09:00",
+   "exit": 0,
+   "items": [
+    "미적용 0편 · 이미 적용 1편 · 대상 1편"
+   ],
+   "kind": "format",
+   "name": "apply_colors_check",
+   "note": null,
+   "output_sha256": "f84dea3d0adf0019cdd91f716917514cf7075304d7fe3295e89d326e65b0d3d1",
+   "reason": "",
+   "required": false,
+   "script_sha256": "f30eb5298059531af009a4a544920907a8065305be01ddba7812b3b601f38e67",
+   "seconds": 0.03,
+   "started": "2026-12-16T16:01:57+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  }
+ ],
+ "generator": {
+  "prepub_gates.json": "cd0d1e7b42ff0c56d6f73c592b9883e9761fd4484a785d142c9625c086ee5ffc",
+  "record.py": "b406297dcd9eeb2259f02322d6e91010ca98e1993ee0eaf66aa885c963f931bb",
+  "run_gates.py": "3aff0eecc639067791dbe96fcd8cc5270756718984addedb27ca6861d6b8873a"
+ },
+ "inputs": {
+  "capped": false,
+  "count": 306,
+  "files": [
+   {
+    "path": "<datadir>/_collect_status.json",
+    "ref": "repo:data/_collect_status.json",
+    "sha256": "fa8ce9e3175432027bdbdeb134497f81612c23542b2b494202d11f2b67aa8367"
+   },
+   {
+    "path": "<datadir>/auctions.json",
+    "ref": "repo:data/auctions.json",
+    "sha256": "fec1178c01d56365740a7cd466d497e91c48d507369de8d233dd9d54d7df6c6f"
+   },
+   {
+    "path": "<datadir>/calendar.json",
+    "ref": "repo:data/calendar.json",
+    "sha256": "fca8352cfaf98c2ebcbe2a0760e25b5dd12b81ec6ce546164a7fa31e718adfc3"
+   },
+   {
+    "path": "<datadir>/econ_indicators.json",
+    "ref": "repo:data/econ_indicators.json",
+    "sha256": "6dd734709b877917c815ba0c159f06df8d3861647b2b1704f0bdcee7f6e36854"
+   },
+   {
+    "path": "<datadir>/fill_report.json",
+    "ref": "workspace-only",
+    "sha256": "ad10e384e14fdfa63c3f534349d4d7e1eab671f0b493f479622ce43303e181b7"
+   },
+   {
+    "path": "<datadir>/fomc_dates.json",
+    "ref": "repo:data/fomc_dates.json",
+    "sha256": "878b3c9c6719a70bbb1e4f04b39a396cfe3933986b93bee8c2b1c7d768baa9f0"
+   },
+   {
+    "path": "<datadir>/fund_board.html",
+    "ref": "repo:data/fund_board.html",
+    "sha256": "65edb044f7abbf3ce1e576c9ca869fc224ec3858e603c87aa020dd7d182c57ab"
+   },
+   {
+    "path": "<datadir>/fund_board.json",
+    "ref": "repo:data/fund_board.json",
+    "sha256": "e3c01301477dcc0e49ccca3df154a0e5ebef5798ce0d3125a1eb7baba34e0947"
+   },
+   {
+    "path": "<datadir>/fund_factors.json",
+    "ref": "repo:data/fund_factors.json",
+    "sha256": "166af0926ba0e46d4961c204302f1e044b59b09ade8dacf744a95197bd91afee"
+   },
+   {
+    "path": "<datadir>/fund_factors_check.json",
+    "ref": "repo:data/fund_factors_check.json",
+    "sha256": "4533a57cce15c2680603524d9d8510d50db05714809e3a1eb8d2dcabf87d0cd8"
+   },
+   {
+    "path": "<datadir>/fund_factors_french.csv",
+    "ref": "repo:data/fund_factors_french.csv",
+    "sha256": "5d8d90fb5221c4053074c3b093b6f7edb454a42d341005ac7eefe6f6f0daddf7"
+   },
+   {
+    "path": "<datadir>/fund_factors_inputs.json",
+    "ref": "repo:data/fund_factors_inputs.json",
+    "sha256": "3541befbfb08c30a321745157da41ad7123b6b07b77698917e423f66cb7b27ee"
+   },
+   {
+    "path": "<datadir>/intraday.json",
+    "ref": "repo:data/intraday.json",
+    "sha256": "0076c6f0aa568559988f22c3f50b3e37b9f275afcf4c3e41638f084ae0b0aafd"
+   },
+   {
+    "path": "<datadir>/macro.json",
+    "ref": "git:d8084d3c14e7f11e45e0ecb6a64059327f364223:data/macro.json",
+    "sha256": "a2ced53b8e340dc5b5ce59e260987c12c13939384d5dd4e8320e3ebfacb140dd"
+   },
+   {
+    "path": "<datadir>/macro_eval.json",
+    "ref": "repo:data/macro_eval.json",
+    "sha256": "f9ed59e1a40feae8adbd9bb65584b3a9bfa304f0e9f15f50ff7c9d73bab5f6e5"
+   },
+   {
+    "path": "<datadir>/macro_lens.json",
+    "ref": "repo:data/macro_lens.json",
+    "sha256": "454d27a8a81a71072e8b398399f8744db59a50fa18f71672c845ad6472b205c4"
+   },
+   {
+    "path": "<datadir>/macro_lens_tables.html",
+    "ref": "repo:data/macro_lens_tables.html",
+    "sha256": "3d6e11494693236345b44dcee4e49d7172ca7cf97f5e645f65e88cd40dca3232"
+   },
+   {
+    "path": "<datadir>/macro_metrics.json",
+    "ref": "repo:data/macro_metrics.json",
+    "sha256": "e2d8328b1cb2eff4a06a1800616191550d3118b3ae19b93129eab72d04f9d547"
+   },
+   {
+    "path": "<datadir>/macro_next.json",
+    "ref": "repo:data/macro.json",
+    "sha256": "00a4913b0513219eb72b9ffb3690314cb185cbec3750c542f8b446671f542e00"
+   },
+   {
+    "path": "<datadir>/market_data.json",
+    "ref": "repo:data/market_data.json",
+    "sha256": "fe037377342d8d16f871411917d4dbe270cf8a7d855c6c7d87d6342de5c847ed"
+   },
+   {
+    "path": "<datadir>/market_holidays.json",
+    "ref": "repo:data/market_holidays.json",
+    "sha256": "1e4b5a552fc630ad0d0e461aa24fb1c07225006ca925c1312d4ce75959b70b70"
+   },
+   {
+    "path": "<datadir>/movers.json",
+    "ref": "repo:data/movers.json",
+    "sha256": "93dc060c292a0a416897d2e08bbe0e5ecf755edea93e6097ca77639623acec8f"
+   },
+   {
+    "path": "<datadir>/numsrc_first.html",
+    "ref": "workspace-only",
+    "sha256": "f923a698a15f6c545177536508a0ce792441f6d5f73fa894459ad090e8358b2a"
+   },
+   {
+    "path": "<datadir>/period_scorecard.json",
+    "ref": "repo:data/period_scorecard.json",
+    "sha256": "be56beb6319a6b234635e3bc887d1aea015c29490027c46242539aa9b26f40f7"
+   },
+   {
+    "path": "<datadir>/removed.json",
+    "ref": "workspace-only",
+    "sha256": "f6cdca38182fa960dc830c03332aefc9455592ca29976cbb91a59e9f9df778ec"
+   },
+   {
+    "path": "<datadir>/research_notes.md",
+    "ref": "workspace-only",
+    "sha256": "57181670a659844b59c29ea6ba0edf1fcb9e7aff15b7395ae68f64e01fbd4a93"
+   },
+   {
+    "path": "<datadir>/scorecard.json",
+    "ref": "repo:data/scorecard.json",
+    "sha256": "b0bd787f611bcb76f2ab0fc79f3a11808903e2de4a9032f67dff4aad2a443ae2"
+   },
+   {
+    "path": "<datadir>/sector_performance.html",
+    "ref": "repo:data/sector_performance.html",
+    "sha256": "e778905c7f56a66760a3b22364a5bab2a939974c5a11be047a341dc38fbbb692"
+   },
+   {
+    "path": "<datadir>/telegram.json",
+    "ref": "repo:data/telegram/2026-12-15.json",
+    "sha256": "853407507dfb4146dde2c57a33877fc7ca43bf34c8c21dff4318ede3d804a57e"
+   },
+   {
+    "path": "<datadir>/yield_curve.png",
+    "ref": "repo:data/yield_curve.png",
+    "sha256": "f479d6360ffda93dc7bde601e2bcca68e3a596e1ad01dce77a7d6a7d4d354b01"
+   },
+   {
+    "path": "<datadir>/yields_1600.json",
+    "ref": "repo:data/yields_1600.json",
+    "sha256": "2ce0668ab2c7bc3ffef850bf2ebbc41449fac4dce570949c40cc6397f66d514b"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-21.json",
+    "ref": "repo:data/contested/kr/2026-10-21.json",
+    "sha256": "9c64de1250fa0b06d556eaac57ae27c5291792d7d85d0b6ea3dd5900dbfbbcc6"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-22.json",
+    "ref": "repo:data/contested/kr/2026-10-22.json",
+    "sha256": "95beb38d60626d8d8fa5d36cea5c8da561c4e59ac87230de5f5feb14bc22cdb7"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-23.json",
+    "ref": "repo:data/contested/kr/2026-10-23.json",
+    "sha256": "db05e33c3f6b95b45d061899e8a0e0247af36fbdf53f86e00fc2f977289a46ac"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-26.json",
+    "ref": "repo:data/contested/kr/2026-10-26.json",
+    "sha256": "73fd44de8a21a3ebdd04ad3f4d0290575dc4a952597f79fde4ad8dc1c1eca46b"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-27.json",
+    "ref": "repo:data/contested/kr/2026-10-27.json",
+    "sha256": "348d8d491dee5a1af9d0796c87f5c4f06ec9f4a77fc9a08f0094957d7eb80205"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-28.json",
+    "ref": "repo:data/contested/kr/2026-10-28.json",
+    "sha256": "404f729dc950dfe2f811f3d9ec48163a161dae13c04b02a2dd00d68ec1dc4ee1"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-29.json",
+    "ref": "repo:data/contested/kr/2026-10-29.json",
+    "sha256": "05d33b849cffe2442083d8bac33e85991d6574960b1978229c5cc35b2317861d"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-30.json",
+    "ref": "repo:data/contested/kr/2026-10-30.json",
+    "sha256": "08e1a2e6b3b925aa7ae8af785f1c17c54d7d0050a84a801127ef58caad7b45b8"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-02.json",
+    "ref": "repo:data/contested/kr/2026-11-02.json",
+    "sha256": "8f20b4699e8e67aa022d20bc6b5d5bca85c22a90658770e471c3b6d98c880664"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-03.json",
+    "ref": "repo:data/contested/kr/2026-11-03.json",
+    "sha256": "f23e98a490d3a2276a74501d49f5f8866a76ccd0e1915c23191a104804b33b7f"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-04.json",
+    "ref": "repo:data/contested/kr/2026-11-04.json",
+    "sha256": "570c57cc1cb4d0efe11ea266a0c39f80ea9571f0aa546340fa195438a16de735"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-05.json",
+    "ref": "repo:data/contested/kr/2026-11-05.json",
+    "sha256": "90494d919371e936a337cf99ccb0fc9789e5e4d4bc63b3eb76cb091f24e6c70b"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-06.json",
+    "ref": "repo:data/contested/kr/2026-11-06.json",
+    "sha256": "680aae7941401dec640abffa3827831aff155c3bb64de153a90649d9427a80d0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-09.json",
+    "ref": "repo:data/contested/kr/2026-11-09.json",
+    "sha256": "2f219c76140e2aeb6a847464ba501b0e3ada48a952648c6cfc0415d54b05def8"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-10.json",
+    "ref": "repo:data/contested/kr/2026-11-10.json",
+    "sha256": "55725d934e2e8d6152aca771ecdc2c8594da5636fd18bc81237cf0e2446bba80"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-11.json",
+    "ref": "repo:data/contested/kr/2026-11-11.json",
+    "sha256": "49bd17a194417f26a069e00c0a7124b36c0de755f075a09822a4bbc78cc60db1"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-12.json",
+    "ref": "repo:data/contested/kr/2026-11-12.json",
+    "sha256": "eea3e5e3119d742a8a2b729308014c1ec8bec4203a31339aabc4e7e3384d8afb"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-13.json",
+    "ref": "repo:data/contested/kr/2026-11-13.json",
+    "sha256": "ea71bc0a67fd8058360969121cdd9d6567eb22bf04f2da1705fba498cfd285e7"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-16.json",
+    "ref": "repo:data/contested/kr/2026-11-16.json",
+    "sha256": "37cc9f02b687e409fa24a50cb1387b2106677369c3dfdd926e44e5158ac516b8"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-17.json",
+    "ref": "repo:data/contested/kr/2026-11-17.json",
+    "sha256": "3712168e0572fbfcf8e4595c3c54eee2ced826c2cc34b981dec752a7f3ccdec1"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-18.json",
+    "ref": "repo:data/contested/kr/2026-11-18.json",
+    "sha256": "edc0090c7e226568b3c81102addef066c324fc1f1bec2050a17d090e72a9e93c"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-19.json",
+    "ref": "repo:data/contested/kr/2026-11-19.json",
+    "sha256": "312dd34d1c9f5e8cd4652b538729e0c7d8e4856e6f6dacb520201ffc7c9b3a43"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-20.json",
+    "ref": "repo:data/contested/kr/2026-11-20.json",
+    "sha256": "a693217c1ce70748a061c55a6c4f1a9aab8dabcc05e4360a573be25ac18821c4"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-23.json",
+    "ref": "repo:data/contested/kr/2026-11-23.json",
+    "sha256": "97c6ad363122fb6532bf84303a4947b89afbef466896d7eb58572ca2f1175dee"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-24.json",
+    "ref": "repo:data/contested/kr/2026-11-24.json",
+    "sha256": "d8a26e6a528035398784f7527f0f704fef48217e624c8b45030d438b136da63b"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-25.json",
+    "ref": "repo:data/contested/kr/2026-11-25.json",
+    "sha256": "cea81adc75f691dacfb1b789dde0206f7b4249c2087763a7006948d4da830410"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-26.json",
+    "ref": "repo:data/contested/kr/2026-11-26.json",
+    "sha256": "d9222418f0a95bef0115b0e598f7388349ab397af6c0a1dc3a1249e30ecb33a0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-27.json",
+    "ref": "repo:data/contested/kr/2026-11-27.json",
+    "sha256": "e6243cc36f09438441f31121be2dfb227465bad3c9731da7d96837f3cec62d81"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-30.json",
+    "ref": "repo:data/contested/kr/2026-11-30.json",
+    "sha256": "e40950e725ccc87cb8d54f9c56631f302fa165be6435f21f2753ab71e9379d1d"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-01.json",
+    "ref": "repo:data/contested/kr/2026-12-01.json",
+    "sha256": "4a15d48f407af5702be6c216cbdcf46fa5e681d03875df635a26055c9cd55e21"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-02.json",
+    "ref": "repo:data/contested/kr/2026-12-02.json",
+    "sha256": "9b5a314ca6a8979fbeaa4cd25aa5efa1c0f880e35765c40d7ee83ba202852fb0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-03.json",
+    "ref": "repo:data/contested/kr/2026-12-03.json",
+    "sha256": "37ed3436b7670921db109d43e327d04d00404a78f3eb129c99fff6f987ead5f0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-04.json",
+    "ref": "repo:data/contested/kr/2026-12-04.json",
+    "sha256": "926ceae08e800179efa3a3f93d851c075bf3628af0b9e527db98bdeaa58ae058"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-07.json",
+    "ref": "repo:data/contested/kr/2026-12-07.json",
+    "sha256": "34283599f43fd37de233833a4c95e7cc1a6d02e46c5c1fc1e444affdcf670601"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-08.json",
+    "ref": "repo:data/contested/kr/2026-12-08.json",
+    "sha256": "4f61745896cc68c41f81301bf7b92e580f1a92937d8d3c3bc71df0bf4c74383d"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-09.json",
+    "ref": "repo:data/contested/kr/2026-12-09.json",
+    "sha256": "362ab1a226783587dc2a5c324c1177f6efa0be3f49666771ee03e0d445d25328"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-10.json",
+    "ref": "repo:data/contested/kr/2026-12-10.json",
+    "sha256": "8f4504c6eb649954bdfb1fe57580f005434e0d557e110dddef0f23bd2c1ff512"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-11.json",
+    "ref": "repo:data/contested/kr/2026-12-11.json",
+    "sha256": "51faebc138086ed148c54e790bddcc8d0b84b8e81494ff26e0ff5879374dffcf"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-14.json",
+    "ref": "repo:data/contested/kr/2026-12-14.json",
+    "sha256": "b8be2320c17ed4ce8b7b750ad6cb866049b3215f678299b2527de390a8b24ba4"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-15.json",
+    "ref": "repo:data/contested/kr/2026-12-15.json",
+    "sha256": "b03a0226019e342600ae2419ce6bb339d138695836103133f50113623b8211bd"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-20.json",
+    "ref": "repo:data/contested/us/2026-10-20.json",
+    "sha256": "e0c139155b4857bb7c55e4bc5e0181dfa70fcaad193e51cb7e7e5d85c4502f50"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-21.json",
+    "ref": "repo:data/contested/us/2026-10-21.json",
+    "sha256": "5df8affeda6700409ada7fd90be2da08a59c6d5ad106735bd5c19e04ad8e5104"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-22.json",
+    "ref": "repo:data/contested/us/2026-10-22.json",
+    "sha256": "b7932459e61a4de138a7d92891b8d0ad9b5ea4051a67227706b35cb422a774c0"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-23.json",
+    "ref": "repo:data/contested/us/2026-10-23.json",
+    "sha256": "6ab43c1dad5340f21a7c594827807f781eeeaab2358c6c4332a932c6b2044bdc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-26.json",
+    "ref": "repo:data/contested/us/2026-10-26.json",
+    "sha256": "7fd973f66cb6e71310a6195f3762d92e13f7ef5752d4a8d8581c1d2d7d478e92"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-27.json",
+    "ref": "repo:data/contested/us/2026-10-27.json",
+    "sha256": "21a5f6e4ebccb0bcdd0213b5be069363f6a1a28dd104493f0e612057809ad64f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-28.json",
+    "ref": "repo:data/contested/us/2026-10-28.json",
+    "sha256": "db8585f1650ac078701fd4065280d16472f3db824883b6ee91bdadc070e5837d"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-29.json",
+    "ref": "repo:data/contested/us/2026-10-29.json",
+    "sha256": "49bb11be8ade93505b56e60b3ae0b0b2ba159e75a43592d350f62d32c31423bc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-30.json",
+    "ref": "repo:data/contested/us/2026-10-30.json",
+    "sha256": "e1324fe2b8d787b8c7496d8ecb6cc773c9afa21662f98154a5f5cb1862f5b583"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-02.json",
+    "ref": "repo:data/contested/us/2026-11-02.json",
+    "sha256": "ba271bb56744005cf0f155e49656e8643a42b857a4b6d31cdd1a02b9b9fa4a11"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-03.json",
+    "ref": "repo:data/contested/us/2026-11-03.json",
+    "sha256": "818ed756071c997a8e9149175b1cba77e1e0e5bf79e3b06458f687569ddf7855"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-04.json",
+    "ref": "repo:data/contested/us/2026-11-04.json",
+    "sha256": "d7e39c206a62370bd06b24f06d2353a2ebf11588f841eebcc991d82e878d671f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-05.json",
+    "ref": "repo:data/contested/us/2026-11-05.json",
+    "sha256": "2b6da421da35cfb2338987cf7858c8309b52aa4ac4b7fcada737cd3b718706b6"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-06.json",
+    "ref": "repo:data/contested/us/2026-11-06.json",
+    "sha256": "6236c78226ffbd6d84807370ad34f1ed8d6f2a57863cf44a64a6426cb21f0a76"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-09.json",
+    "ref": "repo:data/contested/us/2026-11-09.json",
+    "sha256": "0879d639cd112abe01051de44a2ab411c64eacb7b3b0a04c1b82f3dda877c1c4"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-10.json",
+    "ref": "repo:data/contested/us/2026-11-10.json",
+    "sha256": "dd60bfd32ae09bbfb57e435bcc40958920ae7f3c4e4b9a0a5ef4b11beb3eaaf8"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-11.json",
+    "ref": "repo:data/contested/us/2026-11-11.json",
+    "sha256": "0b97f7dee9b018bb9f9cb2fab84d5bd5117f0d213c8499bf066c9ea3945359e3"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-12.json",
+    "ref": "repo:data/contested/us/2026-11-12.json",
+    "sha256": "3a413bfe3999db2c1c74192b3dcec7f9b33dfa0ec614b74e6bea8f1875b9ca0d"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-13.json",
+    "ref": "repo:data/contested/us/2026-11-13.json",
+    "sha256": "8cd81da96ef4d5768f86d1a2adaaa7aca2b5941ca9821bf125cdbd661812d0bd"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-16.json",
+    "ref": "repo:data/contested/us/2026-11-16.json",
+    "sha256": "0154053267d5bdfbc9a1cb3a9ba377e9161ae66c3ac34f47b3cc3d8553fbcf55"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-17.json",
+    "ref": "repo:data/contested/us/2026-11-17.json",
+    "sha256": "86043f272665b6206e53077cb0f1df3825d77d683de4260806ad59a4dbaf3cd6"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-18.json",
+    "ref": "repo:data/contested/us/2026-11-18.json",
+    "sha256": "95d17816a1cb2961a8d5359d80a099790bde53180d8992e74b99d7a0d97a958f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-19.json",
+    "ref": "repo:data/contested/us/2026-11-19.json",
+    "sha256": "4a1706037a5ecf0da49fac4333ec88a8760a54c044bcb700ab4379d51df41ff9"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-20.json",
+    "ref": "repo:data/contested/us/2026-11-20.json",
+    "sha256": "1dd8848565983a7e4d2603d8aabc6d1ad6e11feeb1349cef7844d36d2678a5e3"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-23.json",
+    "ref": "repo:data/contested/us/2026-11-23.json",
+    "sha256": "62c44aae697023813cf98906c67928a1efe17dccfe3620547af0567111c61eb9"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-24.json",
+    "ref": "repo:data/contested/us/2026-11-24.json",
+    "sha256": "7e141a6a152e44f662bbd8fab51fe974095cd62622028e04dee13d6ded6f5651"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-25.json",
+    "ref": "repo:data/contested/us/2026-11-25.json",
+    "sha256": "0f76bb8c564fdee550be3aa25331412ad7afca5de217ae07955dc934711a7ecc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-27.json",
+    "ref": "repo:data/contested/us/2026-11-27.json",
+    "sha256": "177b41c00ca82097daa5f5887bf3d89a48ffe64fee549d49c0367b444d0b465b"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-30.json",
+    "ref": "repo:data/contested/us/2026-11-30.json",
+    "sha256": "c3cb0559ab7dd18a710041c670a50f97e47a64d2189135055421d05d2f8d160b"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-01.json",
+    "ref": "repo:data/contested/us/2026-12-01.json",
+    "sha256": "8f57cf5d0d26e3975d495488d50189e3a52cd380ef4d7e0254f9bee7c722b6dc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-02.json",
+    "ref": "repo:data/contested/us/2026-12-02.json",
+    "sha256": "d6c72ebaf785f2f72b0a0289cbab06e6a4ad23c4e78389d888da145212f152f3"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-03.json",
+    "ref": "repo:data/contested/us/2026-12-03.json",
+    "sha256": "b1b25e1143e02bf41b32e8a0ecf82b9cca51f6e923659b1f2e1ca1d8e5447213"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-04.json",
+    "ref": "repo:data/contested/us/2026-12-04.json",
+    "sha256": "6dbcef4e9d75416b924dc603ebd0228e866c623be8e45583478a7e34f07fbde8"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-07.json",
+    "ref": "repo:data/contested/us/2026-12-07.json",
+    "sha256": "bad023855e86ae7fc1afe722d04b55e8ca82803a9c2596806d995d42c31b0d8f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-08.json",
+    "ref": "repo:data/contested/us/2026-12-08.json",
+    "sha256": "b2e62dce8dd885467a4919e79a65db789cc32d683eb7bc027c38685954c59e45"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-09.json",
+    "ref": "repo:data/contested/us/2026-12-09.json",
+    "sha256": "f323442fe84e5825e7dc439125d81bb30f924dcb5c39875ec1694cd7b4ea178d"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-10.json",
+    "ref": "repo:data/contested/us/2026-12-10.json",
+    "sha256": "8b5859af0bc917f763257b89621bfb492abd71a785e43a0c18464892e450e01f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-11.json",
+    "ref": "repo:data/contested/us/2026-12-11.json",
+    "sha256": "76509dc34d75f6e85a43824f4cf85688e917eb7dd32d63afa30f63478a15b7dc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-14.json",
+    "ref": "repo:data/contested/us/2026-12-14.json",
+    "sha256": "c364e1b2652308c3c5e15cd4cb2a5e281c63a639b9935b40e78d9bac846ab79e"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-15.json",
+    "ref": "repo:data/contested/us/2026-12-15.json",
+    "sha256": "22477109f5b47becfa6efcd55e73161430a451d725dbce491828514fc2649601"
+   },
+   {
+    "path": "<datadir>/fed/chair-speech-20261116.txt",
+    "ref": "repo:data/fed/chair-speech-20261116.txt",
+    "sha256": "7aee9676b2a3404dc1ff44a075dfc7635ffb7a5cb025bc3135561f9233060300"
+   },
+   {
+    "path": "<datadir>/fed/events.json",
+    "ref": "repo:data/fed/events.json",
+    "sha256": "2c6d8250bf80f1647f843d0d3dbf4eb2ccb498e2a9ddbd4cf50be2affed8616f"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261007.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261007.txt",
+    "sha256": "21b33f7348abbb4fd60d957210117d63e95d98e794661d499755d4d321811a01"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261118.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261118.txt",
+    "sha256": "1eaa28f4177e5971ff07fe49620ff47a32b0ac01c3d7446fe633aec0389fa374"
+   },
+   {
+    "path": "<datadir>/fed/fomc-projections-20260916.txt",
+    "ref": "repo:data/fed/fomc-projections-20260916.txt",
+    "sha256": "49ce913fe9d12178a38a93c724009e20d4e959320ffe6c0bd7c8d40f921cb02d"
+   },
+   {
+    "path": "<datadir>/fed/fomc-projections-20261209.txt",
+    "ref": "repo:data/fed/fomc-projections-20261209.txt",
+    "sha256": "8a979ec30887c2144b49776dbf8e47283e7b686332fc6569efc21f75b41d6e6d"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20260916.txt",
+    "ref": "repo:data/fed/fomc-statement-20260916.txt",
+    "sha256": "407288109f9ca0f6358730a94e7f0258e16559d53fe6f28d7501c72c7c3b3be4"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20261028.txt",
+    "ref": "repo:data/fed/fomc-statement-20261028.txt",
+    "sha256": "6450a2171d74f47ac85da4f6825d8e8ad71468d109d817e1b425d405d180c72a"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20261209.txt",
+    "ref": "repo:data/fed/fomc-statement-20261209.txt",
+    "sha256": "8623fce3c464bba8b6c32036ec68552d33cd313268adcd956ccb52905b9673aa"
+   },
+   {
+    "path": "<datadir>/fed/jackson-hole-20260828.txt",
+    "ref": "repo:data/fed/jackson-hole-20260828.txt",
+    "sha256": "a0ff7e424cd11b039af1c4304eb77b1c7ce7189147c3e9298af9af59f94a5b9f"
+   },
+   {
+    "path": "<datadir>/fed/seen.json",
+    "ref": "repo:data/fed/seen.json",
+    "sha256": "2199ff89e83d012047f68d7e497391cf7c682162496b813b1e1fa325a15c26dd"
+   },
+   {
+    "path": "<datadir>/fed/statements.json",
+    "ref": "repo:data/fed/statements.json",
+    "sha256": "dcf3ee2d7b98d5b66552371857fb04b3b600fec68cf2c86938d332d7659a2286"
+   },
+   {
+    "path": "<datadir>/history/close_check.jsonl",
+    "ref": "repo:data/history/close_check.jsonl",
+    "sha256": "f603c39fdaa509be9e377f225264851a9ba49e2df144df504617305eeb4f448b"
+   },
+   {
+    "path": "<datadir>/history/macro.jsonl",
+    "ref": "repo:data/history/macro.jsonl",
+    "sha256": "93a5db513a5e2b19ce2e28b1435891c84ce41b60cc226064312bca819dc12e76"
+   },
+   {
+    "path": "<datadir>/history/macro_series.json",
+    "ref": "repo:data/history/macro_series.json",
+    "sha256": "cf3a0e6a32a23fea9f019fb3b4ee4cd0f6e39ce02639f34a6c83782f4d9e96e6"
+   },
+   {
+    "path": "<datadir>/history/macro_surveys.json",
+    "ref": "repo:data/history/macro_surveys.json",
+    "sha256": "c8da0ad08e6b6bae2f72645d89e2934569420c94c06824895638260d919ef5fc"
+   },
+   {
+    "path": "<datadir>/history/market.jsonl",
+    "ref": "repo:data/history/market.jsonl",
+    "sha256": "f1d1075117fd6a75bcbabf07416ed7a388ebce2f1710c2d7575c34c1aa156be6"
+   },
+   {
+    "path": "<datadir>/history/period_scorecard.jsonl",
+    "ref": "repo:data/history/period_scorecard.jsonl",
+    "sha256": "2fece5d12b2ece061aff7318c2c5014dcc9f555d77046e8abf513e8d766c619c"
+   },
+   {
+    "path": "<datadir>/history/releases.jsonl",
+    "ref": "repo:data/history/releases.jsonl",
+    "sha256": "fa713ec53a7deebff6c75065135a7011a66e3f98132a4ea8e01297615735641e"
+   },
+   {
+    "path": "<datadir>/liquidity/liquidity.json",
+    "ref": "repo:data/liquidity/liquidity.json",
+    "sha256": "840de1cbc4f2e92c380cc2881bda6ad65104eb31820ec8c7dd329229c8501afb"
+   },
+   {
+    "path": "<datadir>/liquidity/state.json",
+    "ref": "repo:data/liquidity/state.json",
+    "sha256": "f8cc562bccbabd9ae02788dcf8d2479face94691e026a66de82a952451e1214b"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_borrowing.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_borrowing.txt",
+    "sha256": "6e68303d9a23af00f69514852a38445d9bb3493e17a28347fbd4c7e00d46cc80"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_refunding.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_refunding.txt",
+    "sha256": "f553e5b9c3875ed9ba1f8030745c20cb1ea7738048093cc47d0cd7f7d38895a8"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_tbac.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_tbac.txt",
+    "sha256": "81b285c9d68d029aaaf8bd2dc5d6ce8f663f0d47e1cf533707cc1648302b3b2f"
+   },
+   {
+    "path": "<datadir>/news/2026-09-22.json",
+    "ref": "repo:data/news/2026-09-22.json",
+    "sha256": "82caa2eb69fbc965ce8f15395f1b154d66a3b96b3e25ff3e5643520e965e6d16"
+   },
+   {
+    "path": "<datadir>/news/2026-09-23.json",
+    "ref": "repo:data/news/2026-09-23.json",
+    "sha256": "8afd268e6abe34863989509c1b5bf695217ed6fee15c545a306318e1d5f47b73"
+   },
+   {
+    "path": "<datadir>/news/2026-09-24.json",
+    "ref": "repo:data/news/2026-09-24.json",
+    "sha256": "c7c0af3ab6299938abdf84e5f316281db549af8d55f5778d8f40ee6f44a671b4"
+   },
+   {
+    "path": "<datadir>/news/2026-09-25.json",
+    "ref": "repo:data/news/2026-09-25.json",
+    "sha256": "3514b1cfd7cf19a7807e851f001ae6113bbf806d9d4600ff0bdf50fcb1061592"
+   },
+   {
+    "path": "<datadir>/news/2026-09-28.json",
+    "ref": "repo:data/news/2026-09-28.json",
+    "sha256": "742d330f8eb287428731f567a14c5f5acf771eee8e79e151ecc300cfd74bb61d"
+   },
+   {
+    "path": "<datadir>/news/2026-09-29.json",
+    "ref": "repo:data/news/2026-09-29.json",
+    "sha256": "81c50c48f19a7585b94cd8a47aefcebcd1eacbc76748fc8578bc4fb9f27bb34a"
+   },
+   {
+    "path": "<datadir>/news/2026-09-30.json",
+    "ref": "repo:data/news/2026-09-30.json",
+    "sha256": "7cb2f2db6146dba8be6f35a1b8988a044e0f6b0ca6cef37eb31bb8fa511779b6"
+   },
+   {
+    "path": "<datadir>/news/2026-10-01.json",
+    "ref": "repo:data/news/2026-10-01.json",
+    "sha256": "c419208973340f201935c564f49549e5a2b4b66f38fcbae70801cb4c1ce1cf29"
+   },
+   {
+    "path": "<datadir>/news/2026-10-02.json",
+    "ref": "repo:data/news/2026-10-02.json",
+    "sha256": "50b6f62685d9c69d4fde6945a1fef9a9a31cda60d15acab4d4d5696a71d28869"
+   },
+   {
+    "path": "<datadir>/news/2026-10-05.json",
+    "ref": "repo:data/news/2026-10-05.json",
+    "sha256": "c2910a3385b0eb3dadc3a8ad03a5883cfdc175b67ebd7826cf8417fb1e99d643"
+   },
+   {
+    "path": "<datadir>/news/2026-10-06.json",
+    "ref": "repo:data/news/2026-10-06.json",
+    "sha256": "5933b2fa2de6bba41797a49166e6a156bfa66c99d5c61a3ffaaa45afce3adbe5"
+   },
+   {
+    "path": "<datadir>/news/2026-10-07.json",
+    "ref": "repo:data/news/2026-10-07.json",
+    "sha256": "e257bf799238666ae2f5f949016afcdbbb3ee4c91a47e5c2e48a15704dfd253f"
+   },
+   {
+    "path": "<datadir>/news/2026-10-08.json",
+    "ref": "repo:data/news/2026-10-08.json",
+    "sha256": "07cd514e3c15234d81c7482ff27a9120f6d3b0c81ccc0b91939dff6767e49537"
+   },
+   {
+    "path": "<datadir>/news/2026-10-09.json",
+    "ref": "repo:data/news/2026-10-09.json",
+    "sha256": "fdfe5169bfde1eb933cc6c0340bd864139753cc1bbf27ad3381ef2704b1a1563"
+   },
+   {
+    "path": "<datadir>/news/2026-10-12.json",
+    "ref": "repo:data/news/2026-10-12.json",
+    "sha256": "021ebf16249ad41e4c1cb1269568f448df130ae3c77df1a84cd2bdb1bfc9fb72"
+   },
+   {
+    "path": "<datadir>/news/2026-10-13.json",
+    "ref": "repo:data/news/2026-10-13.json",
+    "sha256": "5ad40b74ec24c47c4269cb9e0f66fc08b135ac42e3e9567f6351b1e618f400e4"
+   },
+   {
+    "path": "<datadir>/news/2026-10-14.json",
+    "ref": "repo:data/news/2026-10-14.json",
+    "sha256": "a9458fd16a932d90ab92fcebd60d9d394c7f8db92fa8064979cdab9481e30e55"
+   },
+   {
+    "path": "<datadir>/news/2026-10-15.json",
+    "ref": "repo:data/news/2026-10-15.json",
+    "sha256": "2a825f06379ad59d8c2bb4b368f9238a09d2f4862ccc3c21e51e4e58b2b0a3b4"
+   },
+   {
+    "path": "<datadir>/news/2026-10-16.json",
+    "ref": "repo:data/news/2026-10-16.json",
+    "sha256": "dc609cc85eb4c7b89400ebc1210c43f3435be4dc4fbadec0f519a26792e80f40"
+   },
+   {
+    "path": "<datadir>/news/2026-10-19.json",
+    "ref": "repo:data/news/2026-10-19.json",
+    "sha256": "b072cf0d7fcb9811bd95d8577d06c31bcff694b422de4679eab648a799ad6608"
+   },
+   {
+    "path": "<datadir>/news/2026-10-20.json",
+    "ref": "repo:data/news/2026-10-20.json",
+    "sha256": "676b3a7136da49f7a16cf84c05e85acdd43dce772d667e3a9ee0d8cf37f66085"
+   },
+   {
+    "path": "<datadir>/news/2026-10-21.json",
+    "ref": "repo:data/news/2026-10-21.json",
+    "sha256": "b3679b1b285a7ba5897f35e290cac3e32fa0201cf141eaf08b5f48ce03deb5d7"
+   },
+   {
+    "path": "<datadir>/news/2026-10-22.json",
+    "ref": "repo:data/news/2026-10-22.json",
+    "sha256": "7cacf867a87674538f85c8ce53a1add6d49d2b9a76c3a421c31a57de682bbc51"
+   },
+   {
+    "path": "<datadir>/news/2026-10-23.json",
+    "ref": "repo:data/news/2026-10-23.json",
+    "sha256": "f00d796c4b35fccfb34a06afeb557534e230b2755a7a87862d77976f4093d73c"
+   },
+   {
+    "path": "<datadir>/news/2026-10-26.json",
+    "ref": "repo:data/news/2026-10-26.json",
+    "sha256": "7850575e7c6721c67ae873d3f38c2e51b873d79a495ac899a309157d35f74752"
+   },
+   {
+    "path": "<datadir>/news/2026-10-27.json",
+    "ref": "repo:data/news/2026-10-27.json",
+    "sha256": "a6b02cbc1ff07748372fc1847101a0cfabae9d8c6c1b1b62f1779f1c4d284988"
+   },
+   {
+    "path": "<datadir>/news/2026-10-28.json",
+    "ref": "repo:data/news/2026-10-28.json",
+    "sha256": "8ff0d89d8812de40071fa6308bbe5005b676c3222f340d6111e5ca8c0aa94ffb"
+   },
+   {
+    "path": "<datadir>/news/2026-10-29.json",
+    "ref": "repo:data/news/2026-10-29.json",
+    "sha256": "8d55178d175a3f25157d27cf2a6b48fba79f1acaac66ead03860d53890d77ad5"
+   },
+   {
+    "path": "<datadir>/news/2026-10-30.json",
+    "ref": "repo:data/news/2026-10-30.json",
+    "sha256": "0356fdd227dc5d57b1a79da800edecee4cccc85265bfd1f783688b5a0d7cd420"
+   },
+   {
+    "path": "<datadir>/news/2026-11-02.json",
+    "ref": "repo:data/news/2026-11-02.json",
+    "sha256": "8fc56e03a02b9bb31bd6a740564635e9139c58c08745109ae21637e933e4d77e"
+   },
+   {
+    "path": "<datadir>/news/2026-11-03.json",
+    "ref": "repo:data/news/2026-11-03.json",
+    "sha256": "19df8389dbdecc65c1ae6f7f64f3ba2c0020fc06176a5ec3ab9050b81732d2d2"
+   },
+   {
+    "path": "<datadir>/news/2026-11-04.json",
+    "ref": "repo:data/news/2026-11-04.json",
+    "sha256": "a2a17b3166b6b6b80875d85e5400e5dd5e916dbb874b6d504e0ba0fa3b6e0666"
+   },
+   {
+    "path": "<datadir>/news/2026-11-05.json",
+    "ref": "repo:data/news/2026-11-05.json",
+    "sha256": "88450f4248ad2b4c039286e4b030c0bfa0a55728195453b57b9cca887f1f0907"
+   },
+   {
+    "path": "<datadir>/news/2026-11-06.json",
+    "ref": "repo:data/news/2026-11-06.json",
+    "sha256": "cfc0bf6c99e169544935936558a4d1171fef5522979e8781870d2f79d9041033"
+   },
+   {
+    "path": "<datadir>/news/2026-11-09.json",
+    "ref": "repo:data/news/2026-11-09.json",
+    "sha256": "ddc420af6df61fb7e4c8952e6f5850a7fc0a4c6d41690a0579e56e99ec01247c"
+   },
+   {
+    "path": "<datadir>/news/2026-11-10.json",
+    "ref": "repo:data/news/2026-11-10.json",
+    "sha256": "5e79978c893df565d2a8bbc54dc07a3c5d0121f7452275b6bae25af56f2f0025"
+   },
+   {
+    "path": "<datadir>/news/2026-11-11.json",
+    "ref": "repo:data/news/2026-11-11.json",
+    "sha256": "b8c625a230aac3af347277c4573b5554068c86ea29add37c117a082732a2d535"
+   },
+   {
+    "path": "<datadir>/news/2026-11-12.json",
+    "ref": "repo:data/news/2026-11-12.json",
+    "sha256": "155239a19a3b64177f62c1a6a3a80447e290427149fa42fcfaa81522b3d8d61f"
+   },
+   {
+    "path": "<datadir>/news/2026-11-13.json",
+    "ref": "repo:data/news/2026-11-13.json",
+    "sha256": "0f34a75f909ef2ecdc4f06a858e1bd4992ec3c304fc79b2b0b209586e405a3e5"
+   },
+   {
+    "path": "<datadir>/news/2026-11-16.json",
+    "ref": "repo:data/news/2026-11-16.json",
+    "sha256": "d59669b7ed86ca20a6a266e8ead05fb3ab3b979d5f2a4d67d2f6cbf5f227013a"
+   },
+   {
+    "path": "<datadir>/news/2026-11-17.json",
+    "ref": "repo:data/news/2026-11-17.json",
+    "sha256": "53a4c64fdf2f2df0372a085bcc5354c1289725e56c638e00ec94a99f55105130"
+   },
+   {
+    "path": "<datadir>/news/2026-11-18.json",
+    "ref": "repo:data/news/2026-11-18.json",
+    "sha256": "83ab7b9ac7d75882e8d8bfa8d045f8566aff0399af84d8ce9fea07f9c82e3bb5"
+   },
+   {
+    "path": "<datadir>/news/2026-11-19.json",
+    "ref": "repo:data/news/2026-11-19.json",
+    "sha256": "f7614c514f1e4010f37e8b5ea7c505458bdcf37ddda1fefe6faca060b99b786a"
+   },
+   {
+    "path": "<datadir>/news/2026-11-20.json",
+    "ref": "repo:data/news/2026-11-20.json",
+    "sha256": "e802ccd93541a0656f848fb34181b6b3184d743f7cd153dd09a23cc18bae64b6"
+   },
+   {
+    "path": "<datadir>/news/2026-11-23.json",
+    "ref": "repo:data/news/2026-11-23.json",
+    "sha256": "0afd1e6d3fd98cca4a066ebb6d5a8eb6c8ad030067483b9decabec78207748fa"
+   },
+   {
+    "path": "<datadir>/news/2026-11-24.json",
+    "ref": "repo:data/news/2026-11-24.json",
+    "sha256": "16bbc158b1bca52a13a9c6ad19fa058e1fd08eb0405de457f3bbc46a198fa27d"
+   },
+   {
+    "path": "<datadir>/news/2026-11-25.json",
+    "ref": "repo:data/news/2026-11-25.json",
+    "sha256": "23255190ebd2e9515ec88a44e76a172e93b4004e1d030b69e10900fd25c7d84c"
+   },
+   {
+    "path": "<datadir>/news/2026-11-27.json",
+    "ref": "repo:data/news/2026-11-27.json",
+    "sha256": "889adaf0ffcf75ccd98ef6948ca9185de28af39ef430bde510eca1f6e1afba6f"
+   },
+   {
+    "path": "<datadir>/news/2026-11-30.json",
+    "ref": "repo:data/news/2026-11-30.json",
+    "sha256": "129037d644ab6a8a226f89dcbd55caeba62059603b16d40be4ffa7f51aa5d3c4"
+   },
+   {
+    "path": "<datadir>/news/2026-12-01.json",
+    "ref": "repo:data/news/2026-12-01.json",
+    "sha256": "7b550c7682741f1b1866433afae29bbb5461f97bd0b847bf388036127dce7191"
+   },
+   {
+    "path": "<datadir>/news/2026-12-02.json",
+    "ref": "repo:data/news/2026-12-02.json",
+    "sha256": "943241d1abb85ea0b70f693b55deae7891ea844f15211512684c05aaab58fcf3"
+   },
+   {
+    "path": "<datadir>/news/2026-12-03.json",
+    "ref": "repo:data/news/2026-12-03.json",
+    "sha256": "7b5be29b2b37306e962fc064f72ba8e1bcf52560e465bf84c98eca61a26d7812"
+   },
+   {
+    "path": "<datadir>/news/2026-12-04.json",
+    "ref": "repo:data/news/2026-12-04.json",
+    "sha256": "0e7c66ddda7f1d3a08750d54ce2f31a5109d862f4cdd2b7440406bb604b97143"
+   },
+   {
+    "path": "<datadir>/news/2026-12-07.json",
+    "ref": "repo:data/news/2026-12-07.json",
+    "sha256": "2ea2e04f1b3704763018c91330390d5833773a69f38db5f957e63c1922dd8e1c"
+   },
+   {
+    "path": "<datadir>/news/2026-12-08.json",
+    "ref": "repo:data/news/2026-12-08.json",
+    "sha256": "164137affee50f14e623c8f1ad4aa180f561071b8524db2c2b7b0b7c0340e36a"
+   },
+   {
+    "path": "<datadir>/news/2026-12-09.json",
+    "ref": "repo:data/news/2026-12-09.json",
+    "sha256": "8d996f350ef1659ddca2c11d4051dc23d4298a83556b103bd460cf233bc9f350"
+   },
+   {
+    "path": "<datadir>/news/2026-12-10.json",
+    "ref": "repo:data/news/2026-12-10.json",
+    "sha256": "e3008369ef695db0e775fcdb6d41a930528736c2b9b82880505940a23e69a941"
+   },
+   {
+    "path": "<datadir>/news/2026-12-11.json",
+    "ref": "repo:data/news/2026-12-11.json",
+    "sha256": "6321c6e002513cf264f2e4e2ab050ff14f0b8b6eb258e4b84c69b3d5c82c99af"
+   },
+   {
+    "path": "<datadir>/news/2026-12-14.json",
+    "ref": "repo:data/news/2026-12-14.json",
+    "sha256": "dc5a60731acd55e4ef4b9bc1508500593998e82527c46c1724aea43f44f7f621"
+   },
+   {
+    "path": "<datadir>/news/2026-12-15.json",
+    "ref": "repo:data/news/2026-12-15.json",
+    "sha256": "96ebf1aee96b937947bcfc7986f2a5077fdcdefbd2c6623881b2ce1c34ae561d"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-23.json",
+    "ref": "repo:data/news/numbers/2026-11-23.json",
+    "sha256": "dbdd89a7eb3ea9f3d7e73af4ca63ff063e9c1914c97ce487e3640f146a979fee"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-24.json",
+    "ref": "repo:data/news/numbers/2026-11-24.json",
+    "sha256": "7f90ac4fd524060ac3b79e3641f624bb0687df35f2722d20695c67742bf444b4"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-25.json",
+    "ref": "repo:data/news/numbers/2026-11-25.json",
+    "sha256": "3a612fd8d63d8f0fcd4e0164f11352cfcb96e33f26e8bcd57e6c9742967ef9d6"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-27.json",
+    "ref": "repo:data/news/numbers/2026-11-27.json",
+    "sha256": "e97547f2bb29e9c23566486495881866144c8170850f1f2451f5cb612f84548e"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-30.json",
+    "ref": "repo:data/news/numbers/2026-11-30.json",
+    "sha256": "6f9d3c4224ff8289d52a56a02b3db0aa629b46465188b7626014c9f4591f239a"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-01.json",
+    "ref": "repo:data/news/numbers/2026-12-01.json",
+    "sha256": "4f9eb0138a29704618a1b5eef79b4c8c13ab19848679067e0e1be94a2eee9ad8"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-02.json",
+    "ref": "repo:data/news/numbers/2026-12-02.json",
+    "sha256": "e7005ba903c9bbc1f1626c33a9049ca90b675f2d7d4a66b4baf1e78f1c83adcc"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-03.json",
+    "ref": "repo:data/news/numbers/2026-12-03.json",
+    "sha256": "5b85cddfe339fd9dad812c059e0ddcb8f5ff6322a90b5ab28c239b1408d2a2f8"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-04.json",
+    "ref": "repo:data/news/numbers/2026-12-04.json",
+    "sha256": "c6237f809abb92b9abfa8fc92df6e1ab359387fb0ccda881c450a39dd357a6ee"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-07.json",
+    "ref": "repo:data/news/numbers/2026-12-07.json",
+    "sha256": "968e70ddef03bf92974b1e968de22fb5809f87eb4b3849da6200760a9ac458fd"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-08.json",
+    "ref": "repo:data/news/numbers/2026-12-08.json",
+    "sha256": "68c97fcf0e906357f65c435a60acdb250affaabef43a33cc967655f50ed83f7e"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-09.json",
+    "ref": "repo:data/news/numbers/2026-12-09.json",
+    "sha256": "37aad3dccc34e857672263e56f46a76eb8afe4de6f36fcbd9b42a41cbab9ffc8"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-10.json",
+    "ref": "repo:data/news/numbers/2026-12-10.json",
+    "sha256": "0dd96504fa5c6f3bf1ea898a26f246fb4cb2a00d126799d0973d40a0be91a88f"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-11.json",
+    "ref": "repo:data/news/numbers/2026-12-11.json",
+    "sha256": "1f097fb0589efc990ff809bb710d05b8ba8c4c6384416151505bbd640ac66b2c"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-14.json",
+    "ref": "repo:data/news/numbers/2026-12-14.json",
+    "sha256": "8f405af7764b22e3c25b1ef3968f0201a75962be3e874991bb54d97e9e0f2838"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-15.json",
+    "ref": "repo:data/news/numbers/2026-12-15.json",
+    "sha256": "e9b2f6aad49427bc1df85b34b278ab7d27f84c9db6c83cfd4ce815adacb217ac"
+   },
+   {
+    "path": "<datadir>/releases/index.json",
+    "ref": "repo:data/releases/index.json",
+    "sha256": "933b58133520352740521a4c1921f3b5b7eb118eb380ed4e42c5b17117ca0297"
+   },
+   {
+    "path": "<datadir>/releases/ppi.txt",
+    "ref": "repo:data/releases/ppi.txt",
+    "sha256": "d243d25ff70be53835567c4d79fc17755d6d0cef3ae102ad16f70fa863d010f3"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "sha256": "70ca1b132920c02ea24c192d413620e2c82c5ce8b5baada6935b58cb4cfd04e3"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "sha256": "21219bc54ed9e8bcbd1673a0088f9e294c65684e2efa055416b019d9447a8085"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "ref": "repo:data/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "sha256": "0fab58d68135e0b4d67bf47a5d7991172f1c09e3f50cca483db5cf45dc2356c7"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "ref": "repo:data/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "sha256": "903a8b3e32858748c7a690e1767ea25f87010b1ad543c9df16dea8317aa68d88"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "ref": "repo:data/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "sha256": "44042b6f2651c764ccb992568403c3b4c2c0636198b7501b0d2755bda83039fd"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "sha256": "064d161f42964885c202ac5f416926fb5fcbfb714b599532eb4a0e3f4f81d4d0"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "sha256": "1e45fbc308799f787347661b29291253daa069a60bcd6b96b2a5bc636694fc21"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "ref": "repo:data/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "sha256": "12889131aa96f3927f8d9ca8a6e88941674bf4740ad704bcb95514c00eb7aff9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-06.json",
+    "ref": "repo:data/telegram/2026-11-06.json",
+    "sha256": "002ed15d527942ebb8d3653750b52394355fee52d3a740a3777b6f3da5050db1"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-09.json",
+    "ref": "repo:data/telegram/2026-11-09.json",
+    "sha256": "59538f8dc08a0dcfbc3eef7c214ab8f09a680d4f2c3f7c08199ad06dbb0240a4"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-10.json",
+    "ref": "repo:data/telegram/2026-11-10.json",
+    "sha256": "1742970c1656b6da076c5b8563cf1f487994bae8030773b7cbfbdfd91e7c0287"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-11.json",
+    "ref": "repo:data/telegram/2026-11-11.json",
+    "sha256": "4200b719d31f79c3763c3d0c0fede77fdd1b4e739de6d425bf0241fb76e2e228"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-12.json",
+    "ref": "repo:data/telegram/2026-11-12.json",
+    "sha256": "16ab61371921ed71bbf5e801524a12e91ea0251e49f5599bd7981694d3ad60ed"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-13.json",
+    "ref": "repo:data/telegram/2026-11-13.json",
+    "sha256": "6ad1a7d87c4d1dd290ff5a03e09edc13f20d47745347d6011e24a1b7565f7328"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-16.json",
+    "ref": "repo:data/telegram/2026-11-16.json",
+    "sha256": "35266c38eee0d6f0d42a3da86a887fb0a7d6503b133f6b6ee02d1753f121f4aa"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-17.json",
+    "ref": "repo:data/telegram/2026-11-17.json",
+    "sha256": "50fb5a281e3a6d7a835925a19b37526448cfa2647afa63963115ec925b05a86c"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-18.json",
+    "ref": "repo:data/telegram/2026-11-18.json",
+    "sha256": "c565d87c93ce095ae5d4d774f9e7933be891173aa02004a60182c91fa5860a3d"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-19.json",
+    "ref": "repo:data/telegram/2026-11-19.json",
+    "sha256": "8d60a7427765f32efade6e5d10225e3c30d3d4de2c1e412eb64aab50353814f0"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-20.json",
+    "ref": "repo:data/telegram/2026-11-20.json",
+    "sha256": "fe37f99fcc714451e46a215efb774e9ba1f1245d42163068e544089c48ca3e30"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-23.json",
+    "ref": "repo:data/telegram/2026-11-23.json",
+    "sha256": "a43e12a0ffcecfd4af83e3656f0fbfc1118c754e1e5a7bdd0c2c671d9111abf1"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-24.json",
+    "ref": "repo:data/telegram/2026-11-24.json",
+    "sha256": "894d9672b1208771f7ab9a68ea2ffe969805102b22c706f0ec9defdad41f2726"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-25.json",
+    "ref": "repo:data/telegram/2026-11-25.json",
+    "sha256": "140a393b021067176a4fff09d6a41c06d360a4b08819ca6d599e14e55f1b1d78"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-27.json",
+    "ref": "repo:data/telegram/2026-11-27.json",
+    "sha256": "4c51f825a035100f0c430818aac7418d7ae9bf082faf4600ab2e4d199e039255"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-30.json",
+    "ref": "repo:data/telegram/2026-11-30.json",
+    "sha256": "6ee71b5bc2a0e74bad56d6315f0034a3ce3440b4e7d71e84779bb1c84da16827"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-01.json",
+    "ref": "repo:data/telegram/2026-12-01.json",
+    "sha256": "a910ed58f4e59647a68553e192feafe10a0db486b77cef41f05015ee60a931b8"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-02.json",
+    "ref": "repo:data/telegram/2026-12-02.json",
+    "sha256": "66c56945503b3f9002ed35a464b8da4665a39b7134d2e3b19234cadbfd81d463"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-03.json",
+    "ref": "repo:data/telegram/2026-12-03.json",
+    "sha256": "3d189768554bcdc55dbb60cde4f7ece85f018d3e3febbd8629f50303ee1f39f9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-04.json",
+    "ref": "repo:data/telegram/2026-12-04.json",
+    "sha256": "90021dc203e461170815a105ccc6df5d8433e75b2014c869214b45f5dfbedf91"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-07.json",
+    "ref": "repo:data/telegram/2026-12-07.json",
+    "sha256": "0eb71886b0a8a172e159abea96b07edd096cd112b252bec515a75f9430718b3e"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-08.json",
+    "ref": "repo:data/telegram/2026-12-08.json",
+    "sha256": "988da11bead301b4c40ca86ae1d4730b2f99b1ba06e4093d921f9bea656f05ae"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-09.json",
+    "ref": "repo:data/telegram/2026-12-09.json",
+    "sha256": "5e286d4c2160f08a0d8b44020a8c2a2684fc6f39d345ef1b444ddd9ca33470c2"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-10.json",
+    "ref": "repo:data/telegram/2026-12-10.json",
+    "sha256": "4155cc1fa7bf746db96fd49056d1c663042fea5d57fd35b44b02a748da4e02b4"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-11.json",
+    "ref": "repo:data/telegram/2026-12-11.json",
+    "sha256": "979577dcfdeb5556fe4c5e680ad777ddec4bf663d6cfe6eb31925de398b2afd0"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-14.json",
+    "ref": "repo:data/telegram/2026-12-14.json",
+    "sha256": "976de19f8c73a084bd5dc3784eafefd53f6b9e9b183c4cc4edc2fb6dc6fb64b9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-15.json",
+    "ref": "repo:data/telegram/2026-12-15.json",
+    "sha256": "853407507dfb4146dde2c57a33877fc7ca43bf34c8c21dff4318ede3d804a57e"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-23.json",
+    "ref": "repo:data/telegram/numbers/2026-11-23.json",
+    "sha256": "e11887800674a45b232edf2bf16802340fb183d30c622d5d26e586368cbeadca"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-24.json",
+    "ref": "repo:data/telegram/numbers/2026-11-24.json",
+    "sha256": "1cef8a398ab6f331798059654285187e80ef7e9b5ffea78dcefd897fe464c8b4"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-25.json",
+    "ref": "repo:data/telegram/numbers/2026-11-25.json",
+    "sha256": "17ef28e8f33b47b071782fc8af7242363043775d25c0204064c5899221eb9392"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-27.json",
+    "ref": "repo:data/telegram/numbers/2026-11-27.json",
+    "sha256": "55c2eacf7685e5bda132bd7fdcc9856aa971d40f58edaea9a3b36a1d9424a4b5"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-30.json",
+    "ref": "repo:data/telegram/numbers/2026-11-30.json",
+    "sha256": "f7f1f125dbada0338ac94822d3769bb92e6eb8785ece2fde0c317e11fce9d7d6"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-01.json",
+    "ref": "repo:data/telegram/numbers/2026-12-01.json",
+    "sha256": "b272c7d01d7275daa8b5c8b94317fd627523d66eb568939dc45e54566d970204"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-02.json",
+    "ref": "repo:data/telegram/numbers/2026-12-02.json",
+    "sha256": "15c8a4b7cc1858d7fdf86dbedd8b55ed9f38719aa850d0570b93375e7c04509f"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-03.json",
+    "ref": "repo:data/telegram/numbers/2026-12-03.json",
+    "sha256": "cf791c0b9386992222f055f3f4ece65aa5c5a19a32df28e81104bdfd03a8aef1"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-04.json",
+    "ref": "repo:data/telegram/numbers/2026-12-04.json",
+    "sha256": "81e5e4257c95d9b2704eebff62f3fb5f274abdf0b9386b040f9f213af982b345"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-07.json",
+    "ref": "repo:data/telegram/numbers/2026-12-07.json",
+    "sha256": "f8e063643738580bf72483c7c83b9dfe353c5d9ebde41f492bdc6ed6fa27813c"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-08.json",
+    "ref": "repo:data/telegram/numbers/2026-12-08.json",
+    "sha256": "acff99912ec74399dfdc5f73b2e8daf0c171b1d8c37c30739638a3a55d075f59"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-09.json",
+    "ref": "repo:data/telegram/numbers/2026-12-09.json",
+    "sha256": "65c136582f860685a25178d1efcf069a98430318330e8e2744fc3e9d7960bf66"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-10.json",
+    "ref": "repo:data/telegram/numbers/2026-12-10.json",
+    "sha256": "81cff5626c90a5532c7f608c83d64d5cc6247b0dc975a5eed02ca8014890f721"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-11.json",
+    "ref": "repo:data/telegram/numbers/2026-12-11.json",
+    "sha256": "5bd9893f74d9f5a13b4f53e570fa5a705ed5e98689f3699133412111ad991ed5"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-14.json",
+    "ref": "repo:data/telegram/numbers/2026-12-14.json",
+    "sha256": "7a5a71a6322733034cab60075e1228d9686dd69c336f5d51889cde7543edf9f3"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-15.json",
+    "ref": "repo:data/telegram/numbers/2026-12-15.json",
+    "sha256": "d2e89b5d88b499e580c4902b76747363ac769602c558a55e7ad2dde51312c9b5"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W35.json",
+    "ref": "repo:data/weekly/2026-W35.json",
+    "sha256": "55cec97f25cdc0ed9ee46bef0d228299e832cff432b518856506d545d0748f0c"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W36.json",
+    "ref": "repo:data/weekly/2026-W36.json",
+    "sha256": "b6f69ec953e095d7519f41146ee96a4916662dfab3efe4dd391ccc70bb3ac1e8"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W37.json",
+    "ref": "repo:data/weekly/2026-W37.json",
+    "sha256": "cfc6730a97cf629e0034d1e39f4e6906c20379874cc0eae44cadf5d2d25ed6d8"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W38.json",
+    "ref": "repo:data/weekly/2026-W38.json",
+    "sha256": "097881bbf0ced1b6497e558476993b347a4017afb7d1b896511feecbb9743b11"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W39.json",
+    "ref": "repo:data/weekly/2026-W39.json",
+    "sha256": "b659e07f24f84ff33b0e26291ac1d9a53651c8003327b1fce95f4e3236beaa7b"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W40.json",
+    "ref": "repo:data/weekly/2026-W40.json",
+    "sha256": "ac8870fa439c7ff35575428b9c7c9730ab6e62e0a55e4b002b40ed18fb22ee27"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W41.json",
+    "ref": "repo:data/weekly/2026-W41.json",
+    "sha256": "1d5b2e211c23d19d13409fc7112a7696387c8396cb22571693bd75b5f98f9d6f"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W42.json",
+    "ref": "repo:data/weekly/2026-W42.json",
+    "sha256": "0c12aa0023ad1d6b09ce6cafbbd91012b2105e33db772655d9d6fa3e0951dcb0"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W43.json",
+    "ref": "repo:data/weekly/2026-W43.json",
+    "sha256": "1265cfa5915e6cf0191625f229bd1e2d82d8e86fb60b37ccd6a5d059e3607993"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W44.json",
+    "ref": "repo:data/weekly/2026-W44.json",
+    "sha256": "5eea44511326462912815d7598ff87e62c819a48c100ae0dac98002e73637917"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W45.json",
+    "ref": "repo:data/weekly/2026-W45.json",
+    "sha256": "3814585b0fd8db837addb0277b3f012811c666148989b71a229f35dc5ef63371"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W46.json",
+    "ref": "repo:data/weekly/2026-W46.json",
+    "sha256": "1234bd36069b8ab0f06bb357e9c7e51239325f1a72b04245eeaec592ea699cf4"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W47.json",
+    "ref": "repo:data/weekly/2026-W47.json",
+    "sha256": "250d2a1822bdb399fa6ae2735522384662c50e27995bcea9f83fdf9f985ba1e1"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W48.json",
+    "ref": "repo:data/weekly/2026-W48.json",
+    "sha256": "89b8a6b0664b8b33f86b140ab8620a88c8c894f525f359e0f5bfa4efa475e33f"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W49.json",
+    "ref": "repo:data/weekly/2026-W49.json",
+    "sha256": "ef168211e2dcaff18e3816b5baa3c94382af2dc1c4d4aedf48c461142149eac3"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W50.json",
+    "ref": "repo:data/weekly/2026-W50.json",
+    "sha256": "50c2ca875552ddb05a64dfe9ae6bb5a6140b474e95de1dc797ff73950aba8b54"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W51.json",
+    "ref": "repo:data/weekly/2026-W51.json",
+    "sha256": "3b6fb0f35df96c5f057dcacc81dd09878d6dcd4bdce8e6f4e67a9c9a606a7a23"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W39.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W39.insight.json",
+    "sha256": "ade8e13a23074dfbe4de763d29d34226ace63646b87a5a68d77e8b4a2e80d8fa"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W39.json",
+    "ref": "repo:data/weekly_ext/2026-W39.json",
+    "sha256": "ee02c99f2ee10f367f4d373ace84ceb8589328489d9c63960f8d6a9ad5de5c6e"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W40.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W40.insight.json",
+    "sha256": "95694f180f4b485cf13ab334c6e10312f5cf1b2d72b1cfc3431215ed5ec889d4"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W40.json",
+    "ref": "repo:data/weekly_ext/2026-W40.json",
+    "sha256": "a7fe1666adedfe87c06e3f723aaaab0ef4537de34ba5072f1b01feae794169ad"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W41.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W41.insight.json",
+    "sha256": "b11cb1621a970fd5d8d2088f28b4cdb3458e82fdd3adfc5a8ba63b7a07f9ee12"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W41.json",
+    "ref": "repo:data/weekly_ext/2026-W41.json",
+    "sha256": "7b7d3a679b97d909165a6a4a6305606b71945a8ccc20d8b9ae9ebce3dff7adef"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W42.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W42.insight.json",
+    "sha256": "9c052b7d01f96b76119adda47da2f394b01e8a1916bbb210c94be4999e169def"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W42.json",
+    "ref": "repo:data/weekly_ext/2026-W42.json",
+    "sha256": "02316a1334a45c27e5b158bc2575f116033334ebea08d2c19abd38011c3b98ca"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W43.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W43.insight.json",
+    "sha256": "4346b39da1b12ba0f608e9b0296d54f88e8c9106db05beab6c9ca54998ed5372"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W43.json",
+    "ref": "repo:data/weekly_ext/2026-W43.json",
+    "sha256": "564c7aca564ca140526fe722f340fa0cbc7d5339aa72cf6e750b73ac30c230f5"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W44.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W44.insight.json",
+    "sha256": "36a1576bf3b83c193b256a5806f235d6ea92bb918eb7486c62e4291bd0c2dfa7"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W44.json",
+    "ref": "repo:data/weekly_ext/2026-W44.json",
+    "sha256": "33d5f9caa50fa6617f8f915775dd873d80d75dcf6a862bdad0f63df6b8174024"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W45.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W45.insight.json",
+    "sha256": "f4f5719a6af7b521f784b08413986dfcb4b0b7aae131fc9d3872b1bb1be810a5"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W45.json",
+    "ref": "repo:data/weekly_ext/2026-W45.json",
+    "sha256": "351bd85cf8f7c220479a98619de15c3f8b55dcbfffc17e286c216e9a312e8b43"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W46.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W46.insight.json",
+    "sha256": "79aee110ba9915556c9e55481b38e47271ccc522495353eb72b3881187681e29"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W46.json",
+    "ref": "repo:data/weekly_ext/2026-W46.json",
+    "sha256": "9bf685d014e995b997413be52a4a12a42772cae65f02c70dfb77afbaa32e1a98"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W47.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W47.insight.json",
+    "sha256": "97011c23a11971375c1a6550efccbfc6c089167cb1da6d03c76a0a7c521f5b77"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W47.json",
+    "ref": "repo:data/weekly_ext/2026-W47.json",
+    "sha256": "f622e495539f226640757554de98eed431cb6003e4e2a15a4c365a84f6918289"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W48.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W48.insight.json",
+    "sha256": "216ee5deea1c1ee7b4de96136cc543dcf07c1898e59d7d7583d08efd6dad2532"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W48.json",
+    "ref": "repo:data/weekly_ext/2026-W48.json",
+    "sha256": "67ce1f3d42b572c2c04433e60dc0cd0ad88c4e3de6a6896a1f3634a043b31266"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W49.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W49.insight.json",
+    "sha256": "5bed137e3ae0ea08dc2f550de849f5540a01569b16db2f2d41f77f1d0f93c426"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W49.json",
+    "ref": "repo:data/weekly_ext/2026-W49.json",
+    "sha256": "9899ef304571fa2dd1210c820da0cab6e8a453abd9bd4918a1e947a9789df0ff"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W50.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W50.insight.json",
+    "sha256": "9ceeecf43b1a8ffba976d6ca6244ca800b7a1ae5b509814ed9b680efb526dd45"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W50.json",
+    "ref": "repo:data/weekly_ext/2026-W50.json",
+    "sha256": "85ef5c9cb039b5d50ba2fb97e2ba314098c9d17fc5a5b78ff5cd357b26815ac0"
+   },
+   {
+    "path": "<tg>/telegram.json",
+    "ref": "repo:data/telegram/2026-12-15.json",
+    "sha256": "853407507dfb4146dde2c57a33877fc7ca43bf34c8c21dff4318ede3d804a57e"
+   }
+  ],
+  "incomplete": false,
+  "unreadable": 0
+ },
+ "manual": "수기 대조(문장 수치 표본 등)는 자동 기록 대상이 아니다 — 이 기록에 들어 있지 않다",
+ "market": "us",
+ "post": {
+  "blob": "3056f7e912fe162f4401a5173e0935783f4a6d08",
+  "path": "posts/2026-12-15.html",
+  "sha256": "897f8c84f9e2f052b05130480c653b6855e6303bc0d3d3c4d2cccb78333c2a98"
+ },
+ "preservation": {
+  "note": "같은 바이트가 이 커밋의 레포 경로에 있으면 repo:<경로>, 로컬 origin/main 추적 이력의 앞 커밋에 있으면 git:<커밋>:<경로> 로 참조한다(복원 가능성 — 그 파일을 원본으로 썼다는 증거는 아니다). workspace-only 는 해시만 남는다 — 원본은 보관하지 않았다",
+  "workspace_only": 4,
+  "workspace_only_files": [
+   "<datadir>/fill_report.json",
+   "<datadir>/numsrc_first.html",
+   "<datadir>/removed.json",
+   "<datadir>/research_notes.md"
+  ]
+ },
+ "repo_inputs": {
+  "digest": "11182807f131d39e93a78fbaa830eff75f6ca668fb18eea5d87e771744d3da06",
+  "files": 1382,
+  "paths": [
+   "scripts",
+   "config",
+   "research/us",
+   "posts"
+  ]
+ },
+ "summary": {
+  "blocking": [],
+  "integrity": [],
+  "not_run": [],
+  "note_format": [],
+  "note_numbers": [],
+  "publish_ok": true,
+  "status": "pass_with_warnings",
+  "verified": true,
+  "warned": [
+   "check_weight",
+   "check_style"
+  ]
+ }
+}
