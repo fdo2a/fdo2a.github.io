@@ -28,7 +28,7 @@ REPORT_AUTHOR = "84bff30eefbc99b0c06b2076ad271344a6a8eca2"
 AUTHOR = "187b2bc4aa742422857635b6d610b0e603949915"
 JAPAN_AUTHOR = "6a172b8e62f489a053e1a8a80a6f8f3be3785789"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "149b799d44b6ecc6d13f6aad7bd4bfac4217d8f4",
+    ".github/workflows/codex-report-replay.yml": "b96630bcaacbb5d726f67a19e519863784c9f8aa",
     "bin/weekly_delivery.py": "86618793cb5bf07192d2f8e6bc9be8dd0434281a",
     ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
     "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
