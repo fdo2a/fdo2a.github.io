@@ -1,0 +1,67 @@
+{
+ "section": "kr",
+ "date": "2026-12-16",
+ "request_id": "kr-2026-12-16-ed1df64bab62",
+ "draft_sha": "adcfc91adb65a3e86f22b4144d67d4e2e6a2efb6",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 1,
+ "style_dropped": 0,
+ "facts_applied": 7,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-16T14:52:24Z",
+ "facts_done": true,
+ "final_sha256": "68d71d4a492f302ac47c0a1965b18686264b9e9421d1deba663972e155659e89",
+ "reviewer": "claude",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "아시아 세션 유닛 관측",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "SK하이닉스 자사주 매입은 15일이 마지막 거래일이라는 보도가 있었지만",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "참여사인 카카오에는 서비스 이용자를 늘릴 기회지만",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
