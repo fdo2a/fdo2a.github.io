@@ -623,7 +623,7 @@ _NEWS_VIEWS = "증권사 견해·시장 의견"
 
 
 def _lead_with_news_views(html: str) -> str:
-    """미국 뉴스의 첫 본문은 증권사 견해다. 빠른 이동 번호를 붙이기 전에 섹션째 옮긴다."""
+    """한국·미국 뉴스에서 증권사 견해와 시장 의견을 먼저 보여 준다. 빠른 이동 번호를 붙이기 전에 섹션째 옮긴다."""
     from common.post_parts import top_sections
 
     blocks = top_sections(html)
@@ -646,8 +646,8 @@ def inject_reading_map(html: str) -> str:
     if READING_MAP_MARKER in html:
         return html
 
-    us_news = '<link rel="canonical" href="https://fdo2a.github.io/news/' in html
-    if us_news:
+    is_news = _NEWS_POST.search(html) is not None
+    if is_news:
         html = _lead_with_news_views(html)
     sections = []
 
@@ -699,7 +699,7 @@ def inject_reading_map(html: str) -> str:
         else:
             wanted[-1] = ("복기·일정", r"^시장 판단과 복기$")
     links, used = [], set()
-    if us_news and sections[0][0] == _NEWS_VIEWS:
+    if is_news and sections[0][0] == _NEWS_VIEWS:
         links.append(sections[0])
         used.add(sections[0][1])
     for short, pattern in wanted:
