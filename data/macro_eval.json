@@ -1,28 +1,250 @@
 {
-  "report_date": "2026-12-14",
+  "report_date": "2026-12-16",
   "macro_date": "2026-12-15",
   "horizon": "3-6개월",
   "scores": {
-    "growth_score": 0.104,
-    "inflation_score": 0.528,
-    "growth_diffusion": 0.611,
-    "inflation_diffusion": 0.8
+    "growth_score": -0.06,
+    "inflation_score": 0.6,
+    "growth_diffusion": 0.556,
+    "inflation_diffusion": 0.833
   },
   "implied": {
     "growth": 0,
     "inflation": 1,
     "name": "비용압박"
   },
-  "new_releases": [],
-  "headline_releases": [],
-  "anatomy_gaps": [],
+  "new_releases": [
+    "Industrial Production MoM",
+    "Retail Sales MoM"
+  ],
+  "headline_releases": [
+    {
+      "key": "retail-sales",
+      "label": "소매판매",
+      "tier": 1,
+      "agency": "Census",
+      "url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+      "role": "scored",
+      "primary": "Retail Sales MoM",
+      "max_abs_z": 0.079,
+      "indicators": [
+        {
+          "name": "Retail Sales MoM",
+          "axis": "Consumption",
+          "actual": 0.01,
+          "previous": 0.29,
+          "ref_period": "2026-11-01",
+          "momentum_z": -0.079,
+          "fred_id": "RSAFS",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [],
+      "anatomy": {
+        "release_date": "2026-12-16",
+        "round": "no_registry",
+        "candidates": []
+      },
+      "anatomy_status": "none",
+      "anatomy_reason": "no_verified_text"
+    },
+    {
+      "key": "industrial-production",
+      "label": "산업생산(G.17)",
+      "tier": 2,
+      "agency": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/releases/g17/current/",
+      "role": "scored",
+      "primary": "Industrial Production MoM",
+      "max_abs_z": 0.354,
+      "indicators": [
+        {
+          "name": "Industrial Production MoM",
+          "axis": "Activity",
+          "actual": -0.12,
+          "previous": -0.39,
+          "ref_period": "2026-11-01",
+          "momentum_z": -0.354,
+          "fred_id": "INDPRO",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [
+        {
+          "label": "제조업 생산",
+          "fred_id": "IPMAN",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "제조업"
+          ],
+          "actual": -0.2,
+          "cite_values": [
+            -0.2
+          ],
+          "cite_forms": [
+            [
+              -0.2,
+              ""
+            ]
+          ],
+          "text_value": -0.2,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "광업",
+          "fred_id": "IPMINE",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "광업"
+          ],
+          "actual": 2.1,
+          "cite_values": [
+            2.1
+          ],
+          "cite_forms": [
+            [
+              2.1,
+              ""
+            ]
+          ],
+          "text_value": 2.1,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "유틸리티",
+          "fred_id": "IPUTIL",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "유틸리티"
+          ],
+          "actual": -2.2,
+          "cite_values": [
+            -2.2
+          ],
+          "cite_forms": [
+            [
+              -2.2,
+              ""
+            ]
+          ],
+          "text_value": -2.2,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "설비가동률",
+          "fred_id": "TCU",
+          "transform": "level",
+          "unit": "%",
+          "aliases": [
+            "가동률"
+          ],
+          "actual": 76.7,
+          "cite_values": [
+            76.7
+          ],
+          "cite_forms": [
+            [
+              76.7,
+              ""
+            ]
+          ],
+          "text_value": 76.7,
+          "ref_period": "2026-11-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-16",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "제조업 생산",
+            "fred_id": "IPMAN",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -0.1875606633868876,
+            "text_ok": true,
+            "text_value": -0.2
+          },
+          {
+            "label": "광업",
+            "fred_id": "IPMINE",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 2.063142657295569,
+            "text_ok": true,
+            "text_value": 2.1
+          },
+          {
+            "label": "유틸리티",
+            "fred_id": "IPUTIL",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -2.2214783598024312,
+            "text_ok": true,
+            "text_value": -2.2
+          },
+          {
+            "label": "설비가동률",
+            "fred_id": "TCU",
+            "transform": "level",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 76.688,
+            "text_ok": true,
+            "text_value": 76.7
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    }
+  ],
+  "anatomy_gaps": [
+    {
+      "key": "retail-sales",
+      "status": "none",
+      "reason": "no_verified_text",
+      "components": 0
+    }
+  ],
   "stale": false,
-  "abbreviated": true,
-  "abbreviated_reason": null,
+  "abbreviated": false,
+  "abbreviated_reason": "tier 1 발표가 있는 날",
   "axis_directions": {
     "Labor": "보합",
     "Activity": "악화",
-    "Consumption": "개선",
+    "Consumption": "보합",
     "Inflation": "재가속"
   },
   "bootstrap": false,
@@ -33,11 +255,11 @@
     "inflation_label": "재가속",
     "name": "비용압박",
     "since": "2026-11-10",
-    "days_held": 25,
+    "days_held": 27,
     "thesis": "성장 점수는 0.104로 보합이고 11월 PPI 하락으로 물가 점수가 0.72에서 0.60으로 낮아졌지만 가용 지표 6개 기준으로 여전히 재가속이다. 휘발유 가격이 급락한 반면 식품·에너지·무역서비스를 뺀 생산자물가는 두 달 연속 0.4% 올랐다. 11월 10일부터 비용압박 국면을 유지한다."
   },
   "regime_change_allowed": false,
-  "regime_block": "no_new_release",
+  "regime_block": "scores_agree",
   "allowed_regimes": [
     [
       0,
@@ -58,8 +280,8 @@
       "basis": "가용 지표 기준 10월 근원 PCE 3개월 연율 3.63%와 장기 전망보다 낮은 실업률, 중립 추정치보다 낮은 실질 정책금리는 인상 근거지만 11월 근원 CPI 월간 상승률 둔화와 비농업 고용 감소, 저신용 기업의 조달 부담으로 향후 6개월은 동결을 예상한다.",
       "vs_market_bp": -49
     },
-    "change_allowed": false,
-    "change_block": "no_new_release"
+    "change_allowed": true,
+    "change_block": null
   },
   "transmission": {
     "equities": {
@@ -68,9 +290,11 @@
       "channel": "11월 제조업·서비스업 PMI는 확장권이다. 10월 신규주택 판매와 주택착공은 전월보다 늘었지만 10월 산업생산과 11월 기존주택 판매는 줄었다. 저신용 기업의 차환 부담도 커 경기민감주 전반의 이익 개선을 낙관하기 어렵다.",
       "confirm": "ISM 제조업 PMI 재가속(50 상회 지속) 또는 10Y가 4.5% 하회",
       "since": "2026-08-17",
-      "days_held": 86,
+      "days_held": 88,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "bonds": {
@@ -79,7 +303,7 @@
       "channel": "12월 10일 근원 CPI 발표 뒤 동결 전망으로 전환했다. 선물의 6월물 내재금리가 목표 중간값을 49bp 웃돌아 예상대로라면 중단기 금리가 하락할 여지가 있다. 가용 지표 기준 물가 재가속은 위험 요인이다.",
       "confirm": "12월 16일 16:00 ET 2년물이 4.864% 이상이면 중립 복귀, 30Y가 5.4%를 넘어 5거래일 머물면 비우호",
       "since": "2026-12-10",
-      "days_held": 3,
+      "days_held": 5,
       "allowed_directions": [
         0,
         1
@@ -91,9 +315,11 @@
       "channel": "미국의 2년물 금리가 독일과 일본보다 높아 달러 보유에 유리하지만 최근 한 주간 금리차가 축소됐다.",
       "confirm": "DXY 20일 -3% 이상 하락 또는 FedWatch 인하 확률 재등장 시 비우호, 1월 회의 50bp 인상 가능성이 선물에 나타나면 우호",
       "since": "2026-11-10",
-      "days_held": 25,
+      "days_held": 27,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "energy": {
@@ -102,9 +328,11 @@
       "channel": "WTI 근월물 프리미엄이 한 달 전보다 줄었다. 내년 원유 재고 증가와 수요 둔화 우려가 보도됐지만 중동의 운송 위험도 남아 있다.",
       "confirm": "호르무즈 통항과 공급 차질 지속 여부, 운송 정상화 확인",
       "since": "2026-08-17",
-      "days_held": 86,
+      "days_held": 88,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "metals": {
@@ -113,9 +341,11 @@
       "channel": "실질금리가 하락하면 금 보유 부담이 줄지만 높은 실질금리 수준과 추가 정책금리 인상 가능성이 상승 여력을 제한한다.",
       "confirm": "10Y 실질금리(TIPS) 추가 하락 또는 금 20일 수익률 +15% 상회",
       "since": "2026-11-10",
-      "days_held": 25,
+      "days_held": 27,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "memory": {
@@ -124,7 +354,7 @@
       "channel": "클라우드 인프라 신규 계약은 서버용 메모리 수요를 뒷받침하지만 오라클의 분기 매출에는 조기 납품 효과가 섞였을 수 있다. 낸드 공급 확대 우려도 있어 마이크론의 다음 분기 매출 전망과 가격 설명을 확인한다.",
       "confirm": "12월 17일 마이크론의 차기 분기 매출 전망이 직전 분기 실적을 웃도는지, 메모리 가격 상승이 이어지는지 점검한다.",
       "since": "2026-08-17",
-      "days_held": 86,
+      "days_held": 88,
       "allowed_directions": [
         0,
         1
@@ -136,21 +366,22 @@
       "channel": "오라클의 클라우드 인프라 신규 계약은 설비 수요를 뒷받침하지만 잉여현금흐름 적자와 공급사 금융 부담이 공사 속도를 제약할 수 있다.",
       "confirm": "30Y가 5.4% 상회로 추가 상승하는지 또는 하이퍼스케일러 4분기 capex 가이던스",
       "since": "2026-08-17",
-      "days_held": 86,
+      "days_held": 88,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     }
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-14",
-    "collected_at": "2026-12-16T18:23:37+09:00",
+    "as_of": "2026-12-16",
+    "collected_at": "2026-12-17T06:54:12+09:00",
     "source": "macro_metrics.json + macro.json",
-    "response": "missing: metrics:econ:PPI Final Demand MoM, metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
+    "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
     "missing": [
-      "metrics:econ:PPI Final Demand MoM",
       "metrics:econ:no_value:CPI YoY",
       "metrics:econ:no_value:Core CPI YoY"
     ],
@@ -180,5 +411,5 @@
       }
     }
   },
-  "collection_run": "49762815753-1"
+  "collection_run": "49913729246-1"
 }

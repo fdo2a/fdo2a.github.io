@@ -1,21 +1,63 @@
 {
-  "report_date": "2026-12-14",
-  "run_id": "49762815753-1",
+  "report_date": "2026-12-16",
+  "run_id": "49913729246-1",
   "status": "complete",
-  "releases": [],
+  "releases": [
+    {
+      "key": "retail-sales",
+      "landing_url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+      "ok": true,
+      "url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+      "resolver": "fixed",
+      "verified": true,
+      "doc_kind": "pdf",
+      "checks": {
+        "ok": true,
+        "identity": true,
+        "period": true,
+        "value": null,
+        "primary_checked": false,
+        "note": "verified"
+      },
+      "note": "impersonate=safari",
+      "published": true,
+      "chars": 19542,
+      "path": "releases/retail-sales.txt"
+    },
+    {
+      "key": "industrial-production",
+      "landing_url": "https://www.federalreserve.gov/releases/g17/current/",
+      "ok": true,
+      "url": "https://www.federalreserve.gov/releases/g17/current/",
+      "resolver": "fixed",
+      "verified": true,
+      "doc_kind": "html",
+      "checks": {
+        "ok": true,
+        "identity": true,
+        "period": true,
+        "value": true,
+        "primary_checked": true,
+        "note": "verified"
+      },
+      "note": "impersonate=safari",
+      "published": true,
+      "chars": 6316,
+      "path": "releases/industrial-production.txt"
+    }
+  ],
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-14",
-    "collected_at": "2026-12-16T18:23:37+09:00",
+    "as_of": "2026-12-16",
+    "collected_at": "2026-12-17T06:54:12+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
-    "response": "missing: metrics:econ:PPI Final Demand MoM, metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
+    "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
     "missing": [
-      "metrics:econ:PPI Final Demand MoM",
       "metrics:econ:no_value:CPI YoY",
       "metrics:econ:no_value:Core CPI YoY"
     ],
-    "empty": "unknown",
+    "empty": "has_data",
     "missing_ref": {
       "metrics:econ:no_value:CPI YoY": {
         "fred_id": "CPIAUCSL",

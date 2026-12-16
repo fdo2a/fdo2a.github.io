@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-16 18:22 KST",
-  "report_date": "2026-12-14",
+  "generated": "2026-12-17 06:52 KST",
+  "report_date": "2026-12-16",
   "schema": 2,
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
   "book_state": "ok",
-  "growth_score": 0.104,
-  "inflation_score": 0.528,
-  "growth_diffusion": 0.611,
-  "inflation_diffusion": 0.8,
+  "growth_score": -0.06,
+  "inflation_score": 0.6,
+  "growth_diffusion": 0.556,
+  "inflation_diffusion": 0.833,
   "axis_summary": {
     "Labor": {
       "label_ko": "고용",
@@ -47,7 +47,7 @@
     },
     "Activity": {
       "label_ko": "생산·활동",
-      "score": -0.323,
+      "score": -0.31,
       "direction": "악화",
       "strength": "미미",
       "breadth_ko": "아홉 중 넷만 악화, 둘은 보합, 셋은 반대",
@@ -83,22 +83,14 @@
     },
     "Consumption": {
       "label_ko": "소비",
-      "score": 0.42,
-      "direction": "개선",
+      "score": -0.087,
+      "direction": "보합",
       "strength": "미미",
-      "breadth_ko": "둘 중 하나가 개선, 하나는 보합",
-      "support": 1,
-      "improving": 1,
+      "breadth_ko": "둘 중 둘은 보합",
+      "support": 0,
+      "improving": 0,
       "total": 2,
       "leaders": [
-        {
-          "label_ko": "소매판매",
-          "name": "Retail Sales MoM",
-          "direction": "개선",
-          "strength": "완만",
-          "actual": 0.21,
-          "previous": 0.83
-        },
         {
           "label_ko": "미시간대 소비자심리",
           "name": "Michigan Consumer Sentiment",
@@ -106,18 +98,26 @@
           "strength": "미미",
           "actual": 48.0,
           "previous": 48.1
+        },
+        {
+          "label_ko": "소매판매",
+          "name": "Retail Sales MoM",
+          "direction": "보합",
+          "strength": "미미",
+          "actual": 0.01,
+          "previous": 0.29
         }
       ]
     },
     "Inflation": {
       "label_ko": "물가",
-      "score": 0.528,
+      "score": 0.6,
       "direction": "재가속",
       "strength": "완만",
-      "breadth_ko": "다섯 중 둘만 재가속, 셋은 교착",
-      "support": 2,
-      "improving": 4,
-      "total": 5,
+      "breadth_ko": "여섯 중 셋이 재가속, 셋은 교착",
+      "support": 3,
+      "improving": 5,
+      "total": 6,
       "leaders": [
         {
           "label_ko": "소비자물가 전월비",
@@ -136,21 +136,21 @@
           "previous": 0.3
         },
         {
-          "label_ko": "근원 PCE 전년비",
-          "name": "Core PCE YoY",
-          "direction": "교착",
-          "strength": "미미",
-          "actual": 3.26,
-          "previous": 3.14
+          "label_ko": "생산자물가",
+          "name": "PPI Final Demand MoM",
+          "direction": "재가속",
+          "strength": "완만",
+          "actual": -0.13,
+          "previous": 0.09
         }
       ]
     }
   },
   "axis_scores": {
     "Labor": 0.216,
-    "Activity": -0.323,
-    "Consumption": 0.42,
-    "Inflation": 0.528
+    "Activity": -0.31,
+    "Consumption": -0.087,
+    "Inflation": 0.6
   },
   "indicators": [
     {
@@ -362,20 +362,20 @@
       "strength": "미미",
       "polarity": 1,
       "window": 3,
-      "momentum_z": -0.47,
-      "signed_z": -0.47,
-      "actual": -0.43,
-      "previous": 0.6,
-      "ref_period": "2026-10-01",
-      "vs_prev": "악화",
+      "momentum_z": -0.354,
+      "signed_z": -0.354,
+      "actual": -0.12,
+      "previous": -0.39,
+      "ref_period": "2026-11-01",
+      "vs_prev": "개선",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 0.186,
-        "recent_avg": 0.012
+        "prior_avg": 0.15,
+        "recent_avg": 0.018
       },
-      "trend_cell_ko": "악화(미미) · 3개월 평균 +0.19% → +0.01%",
-      "is_new": false
+      "trend_cell_ko": "악화(미미) · 3개월 평균 +0.15% → +0.02%",
+      "is_new": true
     },
     {
       "name": "Durable Goods Orders MoM",
@@ -498,24 +498,24 @@
       "fred_id": "RSAFS",
       "transform": "mom_pct",
       "units": "%",
-      "direction": "개선",
-      "strength": "완만",
+      "direction": "보합",
+      "strength": "미미",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 0.935,
-      "signed_z": 0.935,
-      "actual": 0.21,
-      "previous": 0.83,
-      "ref_period": "2026-10-01",
+      "momentum_z": -0.079,
+      "signed_z": -0.079,
+      "actual": 0.01,
+      "previous": 0.29,
+      "ref_period": "2026-11-01",
       "vs_prev": "악화",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 0.277,
-        "recent_avg": 0.83
+        "prior_avg": 0.415,
+        "recent_avg": 0.37
       },
-      "trend_cell_ko": "개선(완만) · 3개월 평균 +0.28% → +0.83%",
-      "is_new": false
+      "trend_cell_ko": "보합 · 3개월 평균 +0.42% → +0.37%",
+      "is_new": true
     },
     {
       "name": "Michigan Consumer Sentiment",
@@ -599,6 +599,34 @@
         "recent_avg": 0.292
       },
       "trend_cell_ko": "재가속(뚜렷) · 3개월 평균 +0.16% → +0.29%",
+      "is_new": false
+    },
+    {
+      "name": "PPI Final Demand MoM",
+      "label_ko": "생산자물가",
+      "axis": "Inflation",
+      "role": "scored",
+      "introduced": false,
+      "fred_id": "PPIFIS",
+      "transform": "mom_pct",
+      "units": "%",
+      "direction": "재가속",
+      "strength": "완만",
+      "polarity": 1,
+      "window": 3,
+      "momentum_z": 0.96,
+      "signed_z": 0.96,
+      "actual": -0.13,
+      "previous": 0.09,
+      "ref_period": "2026-11-01",
+      "vs_prev": "하락",
+      "trend": {
+        "window": 3,
+        "label_ko": "3개월 평균",
+        "prior_avg": 0.144,
+        "recent_avg": 0.462
+      },
+      "trend_cell_ko": "재가속(완만) · 3개월 평균 +0.14% → +0.46%",
       "is_new": false
     },
     {
@@ -826,11 +854,226 @@
       "is_new": false
     }
   ],
-  "new_releases": [],
+  "new_releases": [
+    "Industrial Production MoM",
+    "Retail Sales MoM"
+  ],
   "anatomy_releases": [],
   "introduced": [],
   "introduced_since": {},
-  "headline_releases": [],
+  "headline_releases": [
+    {
+      "key": "retail-sales",
+      "label": "소매판매",
+      "tier": 1,
+      "agency": "Census",
+      "url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+      "role": "scored",
+      "primary": "Retail Sales MoM",
+      "max_abs_z": 0.079,
+      "indicators": [
+        {
+          "name": "Retail Sales MoM",
+          "axis": "Consumption",
+          "actual": 0.01,
+          "previous": 0.29,
+          "ref_period": "2026-11-01",
+          "momentum_z": -0.079,
+          "fred_id": "RSAFS",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [],
+      "anatomy": {
+        "release_date": "2026-12-16",
+        "round": "no_registry",
+        "candidates": []
+      },
+      "anatomy_status": "none",
+      "anatomy_reason": "no_verified_text"
+    },
+    {
+      "key": "industrial-production",
+      "label": "산업생산(G.17)",
+      "tier": 2,
+      "agency": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/releases/g17/current/",
+      "role": "scored",
+      "primary": "Industrial Production MoM",
+      "max_abs_z": 0.354,
+      "indicators": [
+        {
+          "name": "Industrial Production MoM",
+          "axis": "Activity",
+          "actual": -0.12,
+          "previous": -0.39,
+          "ref_period": "2026-11-01",
+          "momentum_z": -0.354,
+          "fred_id": "INDPRO",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [
+        {
+          "label": "제조업 생산",
+          "fred_id": "IPMAN",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "제조업"
+          ],
+          "actual": -0.2,
+          "cite_values": [
+            -0.2
+          ],
+          "cite_forms": [
+            [
+              -0.2,
+              ""
+            ]
+          ],
+          "text_value": -0.2,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "광업",
+          "fred_id": "IPMINE",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "광업"
+          ],
+          "actual": 2.1,
+          "cite_values": [
+            2.1
+          ],
+          "cite_forms": [
+            [
+              2.1,
+              ""
+            ]
+          ],
+          "text_value": 2.1,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "유틸리티",
+          "fred_id": "IPUTIL",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "유틸리티"
+          ],
+          "actual": -2.2,
+          "cite_values": [
+            -2.2
+          ],
+          "cite_forms": [
+            [
+              -2.2,
+              ""
+            ]
+          ],
+          "text_value": -2.2,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "설비가동률",
+          "fred_id": "TCU",
+          "transform": "level",
+          "unit": "%",
+          "aliases": [
+            "가동률"
+          ],
+          "actual": 76.7,
+          "cite_values": [
+            76.7
+          ],
+          "cite_forms": [
+            [
+              76.7,
+              ""
+            ]
+          ],
+          "text_value": 76.7,
+          "ref_period": "2026-11-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-16",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "제조업 생산",
+            "fred_id": "IPMAN",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -0.1875606633868876,
+            "text_ok": true,
+            "text_value": -0.2
+          },
+          {
+            "label": "광업",
+            "fred_id": "IPMINE",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": 2.063142657295569,
+            "text_ok": true,
+            "text_value": 2.1
+          },
+          {
+            "label": "유틸리티",
+            "fred_id": "IPUTIL",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -2.2214783598024312,
+            "text_ok": true,
+            "text_value": -2.2
+          },
+          {
+            "label": "설비가동률",
+            "fred_id": "TCU",
+            "transform": "level",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 76.688,
+            "text_ok": true,
+            "text_value": 76.7
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    }
+  ],
   "last_seen": {
     "JOLTS Job Openings": [
       "2026-10-01",
@@ -861,8 +1104,8 @@
       0.21
     ],
     "Industrial Production MoM": [
-      "2026-10-01",
-      -0.43
+      "2026-11-01",
+      -0.12
     ],
     "Durable Goods Orders MoM": [
       "2026-10-01",
@@ -881,8 +1124,8 @@
       4.3
     ],
     "Retail Sales MoM": [
-      "2026-10-01",
-      0.21
+      "2026-11-01",
+      0.01
     ],
     "Michigan Consumer Sentiment": [
       "2026-10-01",
@@ -895,6 +1138,10 @@
     "Core CPI MoM": [
       "2026-11-01",
       0.24
+    ],
+    "PPI Final Demand MoM": [
+      "2026-11-01",
+      -0.13
     ],
     "PCE Price Index YoY": [
       "2026-10-01",
@@ -928,10 +1175,6 @@
       "2026-11-01",
       6.3
     ],
-    "PPI Final Demand MoM": [
-      "2026-11-01",
-      -0.13
-    ],
     "CPI YoY": [
       "2026-09-01",
       3.72
@@ -943,13 +1186,12 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-14",
-    "collected_at": "2026-12-16T18:22:36+09:00",
+    "as_of": "2026-12-16",
+    "collected_at": "2026-12-17T06:52:59+09:00",
     "source": "FRED (macro_metrics)",
-    "response": "missing: econ:PPI Final Demand MoM, econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
+    "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
     "required_ok": false,
     "missing": [
-      "econ:PPI Final Demand MoM",
       "econ:no_value:CPI YoY",
       "econ:no_value:Core CPI YoY"
     ],
@@ -979,5 +1221,12 @@
       }
     }
   },
-  "anatomy_gaps": []
+  "anatomy_gaps": [
+    {
+      "key": "retail-sales",
+      "status": "none",
+      "reason": "no_verified_text",
+      "components": 0
+    }
+  ]
 }
