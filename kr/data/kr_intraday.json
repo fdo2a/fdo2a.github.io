@@ -33,13 +33,13 @@
       "close": 5034.61
     },
     {
-      "t": "12:32",
-      "close": 5041.4
+      "t": "12:54",
+      "close": 5045.17
     }
   ],
   "KOSPI_ohlc": {
     "open": 4883.31,
-    "high": 5052.71,
+    "high": 5058.55,
     "low": 4862.12,
     "prevClose": 5010.04
   },
@@ -77,8 +77,8 @@
       "close": 732.36
     },
     {
-      "t": "12:32",
-      "close": 733.15
+      "t": "12:55",
+      "close": 734.56
     }
   ],
   "KOSDAQ_ohlc": {
@@ -90,7 +90,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-16",
-    "collected_at": "2026-12-16T12:34:17+09:00",
+    "collected_at": "2026-12-16T12:55:19+09:00",
     "source": "Naver 분봉",
     "response": "ok",
     "required_ok": true,

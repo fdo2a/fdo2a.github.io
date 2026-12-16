@@ -4,7 +4,7 @@
  "items": [
   {
    "guid": "014-0005620094",
-   "summary_sha": "b8bba9f5afa76103cc802db642454ad5608ce6fa9de07c8f5a6d0b220a46b368",
+   "summary_sha": "0ccd6dd2210d10463e70e7cdaca74c789c681398823b4b292aaf9eb0b3d87105",
    "title_numbers": [
     [
      19.0,
@@ -71,62 +71,36 @@
    }
   },
   {
-   "guid": "030-0003497526",
-   "summary_sha": "40dbd3156ee7d4a61415479dd3f57de6a3fdd2b1a08caea84e86cc0166f91bc7",
-   "title_numbers": [],
-   "body_numbers": [
+   "guid": "079-0004220845",
+   "summary_sha": "4286421224e2500bc71ca4d0d58dc0fc3e34c7afe79930f87768eccea1e8be60",
+   "title_numbers": [
     [
-     1.0,
+     19.0,
      "num",
      null
-    ],
+    ]
+   ],
+   "body_numbers": [
     [
      2.0,
      "num",
      null
     ],
     [
-     5.0,
+     4.0,
      "num",
      null
     ],
     [
-     7.0,
+     6.0,
      "num",
      null
     ],
     [
-     15.0,
+     12.0,
      "num",
      null
     ],
-    [
-     16.0,
-     "num",
-     null
-    ],
-    [
-     20.0,
-     "num",
-     null
-    ],
-    [
-     2028.0,
-     "num",
-     null
-    ]
-   ],
-   "n": 8,
-   "summary_check": {
-    "status": "ok",
-    "missing": []
-   }
-  },
-  {
-   "guid": "021-0002840474",
-   "summary_sha": "f789998c4f5105fa42e216d4ad8876b9f0e8d44359762f2aee0aca27e6663fa8",
-   "title_numbers": [],
-   "body_numbers": [
     [
      15.0,
      "num",
@@ -143,44 +117,59 @@
      null
     ],
     [
-     20.0,
+     19.0,
      "num",
      null
     ],
     [
-     15.0,
-     "pct",
-     null
-    ],
-    [
-     25.0,
-     "pct",
+     20.0,
+     "num",
      null
     ]
    ],
-   "n": 6,
+   "n": 9,
    "summary_check": {
     "status": "ok",
     "missing": []
    }
   },
   {
-   "guid": "001-0016502485",
-   "summary_sha": "47f9325157aa96ab85b9d3f27b2831abd1ba6d61b8bef1d9ac64a08a9bc2de15",
+   "guid": "366-0001211942",
+   "summary_sha": "66654666f32d99e1fc570b95ca29a6c99e8bad744fe4b0535e4d4d3fa35d7285",
    "title_numbers": [],
    "body_numbers": [
     [
-     1.0,
+     33800000000000.0,
+     "money",
+     "KRW"
+    ],
+    [
+     105500000000000.0,
+     "money",
+     "KRW"
+    ],
+    [
+     122800000000000.0,
+     "money",
+     "KRW"
+    ],
+    [
+     134400000000000.0,
+     "money",
+     "KRW"
+    ],
+    [
+     6.0,
      "num",
      null
     ],
     [
-     4.0,
+     11.0,
      "num",
      null
     ],
     [
-     10.0,
+     14.0,
      "num",
      null
     ],
@@ -195,22 +184,102 @@
      null
     ],
     [
-     31.0,
+     26.0,
      "num",
      null
     ],
     [
-     52.0,
+     33.0,
      "num",
      null
     ],
     [
-     3.0,
+     40.0,
+     "num",
+     null
+    ],
+    [
+     105.0,
+     "num",
+     null
+    ],
+    [
+     122.0,
+     "num",
+     null
+    ],
+    [
+     134.0,
+     "num",
+     null
+    ],
+    [
+     200.0,
+     "num",
+     null
+    ],
+    [
+     208.0,
+     "num",
+     null
+    ],
+    [
+     233.0,
+     "num",
+     null
+    ],
+    [
+     2015.0,
+     "num",
+     null
+    ],
+    [
+     26.0,
+     "pct",
+     null
+    ],
+    [
+     37.7,
+     "pct",
+     null
+    ],
+    [
+     45.0,
+     "pct",
+     null
+    ],
+    [
+     54.3,
+     "pct",
+     null
+    ],
+    [
+     75.0,
+     "pct",
+     null
+    ],
+    [
+     76.7,
+     "pct",
+     null
+    ],
+    [
+     89.3,
+     "pct",
+     null
+    ],
+    [
+     97.0,
+     "pct",
+     null
+    ],
+    [
+     116.0,
      "pct",
      null
     ]
    ],
-   "n": 8,
+   "n": 28,
    "summary_check": {
     "status": "ok",
     "missing": []
@@ -218,7 +287,7 @@
   },
   {
    "guid": "277-0005856957",
-   "summary_sha": "cb8c8317459ae8dc2e5980bf76bff1c2d955639e5a4e032922e8ca23e7555e62",
+   "summary_sha": "cf696d2201b7b4308ea33a90877d654470200d8ca19f33a8bbacb461aa24cf59",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -380,7 +449,7 @@
   },
   {
    "guid": "119-0003166854",
-   "summary_sha": "5cfaa56cfe99005b437138f4008405e827d500ee3fb0ed5be5215abdfbdefa3d",
+   "summary_sha": "34c6b43236168b66fe0730597799fd400ce0fba278777311bfbce819d161ce5a",
    "title_numbers": [
     [
      1.0,
@@ -708,7 +777,7 @@
   },
   {
    "guid": "008-0005456053",
-   "summary_sha": "7af2f423d068043465ac9f4dfd4ab3dad8d26db3a1aaf77d2851e727b61daeff",
+   "summary_sha": "e946bbf44f363971fbeb541fb263f5f889ecf0fcc7b0916adbc86cc9ef16bc5b",
    "title_numbers": [
     [
      5000.0,
@@ -886,7 +955,7 @@
   },
   {
    "guid": "215-0001276373",
-   "summary_sha": "19449cf4ebb47abd9d5572f4476ec9595a07fcd96b9ee2b1c2b9c252eda3e8de",
+   "summary_sha": "dd22470f0a26ae8774c084d4ed7f311631059bf09fd76222543125248bb4c913",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -953,7 +1022,7 @@
   },
   {
    "guid": "023-0004015649",
-   "summary_sha": "132e67110c1350fb8c43c0a36fdb8d810d81696ffa9df0c88404a1eb8adbfd1a",
+   "summary_sha": "692f826e1597571beebaf57bbd141ff442fecb01e2d55d1e1ad0675652d54cfb",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -1335,7 +1404,7 @@
   },
   {
    "guid": "014-0005619981",
-   "summary_sha": "e5280ffbdd61e5462877b0d72a9471efa3e6376505279226e80e7a635fc97d13",
+   "summary_sha": "ac2affbfae1746f70b118eaf1abfecef4ee54caa6088bee6ae45b5b27bb3a71c",
    "title_numbers": [
     [
      3.0,
@@ -1433,7 +1502,7 @@
   },
   {
    "guid": "421-0009347627",
-   "summary_sha": "2ad83aa1fa1b9cd034f30524c2c9b5f176dbc251452a3dcbf39bf4739f0b70ca",
+   "summary_sha": "6b0ef6db566f1202bacd26c16444c75f1effc1367feee1414a1708ebe4e0d22d",
    "title_numbers": [
     [
      10.0,
@@ -1536,7 +1605,7 @@
   },
   {
    "guid": "009-0005778410",
-   "summary_sha": "f615ba02d6579cfb33d785b5acc8ebafba0cb59ffde8cb06278242da890ce559",
+   "summary_sha": "3ba0747f6328a70de6d541e701a619297f90111eec07fdce040301802d965e85",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -1628,7 +1697,7 @@
   },
   {
    "guid": "003-0014386777",
-   "summary_sha": "51e14f4d4764b40446b95adcbcafb5aa4e29e1a209635151b62c338d66a51241",
+   "summary_sha": "df02e243b192f97403a035854ae8eb6cf1ec1b531ef90128559ecbb3d9d0afd5",
    "title_numbers": [
     [
      7.0,
@@ -1780,8 +1849,96 @@
    }
   },
   {
+   "guid": "011-0004693371",
+   "summary_sha": "3c856c36f7417fdad9b15b50afe2d0ef58b3ec7b2c6d8b2edc05e995ba57519f",
+   "title_numbers": [
+    [
+     4.0,
+     "num",
+     null
+    ],
+    [
+     6.0,
+     "num",
+     null
+    ],
+    [
+     10.0,
+     "num",
+     null
+    ]
+   ],
+   "body_numbers": [
+    [
+     1.0,
+     "num",
+     null
+    ],
+    [
+     4.0,
+     "num",
+     null
+    ],
+    [
+     6.0,
+     "num",
+     null
+    ],
+    [
+     7.0,
+     "num",
+     null
+    ],
+    [
+     10.0,
+     "num",
+     null
+    ],
+    [
+     11.0,
+     "num",
+     null
+    ],
+    [
+     15.0,
+     "num",
+     null
+    ],
+    [
+     50.0,
+     "num",
+     null
+    ],
+    [
+     2022.0,
+     "num",
+     null
+    ],
+    [
+     8100.0,
+     "num",
+     null
+    ],
+    [
+     70000.0,
+     "num",
+     null
+    ],
+    [
+     500000.0,
+     "num",
+     null
+    ]
+   ],
+   "n": 12,
+   "summary_check": {
+    "status": "ok",
+    "missing": []
+   }
+  },
+  {
    "guid": "021-0002840453",
-   "summary_sha": "daf15813772d22241bd342e306c731b64e81699c65e444103506e21f4f896b8e",
+   "summary_sha": "2d95b80a08a8b62b3eeecda25d77e5102f129fb79714d115b7a79d969427f967",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -1853,7 +2010,7 @@
   },
   {
    "guid": "003-0014386775",
-   "summary_sha": "17061f480c482e5a053f95fa0eac8d8ff9fdb0a337b172cc8f8d9587fa173dfc",
+   "summary_sha": "159b8e2a6a827d6bd0fca5948998c2752c5811afa9200c40569e71feb3ab6f10",
    "title_numbers": [],
    "body_numbers": [
     [
@@ -1893,249 +2050,6 @@
     ]
    ],
    "n": 7,
-   "summary_check": {
-    "status": "ok",
-    "missing": []
-   }
-  },
-  {
-   "guid": "421-0009347763",
-   "summary_sha": "5a76d1baf1c37114b1ea176f7ed0174e3ed585908a9e5c8dfc01cb2392324e22",
-   "title_numbers": [
-    [
-     6.0,
-     "num",
-     null
-    ],
-    [
-     18.0,
-     "num",
-     null
-    ]
-   ],
-   "body_numbers": [
-    [
-     3900000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     22800000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     66800000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     80800000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     550000000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     558700000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     563900000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     944900000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     985800000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     1063000000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     1094000000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     9241000000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     9326000000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     9487000000000.0,
-     "money",
-     "USD"
-    ],
-    [
-     1.0,
-     "num",
-     null
-    ],
-    [
-     2.0,
-     "num",
-     null
-    ],
-    [
-     3.0,
-     "num",
-     null
-    ],
-    [
-     5.0,
-     "num",
-     null
-    ],
-    [
-     6.0,
-     "num",
-     null
-    ],
-    [
-     7.0,
-     "num",
-     null
-    ],
-    [
-     9.0,
-     "num",
-     null
-    ],
-    [
-     10.0,
-     "num",
-     null
-    ],
-    [
-     15.0,
-     "num",
-     null
-    ],
-    [
-     18.0,
-     "num",
-     null
-    ],
-    [
-     39.0,
-     "num",
-     null
-    ],
-    [
-     228.0,
-     "num",
-     null
-    ],
-    [
-     630.0,
-     "num",
-     null
-    ],
-    [
-     668.0,
-     "num",
-     null
-    ],
-    [
-     808.0,
-     "num",
-     null
-    ],
-    [
-     940.0,
-     "num",
-     null
-    ],
-    [
-     2008.0,
-     "num",
-     null
-    ],
-    [
-     2410.0,
-     "num",
-     null
-    ],
-    [
-     3260.0,
-     "num",
-     null
-    ],
-    [
-     4870.0,
-     "num",
-     null
-    ],
-    [
-     5500.0,
-     "num",
-     null
-    ],
-    [
-     5587.0,
-     "num",
-     null
-    ],
-    [
-     5639.0,
-     "num",
-     null
-    ],
-    [
-     9449.0,
-     "num",
-     null
-    ],
-    [
-     9858.0,
-     "num",
-     null
-    ],
-    [
-     0.92,
-     "pct",
-     null
-    ],
-    [
-     1.03,
-     "pct",
-     null
-    ],
-    [
-     2.92,
-     "pct",
-     null
-    ],
-    [
-     4.15,
-     "pct",
-     null
-    ],
-    [
-     19.0,
-     "pct",
-     null
-    ]
-   ],
-   "n": 44,
    "summary_check": {
     "status": "ok",
     "missing": []
