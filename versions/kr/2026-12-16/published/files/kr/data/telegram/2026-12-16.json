@@ -1,0 +1,356 @@
+{
+ "report_date": "2026-12-16",
+ "market": "kr",
+ "collected_utc": "2026-12-16T03:39:32+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-14T22:46:18+00:00",
+  "kwusa": "2026-12-14T22:43:35+00:00",
+  "lim_econ": "2026-12-14T22:39:50+00:00",
+  "d_ticker": "2026-12-15T04:34:17+00:00",
+  "aethersemiconductor": "2026-12-15T03:54:41+00:00",
+  "FastStockNews": "2026-12-15T04:33:06+00:00",
+  "FastStockNewsUSA": "2026-12-15T03:48:41+00:00",
+  "insidertracking": "2026-12-15T04:39:42+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-14T22:46:18+00:00",
+   "last_id": 3033,
+   "last_dt": "2026-12-15T22:44:03+00:00",
+   "read": 4
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-14T22:43:35+00:00",
+   "last_id": 61949,
+   "last_dt": "2026-12-16T01:29:00+00:00",
+   "read": 8
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-14T22:39:50+00:00",
+   "last_id": 2168,
+   "last_dt": "2026-12-15T22:43:44+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-15T04:34:17+00:00",
+   "last_id": 4467,
+   "last_dt": "2026-12-16T02:56:08+00:00",
+   "read": 16
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-15T03:54:41+00:00",
+   "last_id": 27741,
+   "last_dt": "2026-12-16T01:11:29+00:00",
+   "read": 24
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-15T04:33:06+00:00",
+   "last_id": 129561,
+   "last_dt": "2026-12-16T03:24:30+00:00",
+   "read": 76
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-15T03:48:41+00:00",
+   "last_id": 25375,
+   "last_dt": "2026-12-16T01:01:32+00:00",
+   "read": 12
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-15T04:39:42+00:00",
+   "last_id": 71821,
+   "last_dt": "2026-12-16T03:09:57+00:00",
+   "read": 71
+  }
+ },
+ "items": [
+  {
+   "id": "hedgecat0301/3031",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-15T04:56:10+00:00",
+   "url": "https://t.me/hedgecat0301/3031",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 이날 국내 증시 급락을 오라클 실적 우려, 장단기 금리차 역전에 따른 경기 침체 우려, 마이크론 실적과 11월 PPI 등 표면상 요인만으로는 설명하기 어렵다고 본다. 나스닥 선물과 닛케이, 대만 등 반도체 비중이 높은 시장의 낙폭이 상대적으로 작다는 점을 근거로 들었다. 대신 MSCI 한국 ETF(EWY)의 분배락이 원인일 수 있다고 진단했다. 올해 EWY 분배금은 작년보다 크게 늘었고, 그중 자본차익 분배금이 63%를 차지하는데 이것이 단기 매매차익에서 나온 점에 주목했다. 이에 따라 12월 18일 분배금 지급을 앞두고 외국인이 현금 확보를 위해 국내 주식을 매도했을 가능성이 있다고 추정했다. 다만 분배금 전부가 신규 매도로 이어지는 것은 아니며 실제 매도 규모도 확인되지 않았다고 선을 그었다. 그러면서 분배금 일정이 지나는 16일 이후 수급이 회복될 것으로 기대했다."
+  },
+  {
+   "id": "aethersemiconductor/27722",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-15T06:41:12+00:00",
+   "url": "https://t.me/aethersemiconductor/27722",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "스페이스X가 AI 챗봇 그록으로 생성된 아동 성착취 이미지를 둘러싸고 대규모 소송에 직면했다는 내용이다. 연방 다지역소송사법위원회는 이 소송 20건을 아칸소주 연방지방법원으로 병합하기로 했으며, 스페이스X도 병합에 찬성했다. 회사는 혐의를 부인하고 책임은 이미지를 만든 사람에게 있다는 입장으로, 해당 사진작가를 상대로 그록 오용 소송도 냈다. 버지니아주와 오리건주가 안전장치 미비와 소비자 오도를 이유로 별도로 낸 소송은 병합 대상에서 빠져 있다. xAI가 1월 이미지 편집을 제한했다고 밝혔지만, 로이터 확인으로는 2월 이후에도 동의하지 않은 성적 이미지가 생성되었다는 점에서 회사의 대응이 충분했는지는 논란으로 남아 있다는 시각이 제기된다."
+  },
+  {
+   "id": "d_ticker/4452",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-15T06:59:00+00:00",
+   "url": "https://t.me/d_ticker/4452",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "두산이 실트론 차입금 리파이낸싱을 위해 보유 중인 두산에너빌리티 보통주 2094만 2409주를 담보로 제공했다는 소식이다. 차입 한도는 5000억 원이고 담보 설정 금액은 1조 원이다. 실트론의 최대주주가 SK(주)에서 두산(주)으로 바뀌면서 기존 차입금에 대한 조기상환 청구가 발생할 수 있어, 이에 대응하기 위한 차환 자금 조달이 목적이라고 한다."
+  },
+  {
+   "id": "FastStockNews/129503",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-15T07:09:31+00:00",
+   "url": "https://t.me/FastStockNews/129503",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-15",
+   "summary_ko": "AP시스템과 제이앤피이가 삼성전자 1차 협력사인 우익반도체를 인수하는 방향으로 움직인다는 단독 보도가 나왔다. 원문은 이 인수 소식만 전할 뿐, 거래 규모나 조건, 성사 여부에 대한 구체적 내용은 제시하지 않는다. 다만 반도체 장비 업계의 협력사 재편이 이어지고 있다는 시각이 함께 담긴 것으로 보인다."
+  },
+  {
+   "id": "aethersemiconductor/27726",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-15T13:11:51+00:00",
+   "url": "https://t.me/aethersemiconductor/27726",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "아메리칸익스프레스는 8일 GS 콘퍼런스에서 AI 에이전트가 소비자를 대신해 상품을 검색하고 결제하는 환경에서 생기는 거래 오류와 책임 문제를 풀기 위한 자체 솔루션 'ACE'를 공개했다. ACE는 소비자가 에이전트에 내린 구매 주문서와 실제 결제 내역을 대조해 의도와 다른 상품이 결제됐을 경우 아멕스가 고객을 대신해 책임지고 보상하는 구조다. 이를 두고 AI 쇼핑이 대중화되려면 이런 안전장치가 함께 마련돼야 한다는 시각이 나온다. 한편 카카오페이가 메타의 개인용 AI 에이전트 '뮤즈'에 결제 서비스를 연동했다는 소식도 전해졌다. 국내 결제 서비스 중 뮤즈의 공식 결제수단으로 연동되는 곳은 카카오페이가 유일하다고 한다."
+  },
+  {
+   "id": "aethersemiconductor/27727",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-15T13:45:46+00:00",
+   "url": "https://t.me/aethersemiconductor/27727",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 HD현대일렉트릭의 고압·저압 기기 증설 발표가 주가에 제한적인 영향을 줄 것이라는 시각을 내놓았다. 증설로 인한 추가 이익 기여는 2020년대 말 영업이익의 한 자릿수 중반% 수준이고, 회사는 잉여현금흐름으로 약 6,000억원의 설비투자를 감당할 수 있다는 판단이다. 이번 발표는 3분기 실적 발표에서 언급된 내용과 맞닿아 있어 놀랍지 않다고 보았으며, 데이터센터 수주 확대를 노린 공격적 행보로 해석했다. 다만 AI 데이터센터와 전력망 투자 사이클의 지속성에 대한 회의론 때문에 주가 반응은 크지 않을 것이라는 의견이며, 비중확대 의견은 유지됐다."
+  },
+  {
+   "id": "hedgecat0301/3032",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-15T22:43:35+00:00",
+   "url": "https://t.me/hedgecat0301/3032",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "코스피에서 외국인은 12월에도 매도를 이어가고 있지만, 20일 누적 순매수 기준으로는 매도 강도가 점차 약해지는 모습이다. 반면 코스닥은 12월 이후 5개월 만에 소폭 순매수로 돌아섰고, 20일 누적 순매수도 중립 수준까지 회복해 코스피보다 외국인 수급 여건이 상대적으로 낫다는 시각이다."
+  },
+  {
+   "id": "FastStockNews/129525",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-15T22:43:58+00:00",
+   "url": "https://t.me/FastStockNews/129525",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-16",
+   "summary_ko": "트럼프 미국 대통령이 시진핑 중국 국가주석과 젠슨 황 엔비디아 CEO를 두고 논의했다고 밝혔다는 속보다. 트럼프는 엔비디아를 둘러싼 사태가 경제에 악영향을 끼친 것은 분명하다는 견해를 내놓은 것으로 전해졌다. 다만 원문 제목만으로는 논의의 구체적 내용이나 사태의 세부 경위는 확인되지 않는다."
+  },
+  {
+   "id": "hedgecat0301/3033",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-15T22:44:03+00:00",
+   "url": "https://t.me/hedgecat0301/3033",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "키움증권 한지영 애널리스트는 미국 증시가 전강후약 흐름을 보인 가운데 오라클의 실적 호재가 주가 급등으로 이어진 점을 중립 이상의 재료로 봤다. 앤트로픽의 신고가 경신은 AI 서비스 성장성에 대한 기대가 여전히 유효함을 보여준다고 진단했다. 그는 AI 불안과 연준 긴축 불확실성 등 부담 요인이 남아 있으나 이미 알려진 악재에 따른 변동성으로 보고, 지수대에서 하락 베팅을 늘리는 전략은 후순위로 두는 것이 맞다고 주장했다. 또한 EWY 대규모 분배금에 따른 외국인 매도 압력이 이번 주 후반부터 완화되고, 코스피 외국인 20거래일 누적 순매도 규모도 줄어든 만큼 외국인 매도 강도 약화로 주가 복원력이 회복될 가능성을 열어둘 필요가 있다고 전망했다."
+  },
+  {
+   "id": "aethersemiconductor/27736",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-15T23:27:04+00:00",
+   "url": "https://t.me/aethersemiconductor/27736",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "G20 '도럴 선언'은 견조한 성장을 막는 장애물 해소, 과도한 규제 단순화, 노동시장 마찰 완화, 인적자본 강화, 조세·자본비용 개선 등을 통해 지속 가능한 성장을 뒷받침하겠다는 방향을 담았다. 또 불필요한 수출 제한 자제와 에너지 공급 차질 우려, 해상 항로와 핵심 인프라 안보의 중요성을 짚었다. 신흥 기술, 특히 초지능(SI)은 생산성과 성장을 높일 잠재력이 크지만 안전하고 신뢰할 수 있는 배치가 전제되어야 한다는 시각을 제시했다. 각국이 자국 기술 정책과 주권을 유지하는 가운데 자발적 국제 협력을 지지한다는 입장이다. 다만 이 선언에는 AI에 대한 공통 규제가 없고 각국의 규제 자율에 맡긴다는 해석이 붙어 있으며, 사이버보안 문제는 SI로 해결해야 한다는 의견도 함께 전해졌다."
+  },
+  {
+   "id": "FastStockNews/129535",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-15T23:50:16+00:00",
+   "url": "https://t.me/FastStockNews/129535",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "젠슨 황 엔비디아 CEO가 2027년 1월 초 라스베이거스 CES에 특별 연사로 나서 사업 전략과 기술 방향을 설명할 것이라는 소식이 The Information을 통해 전해졌다. 그는 지난 11월 CEO로 복귀한 뒤 공개 활동을 제한해 왔으며, 이번 행사에서는 본업과 기술 개발에 집중하고 있다는 메시지를 전할 것으로 전망된다는 시각이다. 발표의 주요 주제로는 오픈웨이트 AI 모델 지원 전략과 로봇·자율주행차 등 현실 세계에 AI를 적용하는 피지컬 AI 사업이 꼽혔다. 아울러 AI 서버 소유권을 유지한 채 중소형 클라우드 업체에 서버를 임대하는 방식이 거론되는데, 이는 수출규제 대상 중국 기업으로의 반도체 유출을 막으려는 목적으로 해석된다는 의견이다. 한편 중국으로 유입된 수출규제 AI 반도체 경위와 젠슨 황의 행위에 대한 정부 및 이사회 조사는 계속되고 있으며, 일부 변호사들은 그가 2027년 워싱턴에서 추가 증언에 나설 가능성이 있다고 보고 있다."
+  },
+  {
+   "id": "d_ticker/4462",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-16T00:22:40+00:00",
+   "url": "https://t.me/d_ticker/4462",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "뉴욕타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-12-15",
+   "summary_ko": "뉴욕타임스 글에 따르면 젠슨 황은 지난주 하원 정보위원회 비공개 청문회에서 기존에 알려진 부하 직원 및 중국인 여성 앨리스 황 외에 대만 여성과 다른 외국인 여성들과도 성관계를 가졌다고 시인했다. 그는 앞서 하원 외무위원회 청문회에서 2023년 1월 이후 앨리스 황 외에 다른 외국인 여성과 외도한 적이 없다고 증언했는데, 이번 시인과 어긋난다는 시각이 제시됐다. 글쓴이는 이를 근거로 그의 사생활 문제가 계속되고 있다는 의견을 밝혔다."
+  },
+  {
+   "id": "aethersemiconductor/27740",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-16T00:59:34+00:00",
+   "url": "https://t.me/aethersemiconductor/27740",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "합쇼체·해요체 「습니다.」"
+  },
+  {
+   "id": "d_ticker/4464",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-16T01:47:37+00:00",
+   "url": "https://t.me/d_ticker/4464",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "파이낸셜타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "오라클이 미국의 대중국 프론티어 AI 랩 대상 신규 수출 제재 이후 일부 계약을 파기하면서 130억 달러의 고객 선수금을 반환할 예정이라는 소식이 전해졌다. 회사 경영진은 전날 실적발표에서 첨단 칩 원격 접근 규제로 일부 계약이 빠져 RPO가 전분기 대비 260억 달러 줄었으나, 규제로 빠진 금액은 12월 초까지 신규 계약으로 모두 메웠다고 밝혔다는 점이 함께 언급됐다. 다만 신규 계약으로 공백을 메웠다는 경영진의 설명과 별개로, 선수금 환불 규모가 향후 실적에 어떤 영향을 줄지에 대해서는 원문에 구체적인 전망이 없어 시장의 평가는 아직 엇갈릴 수 있다는 시각이 있다."
+  },
+  {
+   "id": "d_ticker/4465",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-16T02:11:55+00:00",
+   "url": "https://t.me/d_ticker/4465",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "HD건설기계가 비상장사 메사파워솔루션스에 22L급 가스발전용 피스톤엔진 롱블록을 3779억 원어치 공급하는 계약을 따냈다는 소식이다. 공급은 2027년 1월 1일부터 2년간 이뤄질 예정이다. 같은 해 북미향 가스발전용 롱블록 수주는 이록 3879억 원, 파워솔루션인터내셔널 1655억 원을 포함해 이번 건까지 합계 9313억 원에 이른다. 이록은 전력망 연결 전 임시 주전원을 공급하는 사업자이고, 파워솔루션인터내셔널은 엔진 롱블록 등을 사들여 발전기를 조립하는 제조사다. 메사는 본래 유전 현장에 천연가스 발전기를 임대하던 사업자였으나 최근 데이터센터 시장을 노리고 있다. 글쓴이는 롱블록이 발전기 자재명세서의 30~40%를 차지하는 핵심 부품이라는 점을 짚으며, 이를 근거로 이번 수주의 의미를 강조하는 시각을 보인다."
+  },
+  {
+   "id": "FastStockNews/129559",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-16T02:29:51+00:00",
+   "url": "https://t.me/FastStockNews/129559",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "뉴스핌",
+    "url": "https://www.newspim.com/news/view/20261216000497",
+    "basis": "link"
+   },
+   "article_date": "2026-12-16",
+   "summary_ko": "미국 데이터센터 운영업체 4곳 중 3곳이 향후 2년간 냉각 설비 투자를 늘릴 것으로 나타났다. LG전자가 후원하고 IDC가 미국 운영업체 153곳을 조사한 결과, 응답 업체의 75%가 이같이 예상했다. AI 반도체의 연산 성능과 전력 소비가 커지면서 공랭식 방식의 한계가 드러나고 있으며, 50~100kW급 고밀도 랙을 운영하는 업체 비중은 현재 24%에서 2028년 48%로 두 배가 될 전망이다. 응답 업체의 32%는 반도체 칩을 직접 냉각하는 액체냉각 기술을 이미 도입했고, 19%는 12개월 안에 추가 도입할 계획이다. 다만 절반은 기존 시설 개조 비용을 부담으로 꼽았다. 전력과 냉각이 설비투자비와 운영비에서 각각 3분의 1 이상을 차지하면서 에너지 효율과 경제성이 경쟁 기준으로 부상했다. 기존 공급업체의 생산능력 부족과 납기 지연으로 신규 공급업체를 찾는 움직임도 46%에 달했다. 신규 업체 검증에는 1년 이상이 걸린다는 응답이 39%였다. LG전자는 칩투칠러 통합 솔루션을 앞세워 이 시장을 공략하고 있다."
+  },
+  {
+   "id": "d_ticker/4466",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-16T02:53:05+00:00",
+   "url": "https://t.me/d_ticker/4466",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "샘 올트먼이 서버용 DDR5 RDIMM 32GB 메모리 가격이 9~10월 고점 대비 약 40% 하락했다는 DRAMeXchange 차트를 공유했다. 그는 이를 언급하며 AI를 활용해 저렴한 RAM을 대량 생산하는 방법도 찾아낼 것이라는 견해를 밝혔다. 다만 구체적인 기술 개발이나 생산 계획은 제시되지 않아, AI 기반 메모리 생산성 향상과 비용 절감 가능성에 대한 원론적 시각으로 볼 수 있다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-16",
+  "collected_at": "2026-12-16T12:41:14+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 17,
+  "summarized": 16,
+  "summary_failed": 1,
+  "stale_dropped": 1,
+  "channels_failed": [],
+  "holes": []
+ }
+}

@@ -1022,7 +1022,6 @@
       }
     },
     "2026-12-16": {
-      "flows": {},
       "industry": {
         "전자장비와기기": 3.41,
         "전기장비": 2.55,
@@ -1245,7 +1244,23 @@
         "증권",
         "기타",
         "전문소매"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-12-16": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
+    },
+    "2026-12-14": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
+    },
+    "2026-12-15": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
     }
   }
 }
