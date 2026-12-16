@@ -1,0 +1,62 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-16",
+ "status": "error",
+ "reason": "fetch_incomplete",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-16T13:03:56+00:00",
+ "cutoff_at": "2026-12-16T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "be585212b2e6790de05b153660d4ae157e2941a1",
+  "sha256": "ff25d87685665106cae1f517929b69a5f1f3acbb3d102257eed6f1a071b497c7",
+  "extra": {
+   "kr_econ.json": "c7da59706f2bfd615eede48ef7e29aa287e9f1d20a84a7f657e499ffc7321249",
+   "kr_flows.json": "89c73264d3ff78c99d2d36c9ea81143065f3765d00b96cc5f806e5ca3ceb7cb3",
+   "kr_session.json": "cf16f4fef1640993038b12a39eb1f239855d629fb86f81dded321f5adb23bac2"
+  }
+ },
+ "counts": {
+  "harvest": 520,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "fnnews": "ok",
+   "kbs": "ok",
+   "aju": "ok",
+   "dailian": "ok",
+   "joongang": "ok",
+   "newsis": "ok"
+  },
+  "notes": [
+   "discover:520"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 17135,
+   "out": 4240
+  }
+ },
+ "event": {
+  "topic_ko": "한미 마러라고 정상회담 앞 관세·대미투자·안보 협의 쟁점",
+  "query": "협의 15 한미",
+  "trigger": []
+ },
+ "content_hash": "ec80580412fa975c"
+}
