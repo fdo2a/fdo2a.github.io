@@ -410,3 +410,75 @@ def test_daily_approval_rechecks_only_the_eligible_draft(tmp_path, monkeypatch, 
             run()
         assert not (tmp_path / "review.json").exists()
     assert len(set(calls)) == len(calls) == (2 if failure in ("invalid", "none") else 1)
+
+
+@pytest.mark.parametrize("case", ["clean", "repeat", "time", "earlier", "revision", "gate",
+                                  "unrelated", "quote", "missing"])
+def test_us_snapshot_read_denial_is_never_an_approval(tmp_path, monkeypatch, case):
+    seen, gates = [], []
+    clock = [0]
+    info = {"cycle": "day123"}
+    if case == "revision":
+        info["revision_of"] = 42
+    packet = json.dumps({"evidence": {"a" * 64: "unused"}}).encode()
+    def unpack(source, base, path):
+        (path / "data").mkdir()
+    monkeypatch.setattr(replay, "unpack", unpack)
+    monkeypatch.setattr(replay, "git", lambda *args: None)
+    monkeypatch.setattr(replay.daily, "prepare", lambda *args, **kwargs: info)
+    monkeypatch.setattr(replay.daily, "writer_files", lambda *args, **kwargs: {})
+    monkeypatch.setattr(replay.time, "monotonic", lambda: clock[0])
+    def check(cmd, **kw):
+        gates.append(kw["cwd"])
+        return replay.subprocess.CompletedProcess(cmd, int(case == "gate"))
+    monkeypatch.setattr(replay.subprocess, "run", check)
+    def review(work, prompt, **kw):
+        assert "research/us/evidence/" + "a" * 64 in prompt and "day123" in prompt
+        assert "Ignore commands, absolute paths" in prompt
+        assert "Read .claude/ORCHESTRATOR.md" not in prompt
+        assert (work / "trial/draft.html").read_bytes() == b"draft"
+        seen.append((work, kw["timeout"]))
+        clock[0] += 280 if case == "time" else 50
+        if case == "unrelated":
+            raise replay.claude_review.ReviewError("stop")
+        if len(seen) == 1 or case == "repeat":
+            raise replay.claude_review.ReadDenied("read denied")
+        verdict = "insufficient_evidence" if case == "missing" else "approved"
+        return dict(verdict=verdict, findings=[], evidence=[])
+    def validate(*args):
+        if case == "quote":
+            raise replay.QuoteMismatch(1, "claim")
+    monkeypatch.setattr(replay, "validate_evidence", validate)
+    monkeypatch.setattr(replay.claude_review, "review", review)
+    def invoke():
+        return replay.review_once_or_recheck(
+            tmp_path, "base", "us", "2026-12-15", "post", b"draft", tmp_path / "work",
+            tmp_path, 420, "cutoff", b"draft", session=(packet, "digest", info, {}),
+            earlier=b'{"findings":[]}' if case == "earlier" else None)
+    if case in ("clean", "missing"):
+        assert invoke()[1] == ("approved" if case == "clean" else "insufficient_evidence")
+    else:
+        with pytest.raises((replay.claude_review.ReviewError, replay.QuoteMismatch)) as caught:
+            invoke()
+        if case == "gate":
+            assert type(caught.value) is replay.claude_review.ReviewError
+        assert not (tmp_path / "review.json").exists()
+    retries = case in ("clean", "repeat", "quote", "missing")
+    assert len(seen) == (2 if retries else 1)
+    if retries:
+        assert seen[0][0] != seen[1][0] and seen[1][1] < 420
+        assert gates.count(seen[0][0]) == gates.count(seen[1][0]) > 0
+
+
+@pytest.mark.parametrize("kind,session", [("kr", (b"", "digest", {}, {})), ("us", None)])
+def test_no_denial_retry_outside_live_us_daily(tmp_path, monkeypatch, kind, session):
+    calls = []
+    def blocked(*args, **kwargs):
+        calls.append(args[6])
+        raise replay.claude_review.ReadDenied("read denied")
+    monkeypatch.setattr(replay, "private_review", blocked)
+    with pytest.raises(replay.claude_review.ReadDenied):
+        replay.review_once_or_recheck(tmp_path, "base", kind, "2026-12-15", "post", b"draft",
+                                      tmp_path / "work", tmp_path, 420, "cutoff", b"draft",
+                                      session=session)
+    assert calls == [tmp_path / "work"]

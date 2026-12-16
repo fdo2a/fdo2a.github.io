@@ -52,7 +52,7 @@ def test_structured_review_uses_only_the_explicit_subscription_token(tmp_path, m
         assert options["env"]["CLAUDE_CODE_OAUTH_TOKEN"] == "private-review"
         assert "GH_TOKEN" not in options["env"]
         return subprocess.CompletedProcess(command, 0, json.dumps({
-            "subtype": "success", "is_error": False,
+            "subtype": "success", "is_error": False, "permission_denials": [],
             "structured_output": {"verdict": "approved", "findings": []},
         }), "")
 
@@ -68,3 +68,20 @@ def test_denied_evidence_is_not_a_completed_plain_review(tmp_path):
 
     with pytest.raises(ReviewError, match='접근'):
         review(tmp_path, 'check the draft', run=run)
+
+
+@pytest.mark.parametrize("denials,read_only", [
+    ([{"tool_name": "Read"}, {"tool_name": "Glob"}, {"tool_name": "Grep"}], True),
+    ([{"tool_name": "Read"}, {"tool_name": "Bash"}], False),
+    ([{}], False), ([None], False), ("unknown", False),
+])
+def test_denial_discards_structured_approval_and_redacts_inputs(tmp_path, denials, read_only):
+    from scripts.ci import claude_review
+    def run(command, **options):
+        return subprocess.CompletedProcess(command, 0, json.dumps({
+            "subtype": "success", "is_error": False, "structured_output": {"verdict": "approved"},
+            "permission_denials": denials, "result": "private diagnostic"}), "")
+    with pytest.raises(ReviewError) as caught:
+        review(tmp_path, "draft", schema={}, run=run)
+    assert isinstance(caught.value, claude_review.ReadDenied) is read_only
+    assert "private diagnostic" not in str(caught.value)

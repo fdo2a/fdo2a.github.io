@@ -25,6 +25,10 @@ class ReviewError(RuntimeError):
         self.timed_out = timed_out
 
 
+class ReadDenied(ReviewError):
+    """Only sandboxed read tools were denied. Never accept this response."""
+
+
 def review(root, prompt, *, model='sonnet', cli=None, timeout=TIMEOUT,
            run=subprocess.run, schema=None, subscription_token=None):
     """Return a nonempty Claude answer or raise. Log in with Claude Code first."""
@@ -65,7 +69,13 @@ def review(root, prompt, *, model='sonnet', cli=None, timeout=TIMEOUT,
         raise ReviewError(f'Claude 검토 실패 (종료 코드 {completed.returncode})',
                           failure='' if subscription_token else detail)
     if response.get('subtype') == 'success' and response.get('is_error') is False:
-        if response.get('permission_denials'):
+        denials = response.get('permission_denials')
+        if denials:
+            if isinstance(denials, list) and all(
+                    isinstance(item, dict) and item.get('tool_name') in READ_TOOLS.split(',')
+                    for item in denials):
+                tools = ','.join(sorted({item['tool_name'] for item in denials}))
+                raise ReadDenied(f'Claude가 검토 파일에 접근하지 못했다 ({tools})')
             raise ReviewError('Claude가 검토 파일에 접근하지 못했다')
         if schema is not None:
             result = response.get('structured_output')
