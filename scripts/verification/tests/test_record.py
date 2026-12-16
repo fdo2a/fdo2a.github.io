@@ -619,3 +619,31 @@ def test_partial_check_is_not_verified(repo):
     r = run(repo, config(repo, [g('m', partial_patterns=[r'econ_indicators\.json 이 없거나 읽을 수 없다'])]),
             write_post(repo))
     assert r['gates'][0]['status'] == 'partial' and r['summary']['publish_ok'] and not r['summary']['verified']
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_kr_news_handoff_is_a_recorded_file_not_a_gate_argument(repo, strict, monkeypatch):
+    from hashlib import sha256
+    if strict:
+        monkeypatch.setenv("PREPUB_INPUTS_TEST_STRICT_FROM", "2026-10-01")
+    gate(repo, 'ok', PASS)
+    cfg = config(repo, [g('ok')], market='kr')
+    name = 'data/contested/kr/2026-11-06.json'
+    source = repo / name
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b'{"status":"none"}')
+    args = record_args(repo, write_post(repo))
+    args[2] = 'kr'
+    args[-1] = str(repo / 'verification/kr/2026-11-06.json')
+    out = cli(repo, *args, cfg=cfg)
+    assert out.returncode == 0, out.stdout + out.stderr
+    rec = json.loads(open(args[-1]).read())
+    rows = [r for r in rec['inputs']['files'] if r['ref'] == 'repo:' + name]
+    assert len(rows) == 1 and rows[0]['sha256'] == sha256(source.read_bytes()).hexdigest()
+    commit_all(repo)
+    check = ['verify', '--market', 'kr', '--date', '2026-11-06', '--datadir', str(repo / 'ws')]
+    for spec in (['--index'], ['--rev', 'HEAD']):
+        assert cli(repo, *check, *spec, cfg=cfg).returncode == 0
+    source.write_bytes(b'changed')
+    assert cli(repo, *check, '--index', cfg=cfg).returncode == 1
+    assert cli(repo, *args, '--contested', str(source), cfg=cfg).returncode == 2

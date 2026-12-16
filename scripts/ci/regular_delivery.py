@@ -231,6 +231,17 @@ def confirm(kind, day, expected, read):
                 or checks["post"]["sha256"] != expected[post] or checks["summary"]["verified"] is not True
                 or checks["summary"]["publish_ok"] is not True):
             raise Hold("Publication not verified")
+        if kind == "kr":
+            # A late collection may have arrived between recording and staging.
+            name = news._paths("kr-news", day)[4]
+            raw = read(name)
+            try:
+                hashes = {item["sha256"] for item in checks["inputs"]["files"]
+                          if item["ref"] == "repo:" + name}
+            except (KeyError, TypeError) as exc:
+                raise Hold("Invalid Korean news input record") from exc
+            if hashes != ({digest(raw)} if raw is not None else set()):
+                raise Hold("Korean news input changed, repeat record and verify")
 
 
 def inspect_tree(kind, day, expected, base, tree):

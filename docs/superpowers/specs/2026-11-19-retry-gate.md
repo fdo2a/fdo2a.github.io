@@ -95,3 +95,7 @@ no-op 이다. 주 22회(US 5·KR 6·일본 일간 5·일본 주간 5·주간 1 �
 - 토큰은 AI 가 고칠 수 있는 워크플로에 들어간다. 새면 최악은 고정 프롬프트 세션을 시간당 30회까지 띄우는 것이다. 바꾸려면 웹 화면에서 Regenerate.
 
 When changing this: read this spec before touching `scripts/ci/retry_gate.py` or `.github/workflows/retry-gate.yml`.
+
+### 한국 마감에서 뉴스로 넘기는 원본 (2026-12-17)
+
+한국 마감 검증은 `kr/data`를 읽고 별도 뉴스 글은 최초 발행 커밋의 `data/contested/kr/{date}.json`도 읽는다. 분석을 싣지 않는 날에도 사유를 적은 파일이 있을 수 있다. 마감 검증 기록의 `inputs.files`에 이 파일을 `<news_contested>`로 따로 기록한다. 마감 글의 검사 항목과 미국 뉴스의 `--contested` 사용 범위는 그대로다. 정규 발행은 준비한 파일과 커밋에서 원본의 유무와 해시를 다시 대조한다. 뉴스 작성기는 기존과 같이 최초 발행 커밋의 파일과 기록이 일치할 때만 시작한다.

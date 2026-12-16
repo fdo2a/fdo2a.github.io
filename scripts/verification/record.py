@@ -611,7 +611,7 @@ def repo_digest(repo, market, post_rel, source):
 def _inputs(ctx):
     files, capped, unreadable = [], False, 0
     roots = [('datadir', ctx.get('datadir'))]
-    for key in ('tg', 'stance_next', 'contested'):
+    for key in ('tg', 'stance_next', 'contested', 'news_contested'):
         if ctx.get(key):
             roots.append((key, ctx[key]))
     for key, root in roots:
@@ -676,6 +676,8 @@ def _ref_candidates(path, ctx):
         out += [f'data/telegram/{date}.json', f'kr/data/telegram/{date}.json']
     elif key == 'stance_next':
         out.append('kr/data/kr_stance.json')
+    elif key == 'news_contested':
+        out.append(f'data/contested/kr/{date}.json')
     return out
 
 
@@ -907,11 +909,16 @@ def verify(cfg, market, date, repo, rev=None, datadir=None, extra=None, record_f
         why.append('레포 안 코드·설정·원장이 기록 때와 다르다(' + ', '.join(ri.get('paths') or []) + ') — 다시 기록해야 한다')
     roots = {f['path'][1:].split('>/', 1)[0] for f in (rec.get('inputs') or {}).get('files') or []}
     given = {'datadir': datadir, **(extra or {})}
+    if market == 'kr' and 'news_contested' in roots:
+        source = os.path.join(repo, 'data', 'contested', 'kr', date + '.json')
+        if not os.path.isfile(source) or os.path.islink(source):
+            return 1, ['한국 뉴스 인계 자료가 없다 — 다시 기록해야 한다']
+        given['news_contested'] = source
     missing = sorted(r for r in roots if not given.get(r))
     if missing:
         why.append('입력 인자 누락 — 기록에 있는 입력을 대조하려면 ' + ', '.join('--' + m.replace('_', '-') for m in missing))
     if datadir:
-        now_in = _inputs(dict(datadir=datadir, **(extra or {})))
+        now_in = _inputs(given)
         old = {f['path']: f['sha256'] for f in (rec.get('inputs') or {}).get('files') or []}
         new = {f['path']: f['sha256'] for f in now_in['files']}
         changed = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))

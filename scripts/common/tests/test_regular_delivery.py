@@ -23,13 +23,13 @@ def test_final_bytes(kind,bad):
     record=dict(section=kind, date=DAY, author="claude" if bad=="author" else "codex",
                 reviewer="codex" if bad=="reviewer" else "claude", state="reviewed",
                 facts_done=True, facts_applied=0, facts_rejected=1, accuracy_findings=1, final_sha256="x" if bad=="sha" else digest)
-    check=dict(market=kind,date=DAY,post=dict(path=path,sha256=digest),
+    check=dict(market=kind,date=DAY,post=dict(path=path,sha256=digest),inputs=dict(files=[]),
                summary=dict(verified=True,publish_ok=bad!="verification"))
     data={path:b"article", "input":b"changed" if bad=="evidence" else b"article",
           f"reviews/prepublish/{kind}/{DAY}.json":json.dumps(record).encode()}
     if kind!="kr-news":
         data[f"verification/{kind}/{DAY}.json"]=json.dumps(check).encode()
-    args=kind,DAY,{path:digest,"input":digest},data.__getitem__
+    args=kind,DAY,{path:digest,"input":digest},data.get
     if bad and not (kind=="kr-news" and bad=="verification"):
         with pytest.raises(Hold): d.confirm(*args)
     else: d.confirm(*args)
@@ -239,3 +239,29 @@ def test_us_weekly_source_guide_is_isolated():
     assert wire.author_for("kr-weekly") == "187b2bc4aa742422857635b6d610b0e603949915"
     assert wire.author_for("kr-news") == "f3cb8f4443bb5219d815aa99ef7cead98c8b5f69"
     assert wire.author_for("kr") == wire.author_for("us-news") == "84bff30eefbc99b0c06b2076ad271344a6a8eca2"
+
+@pytest.mark.parametrize("current", [b"none", None, b"changed"])
+@pytest.mark.parametrize("recorded", [True, False])
+def test_kr_contested_matches_publication_tree(current, recorded):
+    post = d.report_path("kr", DAY)
+    name = f"data/contested/kr/{DAY}.json"
+    article = d.digest(b"article")
+    files = [{"ref": "repo:" + name, "sha256": d.digest(b"none")}] if recorded else []
+    checks = dict(market="kr", date=DAY, post=dict(path=post, sha256=article),
+                  summary=dict(verified=True, publish_ok=True), inputs=dict(files=files))
+    review = dict(section="kr", date=DAY, author="codex", reviewer="claude", state="reviewed",
+                  facts_done=True, facts_applied=0, facts_rejected=0, accuracy_findings=0, final_sha256=article)
+    data = {post: b"article", name: current, f"verification/kr/{DAY}.json": json.dumps(checks),
+            f"reviews/prepublish/kr/{DAY}.json": json.dumps(review)}
+    args = "kr", DAY, {post: article}, data.get
+    if current == (b"none" if recorded else None):
+        d.confirm(*args)
+    else:
+        with pytest.raises(Hold, match="news"):
+            d.confirm(*args)
+
+    if current is None and not recorded:
+        for invalid in (None, {"files": [{}]}, {"files": None}):
+            data[f"verification/kr/{DAY}.json"] = json.dumps({**checks, "inputs": invalid})
+            with pytest.raises(Hold, match="news"):
+                d.confirm(*args)

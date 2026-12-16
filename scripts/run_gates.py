@@ -33,6 +33,7 @@
 """
 import argparse
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,7 +55,13 @@ def _only_news_contested(ap, a):
 
 def _ctx(a):
     repo = os.path.abspath(a.repo)
-    return {'html': os.path.abspath(a.html), 'datadir': os.path.abspath(a.datadir) if a.datadir else None,
+    # KR 뉴스가 발행 커밋에서 가져갈 원본이다. 마감 글의 --contested 검사에는 넘기지 않는다.
+    news = None
+    if a.cmd == 'record' and a.market == 'kr' and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', a.date):
+        candidate = os.path.join(repo, 'data', 'contested', 'kr', a.date + '.json')
+        if os.path.isfile(candidate) and not os.path.islink(candidate):
+            news = candidate
+    return {'news_contested': news, 'html': os.path.abspath(a.html), 'datadir': os.path.abspath(a.datadir) if a.datadir else None,
             'repo': repo, 'date': a.date, 'tg': os.path.abspath(a.tg) if a.tg else None,
             'stance_next': os.path.abspath(a.stance_next) if a.stance_next else None, 'cycle': a.cycle,
             'first_html': os.path.abspath(a.first_html) if a.first_html else None,

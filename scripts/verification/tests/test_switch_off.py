@@ -89,12 +89,12 @@ def test_run_gates_uses_the_v1_record_while_off(monkeypatch):
 
 
 PRE_1A_BLOB = '65c9890c'        # 1a 를 병합하기 전 main 의 record.py(c9af9a0b)
-V1_BLOB = '4d37686c'            # = 위 + 숫자 출처 검사(2026-11-22 사용자 승인 「고정 풀고 붙여」) + unknown_all 칸(2026-11-27) + 막는 판 fail·fills(2026-11-27 숫자는 코드가 채운다, 숫자 출처 갈래만)
+V1_BLOB = '2800dc46'            # KR 뉴스 인계 해시(12/17) + 숫자 출처 검사(2026-11-22 사용자 승인 「고정 풀고 붙여」) + unknown_all 칸(2026-11-27) + 막는 판 fail·fills(2026-11-27 숫자는 코드가 채운다, 숫자 출처 갈래만)
 
 
 def test_v1_record_module_is_the_pre_1a_one_plus_number_sources():
     """`record.py` 는 1a 전 파일에 숫자 출처 검사(`result: sources`·`optional_argv`·ctx `first_html`·`contested`·
-    us-news 경로)만 더한 판이다(2판은 `record2.py`). 바이트 동일 대신 아래 시험이 「기존 검사의 결과는 1a 전과 같다」를
+    us-news 경로)과 한국 뉴스 인계 해시만 더한 판이다(2판은 `record2.py`). 바이트 동일 대신 아래 시험이 「기존 검사의 결과는 1a 전과 같다」를
     1a 전 blob 을 직접 불러 대조한다."""
     blob = subprocess.run(['git', 'hash-object', os.path.join(SCRIPTS, 'verification', 'record.py')],
                           capture_output=True, text=True, cwd=ROOT).stdout.strip()
