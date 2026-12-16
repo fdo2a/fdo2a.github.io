@@ -1,0 +1,418 @@
+{
+ "note": "collect_kr_data.py 산출 kr/data commit be58521 발췌 (2026-12-16 장 마감 뒤 18:10 KST 수집)",
+ "indices": {
+  "KOSPI": {
+   "close": 5039.69,
+   "change_pct": 0.59
+  },
+  "KOSDAQ": {
+   "close": 732.52,
+   "change_pct": -1.08
+  }
+ },
+ "flows_date": {
+  "KOSPI": "2026-12-16",
+  "KOSDAQ": "2026-12-16"
+ },
+ "flows_provisional": {
+  "KOSPI": true,
+  "KOSDAQ": true
+ },
+ "kospi_flows_rows": [
+  {
+   "date": "2026-12-16",
+   "individual": -2100,
+   "foreign": -9281,
+   "institution": 2149
+  },
+  {
+   "date": "2026-12-15",
+   "individual": 16974,
+   "foreign": -28033,
+   "institution": 2926
+  },
+  {
+   "date": "2026-12-14",
+   "individual": -3869,
+   "foreign": -9626,
+   "institution": 4125
+  },
+  {
+   "date": "2026-12-11",
+   "individual": 23093,
+   "foreign": -26647,
+   "institution": -5203
+  },
+  {
+   "date": "2026-12-10",
+   "individual": -5682,
+   "foreign": -5429,
+   "institution": 1575
+  },
+  {
+   "date": "2026-12-09",
+   "individual": 3409,
+   "foreign": -9306,
+   "institution": -3592
+  },
+  {
+   "date": "2026-12-08",
+   "individual": -1523,
+   "foreign": -10520,
+   "institution": 2850
+  },
+  {
+   "date": "2026-12-07",
+   "individual": 81,
+   "foreign": -5946,
+   "institution": -3034
+  },
+  {
+   "date": "2026-12-04",
+   "individual": -4142,
+   "foreign": -10079,
+   "institution": 4706
+  }
+ ],
+ "kosdaq_flows_rows": [
+  {
+   "date": "2026-12-16",
+   "individual": 3607,
+   "foreign": -3150,
+   "institution": -535
+  },
+  {
+   "date": "2026-12-15",
+   "individual": 389,
+   "foreign": -1450,
+   "institution": 1102
+  },
+  {
+   "date": "2026-12-14",
+   "individual": -2145,
+   "foreign": 1352,
+   "institution": 857
+  }
+ ],
+ "kospi_ohlc": {
+  "open": 4883.31,
+  "high": 5079.62,
+  "low": 4862.12,
+  "prevClose": 5010.04
+ },
+ "kospi_intraday": [
+  {
+   "t": "09:00",
+   "close": 4875.05
+  },
+  {
+   "t": "09:30",
+   "close": 4903.44
+  },
+  {
+   "t": "10:00",
+   "close": 4934.68
+  },
+  {
+   "t": "10:30",
+   "close": 4905.14
+  },
+  {
+   "t": "11:00",
+   "close": 4968.85
+  },
+  {
+   "t": "11:30",
+   "close": 4990.76
+  },
+  {
+   "t": "12:00",
+   "close": 5019.61
+  },
+  {
+   "t": "12:30",
+   "close": 5034.61
+  },
+  {
+   "t": "13:00",
+   "close": 5056.26
+  },
+  {
+   "t": "13:30",
+   "close": 5043.05
+  },
+  {
+   "t": "14:00",
+   "close": 5055.79
+  },
+  {
+   "t": "14:30",
+   "close": 5066.59
+  },
+  {
+   "t": "15:00",
+   "close": 5026.54
+  },
+  {
+   "t": "15:30",
+   "close": 5039.69
+  }
+ ],
+ "kosdaq_ohlc": {
+  "open": 731.76,
+  "high": 736.87,
+  "low": 723.65,
+  "prevClose": 740.52
+ },
+ "us_prev": {
+  "as_of": "2026-12-15",
+  "rows": {
+   "S&P 500": -1.3,
+   "Nasdaq": -0.87,
+   "Dow": -1.62
+  },
+  "lag_sessions": 1
+ },
+ "us_futures_during_kr": {
+  "ES": {
+   "pct": 0.81,
+   "bars": 14,
+   "first_t": "09:00",
+   "last_t": "15:30"
+  },
+  "NQ": {
+   "pct": 1.35,
+   "bars": 14,
+   "first_t": "09:00",
+   "last_t": "15:30"
+  }
+ },
+ "usdkrw_intraday": {
+  "high": 1356.56,
+  "high_t": "11:30",
+  "low": 1342.28,
+  "low_t": "09:00",
+  "close": 1349.62,
+  "last_t": "15:30",
+  "bars": 14
+ },
+ "econ_series": {
+  "국고채 3년": {
+   "value": 3.475,
+   "date": "2026-12-16",
+   "unit": "연%",
+   "item_name": "국고채(3년)",
+   "prev": 3.531,
+   "prev_date": "2026-12-15",
+   "bp": -5.6
+  },
+  "국고채 10년": {
+   "value": 3.573,
+   "date": "2026-12-16",
+   "unit": "연%",
+   "item_name": "국고채(10년)",
+   "prev": 3.588,
+   "prev_date": "2026-12-15",
+   "bp": -1.5
+  },
+  "CD 91일": {
+   "value": 3.42,
+   "date": "2026-12-16",
+   "unit": "연%",
+   "item_name": "CD(91일)",
+   "prev": 3.42,
+   "prev_date": "2026-12-15",
+   "bp": 0.0
+  },
+  "회사채 AA- 3년": {
+   "value": 4.171,
+   "date": "2026-12-16",
+   "unit": "연%",
+   "item_name": "회사채(3년, AA-)",
+   "prev": 4.218,
+   "prev_date": "2026-12-15",
+   "bp": -4.7
+  },
+  "한국은행 기준금리": {
+   "value": 3.25,
+   "date": "2026-11",
+   "unit": "연%",
+   "item_name": "한국은행 기준금리",
+   "prev": 3.0,
+   "prev_date": "2026-10",
+   "bp": 25.0
+  }
+ },
+ "sector_1D_1W": {
+  "반도체": {
+   "1D": 3.2002,
+   "1W": -0.7789
+  },
+  "2차전지": {
+   "1D": 1.7864,
+   "1W": 2.4876
+  },
+  "자동차": {
+   "1D": -0.6801,
+   "1W": 0.3436
+  },
+  "은행": {
+   "1D": 0.6541,
+   "1W": -12.8581
+  },
+  "증권": {
+   "1D": -1.0345,
+   "1W": -6.697
+  },
+  "철강소재": {
+   "1D": -1.0522,
+   "1W": -3.048
+  },
+  "건설": {
+   "1D": -0.9516,
+   "1W": -4.2642
+  },
+  "헬스케어": {
+   "1D": -2.2677,
+   "1W": -1.7416
+  },
+  "소프트웨어": {
+   "1D": -4.0994,
+   "1W": -3.3187
+  },
+  "조선": {
+   "1D": -0.6427,
+   "1W": -0.1615
+  },
+  "방산": {
+   "1D": -1.0051,
+   "1W": -2.9143
+  },
+  "로봇": {
+   "1D": -3.6102,
+   "1W": 0.477
+  }
+ },
+ "movers_groups": [
+  {
+   "id": "g1",
+   "industry": "반도체와반도체장비",
+   "direction": "up",
+   "reasons": [
+    "지수 기여 상위",
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "SK하이닉스",
+     "change_pct": 1.82,
+     "close": 1176000,
+     "value": 3838452
+    },
+    {
+     "name": "삼성전자",
+     "change_pct": 1.34,
+     "close": 174000,
+     "value": 2691385
+    },
+    {
+     "name": "한미반도체",
+     "change_pct": 5.16,
+     "close": 171300,
+     "value": 143863
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "industry": "양방향미디어와서비스",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위",
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "NAVER",
+     "change_pct": -5.26,
+     "close": 147700,
+     "value": 187534
+    },
+    {
+     "name": "카카오",
+     "change_pct": -5.75,
+     "close": 29500,
+     "value": 63911
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "industry": "제약",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위"
+   ],
+   "members": [
+    {
+     "name": "삼성바이오로직스",
+     "change_pct": -1.75,
+     "close": 1400000,
+     "value": 66635
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "industry": "IT서비스",
+   "direction": "down",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "카카오페이",
+     "change_pct": -8.19,
+     "close": 35850,
+     "value": 103655
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "industry": "철강",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "KBI동양철관",
+     "change_pct": 27.22,
+     "close": 1430,
+     "value": 71875
+    }
+   ]
+  }
+ ],
+ "kospi_technical": {
+  "close": 5039.69,
+  "ma": {
+   "ma20": 5106.41,
+   "ma60": 5705.66,
+   "ma120": 6346.17
+  },
+  "disparity": {
+   "vs_ma20": -1.31,
+   "vs_ma60": -11.67,
+   "vs_ma120": -20.59
+  }
+ },
+ "stance_eval": {
+  "verdict": "유효",
+  "level": 5105.0,
+  "side": "above",
+  "observed": 5039.69,
+  "note": "KOSPI 종가 5,039.69 로 5,105.00 를 위로 깨지 않았다"
+ }
+}
