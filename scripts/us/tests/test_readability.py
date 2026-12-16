@@ -108,6 +108,32 @@ def test_reading_map_is_idempotent_and_adds_section_ids():
     assert 'href="#read-' in once
 
 
+@pytest.mark.parametrize("prefix", ["", "kr/"])
+@pytest.mark.parametrize("slot", ["<!--CONTESTED-->", '<section id="contested" data-contested="x"><h2>쟁점 분석</h2></section>'])
+def test_only_us_news_leads_with_views_in_body_and_map(prefix, slot):
+    headline = "<section><h1>제목</h1></section>"
+    news = "<section><h2>오늘의 뉴스</h2><p>지수는 20이다.</p></section>"
+    views = ('<section data-tg-section><h2>증권사 견해·시장 의견</h2><div class="card">'
+             '<p><span data-tg="a/1">전망치는 30이다.</span></p></div></section>')
+    industry = "<section><h2>메모리/DRAM</h2></section>"
+    head = f'<link rel="canonical" href="https://fdo2a.github.io/{prefix}news/2026-12-16.html">'
+    doc = head + headline + news + slot + views + industry
+    out = R.inject_reading_map(doc)
+    assert R.inject_reading_map(out) == out
+    assert sorted(R.visible_numeric_tokens(out)) == sorted(R.visible_numeric_tokens(doc))
+    assert out.index(headline) < out.index("</nav>") < out.index("<h2>오늘의 뉴스") < out.index(slot) < out.index("<h2>메모리")
+    if prefix:
+        assert out.index(slot) < out.index("data-tg-section")
+        assert out.index(">뉴스</a>") < out.index(">증권사 견해·시장 의견</a>")
+    else:
+        assert out.index("</nav>") < out.index("data-tg-section") < out.index("<h2>오늘의 뉴스")
+        assert '</span><a href="#read-1">증권사 견해·시장 의견</a>' in out
+        assert out.count(views.replace('data-tg-section', 'data-tg-section id="read-1"')) == 1
+        ordered = R.inject_reading_map(head + headline + views + news + slot + industry)
+        assert ordered.replace("\n", "") == out.replace("\n", "")
+    assert "증권사 견해" not in R.inject_reading_map(doc.replace(views, ""))
+
+
 def test_strategy_moves_after_reading_map_without_number_changes():
     doc = (
         "<html><body><div class='doc'><section><h1>제목</h1><p>지수는 10이다.</p></section>"

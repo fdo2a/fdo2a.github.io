@@ -619,11 +619,36 @@ def split_dense_paragraphs(html: str, limit: int = 320) -> str:
     return out
 
 
+_NEWS_VIEWS = "증권사 견해·시장 의견"
+
+
+def _lead_with_news_views(html: str) -> str:
+    """미국 뉴스의 첫 본문은 증권사 견해다. 빠른 이동 번호를 붙이기 전에 섹션째 옮긴다."""
+    from common.post_parts import top_sections
+
+    blocks = top_sections(html)
+    if not blocks:
+        return html
+    first, at, _ = blocks[0]
+    if "<h1" not in html[first:at]:
+        return html
+    for start, end, title in blocks[1:]:
+        if title != _NEWS_VIEWS:
+            continue
+        opening = html[start:html.index(">", start) + 1]
+        if re.search(r"\sdata-tg-section(?=[\s=>])", opening) and html[at:start].strip():
+            return html[:at] + "\n" + html[start:end] + html[at:start] + html[end:]
+    return html
+
+
 def inject_reading_map(html: str) -> str:
     """최대 다섯 개 핵심 섹션으로 이동하는 독자용 경로를 헤드라인 뒤에 넣는다."""
     if READING_MAP_MARKER in html:
         return html
 
+    us_news = '<link rel="canonical" href="https://fdo2a.github.io/news/' in html
+    if us_news:
+        html = _lead_with_news_views(html)
     sections = []
 
     def number_section(m):
@@ -674,6 +699,9 @@ def inject_reading_map(html: str) -> str:
         else:
             wanted[-1] = ("복기·일정", r"^시장 판단과 복기$")
     links, used = [], set()
+    if us_news and sections[0][0] == _NEWS_VIEWS:
+        links.append(sections[0])
+        used.add(sections[0][1])
     for short, pattern in wanted:
         for label, sid in sections:
             if sid not in used and re.search(pattern, label):
