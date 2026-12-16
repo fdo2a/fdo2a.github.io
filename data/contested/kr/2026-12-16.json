@@ -4,10 +4,10 @@
  "span": "daily",
  "report_date": "2026-12-16",
  "status": "none",
- "reason": "topic_too_long",
- "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-16T14:04:57+00:00",
+ "reason": "analysis_unverified",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-16T14:59:14+00:00",
  "cutoff_at": "2026-12-16T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 502,
+  "harvest": 481,
   "candidates": 1,
   "articles": [
    6
@@ -33,30 +33,65 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 5,
   "discovery": "truncated",
   "hosts": {
+   "kbs": "short",
+   "ytn": "short",
+   "nocut": "ok",
    "fnnews": "ok",
-   "kbs": "ok",
+   "chosun": "ok",
    "aju": "ok",
-   "dailian": "ok",
-   "joongang": "ok",
-   "newsis": "ok"
+   "news1": "short",
+   "dt": "ok"
   },
   "notes": [
-   "discover:502"
+   "discover:481"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 17267,
-   "out": 4466
+   "in": 56689,
+   "out": 16469
+  },
+  "grounded": {
+   "claims": "4/4",
+   "pairs": "2/2",
+   "obs": "10/10"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 10,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "edges[1]",
+    "memo[0]",
+    "structure",
+    "worry.most[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "variables[2]:unverified",
+    "edges[1]:unverified",
+    "edges[2]:unverified"
+   ]
   }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "코스피 5000선 회복 반등의 원인과 수급 주체",
+  "query": "코스피 하락 5000선",
   "trigger": []
  },
- "content_hash": "a258afe14c06e3fa"
+ "problems": [
+  "variables[2]:unverified",
+  "edges[1]:unverified",
+  "edges[2]:unverified"
+ ],
+ "content_hash": "5eeae67aff319a9c"
 }
