@@ -1,42 +1,21 @@
 {
-  "report_date": "2026-12-15",
-  "run_id": "49656368748-1",
+  "report_date": "2026-12-14",
+  "run_id": "49762815753-1",
   "status": "complete",
-  "releases": [
-    {
-      "key": "ppi",
-      "landing_url": "https://www.bls.gov/news.release/ppi.nr0.htm",
-      "ok": true,
-      "url": "https://www.bls.gov/news.release/ppi.nr0.htm",
-      "resolver": "fixed",
-      "verified": true,
-      "doc_kind": "html",
-      "checks": {
-        "ok": true,
-        "identity": true,
-        "period": true,
-        "value": true,
-        "primary_checked": true,
-        "note": "verified"
-      },
-      "note": "impersonate=safari",
-      "published": true,
-      "chars": 17475,
-      "path": "releases/ppi.txt"
-    }
-  ],
+  "releases": [],
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-15",
-    "collected_at": "2026-12-16T06:54:17+09:00",
+    "as_of": "2026-12-14",
+    "collected_at": "2026-12-16T18:23:37+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
-    "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
+    "response": "missing: metrics:econ:PPI Final Demand MoM, metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
     "missing": [
+      "metrics:econ:PPI Final Demand MoM",
       "metrics:econ:no_value:CPI YoY",
       "metrics:econ:no_value:Core CPI YoY"
     ],
-    "empty": "has_data",
+    "empty": "unknown",
     "missing_ref": {
       "metrics:econ:no_value:CPI YoY": {
         "fred_id": "CPIAUCSL",
