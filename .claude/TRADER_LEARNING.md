@@ -130,7 +130,8 @@ The reader-facing rules this file adds:
 
 - **Organise by topic, not by function.** A prior hypothesis is reviewed inside the
   topic block whose market it explains, and only when it bears on today's reading
-  or yields a new implication. Explain what the review changed in our understanding,
+  or yields a new implication, subject to the US daily tracking rule below.
+  Explain what the review changed in our understanding,
   not only whether it hit.
 - **Price-direction hit is not causal proof.** Say both when they differ (「방향은
   맞혔지만 오른 이유에 대한 설명은 고쳐야 한다」); distinguish support, weakening and
@@ -143,9 +144,15 @@ The reader-facing rules this file adds:
   hypothesis of the day's research cycle, open or closed today, one
   `<tr data-hypothesis>` each, with its starting value, criterion (worded as the
   ledger `support`/`invalidation`) and deadline. Unchanged items can be one row and
-  no prose. A bootstrap honestly has no prior view to evaluate. Japan has no folded
+  no prose for KR. A bootstrap honestly has no prior view to evaluate. Japan has no folded
   record: every hypothesis of its cycle is a writer `<p data-hypothesis>`, in a topic
   block or under the closing check.
+- **US daily tracking takes precedence through the evaluation date.** Keep each open
+  or due hypothesis in visible prose, even when little changed. Compare the latest
+  result with the original window, benchmark and criteria for support and weakening.
+  Give the evaluation date and any condition that prevents a causal conclusion.
+  Mark interim results as such. If evidence is missing, explain the gap. Keep the
+  full cycle table and the calculation details in their usual places.
 - **The strategic implication carries the judgment**: what is priced in, where the
   market's expectation and our view differ, whether the existing view stands, and a
   visible `data-lede="invalidation"` paragraph naming what would change it.

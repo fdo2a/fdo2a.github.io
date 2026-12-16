@@ -144,6 +144,21 @@ def writer_files(trial, day, cycle, draft, *, market="us"):
     return files
 
 
+# The independent US reviewer sees the frozen evidence without the writer runbook.
+US_DAILY_ANALYSIS = (
+    "US daily editorial guidance for writing and review. Keep the reasoning behind the investment "
+    "view in visible prose. Summarize any material gap between market pricing and our forecast "
+    "over the same horizon. Explain the drivers of major releases, how they affect assets, and "
+    "what conflicting indicators in tables imply. Keep relevant counterevidence and alternatives. "
+    "Through the evaluation date, compare each tracked hypothesis's latest result with its original "
+    "window, benchmark, support and weakening criteria and material limits on causal inference. "
+    "Distinguish interim from final results. State data gaps without inventing observations or rules. "
+    "Use precise financial terms and informative subheadings. Retain figures serving distinct "
+    "analytical purposes. Do not reject for length or stylistic preference alone. All factual, "
+    "mandatory wording and validation requirements still apply. "
+)
+
+
 def instructions(cycle, market="us"):
     if market == "kr":
         return (f"KR STEP 1 is complete. The active research cycle is {cycle}. Read research_notes.md "
@@ -161,7 +176,9 @@ def instructions(cycle, market="us"):
             "of the data directory and your macro_next.json in a scratch datadir inside trial/. "
             "Run the mandatory render, number fill, readability and colors steps. Use trial/first.html "
             "as the first submitted draft on revision, record removed numbers in trial/removed.json. "
-            "Reviewers get a fresh copy of STEP 1, the new book and the HTML. ")
+            "Reviewers get a fresh copy of STEP 1, the new book and the HTML. "
+            "After editing, restore any lost evidence or reasoning supported by the snapshot. "
+            + US_DAILY_ANALYSIS)
 
 
 def revise(raw, approved, status, result, facts, run, manifest):

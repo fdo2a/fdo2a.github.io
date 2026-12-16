@@ -309,6 +309,18 @@ def test_exited_wrapper_cannot_leave_a_writer_behind(tmp_path, status):
     assert not marker.exists()
 
 
+def test_us_daily_depth_guidance_reaches_writer_and_independent_review_only():
+    key = "2026-12-15"
+    guidance = replay.daily.US_DAILY_ANALYSIS
+    assert "evaluation date" in guidance and "visible prose" in guidance
+    assert guidance in replay.daily.instructions("cycle", "us")
+    assert guidance in replay.review_scope("us", key)
+    assert guidance not in replay.daily.instructions("cycle", "kr")
+    for kind in ("kr", "us-news", "kr-news", "us-weekly", "kr-weekly", "jp-weekly"):
+        period = "2026-W51" if kind.endswith("-weekly") else key
+        assert guidance not in replay.review_scope(kind, period)
+
+
 @pytest.mark.parametrize("kind", ["us", "kr"])
 def test_review_scope_names_local_files_and_preserves_permissions(kind):
     text = replay.review_scope(kind, "2026-12-11")

@@ -315,6 +315,8 @@ def review_scope(kind, key):
         "A result missing here cannot establish that an event did not occur. If required evidence is "
         "missing, inaccessible or unchecked, return insufficient_evidence. "
     )
+    if kind == "us":
+        scope += daily.US_DAILY_ANALYSIS
     if kind.endswith("-news"):
         return scope + (f"Check {data}/news/{key}.json, {data}/telegram/{key}.json if present, "
                         f"and data/contested/{market}/{key}.json if present. ")
