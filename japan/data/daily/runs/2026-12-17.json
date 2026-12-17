@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-17-1797530216-12990",
+ "session": "2026-12-17",
+ "input_commit": "05e94592c247815d95e33d21f94b574472657ca9",
+ "html_sha256": "8241cbf8332afb5a1e62d603a5690b8c304c1c8bd79d8f342c4ce3cc6f2f3df6",
+ "snapshot_sha256": "34114c9ef87020ce7811079ecf039ebf58942fee3d64e94d252bffb5ec0b5fa3",
+ "news_sha256": "86afaa1d3ddeb46fc105bba3c3cc8a4a3fd70bc164eb4e8689be444e01dc2bc2",
+ "telegram_sha256": "8e0f5ea158fc57bbee3bd46bf47f1105bd4a85a1ef66f9d77d6ca1bf30e44168",
+ "stock_news_sha256": "8bccd36563dddf959727ec63ded8e25ede293da0f15bbe25911f7fdbf28cb75f",
+ "title": "닛케이지수, AI·반도체주 주도로 대폭 반등…엔화는 달러 대비 소폭 약세, 장기금리 상승",
+ "summary": "미국 증시 상승에 마이크론과 애플의 계약 보도까지 더해지면서 닛케이지수는 장중 고점에서 마감했다. 반도체 제조장비부터 기판까지 매수세가 확산된 반면 자동차주와 일부 내수주는 하락했다. 일본은행의 정책 결정을 앞두고 국채시장에서는 중장기물에 매도세가 집중됐다.",
+ "research_sha256": "bd6ca38562c1e53d7c7499f76b6b498a6a1ab75f096cb2870eff86b61c5b9870",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "736371a82e6f547e3046417b6799ffbaf65fbce6b90d0891af344b9c1d51887d",
+  "ja_sha256": "d0c94e693c7d5e8d404f0892bfd19a644e98bb9f614709c3b7a2fcf7e902945b",
+  "news_sha256": "e77e7731f5c435d616181fad82600170af6d133c98d8d1d9de716597d9d6cd51"
+ },
+ "finished_at": "2026-12-17T18:13:27.000243+00:00",
+ "published_at": "2026-12-17T18:13:29.563610+00:00"
+}

@@ -1,0 +1,187 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-17",
+  "titles": {
+    "ja": {
+      "date": "2026-12-17",
+      "title": "日経平均、AI・半導体株主導で大幅反発　円は対ドルで小幅安、長期金利上昇",
+      "headline": "米株高にマイクロンとアップルの契約報道が重なり、日経平均は高値で引けた。半導体の製造装置から基板まで買いが広がる一方、自動車株や内需株の一角は下落した。日銀の政策決定を前に国債は中長期を中心に売られた。"
+    },
+    "ko": {
+      "date": "2026-12-17",
+      "title": "닛케이지수, AI·반도체주 주도로 대폭 반등…엔화는 달러 대비 소폭 약세, 장기금리 상승",
+      "headline": "미국 증시 상승에 마이크론과 애플의 계약 보도까지 더해지면서 닛케이지수는 장중 고점에서 마감했다. 반도체 제조장비부터 기판까지 매수세가 확산된 반면 자동차주와 일부 내수주는 하락했다. 일본은행의 정책 결정을 앞두고 국채시장에서는 중장기물에 매도세가 집중됐다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/1fe7d047d686dd18a6c57344d2fd5cc47c57e6c0",
+    "news_title": "日経平均は大幅反発、ＡＩ・半導体株に好材料重なる",
+    "news_published": "2026-12-17T15:59:20+09:00",
+    "official_url": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
+    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+    "official_published": "2026-12-17",
+    "brokers": {
+      "broker_nomura_0": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0991/index.html",
+        "published": "2026-12-17T14:00:00+09:00",
+        "modified": "2026-12-17T14:00:00+09:00",
+        "sha256": "b61396fbf799f17ea7f749ca36f026e7bcad9de4d6dc4e48a2db7ea796069d82"
+      },
+      "broker_nomura_1": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0988/index.html",
+        "published": "2026-12-15T18:00:00+09:00",
+        "modified": "2026-12-15T18:00:00+09:00",
+        "sha256": "863f20b84d2bff854caad674d2cc511aa76a058c8d491d332e24272b3fd86a16"
+      },
+      "broker_daiwa_2": {
+        "firm": "daiwa",
+        "url": "https://www.daiwa.jp/market/report/weekly/",
+        "published": "2026-12-14",
+        "modified": "2026-12-14",
+        "sha256": "6455311b0260486a5fed672722f334aea949fd7d82977fd1dde0a51adbf78f0d"
+      },
+      "broker_dir_3": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261216_026260.html",
+        "published": "2026-12-16",
+        "modified": "2026-12-16",
+        "sha256": "cf7bf3907171d4148c0b4776c5baa2e94f3bf71bc152cadc14bee55fc15f06bc"
+      },
+      "broker_dir_4": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261215_026255.html",
+        "published": "2026-12-15",
+        "modified": "2026-12-15",
+        "sha256": "cb82d4054d4401bc313f9c3cfd49a2b4ec0c811c82fac26a0899c313230a2e18"
+      },
+      "broker_rakuten_5": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54328",
+        "published": "2026-12-16T08:00:00+09:00",
+        "modified": "2026-12-16T08:00:00+09:00",
+        "sha256": "88ce428190838e5d162e3ce2bd6465d6f7c3f9e6da01dee0b167bfb32e12b515"
+      },
+      "broker_rakuten_6": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54321",
+        "published": "2026-12-15T08:00:00+09:00",
+        "modified": "2026-12-15T08:00:00+09:00",
+        "sha256": "fe992559889c675efb979370fac5fc11c858a71bf855fed36dea4d7c15e458b8"
+      },
+      "broker_monex_7": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30728",
+        "published": "2026-12-17T16:27:00+09:00",
+        "modified": "2026-12-17T16:28:02+09:00",
+        "sha256": "b78e06d9498bacdc0b8c5cc3e2501f8944c87c1866967ec1f84844eb9f79cb96"
+      },
+      "broker_monex_8": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30726",
+        "published": "2026-12-17T15:15:00+09:00",
+        "modified": "2026-12-17T15:15:10+09:00",
+        "sha256": "50af252629378a404090f1ddb48aee7cf3f9661b89eef14f9508d949db95a0c0"
+      }
+    }
+  },
+  "news_body": "로이터에 따르면 미국 마이크론테크놀로지가 미국 애플과 총 85억 달러 규모의 계약을 맺을 것이라는 보도와 미국과 중국이 반도체 분야에서 협력을 확대할 것이라는 관측이 도쿄 증시에서 AI·반도체 관련주의 매수 재료로 작용했다. 전날 미국 증시 상승에 힘입어 개장 초부터 매수세가 우세했고 닛케이지수는 오전장에 상승폭을 키웠다. 오후장에도 매수세가 이어졌고 장 막판 상승세가 강해지면서 장중 고점에서 마감했다. 어드밴테스트, 소프트뱅크그룹, 키옥시아홀딩스가 큰 폭으로 올랐고 도쿄일렉트론과 후지쿠라에도 매수세가 유입됐다. 반면 도요타자동차와 혼다, 스즈키는 하락했고 내수 관련주에도 매물이 나왔다. 다이와증권의 하시즈메 선임 전략가는 로이터와의 인터뷰에서 일본은행의 이번 회의 금리 인상은 이미 시장에 반영됐다고 봤다. 다만 당분간 정책금리가 어디까지 오를지에 대해서는 시장의 견해가 모이지 않아 내수주 매수를 자제하는 움직임으로 이어졌을 가능성이 있다고 지적했다. 반도체주에 대해서도 향후 AI 투자에 대한 우려가 여전히 남아 있다고 봤다. 니혼게이자이신문사의 닛케이지수 일별 자료에서 확인한 종가는 로이터가 보도한 수준과 일치했다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "c8f0b0993f313cb9d787bf08c2662045f41b2c1acf41620bc7444b92ed30f526",
+      "html_sha256": "d0c94e693c7d5e8d404f0892bfd19a644e98bb9f614709c3b7a2fcf7e902945b",
+      "units": [
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-17",
+      "snapshot_sha256": "f4244ea748921b7c2e683ccf9bcf207cc84fb22ce6a4dccc2ff126a43b7b332b",
+      "sources_sha256": "d516e66e1ea6bec6962b564cb73f439b9ac42d9721e3d0ff14f08a1a2927878b",
+      "research_sha256": "bffb1ae6bfeb38c7ae3ad70701a8cdce9b3b496d39a1d1fe44ca4eb4bcef9843",
+      "previous_sha256": "c10dcdba8322f1e8fb2864b732428588914bb8a4934c891b9a9fd2d631511141",
+      "hypotheses": [],
+      "macro_sha256": "b1bc8677a603aadb8d8275d1411e0fded22ff1886330489a0c8e3a51c5056a33",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "05e94592c247815d95e33d21f94b574472657ca9",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "d94ad1d95883b35a89f5535cd37154fa7ec69b9fb8516a823ca9ac14c7abe568",
+      "schedule_run_id": "jpd-2026-12-17-1797530216-12990",
+      "script_commit": "05e94592c247815d95e33d21f94b574472657ca9",
+      "research_ledger_sha256": "bd6ca38562c1e53d7c7499f76b6b498a6a1ab75f096cb2870eff86b61c5b9870",
+      "verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3",
+      "review_input_sha256": "640276b66d61f747dfda9ab626abda9a939e77fd9ad14099df2fe9813d25395b"
+    },
+    "ko": {
+      "prose_sha256": "29ca3077c446e3c59d3556e4b0fe25bbb23666abbca097705d54ff35cc38e12d",
+      "html_sha256": "8241cbf8332afb5a1e62d603a5690b8c304c1c8bd79d8f342c4ce3cc6f2f3df6",
+      "units": [
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-17",
+      "snapshot_sha256": "f4244ea748921b7c2e683ccf9bcf207cc84fb22ce6a4dccc2ff126a43b7b332b",
+      "sources_sha256": "d516e66e1ea6bec6962b564cb73f439b9ac42d9721e3d0ff14f08a1a2927878b",
+      "research_sha256": "bffb1ae6bfeb38c7ae3ad70701a8cdce9b3b496d39a1d1fe44ca4eb4bcef9843",
+      "previous_sha256": "c10dcdba8322f1e8fb2864b732428588914bb8a4934c891b9a9fd2d631511141",
+      "hypotheses": [],
+      "macro_sha256": "b1bc8677a603aadb8d8275d1411e0fded22ff1886330489a0c8e3a51c5056a33",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "05e94592c247815d95e33d21f94b574472657ca9",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "d94ad1d95883b35a89f5535cd37154fa7ec69b9fb8516a823ca9ac14c7abe568",
+      "schedule_run_id": "jpd-2026-12-17-1797530216-12990",
+      "script_commit": "05e94592c247815d95e33d21f94b574472657ca9",
+      "research_ledger_sha256": "bd6ca38562c1e53d7c7499f76b6b498a6a1ab75f096cb2870eff86b61c5b9870",
+      "original_approval_sha256": "593ddb711017dcd5ee9c67512006cffc2a1e58277b6d38a9d93182f611b42452",
+      "verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3",
+      "review_input_sha256": "c6f73ba01d01aebd283be12528ae644b2a88e58b75d03c878cbe2c8ae2b99296"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}

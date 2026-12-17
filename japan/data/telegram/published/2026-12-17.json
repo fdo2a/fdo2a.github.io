@@ -1,0 +1,98 @@
+{
+ "report_date": "2026-12-17",
+ "market": "jp",
+ "collected_utc": "2026-12-17T10:41:45+00:00",
+ "window": {
+  "floor": "2026-12-16T16:30:00+09:00",
+  "ceiling": "2026-12-17T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27756",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-16T13:55:19+00:00",
+   "url": "https://t.me/aethersemiconductor/27756",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "JP모건은 이번 주 금요일 BOJ가 25bp 인상해 1.50%로 올리는 것이 이미 충분히 반영됐다고 보고, 시장의 관심이 표결 결과와 추가 인상에 대한 커뮤니케이션에 쏠려 있다는 시각을 제시했다. 엔 롱 쏠림 때문에 발표 후 '사실에 팔아라' 반응이 나올 위험이 크다는 의견도 함께 담겼다. 9월 인상에 반대했던 아사다·사토 위원의 동결 주장이 나오면 엔에 부담이 될 수 있다는 분석이며, 연준 인상 확률이 높은 만큼 1분기 미일 금리차 확대가 USD/JPY를 떠받치고 있다는 진단이 더해졌다. 다만 중립금리로 여겨지는 2%를 넘는 인상이 분명히 제시되지 않는 한 USD/JPY 하락은 어렵다는 것이 JP모건 이코노미스트들의 견해다. 164 근접 시 개입 가능성이 높지만 규모나 지속성, 미일 공조 가능성은 낮다고 보는 시각이 유지되어, JP모건은 USD/JPY에 중립을 유지하면서 엔 롱 헤지를 이어간다는 입장이다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27776",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T01:11:45+00:00",
+   "url": "https://t.me/aethersemiconductor/27776",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "JP모건 보고서에 따르면 미네베아미츠미 카이누마 회장은 AI 서버와 휴머노이드용 부품 전망이 1~2년 안에 뚜렷해질 것이라는 시각을 밝혔다. 회장은 AI 서버용 8mm 볼베어링 수요가 강하고 휴머노이드용 4mm 제품 문의가 크게 늘었다고 전했으며, 4mm 제품은 프리미엄 가격 대신 재료비 절감으로 수익성을 높이는 방향을 택했다. 또 필리핀 공장을 핸드 모듈 생산 거점으로 삼으려는 구상도 제시됐다. 다만 자동차 부문 부진이 이어지는 액세스솔루션즈는 이륜차 비중이 높은 아세안에서 수익성이 높다는 평가가 나온다는 의견이 함께 전해졌다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27777",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T01:12:25+00:00",
+   "url": "https://t.me/aethersemiconductor/27777",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "니덱은 상반기 매출 1조 5,349억 엔, 영업이익 1,621억 엔으로 가이던스를 웃돌았고 FY2026 가이던스를 상향했다. 다만 일회성 이익 약 445억 엔이 실적을 끌어올렸고, 하반기 영업이익은 879억 엔으로 보수적으로 잡혔다는 점이 함께 전해졌다. 증권사는 사업별 세부 내용 부족과 AI 데이터센터 수요 둔화 우려를 들어 아직 강세 전환은 이르다는 입장이다. 한편 감사인은 분기·반기 재무제표에 결론을 표명하지 않았고, 특별주의종목 지정 해제 요건인 수익성 기준은 이번 심사에서 충족이 어렵다는 시각이 제시됐다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27783",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T07:21:28+00:00",
+   "url": "https://t.me/aethersemiconductor/27783",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "씨티",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "키옥시아의 목표주가를 43,500엔에서 24,000엔으로 낮추되 매수 의견은 유지한다는 씨티의 분석이 전해졌다. 이 증권사는 데이터센터 문의가 여전히 활발하고 FCF 수익률이 약 50%에 달해 주가가 크게 저평가돼 있다고 본다는 시각이다. 또한 주주환원 격차가 해소되면 할인 요인도 사라질 것이라는 의견이다. 분기 실적 둔화는 출하 시기 조정과 eSSD 비중 확대 등 일시적 요인에 따른 것으로 해석하며, 4분기부터 성장이 다시 가속할 것이라는 전망도 함께 제시됐다. 다만 SK하이닉스와의 지분 조정 방향은 아직 불확실한 것으로 짚었다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 57,
+  "outside": 21,
+  "chatter": 8,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 24,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 4,
+  "summarized": 4,
+  "news_use": 4
+ },
+ "usable": true
+}
