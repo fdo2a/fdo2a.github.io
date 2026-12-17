@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-17T14:29:43+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-17T15:12:23+00:00",
  "cutoff_at": "2026-12-17T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 544,
+  "harvest": 515,
   "candidates": 1,
   "articles": [
    6
@@ -33,32 +33,32 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "discovery": "truncated",
   "hosts": {
-   "kmib": "ok",
-   "sedaily": "ok",
    "ytn": "short",
    "kbs": "short",
    "edaily": "ok",
+   "kmib": "ok",
    "inews24": "ok",
    "nocut": "ok",
-   "fnnews": "ok"
+   "fnnews": "ok",
+   "newsis": "ok"
   },
   "notes": [
-   "discover:544"
+   "discover:515"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 15508,
-   "out": 6593
+   "in": 15343,
+   "out": 6045
   }
  },
  "event": {
-  "topic_ko": "미중 무역휴전 연장과 대중 반도체 수출 완화 발언",
-  "query": "휴전 연장할 미중",
+  "topic_ko": "중국 상무부의 미중 무역휴전 추가 연장 발표",
+  "query": "휴전 미중 연장할",
   "trigger": []
  },
- "content_hash": "235cf960be6d070a"
+ "content_hash": "82fb4af7c7f90980"
 }
