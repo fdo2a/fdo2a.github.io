@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-16",
  "status": "none",
- "reason": "topic_too_long",
+ "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-17T14:08:34+00:00",
- "cutoff_at": "2026-12-17T14:08:34+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-17T14:49:53+00:00",
+ "cutoff_at": "2026-12-17T14:49:53+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "53d8bfc4c36c9f11272f462b83d01ebb578bf4e6e5fdc0d80362cb0d3a2c5c64"
  },
  "counts": {
-  "harvest": 212,
+  "harvest": 211,
   "candidates": 1,
   "articles": [
    5
@@ -29,12 +29,12 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 25931,
-   "out": 12440
+   "in": 82764,
+   "out": 24683
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
@@ -42,12 +42,38 @@
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "ok"
+  "gdelt": "throttled",
+  "grounded": {
+   "claims": "8/8",
+   "pairs": "4/4",
+   "obs": "10/10"
+  },
+  "verified": {
+   "pairs": 4,
+   "claims": 8,
+   "obs": 10,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "memo[2]",
+    "structure"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "structure:unverified"
+   ]
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "러트닉 상무장관의 엔비디아 대중 칩 수출통제 청문회",
+  "query": "nvidia lutnick questions",
   "trigger": []
  },
- "content_hash": "e0419b224c163eb7"
+ "problems": [
+  "structure:unverified"
+ ],
+ "content_hash": "30bd58922c770835"
 }
