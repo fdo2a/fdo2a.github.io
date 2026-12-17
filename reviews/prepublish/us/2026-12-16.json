@@ -1,12 +1,38 @@
 {
  "section": "us",
  "date": "2026-12-16",
- "request_id": "us-2026-12-16-adf2cbbd200c",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-16T23:36:15Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "us-2026-12-16-f59a4d45d10f",
+ "draft_sha": "bb05b64a03e46be29192923e428c5ee170c579e6",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 5,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-17T18:34:16Z",
+ "facts_done": true,
+ "final_sha256": "65c6d5949a07cd853730f7d656d2d647ce9e4beb24eb218e5aa99c2b9bae48b2",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }

@@ -1,0 +1,56 @@
+import json, statistics
+H='/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows={}
+for l in open(H):
+    r=json.loads(l); rows[r['report_date']]=r
+dates=sorted(rows)
+def px(d,g,k):
+    v=rows[d][g].get(k)
+    return v['last'] if isinstance(v,dict) else v
+def ret(g,k,a,b): return (px(b,g,k)/px(a,g,k)-1)*100
+D='2026-12-16'
+print('rows', dates[0], dates[-1], len(dates))
+print('sample S&P', {d:px(d,'indices','S&P 500') for d in dates[-6:]})
+# H1 ppi-retail
+y2={d:rows[d]['yields']['2Y'] for d in dates[-6:]}
+print('2Y cuts', y2)
+print('2Y 12/10->12/16 bp', round((rows[D]['yields']['2Y']-rows['2026-12-10']['yields']['2Y'])*100,1))
+print('SPX 12/10->12/16 %', round(ret('indices','S&P 500','2026-12-10',D),3))
+print('curve 1d bp', {t: round((rows[D]['yields'][t]-rows['2026-12-15']['yields'][t])*100,1) for t in ('2Y','5Y','10Y','30Y')})
+print('2s10s', round((rows[D]['yields']['10Y']-rows[D]['yields']['2Y'])*100,1), 'prev', round((rows['2026-12-15']['yields']['10Y']-rows['2026-12-15']['yields']['2Y'])*100,1))
+# H2 ai buildout 12/11 -> 12/16
+P=['GE Vernova','Vertiv']; O=['Marvell','Coherent','Lumentum']
+for a,b in (('2026-12-11',D),('2026-12-15',D)):
+    p={k:ret('ai_infra',k,a,b) for k in P}; o={k:ret('ai_infra',k,a,b) for k in O}
+    pm=statistics.mean(p.values()); om=statistics.mean(o.values())
+    print('AI',a,'->',b,{k:round(v,3) for k,v in p.items()},round(pm,3),{k:round(v,3) for k,v in o.items()},round(om,3),'diff',round(pm-om,3))
+print('SPX 12/11->12/16', round(ret('indices','S&P 500','2026-12-11',D),3))
+# H3 nvidia 12/14->12/16
+n=ret('memory','Nvidia','2026-12-14',D); s=ret('indices','S&P 500','2026-12-14',D)
+print('NVDA 12/14->', px('2026-12-14','memory','Nvidia'), px(D,'memory','Nvidia'), round(n,3),'SPX',px('2026-12-14','indices','S&P 500'),px(D,'indices','S&P 500'),round(s,3),'diff',round(n-s,3))
+sc=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate'),('ai_infra','GE Vernova'),('ai_infra','Vertiv'),('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+sr={k:ret(g,k,'2026-12-14',D) for g,k in sc}
+print('supply8 12/14->12/16', {k:round(v,3) for k,v in sr.items()}, round(statistics.mean(sr.values()),3))
+n1=ret('memory','Nvidia','2026-12-15',D); s1=ret('indices','S&P 500','2026-12-15',D)
+print('NVDA 1d',round(n1,3),'SPX 1d',round(s1,3),'diff',round(n1-s1,3))
+sr1={k:ret(g,k,'2026-12-15',D) for g,k in sc}; print('supply8 1d', round(statistics.mean(sr1.values()),3))
+# H4 micron
+print('MU 1d', round(ret('memory','Micron','2026-12-15',D),3), 'MU-SPX', round(ret('memory','Micron','2026-12-15',D)-s1,3), 'MU close', px(D,'memory','Micron'))
+# FX: EUR/USD, DXY levels and 2-session change distribution (cut basis rows only)
+fxb=[d for d in dates if rows[d].get('basis',{}).get('fx')=='close_1600_et']
+print('fx cut-basis rows', fxb[0], len(fxb))
+e={d:px(d,'fx','EUR/USD') for d in dates}
+print('EURUSD last', {d:e[d] for d in dates[-6:]})
+print('DXY last', {d:px(d,'fx','DXY') for d in dates[-6:]})
+idx=[i for i,d in enumerate(dates) if d in fxb]
+ch2=[]
+for i in idx:
+    if i-2>=0 and dates[i-2] in fxb and dates[i-1] in fxb:
+        ch2.append(abs(e[dates[i]]/e[dates[i-2]]-1)*100)
+w=ch2[-60:]
+print('EURUSD 2-session |chg| windows',len(ch2),'last60 mean',round(statistics.mean(w),3),'median',round(statistics.median(w),3))
+allch2=[]
+for i in range(2,len(dates)):
+    allch2.append(abs(e[dates[i]]/e[dates[i-2]]-1)*100)
+print('EURUSD 2-session all-basis last60 mean', round(statistics.mean(allch2[-60:]),3), 'end', dates[-1], 'start of 60 windows', dates[-60])
+print('EURUSD 1d', round((e[D]/e['2026-12-15']-1)*100,3), 'Brent 1d', round(ret('commodities','Brent','2026-12-15',D),3))
