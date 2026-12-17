@@ -156,9 +156,26 @@ python3 -m scripts.ci.us_daily_delivery finish "$D" "$N"
   python3 -m scripts.ci.us_daily_delivery finish "$D" "$N"
   ```
 
-  `finish`와 잠금 규칙은 첫 요청과 같다. 수정 요청에 실패하거나 보류 판정을 받으면 §5로 넘어간다. 승인되면 기존 첫 원고와 `$N/first.html`이 같은지 먼저 확인한다. 수정 원고와 판단·삭제 내역을 다시 복사해 위 검사를 전부 반복한다. 최초 지적이 모두 해결됐을 때만 새 `PREPUB_DIR`로 수정본을 Claude에게 다시 제출한다. 이전 검토문과 섞지 않는다. 새 지적이 남으면 더 고치지 말고 §5의 `recovery_needed`로 보낸다. 통과하면 새 검토의 실제 기각 수와 반영 0으로 수정본에 `facts-done`을 찍고 첫 검토에서 고친 내용과 건수는 최종 보고에 따로 적는다.
+  `finish`와 잠금 규칙은 첫 요청과 같다. 수정 요청 실패는 아래 「미국 시황 수정 중 마지막 복구」 1에 해당할 때만 한 번 복구한다. 이외의 실패나 보류 판정은 §5로 넘어간다. 승인되면 기존 첫 원고와 `$N/first.html`이 같은지 먼저 확인한다. 수정 원고와 판단·삭제 내역을 다시 복사해 위 검사를 전부 반복한다. 최초 지적이 모두 해결됐을 때만 새 `PREPUB_DIR`로 수정본을 Claude에게 다시 제출한다. 이전 검토문과 섞지 않는다. 새 사실 오류가 남으면 아래 「미국 시황 수정 중 마지막 복구」 2를 적용한다. 통과하면 새 검토의 실제 기각 수와 반영 0으로 수정본에 `facts-done`을 찍고 첫 검토에서 고친 내용과 건수는 최종 보고에 따로 적는다.
 - STEP 3에서 이 경로에 한해 `prepub_review.py record`에 `--us-codex-author`를 붙인다. 원고·차트·매크로 승격, 목록·사이트맵 갱신, 두 검증 기록 생성을 유지한다. 커밋 전에 원격판이 달라졌다면 덮어쓰지 않는다. `run_gates.py record`와 `verify --index`가 모두 0인 경우에만 `python3 -m scripts.ci.us_daily_delivery staged "$D" "$N"`을 실행한다. 통과하면 커밋한다. `verify --rev HEAD`가 0이면 푸시 직전에 같은 명령의 `staged`를 `committed`로 바꿔 한 번 더 대조한다. 실패하면 발행·뉴스를 중단한다. 재배치·강제 푸시 없이 수집판의 자식 커밋만 일반 푸시한다.
 - 응답 유실·거절 때는 원격을 다시 받아 내 발행 커밋이 원격 이력에 있고 해당 날짜의 글과 두 기록이 내 커밋의 바이트와 같을 때만 완료로 본다. 판정이 모호하면 재전송하지 않고 중단해 기존 복구 절차로 보낸다. 성공하면 STEP 3의 잠금 표시 해제 뒤 STEP 3.5부터 기존 뉴스를 이어 간다. 다음 정규 실행부터 기존 방식으로 복귀하려면 설정을 false로 되돌린다. 발행한 글은 다시 쓰지 않는다.
+
+#### 미국 시황 수정 중 마지막 복구
+
+위의 최초 수정 요청을 보낸 세션에서만 적용한다. 보류를 풀지 않는다. `PARENT`는 최초 승인 폴더, `EARLIER`는 그 승인본에 대한 추가 검토 폴더, `CORRECTION`은 첫 수정 요청 폴더로 끝까지 고정한다. `finish`의 11은 계속 조회하고 12는 즉시 중단한다. 나머지 오류 중 다음 두 경우에만 위 §5로 가기 전에 한 번 복구한다.
+
+1. 첫 수정 요청이 접수됐고 `finish`가 `Private approval run changed or did not succeed`로 종료됐다면 `REVIEW="$EARLIER"`와 `MODE=--rejected`를 쓴다. 아래 명령이 해당 실행의 두 번째 원고가 실제로 반려됐는지 확인한다. 실패한 원고는 가져오지 않는다.
+2. 첫 수정본이 승인됐지만 새 추가 검토의 지적을 동결 자료와 대조해 실제로 고칠 사실 오류가 남았다면 `REVIEW="$PREPUB_DIR"`와 `MODE=--reviewed`를 쓴다. 고칠 내용 없이 이전 자료에서 확인한 지적은 기각 근거를 남긴다.
+
+```bash
+CORRECTION="$BASE/correction"
+N="$BASE/recovery"
+bash scripts/ci/run_lock.sh renew "$(cat /tmp/us-lock-key)" fixing
+python3 -m scripts.ci.us_daily_delivery start "$D" "$N" --cycle "$CYCLE_ID" --notes "$WS/research_notes.md" --parent "$PARENT" --review "$REVIEW" "$MODE" "$CORRECTION"
+python3 -m scripts.ci.us_daily_delivery finish "$D" "$N"
+```
+
+명령은 한 줄씩 실행한다. 잠금 상실은 즉시 중단한다. 보류나 오류는 §5를 따른다. 접수 응답이 끊겼을 때는 위와 같이 같은 요청의 상태만 확인한다. 승인되면 첫 원고 일치, 삭제 이력과 지금까지 받아들인 모든 지적을 대조하고 위의 수정본 재검사, 새 폴더에서 Claude 추가 검토와 판정, STEP 3의 staged·committed 대조까지 모두 똑같이 한다. 사실 오류가 남거나 자료를 확인할 수 없으면 §5로 보류한다. 이 절을 다시 실행하지 않는다. 시황이 올라가면 STEP 3.5로 진행한다.
 
 ### 기본 작성 절차 (brief-report-writer)
 
