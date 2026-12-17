@@ -1,0 +1,33 @@
+# Web research evidence — US session 2026-12-17 (search-result summaries; original pages not opened: WebFetch blocked for benzinga etc.)
+Observed 2026-12-17T21:50Z-22:05Z (UTC).
+
+## Equity drivers
+- Benzinga, "Nvidia Jumps 10%, Chip Stocks Lift S&P 500: Stock Market Today" https://www.benzinga.com/markets/equities/26/12/64265499/stock-market-today-nvidia-trump-china-chips-sp500-best-day — search summary: Nvidia +~10%, best day since Nov 23; S&P 500 +2.9% (intraday wording) strongest rally in >3 weeks after President Trump left the door open to AI chip sales to China; iShares Semiconductor ETF (SOXX) +6.8% after +6.6% Wednesday; Nvidia best Dow performer.
+- Benzinga (12/16), "Nvidia Rallies 4% as Trump Says 'Non-Elite' AI Chip Sales to China Are on the Table" https://www.benzinga.com/trading-ideas/movers/26/12/64241574/nvidia-rallies-4-as-trump-says-non-elite-ai-chip-sales-to-china-are-on-the-table — summary: Trump interview published Wednesday; would welcome sales of less advanced AI chips to China; open to AI safeguards if Xi commits to comparable measures.
+- Forbes (12/16), "Trump Offers To Export More U.S. Chips To China During Meeting With Xi Jinping, Beijing Says" https://www.forbes.com/sites/siladityaray/2026/12/16/trump-told-xi-he-was-willing-to-export-more-chips-to-china-beijing-says/
+- Search summary (outlet not identified in summary): a White House official told reporters there was "no change to our chip or semiconductor export policy"; Beijing readout did not specify chips. Single aggregated summary — unverified attribution.
+- IBTimes AU https://www.ibtimes.com.au/nvidia-shares-rebound-china-us-chip-exports-1880683 — readout lacked details; bipartisan lawmakers push for tighter restrictions. Nvidia still ~43% below record close (summary).
+- Finexus https://api.finexus.net/api/news/earnings/139131/html — Nvidia +7.47% in early Thursday trading, tied to Lutnick testimony + China hopes.
+- Particle https://particle.news/story/nvidia-stock-jumps-over-8-in-early-trading — positioning ahead of Lutnick testimony on export controls.
+- Axios (news/2026-12-17.json, 18:11Z) "Lutnick goes toe-to-toe with senators in contentious Nvidia hearing" — Senate Banking; MegaSpeed smuggling; denied wrongdoing; chair Scott to ask Bessent and Greer to testify.
+- Yahoo Finance midday "Stock Market Midday, Dec. 17: Markets Rally as Tech Megacaps Rebound on Chip Optimism" https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-17-174203923.html (headline only).
+- Motley Fool "Stock Market Today, Dec. 17: Nvidia Jumps on Renewed AI-Chip Demand Ahead of Micron Earnings" https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/ (headline + summary: S&P 500 7,196.60 +3.19%).
+- eurasiabusinessnews "Nasdaq jumps almost 4% as chip rally powers Wall Street" https://eurasiabusinessnews.com/2026/12/17/stock-market-today-december-17-2026-nasdaq-jumps-almost-4-as-chip-rally-powers-wall-street/ ; summary mentions Philadelphia Semiconductor Index ~+6% on reports of US-China agreement to "cooperate" on chips.
+
+## Rates
+- Search summaries: 10Y +8bp to ~4.975% (CNBC, per summary); 2Y +8.5bp to 4.80% (one report). Canonical: data/market_data.json 16:00 ET cut 2Y 4.817 (+11.1bp), 10Y 4.995 (+10.6bp).
+- Claims consensus: one aggregated summary says 181k below 195k expected per Bloomberg; investingLive headline "US weekly initial jobless claims 181K vs 195K expected" https://investinglive.com/news/us-weekly-initial-jobless-claims-k-vs-195k-expected/ — BUT stockanalysis (https://stockanalysis.com/news/jobless-claims-december-10-2026/) says the week ending Nov 28 was also 181k; the investingLive headline may refer to that earlier week. Consensus for week ending Dec 12 UNCONFIRMED.
+- Cyberattacks on state UI systems (WJLA/Sinclair, ~12/10-11) https://wjla.com/news/nation-world/cyberattacks-hit-at-least-17-state-unemployment-systems-forcing-portals-offline — at least 17 states; Michele Evermore: "It will probably affect next week's initial claims numbers", possibly artificially low. CNBC 12/17 (news json): DOL OIG criminal probe; CT, KS, ME, MD, MS, MO, TX restricted online access.
+- FedWatch for Jan 27 2027 meeting: no 12/17 reading found. Latest found: Kalshi ~70% Jan hike (news.kalshi.com), Unusual Whales 12/12 74% hike https://unusualwhales.com/news/fed-january-hike-odds-rise-2026-12-12 (prediction markets, not FedWatch).
+
+## Micron (after close 12/17)
+- CNBC (news json 21:29Z) "Micron beats on earnings as revenue more than quadruples": GM 86.7% vs 56%; Q2 guide ~$68B revenue, EPS $43.15 vs LSEG $67.64B / $42.33; net income $47.2B ($41.19/sh); +$36B buyback; shares -5%+ after hours; supply tight through 2027 and 2028; Apple $8.5B deal; customers signing LTAs to 2031.
+- Stocktitan / Micron IR https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx ; https://www.stocktitan.net/news/MU/micron-technology-inc-reports-record-results-for-the-first-quarter-qjlfmydl3gzl.html — Q1 FY27 revenue $63.61B (prior quarter $54.23B; company guide $61.5B±1.5B; LSEG $62.12B), non-GAAP EPS $39.93; Q2 guide $68B±1.5B, GM ~87%.
+- After-hours -5.4% (one report, eurasiabusinessnews summary).
+
+## Europe / FX / oil
+- CNBC (news json 15:09Z): ECB +25bp to 2.75% (deposit), third and last hike of year; energy prices +17.9% y/y Nov, HICP 3.7%; staff see 2026-27 inflation avg 3.1%, back to 2% in 2029; 2026 growth 1.1%; BoE held 4% (5-4) vs >80% priced hike.
+- Al Jazeera/Reuters (news json 19:44Z): Iran attacked at least 8 tankers in one day, most since war began.
+
+## Movers g2-g5
+- Alphabet, Lilly, Accenture, Moderna: searches found no dated 12/17 stock-specific cause.

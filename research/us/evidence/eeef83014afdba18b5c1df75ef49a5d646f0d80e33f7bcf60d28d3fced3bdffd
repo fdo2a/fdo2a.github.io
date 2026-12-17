@@ -1,0 +1,40 @@
+"""US 2026-12-17 interim calculations from data/history/market.jsonl + data/market_data.json + macro_lens."""
+import json
+rows={}
+for l in open('data/history/market.jsonl'):
+    r=json.loads(l); rows[r['report_date']]=r
+def px(d,k):
+    g,n=k.split('/',1); return rows[d][g][n]
+def ret(a,b,k): return (px(b,k)/px(a,k)-1)*100
+def ew(a,b,ks): return sum(ret(a,b,k) for k in ks)/len(ks)
+SPX='indices/S&P 500'; NV='memory/Nvidia'; MU='memory/Micron'
+POWER=['ai_infra/GE Vernova','ai_infra/Vertiv']; OPT=['ai_infra/Marvell','ai_infra/Coherent','ai_infra/Lumentum']
+SUP=[MU,'memory/Seagate','memory/Western Digital']+POWER+OPT
+D='2026-12-17'
+out={}
+for d in ['2026-12-11','2026-12-14','2026-12-16',D]:
+    out['close_'+d]={k:px(d,k) for k in [SPX,NV,MU]+POWER+OPT}
+p,o=ew('2026-12-11',D,POWER),ew('2026-12-11',D,OPT)
+out['h1211_power_ew_pct']=round(p,3); out['h1211_optics_ew_pct']=round(o,3); out['h1211_gap_pp']=round(p-o,3)
+out['h1211_spx_pct']=round(ret('2026-12-11',D,SPX),3)
+pd,od=ew('2026-12-16',D,POWER),ew('2026-12-16',D,OPT)
+out['day1217_power_ew_pct']=round(pd,3); out['day1217_optics_ew_pct']=round(od,3); out['day1217_gap_pp']=round(pd-od,3)
+n,s=ret('2026-12-14',D,NV),ret('2026-12-14',D,SPX)
+out['h1214_nvda_pct']=round(n,3); out['h1214_spx_pct']=round(s,3); out['h1214_gap_pp']=round(n-s,3)
+out['h1214_suppliers8_ew_pct']=round(ew('2026-12-14',D,SUP),3)
+out['day1217_mu_pct']=round(ret('2026-12-16',D,MU),3); out['day1217_spx_pct']=round(ret('2026-12-16',D,SPX),3)
+out['day1217_mu_minus_spx_pp']=round(out['day1217_mu_pct']-out['day1217_spx_pct'],3)
+out['day1217_nvda_minus_spx_pp']=round(ret('2026-12-16',D,NV)-out['day1217_spx_pct'],3)
+m=json.load(open('data/market_data.json'))
+eur=m['fx']['EUR/USD']; br=m['commodities']['Brent']
+out['eurusd_1217']=eur['last']; out['eurusd_basis']=eur['basis']
+out['eurusd_vs_1216_cut_1_0670_pct']=round((eur['last']/1.0670-1)*100,3)
+out['brent_1217']=br['last']
+ml=json.load(open('data/macro_lens.json'))
+out['us_de_2y_1217']=ml['rows']['spread_de_2y']['value']; out['us_de_2y_note']=ml['rows']['spread_de_2y']['note_ko']
+y=m['yields']
+out['2y_1217']=y['2Y']['level']; out['2y_bp']=y['2Y']['bp']; out['10y_1217']=y['10Y']['level']; out['10y_bp']=y['10Y']['bp']
+out['2s10s_bp']=round((y['10Y']['level']-y['2Y']['level'])*100,1)
+out['curve_chg_10y_minus_2y_bp']=round(y['10Y']['bp']-y['2Y']['bp'],1)
+out['ff_post_m1']=ml['rows']['ff_post_m1']['value']; out['ff_implied_6m']=ml['rows']['ff_implied_6m']['value']
+print(json.dumps(out,ensure_ascii=False,indent=1))

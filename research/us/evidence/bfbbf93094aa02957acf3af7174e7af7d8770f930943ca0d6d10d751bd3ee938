@@ -1,0 +1,27 @@
+"""Thresholds for 2026-12-17 new hypotheses (history-based, mean of |change| over trailing windows)."""
+import json, statistics as st
+y=json.load(open('data/yields_1600.json'))
+days=sorted(y)
+lv=[(d,y[d]['tenors']['2Y']['value'],y[d]['target']) for d in days]
+ch=[]; ch_ex=[]
+for i in range(3,len(lv)):
+    c=abs(lv[i][1]-lv[i-3][1])*100
+    ch.append(c)
+    if all(t=='16:00' for _,_,t in lv[i-3:i+1]): ch_ex.append(c)
+out={'y2_3session_windows':len(ch),'y2_3session_mean_abs_bp':round(st.mean(ch),2),'y2_3session_median_bp':round(st.median(ch),2),
+     'y2_3session_windows_ex_halfday':len(ch_ex),'y2_3session_mean_abs_ex_halfday_bp':round(st.mean(ch_ex),2),
+     'first_day':days[0],'last_day':days[-1]}
+rows={}
+for l in open('data/history/market.jsonl'):
+    r=json.loads(l); rows[r['report_date']]=r
+ds=[d for d in sorted(rows) if d<='2026-12-17' and rows[d].get('memory',{}).get('Nvidia') and rows[d].get('indices',{}).get('S&P 500')]
+g=[]
+for i in range(3,len(ds)):
+    a,b=ds[i-3],ds[i]
+    n=rows[b]['memory']['Nvidia']/rows[a]['memory']['Nvidia']-1
+    s=rows[b]['indices']['S&P 500']/rows[a]['indices']['S&P 500']-1
+    g.append((b,abs(n-s)*100))
+g=g[-60:]
+out['nvda_spx_3session_windows']=len(g); out['nvda_spx_window_end_first']=g[0][0]; out['nvda_spx_window_end_last']=g[-1][0]
+out['nvda_spx_3session_mean_abs_pp']=round(st.mean(x for _,x in g),3); out['nvda_spx_3session_median_pp']=round(st.median(x for _,x in g),3)
+print(json.dumps(out,indent=1))
