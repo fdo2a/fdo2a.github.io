@@ -6,9 +6,9 @@
  "status": "none",
  "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-17T14:49:53+00:00",
- "cutoff_at": "2026-12-17T14:49:53+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-17T16:13:23+00:00",
+ "cutoff_at": "2026-12-17T16:13:23+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "53d8bfc4c36c9f11272f462b83d01ebb578bf4e6e5fdc0d80362cb0d3a2c5c64"
  },
  "counts": {
-  "harvest": 211,
+  "harvest": 210,
   "candidates": 1,
   "articles": [
    5
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 5,
+  "runs": 6,
   "tokens": {
-   "in": 82764,
-   "out": 24683
+   "in": 74907,
+   "out": 23312
   },
   "discovery": "throttled",
   "hosts": {
@@ -44,14 +44,14 @@
   "notes": [],
   "gdelt": "throttled",
   "grounded": {
-   "claims": "8/8",
-   "pairs": "4/4",
-   "obs": "10/10"
+   "claims": "6/6",
+   "pairs": "3/3",
+   "obs": "8/8"
   },
   "verified": {
-   "pairs": 4,
-   "claims": 8,
-   "obs": 10,
+   "pairs": 2,
+   "claims": 4,
+   "obs": 8,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
@@ -59,21 +59,31 @@
   "repair": {
    "paths": [
     "memo[2]",
-    "structure"
+    "variables[1]",
+    "worry.moderate[0]",
+    "worry.most[0]"
    ],
    "outcome": "partial",
    "remaining": [
-    "structure:unverified"
+    "structure:unverified",
+    "edges[1]:unverified",
+    "memo[1]:unverified",
+    "worry.most[0]:unverified",
+    "worry.unlikely[1]:unverified"
    ]
   }
  },
  "event": {
-  "topic_ko": "러트닉 상무장관의 엔비디아 대중 칩 수출통제 청문회",
-  "query": "nvidia lutnick questions",
+  "topic_ko": "루트닉 상무장관의 엔비디아 칩 대중 유출·수출통제 상원 청문회",
+  "query": "nvidia lutnick scandal",
   "trigger": []
  },
  "problems": [
-  "structure:unverified"
+  "structure:unverified",
+  "edges[1]:unverified",
+  "memo[1]:unverified",
+  "worry.most[0]:unverified",
+  "worry.unlikely[1]:unverified"
  ],
- "content_hash": "30bd58922c770835"
+ "content_hash": "9870626123ce959b"
 }
