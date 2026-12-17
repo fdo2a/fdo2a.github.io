@@ -1,0 +1,15 @@
+2026-12-11 present
+2026-12-14 present
+2026-12-15 present
+2026-12-16 present
+2026-12-17 present
+ai-buildout 12/11->12/17: power [17.55946167014781, 10.470723343149535] avg 14.015; optical [18.692057526639072, 12.328496681542944, 21.684809363636482] avg 17.568; diff -3.553%p; SPX 1.846%
+nvidia 12/14->12/17: NVDA 11.446% SPX 3.036% diff 8.411%p; supply8 eq 17.269%
+closes NVDA 123.62000274658203 137.77000427246094 SPX 6984.580078125 7196.60009765625
+micron base 12/17 close 859.8099975585938 SPX 7196.60009765625
+micron 12/17 session (pre-print, excluded from test) 7.236% vs SPX 3.191% -> 4.046%p
+EUR/USD 1.0670->1.0731 (0.569%); thresholds 1.0630/1.0711; Brent 85.02->87.42
+basis 12/17 {'fx': 'close_1600_et', 'commodities': 'close_1600_et', 'yields': 'cut_1600_et'}
+spread_de_2y 173.6 2026-12-17 1.6
+ff_post_m1 4.36 2026-12-17 0.03
+ff_implied_6m 4.67 2026-12-17 0.015

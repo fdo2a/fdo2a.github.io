@@ -1,0 +1,24 @@
+"""2Y (16:00 ET cut, data/history/market.jsonl) minus 6-month-ahead fed funds futures implied rate
+(data/macro_lens.json rows.ff_implied_6m) for each committed macro_lens version (git history).
+Prints per-date gap and 1-session / 3-session gap changes, then mean absolute 3-session change."""
+import json, subprocess
+mk = {r['report_date']: r for r in map(json.loads, open('data/history/market.jsonl'))}
+revs = subprocess.run(['git','log','--format=%H','--','data/macro_lens.json'],capture_output=True,text=True).stdout.split()
+seen = {}
+for h in revs:
+    try:
+        lens = json.loads(subprocess.run(['git','show',f'{h}:data/macro_lens.json'],capture_output=True,text=True).stdout)
+    except Exception:
+        continue
+    d = lens.get('report_date'); row = (lens.get('rows') or {}).get('ff_implied_6m')
+    if not d or not row or d in seen: continue
+    if row.get('observed_at') != d: continue
+    seen[d] = (row['value'], row.get('ref_period'))
+dates = sorted(d for d in seen if d in mk and mk[d].get('yields',{}).get('2Y') is not None)
+gaps = []
+for d in dates:
+    y2 = mk[d]['yields']['2Y']; f, ref = seen[d]
+    g = (y2 - f) * 100; gaps.append((d, g, ref, y2, f))
+    print(d, f'2Y {y2:.3f} ff6m {f:.4f} ({ref}) gap {g:.1f}bp')
+ch3 = [abs(gaps[i+3][1]-gaps[i][1]) for i in range(len(gaps)-3)]
+if ch3: print('n3', len(ch3), 'mean abs 3-obs change', round(sum(ch3)/len(ch3),2))
