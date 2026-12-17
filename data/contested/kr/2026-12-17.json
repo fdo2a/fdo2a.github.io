@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-17",
+ "status": "error",
+ "reason": "fetch_incomplete",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-17T13:49:00+00:00",
+ "cutoff_at": "2026-12-17T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "83bcb41359f5163731c8a879c302f340cf552a28",
+  "sha256": "0e3dec58372ff42f77aa41eadee5376a711925d8788d7df1469dbd84881f6eb1",
+  "extra": {
+   "kr_econ.json": "4cd3152c1221dd15d32b9def7e0708c283e2402a75072ea8ea855b771e85e66c",
+   "kr_flows.json": "f5645dd3246e2c2a0f8eae4db748c3d35228cff496a0550e4470be64cd5ae335",
+   "kr_session.json": "85dfbf3b93313d6b2146fe16b0de436c446b634dda33d0506e2da68824ac8abd"
+  }
+ },
+ "counts": {
+  "harvest": 557,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "kmib": "ok",
+   "sedaily": "ok",
+   "fnnews": "ok",
+   "ytn": "short",
+   "kbs": "short",
+   "edaily": "ok",
+   "inews24": "ok",
+   "nocut": "ok"
+  },
+  "notes": [
+   "discover:557"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 15480,
+   "out": 6297
+  }
+ },
+ "event": {
+  "topic_ko": "미중 무역휴전 연장과 대중 반도체 수출 완화 발언",
+  "query": "휴전 연장할 미중",
+  "trigger": []
+ },
+ "content_hash": "41094de5d66a1d2d"
+}
