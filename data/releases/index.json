@@ -1,35 +1,14 @@
 {
-  "report_date": "2026-12-16",
-  "run_id": "49913729246-1",
+  "report_date": "2026-12-17",
+  "run_id": "50166206383-1",
   "status": "complete",
   "releases": [
     {
-      "key": "retail-sales",
-      "landing_url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+      "key": "philly-fed",
+      "landing_url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey",
       "ok": true,
-      "url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
-      "resolver": "fixed",
-      "verified": true,
-      "doc_kind": "pdf",
-      "checks": {
-        "ok": true,
-        "identity": true,
-        "period": true,
-        "value": null,
-        "primary_checked": false,
-        "note": "verified"
-      },
-      "note": "impersonate=safari",
-      "published": true,
-      "chars": 19542,
-      "path": "releases/retail-sales.txt"
-    },
-    {
-      "key": "industrial-production",
-      "landing_url": "https://www.federalreserve.gov/releases/g17/current/",
-      "ok": true,
-      "url": "https://www.federalreserve.gov/releases/g17/current/",
-      "resolver": "fixed",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/mbos-2026-12",
+      "resolver": "philly_month",
       "verified": true,
       "doc_kind": "html",
       "checks": {
@@ -41,15 +20,55 @@
         "note": "verified"
       },
       "note": "impersonate=safari",
+      "published": false
+    },
+    {
+      "key": "housing-starts",
+      "landing_url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf",
+      "ok": true,
+      "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf",
+      "resolver": "fixed",
+      "verified": true,
+      "doc_kind": "pdf",
+      "checks": {
+        "ok": true,
+        "identity": true,
+        "period": true,
+        "value": true,
+        "primary_checked": true,
+        "note": "verified"
+      },
+      "note": "impersonate=safari",
       "published": true,
-      "chars": 6316,
-      "path": "releases/industrial-production.txt"
+      "chars": 31674,
+      "path": "releases/housing-starts.txt"
+    },
+    {
+      "key": "claims",
+      "landing_url": "https://www.dol.gov/ui/data.pdf",
+      "ok": true,
+      "url": "https://www.dol.gov/ui/data.pdf",
+      "resolver": "fixed",
+      "verified": true,
+      "doc_kind": "pdf",
+      "checks": {
+        "ok": true,
+        "identity": true,
+        "period": true,
+        "value": true,
+        "primary_checked": false,
+        "note": "verified"
+      },
+      "note": "impersonate=safari",
+      "published": true,
+      "chars": 21709,
+      "path": "releases/claims.txt"
     }
   ],
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-16",
-    "collected_at": "2026-12-17T06:54:12+09:00",
+    "as_of": "2026-12-17",
+    "collected_at": "2026-12-18T06:53:42+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,

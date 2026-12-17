@@ -1,14 +1,14 @@
 {
  "format": "collect-status/1",
  "market": "us",
- "report_date": "2026-12-16",
- "stamped_at": "2026-12-17T11:40:43+09:00",
- "run_id": "49961161824-1",
+ "report_date": "2026-12-17",
+ "stamped_at": "2026-12-18T06:59:47+09:00",
+ "run_id": "50166206383-1",
  "run": {
-  "started_at": "2026-12-17T11:40:25+09:00",
+  "started_at": "2026-12-18T06:51:45+09:00",
   "open": false,
   "checked": true,
-  "run_id": "49961161824-1",
+  "run_id": "50166206383-1",
   "steps_known": true
  },
  "files": {
@@ -17,41 +17,41 @@
   },
   "auctions.json": {
    "present": true,
-   "sha256": "ed5394e9f2439099c6f794d80d5bba9f7facafae62ee9a1d51d6e35e349c6feb",
-   "bytes": 1679,
+   "sha256": "85b3169df77d6b8cd13d277e2293b8effcc244df1b8bfa64f49ab46f09ae2de6",
+   "bytes": 2288,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:02:11+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:46+09:00",
    "source": "TreasuryDirect TA_WS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "calendar.json": {
    "present": true,
-   "sha256": "9dc6df051e557d717833589714f009a2d5beb74cac5b1375313c2e183a463ae8",
-   "bytes": 13185,
+   "sha256": "5d794af3d424610ec28def16d00a27c0323fc1f7dc939dddea8f5911b2e15e3e",
+   "bytes": 13203,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:02:08+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:45+09:00",
    "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "econ_indicators.json": {
    "present": true,
-   "sha256": "abf31264a9087a53a018bdecee0fc50b883912764a68b7b2d12118719af6bf49",
-   "bytes": 8394,
+   "sha256": "05e3b1bb406bf4f08482e027c26dc6ed037dd95413840af1f182c92893282150",
+   "bytes": 8393,
    "status": "partial",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:52:35+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:52:26+09:00",
    "source": "FRED",
    "response": "missing: no_value:CPI YoY, no_value:Core CPI YoY",
    "required_ok": false,
@@ -85,157 +85,157 @@
     }
    },
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/chair-speech-20261116.txt": {
    "present": true,
    "sha256": "7aee9676b2a3404dc1ff44a075dfc7635ffb7a5cb025bc3135561f9233060300",
    "bytes": 20176,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/events.json": {
    "present": true,
-   "sha256": "186ac78c6784ebec4be1f0ca58430c5b792fe5df57743195d8361d183facb260",
+   "sha256": "7afcaed948191351500e9a7fadf509c0d1d96805a484548fadec9e4b4c021f20",
    "bytes": 2686,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/fomc-minutes-20261007.txt": {
    "present": true,
    "sha256": "21b33f7348abbb4fd60d957210117d63e95d98e794661d499755d4d321811a01",
    "bytes": 9532,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/fomc-minutes-20261118.txt": {
    "present": true,
    "sha256": "1eaa28f4177e5971ff07fe49620ff47a32b0ac01c3d7446fe633aec0389fa374",
    "bytes": 9527,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/fomc-projections-20260916.txt": {
    "present": true,
    "sha256": "49ce913fe9d12178a38a93c724009e20d4e959320ffe6c0bd7c8d40f921cb02d",
    "bytes": 9293,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/fomc-projections-20261209.txt": {
    "present": true,
    "sha256": "8a979ec30887c2144b49776dbf8e47283e7b686332fc6569efc21f75b41d6e6d",
    "bytes": 9282,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/fomc-statement-20260916.txt": {
    "present": true,
    "sha256": "407288109f9ca0f6358730a94e7f0258e16559d53fe6f28d7501c72c7c3b3be4",
    "bytes": 81633,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/fomc-statement-20261028.txt": {
    "present": true,
    "sha256": "6450a2171d74f47ac85da4f6825d8e8ad71468d109d817e1b425d405d180c72a",
    "bytes": 53346,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/fomc-statement-20261209.txt": {
    "present": true,
    "sha256": "8623fce3c464bba8b6c32036ec68552d33cd313268adcd956ccb52905b9673aa",
    "bytes": 90072,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/jackson-hole-20260828.txt": {
    "present": true,
    "sha256": "a0ff7e424cd11b039af1c4304eb77b1c7ce7189147c3e9298af9af59f94a5b9f",
    "bytes": 36256,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:23+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:33+09:00",
    "source": "federalreserve.gov RSS",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "confirmed_none",
    "collect_in": "producer:fed/events.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fed/seen.json": {
    "present": true,
@@ -253,75 +253,75 @@
   },
   "fomc_dates.json": {
    "present": true,
-   "sha256": "c61a48133d9f7478a6b09908bbcd8f11fb4825c5f7731b9b4e6f9343b6e76f72",
+   "sha256": "626c23be340c553c63bc5bbc2cf317914486ebbabe08d84801841d0df982305a",
    "bytes": 1772,
    "collect_in": "none",
    "run": "untracked"
   },
   "fund_board.html": {
    "present": true,
-   "sha256": "b9e94302290a78f5451bea814091050895c0154bbb5ae5b8c0c1d635ae53436d",
-   "bytes": 14405,
+   "sha256": "a937496f629a7d45a4cfb8172754a97610cb2243b2398b9e585cb581b3cd2c53",
+   "bytes": 14367,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:53:13+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:04+09:00",
    "source": "yfinance + FRED (fund board)",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:fund_board.json",
-   "run": "skipped"
+   "run": "written"
   },
   "fund_board.json": {
    "present": true,
-   "sha256": "ccc31ce62e3d95e861747684da021cf3af75a25ce167b825aac88637759bcda7",
-   "bytes": 21118,
+   "sha256": "3fdf89bccf788239677aab1d99465ed35fa524908d7bfe295524c9f59f886d18",
+   "bytes": 21091,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:53:13+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:04+09:00",
    "source": "yfinance + FRED (fund board)",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "fund_factors.json": {
    "present": true,
-   "sha256": "fe97d4fe93258251c74aa48610c7e0074a39f0f4bccf0ddb78391a3dacbe78e0",
-   "bytes": 50362,
+   "sha256": "d28788c7c83bae0e83ef8c861084a0266c32f2bf1ff9383c2ca641c07dd83d14",
+   "bytes": 50365,
    "collect_in": "none",
    "run": "untracked"
   },
   "intraday.json": {
    "present": true,
-   "sha256": "d1976dc1ffea9818cf3cbfb9ffe8c9ad9716996a0670e07f029ad0bde155cbe3",
-   "bytes": 2127,
+   "sha256": "ceb4ecb64c671d38d9fd723e55db198b8e31287042158134203089ef93c18a4a",
+   "bytes": 2078,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:11+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:41+09:00",
    "source": "yfinance 30m",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "liquidity/liquidity.json": {
    "present": true,
-   "sha256": "3536894187355fb0971d94a3271053bd6c8dc5e85d57c86233490a67ad982575",
-   "bytes": 1428,
+   "sha256": "181c4253a575fc1d7e6adf553bddb47528dafc9bedb6fda40489b884ded87525",
+   "bytes": 2930,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T11:40:43+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:46+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
    "missing": [],
-   "empty": "confirmed_none",
+   "empty": "has_data",
    "collect_in": "file",
    "run": "written"
   },
@@ -330,13 +330,13 @@
    "sha256": "6e68303d9a23af00f69514852a38445d9bb3493e17a28347fbd4c7e00d46cc80",
    "bytes": 3882,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T11:40:43+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:46+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
    "missing": [],
-   "empty": "confirmed_none",
+   "empty": "has_data",
    "collect_in": "producer:liquidity/liquidity.json",
    "run": "written"
   },
@@ -345,13 +345,13 @@
    "sha256": "f553e5b9c3875ed9ba1f8030745c20cb1ea7738048093cc47d0cd7f7d38895a8",
    "bytes": 6930,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T11:40:43+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:46+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
    "missing": [],
-   "empty": "confirmed_none",
+   "empty": "has_data",
    "collect_in": "producer:liquidity/liquidity.json",
    "run": "written"
   },
@@ -360,33 +360,45 @@
    "sha256": "81b285c9d68d029aaaf8bd2dc5d6ce8f663f0d47e1cf533707cc1648302b3b2f",
    "bytes": 13384,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T11:40:43+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:46+09:00",
    "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
    "response": "ok",
    "required_ok": true,
    "missing": [],
-   "empty": "confirmed_none",
+   "empty": "has_data",
    "collect_in": "producer:liquidity/liquidity.json",
    "run": "written"
   },
   "liquidity/state.json": {
    "present": true,
-   "sha256": "6e7131aa611aaa315edec1a8209dd720ab5f23ca073b58c6561ded2e18301871",
-   "bytes": 114454,
+   "sha256": "a3b44b677c72bd43d075b0f4762035098b7d4d2b52d36a061dc1c875e97451af",
+   "bytes": 115017,
    "collect_in": "none",
    "run": "untracked"
   },
   "liquidity/table.html": {
-   "present": false
+   "present": true,
+   "sha256": "b6ee7b710b93dd8ce438c4bcca5c5c1be7bfcfb19dcfbfa567e2d67d80720064",
+   "bytes": 2342,
+   "status": "ok",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:46+09:00",
+   "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data",
+   "collect_in": "producer:liquidity/liquidity.json",
+   "run": "written"
   },
   "macro_eval.json": {
    "present": true,
-   "sha256": "8dd506dff7aba194044b93aa2467cd4558a6fd39b118e6af490b7e69725e84b8",
-   "bytes": 14314,
+   "sha256": "3211c7c1815a545e4ff9a6bcb220b299d06547e2ec7d3a94b9260ac812ac0966",
+   "bytes": 19556,
    "status": "partial",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:12+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:42+09:00",
    "source": "macro_metrics.json + macro.json",
    "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
    "required_ok": false,
@@ -420,45 +432,45 @@
     }
    },
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "macro_lens.json": {
    "present": true,
-   "sha256": "e050109681b9e380359dec5f073d22526ba3b09ee7dfd44e29b184433eba83b8",
-   "bytes": 37131,
+   "sha256": "dcecb1c075b10d56ed21a881c591cf3977b8a36cf9599e5062d50c612002978d",
+   "bytes": 37128,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:29+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:55+09:00",
    "source": "FRED·야후·네이버·Alternative Markets.AI",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "macro_lens_tables.html": {
    "present": true,
-   "sha256": "b8bf5d0e91ea74c5c4b36433a3989b010826d83c1905c4c1b24adfb177b7af9a",
-   "bytes": 17497,
+   "sha256": "c5af1f80766854510fd00cf48fa4b39cd5ac52af80badb55b92e38b1bb788989",
+   "bytes": 17496,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:29+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:55+09:00",
    "source": "FRED·야후·네이버·Alternative Markets.AI",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:macro_lens.json",
-   "run": "skipped"
+   "run": "written"
   },
   "macro_metrics.json": {
    "present": true,
-   "sha256": "3759e4c3d6f8e484863bc0b2080e133a6830b6b4396a658f241c98421905269b",
-   "bytes": 31378,
+   "sha256": "88cb03e0dbabcf5567ad56541aa22f5c29602bc094a0fc5d25b35dd43eee2019",
+   "bytes": 37277,
    "status": "partial",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:52:59+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:52:50+09:00",
    "source": "FRED (macro_metrics)",
    "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
    "required_ok": false,
@@ -492,30 +504,30 @@
     }
    },
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "market_data.json": {
    "present": true,
-   "sha256": "53d8bfc4c36c9f11272f462b83d01ebb578bf4e6e5fdc0d80362cb0d3a2c5c64",
-   "bytes": 32777,
+   "sha256": "0eb6cd4dcbaf1a15891176dcc081584dec0caeb5cae831cb83b6cca150132c3e",
+   "bytes": 32801,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:53:13+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:05+09:00",
    "source": "yfinance + Naver 국채 + FRED",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "movers.json": {
    "present": true,
-   "sha256": "4810f5f18a26d2be50e5cebd7a70111d1174563423a8c6fe65a91bbc5f6f84de",
-   "bytes": 3568,
+   "sha256": "467f68a2577bcb4cc6f83052b55ebe3fd16f4ad51e308de928a7efb12d9a2fd9",
+   "bytes": 3714,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:05+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:37+09:00",
    "source": "Wikipedia S&P 500 constituents + yfinance",
    "response": "ok",
    "required_ok": true,
@@ -524,31 +536,114 @@
    "checked": 503,
    "expected": 503,
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
-  "news/2026-12-16.json": {
+  "news/2026-12-17.json": {
    "present": true,
-   "sha256": "02853654d874d873f45be7169c3c3941f89d924bd1664b6cc3fba3e27fd59e77",
-   "bytes": 124853,
+   "sha256": "7d8e8f68ee97369bb14e146b73bed65573f6bdf42b6ed33cb6565820fdb894ec",
+   "bytes": 117516,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:59:13+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:57:35+09:00",
    "source": "news feeds (fetch_news.py)",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
-   "detail": "메모 1건",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
+  },
+  "releases/claims.txt": {
+   "present": true,
+   "sha256": "a311c952d681ae40924af1de107008bf6196428758a79e4a97f33baa247ec836",
+   "bytes": 21841,
+   "status": "partial",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:42+09:00",
+   "source": "agency press releases (BLS·BEA·Census·DOL …)",
+   "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
+   "required_ok": false,
+   "missing": [
+    "metrics:econ:no_value:CPI YoY",
+    "metrics:econ:no_value:Core CPI YoY"
+   ],
+   "empty": "has_data",
+   "missing_ref": {
+    "metrics:econ:no_value:CPI YoY": {
+     "fred_id": "CPIAUCSL",
+     "transform": "yoy_pct",
+     "ref_period": "2026-11",
+     "lacking": [
+      "2025-10"
+     ],
+     "lacking_why": {
+      "2025-10": "not_published"
+     }
+    },
+    "metrics:econ:no_value:Core CPI YoY": {
+     "fred_id": "CPILFESL",
+     "transform": "yoy_pct",
+     "ref_period": "2026-11",
+     "lacking": [
+      "2025-10"
+     ],
+     "lacking_why": {
+      "2025-10": "not_published"
+     }
+    }
+   },
+   "collect_in": "producer:releases/index.json",
+   "run": "written"
+  },
+  "releases/housing-starts.txt": {
+   "present": true,
+   "sha256": "c7213a3b2aa4abd28ff671c78ccb4592ebdb8f5235d7521a124409281ea507df",
+   "bytes": 31955,
+   "status": "partial",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:42+09:00",
+   "source": "agency press releases (BLS·BEA·Census·DOL …)",
+   "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
+   "required_ok": false,
+   "missing": [
+    "metrics:econ:no_value:CPI YoY",
+    "metrics:econ:no_value:Core CPI YoY"
+   ],
+   "empty": "has_data",
+   "missing_ref": {
+    "metrics:econ:no_value:CPI YoY": {
+     "fred_id": "CPIAUCSL",
+     "transform": "yoy_pct",
+     "ref_period": "2026-11",
+     "lacking": [
+      "2025-10"
+     ],
+     "lacking_why": {
+      "2025-10": "not_published"
+     }
+    },
+    "metrics:econ:no_value:Core CPI YoY": {
+     "fred_id": "CPILFESL",
+     "transform": "yoy_pct",
+     "ref_period": "2026-11",
+     "lacking": [
+      "2025-10"
+     ],
+     "lacking_why": {
+      "2025-10": "not_published"
+     }
+    }
+   },
+   "collect_in": "producer:releases/index.json",
+   "run": "written"
   },
   "releases/index.json": {
    "present": true,
-   "sha256": "b9f031d4ec6ff1c17746c4e9288ad19b96016666452dc4da5c135645ac711e62",
-   "bytes": 2319,
+   "sha256": "6b98ec7dab2d9fd365a6a33f8c187f3f076c4bd2043a2a6773ab02bdb0c509d8",
+   "bytes": 2881,
    "status": "partial",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:12+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:42+09:00",
    "source": "agency press releases (BLS·BEA·Census·DOL …)",
    "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
    "required_ok": false,
@@ -582,144 +677,60 @@
     }
    },
    "collect_in": "file",
-   "run": "skipped"
-  },
-  "releases/industrial-production.txt": {
-   "present": true,
-   "sha256": "a803c39bbf913d89f6a7d891f1e27f5793a56937e673f117f350e1edba5ffb5f",
-   "bytes": 6482,
-   "status": "partial",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:12+09:00",
-   "source": "agency press releases (BLS·BEA·Census·DOL …)",
-   "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
-   "required_ok": false,
-   "missing": [
-    "metrics:econ:no_value:CPI YoY",
-    "metrics:econ:no_value:Core CPI YoY"
-   ],
-   "empty": "has_data",
-   "missing_ref": {
-    "metrics:econ:no_value:CPI YoY": {
-     "fred_id": "CPIAUCSL",
-     "transform": "yoy_pct",
-     "ref_period": "2026-11",
-     "lacking": [
-      "2025-10"
-     ],
-     "lacking_why": {
-      "2025-10": "not_published"
-     }
-    },
-    "metrics:econ:no_value:Core CPI YoY": {
-     "fred_id": "CPILFESL",
-     "transform": "yoy_pct",
-     "ref_period": "2026-11",
-     "lacking": [
-      "2025-10"
-     ],
-     "lacking_why": {
-      "2025-10": "not_published"
-     }
-    }
-   },
-   "collect_in": "producer:releases/index.json",
-   "run": "skipped"
-  },
-  "releases/retail-sales.txt": {
-   "present": true,
-   "sha256": "ea29a84352487608101299382737d1743ce48cb542f6da5357eff7ff89ac6bd0",
-   "bytes": 21167,
-   "status": "partial",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:54:12+09:00",
-   "source": "agency press releases (BLS·BEA·Census·DOL …)",
-   "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
-   "required_ok": false,
-   "missing": [
-    "metrics:econ:no_value:CPI YoY",
-    "metrics:econ:no_value:Core CPI YoY"
-   ],
-   "empty": "has_data",
-   "missing_ref": {
-    "metrics:econ:no_value:CPI YoY": {
-     "fred_id": "CPIAUCSL",
-     "transform": "yoy_pct",
-     "ref_period": "2026-11",
-     "lacking": [
-      "2025-10"
-     ],
-     "lacking_why": {
-      "2025-10": "not_published"
-     }
-    },
-    "metrics:econ:no_value:Core CPI YoY": {
-     "fred_id": "CPILFESL",
-     "transform": "yoy_pct",
-     "ref_period": "2026-11",
-     "lacking": [
-      "2025-10"
-     ],
-     "lacking_why": {
-      "2025-10": "not_published"
-     }
-    }
-   },
-   "collect_in": "producer:releases/index.json",
-   "run": "skipped"
+   "run": "written"
   },
   "scorecard.json": {
    "present": true,
-   "sha256": "b1270c2027e0b6ac0492b1fb58dd3fe929d258bd237eea8e89011d8f4982c520",
+   "sha256": "c5020b6c44356e18016e22872e2fccf1082fbcc3d47382c0f58416706667b76a",
    "bytes": 211,
    "collect_in": "none",
-   "run": "skipped"
+   "run": "written"
   },
   "sector_performance.html": {
    "present": true,
-   "sha256": "ebe3873724265462f7a7e4a1d04298a041fbf7324cb1c4defe5b0156f577f6fb",
-   "bytes": 11716,
+   "sha256": "60fb8ccad60177b1c4fa33ee41799e01d34a9e4763dc27965bd1b129770bfc6b",
+   "bytes": 11718,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:53:13+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:05+09:00",
    "source": "yfinance + Naver 국채 + FRED",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:market_data.json",
-   "run": "skipped"
+   "run": "written"
   },
-  "telegram/2026-12-16.json": {
+  "telegram/2026-12-17.json": {
    "present": true,
-   "sha256": "efa9f9dea14b61520c71c416af0b38cb9916185d4b43b5008d20b4d52a148c1c",
-   "bytes": 30487,
+   "sha256": "582e5292c7ac9bce6b673828c965c29eeeece91226ae1087076e470abd40c54b",
+   "bytes": 28016,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T07:01:21+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:59:31+09:00",
    "source": "t.me/s public channels",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
-   "detail": "요약 실패 2건",
+   "detail": "요약 실패 1건",
    "collect_in": "file",
-   "run": "skipped"
+   "run": "written"
   },
   "yield_curve.png": {
    "present": true,
-   "sha256": "3c35f6e5a1791663dffdc297ce0c17cac700efa8d15304393b9b1ba8bd65f6ac",
-   "bytes": 65719,
+   "sha256": "0e5038c0271cbd0b6febc6cdadc329cc7444eddfce7cb9cbd33f14e3fda3272e",
+   "bytes": 67802,
    "status": "ok",
-   "as_of": "2026-12-16",
-   "collected_at": "2026-12-17T06:53:13+09:00",
+   "as_of": "2026-12-17",
+   "collected_at": "2026-12-18T06:53:05+09:00",
    "source": "yfinance + Naver 국채 + FRED",
    "response": "ok",
    "required_ok": true,
    "missing": [],
    "empty": "has_data",
    "collect_in": "producer:market_data.json",
-   "run": "skipped"
+   "run": "written"
   }
  }
 }

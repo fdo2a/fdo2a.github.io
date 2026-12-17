@@ -1,159 +1,159 @@
 {
-  "generated": "2026-12-17 06:52 KST",
+  "generated": "2026-12-18 06:52 KST",
   "source": "github-actions/collect_market_data.py",
-  "collection_started": "2026-12-16T21:51:45+00:00",
-  "collection_run": "49913729246-1",
-  "report_date": "2026-12-16",
+  "collection_started": "2026-12-17T21:51:46+00:00",
+  "collection_run": "50166206383-1",
+  "report_date": "2026-12-17",
   "indices": {
     "Nasdaq": {
-      "last": 23448.498046875,
-      "chg": 342.068359375,
-      "pct": 1.4804033509341785,
-      "date": "2026-12-16"
+      "last": 24420.17578125,
+      "chg": 971.67578125,
+      "pct": 4.143871809497401,
+      "date": "2026-12-17"
     },
     "S&P 500": {
-      "last": 6974.080078125,
-      "chg": 80.6201171875,
-      "pct": 1.1695159998657,
-      "date": "2026-12-16"
+      "last": 7196.60009765625,
+      "chg": 222.52001953125,
+      "pct": 3.1906719888291635,
+      "date": "2026-12-17"
     },
     "Dow": {
-      "last": 47916.421875,
-      "chg": 202.91015625,
-      "pct": 0.42526770497646194,
-      "date": "2026-12-16"
+      "last": 48973.7890625,
+      "chg": 1057.3671875,
+      "pct": 2.2066906211368753,
+      "date": "2026-12-17"
     },
     "Russell 2000": {
-      "last": 2606.77099609375,
-      "chg": 21.220947265625,
-      "pct": 0.8207517497192951,
-      "date": "2026-12-16"
+      "last": 2667.86279296875,
+      "chg": 61.0927734375,
+      "pct": 2.343619612768366,
+      "date": "2026-12-17"
     },
     "S&P 500 Growth": {
-      "last": 120.91999816894531,
-      "chg": 1.970001220703125,
-      "pct": 1.6561591183229085,
-      "date": "2026-12-16"
+      "last": 126.44999694824219,
+      "chg": 5.529998779296875,
+      "pct": 4.573270644257321,
+      "date": "2026-12-17"
     },
     "S&P 500 Value": {
-      "last": 224.7899932861328,
-      "chg": 0.9799957275390625,
-      "pct": 0.437869504592836,
-      "date": "2026-12-16"
+      "last": 229.0500030517578,
+      "chg": 4.260009765625,
+      "pct": 1.895106496223109,
+      "date": "2026-12-17"
     }
   },
   "sectors": {
     "Technology": {
-      "last": 156.5399932861328,
-      "chg": 4.5399932861328125,
-      "pct": 2.9868376882452807,
-      "date": "2026-12-16"
+      "last": 165.47999572753906,
+      "chg": 8.94000244140625,
+      "pct": 5.711002187834002,
+      "date": "2026-12-17"
     },
     "Energy": {
-      "last": 57.189998626708984,
-      "chg": 0.22999954223632812,
-      "pct": 0.40379133766352826,
-      "date": "2026-12-16"
+      "last": 58.689998626708984,
+      "chg": 1.5,
+      "pct": 2.6228362231494495,
+      "date": "2026-12-17"
     },
     "Communication Services": {
-      "last": 108.80000305175781,
-      "chg": 0.7900009155273438,
-      "pct": 0.7314145911514247,
-      "date": "2026-12-16"
+      "last": 111.12000274658203,
+      "chg": 2.3199996948242188,
+      "pct": 2.132352600873144,
+      "date": "2026-12-17"
     },
     "Consumer Discretionary": {
-      "last": 113.33000183105469,
-      "chg": -0.3300018310546875,
-      "pct": -0.290341210999534,
-      "date": "2026-12-16"
+      "last": 115.36000061035156,
+      "chg": 2.029998779296875,
+      "pct": 1.7912280477353937,
+      "date": "2026-12-17"
     },
     "Utilities": {
-      "last": 41.959999084472656,
-      "chg": 0.06999969482421875,
-      "pct": 0.1671035947580224,
-      "date": "2026-12-16"
+      "last": 42.720001220703125,
+      "chg": 0.7600021362304688,
+      "pct": 1.8112539390204851,
+      "date": "2026-12-17"
     },
     "Consumer Staples": {
-      "last": 87.72000122070312,
-      "chg": -0.18000030517578125,
-      "pct": -0.20477850062696756,
-      "date": "2026-12-16"
+      "last": 88.0199966430664,
+      "chg": 0.29999542236328125,
+      "pct": 0.3419920407986554,
+      "date": "2026-12-17"
     },
     "Health Care": {
-      "last": 176.33999633789062,
-      "chg": 0.4499969482421875,
-      "pct": 0.2558399851064319,
-      "date": "2026-12-16"
+      "last": 177.8000030517578,
+      "chg": 1.4600067138671875,
+      "pct": 0.827949837919717,
+      "date": "2026-12-17"
     },
     "Industrials": {
-      "last": 160.1199951171875,
-      "chg": 0.92999267578125,
-      "pct": 0.5842029408370308,
-      "date": "2026-12-16"
+      "last": 163.63999938964844,
+      "chg": 3.5200042724609375,
+      "pct": 2.198353971897604,
+      "date": "2026-12-17"
     },
     "Financials": {
-      "last": 53.16999816894531,
-      "chg": 0.3599967956542969,
-      "pct": 0.6816829886248987,
-      "date": "2026-12-16"
+      "last": 54.25,
+      "chg": 1.0800018310546875,
+      "pct": 2.031224126852571,
+      "date": "2026-12-17"
     },
     "Materials": {
-      "last": 47.939998626708984,
-      "chg": -0.060001373291015625,
-      "pct": -0.12500286102294922,
-      "date": "2026-12-16"
+      "last": 48.470001220703125,
+      "chg": 0.5300025939941406,
+      "pct": 1.1055540450075396,
+      "date": "2026-12-17"
     },
     "Real Estate": {
-      "last": 43.7599983215332,
-      "chg": 0.25,
-      "pct": 0.5745805783593294,
-      "date": "2026-12-16"
+      "last": 44.209999084472656,
+      "chg": 0.4500007629394531,
+      "pct": 1.028338163162168,
+      "date": "2026-12-17"
     }
   },
   "fx": {
     "DXY": {
-      "last": 106.58799743652344,
-      "chg": 0.7999954223632812,
-      "pct": 0.7562250984343155,
-      "date": "2026-12-16",
-      "prev": 105.78800201416016,
-      "prev_date": "2026-12-15",
+      "last": 106.03900146484375,
+      "chg": -0.5489959716796875,
+      "pct": -0.5150635952295035,
+      "date": "2026-12-17",
+      "prev": 106.58799743652344,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
       "contract": null,
       "cut_et": "16:00",
       "prev_cut_et": "16:00"
     },
     "USD/KRW": {
-      "last": 1354.760009765625,
-      "chg": 14.0,
-      "pct": 1.0441838880954846,
-      "date": "2026-12-16",
-      "prev": 1340.760009765625,
-      "prev_date": "2026-12-15",
+      "last": 1339.550048828125,
+      "chg": -15.2099609375,
+      "pct": -1.12270518969122,
+      "date": "2026-12-17",
+      "prev": 1354.760009765625,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
       "contract": null,
       "cut_et": "16:00",
       "prev_cut_et": "16:00"
     },
     "USD/JPY": {
-      "last": 162.1959991455078,
-      "chg": 0.3950042724609375,
-      "pct": 0.24412969325118272,
-      "date": "2026-12-16",
-      "prev": 161.80099487304688,
-      "prev_date": "2026-12-15",
+      "last": 161.53399658203125,
+      "chg": -0.6620025634765625,
+      "pct": -0.4081497490469377,
+      "date": "2026-12-17",
+      "prev": 162.1959991455078,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
       "contract": null,
       "cut_et": "16:00",
       "prev_cut_et": "16:00"
     },
     "EUR/USD": {
-      "last": 1.067008137702942,
-      "chg": -0.009997844696044922,
-      "pct": -0.9282998292892586,
-      "date": "2026-12-16",
-      "prev": 1.0770059823989868,
-      "prev_date": "2026-12-15",
+      "last": 1.0730764865875244,
+      "chg": 0.0060683488845825195,
+      "pct": 0.5687256423035691,
+      "date": "2026-12-17",
+      "prev": 1.067008137702942,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
       "contract": null,
       "cut_et": "16:00",
@@ -162,48 +162,48 @@
   },
   "commodities": {
     "WTI": {
-      "last": 78.87999725341797,
-      "chg": 3.0400009155273438,
-      "pct": 4.008440219304865,
-      "date": "2026-12-16",
-      "prev": 75.83999633789062,
-      "prev_date": "2026-12-15",
+      "last": 80.61000061035156,
+      "chg": 2.1800003051757812,
+      "pct": 2.7795490203917694,
+      "date": "2026-12-17",
+      "prev": 78.43000030517578,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
-      "contract": "CLF27.NYM",
+      "contract": "CLG27.NYM",
       "cut_et": "16:00",
       "prev_cut_et": "16:00"
     },
     "Brent": {
-      "last": 85.0199966430664,
-      "chg": 3.3799972534179688,
-      "pct": 4.140124055226946,
-      "date": "2026-12-16",
-      "prev": 81.63999938964844,
-      "prev_date": "2026-12-15",
+      "last": 87.41999816894531,
+      "chg": 2.4000015258789062,
+      "pct": 2.822867114373895,
+      "date": "2026-12-17",
+      "prev": 85.0199966430664,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
       "contract": "BZH27.NYM",
       "cut_et": "16:00",
       "prev_cut_et": "16:00"
     },
     "Natural Gas": {
-      "last": 3.924999952316284,
-      "chg": 0.06099987030029297,
-      "pct": 1.5786715581141308,
-      "date": "2026-12-16",
-      "prev": 3.864000082015991,
-      "prev_date": "2026-12-15",
+      "last": 3.640000104904175,
+      "chg": -0.2849998474121094,
+      "pct": -7.261142697439283,
+      "date": "2026-12-17",
+      "prev": 3.924999952316284,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
       "contract": "NGF27.NYM",
       "cut_et": "16:00",
       "prev_cut_et": "16:00"
     },
     "Gold": {
-      "last": 3677.89990234375,
-      "chg": -46.2001953125,
-      "pct": -1.2405734029967697,
-      "date": "2026-12-16",
-      "prev": 3724.10009765625,
-      "prev_date": "2026-12-15",
+      "last": 3724.699951171875,
+      "chg": 46.800048828125,
+      "pct": 1.2724666269003482,
+      "date": "2026-12-17",
+      "prev": 3677.89990234375,
+      "prev_date": "2026-12-16",
       "basis": "close_1600_et",
       "contract": "GCG27.CMX",
       "cut_et": "16:00",
@@ -212,173 +212,173 @@
   },
   "memory": {
     "Micron": {
-      "last": 801.7899780273438,
-      "chg": 58.52996826171875,
-      "pct": 7.874763540712393,
-      "date": "2026-12-16"
+      "last": 859.8099975585938,
+      "chg": 58.02001953125,
+      "pct": 7.236311393414718,
+      "date": "2026-12-17"
     },
     "Western Digital": {
-      "last": 347.79998779296875,
-      "chg": 34.639984130859375,
-      "pct": 11.061433045656411,
-      "date": "2026-12-16"
+      "last": 380.0299987792969,
+      "chg": 32.230010986328125,
+      "pct": 9.266823495552657,
+      "date": "2026-12-17"
     },
     "Seagate": {
-      "last": 567.5599975585938,
-      "chg": 56.8699951171875,
-      "pct": 11.13591314600142,
-      "date": "2026-12-16"
+      "last": 630.780029296875,
+      "chg": 63.22003173828125,
+      "pct": 11.13891606353996,
+      "date": "2026-12-17"
     },
     "Nvidia": {
-      "last": 123.27999877929688,
-      "chg": 4.05999755859375,
-      "pct": 3.4054667983753673,
-      "date": "2026-12-16"
+      "last": 137.77000427246094,
+      "chg": 14.490005493164062,
+      "pct": 11.753735915511253,
+      "date": "2026-12-17"
     },
     "Samsung Elec": {
-      "last": 174000.0,
-      "chg": 2300.0,
-      "pct": 1.3395457192778126,
-      "date": "2026-12-16"
+      "last": 179000.0,
+      "chg": 5000.0,
+      "pct": 2.8735632183908066,
+      "date": "2026-12-17"
     },
     "SK hynix": {
-      "last": 1176000.0,
-      "chg": 21000.0,
-      "pct": 1.8181818181818077,
-      "date": "2026-12-16"
+      "last": 1224000.0,
+      "chg": 48000.0,
+      "pct": 4.081632653061229,
+      "date": "2026-12-17"
     }
   },
   "ai_infra": {
     "Marvell": {
-      "last": 159.14999389648438,
-      "chg": 9.989990234375,
-      "pct": 6.697499322274902,
-      "date": "2026-12-16"
+      "last": 176.68499755859375,
+      "chg": 17.535003662109375,
+      "pct": 11.01791035789459,
+      "date": "2026-12-17"
     },
     "Coherent": {
-      "last": 258.9800109863281,
-      "chg": 7.790008544921875,
-      "pct": 3.10124147824673,
-      "date": "2026-12-16"
+      "last": 287.3699951171875,
+      "chg": 28.389984130859375,
+      "pct": 10.962229873547313,
+      "date": "2026-12-17"
     },
     "Lumentum": {
-      "last": 630.4400024414062,
-      "chg": 45.15997314453125,
-      "pct": 7.715960033487579,
-      "date": "2026-12-16"
+      "last": 699.4199829101562,
+      "chg": 68.97998046875,
+      "pct": 10.941561481127792,
+      "date": "2026-12-17"
     },
     "GE Vernova": {
-      "last": 767.0700073242188,
-      "chg": 60.9100341796875,
-      "pct": 8.625529128825438,
-      "date": "2026-12-16"
+      "last": 805.2000122070312,
+      "chg": 38.1300048828125,
+      "pct": 4.970863743691645,
+      "date": "2026-12-17"
     },
     "Vertiv": {
-      "last": 181.1300048828125,
-      "chg": 12.910003662109375,
-      "pct": 7.6744760245076815,
-      "date": "2026-12-16"
+      "last": 190.3300018310547,
+      "chg": 9.199996948242188,
+      "pct": 5.0792230443511555,
+      "date": "2026-12-17"
     }
   },
   "mlcc": {
     "Murata": {
-      "last": 5281.0,
-      "chg": 41.0,
-      "pct": 0.7824427480916052,
-      "date": "2026-12-16"
+      "last": 5598.0,
+      "chg": 317.0,
+      "pct": 6.002651013065696,
+      "date": "2026-12-17"
     },
     "Samsung E-M": {
-      "last": 946000.0,
-      "chg": 37000.0,
-      "pct": 4.0704070407040716,
-      "date": "2026-12-16"
+      "last": 976000.0,
+      "chg": 30000.0,
+      "pct": 3.1712473572938604,
+      "date": "2026-12-17"
     },
     "Taiyo Yuden": {
-      "last": 7332.0,
-      "chg": 126.0,
-      "pct": 1.7485428809325576,
-      "date": "2026-12-16"
+      "last": 7821.0,
+      "chg": 489.0,
+      "pct": 6.669394435351883,
+      "date": "2026-12-17"
     },
     "Yageo": {
-      "last": 336.5,
-      "chg": 6.5,
-      "pct": 1.9696969696969768,
-      "date": "2026-12-16"
+      "last": 351.0,
+      "chg": 14.5,
+      "pct": 4.309063893016352,
+      "date": "2026-12-17"
     },
     "Walsin": {
-      "last": 219.0,
-      "chg": 6.5,
-      "pct": 3.0588235294117583,
-      "date": "2026-12-16"
+      "last": 240.5,
+      "chg": 21.5,
+      "pct": 9.817351598173518,
+      "date": "2026-12-17"
     },
     "Holy Stone": {
-      "last": 335.0,
-      "chg": 7.0,
-      "pct": 2.1341463414634054,
-      "date": "2026-12-16"
+      "last": 368.5,
+      "chg": 33.5,
+      "pct": 10.000000000000009,
+      "date": "2026-12-17"
     },
     "Sanhuan": {
-      "last": 67.5999984741211,
-      "chg": 0.80999755859375,
-      "pct": 1.212752728687927,
-      "date": "2026-12-16"
+      "last": 69.58999633789062,
+      "chg": 1.9899978637695312,
+      "pct": 2.9437838885918666,
+      "date": "2026-12-17"
     },
     "Fenghua": {
-      "last": 30.18000030517578,
-      "chg": 0.26000022888183594,
-      "pct": 0.8689847199828016,
-      "date": "2026-12-16"
+      "last": 30.739999771118164,
+      "chg": 0.5599994659423828,
+      "pct": 1.8555316775339614,
+      "date": "2026-12-17"
     }
   },
   "yields": {
     "2Y": {
-      "level": 4.706,
-      "date": "2026-12-16",
+      "level": 4.817,
+      "date": "2026-12-17",
       "stamp_et": "15:59",
-      "bp": 2.5000000000000355,
-      "prev_date": "2026-12-15",
+      "bp": 11.099999999999977,
+      "prev_date": "2026-12-16",
       "prev_source": "naver",
-      "week_ago": 4.796,
-      "week_ago_date": "2026-12-09",
+      "week_ago": 4.769,
+      "week_ago_date": "2026-12-10",
       "week_ago_source": "naver",
       "source": "naver",
       "basis": "cut_1600_et"
     },
     "5Y": {
-      "level": 4.716,
-      "date": "2026-12-16",
-      "stamp_et": "16:00",
-      "bp": 5.400000000000027,
-      "prev_date": "2026-12-15",
+      "level": 4.831,
+      "date": "2026-12-17",
+      "stamp_et": "15:59",
+      "bp": 11.500000000000021,
+      "prev_date": "2026-12-16",
       "prev_source": "naver",
-      "week_ago": 4.809,
-      "week_ago_date": "2026-12-09",
+      "week_ago": 4.769,
+      "week_ago_date": "2026-12-10",
       "week_ago_source": "naver",
       "source": "naver",
       "basis": "cut_1600_et"
     },
     "10Y": {
-      "level": 4.889,
-      "date": "2026-12-16",
+      "level": 4.995,
+      "date": "2026-12-17",
       "stamp_et": "15:59",
-      "bp": 5.799999999999983,
-      "prev_date": "2026-12-15",
+      "bp": 10.599999999999987,
+      "prev_date": "2026-12-16",
       "prev_source": "naver",
-      "week_ago": 4.961,
-      "week_ago_date": "2026-12-09",
+      "week_ago": 4.919,
+      "week_ago_date": "2026-12-10",
       "week_ago_source": "naver",
       "source": "naver",
       "basis": "cut_1600_et"
     },
     "30Y": {
-      "level": 5.291,
-      "date": "2026-12-16",
+      "level": 5.379,
+      "date": "2026-12-17",
       "stamp_et": "15:59",
-      "bp": 5.800000000000072,
-      "prev_date": "2026-12-15",
+      "bp": 8.799999999999919,
+      "prev_date": "2026-12-16",
       "prev_source": "naver",
-      "week_ago": 5.331,
-      "week_ago_date": "2026-12-09",
+      "week_ago": 5.29,
+      "week_ago_date": "2026-12-10",
       "week_ago_source": "naver",
       "source": "naver",
       "basis": "cut_1600_et"
@@ -388,35 +388,35 @@
   "cut_caption": "원자재·환율은 뉴욕 16:00 ET 가격, 전 거래일 같은 시각 대비다. 결제가와 다를 수 있다.",
   "yields_fred": {
     "2Y": {
-      "level": 4.67,
-      "date": "2026-12-15",
-      "bp": -4.999999999999982,
-      "week_ago": 4.83,
-      "week_ago_date": "2026-12-08",
+      "level": 4.71,
+      "date": "2026-12-16",
+      "bp": 4.0000000000000036,
+      "week_ago": 4.78,
+      "week_ago_date": "2026-12-09",
       "source": "FRED"
     },
     "5Y": {
-      "level": 4.66,
-      "date": "2026-12-15",
-      "bp": -4.0000000000000036,
-      "week_ago": 4.85,
-      "week_ago_date": "2026-12-08",
+      "level": 4.73,
+      "date": "2026-12-16",
+      "bp": 7.000000000000028,
+      "week_ago": 4.78,
+      "week_ago_date": "2026-12-09",
       "source": "FRED"
     },
     "10Y": {
-      "level": 4.84,
-      "date": "2026-12-15",
-      "bp": -2.000000000000046,
-      "week_ago": 5.01,
-      "week_ago_date": "2026-12-08",
+      "level": 4.9,
+      "date": "2026-12-16",
+      "bp": 6.00000000000005,
+      "week_ago": 4.92,
+      "week_ago_date": "2026-12-09",
       "source": "FRED"
     },
     "30Y": {
-      "level": 5.24,
-      "date": "2026-12-15",
-      "bp": 0.0,
-      "week_ago": 5.38,
-      "week_ago_date": "2026-12-08",
+      "level": 5.3,
+      "date": "2026-12-16",
+      "bp": 5.999999999999961,
+      "week_ago": 5.31,
+      "week_ago_date": "2026-12-09",
       "source": "FRED"
     }
   },
@@ -425,66 +425,66 @@
     "rows": {
       "nominal_5y": {
         "label_ko": "5년 명목금리",
-        "level": 4.66,
-        "date": "2026-12-15",
-        "chg_1d_bp": -4.0,
-        "chg_5d_bp": -19.0
+        "level": 4.73,
+        "date": "2026-12-16",
+        "chg_1d_bp": 7.0,
+        "chg_5d_bp": -5.0
       },
       "nominal_10y": {
         "label_ko": "10년 명목금리",
-        "level": 4.84,
-        "date": "2026-12-15",
-        "chg_1d_bp": -2.0,
-        "chg_5d_bp": -17.0
+        "level": 4.9,
+        "date": "2026-12-16",
+        "chg_1d_bp": 6.0,
+        "chg_5d_bp": -2.0
       },
       "nominal_30y": {
         "label_ko": "30년 명목금리",
-        "level": 5.24,
-        "date": "2026-12-15",
-        "chg_1d_bp": 0.0,
-        "chg_5d_bp": -14.0
+        "level": 5.3,
+        "date": "2026-12-16",
+        "chg_1d_bp": 6.0,
+        "chg_5d_bp": -1.0
       },
       "real_5y": {
         "label_ko": "5년 실질금리",
-        "level": 2.63,
-        "date": "2026-12-15",
-        "chg_1d_bp": 0.0,
-        "chg_5d_bp": -9.0
+        "level": 2.66,
+        "date": "2026-12-16",
+        "chg_1d_bp": 3.0,
+        "chg_5d_bp": 2.0
       },
       "real_10y": {
         "label_ko": "10년 실질금리",
-        "level": 2.77,
-        "date": "2026-12-15",
-        "chg_1d_bp": -1.0,
-        "chg_5d_bp": -11.0
+        "level": 2.81,
+        "date": "2026-12-16",
+        "chg_1d_bp": 4.0,
+        "chg_5d_bp": 0.0
       },
       "real_30y": {
         "label_ko": "30년 실질금리",
-        "level": 3.16,
-        "date": "2026-12-15",
-        "chg_1d_bp": 1.0,
-        "chg_5d_bp": -8.0
+        "level": 3.19,
+        "date": "2026-12-16",
+        "chg_1d_bp": 3.0,
+        "chg_5d_bp": 1.0
       },
       "breakeven_5y": {
         "label_ko": "5년 기대인플레",
-        "level": 2.03,
-        "date": "2026-12-15",
-        "chg_1d_bp": -4.0,
-        "chg_5d_bp": -10.0
+        "level": 2.07,
+        "date": "2026-12-16",
+        "chg_1d_bp": 4.0,
+        "chg_5d_bp": -7.0
       },
       "breakeven_10y": {
         "label_ko": "10년 기대인플레",
-        "level": 2.07,
-        "date": "2026-12-15",
-        "chg_1d_bp": -1.0,
-        "chg_5d_bp": -6.0
+        "level": 2.09,
+        "date": "2026-12-16",
+        "chg_1d_bp": 2.0,
+        "chg_5d_bp": -2.0
       },
       "breakeven_5y5y": {
         "label_ko": "5년 후 5년 기대인플레",
         "level": 2.11,
-        "date": "2026-12-15",
-        "chg_1d_bp": 2.0,
-        "chg_5d_bp": -2.0
+        "date": "2026-12-16",
+        "chg_1d_bp": 0.0,
+        "chg_5d_bp": 3.0
       },
       "term_premium_10y": {
         "label_ko": "10년 기간프리미엄",
@@ -495,156 +495,156 @@
       },
       "hy_spread": {
         "label_ko": "하이일드 스프레드",
-        "level": 3.91,
-        "date": "2026-12-15",
-        "chg_1d_bp": 6.0,
-        "chg_5d_bp": 31.0
+        "level": 3.89,
+        "date": "2026-12-16",
+        "chg_1d_bp": -2.0,
+        "chg_5d_bp": 24.0
       },
       "ig_spread": {
         "label_ko": "투자등급 스프레드",
         "level": 1.03,
-        "date": "2026-12-15",
-        "chg_1d_bp": 2.0,
+        "date": "2026-12-16",
+        "chg_1d_bp": 0.0,
         "chg_5d_bp": 8.0
       },
       "tbill_3m": {
         "label_ko": "3개월 T-bill",
         "level": 4.28,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "chg_1d_bp": 0.0,
         "chg_5d_bp": 2.0
       },
       "sofr": {
         "label_ko": "SOFR",
-        "level": 4.2,
-        "date": "2026-12-15",
-        "chg_1d_bp": 6.0,
-        "chg_5d_bp": 29.0
+        "level": 4.18,
+        "date": "2026-12-16",
+        "chg_1d_bp": -2.0,
+        "chg_5d_bp": 27.0
       }
     },
     "decomposition": {
       "10Y": {
-        "nominal_chg_1d_bp": -2.0,
-        "real_chg_1d_bp": -1.0,
-        "breakeven_chg_1d_bp": -1.0,
-        "nominal_chg_5d_bp": -17.0,
-        "real_chg_5d_bp": -11.0,
-        "breakeven_chg_5d_bp": -6.0,
-        "driver": "mixed",
-        "driver_ko": "실질·기대인플레 동반",
-        "as_of": "2026-12-15",
+        "nominal_chg_1d_bp": 6.0,
+        "real_chg_1d_bp": 4.0,
+        "breakeven_chg_1d_bp": 2.0,
+        "nominal_chg_5d_bp": -2.0,
+        "real_chg_5d_bp": 0.0,
+        "breakeven_chg_5d_bp": -2.0,
+        "driver": "real",
+        "driver_ko": "실질금리",
+        "as_of": "2026-12-16",
         "basis": "FRED DGS10/DFII10/T10YIE 동일자 정렬"
       },
       "5Y": {
-        "nominal_chg_1d_bp": -4.0,
-        "real_chg_1d_bp": 0.0,
-        "breakeven_chg_1d_bp": -4.0,
-        "nominal_chg_5d_bp": -19.0,
-        "real_chg_5d_bp": -9.0,
-        "breakeven_chg_5d_bp": -10.0,
-        "driver": "breakeven",
-        "driver_ko": "기대인플레",
-        "as_of": "2026-12-15",
+        "nominal_chg_1d_bp": 7.0,
+        "real_chg_1d_bp": 3.0,
+        "breakeven_chg_1d_bp": 4.0,
+        "nominal_chg_5d_bp": -5.0,
+        "real_chg_5d_bp": 2.0,
+        "breakeven_chg_5d_bp": -7.0,
+        "driver": "mixed",
+        "driver_ko": "실질·기대인플레 동반",
+        "as_of": "2026-12-16",
         "basis": "FRED DGS5/DFII5/T5YIE 동일자 정렬"
       }
     }
   },
   "sector_performance": {
     "Technology": {
-      "date": "2026-12-16",
-      "1D": 2.99,
-      "1W": -2.69,
-      "1M": -4.99,
-      "6M": -15.55,
-      "1Y": 10.37
+      "date": "2026-12-17",
+      "1D": 5.71,
+      "1W": 7.32,
+      "1M": 1.36,
+      "6M": -13.36,
+      "1Y": 19.33
     },
     "Energy": {
-      "date": "2026-12-16",
-      "1D": 0.4,
-      "1W": -8.96,
-      "1M": -10.21,
-      "6M": 5.99,
-      "1Y": 34.26
+      "date": "2026-12-17",
+      "1D": 2.62,
+      "1W": -5.02,
+      "1M": -7.37,
+      "6M": 10.59,
+      "1Y": 34.8
     },
     "Communication Services": {
-      "date": "2026-12-16",
-      "1D": 0.73,
-      "1W": -2.28,
-      "1M": 1.85,
-      "6M": 0.22,
-      "1Y": -5.57
+      "date": "2026-12-17",
+      "1D": 2.13,
+      "1W": 1.45,
+      "1M": 5.57,
+      "6M": 2.13,
+      "1Y": -2.86
     },
     "Consumer Discretionary": {
-      "date": "2026-12-16",
-      "1D": -0.29,
-      "1W": -2.9,
-      "1M": -4.08,
-      "6M": -1.46,
-      "1Y": -6.29
+      "date": "2026-12-17",
+      "1D": 1.79,
+      "1W": 0.87,
+      "1M": -1.49,
+      "6M": -1.12,
+      "1Y": -3.5
     },
     "Utilities": {
-      "date": "2026-12-16",
-      "1D": 0.17,
-      "1W": -4.03,
-      "1M": -4.9,
-      "6M": -4.32,
-      "1Y": 0.27
+      "date": "2026-12-17",
+      "1D": 1.81,
+      "1W": -0.37,
+      "1M": -1.61,
+      "6M": -3.24,
+      "1Y": 2.76
     },
     "Consumer Staples": {
-      "date": "2026-12-16",
-      "1D": -0.2,
-      "1W": -4.02,
-      "1M": -5.27,
-      "6M": 6.25,
-      "1Y": 13.68
+      "date": "2026-12-17",
+      "1D": 0.34,
+      "1W": -2.1,
+      "1M": -3.76,
+      "6M": 7.1,
+      "1Y": 13.54
     },
     "Health Care": {
-      "date": "2026-12-16",
-      "1D": 0.26,
-      "1W": -4.06,
-      "1M": -6.14,
-      "6M": 17.97,
-      "1Y": 16.37
+      "date": "2026-12-17",
+      "1D": 0.83,
+      "1W": -1.02,
+      "1M": -4.02,
+      "6M": 19.99,
+      "1Y": 17.54
     },
     "Industrials": {
-      "date": "2026-12-16",
-      "1D": 0.58,
-      "1W": -5.02,
-      "1M": -3.34,
-      "6M": -10.39,
-      "1Y": 3.77
+      "date": "2026-12-17",
+      "1D": 2.2,
+      "1W": 0.73,
+      "1M": -0.67,
+      "6M": -9.08,
+      "1Y": 7.8
     },
     "Financials": {
-      "date": "2026-12-16",
-      "1D": 0.68,
-      "1W": -5.39,
-      "1M": -8.61,
-      "6M": -0.93,
-      "1Y": -1.16
+      "date": "2026-12-17",
+      "1D": 2.03,
+      "1W": -0.77,
+      "1M": -4.94,
+      "6M": 1.98,
+      "1Y": 0.87
     },
     "Materials": {
-      "date": "2026-12-16",
-      "1D": -0.13,
-      "1W": -7.42,
-      "1M": -6.86,
-      "6M": -7.07,
-      "1Y": 8.46
+      "date": "2026-12-17",
+      "1D": 1.11,
+      "1W": -2.57,
+      "1M": -4.66,
+      "6M": -5.66,
+      "1Y": 9.2
     },
     "Real Estate": {
-      "date": "2026-12-16",
-      "1D": 0.57,
-      "1W": -1.0,
-      "1M": -1.11,
-      "6M": 1.24,
-      "1Y": 11.72
+      "date": "2026-12-17",
+      "1D": 1.03,
+      "1W": 1.94,
+      "1M": 1.42,
+      "6M": 2.54,
+      "1Y": 12.37
     }
   },
-  "sector_performance_as_of": "2026-12-16",
-  "spread_2s10s_bp": 18.299999999999983,
+  "sector_performance_as_of": "2026-12-17",
+  "spread_2s10s_bp": 17.799999999999994,
   "spread_2s10s_aligned": true,
-  "spread_2s10s_basis": "2Y·10Y 모두 naver 2026-12-16 동일 기준일",
-  "spread_2s10s_fred_bp": 16.999999999999993,
-  "spread_5s30s_bp": 57.500000000000014,
+  "spread_2s10s_basis": "2Y·10Y 모두 naver 2026-12-17 동일 기준일",
+  "spread_2s10s_fred_bp": 19.00000000000004,
+  "spread_5s30s_bp": 54.79999999999991,
   "complete": true,
   "missing": [],
   "price_context": {
@@ -658,92 +658,92 @@
     "moves": {
       "S&P 500": {
         "ticker": "^GSPC",
-        "change": 1.17,
+        "change": 3.191,
         "unit": "%",
-        "multiple": 0.88,
-        "band": "보통"
+        "multiple": 2.38,
+        "band": "큼"
       },
       "Nasdaq": {
         "ticker": "^IXIC",
-        "change": 1.48,
+        "change": 4.144,
         "unit": "%",
-        "multiple": 0.81,
-        "band": "보통"
+        "multiple": 2.26,
+        "band": "큼"
       },
       "Russell 2000": {
         "ticker": "^RUT",
-        "change": 0.821,
-        "unit": "%",
-        "multiple": 0.6,
-        "band": "보통"
-      },
-      "VIX": {
-        "ticker": "^VIX",
-        "change": -1.63,
-        "unit": "pt",
-        "multiple": -0.47,
-        "band": "미미"
-      },
-      "DXY": {
-        "ticker": "DX-Y.NYB",
-        "change": 0.756,
-        "unit": "%",
-        "multiple": 2.34,
-        "band": "큼"
-      },
-      "USD/JPY": {
-        "ticker": "JPY=X",
-        "change": 0.244,
-        "unit": "%",
-        "multiple": 0.79,
-        "band": "보통"
-      },
-      "USD/KRW": {
-        "ticker": "KRW=X",
-        "change": 1.044,
+        "change": 2.344,
         "unit": "%",
         "multiple": 1.72,
         "band": "큼"
       },
+      "VIX": {
+        "ticker": "^VIX",
+        "change": -3.39,
+        "unit": "pt",
+        "multiple": -1.04,
+        "band": "보통"
+      },
+      "DXY": {
+        "ticker": "DX-Y.NYB",
+        "change": -0.515,
+        "unit": "%",
+        "multiple": -1.52,
+        "band": "큼"
+      },
+      "USD/JPY": {
+        "ticker": "JPY=X",
+        "change": -0.408,
+        "unit": "%",
+        "multiple": -1.32,
+        "band": "보통"
+      },
+      "USD/KRW": {
+        "ticker": "KRW=X",
+        "change": -1.123,
+        "unit": "%",
+        "multiple": -1.8,
+        "band": "큼"
+      },
       "WTI": {
         "ticker": "CL=F",
-        "change": 4.008,
+        "change": 2.78,
         "unit": "%",
-        "multiple": 1.47,
+        "multiple": 1.01,
         "band": "보통"
       },
       "Gold": {
         "ticker": "GC=F",
-        "change": -1.241,
+        "change": 1.272,
         "unit": "%",
-        "multiple": -0.77,
+        "multiple": 0.79,
         "band": "보통"
       },
       "10Y": {
         "ticker": "^TNX",
-        "change": 0.058,
+        "change": 0.106,
         "unit": "pp",
-        "multiple": 0.99,
-        "band": "보통",
+        "multiple": 1.79,
+        "band": "큼",
         "basis": "cut_1600_et"
       },
       "30Y": {
         "ticker": "^TYX",
-        "change": 0.058,
+        "change": 0.088,
         "unit": "pp",
-        "multiple": 1.18,
-        "band": "보통",
+        "multiple": 1.78,
+        "band": "큼",
         "basis": "cut_1600_et"
       }
     },
     "levels": {
       "S&P 500": {
-        "value": 6974.08,
-        "percentile": 65.9,
+        "value": 7196.6,
+        "percentile": 69.8,
         "band": "중간",
         "sessions": 504,
         "plain": {
-          "percentile": 65.9,
+          "percentile": 69.8,
           "sessions": 504,
           "window": "2년",
           "days": null,
@@ -754,12 +754,12 @@
         }
       },
       "Nasdaq": {
-        "value": 23448.498,
-        "percentile": 59.7,
+        "value": 24420.176,
+        "percentile": 70.2,
         "band": "중간",
         "sessions": 504,
         "plain": {
-          "percentile": 59.7,
+          "percentile": 70.2,
           "sessions": 504,
           "window": "2년",
           "days": null,
@@ -770,12 +770,12 @@
         }
       },
       "Russell 2000": {
-        "value": 2606.771,
-        "percentile": 58.5,
+        "value": 2667.863,
+        "percentile": 65.1,
         "band": "중간",
         "sessions": 504,
         "plain": {
-          "percentile": 58.5,
+          "percentile": 65.1,
           "sessions": 504,
           "window": "2년",
           "days": null,
@@ -786,76 +786,76 @@
         }
       },
       "VIX": {
-        "value": 23.77,
-        "percentile": 87.1,
+        "value": 20.38,
+        "percentile": 76.3,
         "band": "높음",
         "sessions": 504,
         "plain": {
-          "percentile": 87.1,
+          "percentile": 76.3,
           "sessions": 504,
           "window": "2년",
           "days": null,
-          "share_pct": 13,
+          "share_pct": 24,
           "side": "high",
-          "short": "높은 쪽 13% 안",
-          "text": "최근 2년(504거래일) 가운데 높은 쪽 13% 안"
+          "short": "높은 쪽 24% 안",
+          "text": "최근 2년(504거래일) 가운데 높은 쪽 24% 안"
         }
       },
       "DXY": {
-        "value": 106.588,
-        "percentile": 90.3,
-        "band": "매우 높음",
+        "value": 106.039,
+        "percentile": 89.5,
+        "band": "높음",
         "sessions": 504,
         "plain": {
-          "percentile": 90.3,
-          "sessions": 504,
-          "window": "2년",
-          "days": 49,
-          "share_pct": null,
-          "side": "high",
-          "short": "이보다 높았던 날이 49일뿐",
-          "text": "최근 2년(504거래일) 가운데 이보다 높았던 날이 49일뿐"
-        }
-      },
-      "USD/JPY": {
-        "value": 162.196,
-        "percentile": 96.8,
-        "band": "매우 높음",
-        "sessions": 504,
-        "plain": {
-          "percentile": 96.8,
-          "sessions": 504,
-          "window": "2년",
-          "days": 16,
-          "share_pct": null,
-          "side": "high",
-          "short": "이보다 높았던 날이 16일뿐",
-          "text": "최근 2년(504거래일) 가운데 이보다 높았던 날이 16일뿐"
-        }
-      },
-      "USD/KRW": {
-        "value": 1354.76,
-        "percentile": 13.3,
-        "band": "낮음",
-        "sessions": 504,
-        "plain": {
-          "percentile": 13.3,
+          "percentile": 89.5,
           "sessions": 504,
           "window": "2년",
           "days": null,
-          "share_pct": 14,
+          "share_pct": 11,
+          "side": "high",
+          "short": "높은 쪽 11% 안",
+          "text": "최근 2년(504거래일) 가운데 높은 쪽 11% 안"
+        }
+      },
+      "USD/JPY": {
+        "value": 161.534,
+        "percentile": 94.2,
+        "band": "매우 높음",
+        "sessions": 504,
+        "plain": {
+          "percentile": 94.2,
+          "sessions": 504,
+          "window": "2년",
+          "days": 29,
+          "share_pct": null,
+          "side": "high",
+          "short": "이보다 높았던 날이 29일뿐",
+          "text": "최근 2년(504거래일) 가운데 이보다 높았던 날이 29일뿐"
+        }
+      },
+      "USD/KRW": {
+        "value": 1339.55,
+        "percentile": 6.7,
+        "band": "매우 낮음",
+        "sessions": 504,
+        "plain": {
+          "percentile": 6.7,
+          "sessions": 504,
+          "window": "2년",
+          "days": 34,
+          "share_pct": null,
           "side": "low",
-          "short": "낮은 쪽 14% 안",
-          "text": "최근 2년(504거래일) 가운데 낮은 쪽 14% 안"
+          "short": "이보다 낮았던 날이 34일뿐",
+          "text": "최근 2년(504거래일) 가운데 이보다 낮았던 날이 34일뿐"
         }
       },
       "WTI": {
-        "value": 78.88,
-        "percentile": 65.5,
+        "value": 80.61,
+        "percentile": 66.9,
         "band": "중간",
         "sessions": 504,
         "plain": {
-          "percentile": 65.5,
+          "percentile": 66.9,
           "sessions": 504,
           "window": "2년",
           "days": null,
@@ -866,12 +866,12 @@
         }
       },
       "Gold": {
-        "value": 3677.9,
-        "percentile": 38.1,
+        "value": 3724.7,
+        "percentile": 40.1,
         "band": "중간",
         "sessions": 504,
         "plain": {
-          "percentile": 38.1,
+          "percentile": 40.1,
           "sessions": 504,
           "window": "2년",
           "days": null,
@@ -882,36 +882,36 @@
         }
       },
       "10Y": {
-        "value": 4.889,
-        "percentile": 87.9,
-        "band": "높음",
+        "value": 4.995,
+        "percentile": 92.5,
+        "band": "매우 높음",
         "sessions": 504,
         "plain": {
-          "percentile": 87.9,
+          "percentile": 92.5,
           "sessions": 504,
           "window": "2년",
-          "days": null,
-          "share_pct": 13,
+          "days": 38,
+          "share_pct": null,
           "side": "high",
-          "short": "높은 쪽 13% 안",
-          "text": "최근 2년(504거래일) 가운데 높은 쪽 13% 안"
+          "short": "이보다 높았던 날이 38일뿐",
+          "text": "최근 2년(504거래일) 가운데 이보다 높았던 날이 38일뿐"
         },
         "basis": "cut_1600_et"
       },
       "30Y": {
-        "value": 5.291,
-        "percentile": 88.3,
-        "band": "높음",
+        "value": 5.379,
+        "percentile": 94.0,
+        "band": "매우 높음",
         "sessions": 504,
         "plain": {
-          "percentile": 88.3,
+          "percentile": 94.0,
           "sessions": 504,
           "window": "2년",
-          "days": null,
-          "share_pct": 12,
+          "days": 30,
+          "share_pct": null,
           "side": "high",
-          "short": "높은 쪽 12% 안",
-          "text": "최근 2년(504거래일) 가운데 높은 쪽 12% 안"
+          "short": "이보다 높았던 날이 30일뿐",
+          "text": "최근 2년(504거래일) 가운데 이보다 높았던 날이 30일뿐"
         },
         "basis": "cut_1600_et"
       }
@@ -920,24 +920,24 @@
       {
         "key": "equity_rates",
         "label_ko": "주식과 금리",
-        "value": 0.328,
-        "prior": -0.389,
+        "value": 0.399,
+        "prior": -0.415,
         "flipped": true,
         "band": "같이 움직임(느슨하게)"
       },
       {
         "key": "equity_dollar",
         "label_ko": "주식과 달러",
-        "value": 0.033,
-        "prior": -0.287,
+        "value": -0.025,
+        "prior": -0.296,
         "flipped": false,
         "band": "거의 무관"
       },
       {
         "key": "gold_rates",
         "label_ko": "금과 금리",
-        "value": 0.002,
-        "prior": -0.249,
+        "value": 0.048,
+        "prior": -0.288,
         "flipped": false,
         "band": "거의 무관"
       },
@@ -945,33 +945,33 @@
         "key": "memory_nasdaq",
         "label_ko": "메모리와 나스닥",
         "value": 0.831,
-        "prior": 0.541,
+        "prior": 0.551,
         "flipped": false,
         "band": "같이 움직임(강하게)"
       }
     ],
     "cohesion": {
       "n_assets": 10,
-      "top1_pct": 42.5,
-      "top3_pct": 75.8,
-      "percentile": 42.9,
+      "top1_pct": 43.4,
+      "top3_pct": 75.3,
+      "percentile": 49.2,
       "band": "중간",
       "history_windows": 252
     },
     "drivers": {
       "first": {
         "group_ko": "주식",
-        "share_pct": 42.5
+        "share_pct": 43.4
       },
       "second": {
         "group_ko": "금리",
-        "share_pct": 22.7
+        "share_pct": 21.6
       },
       "companion": {
-        "group_ko": "원자재",
-        "loading": 0.224,
-        "gap_pct": 12.8,
-        "ratio_pct": 49.6
+        "group_ko": "금리",
+        "loading": 0.235,
+        "gap_pct": 13.1,
+        "ratio_pct": 52.6
       },
       "prior": {
         "first": "주식",
@@ -982,125 +982,125 @@
     },
     "factor_decomposition": {
       "memory": {
-        "excess_pct": 24.384,
-        "market_beta": 3.187,
+        "excess_pct": 29.18,
+        "market_beta": 3.176,
         "factors": {
           "style": {
             "label_ko": "성장−가치",
-            "beta": 0.175,
-            "contribution": -0.079
+            "beta": 0.243,
+            "contribution": 0.388
           },
           "size": {
             "label_ko": "대형−소형",
-            "beta": -0.412,
-            "contribution": 0.602
+            "beta": -0.555,
+            "contribution": -0.044
           },
           "semis": {
             "label_ko": "반도체",
-            "beta": 1.183,
-            "contribution": 5.62
+            "beta": 1.163,
+            "contribution": 11.375
           }
         },
-        "specific_pct": 18.242,
-        "fit_r2": 0.738,
+        "specific_pct": 17.46,
+        "fit_r2": 0.7475,
         "window_sessions": 60,
         "horizon_sessions": 20,
         "diagnostics": {
           "long_window_sessions": 252,
           "betas_long": {
-            "style": 0.021,
-            "size": 0.045,
+            "style": 0.011,
+            "size": 0.037,
             "semis": 1.297
           },
-          "max_factor_corr": 0.869
+          "max_factor_corr": 0.875
         },
         "label_ko": "메모리"
       },
       "ai_infra": {
-        "excess_pct": 15.31,
-        "market_beta": 3.193,
+        "excess_pct": 20.81,
+        "market_beta": 3.157,
         "factors": {
           "style": {
             "label_ko": "성장−가치",
-            "beta": 0.384,
-            "contribution": -0.173
+            "beta": 0.383,
+            "contribution": 0.613
           },
           "size": {
             "label_ko": "대형−소형",
-            "beta": -0.362,
-            "contribution": 0.528
+            "beta": -0.421,
+            "contribution": -0.033
           },
           "semis": {
             "label_ko": "반도체",
-            "beta": 1.123,
-            "contribution": 5.336
+            "beta": 1.116,
+            "contribution": 10.91
           }
         },
-        "specific_pct": 9.62,
-        "fit_r2": 0.8609,
+        "specific_pct": 9.319,
+        "fit_r2": 0.8628,
         "window_sessions": 60,
         "horizon_sessions": 20,
         "diagnostics": {
           "long_window_sessions": 252,
           "betas_long": {
-            "style": 0.273,
-            "size": -0.355,
-            "semis": 1.07
+            "style": 0.277,
+            "size": -0.364,
+            "semis": 1.066
           },
-          "max_factor_corr": 0.869
+          "max_factor_corr": 0.875
         },
         "label_ko": "AI 인프라"
       }
     },
     "sector_contribution": {
-      "index_change": 1.17,
+      "index_change": 3.19,
       "estimated": true,
-      "fit_r2": 0.9825,
+      "fit_r2": 0.9826,
       "window_sessions": 252,
       "rows": [
         {
           "name": "Technology",
-          "change": 2.99,
-          "contribution": 1.01
+          "change": 5.71,
+          "contribution": 1.93
         },
         {
           "name": "Communication Services",
-          "change": 0.73,
-          "contribution": 0.09
-        },
-        {
-          "name": "Financials",
-          "change": 0.68,
-          "contribution": 0.08
+          "change": 2.13,
+          "contribution": 0.27
         },
         {
           "name": "Consumer Discretionary",
-          "change": -0.29,
-          "contribution": -0.04
+          "change": 1.79,
+          "contribution": 0.24
+        },
+        {
+          "name": "Financials",
+          "change": 2.03,
+          "contribution": 0.22
         },
         {
           "name": "Industrials",
-          "change": 0.58,
-          "contribution": 0.04
-        },
-        {
-          "name": "Health Care",
-          "change": 0.26,
-          "contribution": 0.02
+          "change": 2.2,
+          "contribution": 0.13
         },
         {
           "name": "Energy",
-          "change": 0.4,
-          "contribution": 0.01
+          "change": 2.62,
+          "contribution": 0.08
         },
         {
-          "name": "Consumer Staples",
-          "change": -0.2,
-          "contribution": -0.01
+          "name": "Health Care",
+          "change": 0.83,
+          "contribution": 0.08
         },
         {
           "name": "Utilities",
-          "change": 0.17,
+          "change": 1.81,
+          "contribution": 0.06
+        },
+        {
+          "name": "Consumer Staples",
+          "change": 0.34,
           "contribution": 0.01
         }
       ],
@@ -1108,69 +1108,69 @@
         "Materials",
         "Real Estate"
       ],
-      "residual": -0.04
+      "residual": 0.17
     },
     "forward_5y5y": {
-      "nominal": 5.02,
-      "date": "2026-12-15",
-      "real": 2.91,
-      "chg_1d_bp": 0.0,
+      "nominal": 5.07,
+      "date": "2026-12-16",
+      "real": 2.96,
+      "chg_1d_bp": 5.0,
       "breakeven_implied": 2.11,
       "breakeven_gap_bp": 0.0
     }
   },
   "session": {
-    "report_date": "2026-12-16",
+    "report_date": "2026-12-17",
     "global_close": {
       "asia": {
         "rows": [
           {
             "name": "닛케이",
             "ticker": "^N225",
-            "close": 58033.11,
-            "pct": -0.28,
-            "date": "2026-12-16",
+            "close": 59765.96,
+            "pct": 2.99,
+            "date": "2026-12-17",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 58033.11,
+              "yahoo_close": 59765.96,
               "yahoo_source": "quote",
-              "yahoo_prev": 58198.2109375,
-              "prev_date": "2026-12-15"
+              "yahoo_prev": 58033.109375,
+              "prev_date": "2026-12-16"
             }
           },
           {
             "name": "항셍",
             "ticker": "^HSI",
-            "close": 21956.81,
-            "pct": -0.77,
-            "date": "2026-12-16",
+            "close": 21872.67,
+            "pct": -0.38,
+            "date": "2026-12-17",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 21956.81,
+              "yahoo_close": 21872.67,
               "yahoo_source": "quote",
-              "yahoo_prev": 22126.359375,
-              "prev_date": "2026-12-15"
+              "yahoo_prev": 21956.810546875,
+              "prev_date": "2026-12-16"
             }
           },
           {
             "name": "상해종합",
             "ticker": "000001.SS",
-            "close": 3622.14,
-            "pct": -0.15,
-            "date": "2026-12-16",
+            "close": 3616.04,
+            "pct": -0.17,
+            "date": "2026-12-17",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 3622.139,
+              "yahoo_close": 3616.042,
               "yahoo_source": "quote",
-              "yahoo_prev": 3627.56396484375,
-              "prev_date": "2026-12-15"
+              "yahoo_prev": 3622.138916015625,
+              "prev_date": "2026-12-16"
             }
           }
         ],
         "alignment": {
-          "label": "엇갈림",
-          "avg_pct": -0.4,
-          "mixed": false
+          "label": "이어감",
+          "avg_pct": 0.81,
+          "mixed": true
         },
         "missing": []
       },
@@ -1179,49 +1179,49 @@
           {
             "name": "DAX",
             "ticker": "^GDAXI",
-            "close": 24823.37,
-            "pct": -1.27,
-            "date": "2026-12-16",
+            "close": 25175.51,
+            "pct": 1.42,
+            "date": "2026-12-17",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 24823.369140625,
+              "yahoo_close": 25175.509765625,
               "yahoo_source": "bar",
-              "yahoo_prev": 25141.76953125,
-              "prev_date": "2026-12-15"
+              "yahoo_prev": 24823.369140625,
+              "prev_date": "2026-12-16"
             }
           },
           {
             "name": "FTSE100",
             "ticker": "^FTSE",
-            "close": 10496.61,
-            "pct": -1.02,
-            "date": "2026-12-16",
+            "close": 10596.25,
+            "pct": 0.95,
+            "date": "2026-12-17",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 10496.6103515625,
+              "yahoo_close": 10596.25,
               "yahoo_source": "bar",
-              "yahoo_prev": 10604.900390625,
-              "prev_date": "2026-12-15"
+              "yahoo_prev": 10496.599609375,
+              "prev_date": "2026-12-16"
             }
           },
           {
             "name": "유로스톡스50",
             "ticker": "^STOXX50E",
-            "close": 5948.72,
-            "pct": -0.99,
-            "date": "2026-12-16",
+            "close": 6051.28,
+            "pct": 1.72,
+            "date": "2026-12-17",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 5948.72021484375,
+              "yahoo_close": 6051.27978515625,
               "yahoo_source": "bar",
-              "yahoo_prev": 6008.2998046875,
-              "prev_date": "2026-12-15"
+              "yahoo_prev": 5948.72021484375,
+              "prev_date": "2026-12-16"
             }
           }
         ],
         "alignment": {
-          "label": "엇갈림",
-          "avg_pct": -1.09,
+          "label": "이어감",
+          "avg_pct": 1.36,
           "mixed": false
         },
         "missing": []
@@ -1230,55 +1230,55 @@
     "futures": {
       "contracts": {
         "ES": {
-          "high": 7017.75,
-          "high_t": "04:30",
-          "low": 6922.25,
-          "low_t": "20:30",
-          "range_pct": 1.38,
-          "bars": 34
+          "high": 7129.5,
+          "high_t": "07:00",
+          "low": 7019.5,
+          "low_t": "16:00",
+          "range_pct": 1.57,
+          "bars": 33
         },
         "NQ": {
-          "high": 26424.25,
-          "high_t": "09:00",
-          "low": 25811.5,
-          "low_t": "20:30",
-          "range_pct": 2.37,
-          "bars": 34
+          "high": 27064.5,
+          "high_t": "07:00",
+          "low": 26451.0,
+          "low_t": "16:00",
+          "range_pct": 2.32,
+          "bars": 33
         }
       },
       "gap": {
-        "S&P 500": 0.52,
-        "Nasdaq": 1.04,
-        "Russell 2000": 0.22
+        "S&P 500": 1.17,
+        "Nasdaq": 1.84,
+        "Russell 2000": 0.51
       },
       "direction": "상승 출발"
     },
     "participation": {
-      "gap_pp": -0.37,
-      "spy_pct": 1.1,
-      "date": "2026-12-16",
-      "band": "중립"
+      "gap_pp": -1.57,
+      "spy_pct": 3.3,
+      "date": "2026-12-17",
+      "band": "소수가 끌어올림"
     },
     "tape": {
       "S&P 500": {
-        "close_position": 78,
-        "band": "중단 마감"
+        "close_position": 100,
+        "band": "고점권 마감"
       },
       "Nasdaq": {
-        "close_position": 77,
-        "band": "중단 마감"
+        "close_position": 100,
+        "band": "고점권 마감"
       },
       "Russell 2000": {
-        "close_position": 81,
-        "band": "중단 마감"
+        "close_position": 98,
+        "band": "고점권 마감"
       }
     },
     "tape_calibration": {
-      "sessions": 2256,
+      "sessions": 2259,
       "indices": 3,
       "unit": "지수별 일간 관측값 합계",
-      "high": 83.4,
-      "low": 25.8,
+      "high": 83.5,
+      "low": 25.9,
       "source": "일간 OHLC 종가 위치의 사분위"
     }
   },
@@ -1288,15 +1288,15 @@
     "error": null,
     "key_configured": true,
     "degraded": false,
-    "requests": 33,
-    "series_ok": 22,
+    "requests": 45,
+    "series_ok": 25,
     "failed": [],
     "csv_rescued": []
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-16",
-    "collected_at": "2026-12-17T06:53:13+09:00",
+    "as_of": "2026-12-17",
+    "collected_at": "2026-12-18T06:53:05+09:00",
     "source": "yfinance + Naver 국채 + FRED",
     "response": "ok",
     "required_ok": true,
