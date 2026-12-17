@@ -15,7 +15,8 @@
    "feed": "bus_all",
    "body_chars": 422,
    "body_file": "01-macro.txt",
-   "summary_note": "모델 거절"
+   "summary_ko": "수도권(1도 3현) 신축 분양 아파트 시장 동향을 다룬 기사다. 부동산경제연구소가 17일 발표한 11월 수도권 신축 분양 아파트 자료에 따르면, 11월 분양 호수는 전년 동월 대비 7.9% 증가한 2060호로 4개월 만에 늘었다. 23개 구를 제외한 지역은 두 자릿수 증가율을 보였다. 평균 분양가는 7.1% 오른 9835만 엔으로 4개월 만에 상승했고, 도쿄 23개 구는 15.8% 오른 1억 4385만 엔이었다. 반면 초월 계약률은 44.0%로 호조 기준선인 70%를 크게 밑돌았고, 전월 48.3%에 이어 2019년 이후 40%대 저조한 흐름이 이어졌다. 11월 말 재고는 7590호로 증가세가 계속됐으며, 7000호대에 오른 것은 2021년 4월 이후 처음이다. 연구소는 금리 상승이 이어지면서 구매 희망자들이 신중해지고 있다고 보고 있다. 11월 분양 호수는 5000호 안팎으로 예상된다.",
+   "summary_model": "claude-haiku-5-5"
   },
   {
    "guid": "751779b89b34d61b17d9ce90ae93611e5adfc1dd",
@@ -114,8 +115,8 @@
   "market": "japan",
   "model": "jev-1.14.0",
   "threshold": 0.9,
-  "asked": 161,
-  "answered": 161,
+  "asked": 153,
+  "answered": 153,
   "dropped": [
    {
     "guid": "35b4347b6e7ae652806b39ac3aff59864b7aec33",
@@ -133,7 +134,7 @@
     "guid": "b38d5853addd217632b977c8355d22a7efe85868",
     "title": "仏成長率見通し、26年0.2％に下方修正 回復短期的＝ＩＮＳＥＥ",
     "label": "foreign",
-    "confidence": 0.98
+    "confidence": 0.97
    },
    {
     "guid": "4fd432855a16dd93b3a83dabf4ddaa3abd9f8644",
@@ -157,7 +158,7 @@
     "guid": "a60887c18f1918284634d9bfe401e8bb1ccad6eb",
     "title": "ＴＳＭＣ、テキサスに226億ドルで新工場 2ナノ半導体生産へ",
     "label": "foreign",
-    "confidence": 1.0
+    "confidence": 0.96
    },
    {
     "guid": "2a4c6473ea31b66ced3fcb560e5a66c45acb4d15",
@@ -181,19 +182,19 @@
     "guid": "caba384e8be1926ec6328fd066e2176669cf2e2c",
     "title": "ＮＹ市場サマリー（16日）ドル21カ月ぶり高値、株反発 利回り上昇",
     "label": "foreign",
-    "confidence": 1.0
+    "confidence": 0.98
    },
    {
     "guid": "f55e9eae3c16791b4a87670c1a6e616f12b61332",
     "title": "EXCLUSIVE-スペースＸ、ブロードコムと自社向けＡＩ半導体開発＝関係筋",
     "label": "foreign",
-    "confidence": 0.97
+    "confidence": 0.91
    },
    {
     "guid": "f1a4ffe3f36d8a1a61cbe37e396566ead9af8e0d",
     "title": "グーグル、ＦＴＣと10億ドル支払いで和解 学校にＡＩなし検索提供へ",
     "label": "foreign",
-    "confidence": 1.0
+    "confidence": 0.98
    },
    {
     "guid": "2a6643cb60381436c1016b29a61c5c2a47244e2c",
@@ -211,7 +212,7 @@
     "guid": "e7e537700112b5235a71c5246f30d9a50aefab1f",
     "title": "12月16日のNY為替概況",
     "label": "foreign",
-    "confidence": 1.0
+    "confidence": 0.98
    }
   ],
   "stopped": "complete",
@@ -221,10 +222,10 @@
     "guid": "2e4e14c90fce4d1d21888a51fb94c58ad45ec799",
     "title": "英インペリアル、3度目の買収案拒否 アルトリアとＪＴ額引き上げの見方も",
     "category": "industry",
-    "label": "domestic",
-    "confidence": 0.16,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "8cafe6b8694eb87280fd3780e6d5ccccff4fcfe8",
@@ -266,10 +267,10 @@
     "guid": "1fe7d047d686dd18a6c57344d2fd5cc47c57e6c0",
     "title": "日経平均は大幅反発、ＡＩ・半導体株に好材料重なる",
     "category": "market",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "282d9b6fab0010727d1b00c4c0f900cf630a4a53",
@@ -284,37 +285,37 @@
     "guid": "7f803657f521169eea286cdf011afb52c8249c00",
     "title": "原潜は「経験ない分野」、技術面含め白紙 依頼あれば検討＝三菱重社長",
     "category": "industry",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "d0f0c479bcf45f6f33be4ed325f842842016e6d1",
     "title": "豪政府、買いだめ自粛訴え 大手スーパーがサイバー攻撃で品薄に",
     "category": "policy",
-    "label": "domestic",
-    "confidence": 0.88,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "b2ff3782d538f9aa966fc0dfdd363eaca9ac23d5",
     "title": "首都圏マンション、11月発売7.9％増 金利上昇で購入慎重化も＝不動産経研",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "d8a627166ee19030923e2e92446fe33c2d4c9304",
     "title": "アジアでＰＥ取引が急回復、日豪上場企業の買収主導",
     "category": "industry",
-    "label": "domestic",
-    "confidence": 0.28,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "35b4347b6e7ae652806b39ac3aff59864b7aec33",
@@ -338,10 +339,10 @@
     "guid": "751779b89b34d61b17d9ce90ae93611e5adfc1dd",
     "title": "新規国債、27年度は40兆円程度で調整 税収は90兆円超＝政府筋",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "148785fa8cb539fbe1bb1b2cd20f3043991dee2c",
@@ -356,10 +357,10 @@
     "guid": "fc491f96ef7e99b14f26f38c1c38963b2188c70d",
     "title": "午前のドルは162円前半で小動き、先高観と介入警戒が綱引き 日銀会合待ちも",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 0.92,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "aab081bbe9efe5bdfeb0d8d53e17efebf2bc2f90",
@@ -384,7 +385,7 @@
     "title": "11月の豪失業率、4．8％＝前月から改善―統計局",
     "category": "macro",
     "label": "foreign",
-    "confidence": 0.82,
+    "confidence": 0.89,
     "exempt": false,
     "status": "judged"
    },
@@ -393,7 +394,7 @@
     "title": "仏成長率見通し、26年0.2％に下方修正 回復短期的＝ＩＮＳＥＥ",
     "category": "industry",
     "label": "foreign",
-    "confidence": 0.98,
+    "confidence": 0.97,
     "exempt": false,
     "status": "judged"
    },
@@ -411,7 +412,7 @@
     "title": "JTと米社、買収案引き上げ＝英インペリアル拒否で、5．9兆円に",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.8,
+    "confidence": 0.82,
     "exempt": false,
     "status": "judged"
    },
@@ -447,7 +448,7 @@
     "title": "ＴＳＭＣ、テキサスに226億ドルで新工場 2ナノ半導体生産へ",
     "category": "industry",
     "label": "foreign",
-    "confidence": 1.0,
+    "confidence": 0.96,
     "exempt": false,
     "status": "judged"
    },
@@ -492,7 +493,7 @@
     "title": "アルトリアとＪＴ、インペリアル買収提示額引き上げ 総額364億ドルに",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.68,
+    "confidence": 0.67,
     "exempt": false,
     "status": "judged"
    },
@@ -501,7 +502,7 @@
     "title": "ＮＹ市場サマリー（16日）ドル21カ月ぶり高値、株反発 利回り上昇",
     "category": "market",
     "label": "foreign",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -510,7 +511,7 @@
     "title": "EXCLUSIVE-スペースＸ、ブロードコムと自社向けＡＩ半導体開発＝関係筋",
     "category": "industry",
     "label": "foreign",
-    "confidence": 0.97,
+    "confidence": 0.91,
     "exempt": false,
     "status": "judged"
    },
@@ -528,7 +529,7 @@
     "title": "グーグル、ＦＴＣと10億ドル支払いで和解 学校にＡＩなし検索提供へ",
     "category": "industry",
     "label": "foreign",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -537,7 +538,7 @@
     "title": "EXCLUSIVE-オープンＡＩ、融資枠拡大目指す 一部銀行は難色＝関係筋",
     "category": "industry",
     "label": "foreign",
-    "confidence": 0.82,
+    "confidence": 0.7,
     "exempt": false,
     "status": "judged"
    },
@@ -564,7 +565,7 @@
     "title": "東京為替：ドル・円は底堅い、ドルに買戻し",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.98,
+    "confidence": 0.97,
     "exempt": false,
     "status": "judged"
    },
@@ -573,7 +574,7 @@
     "title": "〔新興株式〕グロース250、3日ぶり反発＝ハイテク株上昇の余波で（17日）",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.91,
+    "confidence": 0.86,
     "exempt": false,
     "status": "judged"
    },
@@ -582,7 +583,7 @@
     "title": "【投資部門別売買動向】 海外投資家が7週連続の売り越し、個人は3週ぶりに買い越し (12月第2週) [速報]",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.89,
+    "confidence": 0.92,
     "exempt": false,
     "status": "judged"
    },
@@ -672,7 +673,7 @@
     "title": "東京為替：ドル・円は膠着、米株続伸に期待",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.94,
+    "confidence": 0.92,
     "exempt": false,
     "status": "judged"
    },
@@ -708,7 +709,7 @@
     "title": "東京為替：ドル・円は横ばい、オセアニア通貨は伸び悩み",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.85,
+    "confidence": 0.82,
     "exempt": false,
     "status": "judged"
    },
@@ -762,7 +763,7 @@
     "title": "日経平均は1574円高、韓国KOSPIなど堅調で東京市場の株価支援要因に",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.86,
+    "confidence": 0.88,
     "exempt": false,
     "status": "judged"
    },
@@ -816,7 +817,7 @@
     "title": "後場に注目すべき3つのポイント～米半導体株高を受け59500円台を回復",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.76,
+    "confidence": 0.7,
     "exempt": false,
     "status": "judged"
    },
@@ -825,7 +826,7 @@
     "title": "東京為替：ドル・円は軟調、ドル買い後退で",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.97,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -852,7 +853,7 @@
     "title": "日経平均は大幅反発、米半導体株高を受け高値引け／相場概況",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.98,
+    "confidence": 0.97,
     "exempt": false,
     "status": "judged"
    },
@@ -1077,7 +1078,7 @@
     "title": "東京為替：ドル・円は162円15銭付近に下落、ドル指数は21カ月ぶり高値",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.96,
+    "confidence": 0.97,
     "exempt": false,
     "status": "judged"
    },
@@ -1122,7 +1123,7 @@
     "title": "半導体やAI関連株の自律反発／オープニングコメント",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.64,
+    "confidence": 0.66,
     "exempt": false,
     "status": "judged"
    },
@@ -1131,7 +1132,7 @@
     "title": "株価指数先物【寄り前】 25日線を射程に入れた押し目拾いのロング対応",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.94,
+    "confidence": 0.91,
     "exempt": false,
     "status": "judged"
    },
@@ -1140,7 +1141,7 @@
     "title": "今日の為替市場ポイント：引き続きドルに対する下押し圧力がかかりやすい",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.49,
+    "confidence": 0.43,
     "exempt": false,
     "status": "judged"
    },
@@ -1167,7 +1168,7 @@
     "title": "シカゴ日経平均先物 大取終値比 695円高 （12月16日）",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.79,
+    "confidence": 0.82,
     "exempt": false,
     "status": "judged"
    },
@@ -1185,7 +1186,7 @@
     "title": "12月16日のNY為替概況",
     "category": "macro",
     "label": "foreign",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -1230,7 +1231,7 @@
     "title": "【決算速報】ＨＵＬＩＣＲ、今期経常を一転1％増益に上方修正、分配金も40円増額",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.92,
+    "confidence": 0.94,
     "exempt": false,
     "status": "judged"
    },
@@ -1244,11 +1245,20 @@
     "status": "judged"
    },
    {
+    "guid": "fb8759ff3eeed3ee79672a447a09df752b866b72",
+    "title": "【決算速報】ＫＤＸ不動産、今期経常は8％増で2期ぶり最高益更新へ",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
     "guid": "98c42012bce544c457a0d7e790243d96818c1bf3",
     "title": "【決算速報】ダブスタ、今期経常を14％上方修正",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.94,
+    "confidence": 0.91,
     "exempt": false,
     "status": "judged"
    },
@@ -1271,20 +1281,11 @@
     "status": "judged"
    },
    {
-    "guid": "fb8759ff3eeed3ee79672a447a09df752b866b72",
-    "title": "【決算速報】ＫＤＸ不動産、今期経常は8％増で2期ぶり最高益更新へ",
-    "category": "industry",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
-   },
-   {
     "guid": "fef4076a2c3fa637a15b45a65c235770ae3a21c5",
     "title": "【決算速報】シンデンハイ、株式分割に伴い配当予想を修正",
     "category": "industry",
     "label": "foreign",
-    "confidence": 0.46,
+    "confidence": 0.43,
     "exempt": false,
     "status": "judged"
    },
@@ -1302,7 +1303,7 @@
     "title": "ペプチドリーム---大幅反発、イーライリリーとのパートナーシップ拡大契約締結へ",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.82,
+    "confidence": 0.89,
     "exempt": false,
     "status": "judged"
    },
@@ -1320,7 +1321,7 @@
     "title": "ＳＨＩＦＴ---大幅反発、想定以上の利益成長局面入りとして国内証券が格上げ",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.76,
+    "confidence": 0.7,
     "exempt": false,
     "status": "judged"
    },
@@ -1365,7 +1366,7 @@
     "title": "フルハシＥＰＯ Research Memo（4）：2027年3月期中間期は増収も、人的投資や償却負担で営業減益",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.91,
+    "confidence": 0.88,
     "exempt": false,
     "status": "judged"
    },
@@ -1401,7 +1402,7 @@
     "title": "ソフトバンクＧ---大幅続伸、アンソロピックとアームがソフトウエア規格開発で提携",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.98,
+    "confidence": 0.97,
     "exempt": false,
     "status": "judged"
    },
@@ -1473,7 +1474,7 @@
     "title": "ブルーイノベ---反発、陸自のドローン・地上ロボット統合運用技術の検証に採択",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.97,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -1482,7 +1483,7 @@
     "title": "イー・ガーディアン---プライム市場上場維持基準の適合に向けた計画を策定",
     "category": "market",
     "label": "foreign",
-    "confidence": 0.48,
+    "confidence": 0.42,
     "exempt": false,
     "status": "judged"
    },
@@ -1491,7 +1492,7 @@
     "title": "ブティックス---反発、株主優待制度を新設",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.8,
+    "confidence": 0.86,
     "exempt": false,
     "status": "judged"
    },
@@ -1518,7 +1519,7 @@
     "title": "【決算速報】カウリス、今期配当を0.7円増額修正",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.67,
+    "confidence": 0.73,
     "exempt": false,
     "status": "judged"
    },
@@ -1554,7 +1555,7 @@
     "title": "外為：ブラジルレアル、28円14銭前後とレアル高・円安で推移",
     "category": "macro",
     "label": "foreign_impact",
-    "confidence": 0.35,
+    "confidence": 0.33,
     "exempt": false,
     "status": "judged"
    },
@@ -1563,16 +1564,7 @@
     "title": "外為：英ポンド、207円03銭前後とポンド安・円高で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.26,
-    "exempt": false,
-    "status": "judged"
-   },
-   {
-    "guid": "508ddb875c519622942e7325b954564e9fd61fab",
-    "title": "外為：カナダドル、112円11銭前後と小幅なカナダドル安・円高で推移",
-    "category": "macro",
-    "label": "domestic",
-    "confidence": 0.22,
+    "confidence": 0.28,
     "exempt": false,
     "status": "judged"
    },
@@ -1586,11 +1578,20 @@
     "status": "judged"
    },
    {
+    "guid": "508ddb875c519622942e7325b954564e9fd61fab",
+    "title": "外為：カナダドル、112円11銭前後と小幅なカナダドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.26,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
     "guid": "47f04b7de54aaa93f61395c6eb3c40c0e784c8e6",
     "title": "外為：NZドル、86円24銭前後とNZドル安・円高で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.26,
+    "confidence": 0.14,
     "exempt": false,
     "status": "judged"
    },
@@ -1608,7 +1609,7 @@
     "title": "外為：NZドル、86円17銭前後とNZドル安・円高で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.34,
+    "confidence": 0.19,
     "exempt": false,
     "status": "judged"
    },
@@ -1617,7 +1618,7 @@
     "title": "外為：ブラジルレアル、28円12銭前後と小幅なレアル高・円安で推移",
     "category": "macro",
     "label": "foreign_impact",
-    "confidence": 0.38,
+    "confidence": 0.34,
     "exempt": false,
     "status": "judged"
    },
@@ -1625,8 +1626,8 @@
     "guid": "8088e3f54ea2badf68f49af838d0f8227fa22213",
     "title": "外為：スイスフラン、185円70銭前後とフラン安・円高で推移",
     "category": "macro",
-    "label": "foreign_impact",
-    "confidence": 0.34,
+    "label": "domestic",
+    "confidence": 0.26,
     "exempt": false,
     "status": "judged"
    },
@@ -1634,7 +1635,7 @@
     "guid": "2cc89ba191ee87450a27653156d49033cfaa141a",
     "title": "外為：カナダドル、111円96銭前後とカナダドル安・円高で推移",
     "category": "macro",
-    "label": "domestic",
+    "label": "foreign_impact",
     "confidence": 0.24,
     "exempt": false,
     "status": "judged"
@@ -1643,8 +1644,8 @@
     "guid": "d1e4639b168fb88f716a625c6af51a57c21d568a",
     "title": "外為：英ポンド、206円81銭前後とポンド安・円高で推移",
     "category": "macro",
-    "label": "foreign_impact",
-    "confidence": 0.2,
+    "label": "domestic",
+    "confidence": 0.31,
     "exempt": false,
     "status": "judged"
    },
@@ -1653,7 +1654,7 @@
     "title": "外為：豪ドル、103円73銭前後と豪ドル安・円高で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.48,
+    "confidence": 0.56,
     "exempt": false,
     "status": "judged"
    },
@@ -1668,7 +1669,7 @@
    }
   ],
   "late": 0,
-  "seconds": 10.5,
+  "seconds": 15.8,
   "categories": null
  },
  "brokers": {
