@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-16",
-  "collected_at": "2026-12-17T04:06:23+09:00",
+  "as_of": "2026-12-17",
+  "collected_at": "2026-12-17T16:12:10+09:00",
   "sessions": {
-    "kr": "2026-12-16",
-    "us": "2026-12-15"
+    "kr": "2026-12-17",
+    "us": "2026-12-16"
   },
   "complete": true,
   "missing": [],
@@ -12,12 +12,12 @@
     "005930.KS": {
       "name": "삼성전자",
       "currency": "KRW",
-      "price": 174000.0,
-      "price_date": "2026-12-16",
-      "observed_at": "2026-12-16T16:14:17+09:00",
-      "chg_20d_pct": -10.63,
-      "pct_from_52w_high": -51.11,
-      "market_cap": 1133075320799232.0,
+      "price": 179000.0,
+      "price_date": "2026-12-17",
+      "observed_at": "2026-12-17T16:12:10+09:00",
+      "chg_20d_pct": -9.09,
+      "pct_from_52w_high": -49.71,
+      "market_cap": 1165634930999296.0,
       "eps_fy0": 47394.066,
       "eps_fy1": 75393.29,
       "eps_fy1_low": 59021.707,
@@ -26,8 +26,8 @@
       "bvps": 98030.17,
       "bvps_as_of": "2026-Q2",
       "bvps_source": "dart",
-      "pb": 1.77,
-      "pe_fy1": 2.31,
+      "pb": 1.83,
+      "pe_fy1": 2.37,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
@@ -39,10 +39,10 @@
         "band2": 272936
       },
       "position": {
-        "vs_weighted_pct": -56.6,
-        "vs_base_pct": -49.9,
-        "upside_bull_pct": 297.9,
-        "downside_bear_pct": -14.4,
+        "vs_weighted_pct": -55.4,
+        "vs_base_pct": -48.5,
+        "upside_bull_pct": 286.8,
+        "downside_bear_pct": -16.8,
         "in_band1": true,
         "in_band2": true
       }
@@ -50,37 +50,37 @@
     "000660.KS": {
       "name": "SK하이닉스",
       "currency": "KRW",
-      "price": 1176000.0,
-      "price_date": "2026-12-16",
-      "observed_at": "2026-12-16T16:14:17+09:00",
-      "chg_20d_pct": 4.79,
-      "pct_from_52w_high": -58.92,
-      "market_cap": 829283828236288.0,
-      "eps_fy0": 358591.6,
-      "eps_fy1": 529541.7,
-      "eps_fy1_low": 387400.8,
+      "price": 1224000.0,
+      "price_date": "2026-12-17",
+      "observed_at": "2026-12-17T16:12:10+09:00",
+      "chg_20d_pct": 5.47,
+      "pct_from_52w_high": -57.25,
+      "market_cap": 863132129951744.0,
+      "eps_fy0": 360625.56,
+      "eps_fy1": 533375.7,
+      "eps_fy1_low": 423236.0,
       "eps_fy1_high": 877791.0,
       "eps_fy1_analysts": 38.0,
       "bvps": 433817.66,
       "bvps_as_of": "2026-Q3",
       "bvps_source": "dart",
-      "pb": 2.71,
-      "pe_fy1": 2.22,
+      "pb": 2.82,
+      "pe_fy1": 2.29,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
-        "bull": 4414477,
-        "base": 2096907,
-        "bear": 823942,
-        "weighted": 2473937,
-        "band1": 1979150,
-        "band2": 1682277
+        "bull": 4431347,
+        "base": 2105189,
+        "bear": 827057,
+        "weighted": 2483503,
+        "band1": 1986802,
+        "band2": 1688782
       },
       "position": {
-        "vs_weighted_pct": -52.5,
-        "vs_base_pct": -43.9,
-        "upside_bull_pct": 275.4,
-        "downside_bear_pct": -29.9,
+        "vs_weighted_pct": -50.7,
+        "vs_base_pct": -41.9,
+        "upside_bull_pct": 262.0,
+        "downside_bear_pct": -32.4,
         "in_band1": true,
         "in_band2": true
       }
@@ -88,12 +88,12 @@
     "MU": {
       "name": "Micron",
       "currency": "USD",
-      "price": 743.26,
-      "price_date": "2026-12-15",
-      "observed_at": "2026-12-17T04:06:23+09:00",
-      "chg_20d_pct": 3.37,
-      "pct_from_52w_high": -38.73,
-      "market_cap": 907493441536.0,
+      "price": 801.79,
+      "price_date": "2026-12-16",
+      "observed_at": "2026-12-17T16:12:10+09:00",
+      "chg_20d_pct": 12.54,
+      "pct_from_52w_high": -33.91,
+      "market_cap": 909978894336.0,
       "eps_fy0": 175.04932,
       "eps_fy1": 203.7682,
       "eps_fy1_low": 128.49,
@@ -102,8 +102,8 @@
       "bvps": 122.35,
       "bvps_as_of": "2026-08-31",
       "bvps_source": "yfinance",
-      "pb": 6.07,
-      "pe_fy1": 3.65,
+      "pb": 6.55,
+      "pe_fy1": 3.93,
       "next_earnings_date": "2026-12-17",
       "fair_value": {
         "method": "blended",
@@ -115,12 +115,12 @@
         "band2": 779
       },
       "position": {
-        "vs_weighted_pct": -35.1,
-        "vs_base_pct": -22.7,
-        "upside_bull_pct": 180.0,
-        "downside_bear_pct": -52.0,
+        "vs_weighted_pct": -30.0,
+        "vs_base_pct": -16.7,
+        "upside_bull_pct": 159.5,
+        "downside_bear_pct": -55.5,
         "in_band1": true,
-        "in_band2": true
+        "in_band2": false
       }
     }
   }
