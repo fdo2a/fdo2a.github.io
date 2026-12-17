@@ -3,11 +3,11 @@
  "market": "kr",
  "span": "daily",
  "report_date": "2026-12-17",
- "status": "error",
- "reason": "fetch_incomplete",
+ "status": "none",
+ "reason": "verify_rejected",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-17T15:12:23+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-17T15:30:42+00:00",
  "cutoff_at": "2026-12-17T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 515,
+  "harvest": 516,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "discovery": "truncated",
   "hosts": {
    "ytn": "short",
@@ -46,13 +46,26 @@
    "newsis": "ok"
   },
   "notes": [
-   "discover:515"
+   "discover:516"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 15343,
-   "out": 6045
+   "in": 30571,
+   "out": 9435
+  },
+  "grounded": {
+   "claims": "3/3",
+   "pairs": "1/1",
+   "obs": "7/7"
+  },
+  "verified": {
+   "pairs": 0,
+   "claims": 0,
+   "obs": 7,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
   }
  },
  "event": {
@@ -60,5 +73,5 @@
   "query": "휴전 미중 연장할",
   "trigger": []
  },
- "content_hash": "82fb4af7c7f90980"
+ "content_hash": "a74c03cc8c000077"
 }
