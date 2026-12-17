@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-17T13:49:00+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-17T14:29:43+00:00",
  "cutoff_at": "2026-12-17T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 557,
+  "harvest": 544,
   "candidates": 1,
   "articles": [
    6
@@ -33,26 +33,26 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
    "kmib": "ok",
    "sedaily": "ok",
-   "fnnews": "ok",
    "ytn": "short",
    "kbs": "short",
    "edaily": "ok",
    "inews24": "ok",
-   "nocut": "ok"
+   "nocut": "ok",
+   "fnnews": "ok"
   },
   "notes": [
-   "discover:557"
+   "discover:544"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 15480,
-   "out": 6297
+   "in": 15508,
+   "out": 6593
   }
  },
  "event": {
@@ -60,5 +60,5 @@
   "query": "휴전 연장할 미중",
   "trigger": []
  },
- "content_hash": "41094de5d66a1d2d"
+ "content_hash": "235cf960be6d070a"
 }
