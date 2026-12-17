@@ -1,0 +1,354 @@
+{
+ "report_date": "2026-12-17",
+ "market": "kr",
+ "collected_utc": "2026-12-17T09:15:14+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-15T22:44:03+00:00",
+  "kwusa": "2026-12-16T01:29:00+00:00",
+  "lim_econ": "2026-12-15T22:43:44+00:00",
+  "d_ticker": "2026-12-16T02:56:08+00:00",
+  "aethersemiconductor": "2026-12-16T01:11:29+00:00",
+  "FastStockNews": "2026-12-16T03:24:30+00:00",
+  "FastStockNewsUSA": "2026-12-16T01:01:32+00:00",
+  "insidertracking": "2026-12-16T03:09:57+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-15T22:44:03+00:00",
+   "last_id": 3034,
+   "last_dt": "2026-12-16T22:44:38+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-16T01:29:00+00:00",
+   "last_id": 61953,
+   "last_dt": "2026-12-17T00:52:13+00:00",
+   "read": 4
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-15T22:43:44+00:00",
+   "last_id": 2170,
+   "last_dt": "2026-12-16T22:43:59+00:00",
+   "read": 2
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-16T02:56:08+00:00",
+   "last_id": 4486,
+   "last_dt": "2026-12-17T09:10:40+00:00",
+   "read": 19
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-16T01:11:29+00:00",
+   "last_id": 27785,
+   "last_dt": "2026-12-17T07:22:42+00:00",
+   "read": 43
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-16T03:24:30+00:00",
+   "last_id": 129652,
+   "last_dt": "2026-12-17T08:42:14+00:00",
+   "read": 91
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-16T01:01:32+00:00",
+   "last_id": 25389,
+   "last_dt": "2026-12-17T04:40:13+00:00",
+   "read": 14
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-16T03:09:57+00:00",
+   "last_id": 71922,
+   "last_dt": "2026-12-17T09:07:14+00:00",
+   "read": 96
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27768",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-16T22:30:42+00:00",
+   "url": "https://t.me/aethersemiconductor/27768",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 하원 민주당이 하킴 제프리스 원내대표와 AI 및 혁신경제위원회를 중심으로 2027년 제120대 의회에서 추진할 AI 입법 방향을 담은 'AI 권리장전' 정책 프레임워크를 발표했다. 프론티어 모델의 출시 전 안전성 심사와 독립 감사, 중대 보안사고 공개, 재귀적 자기개선·사이버·핵·생화학 역량에 대한 정부 직접 심사 등이 포함됐다. 또 데이터센터의 지역사회 거부권 보장, 전력·용수 비용 부담, 세제 혜택 폐지, AI 토큰 부담금 도입 등도 제시됐다. 다만 이는 구체적 법안이나 확정된 규제가 아닌 정책 구상 단계이며, 토큰 부담금의 요율과 부과 방식은 아직 밝혀지지 않았다는 점이 함께 전해졌다."
+  },
+  {
+   "id": "FastStockNews/129592",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-16T22:41:02+00:00",
+   "url": "https://t.me/FastStockNews/129592",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 증시에서 반도체 종목들이 급등했다는 소식이 전해졌다. 마이크론의 대규모 계약과 중국 대상 반도체 수출에 대한 기대가 강세를 이끌었고, 광통신 업체 시에나는 AI 광통신 수요 확대 기대감에 13% 올랐다. AI반도체 세레브라스는 증권사들의 호평과 높은 목표주가 제시로 폭등했으며, 데이터센터 관련주 흐름 속에서는 자빌의 실적 호재가 코어위브의 급등으로 이어졌다는 전망이 나왔다."
+  },
+  {
+   "id": "lim_econ/2170",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-16T22:43:59+00:00",
+   "url": "https://t.me/lim_econ/2170",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "오늘 개장 전 주요 시장 소식으로는 미국 소비와 제조업 지표가 엇갈린 가운데 연준 추가 인상 가능성이 거론됐고, 보우먼 부의장이 인플레이션 억제를 최우선 과제로 강조했다는 점이 전해졌다. 월가 운용사들은 고금리 이후 미국채 비중을 늘리는 흐름을 보였으며, 앤트로픽의 대규모 차입과 삼성전자의 미국 투자처럼 반도체 확보 경쟁도 가속하고 있다는 시각이다. 한편 스텔란티스가 협력업체 대금 지급을 미뤄 주가가 급락했고, 무디스가 신용등급 전망을 낮추면서 투기등급 강등 우려가 커졌다는 의견이 제기됐다."
+  },
+  {
+   "id": "hedgecat0301/3034",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-16T22:44:38+00:00",
+   "url": "https://t.me/hedgecat0301/3034",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "키움증권 한지영 애널리스트는 미국 증시의 AI주 강세와 대중 반도체 수출 확대 기대를 근거로 국내 증시도 반도체와 IT 하드웨어를 중심으로 오를 것으로 본다. 마이크론 실적에서는 다음 분기 가이던스와 마진율 전망이 핵심이라고 짚었다. 외국인의 반도체 순매도 강도가 전일 크게 줄어드는 등 쏠림 리스크가 완화되는 조짐이 보인다고 진단했다. 다만 하이퍼스케일러 투자 지속성 우려는 1월 말 4분기 실적 시즌을 거쳐야 가라앉을 것으로 보고, 코스피 5,000pt 부근에서는 매도보다 보유 전략을 유지해야 한다고 강조했다."
+  },
+  {
+   "id": "d_ticker/4472",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-16T22:53:48+00:00",
+   "url": "https://t.me/d_ticker/4472",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+    "basis": "link"
+   },
+   "article_date": "2026-12-16",
+   "summary_note": "분량 벗어남 229자"
+  },
+  {
+   "id": "d_ticker/4473",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-16T23:18:51+00:00",
+   "url": "https://t.me/d_ticker/4473",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성이 미국에 첨단패키징 시설까지 구축한다는 소식이 전해졌다. 총 투자액 1,330억 달러 가운데 750억 달러는 테일러에 짓는 팹 3기에 투입되며, 이곳에서 2나노미터 공정의 첨단 로직 칩을 생산하고 첨단 패키징 공장도 지원할 계획이라고 한다. 삼성이 화요일자 성명에서 밝힌 내용이다."
+  },
+  {
+   "id": "aethersemiconductor/27770",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T00:22:14+00:00",
+   "url": "https://t.me/aethersemiconductor/27770",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "씨티는 클라우드플레어가 미국 선도 AI 기업과 맺은 7년간 86억 달러 이상 규모 계약을 두고, FCF 감소와 고객 집중, 설비 구축 리스크 같은 우려가 네오클라우드로 보는 인식을 키우고 있다고 짚었다. 그러면서도 CPU 중심 구성이 엣지에서 에이전틱 AI를 구동하는 인프라 입지를 강화하는 신호라는 시각을 내놓았다. 거래 ROIC가 아카마이의 유사 계약보다 우위에 있다는 판단에 따라 투자의견 매수를 유지하고 목표주가를 450달러로 올렸다. 하드웨어만 떼어 봐도 수익성이 매력적이라고 보았으며, 보수적 가정에서도 ROIC를 10%대 중반으로 추정했다. 여기에 핵심 사업의 성장 동력까지 더해 40~45% 이상의 매출 성장 궤적을 예상하는 견해를 밝혔다."
+  },
+  {
+   "id": "FastStockNews/129611",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-17T00:40:32+00:00",
+   "url": "https://t.me/FastStockNews/129611",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "HK이노엔은 위식도역류질환 치료제 케이캡(tegoprazan)의 유럽 47개국 내 기술이전 및 독점판매권을 이탈리아 제약사 A. Menarini International Licensing S.A.에 넘기는 계약을 2026년 12월 17일 체결했다고 공시했다. 계약기간은 각 국가별 제품 최초 발매일로부터 20년이며, 계약금은 최대 5억2950만 유로(약 7631억원)로 제시됐다. 계약금 전액은 단계별 마일스톤으로 구성됐고, 별도로 순매출에 따른 경상기술료도 받는다. 다만 수익 인식은 임상시험과 품목허가 결과에 따라 달라질 수 있으며, 상대방의 개발 중단이나 정보 미제공 시 후속 마일스톤을 받지 못하거나 사실을 뒤늦게 파악할 가능성이 있다는 점도 함께 짚었다."
+  },
+  {
+   "id": "FastStockNews/129613",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-17T00:47:30+00:00",
+   "url": "https://t.me/FastStockNews/129613",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "중국에서 간첩 혐의로 구금됐던 삼성전자 출신 한국인 반도체 엔지니어가 체포 약 3년 만에 징역 8년을 선고받았다는 소식이 전해졌다. 그는 중국 반도체 기업 CXMT의 내부 정보를 한국 국가정보원에 넘긴 혐의를 받고 있다. 이와 관련해 중국의 반간첩법 적용 범위가 넓어진 상황에서 한중 반도체 기술 경쟁과 정보 유출을 둘러싼 긴장이 커지고 있다는 시각이 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27776",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T01:11:45+00:00",
+   "url": "https://t.me/aethersemiconductor/27776",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미네베아미츠미는 카이누마 회장이 AI 서버·휴머노이드용 부품 전망이 1~2년 안에 뚜렷해질 것이라고 밝혔다고 전했다. 회장은 AI 서버용 외경 8mm 볼베어링과 휴머노이드용 외경 4mm 볼베어링의 수요가 강하다고 설명했으며, 4mm 제품은 프리미엄 가격 대신 재료비 절감으로 수익성을 높이고 중국 업체와 경쟁하며 지배적 점유율을 노린다는 구상이라고 한다. 이는 회사의 자동화 확대와 필리핀 공장을 활용한 핸드 모듈 사업 확장 시도와 맞물린 긍정적 성장 시각으로 제시됐다. 다만 AS 부문은 자동차 사업 부진으로 실적 개선이 더디다는 점도 함께 짚였다."
+  },
+  {
+   "id": "aethersemiconductor/27777",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T01:12:25+00:00",
+   "url": "https://t.me/aethersemiconductor/27777",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "니덱은 상반기 매출 1조 5,349억 엔, 영업이익 1,621억 엔으로 가이던스를 넘었고 FY2026 가이던스도 올렸다는 소식이 전해졌다. 다만 일회성 이익이 약 445억 엔 포함된 수치이며 하반기 영업이익은 879억 엔으로 예상된다는 점이 짚였다. 이에 대해 증권사는 사업별 세부 내용이 공개되지 않았고 AI 데이터센터 수요 둔화 우려로 관련주 밸류에이션도 낮아져 아직 강세로 돌아서기는 이르다는 신중한 시각을 유지했다. 한편 감사인은 분기·상반기 재무제표 검토에서도 결론을 표명하지 않았고, 특별주의종목 지정 해제 요건 중 수익성 요건은 이번 심사에서 충족이 어렵다는 의견이 제시됐다."
+  },
+  {
+   "id": "FastStockNews/129620",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-17T02:03:34+00:00",
+   "url": "https://t.me/FastStockNews/129620",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-17",
+   "summary_ko": "솔트룩스가 오픈AI와 엔비디아가 참여한 AI 표준 협력체에 합류했으며, 이를 토대로 AI 에이전트를 통합 클라우드 환경에서 실증한다는 소식이다. 본문이 없어 협력의 구체적인 내용과 실증 범위, 기대 효과는 확인되지 않는다. 다만 이번 참여가 국내 AI 기업의 기술 경쟁력을 끌어올리는 계기가 될 수 있다는 시각이 있을 수 있으나, 원문에서는 이에 대한 평가를 찾아볼 수 없다."
+  },
+  {
+   "id": "d_ticker/4480",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-17T06:50:07+00:00",
+   "url": "https://t.me/d_ticker/4480",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "TSMC가 애리조나 5공장에 이어 텍사스에 226억 달러 투자 계획을 내놓으면서 텍사스주는 직접 보조금 2억 6200만 달러와 재산세 감면 3억 5400만 달러를 제공하기로 했다. 연방 의회에서는 CHIPS 법안의 세액공제 조항(AMIC)만 떼어내 2031년까지 국내 팹 투자에 세액공제를 주는 법안이 초당적으로 추진되고 있다. 반면 데이터센터는 연방 재정지원이 없고, 주정부 세제 혜택 철회와 연방 차원의 누진세 도입 논의 같은 역풍을 맞고 있다. 오하이오주는 판매세 면제에 따른 세수 손실이 예상의 10배를 넘는 16억 달러로 불어나자 신규 혜택을 중단했고, 민주당 의원들은 데이터센터 전력 사용량에 누진세를 매기자는 과세법을 발의했다. 이런 차이는 일자리 창출, 제조 생태계 부흥, 국가 안보라는 명분이 반도체 산업에서 더 강하다는 점에서 비롯된다는 시각이다."
+  },
+  {
+   "id": "d_ticker/4481",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-17T07:16:33+00:00",
+   "url": "https://t.me/d_ticker/4481",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 메모리반도체 기업 CXMT가 통신장비업체 ZTE 지분 3%를 26.4억 홍콩달러에 취득하는 소식이 전해졌다. ZTE는 CXMT를 대상으로 제3자 배정 유상증자를 추진하며 조달 자금을 AI 컴퓨트 제품 연구개발에 전액 투입할 계획이다. 앞서 7월 CXMT의 과창판 상장 당시 ZTE가 1.58억 위안을 출자한 적이 있어, 두 회사는 지분 관계를 바탕으로 CXMT 메모리 우선 채택과 AI 서버 개발을 함께 추진해 온 것으로 알려졌다. 이를 두고 미국의 대중 첨단기술 수출 규제가 강화되는 상황에서 자체 풀스택을 갖춘 화웨이와 달리 외부 업체에 의존해 온 ZTE가 CXMT와 상호 출자로 연대해 독자적인 밸류체인을 구축하려는 구상이라는 시각이 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27783",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T07:21:28+00:00",
+   "url": "https://t.me/aethersemiconductor/27783",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "키옥시아의 목표주가를 43,500엔에서 24,000엔으로 낮추되 매수 의견은 유지한다는 씨티의 평가가 전해졌다. 씨티는 데이터센터 문의가 여전히 활발하고 FY3/28 기준 FCF 수익률이 약 50%에 이를 만큼 주가가 과도하게 저평가됐다고 보며, 주주환원 격차가 해소되면 할인도 사라질 것이라는 시각을 밝혔다. 다만 10~12월 가이던스 부진과 추가 자사주 매입 부재로 주가 할인이 커졌다는 점도 함께 짚었다. 씨티는 FY3/27 3분기 실적이 전 분기 대비 성장 둔화처럼 보이지만 출하 시기 조정과 eSSD 비중 확대에 따른 영향이라는 의견을 내놓았다. 또한 FY3/28에는 자사주 매입 5.5조 엔이 추가로 이뤄질 것이라는 전망과 함께, SK하이닉스 지분 일부를 할인가에 자사주로 사들이는 방안을 현실적 해법으로 제시했다."
+  },
+  {
+   "id": "FastStockNews/129651",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-17T08:00:55+00:00",
+   "url": "https://t.me/FastStockNews/129651",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "이투데이",
+    "url": "https://www.etoday.co.kr/news/view/2662342",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "스페이스X가 AI 사업에 쓸 반도체 물량을 선점하려고 삼성전자와 SK하이닉스 출신을 우대하는 조달 전문가를 뽑고 있는 것으로 확인됐다. 스타링크 반도체 전자부품 부문의 선임 글로벌 공급망 관리자 채용으로, 텍사스주 배스트럽과 워싱턴주 레드먼드에서 모집한다. 우대 대상에는 삼성전자와 SK하이닉스, 마이크론테크놀로지의 메모리 제조사 근무 경험자와 하이퍼스케일러, AI 인프라 기업 경력자가 포함됐다. 담당 업무는 가격 경쟁력과 공급 물량 확보, 우선 배정 협상, 생산능력 계획 협의, 공급망 위험 점검 등이다. 기본 자격은 반도체와 메모리, 데이터센터 인프라 분야 글로벌 공급망 관리 및 조달 경력 7년 이상이다. 업무 범위가 스페이스X의 AI 사업 전반의 수요 예측과 물량 배분까지 닿아 있다는 점이 눈에 띈다. 메모리 공급난이 길어지면서 주요 AI 기업들이 삼성전자 공장 인근에 직원을 상주시키는 등 물량 확보전이 치열해진 상황이다. 한편 로이터통신은 스페이스X가 브로드컴과 자체 AI 반도체를 공동 개발해 2028년 중반 생산에 나설 계획이라고 보도했으나, 머스크는 사실이 아니라고 부인했다."
+  },
+  {
+   "id": "d_ticker/4486",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-17T09:10:40+00:00",
+   "url": "https://t.me/d_ticker/4486",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "곽노정 SK하이닉스 사장이 17일 D램과 낸드플래시의 현물 가격이 최근 내렸지만 회사의 계약 가격은 낮아지지 않았다는 취지로 발언한 것으로 전해졌다. 현물 시세 하락이 곧바로 회사 실적이나 공급 계약 가격으로 이어지지는 않는다는 시각을 드러낸 셈이다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-17",
+  "collected_at": "2026-12-17T18:16:56+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 17,
+  "summarized": 16,
+  "summary_failed": 1,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
