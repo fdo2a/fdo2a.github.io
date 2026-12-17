@@ -1,0 +1,52 @@
+{
+ "section": "kr",
+ "date": "2026-12-17",
+ "request_id": "kr-2026-12-17-b0583440c94e",
+ "draft_sha": "2ec1dac95cf38dc1d438da7409d15bb28be29b66",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": true,
+ "accuracy_findings": 2,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 6,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-17T11:05:50Z",
+ "facts_done": true,
+ "final_sha256": "bdb95cc07a3e263bed3f11086611bb7422b05827de39b87eeab53fd7b52e2f1e",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "거래와 가격이 같은 방향이었다",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
