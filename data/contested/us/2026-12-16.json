@@ -5,10 +5,10 @@
  "report_date": "2026-12-16",
  "status": "none",
  "reason": "analysis_unverified",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-17T16:13:23+00:00",
- "cutoff_at": "2026-12-17T16:13:23+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-17T17:28:57+00:00",
+ "cutoff_at": "2026-12-17T17:28:57+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "53d8bfc4c36c9f11272f462b83d01ebb578bf4e6e5fdc0d80362cb0d3a2c5c64"
  },
  "counts": {
-  "harvest": 210,
+  "harvest": 209,
   "candidates": 1,
   "articles": [
    5
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 6,
+  "runs": 7,
   "tokens": {
-   "in": 74907,
-   "out": 23312
+   "in": 46662,
+   "out": 15605
   },
   "discovery": "throttled",
   "hosts": {
@@ -44,32 +44,42 @@
   "notes": [],
   "gdelt": "throttled",
   "grounded": {
-   "claims": "6/6",
-   "pairs": "3/3",
-   "obs": "8/8"
+   "claims": "8/8",
+   "pairs": "4/4",
+   "obs": "7/7"
   },
   "verified": {
-   "pairs": 2,
-   "claims": 4,
-   "obs": 8,
+   "pairs": 3,
+   "claims": 6,
+   "obs": 6,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
+    "edges[1]",
+    "edges[2]",
     "memo[2]",
+    "structure",
+    "variables[0]",
     "variables[1]",
+    "variables[2]",
     "worry.moderate[0]",
-    "worry.most[0]"
+    "worry.unlikely[0]"
    ],
-   "outcome": "partial",
+   "outcome": "skipped_ratio",
    "remaining": [
-    "structure:unverified",
-    "edges[1]:unverified",
-    "memo[1]:unverified",
-    "worry.most[0]:unverified",
-    "worry.unlikely[1]:unverified"
+    "structure:dangling",
+    "variables[0]:unverified",
+    "variables[1]:dangling",
+    "variables[2]:unverified",
+    "edges[1]:dangling",
+    "edges[2]:unverified",
+    "memo[2]:unverified",
+    "memo[2]:dangling",
+    "worry.moderate[0]:dangling",
+    "worry.unlikely[0]:dangling"
    ]
   }
  },
@@ -79,11 +89,16 @@
   "trigger": []
  },
  "problems": [
-  "structure:unverified",
-  "edges[1]:unverified",
-  "memo[1]:unverified",
-  "worry.most[0]:unverified",
-  "worry.unlikely[1]:unverified"
+  "structure:dangling",
+  "variables[0]:unverified",
+  "variables[1]:dangling",
+  "variables[2]:unverified",
+  "edges[1]:dangling",
+  "edges[2]:unverified",
+  "memo[2]:unverified",
+  "memo[2]:dangling",
+  "worry.moderate[0]:dangling",
+  "worry.unlikely[0]:dangling"
  ],
- "content_hash": "9870626123ce959b"
+ "content_hash": "638ac9f97428adf9"
 }
