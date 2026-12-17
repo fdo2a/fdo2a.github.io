@@ -1,0 +1,15 @@
+collect_kr_data.py output, kr/data commit 83bcb41 (2026-12-17 09:17:09 UTC, collected_at 2026-12-17T18:11:04+09:00, post-close)
+KOSPI close 5153.66 (+2.26%), open 5192.30, high 5192.30, low 5103.24, prev close 5039.69
+KOSPI 30-min path (Naver 분봉): 09:00 5176.10, 10:30 5113.69, 12:30 5119.29, 14:00 5121.08, 15:00 5145.31, 15:30 5153.09
+KOSDAQ close 743.46 (+1.49%), prev close 732.52
+KOSPI investor net buy (억원, 2026-12-17 당일 잠정): individual -4048, foreign -4542, institution +8380
+KOSPI foreign net buy by date (억원): 12-11 -26647, 12-14 -9626, 12-15 -28033, 12-16 -9316 (갱신; 발행 때 잠정 -9281), 12-17 -4542 (당일 잠정)
+12-11~12-17 five-session sum: -78164 (= -26647 - 9626 - 28033 - 9316 - 4542); foreign net sell 12-04 through 12-17 ten consecutive sessions
+KOSDAQ investor net buy 12-17 (억원, 당일 잠정): individual -1326, foreign +325, institution +890
+movers: SK하이닉스 +4.08%, 삼성전자 +2.87%, LG씨엔에스 +6.72%, 삼성에스디에스 +6.97%, 삼성화재 +8.49%, 현대해상 +15.14%, DB손해보험 +5.52%, 한화에어로스페이스 -3.21%, 삼성SDI -2.27%
+sector ETF 1D: 반도체 +4.08%, 건설 +2.62%, 증권 +2.51%, 로봇 +1.32%, 은행 +1.11%, 소프트웨어 +1.10%, 2차전지 -1.05%, 방산 -1.77%
+ECOS 2026-12-17: 국고채 3년 3.510% (+3.5bp), 10년 3.645% (+7.2bp), 10y-3y 13.5bp (+3.7bp), CD 91일 3.42%, AA- 3년 4.199% (+2.8bp), 기준금리 3.25%
+USD/KRW intraday (yfinance): high 1354.46 (10:30), low 1344.38 (15:00), close 1346.28 (15:30 KST)
+US prev session 2026-12-16: S&P 500 +1.17%, Nasdaq +1.48%, Dow +0.43%; US futures during KR session ES +0.51%, NQ +1.04%
+Asia 12-17: 닛케이 +2.99%, 대만가권 +3.80%, 항셍 -0.38%, 상해종합 -0.17%
+kr_stance_eval: 12-16 invalidation KOSPI above 5106 — close 5153.66, breached (verdict 무효화)
