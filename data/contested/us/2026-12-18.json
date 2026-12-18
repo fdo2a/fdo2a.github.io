@@ -6,9 +6,9 @@
  "status": "none",
  "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-18T22:36:26+00:00",
- "cutoff_at": "2026-12-18T22:36:26+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-18T23:41:39+00:00",
+ "cutoff_at": "2026-12-18T23:41:39+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -22,78 +22,64 @@
  },
  "counts": {
   "harvest": 214,
-  "candidates": 2,
+  "candidates": 1,
   "articles": [
-   2,
    5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 43797,
-   "out": 13463
+   "in": 67047,
+   "out": 16535
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
-   "theguardian.com": "ok",
-   "bbc.co.uk": "ok",
-   "aljazeera.com": "ok"
+   "aljazeera.com": "ok",
+   "bbc.co.uk": "ok"
   },
   "notes": [],
   "gdelt": "throttled",
   "grounded": {
-   "claims": "6/6",
-   "pairs": "3/3",
-   "obs": "8/8"
+   "claims": "4/4",
+   "pairs": "2/2",
+   "obs": "7/7"
   },
   "verified": {
    "pairs": 2,
    "claims": 4,
-   "obs": 8,
-   "strict_pairs": 1,
+   "obs": 7,
+   "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
-    "edges[1]",
-    "edges[2]",
-    "memo[2]",
-    "structure",
-    "worry.moderate[0]",
-    "worry.most[0]",
-    "worry.unlikely[0]"
+    "edges[2]"
    ],
-   "outcome": "skipped_ratio",
+   "outcome": "partial",
    "remaining": [
-    "structure:unverified",
-    "edges[1]:unverified",
+    "variables[0]:unverified",
+    "edges[0]:unverified",
     "edges[2]:unverified",
-    "edges[2]:dangling",
-    "memo[2]:dangling",
-    "worry.most[0]:unverified",
-    "worry.moderate[0]:dangling",
+    "worry.moderate[0]:unverified",
     "worry.unlikely[0]:unverified"
    ]
   }
  },
  "event": {
   "topic_ko": "엔비디아 칩 대중국 우회 수출과 상무부 엔티티 리스트 집행 책임 논란",
-  "query": "nvidia lutnick entities",
+  "query": "nvidia lutnick hearing",
   "trigger": []
  },
  "problems": [
-  "structure:unverified",
-  "edges[1]:unverified",
+  "variables[0]:unverified",
+  "edges[0]:unverified",
   "edges[2]:unverified",
-  "edges[2]:dangling",
-  "memo[2]:dangling",
-  "worry.most[0]:unverified",
-  "worry.moderate[0]:dangling",
+  "worry.moderate[0]:unverified",
   "worry.unlikely[0]:unverified"
  ],
- "content_hash": "7216d090ad406602"
+ "content_hash": "e630ee36a84f3a69"
 }
