@@ -1,0 +1,24 @@
+import json
+rows={}
+for l in open('data/history/market.jsonl'):
+    r=json.loads(l); rows[r['report_date']]=r
+def px(d,key):
+    g,n=key.split('/'); return rows[d][g][n]
+def ret(a,b,keys):
+    v=[px(b,k)/px(a,k)-1 for k in keys]; return sum(v)/len(v)*100
+SPX=['indices/S&P 500']
+POWER=['ai_infra/GE Vernova','ai_infra/Vertiv']; OPT=['ai_infra/Marvell','ai_infra/Coherent','ai_infra/Lumentum']
+NV=['memory/Nvidia']; MU=['memory/Micron']; DISK=['memory/Seagate','memory/Western Digital']
+SUP=MU+DISK+POWER+OPT; TECH=['sectors/Technology']
+for d in ('2026-12-11','2026-12-14','2026-12-16','2026-12-17','2026-12-18'):
+    print(d,{k:px(d,k) for k in SPX+NV+MU+DISK+POWER+OPT+TECH})
+print('H1 12/11->12/18 power',round(ret('2026-12-11','2026-12-18',POWER),3),'optics',round(ret('2026-12-11','2026-12-18',OPT),3),'diff',round(ret('2026-12-11','2026-12-18',POWER)-ret('2026-12-11','2026-12-18',OPT),3),'spx',round(ret('2026-12-11','2026-12-18',SPX),3))
+for k in POWER+OPT: print('  ',k,round(ret('2026-12-11','2026-12-18',[k]),3))
+print('H1 day 12/18 power',round(ret('2026-12-17','2026-12-18',POWER),3),'optics',round(ret('2026-12-17','2026-12-18',OPT),3))
+n=ret('2026-12-14','2026-12-18',NV); s=ret('2026-12-14','2026-12-18',SPX); su=ret('2026-12-14','2026-12-18',SUP); t=ret('2026-12-14','2026-12-18',TECH)
+print('H2 12/14->12/18 nvda',round(n,3),'spx',round(s,3),'diff',round(n-s,3),'sup8',round(su,3),'sup-nvda',round(su-n,3),'tech',round(t,3))
+for k in SUP: print('  ',k,round(ret('2026-12-14','2026-12-18',[k]),3))
+m=ret('2026-12-17','2026-12-18',MU); s1=ret('2026-12-17','2026-12-18',SPX); dk=ret('2026-12-17','2026-12-18',DISK)
+print('H3 12/17->12/18 mu',round(m,3),'spx',round(s1,3),'diff',round(m-s1,3),'disk',round(dk,3))
+e16=rows['2026-12-16']['fx']['EUR/USD']; e18=rows['2026-12-18']['fx']['EUR/USD']
+print('H4 eur 12/16',e16,'12/18',e18,'pct',round((e18/e16-1)*100,3),'brent16',rows['2026-12-16']['commodities']['Brent'],'brent18',rows['2026-12-18']['commodities']['Brent'],'basis18',rows['2026-12-18']['basis'])

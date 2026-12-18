@@ -1,0 +1,22 @@
+import json
+rows=[json.loads(l) for l in open('data/history/market.jsonl')]
+rows=[r for r in rows if r['report_date']<='2026-12-18']
+rows.sort(key=lambda r:r['report_date'])
+T=[('memory','Micron'),('memory','Seagate'),('memory','Western Digital')]; P=('sectors','Technology')
+def px(r,k): return (r.get(k[0]) or {}).get(k[1])
+ok=[r for r in rows if all(px(r,k) for k in T+[P])]
+N=4; diffs=[]
+for i in range(len(ok)-N-1, len(ok)-N-61, -1):
+    a,b=ok[i],ok[i+N]
+    t=sum(px(b,k)/px(a,k)-1 for k in T)/3*100; p=(px(b,P)/px(a,P)-1)*100
+    diffs.append((a['report_date'],b['report_date'],t-p))
+print('windows',len(diffs),'first',diffs[-1][:2],'last',diffs[0][:2])
+print('mean_abs_4session_diff_pp',round(sum(abs(d[2]) for d in diffs)/len(diffs),3))
+# 12/17->12/18 and 12/11->12/18
+def rr(a,b,ks): 
+    A=next(r for r in ok if r['report_date']==a); B=next(r for r in ok if r['report_date']==b)
+    return sum(px(B,k)/px(A,k)-1 for k in ks)/len(ks)*100
+print('1d mem3',round(rr('2026-12-17','2026-12-18',T),3),'xlk',round(rr('2026-12-17','2026-12-18',[P]),3))
+print('5d mem3 12/11->12/18',round(rr('2026-12-11','2026-12-18',T),3),'xlk',round(rr('2026-12-11','2026-12-18',[P]),3))
+print('start closes 12/18', {k[1]:px(ok[-1],k) for k in T+[P]}, ok[-1]['report_date'])
+print('run-up mem3 12/11->12/17',round(rr('2026-12-11','2026-12-17',T),3),'xlk',round(rr('2026-12-11','2026-12-17',[P]),3))

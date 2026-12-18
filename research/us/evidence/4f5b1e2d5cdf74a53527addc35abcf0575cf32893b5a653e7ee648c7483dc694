@@ -1,0 +1,23 @@
+2026-12-11 {'indices/S&P 500': 7066.169921875, 'memory/Nvidia': 127.52999877929688, 'memory/Micron': 756.75, 'memory/Seagate': 509.5400085449219, 'memory/Western Digital': 303.8900146484375, 'ai_infra/GE Vernova': 684.9299926757812, 'ai_infra/Vertiv': 172.2899932861328, 'ai_infra/Marvell': 148.86000061035156, 'ai_infra/Coherent': 255.8300018310547, 'ai_infra/Lumentum': 574.780029296875, 'sectors/Technology': 156.07000732421875}
+2026-12-14 {'indices/S&P 500': 6984.580078125, 'memory/Nvidia': 123.62000274658203, 'memory/Micron': 739.6500244140625, 'memory/Seagate': 525.7100219726562, 'memory/Western Digital': 315.3500061035156, 'ai_infra/GE Vernova': 703.5800170898438, 'ai_infra/Vertiv': 170.5800018310547, 'ai_infra/Marvell': 147.50999450683594, 'ai_infra/Coherent': 252.1199951171875, 'ai_infra/Lumentum': 575.0499877929688, 'sectors/Technology': 153.19000244140625}
+2026-12-16 {'indices/S&P 500': 6974.080078125, 'memory/Nvidia': 123.27999877929688, 'memory/Micron': 801.7899780273438, 'memory/Seagate': 567.5599975585938, 'memory/Western Digital': 347.79998779296875, 'ai_infra/GE Vernova': 767.0700073242188, 'ai_infra/Vertiv': 181.1300048828125, 'ai_infra/Marvell': 159.14999389648438, 'ai_infra/Coherent': 258.9800109863281, 'ai_infra/Lumentum': 630.4400024414062, 'sectors/Technology': 156.5399932861328}
+2026-12-17 {'indices/S&P 500': 7196.60009765625, 'memory/Nvidia': 137.77000427246094, 'memory/Micron': 859.8099975585938, 'memory/Seagate': 630.780029296875, 'memory/Western Digital': 380.0299987792969, 'ai_infra/GE Vernova': 805.2000122070312, 'ai_infra/Vertiv': 190.3300018310547, 'ai_infra/Marvell': 176.68499755859375, 'ai_infra/Coherent': 287.3699951171875, 'ai_infra/Lumentum': 699.4199829101562, 'sectors/Technology': 165.47999572753906}
+2026-12-18 {'indices/S&P 500': 7301.330078125, 'memory/Nvidia': 141.22000122070312, 'memory/Micron': 806.3699951171875, 'memory/Seagate': 613.5700073242188, 'memory/Western Digital': 365.1000061035156, 'ai_infra/GE Vernova': 817.6599731445312, 'ai_infra/Vertiv': 191.80999755859375, 'ai_infra/Marvell': 175.1999969482422, 'ai_infra/Coherent': 293.3399963378906, 'ai_infra/Lumentum': 691.1900024414062, 'sectors/Technology': 168.27000427246094}
+H1 12/11->12/18 power 15.354 optics 17.537 diff -2.182 spx 3.328
+   ai_infra/GE Vernova 19.379
+   ai_infra/Vertiv 11.33
+   ai_infra/Marvell 17.694
+   ai_infra/Coherent 14.662
+   ai_infra/Lumentum 20.253
+H1 day 12/18 power 1.163 optics 0.02
+H2 12/14->12/18 nvda 14.237 spx 4.535 diff 9.702 sup8 15.686 sup-nvda 1.449 tech 9.844
+   memory/Micron 9.02
+   memory/Seagate 16.713
+   memory/Western Digital 15.776
+   ai_infra/GE Vernova 16.214
+   ai_infra/Vertiv 12.446
+   ai_infra/Marvell 18.772
+   ai_infra/Coherent 16.349
+   ai_infra/Lumentum 20.197
+H3 12/17->12/18 mu -6.215 spx 1.455 diff -7.671 disk -3.329
+H4 eur 12/16 1.067008137702942 12/18 1.0666667222976685 pct -0.032 brent16 85.0199966430664 brent18 88.0999984741211 basis18 {'fx': 'close_1600_et', 'commodities': 'close_1600_et', 'yields': 'cut_1600_et'}
