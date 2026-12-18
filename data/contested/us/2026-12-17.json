@@ -5,10 +5,10 @@
  "report_date": "2026-12-17",
  "status": "none",
  "reason": "analysis_unverified",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-18T00:45:25+00:00",
- "cutoff_at": "2026-12-18T00:45:25+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-18T01:06:08+00:00",
+ "cutoff_at": "2026-12-18T01:06:08+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -29,12 +29,12 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 89036,
-   "out": 21773
+   "in": 85949,
+   "out": 21989
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
@@ -42,29 +42,34 @@
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "ok",
+  "gdelt": "throttled",
   "grounded": {
-   "claims": "9/9",
+   "claims": "8/8",
    "pairs": "4/4",
-   "obs": "8/8"
+   "obs": "6/6"
   },
   "verified": {
-   "pairs": 3,
-   "claims": 6,
-   "obs": 8,
+   "pairs": 4,
+   "claims": 8,
+   "obs": 6,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   },
   "repair": {
    "paths": [
+    "edges[0]",
     "edges[1]",
+    "edges[2]",
     "memo[1]",
+    "worry.moderate[0]",
     "worry.most[0]"
    ],
    "outcome": "partial",
    "remaining": [
-    "edges[0]:unverified"
+    "structure:unverified",
+    "edges[1]:unverified",
+    "worry.moderate[0]:unverified"
    ]
   }
  },
@@ -74,7 +79,9 @@
   "trigger": []
  },
  "problems": [
-  "edges[0]:unverified"
+  "structure:unverified",
+  "edges[1]:unverified",
+  "worry.moderate[0]:unverified"
  ],
- "content_hash": "cb6fc9cd7560ec84"
+ "content_hash": "6b2dbbce52e3ff4f"
 }
