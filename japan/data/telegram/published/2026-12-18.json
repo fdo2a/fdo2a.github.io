@@ -1,0 +1,87 @@
+{
+ "report_date": "2026-12-18",
+ "market": "jp",
+ "collected_utc": "2026-12-18T14:18:26+00:00",
+ "window": {
+  "floor": "2026-12-17T16:30:00+09:00",
+  "ceiling": "2026-12-18T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27788",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T09:31:18+00:00",
+   "url": "https://t.me/aethersemiconductor/27788",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "시장에서는 엔비디아 외 대형 수요처의 금융보증에도 AI 하드웨어 멀티플이 다시 붙기 어렵다는 관측이 나온다는 것이 글의 출발점이다. 글쓴이는 오픈AI·앤스로픽 등 프론티어 랩 종목이 더 크게 오른 점을 근거로 들며, 시장이 이미 하드웨어 병목에 프리미엄을 주지 않고 있다는 시각을 제시한다. 이는 LTA 같은 수단으로 가격(P)은 과거 수준으로 회귀하고 공급(Q)은 크게 늘어나는 그림을 시장이 가정하고 있다는 해석으로 이어진다. 글쓴이는 이 과정에서 컴퓨트 비용이 낮아져 사용자 기반이 넓어질 발판이 마련될 수 있다고 보고, 스코샤뱅크의 앤스로픽 자금 조달 전망을 자금 여력의 근거로 제시한다. 아울러 아이폰 사이클에서 애플이 공급망과 장기계약을 통해 생산 기반을 키운 뒤 애플리케이션 생태계가 성장한 사례를 빌려, AI 섹터도 그 단계에 와 있다는 의견을 밝힌다. 단기 멀티플 조정 가능성은 열어 두되, 하드웨어 대신 소프트웨어에 멀티플이 부여되며 이전과 다른 멀티플 수준이 하방을 지지할 것이라는 전망이다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27803",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T12:03:56+00:00",
+   "url": "https://t.me/aethersemiconductor/27803",
+   "market_basis": "country",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "IHI가 항공엔진 부품 강도 시험에서 기준 미달 결과를 재시험 없이 합격 처리한 사실이 사내 감사로 드러나 17일 주가가 장중 최대 6.5% 떨어졌고 종가는 3.3% 하락했다. 회사는 지난 11월 27일 품질 인증을 일시 정지했으며 복수 생산거점의 출하도 일시 중단됐다. 씨티는 이를 컴플라이언스 문제로 보고 SoTP 기준 목표주가에 10%의 복합기업 할인을 적용해 3,400엔을 3,000엔으로 낮추되, 매수 의견은 유지하는 시각을 내놨다. 재무 영향은 20억~30억엔 수준에 그칠 것이라는 추정도 함께 제시됐다. 선호 순위는 MHI, KHI, IHI 순으로 조정됐다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27834",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T03:00:29+00:00",
+   "url": "https://t.me/aethersemiconductor/27834",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "article_date": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "summary_ko": "일본은행이 18일 금융정책결정회의에서 정책금리를 0.25%포인트 올린 1.5%로 정했다는 소식이 전해졌다. 이번 인상으로 6월과 9월에 이어 3개월마다 금리를 올리는 흐름이 이어졌다는 점이 주목된다는 시각이 제시됐다. 한 해 세 차례 금리를 올리는 것은 37년 만이라는 평가도 함께 전해졌다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 81,
+  "outside": 33,
+  "chatter": 9,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 36,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 3,
+  "summarized": 3,
+  "news_use": 3
+ },
+ "usable": true
+}

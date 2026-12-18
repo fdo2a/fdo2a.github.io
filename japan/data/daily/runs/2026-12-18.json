@@ -1,0 +1,48 @@
+{
+ "run_id": "jpd-2026-12-18-1797619175-23438",
+ "session": "2026-12-18",
+ "input_commit": "2d69cb0fdb9437af78d7c0e2e9ad318bd47fefa4",
+ "html_sha256": "43d1c11c7f4fb9cfd947f89c94dae7122a69b4dfb2c2615234079b8791a8b7cc",
+ "snapshot_sha256": "dec03f88817665c7877ef4cfe603e209ab53803e7c4baaadaf8c35aa41654c00",
+ "news_sha256": "4dd0298ce297d162cbba3ccd7001eff4f1848b370d029c8e720ebf7b28e58e12",
+ "telegram_sha256": "43a98e73cf51e722b0c529e56a0b5ddc2c410ce4cdcd285a63671b29b1f0756d",
+ "stock_news_sha256": "6d2f2cc4a257c5c5a8dae70f82a0933e693a7f2d3e77a25b1a06d4344b52d516",
+ "title": "닛케이지수 연일 상승, 반도체주에서 다른 업종으로 재매수세 확산…엔화는 달러 대비 강세",
+ "summary": "미국의 대중국 반도체 수출 규제에 대한 경계감이 누그러지면서 도쿄 시장에서는 반도체 관련주 재매수세가 이어졌다. 엔화는 달러 대비 강세를 보였고 국채 금리는 장기물을 중심으로 올랐다. 일본은행은 금리 인상을 결정하고 앞으로도 통화 완화 정도를 조정해 나갈 방침을 밝혔다.",
+ "research_sha256": "baed0273689f534a3f731c2d219deda0edc1ce9b42e28d7a93acb274fef1e29b",
+ "research_evidence": [],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "d12afc03400bfdbcade7a892fcdb12ddb12e8a2aa06fe1d5b5e2ec4946c62186",
+  "ja_sha256": "38ff4c4b0657b7af644889acb23edd06bf7e31dee717b766554e708ecc6f31a5",
+  "news_sha256": "cfc1c3686b7dd3c65c45da19145eb77508ffaca700914ccfcfc77175a0cf249b"
+ },
+ "finished_at": "2026-12-18T18:54:54.363469+00:00",
+ "published_at": "2026-12-18T18:54:56.825342+00:00"
+}
