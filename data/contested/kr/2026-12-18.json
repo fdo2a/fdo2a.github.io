@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-18T17:36:07+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-18T17:52:43+00:00",
  "cutoff_at": "2026-12-18T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -33,15 +33,16 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "discovery": "truncated",
   "hosts": {
    "mt": "ok",
    "hankook": "ok",
    "bpost": "ok",
    "segye": "ok",
-   "chosun": "ok",
-   "aju": "ok"
+   "chosun": "short",
+   "aju": "ok",
+   "hankyung": "ok"
   },
   "notes": [
    "discover:438"
@@ -49,8 +50,8 @@
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 16363,
-   "out": 7475
+   "in": 16071,
+   "out": 7811
   }
  },
  "event": {
@@ -58,5 +59,5 @@
   "query": "외국인 주식 순매도",
   "trigger": []
  },
- "content_hash": "b591fee0c6132244"
+ "content_hash": "e9e3d564e59e488a"
 }
