@@ -1,0 +1,351 @@
+{
+ "report_date": "2026-12-18",
+ "market": "kr",
+ "collected_utc": "2026-12-18T14:50:04+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-16T22:44:38+00:00",
+  "kwusa": "2026-12-17T00:52:13+00:00",
+  "lim_econ": "2026-12-16T22:43:59+00:00",
+  "d_ticker": "2026-12-17T09:10:40+00:00",
+  "aethersemiconductor": "2026-12-17T07:22:42+00:00",
+  "FastStockNews": "2026-12-17T08:42:14+00:00",
+  "FastStockNewsUSA": "2026-12-17T04:40:13+00:00",
+  "insidertracking": "2026-12-17T09:07:14+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-16T22:44:38+00:00",
+   "last_id": 3035,
+   "last_dt": "2026-12-17T22:51:32+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-17T00:52:13+00:00",
+   "last_id": 61960,
+   "last_dt": "2026-12-18T12:05:23+00:00",
+   "read": 6
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-16T22:43:59+00:00",
+   "last_id": 2171,
+   "last_dt": "2026-12-17T22:40:09+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-17T09:10:40+00:00",
+   "last_id": 4503,
+   "last_dt": "2026-12-18T13:59:54+00:00",
+   "read": 16
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-17T07:22:42+00:00",
+   "last_id": 27855,
+   "last_dt": "2026-12-18T14:20:22+00:00",
+   "read": 64
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-17T08:42:14+00:00",
+   "last_id": 129712,
+   "last_dt": "2026-12-18T08:28:44+00:00",
+   "read": 60
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-17T04:40:13+00:00",
+   "last_id": 25418,
+   "last_dt": "2026-12-18T11:32:19+00:00",
+   "read": 28
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 5,
+   "truncated": false,
+   "from_dt": "2026-12-17T09:07:14+00:00",
+   "last_id": 72018,
+   "last_dt": "2026-12-18T11:57:13+00:00",
+   "read": 89
+  }
+ },
+ "items": [
+  {
+   "id": "FastStockNews/129653",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-17T10:50:45+00:00",
+   "url": "https://t.me/FastStockNews/129653",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "2차전지 관련주로 알려졌던 한 기업이 반도체 소재 국산화와 매출 급성장을 발판으로 새 성장 궤도에 올랐다는 소식이 전해졌다. 반도체 소재 매출 비중이 2023년부터 2026년 2분기까지 9.7%에서 59%로 늘었고, 2026년 3분기 반도체 소재 매출은 전년 동기 대비 185% 증가했다고 한다. 일본 중심이던 반도체 소재 시장의 국산화 수혜가 있고, 불소계 고분자 기술을 바탕으로 차세대 전고체 배터리 소재 시장에도 진출했으며, 제3공장 증설로 생산능력도 늘리는 중이라고 한다. 글쓴이는 이처럼 사업 구조가 반도체 소재 중심으로 바뀐 만큼 앞으로 시장의 평가도 달라질 것이라는 기대를 드러냈다."
+  },
+  {
+   "id": "aethersemiconductor/27801",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T11:55:19+00:00",
+   "url": "https://t.me/aethersemiconductor/27801",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "씨티는 SK하이닉스의 4Q26E 영업이익을 105.8조원으로 내다봤으며, 2027년 상반기에는 미국의 대중국 GPU 수출 규제 강화로 중국발 메모리 수요가 위축될 것이라는 시각을 밝혔다. 다만 2027년 하반기에는 MATCH 법에 따른 중국 내 메모리 생산 제약과 AI 추론 수요 확대에 힘입어 시장이 회복할 것이라는 의견이다. 이에 따라 메모리 가격 가정을 낮춰 27E·28E 영업이익 추정치를 각각 5.6%, 5.8% 하향하고 목표주가를 243만원에서 210만원으로 낮췄다."
+  },
+  {
+   "id": "aethersemiconductor/27803",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T12:03:56+00:00",
+   "url": "https://t.me/aethersemiconductor/27803",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "IHI(7013)가 항공엔진 부품 강도 시험에서 기준 미달 결과를 재시험 없이 합격 처리한 사실이 사내 감사로 적발돼 17일 주가가 한때 6.5% 급락했다가 종가는 3.3% 하락으로 마감했다는 소식이다. 씨티는 이를 컴플라이언스 문제로 보고 SoTP 목표주가에 10%의 복합기업 할인을 적용해 3,400엔에서 3,000엔으로 낮추되, 매수 의견은 유지한다는 시각을 내놨다. 재무 영향은 20억~30억엔 수준에 그칠 수 있다는 추정과 함께, 선호 순위를 MHI, KHI, IHI 순으로 조정했다는 의견도 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27808",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T13:31:34+00:00",
+   "url": "https://t.me/aethersemiconductor/27808",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국의 11월 수입물가가 전월 대비 0.8% 올라 예상치였던 0.4% 하락을 크게 웃돌았다는 소식이 전해졌다. 연간 상승률은 9.7%, 석유를 제외한 수입물가는 전년 대비 6.7% 올랐다. 석유 수입물가는 0.2% 상승에 그쳤지만, 이는 수입 물가 전반에 걸친 상승 압력이 여전하다는 신호라는 시각이 제시됐다. 한편 수출물가는 전월 대비 0.7% 하락해 예상(0.8% 하락)보다 낙폭이 작았고, 전년 대비로는 11.9% 높은 수준을 유지했다."
+  },
+  {
+   "id": "aethersemiconductor/27809",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-17T13:43:08+00:00",
+   "url": "https://t.me/aethersemiconductor/27809",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 빅테크 알리바바·바이트댄스·텐센트가 삼성전자와 SK하이닉스에 장기 공급계약(LTA)상 메모리 구매 물량 축소와 일부 가격 인하를 요구하고 있으며, 중국 메모리 업체들과도 재협상이 진행 중이라고 전해졌다. 미국의 대중 AI 반도체 수출규제 강화로 메모리 수요가 줄어든 가운데 CXMT·YMTC의 생산 확대가 겹쳐 중국 서버용 DRAM 현물가격은 최근 고점 대비 약 33% 하락했다. 이에 대해 공급 부족기에 맺은 장기계약의 실효성이 시험대에 올랐으며, 중국 시장의 조정이 JP모건의 예상보다 앞당겨질 수 있다는 시각이 제시됐다. 또 중국 고객이 원하지 않는 물량이 미국 고객에게 돌려지면서 삼성전자·SK하이닉스의 미국 고객 의존도가 높아질 것이라는 전망과, CXMT·YMTC의 설비 증설이 글로벌 메모리 가격에도 추가 하락 압력이 될 수 있다는 의견이 함께 나왔다."
+  },
+  {
+   "id": "FastStockNews/129654",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-17T18:58:23+00:00",
+   "url": "https://t.me/FastStockNews/129654",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "합쇼체·해요체 「습니다.」"
+  },
+  {
+   "id": "d_ticker/4487",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-17T20:33:53+00:00",
+   "url": "https://t.me/d_ticker/4487",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 빅테크 기업인 알리바바, 바이트댄스, 텐센트가 삼성전자와 SK하이닉스에 체결해 둔 장기 메모리반도체 구매 계약의 물량을 줄이고 가격을 낮춰 달라고 요구하고 있다는 소식이 전해졌다. 중국 기업들은 CXMT, YMTC와의 기존 계약 조건도 가격 인하 방향으로 바꾸려 하는 것으로 알려졌다. 이 같은 배경으로는 미국 상무부가 지난달 중국 칩 설계 업체의 삼성전자·TSMC 파운드리 이용을 제한한 조치가 꼽혔다. AI 프로세서 확보가 어려워지면서 함께 탑재되는 메모리 반도체 수요가 줄어든 것이 영향을 준 것으로 보인다는 시각이 제시됐다."
+  },
+  {
+   "id": "hedgecat0301/3035",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-17T22:51:32+00:00",
+   "url": "https://t.me/hedgecat0301/3035",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 미국 증시의 이틀 연속 급등을 AI·반도체 랠리로 읽고, 엔비디아의 대중 수출 규제 우려가 완화되면서 최악의 주가 국면은 지났다고 진단했다. 마이크론은 실적과 가이던스가 컨센서스를 웃돌았지만 시간외 약세가 나타난 점을 실제 기대치와 다음 분기 성장 둔화 탓으로 봤다. 그럼에도 2027~2028년 DRAM 공급 부족과 장기공급계약 연장 가능성을 근거로 메모리 업체들의 높은 이익 체력이 이어질 것이라고 보았다. 연말 거래 부진 속에서도 펀더멘털 개선과 외국인 매도 압력 약화를 들어 국내 증시의 주가 복원력이 유효하다고 전망했다."
+  },
+  {
+   "id": "FastStockNews/129681",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-18T01:10:04+00:00",
+   "url": "https://t.me/FastStockNews/129681",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-17",
+   "summary_ko": "휴머노이드 AI 학습에 쓰일 데이터를 누가 먼저 확보하느냐를 두고 경쟁이 본격화됐다는 소식이 전해졌다. 기사에 따르면 마음AI는 엔비디아의 Isaac Sim을 활용해 연간 300TB 규모의 데이터를 생산할 수 있는 역량을 갖췄다. 이를 두고 로봇 학습용 데이터 확보가 기업 간 핵심 경쟁 요소로 떠오르고 있다는 시각이 제시됐다. 다만 원문은 제목과 링크 중심의 짧은 소식이어서 구체적인 사업 성과나 시장 전망까지는 담기지 않았다."
+  },
+  {
+   "id": "aethersemiconductor/27834",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T03:00:29+00:00",
+   "url": "https://t.me/aethersemiconductor/27834",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "일본은행이 18일 금융정책결정회의에서 정책금리를 0.25%포인트 올려 1.5%로 정했다는 소식이 전해졌다. 이번 인상으로 6월과 9월에 이어 석 달 간격으로 금리를 올린 셈이라는 점이 강조됐다. 이를 두고 일본은행이 3개월 주기의 점진적 인상 기조를 이어가고 있다는 시각으로 읽을 수 있다."
+  },
+  {
+   "id": "FastStockNews/129699",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-18T05:21:35+00:00",
+   "url": "https://t.me/FastStockNews/129699",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "메타가 AI 에이전트와 실시간 음성 대화를 지원하는 Speech-to-Speech 모델 Muse Realtime Voice를 공개하고 Meta Model API로 개발자에게 열었다. 핵심은 복잡한 작업을 텍스트 모델이나 외부 에이전트에 맡기고도 백그라운드 처리 중 대화를 이어갈 수 있다는 점이라는 시각이다. Artificial Analysis 음성 지표에서는 87점으로 Gemini 4 Live와 동등하고 Grok Voice 3.0, GPT-Live-1 Astra를 앞섰다는 평가가 소개됐다. 입력 음성 시간당 비용은 1.41달러로 Gemini 4 Live 대비 66% 저렴하다는 점도 강조됐다."
+  },
+  {
+   "id": "d_ticker/4497",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T06:16:38+00:00",
+   "url": "https://t.me/d_ticker/4497",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "키옥시아가 도시바의 필리핀 SSD 조립 자회사 TIP가 운영하는 공장을 약 ¥30B(186M달러) 이상에 인수하며, 내년 11월 거래 완료 시 직원 약 1,400명도 함께 승계한다는 소식이다. 키옥시아는 현재 SSD 조립 물량 상당수를 TIP와 대만 위탁업체에 맡기고 있는데 TIP의 몫이 외주 물량의 절반가량이어서, 이번 인수가 공급 안정성과 생산 통제력을 높이는 계기가 될 것이라는 시각이다. 2018년 도시바에서 분사한 지 약 9년 만에 처음으로 해외 생산 거점을 갖추게 된다는 점도 의미 있게 짚였다. 한편 도시바는 SSD 조립을 비핵심 사업으로 보고 매각한 뒤 HDD에 집중하며, 자회사 TIP의 HDD 사업에 ¥60B를 투자해 FY27 비트 기준 생산능력을 FY25 대비 2배로 키울 계획이라고 밝혔다."
+  },
+  {
+   "id": "d_ticker/4498",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T06:34:23+00:00",
+   "url": "https://t.me/d_ticker/4498",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "팔로알토네트웍스가 비인간신원(NHI) 보안 전문 기업 Clutch Security를 인수한다고 발표했다. 이번 인수는 기업이 AI 에이전트를 빠르게 도입하면서 생긴 신원 관리 사각지대를 메우려는 목적이라는 시각이 제시됐다. Clutch는 엔드포인트, SaaS, 클라우드 전반에서 AI 에이전트를 찾아내고 비인간, 에이전트, 인간 신원 사이의 관계를 매핑하는 기술을 보유한 것으로 소개됐다. 이를 통해 API 키와 토큰 같은 자격증명의 생성 출처와 담당자, 저장 위치, 접근 가능한 리소스까지 추적할 수 있다는 설명이다."
+  },
+  {
+   "id": "FastStockNews/129703",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-18T07:16:10+00:00",
+   "url": "https://t.me/FastStockNews/129703",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "대덕전자가 반도체용 제품 생산 설비와 부대 시설에 5,040억 원을 투자한다는 공시 내용이 전해졌다. 투자는 2026년 12월 18일 시작해 2030년 12월 31일까지 4.0년간 진행되며, 자본 대비 비율은 56.17%로 적혔다. 공시는 반도체 시장 수요 증가에 대응하기 위한 투자라고 밝혔다. 이번 대규모 투자가 향후 회사의 생산 능력 확대로 이어질 것이라는 시각도 있을 수 있으나, 공시 자체에는 그에 대한 구체적 전망이 담기지 않았다."
+  },
+  {
+   "id": "d_ticker/4502",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T09:35:05+00:00",
+   "url": "https://t.me/d_ticker/4502",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261218162300003",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "삼성전기는 18일 엔비디아 주요 관계자가 세종 사업장을 방문해 신규 공장 증축 현장을 점검하고 루빈 GPU용 패키지 기판 샘플 투입식을 열었다고 밝혔다. 이번 방문은 내년 하반기 양산 예정인 루빈 GPU용 패키지 기판 샘플 발주를 공식화하는 자리다. 삼성전기는 양사의 중장기 파트너십이 구체적인 실행 단계로 넘어갔다는 점에 의미를 부여했다. 장덕현 삼성전기 사장은 AI 산업 성장으로 고성능 반도체 패키지 기판의 중요성이 커지고 있다며, 엔비디아와의 협력을 바탕으로 안정적인 공급 역량을 확보하겠다고 밝혔다. 엔비디아 운영 담당 수석 부사장 데보라 쇼퀴스트는 세종에서 기판 생산 능력을 확대하는 것이 엔비디아의 새로운 아키텍처를 지원하고 가속 컴퓨팅 수요 증가에 대응하는 데 기여할 것이라고 말했다."
+  },
+  {
+   "id": "d_ticker/4503",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T13:59:54+00:00",
+   "url": "https://t.me/d_ticker/4503",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "월스트리트저널",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "GM이 미국 방위업체 RTX와 손잡고 장거리 순항미사일 '토마호크'의 정밀 엔지니어링 부품을 생산한다고 WSJ가 보도했다. 보도에 따르면 미국 국방부는 이란과의 전쟁 등으로 소모된 무기 비축분을 채우고 공급망 병목을 풀기 위해 자동차 제조사와 부품사를 방산 공급망으로 끌어들이고 있다. 이와 관련해 메리 바라 GM CEO는 올해 방산 부문 매출이 7억 달러이고 마진은 두 자릿수일 것이라고 밝힌 것으로 전해졌다는 시각이 제시됐다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-18",
+  "collected_at": "2026-12-18T23:51:37+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 15,
+  "summary_failed": 1,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

@@ -1,117 +1,96 @@
 {
-  "report_date": "2026-12-17",
+  "report_date": "2026-12-18",
   "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
       "industry": "반도체와반도체장비",
-      "direction": "up",
+      "direction": "down",
       "reasons": [
-        "지수 기여 상위"
+        "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "SK하이닉스",
-          "change_pct": 4.08,
-          "close": 1224000,
-          "value": 2931069
-        },
-        {
           "name": "삼성전자",
-          "change_pct": 2.87,
-          "close": 179000,
-          "value": 3019207
+          "change_pct": -0.5,
+          "close": 178100,
+          "value": 3126153
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "우주항공과국방",
-      "direction": "down",
+      "industry": "자동차부품",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위"
+        "지수 기여 상위",
+        "이상 등락"
       ],
       "members": [
         {
-          "name": "한화에어로스페이스",
-          "change_pct": -3.21,
-          "close": 634000,
-          "value": 85312
+          "name": "현대모비스",
+          "change_pct": 5.64,
+          "close": 412000,
+          "value": 320293
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "전기제품",
+      "industry": "석유와가스",
       "direction": "down",
       "reasons": [
-        "지수 기여 하위"
+        "지수 기여 하위",
+        "이상 등락"
       ],
       "members": [
         {
-          "name": "삼성SDI",
-          "change_pct": -2.27,
-          "close": 474500,
-          "value": 166805
+          "name": "SK",
+          "change_pct": -5.18,
+          "close": 531000,
+          "value": 115239
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "IT서비스",
+      "industry": "조선",
       "direction": "up",
       "reasons": [
+        "지수 기여 상위",
         "이상 등락"
       ],
       "members": [
         {
-          "name": "LG씨엔에스",
-          "change_pct": 6.72,
-          "close": 98500,
-          "value": 305056
-        },
-        {
-          "name": "삼성에스디에스",
-          "change_pct": 6.97,
-          "close": 291500,
-          "value": 210404
+          "name": "HD현대중공업",
+          "change_pct": 6.18,
+          "close": 275000,
+          "value": 131084
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "손해보험",
+      "industry": "복합기업",
       "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "삼성화재",
-          "change_pct": 8.49,
-          "close": 562000,
-          "value": 72506
-        },
-        {
-          "name": "현대해상",
-          "change_pct": 15.14,
-          "close": 44500,
-          "value": 65364
-        },
-        {
-          "name": "DB손해보험",
-          "change_pct": 5.52,
-          "close": 166200,
-          "value": 35398
+          "name": "두산",
+          "change_pct": 6.85,
+          "close": 671000,
+          "value": 91913
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-17",
-    "collected_at": "2026-12-17T18:10:50+09:00",
+    "as_of": "2026-12-18",
+    "collected_at": "2026-12-18T23:47:23+09:00",
     "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
     "response": "ok",
     "required_ok": true,

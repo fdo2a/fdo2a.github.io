@@ -1,24 +1,24 @@
 [
   {
-    "label": "삼성전자",
-    "kind": "stock",
-    "direction": null,
-    "theme": null,
-    "value": 3019207,
-    "volume": 16939696,
-    "members": [
-      "삼성전자"
-    ]
-  },
-  {
     "label": "SK하이닉스",
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 2931069,
-    "volume": 2396388,
+    "value": 3763830,
+    "volume": 3065934,
     "members": [
       "SK하이닉스"
+    ]
+  },
+  {
+    "label": "삼성전자",
+    "kind": "stock",
+    "direction": null,
+    "theme": null,
+    "value": 3126153,
+    "volume": 17544681,
+    "members": [
+      "삼성전자"
     ]
   },
   {
@@ -26,37 +26,38 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": "반도체",
-    "value": 1124725,
-    "volume": 52424425,
+    "value": 1437833,
+    "volume": 67521420,
     "members": [
       "KODEX 반도체레버리지",
       "TIGER 반도체TOP10",
-      "TIGER 반도체TOP10레버리지",
       "SOL AI반도체TOP2플러스",
       "KODEX 반도체",
+      "TIGER 반도체TOP10레버리지",
       "KODEX AI반도체TOP2플러스",
       "SOL AI반도체소부장",
-      "KODEX AI반도체핵심장비",
       "HANARO Fn K-반도체",
-      "SOL 반도체전공정",
       "ACE AI반도체TOP3+",
-      "SOL 반도체후공정",
-      "TIGER 반도체TOP10커버드콜액티브",
       "ACE K반도체TOP2+",
+      "KODEX AI반도체핵심장비",
+      "SOL 반도체전공정",
       "TIGER 반도체",
+      "TIGER 반도체TOP10커버드콜액티브",
       "TIGER AI반도체핵심공정",
-      "HANARO 반도체핵심공정주도주",
+      "SOL 반도체후공정",
       "PLUS AI반도체소부장액티브",
-      "KODEX 반도체타겟위클리커버드콜",
-      "RISE 반도체소부장액티브",
-      "RISE AI반도체TOP10",
+      "HANARO 반도체핵심공정주도주",
       "RISE 비메모리반도체액티브",
-      "ACE 반도체Plus전략산업",
+      "RISE 반도체소부장액티브",
+      "KODEX 반도체타겟위클리커버드콜",
       "PLUS 코리아HBM반도체",
-      "FOCUS AI반도체위클리고정커버드콜",
+      "RISE AI반도체TOP10",
       "KODEX 아시아AI반도체exChina액티브",
+      "ACE 반도체Plus전략산업",
+      "FOCUS AI반도체위클리고정커버드콜",
+      "KODEX 한중반도체(합성)",
       "FOCUS 금융반도체지주채권혼합50액티브",
-      "KODEX 한중반도체(합성)"
+      "TIGER 한중반도체(합성)"
     ]
   },
   {
@@ -64,8 +65,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 553355,
-    "volume": 3658901,
+    "value": 682458,
+    "volume": 4511923,
     "members": [
       "삼성전자우"
     ]
@@ -75,8 +76,8 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 447552,
-    "volume": 457439,
+    "value": 606682,
+    "volume": 615196,
     "members": [
       "삼성전기"
     ]
@@ -86,21 +87,21 @@
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 340371,
-    "volume": 470708,
+    "value": 332545,
+    "volume": 461857,
     "members": [
       "SK스퀘어"
     ]
   },
   {
-    "label": "LG씨엔에스",
+    "label": "현대모비스",
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 305056,
-    "volume": 3162997,
+    "value": 320293,
+    "volume": 776404,
     "members": [
-      "LG씨엔에스"
+      "현대모비스"
     ]
   },
   {
@@ -108,32 +109,32 @@
     "kind": "sector_theme_etf",
     "direction": "long",
     "theme": null,
-    "value": 296572,
-    "volume": 275874,
+    "value": 244328,
+    "volume": 227254,
     "members": [
       "KODEX CD금리액티브(합성)"
     ]
   },
   {
-    "label": "삼성에스디에스",
+    "label": "삼성E&A",
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 210404,
-    "volume": 738596,
+    "value": 224469,
+    "volume": 3127614,
     "members": [
-      "삼성에스디에스"
+      "삼성E&A"
     ]
   },
   {
-    "label": "LG전자",
+    "label": "NAVER",
     "kind": "stock",
     "direction": null,
     "theme": null,
-    "value": 168286,
-    "volume": 1061290,
+    "value": 192924,
+    "volume": 1280422,
     "members": [
-      "LG전자"
+      "NAVER"
     ]
   }
 ]

@@ -2,10 +2,16 @@
   "KOSPI": {
     "rows": [
       {
+        "date": "2026-12-18",
+        "individual": -2451,
+        "foreign": -2675,
+        "institution": 4440
+      },
+      {
         "date": "2026-12-17",
-        "individual": -4048,
-        "foreign": -4542,
-        "institution": 8380
+        "individual": -4618,
+        "foreign": -4259,
+        "institution": 8578
       },
       {
         "date": "2026-12-16",
@@ -54,16 +60,10 @@
         "individual": 81,
         "foreign": -5946,
         "institution": -3034
-      },
-      {
-        "date": "2026-12-04",
-        "individual": -4142,
-        "foreign": -10079,
-        "institution": 4706
       }
     ],
-    "latest_date": "2026-12-17",
-    "flows_date": "2026-12-17",
+    "latest_date": "2026-12-18",
+    "flows_date": "2026-12-18",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -72,10 +72,16 @@
   "KOSDAQ": {
     "rows": [
       {
+        "date": "2026-12-18",
+        "individual": -1537,
+        "foreign": 797,
+        "institution": 1035
+      },
+      {
         "date": "2026-12-17",
-        "individual": -1326,
-        "foreign": 325,
-        "institution": 890
+        "individual": -1397,
+        "foreign": 373,
+        "institution": 901
       },
       {
         "date": "2026-12-16",
@@ -124,16 +130,10 @@
         "individual": 2388,
         "foreign": -909,
         "institution": -1486
-      },
-      {
-        "date": "2026-12-04",
-        "individual": 3196,
-        "foreign": 1247,
-        "institution": -4361
       }
     ],
-    "latest_date": "2026-12-17",
-    "flows_date": "2026-12-17",
+    "latest_date": "2026-12-18",
+    "flows_date": "2026-12-18",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -141,8 +141,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-17",
-    "collected_at": "2026-12-17T18:11:04+09:00",
+    "as_of": "2026-12-18",
+    "collected_at": "2026-12-18T23:47:37+09:00",
     "source": "Naver 투자자별 매매동향",
     "response": "ok",
     "required_ok": true,
