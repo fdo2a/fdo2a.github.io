@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-18T17:19:46+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-18T17:36:07+00:00",
  "cutoff_at": "2026-12-18T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 440,
+  "harvest": 438,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "discovery": "truncated",
   "hosts": {
    "mt": "ok",
@@ -44,19 +44,19 @@
    "aju": "ok"
   },
   "notes": [
-   "discover:440"
+   "discover:438"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 16312,
-   "out": 5159
+   "in": 16363,
+   "out": 7475
   }
  },
  "event": {
   "topic_ko": "2026년 11월 외국인 증권투자 동향(주식 순매도·채권 순투자)",
-  "query": "외국인 순매도 주식",
+  "query": "외국인 주식 순매도",
   "trigger": []
  },
- "content_hash": "53af5dfa2653d51a"
+ "content_hash": "b591fee0c6132244"
 }
