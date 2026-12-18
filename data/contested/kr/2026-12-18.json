@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-18T17:03:19+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-18T17:19:46+00:00",
  "cutoff_at": "2026-12-18T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 442,
+  "harvest": 440,
   "candidates": 1,
   "articles": [
    6
@@ -33,25 +33,24 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
    "mt": "ok",
    "hankook": "ok",
    "bpost": "ok",
    "segye": "ok",
-   "chosun": "short",
-   "aju": "ok",
-   "hankyung": "ok"
+   "chosun": "ok",
+   "aju": "ok"
   },
   "notes": [
-   "discover:442"
+   "discover:440"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 15907,
-   "out": 6151
+   "in": 16312,
+   "out": 5159
   }
  },
  "event": {
@@ -59,5 +58,5 @@
   "query": "외국인 순매도 주식",
   "trigger": []
  },
- "content_hash": "9b5e7fc9e4481d5f"
+ "content_hash": "53af5dfa2653d51a"
 }
