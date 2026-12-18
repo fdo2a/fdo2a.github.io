@@ -1,0 +1,17 @@
+import json,statistics
+d=json.load(open('/home/user/fdo2a.github.io/data/history/macro_series.json'))
+rows=d['ICSA']['rows']
+print('last 12 ICSA:', rows[-12:])
+vals=[v for _,v in rows]
+ch=[abs(vals[i+1]-vals[i]) for i in range(len(vals)-1)]
+last52=ch[-52:]
+print('weekly abs change mean last52', round(sum(last52)/len(last52)), 'median', statistics.median(last52), 'window', rows[-53][0], '->', rows[-1][0])
+# restricted states (CNBC 12/17: CT, KS, ME, MD, MS, MO, TX restricted online access) NSA advance vs prior week, DOL release
+st={'Connecticut':(3414,3498),'Kansas':(1703,1732),'Maine':(996,1104),'Maryland':(2231,2194),'Mississippi':(1145,1179),'Missouri':(1576,2881),'Texas':(7309,15707)}
+a=sum(v[0] for v in st.values()); p=sum(v[1] for v in st.values())
+tot_a,tot_p=208581,266674
+print('restricted7 adv',a,'prior',p,'chg',a-p,'pct',round((a/p-1)*100,1))
+print('others adv',tot_a-a,'prior',tot_p-p,'pct',round(((tot_a-a)/(tot_p-p)-1)*100,1))
+print('seasonal expected pct -15.9 (DOL text)')
+print('restricted share of prior',round(p/tot_p*100,1),'share of decline',round((a-p)/(tot_a-tot_p)*100,1))
+print('Texas pct', round((7309/15707-1)*100,1))

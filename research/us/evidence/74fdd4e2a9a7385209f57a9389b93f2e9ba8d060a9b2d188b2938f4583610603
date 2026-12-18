@@ -1,0 +1,28 @@
+import json,sys
+rows={}
+for l in open(sys.argv[1]):
+    r=json.loads(l); rows[r['report_date']]=r
+def g(d,grp,k): return rows[d][grp][k]
+def ret(d0,d1,grp,k): return (g(d1,grp,k)/g(d0,grp,k)-1)*100
+D='2026-12-17'
+print('dates', sorted(rows)[-8:])
+# AI buildout: 12/11 close -> 12/17
+p=[('ai_infra','GE Vernova'),('ai_infra','Vertiv')]; o=[('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+for d0 in ['2026-12-11','2026-12-16']:
+    pr=[ret(d0,D,*x) for x in p]; orr=[ret(d0,D,*x) for x in o]
+    pw=sum(pr)/2; ow=sum(orr)/3
+    print(f'AI {d0}->{D}: power {pw:.3f} {[round(x,3) for x in pr]} optics {ow:.3f} {[round(x,3) for x in orr]} diff {pw-ow:.3f}pp  SPX {ret(d0,D,"indices","S&P 500"):.3f}')
+# Nvidia: 12/14 -> 12/17
+for d0 in ['2026-12-14','2026-12-16']:
+    n=ret(d0,D,'memory','Nvidia'); s=ret(d0,D,'indices','S&P 500'); x=ret(d0,D,'sectors','Technology')
+    sup=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate')]+o+p
+    sw=sum(ret(d0,D,*y) for y in sup)/8
+    print(f'NVDA {d0}->{D}: nvda {n:.3f} spx {s:.3f} diff {n-s:.3f}pp tech {x:.3f} supply8 {sw:.3f}  nvda {g(d0,"memory","Nvidia")}->{g(D,"memory","Nvidia")} spx {g(d0,"indices","S&P 500")}->{g(D,"indices","S&P 500")}')
+# Micron day
+print('MU 12/17', ret('2026-12-16',D,'memory','Micron'), 'SPX', ret('2026-12-16',D,'indices','S&P 500'), 'MU close', g(D,'memory','Micron'))
+# Euro
+print('EURUSD', g('2026-12-16','fx','EUR/USD'), '->', g(D,'fx','EUR/USD'), ret('2026-12-16',D,'fx','EUR/USD'))
+print('Brent', g('2026-12-16','commodities','Brent'), '->', g(D,'commodities','Brent'))
+print('DXY', g('2026-12-16','fx','DXY'), '->', g(D,'fx','DXY'))
+print('2Y', rows['2026-12-16']['yields'], rows[D]['yields'])
+print('curve 2s10s today', (rows[D]['yields']['10Y']-rows[D]['yields']['2Y'])*100, 'prev', (rows['2026-12-16']['yields']['10Y']-rows['2026-12-16']['yields']['2Y'])*100)

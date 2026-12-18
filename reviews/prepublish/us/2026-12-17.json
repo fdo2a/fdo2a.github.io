@@ -1,0 +1,87 @@
+{
+ "section": "us",
+ "date": "2026-12-17",
+ "request_id": "us-2026-12-17-03dfb7c0ed9b",
+ "draft_sha": "87ad2310bf8d94db560e3c946f1d98986c8d415f",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 3,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 5,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "반올림 전 수치가 경계에 가까워 확신은 낮다"
+  }
+ ],
+ "recorded_at": "2026-12-18T07:39:19Z",
+ "facts_done": true,
+ "final_sha256": "2bbce5f01e802f99df09900a750315d89c0aacb7ce744d3bba63eb664ce4f6d1",
+ "reviewer": "claude",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "가계 지출 증가세가 둔화할 것으로 보기 때문이다",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "일부 주가 온라인 접속을 제한했지만",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "용어",
+   "quote": "가용 지표 기준 물가 점수는",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "반등을 접수 지연으로 설명하려면 접속을 제한한 7개 주의",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "평소 하루 격차로 정한 기준이라 실적 발표일에는 작을 수 있다",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "이 차이가 모두 사라지지 않더라도",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "그 전에 접수가 얼마나 재개됐는지도",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

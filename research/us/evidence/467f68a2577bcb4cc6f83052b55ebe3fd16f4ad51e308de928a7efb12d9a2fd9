@@ -1,0 +1,161 @@
+{
+  "report_date": "2026-12-17",
+  "universe": "S&P 500 중 달러 거래대금 상위 60",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "Semiconductors",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Nvidia (NVDA)",
+          "change_pct": 11.75,
+          "close": 137.77,
+          "value": 52039458256.71
+        },
+        {
+          "name": "Micron Technology (MU)",
+          "change_pct": 7.24,
+          "close": 859.81,
+          "value": 39216591743.3
+        },
+        {
+          "name": "Broadcom (AVGO)",
+          "change_pct": 7.87,
+          "close": 389.05,
+          "value": 15885694937.31
+        },
+        {
+          "name": "Advanced Micro Devices (AMD)",
+          "change_pct": 11.6,
+          "close": 507.18,
+          "value": 15545263561.35
+        },
+        {
+          "name": "Intel (INTC)",
+          "change_pct": 9.21,
+          "close": 58.59,
+          "value": 6377119003.31
+        },
+        {
+          "name": "Marvell Technology (MRVL)",
+          "change_pct": 11.02,
+          "close": 176.68,
+          "value": 5430100490.83
+        },
+        {
+          "name": "Texas Instruments (TXN)",
+          "change_pct": 6.45,
+          "close": 290.88,
+          "value": 2348458115.58
+        },
+        {
+          "name": "Qualcomm (QCOM)",
+          "change_pct": 6.87,
+          "close": 168.01,
+          "value": 2278786087.45
+        },
+        {
+          "name": "Monolithic Power Systems (MPWR)",
+          "change_pct": 11.38,
+          "close": 1539.97,
+          "value": 1896640875.65
+        },
+        {
+          "name": "Analog Devices (ADI)",
+          "change_pct": 6.96,
+          "close": 362.86,
+          "value": 1877628065.7
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "Interactive Media & Services",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Alphabet Inc. (Class A) (GOOGL)",
+          "change_pct": 5.23,
+          "close": 279.92,
+          "value": 9796219630.24
+        },
+        {
+          "name": "Alphabet Inc. (Class C) (GOOG)",
+          "change_pct": 5.09,
+          "close": 275.29,
+          "value": 7495134140.74
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Pharmaceuticals",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Lilly (Eli) (LLY)",
+          "change_pct": -0.46,
+          "close": 1325.0,
+          "value": 3718266675.0
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "IT Consulting & Other Services",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Accenture (ACN)",
+          "change_pct": -3.13,
+          "close": 213.98,
+          "value": 2493381572.12
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "Biotechnology",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Moderna (MRNA)",
+          "change_pct": 9.61,
+          "close": 242.05,
+          "value": 9104772103.44
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-17",
+    "collected_at": "2026-12-18T06:53:37+09:00",
+    "source": "Wikipedia S&P 500 constituents + yfinance",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 503,
+    "expected": 503
+  }
+}
