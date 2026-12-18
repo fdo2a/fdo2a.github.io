@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-17",
  "status": "none",
- "reason": "topic_too_long",
+ "reason": "analysis_unverified",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-18T00:26:26+00:00",
- "cutoff_at": "2026-12-18T00:26:26+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-18T00:45:25+00:00",
+ "cutoff_at": "2026-12-18T00:45:25+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 29247,
-   "out": 9769
+   "in": 89036,
+   "out": 21773
   },
   "discovery": "ok",
   "hosts": {
@@ -42,12 +42,39 @@
    "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "ok"
+  "gdelt": "ok",
+  "grounded": {
+   "claims": "9/9",
+   "pairs": "4/4",
+   "obs": "8/8"
+  },
+  "verified": {
+   "pairs": 3,
+   "claims": 6,
+   "obs": 8,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[1]",
+    "memo[1]",
+    "worry.most[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "edges[0]:unverified"
+   ]
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "러트닉 상무장관 상원 청문회와 엔비디아 칩 중국 우회 수출 책임 공방",
+  "query": "nvidia lutnick chips",
   "trigger": []
  },
- "content_hash": "49851a6a438e62e6"
+ "problems": [
+  "edges[0]:unverified"
+ ],
+ "content_hash": "cb6fc9cd7560ec84"
 }
