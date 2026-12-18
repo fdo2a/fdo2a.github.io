@@ -1,0 +1,20 @@
+import json,sys,statistics as st
+rows=[json.loads(l) for l in open(sys.argv[1])]
+ff={}
+for l in open(sys.argv[2]):
+    p=l.split(); ff[p[0]]=(float(p[1]),float(p[2]))
+y={r['report_date']:r['yields']['2Y'] for r in rows if r.get('yields') and r['yields'].get('2Y')}
+dates=sorted(y)
+print('2Y series last 8',[(d,y[d]) for d in dates[-8:]])
+print('gap 2Y-ff6m (bp):')
+for d in sorted(ff):
+    if d in y: print(' ',d,y[d],ff[d][0],round((y[d]-ff[d][0])*100,1),'m1',ff[d][1])
+# 3-session abs change of 2Y, last 60 windows ending <= 12/17
+ch=[]
+for i in range(3,len(dates)):
+    ch.append((dates[i],abs(y[dates[i]]-y[dates[i-3]])*100))
+last=[c for d,c in ch if d<='2026-12-17'][-60:]
+print('2Y 3-session |chg| windows',len(last),'mean',round(st.mean(last),2),'median',round(st.median(last),2),'first end',[d for d,c in ch if d<='2026-12-17'][-60])
+one=[abs(y[dates[i]]-y[dates[i-1]])*100 for i in range(1,len(dates)) if dates[i]<='2026-12-17'][-60:]
+print('2Y 1d |chg| mean60',round(st.mean(one),2),'12/17 chg',round((y['2026-12-17']-y['2026-12-16'])*100,1),'rank pct',round(sum(1 for x in one if x<11.1)/len(one)*100,1))
+print('2Y 12/11->12/17', y['2026-12-11'], y['2026-12-17'])

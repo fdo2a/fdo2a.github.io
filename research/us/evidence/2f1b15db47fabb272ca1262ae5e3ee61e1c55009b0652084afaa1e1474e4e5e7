@@ -1,0 +1,30 @@
+import json,sys
+rows={}
+for l in open(sys.argv[1]):
+    r=json.loads(l); rows[r['report_date']]=r
+def px(d,g,k): return rows[d][g][k]
+def ret(g,k,a,b): return (px(b,g,k)/px(a,g,k)-1)*100
+D='2026-12-17'
+print('dates avail', sorted(rows)[-8:])
+# 1 ai-buildout 12/11 -> 12/17
+pw=[('ai_infra','GE Vernova'),('ai_infra','Vertiv')]; op=[('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+for a in ['2026-12-11','2026-12-16']:
+    p=[ret(g,k,a,D) for g,k in pw]; o=[ret(g,k,a,D) for g,k in op]
+    print(f'AI {a}->{D} power',[round(x,3) for x in p],round(sum(p)/2,3),'optics',[round(x,3) for x in o],round(sum(o)/3,3),'diff',round(sum(p)/2-sum(o)/3,3))
+print('SPX 12/11->12/17',round(ret('indices','S&P 500','2026-12-11',D),3))
+# 2 nvidia 12/14->12/17
+n=ret('memory','Nvidia','2026-12-14',D); s=ret('indices','S&P 500','2026-12-14',D)
+print('NVDA 12/14->',round(n,3),'SPX',round(s,3),'diff',round(n-s,3), px('2026-12-14','memory','Nvidia'),px(D,'memory','Nvidia'),px('2026-12-14','indices','S&P 500'),px(D,'indices','S&P 500'))
+sc=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate')]+op+pw
+v=[ret(g,k,'2026-12-14',D) for g,k in sc]; print('supply8 EW',round(sum(v)/8,3),[round(x,2) for x in v])
+print('XLK 12/14->',round(ret('sectors','Technology','2026-12-14',D),3))
+# 3 micron day
+print('MU 12/17 1d',round(ret('memory','Micron','2026-12-16',D),3),'SPX 1d',round(ret('indices','S&P 500','2026-12-16',D),3),'MU close',px(D,'memory','Micron'),'SPX close',px(D,'indices','S&P 500'))
+# 4 euro
+e0=px('2026-12-16','fx','EUR/USD'); e1=px(D,'fx','EUR/USD')
+print('EUR 12/16',e0,'12/17',e1,'chg%',round((e1/e0-1)*100,3),'thr lo',round(e0*(1-0.0038),4),'hi',round(e0*1.0038,4))
+print('Brent 12/16',px('2026-12-16','commodities','Brent'),'12/17',px(D,'commodities','Brent'))
+print('DXY',px('2026-12-16','fx','DXY'),px(D,'fx','DXY'))
+# yields
+for t in ['2Y','5Y','10Y','30Y']: print(t,rows['2026-12-16']['yields'][t],rows[D]['yields'][t],round((rows[D]['yields'][t]-rows['2026-12-16']['yields'][t])*100,1))
+print('2s10s', round((rows[D]['yields']['10Y']-rows[D]['yields']['2Y'])*100,1), 'prev',round((rows['2026-12-16']['yields']['10Y']-rows['2026-12-16']['yields']['2Y'])*100,1))

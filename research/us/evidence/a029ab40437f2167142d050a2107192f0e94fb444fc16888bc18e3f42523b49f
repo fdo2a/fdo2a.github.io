@@ -1,0 +1,13 @@
+import re,sys,statistics as st
+t=open(sys.argv[1]).read()
+seg=t.split('Seasonally Adjusted US Weekly UI Claims (in thousands)')[1].split('INITIAL CLAIMS FILED DURING WEEK ENDED')[0]
+rows=re.findall(r'^([A-Z][a-z]+ \d+, \d{4}) (\d+) (-?\d+) ',seg,re.M)
+ch=[abs(int(c)) for d,v,c in rows]
+print('weeks',len(rows),rows[0][0],'->',rows[-1][0])
+print('mean abs weekly chg (k)',round(st.mean(ch),2),'median',st.median(ch))
+lv=[int(v) for d,v,c in rows]; print('min level',min(lv),'weeks at <=181',[d for d,v,c in rows if int(v)<=181])
+# artifact upper bound
+A,P=18374,28295; exp=-0.159
+shortfall=P*(1+exp)-A
+sf=208581/181000
+print('7-state NSA shortfall vs seasonal',round(shortfall),'SA equiv (k)',round(shortfall/sf/1000,1),'seasonal factor',round(sf,3))
