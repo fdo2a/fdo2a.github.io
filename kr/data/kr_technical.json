@@ -1,24 +1,24 @@
 {
   "코스피": {
     "as_of": "2026-12-18",
-    "close": 5150.48,
+    "close": null,
     "ma": {
-      "ma20": 5118.36,
-      "ma60": 5617.28,
-      "ma120": 6260.41
+      "ma20": null,
+      "ma60": null,
+      "ma120": null
     },
-    "ma_alignment": "역배열",
+    "ma_alignment": "혼조",
     "disparity": {
-      "vs_ma20": 0.63,
-      "vs_ma60": -8.31,
-      "vs_ma120": -17.73
+      "vs_ma20": null,
+      "vs_ma60": null,
+      "vs_ma120": null
     },
     "bollinger": {
-      "upper": 5561.98,
-      "mid": 5118.36,
-      "lower": 4674.74,
-      "pct_b": 0.536,
-      "bandwidth": 0.1733
+      "upper": null,
+      "mid": null,
+      "lower": null,
+      "pct_b": null,
+      "bandwidth": null
     },
     "ichimoku": {
       "tenkan": 5154.05,
@@ -27,7 +27,7 @@
       "senkou_b": 6041.4,
       "cloud_top": 6041.4,
       "cloud_bottom": 5677.79,
-      "price_vs_cloud": "below"
+      "price_vs_cloud": "inside"
     },
     "chikou_above_price_26ago": false,
     "swing": {
@@ -39,24 +39,24 @@
   },
   "코스닥": {
     "as_of": "2026-12-18",
-    "close": 746.92,
+    "close": null,
     "ma": {
-      "ma20": 714.27,
-      "ma60": 748.22,
-      "ma120": 780.01
+      "ma20": null,
+      "ma60": null,
+      "ma120": null
     },
-    "ma_alignment": "역배열",
+    "ma_alignment": "혼조",
     "disparity": {
-      "vs_ma20": 4.57,
-      "vs_ma60": -0.17,
-      "vs_ma120": -4.24
+      "vs_ma20": null,
+      "vs_ma60": null,
+      "vs_ma120": null
     },
     "bollinger": {
-      "upper": 782.22,
-      "mid": 714.27,
-      "lower": 646.31,
-      "pct_b": 0.74,
-      "bandwidth": 0.1903
+      "upper": null,
+      "mid": null,
+      "lower": null,
+      "pct_b": null,
+      "bandwidth": null
     },
     "ichimoku": {
       "tenkan": 723.55,
@@ -67,7 +67,7 @@
       "cloud_bottom": 729.52,
       "price_vs_cloud": "inside"
     },
-    "chikou_above_price_26ago": true,
+    "chikou_above_price_26ago": false,
     "swing": {
       "high_20": 759.68,
       "low_20": 618.74,
@@ -77,24 +77,24 @@
   },
   "SK하이닉스": {
     "as_of": "2026-12-18",
-    "close": 1225000.0,
+    "close": null,
     "ma": {
-      "ma20": 1197550.0,
-      "ma60": 1342833.33,
-      "ma120": 1579425.0
+      "ma20": null,
+      "ma60": null,
+      "ma120": null
     },
-    "ma_alignment": "역배열",
+    "ma_alignment": "혼조",
     "disparity": {
-      "vs_ma20": 2.29,
-      "vs_ma60": -8.77,
-      "vs_ma120": -22.44
+      "vs_ma20": null,
+      "vs_ma60": null,
+      "vs_ma120": null
     },
     "bollinger": {
-      "upper": 1355622.74,
-      "mid": 1197550.0,
-      "lower": 1039477.26,
-      "pct_b": 0.587,
-      "bandwidth": 0.264
+      "upper": null,
+      "mid": null,
+      "lower": null,
+      "pct_b": null,
+      "bandwidth": null
     },
     "ichimoku": {
       "tenkan": 1206500.0,
@@ -103,7 +103,7 @@
       "senkou_b": 1512000.0,
       "cloud_top": 1512000.0,
       "cloud_bottom": 1363750.0,
-      "price_vs_cloud": "below"
+      "price_vs_cloud": "inside"
     },
     "chikou_above_price_26ago": false,
     "swing": {
@@ -115,24 +115,24 @@
   },
   "삼성전자": {
     "as_of": "2026-12-18",
-    "close": 178100.0,
+    "close": null,
     "ma": {
-      "ma20": 182710.0,
-      "ma60": 212766.67,
-      "ma120": 238237.5
+      "ma20": null,
+      "ma60": null,
+      "ma120": null
     },
-    "ma_alignment": "역배열",
+    "ma_alignment": "혼조",
     "disparity": {
-      "vs_ma20": -2.52,
-      "vs_ma60": -16.29,
-      "vs_ma120": -25.24
+      "vs_ma20": null,
+      "vs_ma60": null,
+      "vs_ma120": null
     },
     "bollinger": {
-      "upper": 199796.36,
-      "mid": 182710.0,
-      "lower": 165623.64,
-      "pct_b": 0.365,
-      "bandwidth": 0.187
+      "upper": null,
+      "mid": null,
+      "lower": null,
+      "pct_b": null,
+      "bandwidth": null
     },
     "ichimoku": {
       "tenkan": 179200.0,
@@ -141,7 +141,7 @@
       "senkou_b": 232350.0,
       "cloud_top": 232350.0,
       "cloud_bottom": 217475.0,
-      "price_vs_cloud": "below"
+      "price_vs_cloud": "inside"
     },
     "chikou_above_price_26ago": false,
     "swing": {
