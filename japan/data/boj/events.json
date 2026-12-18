@@ -1,15 +1,59 @@
 {
-  "report_date": "2026-12-17",
-  "events": [],
-  "diff": null,
+  "report_date": "2026-12-18",
+  "events": [
+    {
+      "key": "boj-statement-20261218",
+      "kind": "boj_statement",
+      "kind_ko": "금융정책 결정 공표문",
+      "tier": 1,
+      "date": "2026-12-18",
+      "meeting_date": "2026-12-18",
+      "title": "금융정책 결정 공표문",
+      "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "first_seen": "2026-12-18",
+      "sources": [
+        {
+          "role": "statement",
+          "label": "금융정책 결정 공표문",
+          "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+          "ok": true,
+          "note": "impersonate=chrome131",
+          "chars": 3896
+        }
+      ]
+    }
+  ],
+  "diff": {
+    "changed": [
+      {
+        "part": "정책금리",
+        "before": "無担保コールレート(オーバーナイト物)を、1.25%程度で推移するよう促す。",
+        "after": "無担保コールレート(オーバーナイト物)を、1.5%程度で推移するよう促す。"
+      },
+      {
+        "part": "표결",
+        "before": "(注)賛成:植田委員、氷見野委員、内田委員、田村委員、小枝委員、増委員、浅田委員、佐藤委員。反対:高田委員。",
+        "after": "(注)賛成:植田委員、氷見野委員、内田委員、高田委員、田村委員、小枝委員、増委員。反対:浅田委員、佐藤委員。"
+      }
+    ],
+    "added": [],
+    "removed": [],
+    "kept": 0,
+    "current": {
+      "정책금리": "無担保コールレート(オーバーナイト物)を、1.5%程度で推移するよう促す。",
+      "표결": "(注)賛成:植田委員、氷見野委員、内田委員、高田委員、田村委員、小枝委員、増委員。反対:浅田委員、佐藤委員。"
+    },
+    "key": "boj-statement-20261218",
+    "previous": "2026-10-30"
+  },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-17",
-    "collected_at": "2026-12-17T23:35:59+09:00",
+    "as_of": "2026-12-18",
+    "collected_at": "2026-12-18T23:18:58+09:00",
     "source": "boj.or.jp 결정회의 자료",
     "response": "ok",
     "required_ok": true,
     "missing": [],
-    "empty": "confirmed_none"
+    "empty": "has_data"
   }
 }

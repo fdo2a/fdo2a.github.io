@@ -1,0 +1,1837 @@
+{
+ "report_date": "2026-12-18",
+ "cut": "16:30",
+ "source": "Yahoo!ファイナンス ニュース",
+ "complete": false,
+ "notes": [
+  "stocks 50쪽까지 2026-12-18 이전에 닿지 못했다(가장 앞 2026-12-18)"
+ ],
+ "items": [
+  {
+   "guid": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "title": "Change in the Guideline for Money Market Operations",
+   "source": "Bank of Japan",
+   "published": "2026-12-18T00:00:00+09:00",
+   "category": "macro",
+   "official": true,
+   "kind": "official",
+   "body_chars": 11573,
+   "body_file": "01-macro.txt",
+   "summary_ko": "일본은행은 18일 정책위원회에서 7대 2의 표결로 무담보 익일물 콜금리를 1.5% 안팎으로 유도하기로 결정했다. 이 결정은 21일부터 적용된다. 이에 맞춰 상시예금 금리는 1.5%, 기준대출금리와 기준할인율은 1.75%로 정했다. 일본 경제는 중동 정세의 영향으로 일부 약세가 나타났지만 전반적으로 완만히 회복하고 있으며, 세계 AI 관련 수요 증가와 정부 대책이 경기를 떠받칠 것으로 전망됐다. 생선식품을 제외한 소비자물가 상승률은 약 2.5%로 높아지는 추세다. 근원 물가는 2% 목표와 대체로 부합하는 수준으로 평가됐다. 일본은행은 경제·물가 상황과 금융 여건을 바탕으로 앞으로도 정책금리를 계속 올리되, 시기와 속도를 조절하겠다는 방침이다. 반대표를 던진 아사다 도이치로 위원은 과거 금리 인상의 누적 효과를 더 살펴보자며 현행 유지를 주장했고, 사토 아야노 위원은 경제·물가의 상하방 불확실성이 커졌다는 이유로 반대했다.",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "1168537cd0dcebd82be9ed80f6bce185137c6b9f",
+   "url": "https://finance.yahoo.co.jp/news/detail/1168537cd0dcebd82be9ed80f6bce185137c6b9f",
+   "title": "全国ＣＰＩ、11月は2.6％に上昇幅拡大 電気ガス補助金終了で",
+   "source": "ロイター",
+   "published": "2026-12-18T08:38:10+09:00",
+   "category": "macro",
+   "feed": "bus_all",
+   "body_chars": 665,
+   "body_file": "02-macro.txt",
+   "summary_ko": "총무성이 18일 공표한 11월 전국 소비자물가지수(CPI)는 생선식품을 제외한 종합 기준인 코어 CPI가 전년 대비 2.6% 올라, 10월의 2.2%에서 상승 폭이 커졌다. 전기·가스 요금 보조금 종료가 지수를 끌어올렸으며, 코어 지수의 전년 대비 상승률은 2025년 11월 이후 가장 높았다. 로이터가 집계한 민간 예측 중앙값도 2.6%였다. 에너지는 전년 대비 7.7% 올라 10월의 2.2%에서 크게 확대됐다. 10월에는 보조금으로 전기가 지수를 0.17포인트, 도시가스가 0.03포인트 끌어내리고 있었다. 가공식품과 외식 등 식품 상승률은 10월보다 줄었지만, 가전과 교양·오락용 내구재 상승률은 커져 지수를 밀어 올렸다. 반면 쌀은 재고 증가로 전년 대비 33.2% 떨어져 1976년 1월 이후 가장 큰 하락 폭을 기록했고, 이 때문에 생선식품을 제외한 식품 전체는 지수를 끌어내렸다. 생선식품을 포함한 종합 지수는 2.5%로 10월 2.3%보다 올랐으며, 생선식품과 에너지를 뺀 코어코어 지수는 2.2%로 10월과 같았다.",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "f73b6516749b83898d85a211e958294c9f5f2e6b",
+   "url": "https://finance.yahoo.co.jp/news/detail/f73b6516749b83898d85a211e958294c9f5f2e6b",
+   "title": "為替の変動、「金融政策判断で非常に重要な要因」＝植田日銀総裁",
+   "source": "ロイター",
+   "published": "2026-12-18T16:11:24+09:00",
+   "category": "macro",
+   "feed": "bus_all",
+   "body_chars": 1000,
+   "body_file": "03-macro.txt",
+   "summary_ko": "우에다 가즈오 일본은행 총재는 18일 금융정책결정회의 후 기자회견에서 환율 변동이 \"경제·물가 정세와 금융정책을 판단하는 데 매우 중요한 요인\"이라고 강조했다. 일본은행은 이번 회의에서 기준금리를 1.5%로 올리기로 했다. 우에다 총재는 금융환경이 \"아직 상당히 완화적\"이며 이번 인상 후에도 완화적 환경은 유지된다고 보고, 경제·물가·금융 정세에 따라 계속 금리를 올려 갈 방침이라고 설명했다. 환율 변동이 물가 상승 위험의 중요한 요인이라며, 과거보다 환율이 물가에 미치는 영향이 커졌을 가능성을 다시 짚었다. 다음 1월 회의를 포함해 매번 회의에서 정세를 분석해 판단하겠다고 했으며, 현재로서는 특정한 인상 속도를 염두에 두고 있지 않다고 밝혔다. 시장에서는 미국 연방준비제도가 내년에 2~3회 금리를 올릴 것으로 보는 가운데 일본은행이 따라가지 못하면 일미 금리차가 벌어져 엔화 약세가 나타날 수 있다는 관측이 나온다. 우에다 총재는 중립금리를 더 많은 데이터가 모이는 시점에 다시 추정하고 결과 공표 여부도 검토하겠다고 말했다.",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "47f5863eaa450ef9362da0ae4b4f071047d43cfc",
+   "url": "https://finance.yahoo.co.jp/news/detail/47f5863eaa450ef9362da0ae4b4f071047d43cfc",
+   "title": "消費喚起へ外食企業と協力＝減税後、コラボ商品投入―ローソン社長",
+   "source": "時事通信",
+   "published": "2026-12-18T07:00:34+09:00",
+   "category": "policy",
+   "feed": "bus_all",
+   "body_chars": 503,
+   "body_file": "07-policy.txt",
+   "summary_ko": "로손 다케마스 사다노부 사장은 인터뷰에서 내년 4월 시작되는 식료품 소비세율 인하에 맞춰 약 20개 외식기업과 협력해 수요 촉진에 나선다고 밝혔다. 감세 시행 후 공동 상품을 내놓을 계획이다. 그는 감세 대상이 아닌 외식까지 포함해 지역 상권을 활성화하는 것이 가장 좋다고 강조했다. 감세에 대해서는 기대를 나타내면서도, 결국 고객이 인정하는 상품과 서비스를 만드는 것이 중요하다고 말했다. 다만 계산대 시스템 개조와 가격표 교체 등에 십수억 엔이 들어 부담이 크다고 지적했다. 세율이 그대로 유지되는 매장 내 식사 공간은 이용이 적은 점포부터 순차적으로 판매 공간으로 바꿀 방침이다. 셀프 계산대 옆 모니터에 나타나는 아바타 접객 서비스도 현재 23개 도도부현 약 200개 점포에서 전국으로 확대할 계획이다. 점포 운영을 효율화해 사람은 부가가치가 높은 업무를 맡도록 하겠다는 취지다. 한편 로손은 내년 봄 인도에 진출할 계획이며, 먼저 뭄바이에 집중 출점해 2030년 100개 점포, 2050년 1만 개 점포를 목표로 한다. 다케마스 사장은 세계 최대 인구를 가진 시장이라 기회가 크다고 강조했다.",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "66dda39b47af817049cdf0c410f6c24e69685a55",
+   "url": "https://finance.yahoo.co.jp/news/detail/66dda39b47af817049cdf0c410f6c24e69685a55",
+   "title": "与党税制改正大綱決定、ＥＶ新課税・都から地方4800億円配分",
+   "source": "ロイター",
+   "published": "2026-12-18T10:50:53+09:00",
+   "category": "policy",
+   "feed": "bus_all",
+   "body_chars": 910,
+   "body_file": "08-policy.txt",
+   "summary_ko": "2027년도 여당 세제개정 대강이 18일 자민당과 일본유신회 양당에서 결정됐다. 전기차(EV)와 하이브리드차(HV)에 중량에 따라 연 2만7000엔에서 8만7800엔을 매기는 신규 자동차세 방식이 도입된다. 도쿄와 지방 간 세수 격차를 줄이기 위해 국가가 거둬 재분배하는 법인사업세의 비율을 현재 약 30%에서 52%로 높이고, 도쿄도의 세수를 지방으로 돌린다. 도쿄도는 다른 도도부현에 연간 약 4800억 엔을 추가로 배분할 방침이며, 고이케 유리코 도지사와 다카이치 사나에 총리가 17일 이에 합의했다. 대강은 세원이 도쿄에 지나치게 집중돼 재정력과 행정서비스의 지역 간 격차가 생겼다고 설명했다. 방위력 강화 재원을 위한 세제 조치는 법인과세를 포함해 내년 말까지 검토하기로 명시됐다. 임금 인상 세제 강화로 3000억 엔을 마련해 일부를 방위비에 쓸 계획이며, 고향납세 중개사이트에 지자체가 지급하는 수수료율 상한을 새로 만들어 지자체 수입을 늘릴 방침이다. 비상장주식 상속세 평가 전면 재검토는 결론을 미루고 쟁점을 정리하기로 했다. (Yoshifumi Takemoto 기자의 보도다.)",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "39fc06a6a8fd35aee4b017df5adf563aab0db718",
+   "url": "https://finance.yahoo.co.jp/news/detail/39fc06a6a8fd35aee4b017df5adf563aab0db718",
+   "title": "法人向け変額保険、実態調査＝「払い済み」前提で販売か―金融庁",
+   "source": "時事通信",
+   "published": "2026-12-18T07:00:33+09:00",
+   "category": "policy",
+   "feed": "bus_all",
+   "body_chars": 782,
+   "body_file": "09-policy.txt",
+   "summary_note": "가나·한자 「払い済み」"
+  },
+  {
+   "guid": "42beeda71c1e1d5d1ca39c364e69e78a6e0f5882",
+   "url": "https://finance.yahoo.co.jp/news/detail/42beeda71c1e1d5d1ca39c364e69e78a6e0f5882",
+   "title": "仏中銀、成長率見通し下方修正 エネルギー高・政治的不確実性が重し",
+   "source": "ロイター",
+   "published": "2026-12-18T16:06:02+09:00",
+   "category": "industry",
+   "feed": "bus_all",
+   "body_chars": 416,
+   "body_file": "17-industry.txt",
+   "summary_ko": "프랑스은행은 18일 경제성장률 전망을 하향 조정했다. 올해 성장률 전망치는 9월 발표의 0.4%에서 0.2%로, 2027년 전망치는 0.9%에서 0.5%로 각각 낮췄다. 에너지 가격 재상승, 차입 비용의 고공행진, 정치적 불확실성이 겹치면서 경기 회복이 앞으로 수년간 늦어질 것이라는 판단이다. 다만 이후에는 에너지 가격 하락과 가계 구매력 개선이 소비와 기업 투자를 떠받쳐 2028년 1.0%, 2029년 1.2%로 성장이 빨라질 것으로 내다봤다. 은행은 종전에 2028년 성장률을 1.2%로 예상했으며 2029년 전망은 아직 내놓지 않은 상태였다. 중동 분쟁으로 석유·가스 가격이 오른 영향으로 내년 물가상승률 전망은 9월 예상보다 1%포인트 높은 2.9%로 상향됐다. 2028년 물가상승률은 2.1%로 종전보다 0.5%포인트 올렸고, 2029년에는 1.8%로 더 낮아질 것으로 봤다.",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "d6d0ed95dbbf9c940ac402660c64fa1fa12c41ae",
+   "url": "https://finance.yahoo.co.jp/news/detail/d6d0ed95dbbf9c940ac402660c64fa1fa12c41ae",
+   "title": "国産フィジカルＡＩのノエトラ、大規模言語モデル開発 経産相「なかなかいいもの」",
+   "source": "ロイター",
+   "published": "2026-12-18T15:23:35+09:00",
+   "category": "industry",
+   "feed": "bus_all",
+   "body_chars": 386,
+   "body_file": "18-industry.txt",
+   "summary_ko": "일본 정부가 주도하는 국산 피지컬 AI 개발 계획 '프론티아' 아래 국산 기반 모델 개발을 목표로 하는 노에트라(도쿄 시부야구)가 18일 첫 개발 성과인 대규모 언어 모델을 만들었다고 발표했다. 아카자와 료세이 경제산업상은 이날 각료회의 후 기자회견에서 \"꽤 괜찮은 것이 만들어졌다고 인식하고 있으며, 이것이 첫걸음\"이라며 모델을 앞으로 점차 확장해 나갈 방침이라고 기대를 드러냈다. 그는 세계적인 제조 현장과 유일한 폐로(원전 해체) 현장, 초고령 사회이자 재해가 잦은 일본에서 의료·재해 대응 분야에 쌓인 빅데이터를 활용하는 것이 일본의 승부처라고 짚었다. 이어 세계에 앞서 일본의 강점을 살릴 수 있는 피지컬 AI·로봇 데이터 기반을 구축해 키워 나가겠다고 말했다. 다만 기사에는 모델의 구체적인 성능 수치나 출시 일정, 투자 규모는 언급되지 않았다.",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "15cb4e329e2878161f9a2cf5d473cb8361215246",
+   "url": "https://finance.yahoo.co.jp/news/detail/15cb4e329e2878161f9a2cf5d473cb8361215246",
+   "title": "ソニー生命、不正2．4億円に＝金銭詐取など5790万円追加判明",
+   "source": "時事通信",
+   "published": "2026-12-18T14:00:28+09:00",
+   "category": "industry",
+   "feed": "bus_all",
+   "body_chars": 443,
+   "body_file": "19-industry.txt",
+   "summary_ko": "소니생명보험은 18일, 전 직원이 고객에게서 금전을 가로채고 부당하게 금전을 주고받은 사안에서 피해 5790만 엔이 추가로 확인됐다고 발표했다. 이미 공표된 분과 합하면 전 직원 연인원 14명이 고객 53명으로부터 모두 2억 3850만 엔을 가로챈 것으로 드러났다. 새로 확인된 금전 편취와 투자 권유 등을 통한 부당 금전 수수는 약 830만 엔이며, 기존에 발각된 행위에서도 4960만 엔의 추가 피해가 나왔다. 회사는 4월 조사 착수를 발표했고, 일부 불법 행위는 조사 개시 이후에도 이어졌다. 당초 11월 말 조사 완료를 예상했으나 완료 시기는 미정이다. 고객 보상을 위해 친회사인 소니파이낸셜그룹에 보상위원회를 설치하기로 했다. 아울러 사장을 책임자로 하는 조직을 꾸려 외부 전문가를 포함해 구조 개혁과 지배구조 강화에 나서며, 업적연동형 보수제도 개편 등 사업 모델 재구축을 추진한다. 회사는 일련의 불법 행위와 관련해 기자회견을 열지 않고 있으며 \"현재로서는 예정이 없다\"고 밝혔다.",
+   "summary_model": "claude-haiku-5-5"
+  },
+  {
+   "guid": "567664dcf075e247f00dd6c252aeda6fe610cc7a",
+   "url": "https://finance.yahoo.co.jp/news/detail/567664dcf075e247f00dd6c252aeda6fe610cc7a",
+   "title": "〔東京株式〕続伸＝買い戻し広がる（18日）☆差替",
+   "source": "時事通信",
+   "published": "2026-12-18T15:41:37+09:00",
+   "category": "market",
+   "feed": "market",
+   "body_chars": 348,
+   "body_file": "12-market.txt",
+   "summary_ko": "지난 18일 도쿄 증시에서 닛케이평균주가는 전날보다 716엔 39전 오른 6만 482엔 35전에 마감해 이틀 연속 상승했다. 토픽스(TOPIX)도 28.41포인트 오른 3844.38로 이틀째 올랐다. 미국이 중국에 대한 반도체 수출 규제를 강화할 수 있다는 경계감이 잠시 누그러지면서 관련주를 되사는 움직임이 이어졌고, 이 흐름이 다른 업종으로도 번졌다. 다만 주말을 앞두고 차익 실현 매물이 나와 상승폭은 제한됐다. 프라임 시장에서는 63%의 종목이 오르고 34%가 내렸다. 거래량은 33억 2595만 주, 거래대금은 10조 340억 엔이었다. 33개 업종 가운데 기타제품, 석유·석탄제품, 보험업, 기타금융업 등이 올랐고 서비스업 등은 내렸다. 스탠더드 시장의 TOP20 지수는 소폭 올랐고, 그로스 250 지수는 소폭 내렸으며 그로스 코어는 반락했다.",
+   "summary_model": "claude-haiku-5-5"
+  }
+ ],
+ "region_filter": {
+  "mode": "jev",
+  "market": "japan",
+  "model": "jev-1.14.0",
+  "threshold": 0.9,
+  "asked": 168,
+  "answered": 168,
+  "dropped": [
+   {
+    "guid": "5fb8a69e4e5c5c24ad101f6e84f38e7a7a610d77",
+    "title": "ファーウェイ、27年ＡＩ半導体出荷200万個超目標 課題はＨＢＭ不足",
+    "label": "foreign",
+    "confidence": 1.0
+   },
+   {
+    "guid": "ef1b0f8d832163e481126e54f99307b311e3a013",
+    "title": "ニューヨーク市、アマゾンの配送委託網に新規制 市議会が条例案可決",
+    "label": "foreign",
+    "confidence": 1.0
+   },
+   {
+    "guid": "c740bef8acec6a6246f5f2c39599608919f99d6d",
+    "title": "11月のNZ貿易収支、9億9200万NZドルの赤字＝前月から縮小",
+    "label": "foreign",
+    "confidence": 1.0
+   },
+   {
+    "guid": "706d00ea7b3310d406d232c8a2678238e01868a0",
+    "title": "NYの視点：米先週分新規失業保険申請件数は1969年来で最低水準、雇用削減が抑制もシステム障害の影響で労働市場判断困難",
+    "label": "foreign",
+    "confidence": 1.0
+   },
+   {
+    "guid": "afe13af105d54edbeafd574f436e9e203703798c",
+    "title": "メキシコ中銀、政策金利を6.25％に据え置き 当面維持を示唆",
+    "label": "foreign",
+    "confidence": 1.0
+   },
+   {
+    "guid": "dfb5f37f4931cbb29c354bff0458ed984a7eb988",
+    "title": "ＮＹ市場サマリー（17日）ドル高一服、利回り上昇 株大幅続伸",
+    "label": "foreign",
+    "confidence": 0.91
+   },
+   {
+    "guid": "0e3943728465eca81507b21c5226f6c844c8fff8",
+    "title": "米エヌビディア株10％超高、ラトニック商務長官が輸出規制を擁護",
+    "label": "foreign",
+    "confidence": 1.0
+   },
+   {
+    "guid": "f2af08ab669b099dfe9d8c7a04540eb982dc2e09",
+    "title": "米失業保険申請、前週比1．4万件減の18．1万件＝2週ぶりの改善―労働省",
+    "label": "foreign",
+    "confidence": 0.91
+   },
+   {
+    "guid": "df38e25412d0104d9ecedd813a6acd7f8f840006",
+    "title": "12月17日のNY為替概況",
+    "label": "foreign",
+    "confidence": 0.98
+   }
+  ],
+  "stopped": "complete",
+  "errors": {},
+  "candidates": [
+   {
+    "guid": "6d5822e5d9e454e9692986ad4d2fdf4fe8369267",
+    "title": "日経平均は続伸、日銀利上げ後も堅調 米株高の流れ続く",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "f73b6516749b83898d85a211e958294c9f5f2e6b",
+    "title": "為替の変動、「金融政策判断で非常に重要な要因」＝植田日銀総裁",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "42beeda71c1e1d5d1ca39c364e69e78a6e0f5882",
+    "title": "仏中銀、成長率見通し下方修正 エネルギー高・政治的不確実性が重し",
+    "category": "industry",
+    "label": "foreign",
+    "confidence": 0.77,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "5fb8a69e4e5c5c24ad101f6e84f38e7a7a610d77",
+    "title": "ファーウェイ、27年ＡＩ半導体出荷200万個超目標 課題はＨＢＭ不足",
+    "category": "industry",
+    "label": "foreign",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8c0ae5433decf04f8d457fbd3f0301ed875cf29c",
+    "title": "716円高の6万0482円35銭＝18日の平均株価",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "ef15bacc1a534878bbef43b68787447a4c1e123e",
+    "title": "午後3時のドルは160円後半に軟化、日銀会合は「相対的にタカ派」の声",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.85,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "d6d0ed95dbbf9c940ac402660c64fa1fa12c41ae",
+    "title": "国産フィジカルＡＩのノエトラ、大規模言語モデル開発 経産相「なかなかいいもの」",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "15cb4e329e2878161f9a2cf5d473cb8361215246",
+    "title": "ソニー生命、不正2．4億円に＝金銭詐取など5790万円追加判明",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "0127e0f3cf86dc5a3e155bf0154a4db45dcac1d9",
+    "title": "円相場、161円33～34銭＝18日正午現在",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "314ae7d8760a58bff67cbf751a05faef02acd617",
+    "title": "ルネサス、製品一元管理に事業拡大 米社を約3600億円で買収",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "6f88c31ac6317ae93797bf9f15fe3aa42659498b",
+    "title": "マクロスコープ：日銀利上げ、容認の高市首相 背景にある「ショック」と変数",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "62f229b117620f6b8cc1d74db91834c77d73ea12",
+    "title": "日銀、7対2で1.5％への利上げ決定 利上げ後も「緩和的な環境」",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "622c4cba6a0bf558a98ca2f02c9c93d9d3d85404",
+    "title": "586円高の6万0352円19銭＝18日午前の平均株価",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "ef1b0f8d832163e481126e54f99307b311e3a013",
+    "title": "ニューヨーク市、アマゾンの配送委託網に新規制 市議会が条例案可決",
+    "category": "policy",
+    "label": "foreign",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "c50db0cbd90ee8c66974641f400edd45f6a00bd8",
+    "title": "再送-午前のドルは161円前半へ軟化、日銀会合待ち 実需売り観測",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7078e0073f7917c72eeb78376567fb11ff4fb12a",
+    "title": "ソニーＦＧ、金銭詐取で補償委員会設置へ 新たな事案も判明",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.89,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "66dda39b47af817049cdf0c410f6c24e69685a55",
+    "title": "与党税制改正大綱決定、ＥＶ新課税・都から地方4800億円配分",
+    "category": "policy",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "c740bef8acec6a6246f5f2c39599608919f99d6d",
+    "title": "11月のNZ貿易収支、9億9200万NZドルの赤字＝前月から縮小",
+    "category": "macro",
+    "label": "foreign",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "fecc6f1f31e1d6e413878f680971d30a2c26582c",
+    "title": "11月消費者物価、2．6％上昇＝光熱費、日用品値上げ響く―総務省",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "82c34ce56e873d9c63a302676195e7ee86b26b78",
+    "title": "NY円上昇、161円台半ば＝日銀会合控え、神経質な動き",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "706d00ea7b3310d406d232c8a2678238e01868a0",
+    "title": "NYの視点：米先週分新規失業保険申請件数は1969年来で最低水準、雇用削減が抑制もシステム障害の影響で労働市場判断困難",
+    "category": "macro",
+    "label": "foreign",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "1168537cd0dcebd82be9ed80f6bce185137c6b9f",
+    "title": "全国ＣＰＩ、11月は2.6％に上昇幅拡大 電気ガス補助金終了で",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.91,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "afe13af105d54edbeafd574f436e9e203703798c",
+    "title": "メキシコ中銀、政策金利を6.25％に据え置き 当面維持を示唆",
+    "category": "macro",
+    "label": "foreign",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "33d593f47cffb3721556c98eb1f5a513751df030",
+    "title": "英インペリアル、JTなどの買収提案を拒否＝「著しく過小評価」",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.6,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "dfb5f37f4931cbb29c354bff0458ed984a7eb988",
+    "title": "ＮＹ市場サマリー（17日）ドル高一服、利回り上昇 株大幅続伸",
+    "category": "market",
+    "label": "foreign",
+    "confidence": 0.91,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "47f5863eaa450ef9362da0ae4b4f071047d43cfc",
+    "title": "消費喚起へ外食企業と協力＝減税後、コラボ商品投入―ローソン社長",
+    "category": "policy",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "39fc06a6a8fd35aee4b017df5adf563aab0db718",
+    "title": "法人向け変額保険、実態調査＝「払い済み」前提で販売か―金融庁",
+    "category": "policy",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "1adb07a2d5255322815954eeef2410431ad4688e",
+    "title": "本日の経済スケジュール ─ ★日銀政策金利を発表",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "0e3943728465eca81507b21c5226f6c844c8fff8",
+    "title": "米エヌビディア株10％超高、ラトニック商務長官が輸出規制を擁護",
+    "category": "policy",
+    "label": "foreign",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "f2af08ab669b099dfe9d8c7a04540eb982dc2e09",
+    "title": "米失業保険申請、前週比1．4万件減の18．1万件＝2週ぶりの改善―労働省",
+    "category": "macro",
+    "label": "foreign",
+    "confidence": 0.91,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "97e4d72ed3179ac098fc7f014ccdd50f1980fe7e",
+    "title": "東証グロース市場250指数先物概況：小口の売りに押され小幅反落",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "c8b150f8324afcc22f6b0d5c56815bd7886c5cca",
+    "title": "東京為替：ドル・円は軟調、日銀利上げ決定で円買い",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "75d24a4c85274448bf9d30e9adf6a2accbd21f0c",
+    "title": "【↑】日経平均 大引け｜ 続伸、AI・半導体関連が買われ6万円台回復 (12月18日)",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e01f88da27a7fd8b69addf36a3f0edc6fe219c6d",
+    "title": "〔JPXエネルギー〕ドバイ原油、まちまち＝中心限月は円高受けマイナス圏（18日）",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.22,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "fc7de66eed72301756c713e5f6355e76eb5a74e9",
+    "title": "日経平均は大幅続伸、米半導体株高を受け6万円台を回復／相場概況",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "01965f6504999bf0bcc79e7ec757b54a1447ffc7",
+    "title": "〔新興株式〕グロース250、横ばい＝利食いが重し（18日）",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.97,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "177f0bdbbd4dfc885c945d7221ad5ff991dea491",
+    "title": "明日の決算発表予定 大光 (12月18日)",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "567664dcf075e247f00dd6c252aeda6fe610cc7a",
+    "title": "〔東京株式〕続伸＝買い戻し広がる（18日）☆差替",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8b2d384e8c74713eff2252b5e8bf977106d6ee1e",
+    "title": "12月18日日本国債市場：債券先物は127円18銭で取引終了",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8a342f2af903ef78e3f7986307e61abb839b85d6",
+    "title": "東証グロース（大引け）＝売り買い拮抗、Ｂｅｙｏｎｔ、ベビカレがS高",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7e2ac661f856d91fc3413ec3543bc06dcfac9a08",
+    "title": "日経平均18日大引け＝続伸、716円高の6万482円",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "12f71037fe3a78d74aeb2c642965f26151d040a9",
+    "title": "日経平均大引け：前日比716.39円高の60482.35円",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "cd33c984038baeff6c3f96a33083f80b5892fc7f",
+    "title": "東証スタンダード（大引け）＝値上がり優勢、アウン、フォーシーズがS高",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "9068f12ed075421f5b596595b067d059d0745a38",
+    "title": "日経平均、716円39銭高の6万0482円35銭で終了＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "ec1a4a846b1407891642ecb44fc1198d0e37bb6c",
+    "title": "東京為替：ドル・円は一段安、円買い主導で",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "feb604c8629fefd88bd2e99b4bd395fda0d21f92",
+    "title": "〔東京外為〕ドル、160円台後半＝日銀総裁会見前に調整売り（18日午後3時）",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7cbbf897426407e1b2c2b4ff34b3220039917d12",
+    "title": "15時の日経平均は572円高の6万338円、アドテストが257.82円押し上げ",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "db6870dde79b548bfec5cd7b08175cb376937262",
+    "title": "日経平均は653円高、日銀総裁の会見や米経済指標に関心",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "adf4a3d0d5eb1d468fc256a62924c4092519afbe",
+    "title": "日経平均VIは上昇、日銀総裁の会見も警戒",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "1329643d98b8d95b5d7bbd87982c7ed9096da4a4",
+    "title": "東京為替：ドル・円は変わらず、欧州通貨は伸び悩み",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.89,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "2278b7cd30cf7d4c4bbbc711b9595b4ba4595dfd",
+    "title": "東京為替：ドル・円は底堅い、161円台を維持",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "09a7141520596e4971a3d0df7d24ba1e39d5268f",
+    "title": "14時の日経平均は677円高の6万443円、アドテストが286.94円押し上げ",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "0d4570adbcd191571b8fcbd03e7c91f962b24249",
+    "title": "東京為替：ドル・円は小動き、材料難で様子見",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8596d21f33cace7135510bb39cc8c851c44a46ed",
+    "title": "日経平均は663円高、日銀会合通過で安心感も",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "441f93858834d94a1180f5511da289fc13df015e",
+    "title": "東京為替：ドル・円は161円台、戻りは限定的",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e3286baa8f3ac552891830d721dc360d1a4eb02b",
+    "title": "13時の日経平均は636円高の6万402円、アドテストが261.05円押し上げ",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "d3f48da997aa9c128ccf8f7e3ffdbad1c84ae78a",
+    "title": "日経平均、679円83銭高の6万0445円79銭で始まる＝東京株式後場",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "94aa747343fd5f4895567126ffd3b1d460d4fb7e",
+    "title": "後場に注目すべき3つのポイント～米半導体株の急伸を受け60000円台を回復",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.62,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "24acecaa23b9502e811414ebc31fe696d4e7b531",
+    "title": "東京為替：ドル・円は下落、日銀政策決定受け円買い",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "02907cbe1cadf8da574d27151bee425aa5779c2e",
+    "title": "米半導体株の急伸を受け60000円台を回復／後場の投資戦略",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.85,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8960aa502e64eca5e20a192ac09b574cf6f83590",
+    "title": "日経平均は続伸、米半導体株の急伸を受け60000円台を回復／ランチタイムコメント",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.97,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "b8a99f67c28d3e70ee5bac148d5f3ed837eed0d2",
+    "title": "東京為替：ドル・円は安値更新、日銀の金融正常化継続を意識",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "022b60a9f0f939cd4e8ed1fa7332b7eb6943ab53",
+    "title": "11時の日経平均は635円高の6万401円、アドテストが234.09円押し上げ",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "0c9c5b61ed75e8209b13810516169662bbf2ffee",
+    "title": "東京為替：ドル・円は161円28銭付近で下げ止まり、日銀の追加利上げペースに関心",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "dbdb2c5f4b430c3c4252a0444d49079fb295bf57",
+    "title": "東京為替：ドル・円は161円27銭まで急落、国内金利上昇も意識",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "fc2a03f95da8d08c02732b515aab7474a7f12585",
+    "title": "10時の日経平均は1010円高の6万775円、アドテストが375.40円押し上げ",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8099bff127d57fc2e4feb12827c52a76520c20c3",
+    "title": "日経平均の上げ幅が1100円突破",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8995d2f506b951eb8edbbf98641e40ee206e42a2",
+    "title": "日経平均、1100円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "50dc128f7baff43c66d7dedc2974169dfdcb30fe",
+    "title": "日経平均の上げ幅が1000円突破",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "605ce422645e5b8e8b0c8051eeccfbfd7765a12c",
+    "title": "日経平均、1000円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "103900eac59fcccc00e01cd532be05057816931f",
+    "title": "東京為替：ドル・円は161円61銭付近に小幅上昇、日銀会合の結果に関心",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "49486ab76458f2b50840cf33fc7d4d96967fa9d0",
+    "title": "日経平均の上げ幅が900円突破",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "c9bb1168bd8b6f0a70a781cacbb3b076dfe412e5",
+    "title": "日経平均、900円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "6da88ae57c454c5ec933ad9d606c07b8883d3013",
+    "title": "日経平均の上げ幅が800円突破",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "9b7e412d90bf8c8f264bd384e7e7efba5548cad4",
+    "title": "日経平均、800円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "50c74dfee2069ce051d136140f351124ca8a8c96",
+    "title": "〔東京外為〕ドル、161円台半ばに下落＝日銀結果前に調整売り（18日午前9時）",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "ef6a6edf5ad053cb01f8bf96d00eb3a418126291",
+    "title": "日経平均は586円高、寄り後は堅調",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "96bbe438e35497f5593d2657abca5330e8ca95e8",
+    "title": "日経平均の上げ幅が700円突破",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "16a025a5d147f900b89362f76de3e3daf48cdafc",
+    "title": "日経平均、700円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "19961eef35d5f61b0037c088ad224a7004ce5e2b",
+    "title": "日経平均が7日ぶり6万円台回復",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "9c9b38d51767ca99666f235b11bde5b5126f2691",
+    "title": "日経平均、600円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "30d6500104d76a767e40f7f359a8e8cac562edf3",
+    "title": "東京為替：ドル・円は161円48銭付近でもみ合い、日銀会合を控え様子見",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a65bc8350ecb613ff048fb8bb177cc157e7155a9",
+    "title": "日経平均、6万円台回復＝1週間ぶり―東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "48b9c3d0b8ff9519c66c26b56a8ad15191bc5eab",
+    "title": "日経平均、500円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "69e83318ad1dc218f93e83f274481462a8b628bf",
+    "title": "日経平均、400円超高＝東京株式",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7ffc2883476c399aad331c790ee898f20e25a832",
+    "title": "半導体やAI関連株主導の上昇／オープニングコメント",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.79,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "4d53aeefae83e83cdad5760333e0592e0ba1f570",
+    "title": "今日の為替市場ポイント：会合結果と総裁会見次第では値動きが荒くなりやすく、注意が必要",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.48,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e28e1f811d84b6ae11e33721a215d18ef7f208fe",
+    "title": "伊藤智洋が読む「日経平均株価・短期シナリオ」 (12月18日記）",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "48f2235f5b4bf167fea4da8c731d6dad62d4373d",
+    "title": "株価指数先物【寄り前】 日足の+2σおよび13週線を射程に入れたロング対応",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.79,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a0c17770d7d5978e4113995c7f67baad7112b911",
+    "title": "東証グロース市場250指数先物見通し：続伸か",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "26aea246a3af4de320f1a594eb057398883f55bd",
+    "title": "シカゴ日経平均先物 大取終値比 1215円高 （12月17日）",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.8,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7daa18a371d0aa2f500779f60e109765bde9012a",
+    "title": "NY為替：日銀の利上げを織り込んだ円買いや円安是正介入警戒感",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e4966a57b2f20139d9ab8593527fd6b812690ac2",
+    "title": "今日の注目スケジュール：日銀金融政策決定会合、露中央銀行政策金利発表、米ミシガン大消費者マインド指数など",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "df38e25412d0104d9ecedd813a6acd7f8f840006",
+    "title": "12月17日のNY為替概況",
+    "category": "macro",
+    "label": "foreign",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "60e09798f77d7e9f941967e2344e713a714f9d36",
+    "title": "【日経平均の値位置を知る！】 上値・下値テクニカル・ポイント(18日現在)",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "91bf2a65803d7afe842cf7e42fce9fc6e1f4f714",
+    "title": "【決算速報】コロンビア、今期配当を30円増額修正",
+    "category": "industry",
+    "label": "foreign",
+    "confidence": 0.7,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "71ce541127d09767b6ced40802f753a64aadb6fb",
+    "title": "【決算速報】アップコン、未定だった今期配当は6円増配",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "f33f898e230d0c7dc4b5e51c118dff234636de42",
+    "title": "【決算速報】長栄、今期経常を14％下方修正、配当は100円増額",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7c8225ff48529fc58565e0a54a6a5fc6c180bd33",
+    "title": "【決算速報】スターマイカ、前期経常を12％上方修正・最高益予想を上乗せ",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "9c79174865cc978b461079da549c3fd89c9ae82c",
+    "title": "【決算速報】ジャパニアス、前期経常を一転10％減益に下方修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "49e49002909b023c8e6e9b935423f1aee8f87493",
+    "title": "【決算速報】シャノン、今期配当を10円増額修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.85,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "0a2511bf5df8efddf6aa547d01443ab9e8557749",
+    "title": "【決算速報】ＣＡＩＣＡＤ、前期経常が一転赤字で下振れ着地・今期は赤字拡大へ",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.85,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "5ef5990d9c7f7862c4bb38b4c6a5d60432d87127",
+    "title": "【決算速報】大光、今期最終を一転赤字に下方修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "35fe1f98e1f04e5ac699b83a11686a3e133a44f0",
+    "title": "【決算速報】アドベンチャ、未定だった今期配当は35円増配",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "f0e560d386fa519aabb9d47f0632af81d5ce5b8a",
+    "title": "【決算速報】ロイヤルホ、今期経常を2.8倍上方修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "ab6fb247c4871d7b51ce35768650a7f65bba7283",
+    "title": "【決算速報】ウィルズ、今期経常を11％上方修正、配当も1円増額",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.64,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "18fc672f187adaa87212a249154f621620123ef6",
+    "title": "【決算速報】広ガス、今期営業を一転87％減益に下方修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "0f0ad053de8b59486777ffea81a5ffb6147c1130",
+    "title": "建設技研---大幅続伸、売出株の市場還流で今後の需給改善期待",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "0e6b92801181a73a59d2e61fa459ba47a5354d23",
+    "title": "三井物産---大幅続伸、自社株取得枠の拡大と新たな自社株買いを発表",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e944665bd1fd0201efbb5831d3421e004b4d33e8",
+    "title": "ルネサス---後場に入って失速、米アラスの買収発表も資金負担増など警戒視",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7bc82a0f1a0ae779d323636f03659ab7ed009a72",
+    "title": "デクセリアルズ---反落、米系証券では業績下方修正で投資判断も格下げ",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.88,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "51c0bb653ed4cbf14d865f7f89b78786ff776bc9",
+    "title": "マイクロニクス---続伸、利益成長確度高いとして国内証券では買い推奨",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e675b94f759d5897c211b4324c8938470d19c4cd",
+    "title": "ベビーカレンダー---急騰、連結決算移行で業績予想を公表、特別利益計上へ",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "67c62af84d31e8c6bfb2754883b9033d5eaa3dfc",
+    "title": "イオレ---反落、AI研究開発を事業化する「Post AI研究所」を設立も",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.89,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "187c71934db2c901010ef26383883009c2423ca8",
+    "title": "【決算速報】タキヒヨー、今期経常を一転69％減益に下方修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "db97fede3047e61acd26f05a37e93c99030dab97",
+    "title": "Ｐウォーター Research Memo（4）：2027年3月期中間期は営業利益で8期連続増益、過去最高を更新",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.96,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "5fa0b091174e7a99d20f39b21a4e06a762464674",
+    "title": "Ｐウォーター Research Memo（1）：2027年3月期中間期は保有顧客拡大により増収増益",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.92,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "f0ff16a90099b05a636259b861d4113dbbd16584",
+    "title": "イノベHD Research Memo（7）：株主還元を強化",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.96,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "fae54ad7c7d5dddd9c4f328c3a7b71c140f434e6",
+    "title": "イノベHD Research Memo（5）：2027年3月期中間期は不動産売買事業の前期の反動減で減益",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "b3a9cf38aa35044c520112ac7efc738c5f95a5c9",
+    "title": "イノベHD Research Memo（1）：2027年3月期通期減益予想を据え置きだが上振れ余地",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "580b5bc74a5ddb2bcaae380be1f4c13346544585",
+    "title": "マイクロアド Research Memo（10）：株主還元と投資魅力向上を目的として株主優待制度を実施",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "5e5a285962666395cfcf05bf80c2cb75e2f5cbc6",
+    "title": "マイクロアド Research Memo（9）：AI活用を通じて総合データカンパニーへの転換を加速（2）",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "02423f60f009e041f3eee9973fba84af0073ee8b",
+    "title": "マイクロアド Research Memo（8）：AI活用を通じて総合データカンパニーへの転換を加速（1）",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7745f0b3622d40ce453439023b942aba9e563847",
+    "title": "マイクロアド Research Memo（1）：海外事業拡大と生産性向上で過去最高益、2030年に営業利益30億円へ",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "8c15f9d87749bc4ce706b298b0f40947cc63d857",
+    "title": "シンバイオ製薬---パートナリング収入の計上を来期以降に見込み、通期業績予想を修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "44f701a2ed3cb699b74dc5988ea4d41922cefe52",
+    "title": "オーバル Research Memo（4）：2027年3月期は、期初計画どおりの増収増益を予想",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.89,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "13b19e29cf6592b8ede2d15914eb4d0b9703b56b",
+    "title": "オーバル Research Memo（3）：2027年3月期中間期の受注高は過去最高水準で、下期の業績回復を示唆",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.8,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "d241aabb50ec033d644940f8c54922dbfedbc786",
+    "title": "オーバル Research Memo（1）：過去最高水準の受注残高を背景に、2027年3月期も増収増益の予想",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "83014e2bee0c9e7d5f545160eb3c44a51431f300",
+    "title": "【決算速報】コーセル、今期経常を36％上方修正",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.97,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "f1d77a666b0dedd471a3621cab347ee6f4c8a475",
+    "title": "ゴールドウイン---続落、業績下方修正や中計数値目標取り下げで",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a46d8eb25bc71ab91802895988904c9422349a2f",
+    "title": "メタリアル：決算短信の英訳無料支援を全上場企業に拡大し期間延長",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e04aa7267a13b851eabd90f1fd1c095a52426a59",
+    "title": "HCH Research Memo（6）：2027年9月期は、戦略領域の拡大で2ケタ増収、増益を見込む",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.76,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "adc00af40dc4ad15a0cc1a2e136b6673723b4f29",
+    "title": "HCH Research Memo（5）：2026年9月期は増収を確保するも特殊要因などで営業減益",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.89,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "19dc668388e0654a8c617810ff89cdd49b21e1e3",
+    "title": "ノリタケ---大幅続伸、自社株買い実施による需給改善期待で",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "6c2aa9a4ad9c8b8fc22a053188a69944505e2712",
+    "title": "HCH Research Memo（1）：SESを安定収益基盤に戦略領域に展開、2027年9月期は2ケタ増収、増益見込み",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.92,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "f2db1731aeb974c668c92a39a1022b82acd1d5fa",
+    "title": "アスクル---大幅反発、9-11月期の収益改善をポジティブ視",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a71c2cb3ec6e83943ec113e7ba74880d385ea4fd",
+    "title": "ダブルスタンダード---大幅続伸、業績上方修正をストレートに好感",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.33,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "aa3b3aac4c36345b536e732df73b1c0c3d0b7fa1",
+    "title": "キオクシア---売り先行、マイクロンが決算発表後に時間外で下落",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.74,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "634206442198e3c373d199af27cd233a176d0e22",
+    "title": "SRSHD Research Memo（6）：2027年3月期中間期はM&A効果や新規出店等により2ケタ増収",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.97,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "98616ce03c0ae0535589a0b988312d7ad87e8f0a",
+    "title": "SRSHD Research Memo（1）：和食チェーン首位。M&Aで「回転寿司みさき」ブランドを獲得し首都圏を強化",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "61d4912a8529c408e56d64e741852c4893601c71",
+    "title": "イノバセル---反落、ICEF15の提携契約一時金の計上を27年度に先送り",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.92,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a7a53dc65bb20463b5dfcbc5a8488165057f6c9d",
+    "title": "Ｃｈｏｒｄｉａ---急騰、CTX-712の研究開発でAMEDから補助金15億円の交付決定",
+    "category": "policy",
+    "label": "domestic",
+    "confidence": 1.0,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "d785debc8fb916b76b8c4ffbf8d8a188bde15d4b",
+    "title": "ジェコス Research Memo（4）：2027年3月期中間期は仮設鋼材の稼動と採算改善が増益をけん引",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.97,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e88fe2eab487a646f2c4f101f034052c9dadecde",
+    "title": "ＦＲＯＮＴＥＯ---続伸、米ロチェスター大とすい臓がんの新規治療薬創出へ共同研究を開始",
+    "category": "market",
+    "label": "domestic",
+    "confidence": 0.66,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "227d52c53967fb0900834526f21c866fe0861e02",
+    "title": "ジェネレーションパス---26年10月期は33.9%増収・122.4%営業増益、商品企画が急拡大",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "5ea68fc7c613fe8975de392d8b5a094c4c00fb78",
+    "title": "ＣＳＳＨＤ Research Memo（6）：2027年9月期は増収増益を見込むが、予想は保守的",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.8,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "88091274ab5ea80a9455610e8479622288163c9f",
+    "title": "ＣＳＳＨＤ Research Memo（4）：2026年9月期は3事業とも好調で増収増益",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.89,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "31f0d5581aebb826801914ae5e7707732f047fce",
+    "title": "ＣＳＳＨＤ Research Memo（3）：2026年9月期決算は、過去最高の売上・利益を計上",
+    "category": "industry",
+    "label": "domestic",
+    "confidence": 0.73,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "635320de8af4857cba6c3a5f6181e16771c2169f",
+    "title": "外為：1ドル161円13銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "58962e52303480d128f5013b74efec9192b0b45e",
+    "title": "外為：1ドル160円89銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "9d1a9256115650582679a211a0662388cf743fff",
+    "title": "外為：1ドル161円04銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "b7ee931edb8c2497da834dd0b6b3ac508527cd94",
+    "title": "外為：南アランド、9円1089銭前後と小幅なランド安・円高で推移",
+    "category": "macro",
+    "label": "foreign_impact",
+    "confidence": 0.52,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "7671591b775756838c785b2eefefccc39e41bafa",
+    "title": "外為：ブラジルレアル、28円43銭前後とレアル高・円安で推移",
+    "category": "macro",
+    "label": "foreign_impact",
+    "confidence": 0.31,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "451a655c1e0fe6c17e0d419bea7e6dd5b27ecff7",
+    "title": "外為：スイスフラン、185円90銭前後とフラン高・円安で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.35,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "e4686193f717a6b1408bb74c7552b44a04a5bba5",
+    "title": "外為：NZドル、86円25銭前後とNZドル高・円安で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.3,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a9ed209aa3dd99c2ae92e4be609679a082ccd207",
+    "title": "外為：カナダドル、111円70銭前後とカナダドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.31,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "bc5997498d7f2da1b5649f0bddbbc2f1a0076b05",
+    "title": "外為：英ポンド、206円06銭前後と大幅なポンド安・円高で推移",
+    "category": "macro",
+    "label": "foreign_impact",
+    "confidence": 0.31,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "28ce8e78a08097c6f2dd3fd65d9215ed9e90163d",
+    "title": "外為：豪ドル、104円12銭前後と豪ドル高・円安で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.68,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "2dd2371c2d3f54b40ad0dadae862c7f8b50efd8b",
+    "title": "外為：1ドル161円13銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "1fc89c82e1ff87bfdc2b2796d82b2999aa9c3eca",
+    "title": "外為：1ドル161円33銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "fc3ffcc00fb5fcc7cf2c8393c8823d53b5f10a6f",
+    "title": "外為：1ドル161円20銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "75945d61be5307aa1f9c4264edfd9860aa3bcd93",
+    "title": "外為：スイスフラン、186円22銭前後と大幅なフラン高・円安で推移",
+    "category": "macro",
+    "label": "foreign_impact",
+    "confidence": 0.31,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a3e6a82f59fede4c09f9a58682a89d3740ed2727",
+    "title": "外為：英ポンド、206円40銭前後と大幅なポンド安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.22,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "615a54e614e48b39f21f2ef81898aa82230a782b",
+    "title": "外為：ブラジルレアル、28円46銭前後とレアル高・円安で推移",
+    "category": "macro",
+    "label": "foreign_impact",
+    "confidence": 0.37,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "5b366c230c4059cdba49be5177cf0484615d5890",
+    "title": "外為：NZドル、86円32銭前後とNZドル高・円安で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.33,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "a577f787ac4eba9b915b4c4749eae5a9904650f5",
+    "title": "外為：カナダドル、111円81銭前後とカナダドル安・円高で推移",
+    "category": "macro",
+    "label": "foreign_impact",
+    "confidence": 0.24,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "1a176084a07eab62d65daf3189d06cbf9d38120d",
+    "title": "外為：豪ドル、104円07銭前後と豪ドル高・円安で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.64,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "93e67c5ff8d2313243c146059a10462d8e1eb45b",
+    "title": "外為：1ドル161円33銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "2cc09b7a3da6fae9e06a08f8667f66d66f07cb0b",
+    "title": "外為：1ドル161円48銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   },
+   {
+    "guid": "d08277e1482325c4079dcda4841581a4cd488300",
+    "title": "外為：1ドル161円52銭前後と大幅なドル安・円高で推移",
+    "category": "macro",
+    "label": "domestic",
+    "confidence": 0.98,
+    "exempt": false,
+    "status": "judged"
+   }
+  ],
+  "late": 0,
+  "seconds": 12.0,
+  "categories": null
+ },
+ "brokers": {
+  "broker_nomura_0": {
+   "firm": "nomura",
+   "url": "https://www.nomura.co.jp/wealthstyle/article/0991/index.html",
+   "published": "2026-12-17T14:00:00+09:00",
+   "modified": "2026-12-17T14:00:00+09:00",
+   "sha256": "b61396fbf799f17ea7f749ca36f026e7bcad9de4d6dc4e48a2db7ea796069d82"
+  },
+  "broker_nomura_1": {
+   "firm": "nomura",
+   "url": "https://www.nomura.co.jp/wealthstyle/article/0988/index.html",
+   "published": "2026-12-15T18:00:00+09:00",
+   "modified": "2026-12-15T18:00:00+09:00",
+   "sha256": "863f20b84d2bff854caad674d2cc511aa76a058c8d491d332e24272b3fd86a16"
+  },
+  "broker_daiwa_2": {
+   "firm": "daiwa",
+   "url": "https://www.daiwa.jp/market/report/weekly/",
+   "published": "2026-12-14",
+   "modified": "2026-12-14",
+   "sha256": "6455311b0260486a5fed672722f334aea949fd7d82977fd1dde0a51adbf78f0d"
+  },
+  "broker_dir_3": {
+   "firm": "dir",
+   "url": "https://www.dir.co.jp/report/research/economics/japan/20261215_026255.html",
+   "published": "2026-12-15",
+   "modified": "2026-12-15",
+   "sha256": "cb82d4054d4401bc313f9c3cfd49a2b4ec0c811c82fac26a0899c313230a2e18"
+  },
+  "broker_dir_4": {
+   "firm": "dir",
+   "url": "https://www.dir.co.jp/report/research/economics/japan/20261214_026254.html",
+   "published": "2026-12-14",
+   "modified": "2026-12-14",
+   "sha256": "16e01cc02a4ff2b2740281c4e8822f0785b5bdcff38232a928d57206badfae6c"
+  },
+  "broker_rakuten_5": {
+   "firm": "rakuten",
+   "url": "https://media.rakuten-sec.net/articles/-/54354",
+   "published": "2026-12-18T08:00:00+09:00",
+   "modified": "2026-12-18T08:00:00+09:00",
+   "sha256": "0373021e6f024ed8e0b55180230ebb61eb927bdc1e19796fb97f38bd8ddd185d"
+  },
+  "broker_rakuten_6": {
+   "firm": "rakuten",
+   "url": "https://media.rakuten-sec.net/articles/-/54296",
+   "published": "2026-12-18T07:30:00+09:00",
+   "modified": "2026-12-18T07:30:00+09:00",
+   "sha256": "373aa7bac79be848a7fa7e2c177bced7faa38f0084d056a364a32df04fc0c1e2"
+  },
+  "broker_monex_7": {
+   "firm": "monex",
+   "url": "https://media.monex.co.jp/articles/-/30737",
+   "published": "2026-12-18T16:21:00+09:00",
+   "modified": "2026-12-18T16:21:37+09:00",
+   "sha256": "80cabfa3cb89dbaaf0b57f8985d940cd73065583df29aeca3124478b64921b35"
+  },
+  "broker_monex_8": {
+   "firm": "monex",
+   "url": "https://media.monex.co.jp/articles/-/30733",
+   "published": "2026-12-18T13:00:00+09:00",
+   "modified": "2026-12-18T13:00:18+09:00",
+   "sha256": "4b7a9e73ce585d7b551d649e1f76aa642b0ef6a0915303aaabd0eeb1c1306fb3"
+  }
+ },
+ "broker_pending": [
+  {
+   "firm": "dir",
+   "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026266.html",
+   "published": "2026-12-18",
+   "modified": "2026-12-18",
+   "sha256": "9f5260239b9ed287629ba9ff267e58934853c2859403135291b24a8d669a6f5c"
+  },
+  {
+   "firm": "dir",
+   "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026264.html",
+   "published": "2026-12-18",
+   "modified": "2026-12-18",
+   "sha256": "5418afe27f8e8b32823ef29f5aa1d5293fdb48022e30a514da8e009b053f83ec"
+  },
+  {
+   "firm": "rakuten",
+   "url": "https://media.rakuten-sec.net/articles/-/54372",
+   "published": "2026-12-18T21:00:00+09:00",
+   "modified": "2026-12-18T21:00:00+09:00",
+   "sha256": "3cb0a1bca141cd240777fdf7ce13e0e54856c8a8ca9a0ddedddcb874083459e0"
+  },
+  {
+   "firm": "monex",
+   "url": "https://media.monex.co.jp/articles/-/30738",
+   "published": "2026-12-18T17:00:00+09:00",
+   "modified": "2026-12-18T17:07:10+09:00",
+   "sha256": "6a59902fbc627e0bea5d46b1d27c0a07ba480c936a858df09cfdbab420e6a112"
+  }
+ ]
+}
