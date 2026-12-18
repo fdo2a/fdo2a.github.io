@@ -1,0 +1,21 @@
+import json,sys
+rows={r['report_date']:r for r in (json.loads(l) for l in open(sys.argv[1]))}
+def px(d,g,k): return rows[d][g][k]
+def ret(d0,d1,g,k): return (px(d1,g,k)/px(d0,g,k)-1)*100
+print('rows used', [d for d in ('2026-12-11','2026-12-14','2026-12-16','2026-12-17','2026-12-18')])
+# H1 power vs optics 12/11->12/18
+p=[ret('2026-12-11','2026-12-18','ai_infra',k) for k in ('GE Vernova','Vertiv')]
+o=[ret('2026-12-11','2026-12-18','ai_infra',k) for k in ('Marvell','Coherent','Lumentum')]
+P=sum(p)/2; O=sum(o)/3
+print('H1 power',[round(x,3) for x in p],round(P,3),'optics',[round(x,3) for x in o],round(O,3),'diff',round(P-O,3),'SPX',round(ret('2026-12-11','2026-12-18','indices','S&P 500'),3))
+# H2 NVDA vs SPX 12/14->12/18 ; supply chain 8
+n=ret('2026-12-14','2026-12-18','memory','Nvidia'); s=ret('2026-12-14','2026-12-18','indices','S&P 500')
+sc=[ret('2026-12-14','2026-12-18','memory',k) for k in ('Micron','Western Digital','Seagate')]+[ret('2026-12-14','2026-12-18','ai_infra',k) for k in ('Marvell','Coherent','Lumentum','GE Vernova','Vertiv')]
+print('H2 NVDA',px('2026-12-14','memory','Nvidia'),'->',px('2026-12-18','memory','Nvidia'),round(n,3),'SPX',px('2026-12-14','indices','S&P 500'),'->',px('2026-12-18','indices','S&P 500'),round(s,3),'diff',round(n-s,3),'SC8',round(sum(sc)/8,3),'XLK',round(ret('2026-12-14','2026-12-18','sectors','Technology'),3))
+# H3 MU vs SPX 12/17->12/18
+m=ret('2026-12-17','2026-12-18','memory','Micron'); s1=ret('2026-12-17','2026-12-18','indices','S&P 500')
+print('H3 MU',px('2026-12-17','memory','Micron'),'->',px('2026-12-18','memory','Micron'),round(m,3),'SPX',round(s1,3),'diff',round(m-s1,3))
+# H4 EURUSD 12/16 cut -> 12/18 cut ; brent
+e0=px('2026-12-16','fx','EUR/USD'); e1=px('2026-12-18','fx','EUR/USD')
+print('H4 EURUSD',e0,'->',e1,round((e1/e0-1)*100,3),'Brent',px('2026-12-16','commodities','Brent'),'->',px('2026-12-18','commodities','Brent'),'basis', rows['2026-12-18'].get('basis'))
+print('DXY 16->18',round(ret('2026-12-16','2026-12-18','fx','DXY'),3))

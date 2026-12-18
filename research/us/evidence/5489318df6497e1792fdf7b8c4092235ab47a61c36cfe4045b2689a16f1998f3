@@ -1,0 +1,27 @@
+import json,sys
+rows=[json.loads(l) for l in open(sys.argv[1])]
+rows=[r for r in rows if r['report_date']<='2026-12-18']
+def g(r,grp,k):
+    try: return r[grp][k]
+    except Exception: return None
+N=3; W=60
+diffs=[]; mu_d=[]
+for i in range(len(rows)-1, N-1, -1):
+    a,b=rows[i-N],rows[i]
+    vals=[(g(a,'memory',k),g(b,'memory',k)) for k in ('Micron','Western Digital','Seagate')]
+    t=(g(a,'sectors','Technology'),g(b,'sectors','Technology'))
+    m=(g(a,'memory','Micron'),g(b,'memory','Micron'))
+    if None in [x for v in vals for x in v]+list(t)+list(m): continue
+    basket=sum(v1/v0-1 for v0,v1 in vals)/3*100
+    tech=(t[1]/t[0]-1)*100
+    diffs.append((b['report_date'],basket-tech)); mu_d.append((m[1]/m[0]-1)*100-tech)
+    if len(diffs)>=W: break
+print('windows',len(diffs),'first',diffs[-1][0],'last',diffs[0][0])
+print('mean abs basket-XLK 3-session %.3f' % (sum(abs(d) for _,d in diffs)/len(diffs)))
+print('mean abs MU-XLK 3-session %.3f' % (sum(abs(d) for d in mu_d)/len(mu_d)))
+# today's values
+r17=[r for r in rows if r['report_date']=='2026-12-17'][0]; r18=rows[-1]
+for k in ('Micron','Western Digital','Seagate'):
+    print(k, r17['memory'][k], r18['memory'][k], round((r18['memory'][k]/r17['memory'][k]-1)*100,3))
+print('XLK',r17['sectors']['Technology'],r18['sectors']['Technology'],round((r18['sectors']['Technology']/r17['sectors']['Technology']-1)*100,3))
+print('dates last rows',[r['report_date'] for r in rows[-4:]])
