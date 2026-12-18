@@ -1,0 +1,523 @@
+{
+ "report_date": "2026-12-18",
+ "market": "us",
+ "collected_utc": "2026-12-18T21:58:30+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-16T22:44:38+00:00",
+  "kwusa": "2026-12-17T12:39:31+00:00",
+  "lim_econ": "2026-12-16T22:43:59+00:00",
+  "d_ticker": "2026-12-17T21:34:23+00:00",
+  "aethersemiconductor": "2026-12-17T16:08:09+00:00",
+  "FastStockNews": "2026-12-17T18:58:23+00:00",
+  "FastStockNewsUSA": "2026-12-17T21:31:32+00:00",
+  "insidertracking": "2026-12-17T21:53:16+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-16T22:44:38+00:00",
+   "last_id": 3035,
+   "last_dt": "2026-12-17T22:51:32+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-17T12:39:31+00:00",
+   "last_id": 61960,
+   "last_dt": "2026-12-18T12:05:23+00:00",
+   "read": 5
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-16T22:43:59+00:00",
+   "last_id": 2171,
+   "last_dt": "2026-12-17T22:40:09+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-17T21:34:23+00:00",
+   "last_id": 4503,
+   "last_dt": "2026-12-18T13:59:54+00:00",
+   "read": 12
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-17T16:08:09+00:00",
+   "last_id": 27857,
+   "last_dt": "2026-12-18T15:47:24+00:00",
+   "read": 35
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-17T18:58:23+00:00",
+   "last_id": 129712,
+   "last_dt": "2026-12-18T08:28:44+00:00",
+   "read": 58
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-17T21:31:32+00:00",
+   "last_id": 25418,
+   "last_dt": "2026-12-18T11:32:19+00:00",
+   "read": 12
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-17T21:53:16+00:00",
+   "last_id": 72018,
+   "last_dt": "2026-12-18T11:57:13+00:00",
+   "read": 40
+  }
+ },
+ "items": [
+  {
+   "id": "kwusa/61955",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-17T22:22:23+00:00",
+   "url": "https://t.me/kwusa/61955",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "요약이 아닌 답 「죄송하지만」"
+  },
+  {
+   "id": "kwusa/61956",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-17T22:39:48+00:00",
+   "url": "https://t.me/kwusa/61956",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김진영",
+   "source": null,
+   "summary_ko": "키움 글로벌 ETF 김진영 애널리스트는 12월 17일 종가 기준 미국 증시가 기술주 중심으로 크게 올랐다고 짚었다. 나스닥100 ETF(QQQ)는 4.45%, S&P500 ETF(SPY)는 3.30% 상승했으며 기술 업종 ETF(XLK)가 5.71%로 가장 강했다고 정리했다. 그는 반도체 관련 ETF가 1개월 신고가를 기록한 점에 주목했고, 반면 비트코인 ETF는 2026년 들어 70억 달러 이상 순유출되며 비트코인 가격이 연초 대비 약 50% 하락한 점을 위험 신호로 보았다. 신규 상장 ETF 소식도 함께 다뤘다."
+  },
+  {
+   "id": "lim_econ/2171",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-17T22:40:09+00:00",
+   "url": "https://t.me/lim_econ/2171",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "ECB는 단기수신금리를 2.75%로 올려 올해 세 번째 인상을 단행했고, 블룸버그 이코노믹스는 이번이 긴축의 마지막일 것이라는 시각을 내놨다. BOE는 예상을 깨고 4%로 동결했지만 내년 2월 추가 인상 여지를 열어뒀다. 미국 의회는 중국산 자동차 퇴출법을 통과시켰고 중국은 보복 가능성을 경고했다. 엔비디아가 해외 서버 수익 공유안을 내놓자 주가는 12% 급등했다. 한편 러트닉 상무장관의 앨리스 황 기소 예고 발언은 법무장관이 아는 바 없다고 반박하면서 행정부 내 엇박자로 비쳤다."
+  },
+  {
+   "id": "kwusa/61957",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-17T22:40:35+00:00",
+   "url": "https://t.me/kwusa/61957",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "김승혁 애널리스트는 12월 17일 종가 기준 미국 증시가 기술주 주도로 크게 올랐다고 진단했다. 필라델피아 반도체 지수는 8.65% 뛰었고 나스닥도 4%를 넘게 올랐으며, 반도체 및 장비와 고베타 팩터가 특히 강했다고 짚었다. 반면 은행주는 수십 년 만의 최대 낙폭을 기록했다는 점에서, 필자는 지수 상승 속에서도 업종별 온도차가 뚜렷한 장세로 본다."
+  },
+  {
+   "id": "hedgecat0301/3035",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-17T22:51:32+00:00",
+   "url": "https://t.me/hedgecat0301/3035",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_ko": "필자는 미국 증시의 이틀 연속 급등을 AI·반도체 랠리로 읽고, 엔비디아의 대중 수출 규제 불확실성이 어느 정도 완화됐으니 최악의 주가 국면은 지났다고 본다. 마이크론은 실적과 가이던스가 컨센서스를 웃돌았지만 시간외 약세가 나온 만큼, 시장 기대치가 더 높았거나 매출 증가율 둔화와 마진 정체가 부담이었을 것으로 진단했다. 그럼에도 2027~2028년 DRAM 공급 부족 심화와 장기공급계약 연장 등 중기 방향성에 무게를 두고, 메모리 업체들이 이전 사이클과 달리 높은 이익 수준을 유지할 수 있다고 봤다. 국내 증시는 상승 출발하되 마이크론 약세는 장중 탄력을 일부 둔화시키는 정도에 그칠 것으로 예상했다. 연말 거래 부진 속에서도 펀더멘털 개선과 외국인 매도 압력 약화를 근거로 코스피와 코스닥의 주가 복원력은 유효하다고 전망했다."
+  },
+  {
+   "id": "FastStockNewsUSA/25410",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-18T00:48:19+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25410",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "연준 자산이 12월 이후 다시 늘어나면서 주가가 반등했다는 점이 짚였다. 이와 함께 케빈 워시가 5월에 연준 의장으로 취임한다는 소식도 함께 전해졌다. 글쓴이는 연준 자산 증가가 주가 반등과 맞물려 있다는 시각을 보이는 것으로 읽힌다."
+  },
+  {
+   "id": "insidertracking/71994",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-18T02:34:48+00:00",
+   "url": "https://t.me/insidertracking/71994",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/18/oil-price-today-wti-brent-hormuz.html",
+    "basis": "link"
+   },
+   "article_date": "2026-12-18",
+   "summary_note": "분량 벗어남 565자"
+  },
+  {
+   "id": "aethersemiconductor/27834",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T03:00:29+00:00",
+   "url": "https://t.me/aethersemiconductor/27834",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "일본은행이 18일 금융정책결정회의에서 정책금리를 0.25%포인트 인상해 1.5%로 정했다는 소식이다. 이번 결정으로 6월과 9월에 이어 석 달 간격으로 금리를 올리는 흐름이 이어졌다는 점이 주목된다. 한 가지 시각은 이런 속도의 인상이 일본의 금리 정상화 과정이 한층 본격화된 신호라는 해석이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25411",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-18T03:54:08+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25411",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "Bernstein은 NVIDIA의 수익모델을 분석하면서, 1GW 규모 연산능력을 직접 임대하는 방식의 DCF가 521억 달러로 장비 직접 판매(241억 달러)보다 크게 높다고 추산했다. 다만 이는 그동안 고객사에 넘겼던 가동률, 가격 하락, 하드웨어 감가상각 위험을 NVIDIA가 직접 떠안게 된다는 뜻이라는 시각을 함께 제시했다."
+  },
+  {
+   "id": "FastStockNewsUSA/25414",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-18T05:21:03+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25414",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "메타가 AI 에이전트와 실시간 음성으로 대화하는 Speech-to-Speech 모델 Muse Realtime Voice를 공개하고 Meta Model API로 개발자에게 개방했다. 복잡한 추론이나 에이전트 작업은 Muse 텍스트 모델이나 외부 에이전트에 넘기고, 그 작업이 백그라운드에서 진행되는 동안에도 음성 대화를 이어갈 수 있는 비동기 작업 위임이 핵심이라는 설명이다. 아티피셜 애널리시스의 Speech-to-Speech Index에서는 87점을 받아 Gemini 4 Live와 동등하다는 평가가 나왔으나, Gemini Live Duplex 1과 Gemini Live 1에는 못 미친다는 시각도 함께 제시됐다. 입력 음성 시간당 비용은 1.41달러로 경쟁 모델보다 낮다고 소개됐다."
+  },
+  {
+   "id": "kwusa/61958",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-18T06:58:30+00:00",
+   "url": "https://t.me/kwusa/61958",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "글로벌리서치팀",
+   "source": null,
+   "summary_ko": "키움 글로벌리서치팀이 12월 3주차 키차트(키움 차주 트렌드) 자료를 발간했다는 사실만 전해질 뿐, 이 메모에는 필자가 내놓은 시장 판단이나 그 근거가 실려 있지 않다. 자료의 구체적인 내용은 키움증권 영웅문S#의 해외주식 리서치 메뉴에서 직접 확인해야 한다."
+  },
+  {
+   "id": "d_ticker/4499",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T09:06:08+00:00",
+   "url": "https://t.me/d_ticker/4499",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "오픈AI가 스크린 없는 휴대용 AI 단말기를 2027년 3~4월에 내놓는다는 소식이 전해졌다. 당초 2026년 연내 공개를 목표로 했으나 2027년 2월로 밀렸고, 공급망의 복잡성을 이유로 다시 최소 3~4월로 늦춰졌다고 한다. 보도에 따르면 샘 올트먼 CEO와 그렉 브록먼 사장은 출시 속도를 높이라고 압박하고 있으며, 오픈AI의 B2B 전략에 따라 기업용 기능을 최소 1개 이상 탑재하라고 지시했다고 한다. 이는 출시 일정이 계속 미뤄지는 상황에서 기업 시장을 겨냥한 기능을 앞세우려는 움직임으로 읽힌다는 시각이 제시된다."
+  },
+  {
+   "id": "insidertracking/72007",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-18T09:06:25+00:00",
+   "url": "https://t.me/insidertracking/72007",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "오픈AI가 스크린 없는 휴대용 AI 단말기를 2027년 3~4월에 내놓을 것으로 알려졌다. 당초 2026년 연내 공개를 목표로 했으나 2027년 2월로 미뤄졌고, 공급망 복잡성 때문에 다시 3~4월로 늦어졌다는 내용이다. 보도에 따르면 샘 올트먼 CEO와 그렉 브록먼 사장은 출시 속도를 높이라고 압박하고 있으며, 오픈AI의 기업 간 거래(B2B) 전략에 맞춰 기업용 기능을 최소 하나 이상 넣으라고 지시한 것으로 전해졌다. 출시 일정이 계속 밀리는 만큼 제품 완성도와 시장 전략을 둘러싼 내부 부담이 커지고 있다는 시각도 있다."
+  },
+  {
+   "id": "d_ticker/4500",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T09:14:52+00:00",
+   "url": "https://t.me/d_ticker/4500",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "마이크로소프트가 그동안 분기마다 공개해 온 'MS 365 Copilot' 유료 좌석 수를 앞으로는 실적 발표에서 밝히지 않기로 했다는 소식이 전해졌다. 3분기 좌석 수는 약 3800만으로, 2분기 대비 15% 증가에 그쳐 출시 이후 가장 낮은 성장률을 기록했고, 순증 규모도 직전 분기 1300만에서 500만으로 줄었다. 이는 대형 계약에 대한 과도한 할인을 재무 조직이 제한한 데 따른 것이라고 설명된다. 글쓴이는 AI 프런티어 랩의 부상으로 기존 B2B 소프트웨어가 단순 인프라로 전락할 수 있다는 위기감이 커지고 있다고 보고, 좌석당 구독료에서 토큰 사용량에 비례하는 과금 모델로의 전환이 B2B 소프트웨어 기업의 향방을 가를 핵심 요인이라는 시각을 제시한다."
+  },
+  {
+   "id": "d_ticker/4501",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T09:27:28+00:00",
+   "url": "https://t.me/d_ticker/4501",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "메타가 2027년 AI 사업 로드맵을 내부 메모로 정리했다는 보도가 나왔다. 기업 대상 AI 에이전트 '뮤즈 포 엔터프라이즈'를 2027년 상반기에 내놓고 컨설팅사들과 B2B 도입을 추진하며, 왓츠앱을 에이전트 상호작용 플랫폼으로 키우려는 구상이 담겼다는 내용이다. 또한 2026년 CAPEX가 최대 1450억 달러에 이를 것이라는 전망과 함께, 스레드의 X 추월 목표와 페이스북·인스타그램의 기능 강화 계획도 언급됐다. 다만 이 로드맵의 실행 가능성에 대해서는 원문에서 별도의 평가가 제시되지 않았다."
+  },
+  {
+   "id": "d_ticker/4502",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T09:35:05+00:00",
+   "url": "https://t.me/d_ticker/4502",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261218162300003",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "삼성전기는 18일 엔비디아 주요 관계자가 세종 사업장을 방문해 신규 공장 증축 현장을 점검하고 루빈 GPU용 패키지 기판 샘플 투입식을 열었다고 밝혔다. 이번 행사는 내년 하반기 양산 예정인 루빈 GPU용 패키지 기판 샘플 발주를 공식화하는 자리로, 양사의 중장기 파트너십이 구체적인 실행 단계로 넘어가고 있음을 보여준다는 평가다. 장덕현 삼성전기 사장은 AI 산업 성장에 따라 고성능 반도체 패키지 기판의 중요성이 커지고 있다며, 엔비디아와의 협력을 바탕으로 안정적인 공급 역량을 확보하겠다는 뜻을 밝혔다. 엔비디아 운영 담당 수석 부사장 데보라 쇼퀴스트는 세종에서 기판 생산 능력을 확대하는 것이 엔비디아의 새로운 아키텍처를 지원하고 가속 컴퓨팅 수요 증가에 대응하는 데 기여할 것이라고 말했다."
+  },
+  {
+   "id": "aethersemiconductor/27843",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T09:37:10+00:00",
+   "url": "https://t.me/aethersemiconductor/27843",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "메타가 2027년 AI 사업 로드맵을 담은 내부 메모가 The Information을 통해 유출됐다. 메모에 따르면 2027년 상반기에 대기업 겨냥 B2B 서비스 '뮤즈 포 엔터프라이즈'를 내놓고, 컨설팅 기업들과 손잡고 기업 시장 확대를 추진한다. 왓츠앱은 에이전트 상호작용 플랫폼으로 바꾸는 방향이 검토되고 있으며, 미국 시장 점유율 확대도 우선 과제로 꼽혔다. 아울러 메타가 2026년 AI 모델 성과를 업계 선두권에 근접한 수준으로 평가했다는 점과, 이에 따른 데이터센터 투자 확대 계획도 전해졌다. 이와 함께 스레드의 커뮤니티 강화, 페이스북의 쇼핑 기능 강화, 인스타그램의 AI 편집 기능 추가 계획이 알려졌다. 이는 메타가 AI를 기업 시장과 플랫폼 전반으로 확장하려는 시각을 보여준다는 해석이 나온다."
+  },
+  {
+   "id": "aethersemiconductor/27842",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T09:37:10+00:00",
+   "url": "https://t.me/aethersemiconductor/27842",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디인포메이션",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "마이크로소프트가 MS 365 Copilot의 유료 사용자 수(Seat) 공개를 향후 실적 발표에서 중단하기로 했다는 소식이 전해졌다. 3분기 Seat는 약 3800만 석으로 전분기 대비 15% 늘었는데, 이는 출시 이후 가장 낮은 성장률이며 순증도 500만 석으로 직전 분기 1300만 석에 크게 못 미쳤다. 대형 계약에 대한 과도한 할인을 줄이라는 재무 조직의 판단이 성장 둔화의 배경으로 지목됐다. 이와 함께 기존 기업용 소프트웨어가 AI 프론티어 기업의 단순 인프라로 전락할 수 있다는 위기감이 커지고 있으며, MS도 좌석당 구독료에서 AI 에이전트·토큰 사용량 기반 과금으로 옮겨가는 중이라는 시각이다. 이에 따라 B2B 소프트웨어 종목의 향방은 좌석 의존도의 크기와 과금 모델 전환 속도에 달려 있다는 의견이 제시됐다."
+  },
+  {
+   "id": "FastStockNewsUSA/25417",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-18T11:32:08+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25417",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "TD Cowen은 12월 20일로 예정된 스타십 16차 발사를 앞두고 SpaceX(SPCX)의 투자의견 '매수'를 유지하며 목표 주가를 224달러로 제시했다. 이번 발사에서는 스타링크 V3 위성 24개를 배치하고 로켓 2단을 회수하는 것이 목표다. 아울러 이 회사는 SpaceX가 2027년에 내세운 재사용 및 매일 발사 목표가 다소 야심적이라고 보았다는 시각을 밝혔다. 상업용 발사 역량의 제약이 이어지면 로켓랩(RKLB)이 상대적으로 유리한 위치에 설 수 있다는 의견도 제시됐으며, 뉴트론 로켓의 회당 발사 비용이 7천만 달러를 넘을 가능성도 있다는 분석이 덧붙었다."
+  },
+  {
+   "id": "FastStockNewsUSA/25418",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-18T11:32:19+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25418",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "시포트 글로벌이 테슬라의 목표주가를 475달러에서 483달러로 올리고 매수 의견을 유지했다는 소식이다. 이번 상향이 어떤 근거에서 나왔는지는 제목만으로는 알 수 없다. 다만 목표주가를 소폭 올리면서 투자의견을 그대로 둔 점에서, 해당 증권사가 테슬라의 상승 여력을 여전히 긍정적으로 본다는 시각으로 읽힌다."
+  },
+  {
+   "id": "insidertracking/72013",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-18T11:54:05+00:00",
+   "url": "https://t.me/insidertracking/72013",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 법무부가 엔비디아 AI 반도체 밀수 조사에 관여한 상무부 고위 관계자를 조사하려 했다는 보도가 나왔고, 상무부는 부당 개입 의혹을 부인했다. JP모건은 2027년 7월 1일부터 양자내성 암호화 기술을 도입할 계획이다. 유럽에서는 ECB 인사들이 에너지발 추가 인플레이션 위험을 경고하며 2027년 금리 인상 가능성을 열어뒀고, 프랑스 중앙은행은 2027년 성장률 전망을 낮추고 물가 전망은 크게 높였다. 일본은행 우에다 총재는 추가 금리 인상을 이어갈 뜻을 밝혔다."
+  },
+  {
+   "id": "insidertracking/72014",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-18T11:55:27+00:00",
+   "url": "https://t.me/insidertracking/72014",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "마이크론은 7거래일 동안 약 190억 달러를 들여 자사주 2,500만 주를 사들였고, 이사회가 매입 한도를 360억 달러 늘리면서 잔여 한도는 520억 달러가 됐다. 알리바바는 수출 규제에 맞서 텐센트와 미국 데이터센터의 AI 컴퓨팅 용량 임차를 검토 중이나 아직 계약은 체결되지 않았다. 인터랙티브 브로커스는 주말까지 거래 서비스를 확대했다. JP모건은 2027년 7월까지 양자컴퓨팅 위협에 대비한 보안 체계를 갖추겠다는 목표를 세웠으며, 이는 다른 은행보다 앞선 계획이라는 시각이다. EU의 할리우드 콘텐츠 유럽산 인정 기준 강화 검토에 넷플릭스는 반대하나 최종 결정은 나지 않았다."
+  },
+  {
+   "id": "insidertracking/72015",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-18T11:56:06+00:00",
+   "url": "https://t.me/insidertracking/72015",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "애널리스트 평가 요약이다. 발레로 에너지는 에버코어 ISI가 아웃퍼폼으로 올리며 목표주가를 385달러로 제시했고, 2027년 정제마진 개선과 봄철 업황 회복을 근거로 들었다. 액센츄어는 제프리스가 매수로 상향하며 목표주가를 260달러로 높였다. 앱러빈은 BofA가 중립을 유지한 채 목표주가를 455달러로 올렸는데, 크리테오 인수에 따른 광고 사업 다각화를 긍정적으로 보는 시각이다. 반면 어플라이드 디지털은 모건스탠리가 임대계약 조건이 나아졌음에도 주식 희석과 차입 비용 상승을 우려하며 목표주가를 22달러로 낮췄다. 엔비디아에 대해서는 레이먼드 제임스가 AI 수요가 공급을 웃도는 점을 들어 강력 매수를 유지했고, 반도체 밀수 청문회에서 연루 관련 새 사실이 드러나지 않았다는 의견을 밝혔다. 알파벳에 대해 제프리스는 AI의 검색 위협론이 과도하다는 견해를 내놓았다."
+  },
+  {
+   "id": "kwusa/61960",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-18T12:05:23+00:00",
+   "url": "https://t.me/kwusa/61960",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "요약이 아닌 답 「원문에는」"
+  },
+  {
+   "id": "aethersemiconductor/27851",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T13:14:42+00:00",
+   "url": "https://t.me/aethersemiconductor/27851",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-16",
+   "summary_ko": "Citi의 'Inference Ahead' 보고서는 AI 모델 출시와 규제가 속도를 조절하는 국면에 들어섰다는 시각을 제시한다. 워너 상원의원의 60일 AI 스프린트 촉구, 상무부 모델 출시 중단 권한 법안, 주 법무장관들의 소송, 1월 1일 시행되는 뉴욕주 RAISE법이 주요 사례로 꼽힌다. 수요 측면에서는 추론 수요가 커지고 있다는 의견이 나오며, 독점 모델 출시는 늘고 오픈웨이트 출시는 줄었다고 짚는다. 선택권 측면에서는 기업들이 여러 모델 제공업체를 함께 쓰는 추세가 확인된다고 본다. 노출 측면에서는 취약점 건수 급증과 인프라 리스크의 공급업체·테넌트 이전이 부각된다."
+  },
+  {
+   "id": "d_ticker/4503",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-18T13:59:54+00:00",
+   "url": "https://t.me/d_ticker/4503",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "월스트리트저널",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "GM이 미국 방위업체 RTX와 손잡고 장거리 순항미사일 '토마호크'의 정밀 엔지니어링 부품을 생산한다는 소식이 WSJ를 통해 전해졌다. 보도에 따르면 미국 국방부는 이란과의 전쟁 등으로 줄어든 무기 비축분을 채우고 공급망 병목을 풀기 위해 자동차 제조사와 부품사를 방산 공급망으로 끌어들이고 있다. 이와 관련해 메리 바라 GM CEO는 올해 방산 부문 매출을 7억 달러로 예상하며 두 자릿수 마진을 기대한다고 밝힌 것으로 전해졌다. 이는 자동차 업계가 방산 시장으로 사업을 넓히려는 움직임으로 볼 수 있다는 시각이 있다."
+  },
+  {
+   "id": "aethersemiconductor/27854",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T14:03:43+00:00",
+   "url": "https://t.me/aethersemiconductor/27854",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+    "basis": "link"
+   },
+   "article_date": "2026-12-18",
+   "summary_ko": "엔비디아는 공급망 여러 단계 아래 고객의 칩 사용처를 파악하기 어렵다는 입장을 밝히며 수출 통제 프로그램을 넓히고 있다. CNBC가 확인한 규정 준수 문서에 따르면 엔비디아는 네오클라우드(AI 연산 서비스 업체)에 새 미국 수출 통제 위반 사례를 알거나 의심되면 칩 제조사에 직접 보고하도록 요구했다. 또 하위 고객의 연산 접근을 검증하고 그 기록을 요청 시 제출하게 했다. 이는 11월 19일 미국이 중국의 AI 칩 원격 접근을 차단한 규제 이후 나온 조치다. 익명의 관계자들은 이로 인해 엔비디아 칩 출하가 지연될 것으로 예상했다. 젠슨 황 최고경영자는 12월 3일 상원 청문회에서 일부 칩이 중국으로 밀수된 사실을 인정했지만, 유통 이후 추적이 어렵다고 주장했다. 칩의 중국 유출 논란이 워싱턴에서 커지는 가운데 이번 조치는 사업상 실질적 부담이 되고 있다. 엔비디아는 논평을 거부했다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-18",
+  "collected_at": "2026-12-19T07:00:34+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 3건"
+ },
+ "stats": {
+  "items": 27,
+  "summarized": 24,
+  "summary_failed": 3,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

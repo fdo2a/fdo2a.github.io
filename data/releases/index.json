@@ -1,82 +1,28 @@
 {
-  "report_date": "2026-12-17",
-  "run_id": "50166206383-1",
+  "report_date": "2026-12-18",
+  "run_id": "50395782899-1",
   "status": "complete",
   "releases": [
     {
-      "key": "philly-fed",
-      "landing_url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey",
-      "ok": true,
-      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/mbos-2026-12",
-      "resolver": "philly_month",
-      "verified": true,
-      "doc_kind": "html",
-      "checks": {
-        "ok": true,
-        "identity": true,
-        "period": true,
-        "value": true,
-        "primary_checked": true,
-        "note": "verified"
-      },
-      "note": "impersonate=safari",
-      "published": false
-    },
-    {
-      "key": "housing-starts",
-      "landing_url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf",
-      "ok": true,
-      "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf",
-      "resolver": "fixed",
-      "verified": true,
-      "doc_kind": "pdf",
-      "checks": {
-        "ok": true,
-        "identity": true,
-        "period": true,
-        "value": true,
-        "primary_checked": true,
-        "note": "verified"
-      },
-      "note": "impersonate=safari",
-      "published": true,
-      "chars": 31674,
-      "path": "releases/housing-starts.txt"
-    },
-    {
-      "key": "claims",
-      "landing_url": "https://www.dol.gov/ui/data.pdf",
-      "ok": true,
-      "url": "https://www.dol.gov/ui/data.pdf",
-      "resolver": "fixed",
-      "verified": true,
-      "doc_kind": "pdf",
-      "checks": {
-        "ok": true,
-        "identity": true,
-        "period": true,
-        "value": true,
-        "primary_checked": false,
-        "note": "verified"
-      },
-      "note": "impersonate=safari",
-      "published": true,
-      "chars": 21709,
-      "path": "releases/claims.txt"
+      "key": "michigan",
+      "landing_url": "https://www.sca.isr.umich.edu/",
+      "ok": false,
+      "note": "https://www.sca.isr.umich.edu/: period_mismatch"
     }
   ],
   "collect": {
-    "status": "partial",
-    "as_of": "2026-12-17",
-    "collected_at": "2026-12-18T06:53:42+09:00",
+    "status": "failed",
+    "as_of": "2026-12-18",
+    "collected_at": "2026-12-19T06:53:51+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
-    "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
+    "response": "missing: michigan, metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
     "missing": [
+      "michigan",
       "metrics:econ:no_value:CPI YoY",
       "metrics:econ:no_value:Core CPI YoY"
     ],
-    "empty": "has_data",
+    "empty": "unknown",
     "missing_ref": {
       "metrics:econ:no_value:CPI YoY": {
         "fred_id": "CPIAUCSL",

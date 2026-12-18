@@ -1,36 +1,8 @@
 {
-  "report_date": "2026-12-17",
-  "generated": "2026-12-18 06:59 KST",
+  "report_date": "2026-12-18",
+  "generated": "2026-12-19 07:01 KST",
   "horizon_days": 10,
   "events": [
-    {
-      "key": "expiry-202612",
-      "kind": "expiry",
-      "name_ko": "쿼드러플 위칭(분기 만기)",
-      "date": "2026-12-18",
-      "time_et": null,
-      "time_kst": null,
-      "status": "confirmed",
-      "source": "셋째 금요일 규칙",
-      "assets": [
-        "주식"
-      ],
-      "watch": "만기 주간의 거래량과 되돌림"
-    },
-    {
-      "key": "release-michigan-20261218",
-      "kind": "release",
-      "name_ko": "미시간대 소비자심리",
-      "date": "2026-12-18",
-      "time_et": "10:00",
-      "time_kst": "2026-12-19 00:00",
-      "status": "confirmed",
-      "source": "U. Michigan 공표 일정(FRED)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
     {
       "key": "auction-20261221-13-Week",
       "kind": "auction",
@@ -286,36 +258,6 @@
       "bid_to_cover": 2.76,
       "indirect_pct": 56.8,
       "dealer_pct": 30.9
-    },
-    {
-      "date": "2026-12-10",
-      "term": "4-Week",
-      "type": "Bill",
-      "offering_amt": 100000000000.0,
-      "high_yield": 4.175,
-      "bid_to_cover": 2.92,
-      "indirect_pct": 70.7,
-      "dealer_pct": 27.4
-    },
-    {
-      "date": "2026-12-10",
-      "term": "8-Week",
-      "type": "Bill",
-      "offering_amt": 95000000000.0,
-      "high_yield": 4.286,
-      "bid_to_cover": 2.53,
-      "indirect_pct": 43.3,
-      "dealer_pct": 50.9
-    },
-    {
-      "date": "2026-12-10",
-      "term": "30-Year",
-      "type": "Bond",
-      "offering_amt": 22000000000.0,
-      "high_yield": 5.3,
-      "bid_to_cover": 2.57,
-      "indirect_pct": 70.8,
-      "dealer_pct": 8.1
     }
   ],
   "blackout": {
@@ -347,8 +289,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-17",
-    "collected_at": "2026-12-18T06:59:45+09:00",
+    "as_of": "2026-12-18",
+    "collected_at": "2026-12-19T07:01:51+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
     "response": "ok",
     "required_ok": true,
@@ -356,46 +298,6 @@
     "empty": "has_data"
   },
   "collection_events": [
-    {
-      "key": "release-claims-20261217",
-      "kind": "release",
-      "name_ko": "신규 실업수당 청구",
-      "date": "2026-12-17",
-      "time_et": "08:30",
-      "time_kst": "2026-12-17 22:30",
-      "status": "confirmed",
-      "source": "DOL 공표 일정(FRED)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "release-housing-starts-20261217",
-      "kind": "release",
-      "name_ko": "주택착공",
-      "date": "2026-12-17",
-      "time_et": "08:30",
-      "time_kst": "2026-12-17 22:30",
-      "status": "confirmed",
-      "source": "Census 공표 일정(Census·FRED 대조)",
-      "assets": [
-        "금리"
-      ],
-      "watch": "추세 확인"
-    },
-    {
-      "key": "release-philly-fed-20261217",
-      "kind": "release",
-      "name_ko": "필라델피아 연은 제조업 경기",
-      "date": "2026-12-17",
-      "time_et": "08:30",
-      "time_kst": "2026-12-17 22:30",
-      "status": "scheduled",
-      "source": "Alternative Markets.AI",
-      "assets": [],
-      "watch": ""
-    },
     {
       "key": "release-michigan-20261218",
       "kind": "release",

@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-18 06:52 KST",
-  "report_date": "2026-12-17",
+  "generated": "2026-12-19 06:52 KST",
+  "report_date": "2026-12-18",
   "schema": 2,
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
   "book_state": "ok",
-  "growth_score": 0.052,
-  "inflation_score": 0.6,
+  "growth_score": -0.015,
+  "inflation_score": 0.637,
   "growth_diffusion": 0.611,
-  "inflation_diffusion": 0.833,
+  "inflation_diffusion": 1.0,
   "axis_summary": {
     "Labor": {
       "label_ko": "고용",
@@ -83,21 +83,21 @@
     },
     "Consumption": {
       "label_ko": "소비",
-      "score": -0.087,
-      "direction": "보합",
+      "score": -0.287,
+      "direction": "악화",
       "strength": "미미",
-      "breadth_ko": "둘 중 둘은 보합",
-      "support": 0,
+      "breadth_ko": "둘 중 하나가 악화, 하나는 보합",
+      "support": 1,
       "improving": 0,
       "total": 2,
       "leaders": [
         {
           "label_ko": "미시간대 소비자심리",
           "name": "Michigan Consumer Sentiment",
-          "direction": "보합",
+          "direction": "악화",
           "strength": "미미",
-          "actual": 48.0,
-          "previous": 48.1
+          "actual": 51.5,
+          "previous": 48.0
         },
         {
           "label_ko": "소매판매",
@@ -111,12 +111,12 @@
     },
     "Inflation": {
       "label_ko": "물가",
-      "score": 0.6,
+      "score": 0.637,
       "direction": "재가속",
       "strength": "완만",
       "breadth_ko": "여섯 중 셋이 재가속, 셋은 교착",
       "support": 3,
-      "improving": 5,
+      "improving": 6,
       "total": 6,
       "leaders": [
         {
@@ -149,8 +149,8 @@
   "axis_scores": {
     "Labor": 0.644,
     "Activity": -0.401,
-    "Consumption": -0.087,
-    "Inflation": 0.6
+    "Consumption": -0.287,
+    "Inflation": 0.637
   },
   "indicators": [
     {
@@ -207,7 +207,7 @@
         "recent_avg": 187000.0
       },
       "trend_cell_ko": "개선(뚜렷) · 4주 평균 198K → 187K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Initial Claims 4-wk MA",
@@ -235,7 +235,7 @@
         "recent_avg": 192437.5
       },
       "trend_cell_ko": "개선(완만) · 4주 평균 196K → 192K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Continuing Jobless Claims",
@@ -263,7 +263,7 @@
         "recent_avg": 1683500.0
       },
       "trend_cell_ko": "개선(뚜렷) · 4주 평균 1,724K → 1,684K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Nonfarm Payrolls (chg)",
@@ -526,24 +526,24 @@
       "fred_id": "UMCSENT",
       "transform": "level",
       "units": "",
-      "direction": "보합",
+      "direction": "악화",
       "strength": "미미",
       "polarity": 1,
       "window": 3,
-      "momentum_z": -0.095,
-      "signed_z": -0.095,
-      "actual": 48.0,
-      "previous": 48.1,
-      "ref_period": "2026-10-01",
-      "vs_prev": "악화",
+      "momentum_z": -0.495,
+      "signed_z": -0.495,
+      "actual": 51.5,
+      "previous": 48.0,
+      "ref_period": "2026-11-01",
+      "vs_prev": "개선",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 49.833,
-        "recent_avg": 49.267
+        "prior_avg": 52.133,
+        "recent_avg": 49.2
       },
-      "trend_cell_ko": "보합 · 3개월 평균 49.8 → 49.3",
-      "is_new": false
+      "trend_cell_ko": "악화(미미) · 3개월 평균 52.1 → 49.2",
+      "is_new": true
     },
     {
       "name": "CPI MoM",
@@ -698,20 +698,20 @@
       "strength": "미미",
       "polarity": 1,
       "window": 3,
-      "momentum_z": -0.135,
-      "signed_z": -0.135,
-      "actual": 4.7,
-      "previous": 4.6,
-      "ref_period": "2026-10-01",
-      "vs_prev": "상승",
+      "momentum_z": 0.09,
+      "signed_z": 0.09,
+      "actual": 3.7,
+      "previous": 4.7,
+      "ref_period": "2026-11-01",
+      "vs_prev": "하락",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 4.533,
-        "recent_avg": 4.433
+        "prior_avg": 4.267,
+        "recent_avg": 4.333
       },
-      "trend_cell_ko": "교착 · 3개월 평균 4.53% → 4.43%",
-      "is_new": false
+      "trend_cell_ko": "교착 · 3개월 평균 4.27% → 4.33%",
+      "is_new": true
     },
     {
       "name": "Housing Starts",
@@ -739,7 +739,7 @@
         "recent_avg": 1223.333
       },
       "trend_cell_ko": "악화(뚜렷) · 3개월 평균 1,363K → 1,223K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Trade Balance",
@@ -851,462 +851,58 @@
         "recent_avg": 9.833
       },
       "trend_cell_ko": "악화(뚜렷) · 3개월 평균 42.2 → 9.8",
-      "is_new": true
+      "is_new": false
     }
   ],
   "new_releases": [
-    "Initial Jobless Claims",
-    "Initial Claims 4-wk MA",
-    "Continuing Jobless Claims",
-    "Housing Starts"
+    "Michigan Consumer Sentiment",
+    "Michigan 1-Yr Inflation Exp"
   ],
-  "anatomy_releases": [
-    "Philly Fed Manufacturing"
-  ],
+  "anatomy_releases": [],
   "introduced": [],
   "introduced_since": {},
   "headline_releases": [
     {
-      "key": "philly-fed",
-      "label": "필라델피아 연은 제조업 경기",
+      "key": "michigan",
+      "label": "미시간대 소비자심리",
       "tier": 2,
-      "agency": "Philadelphia Fed",
-      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey",
-      "role": "anatomy",
-      "primary": "Philly Fed Manufacturing",
-      "max_abs_z": 2.699,
-      "indicators": [
-        {
-          "name": "Philly Fed Manufacturing",
-          "axis": "Activity",
-          "actual": 2.3,
-          "previous": 6.3,
-          "ref_period": "2026-12-01",
-          "momentum_z": -2.699,
-          "fred_id": "GACDFSA066MSFRBPHI",
-          "transform": "level",
-          "units": ""
-        }
-      ],
-      "components": [
-        {
-          "label": "신규주문",
-          "fred_id": "NOCDFSA066MSFRBPHI",
-          "transform": "level",
-          "unit": "",
-          "aliases": [
-            "신규주문",
-            "신규 주문"
-          ],
-          "actual": 21.5,
-          "cite_values": [
-            21.5
-          ],
-          "cite_forms": [
-            [
-              21.5,
-              ""
-            ]
-          ],
-          "text_value": 21.5,
-          "ref_period": "2026-12-01"
-        },
-        {
-          "label": "출하",
-          "fred_id": "SHCDFSA066MSFRBPHI",
-          "transform": "level",
-          "unit": "",
-          "aliases": [
-            "출하"
-          ],
-          "actual": 26.7,
-          "cite_values": [
-            26.7
-          ],
-          "cite_forms": [
-            [
-              26.7,
-              ""
-            ]
-          ],
-          "text_value": 26.7,
-          "ref_period": "2026-12-01"
-        },
-        {
-          "label": "고용",
-          "fred_id": "NECDFSA066MSFRBPHI",
-          "transform": "level",
-          "unit": "",
-          "aliases": [
-            "고용"
-          ],
-          "actual": 5.3,
-          "cite_values": [
-            5.3
-          ],
-          "cite_forms": [
-            [
-              5.3,
-              ""
-            ]
-          ],
-          "text_value": 5.3,
-          "ref_period": "2026-12-01"
-        },
-        {
-          "label": "지불가격",
-          "fred_id": "PPCDFSA066MSFRBPHI",
-          "transform": "level",
-          "unit": "",
-          "aliases": [
-            "지불가격",
-            "지불 가격",
-            "투입가격",
-            "투입 가격"
-          ],
-          "actual": 51.3,
-          "cite_values": [
-            51.3
-          ],
-          "cite_forms": [
-            [
-              51.3,
-              ""
-            ]
-          ],
-          "text_value": 51.3,
-          "ref_period": "2026-12-01"
-        },
-        {
-          "label": "6개월 뒤 전망",
-          "fred_id": "GAFDFSA066MSFRBPHI",
-          "transform": "level",
-          "unit": "",
-          "aliases": [
-            "6개월 뒤",
-            "미래 활동",
-            "향후 6개월"
-          ],
-          "actual": 26.4,
-          "cite_values": [
-            26.4
-          ],
-          "cite_forms": [
-            [
-              26.4,
-              ""
-            ]
-          ],
-          "text_value": 26.4,
-          "ref_period": "2026-12-01"
-        }
-      ],
-      "anatomy": {
-        "release_date": "2026-12-17",
-        "round": "ok",
-        "candidates": [
-          {
-            "label": "신규주문",
-            "fred_id": "NOCDFSA066MSFRBPHI",
-            "transform": "level",
-            "unit": "",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-12-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 21.5,
-            "text_ok": true,
-            "text_value": 21.5
-          },
-          {
-            "label": "출하",
-            "fred_id": "SHCDFSA066MSFRBPHI",
-            "transform": "level",
-            "unit": "",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-12-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 26.7,
-            "text_ok": true,
-            "text_value": 26.7
-          },
-          {
-            "label": "고용",
-            "fred_id": "NECDFSA066MSFRBPHI",
-            "transform": "level",
-            "unit": "",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-12-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 5.3,
-            "text_ok": true,
-            "text_value": 5.3
-          },
-          {
-            "label": "지불가격",
-            "fred_id": "PPCDFSA066MSFRBPHI",
-            "transform": "level",
-            "unit": "",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-12-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 51.3,
-            "text_ok": true,
-            "text_value": 51.3
-          },
-          {
-            "label": "수취가격",
-            "fred_id": "PRCDFSA066MSFRBPHI",
-            "transform": "level",
-            "unit": "",
-            "round_ok": true,
-            "reason": "not_in_text",
-            "observation": "2026-12-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 23.2,
-            "text_ok": false
-          },
-          {
-            "label": "6개월 뒤 전망",
-            "fred_id": "GAFDFSA066MSFRBPHI",
-            "transform": "level",
-            "unit": "",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-12-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 26.4,
-            "text_ok": true,
-            "text_value": 26.4
-          }
-        ]
-      },
-      "anatomy_status": "complete",
-      "anatomy_reason": null
-    },
-    {
-      "key": "housing-starts",
-      "label": "주택착공",
-      "tier": 2,
-      "agency": "Census",
-      "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf",
+      "agency": "U. Michigan",
+      "url": "https://www.sca.isr.umich.edu/",
       "role": "scored",
-      "primary": "Housing Starts",
-      "max_abs_z": 1.673,
+      "primary": "Michigan Consumer Sentiment",
+      "max_abs_z": 0.495,
       "indicators": [
         {
-          "name": "Housing Starts",
-          "axis": "Activity",
-          "actual": 1191.0,
-          "previous": 1282.0,
+          "name": "Michigan Consumer Sentiment",
+          "axis": "Consumption",
+          "actual": 51.5,
+          "previous": 48.0,
           "ref_period": "2026-11-01",
-          "momentum_z": -1.673,
-          "fred_id": "HOUST",
-          "transform": "level",
-          "units": "K"
-        }
-      ],
-      "components": [
-        {
-          "label": "단독주택 착공",
-          "fred_id": "HOUST1F",
-          "transform": "level",
-          "unit": "채",
-          "aliases": [
-            "단독주택"
-          ],
-          "actual": 786000,
-          "cite_values": [
-            786000,
-            786,
-            78.6
-          ],
-          "cite_forms": [
-            [
-              786000,
-              ""
-            ],
-            [
-              786,
-              "천"
-            ],
-            [
-              78.6,
-              "만"
-            ]
-          ],
-          "text_value": 786000.0,
-          "ref_period": "2026-11-01"
-        },
-        {
-          "label": "완공",
-          "fred_id": "COMPUTSA",
-          "transform": "level",
-          "unit": "채",
-          "aliases": [
-            "완공"
-          ],
-          "actual": 1109000,
-          "cite_values": [
-            1109000,
-            1109,
-            110.9,
-            1.109
-          ],
-          "cite_forms": [
-            [
-              1109000,
-              ""
-            ],
-            [
-              1109,
-              "천"
-            ],
-            [
-              110.9,
-              "만"
-            ],
-            [
-              1.109,
-              "백만"
-            ]
-          ],
-          "text_value": 1109000.0,
-          "ref_period": "2026-11-01"
-        }
-      ],
-      "anatomy": {
-        "release_date": "2026-12-17",
-        "round": "ok",
-        "candidates": [
-          {
-            "label": "단독주택 착공",
-            "fred_id": "HOUST1F",
-            "transform": "level",
-            "unit": "채",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 786.0,
-            "text_ok": true,
-            "text_value": 786000.0
-          },
-          {
-            "label": "완공",
-            "fred_id": "COMPUTSA",
-            "transform": "level",
-            "unit": "채",
-            "round_ok": true,
-            "reason": "ok",
-            "observation": "2026-11-01",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 1109.0,
-            "text_ok": true,
-            "text_value": 1109000.0
-          }
-        ]
-      },
-      "anatomy_status": "complete",
-      "anatomy_reason": null
-    },
-    {
-      "key": "claims",
-      "label": "신규 실업수당 청구",
-      "tier": 2,
-      "agency": "DOL",
-      "url": "https://www.dol.gov/ui/data.pdf",
-      "role": "scored",
-      "primary": "Continuing Jobless Claims",
-      "max_abs_z": 1.665,
-      "indicators": [
-        {
-          "name": "Initial Jobless Claims",
-          "axis": "Labor",
-          "actual": 181000.0,
-          "previous": 195000.0,
-          "ref_period": "2026-12-12",
-          "momentum_z": -1.204,
-          "fred_id": "ICSA",
+          "momentum_z": -0.495,
+          "fred_id": "UMCSENT",
           "transform": "level",
           "units": ""
         },
         {
-          "name": "Initial Claims 4-wk MA",
-          "axis": "Labor",
-          "actual": 187000.0,
-          "previous": 192250.0,
-          "ref_period": "2026-12-12",
-          "momentum_z": -0.56,
-          "fred_id": "IC4WSA",
+          "name": "Michigan 1-Yr Inflation Exp",
+          "axis": "Inflation",
+          "actual": 3.7,
+          "previous": 4.7,
+          "ref_period": "2026-11-01",
+          "momentum_z": 0.09,
+          "fred_id": "MICH",
           "transform": "level",
-          "units": ""
-        },
-        {
-          "name": "Continuing Jobless Claims",
-          "axis": "Labor",
-          "actual": 1683000.0,
-          "previous": 1653000.0,
-          "ref_period": "2026-12-05",
-          "momentum_z": -1.665,
-          "fred_id": "CCSA",
-          "transform": "level",
-          "units": ""
+          "units": "%"
         }
       ],
       "components": [],
       "anatomy": {
-        "release_date": "2026-12-17",
-        "round": "ok",
-        "candidates": [
-          {
-            "label": "계절조정 전 청구",
-            "fred_id": "ICNSA",
-            "transform": "level",
-            "unit": "건",
-            "round_ok": true,
-            "reason": "not_in_text",
-            "observation": "2026-12-05",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 266674.0,
-            "text_ok": false
-          },
-          {
-            "label": "보험 실업률",
-            "fred_id": "IURSA",
-            "transform": "level",
-            "unit": "%",
-            "round_ok": false,
-            "reason": "not_published_on_release_date",
-            "observation": "2026-11-28",
-            "since": "2026-12-10",
-            "text_ok": false
-          }
-        ]
+        "release_date": "2026-11-20",
+        "round": "no_registry",
+        "candidates": []
       },
-      "anatomy_status": "text",
-      "anatomy_reason": "components_short"
+      "anatomy_status": "none",
+      "anatomy_reason": "no_verified_text"
     }
   ],
   "last_seen": {
@@ -1363,8 +959,8 @@
       0.01
     ],
     "Michigan Consumer Sentiment": [
-      "2026-10-01",
-      48.0
+      "2026-11-01",
+      51.5
     ],
     "CPI MoM": [
       "2026-11-01",
@@ -1387,8 +983,8 @@
       3.26
     ],
     "Michigan 1-Yr Inflation Exp": [
-      "2026-10-01",
-      4.7
+      "2026-11-01",
+      3.7
     ],
     "Housing Starts": [
       "2026-11-01",
@@ -1421,8 +1017,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-17",
-    "collected_at": "2026-12-18T06:52:50+09:00",
+    "as_of": "2026-12-18",
+    "collected_at": "2026-12-19T06:52:54+09:00",
     "source": "FRED (macro_metrics)",
     "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -1456,5 +1052,12 @@
       }
     }
   },
-  "anatomy_gaps": []
+  "anatomy_gaps": [
+    {
+      "key": "michigan",
+      "status": "none",
+      "reason": "no_verified_text",
+      "components": 0
+    }
+  ]
 }
