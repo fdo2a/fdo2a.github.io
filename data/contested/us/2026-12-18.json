@@ -1,0 +1,83 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-18",
+ "status": "none",
+ "reason": "analysis_unverified",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-18T22:16:56+00:00",
+ "cutoff_at": "2026-12-18T22:16:56+00:00",
+ "model": {
+  "pick": "sonnet",
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "bd56c0f4693bfcd77e95d23ca7708bbf6975d0e8",
+  "sha256": "98a599a88c8734431430ab88d610bfa3e49252f45e751fcded3e50b0649d8fc3"
+ },
+ "counts": {
+  "harvest": 215,
+  "candidates": 2,
+  "articles": [
+   2,
+   5
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 67801,
+   "out": 18348
+  },
+  "discovery": "ok",
+  "hosts": {
+   "cnbc.com": "ok",
+   "theguardian.com": "ok",
+   "bbc.co.uk": "ok",
+   "aljazeera.com": "ok"
+  },
+  "notes": [],
+  "gdelt": "ok",
+  "grounded": {
+   "claims": "6/6",
+   "pairs": "3/3",
+   "obs": "5/5"
+  },
+  "verified": {
+   "pairs": 2,
+   "claims": 4,
+   "obs": 5,
+   "strict_pairs": 1,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[1]",
+    "memo[1]",
+    "worry.moderate[0]"
+   ],
+   "outcome": "partial",
+   "remaining": [
+    "structure:unverified",
+    "edges[1]:unverified"
+   ]
+  }
+ },
+ "event": {
+  "topic_ko": "엔비디아 칩 대중국 우회 수출과 상무부 엔티티 리스트 집행 논란",
+  "query": "nvidia lutnick entities",
+  "trigger": []
+ },
+ "problems": [
+  "structure:unverified",
+  "edges[1]:unverified"
+ ],
+ "content_hash": "523ac3cd50928be9"
+}
