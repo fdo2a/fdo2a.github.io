@@ -1,0 +1,33 @@
+import json, statistics
+rows=[json.loads(l) for l in open('data/history/market.jsonl')]
+rows=[r for r in rows if r.get('report_date')]
+rows.sort(key=lambda r:r['report_date'])
+def v(r,g,n):
+    x=(r.get(g) or {}).get(n)
+    if isinstance(x,dict): x=x.get('last')
+    return x
+T=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate')]
+P=('sectors','Technology')
+H=3
+diffs=[]
+for i in range(H,len(rows)):
+    a,b=rows[i-H],rows[i]
+    vals=[(v(a,*k),v(b,*k)) for k in T]+[(v(a,*P),v(b,*P))]
+    if any(x is None or y is None for x,y in vals): continue
+    t=sum((y/x-1)*100 for x,y in vals[:3])/3; p=(vals[3][1]/vals[3][0]-1)*100
+    diffs.append((b['report_date'],t-p))
+last=diffs[-60:]
+ab=[abs(d) for _,d in last]
+print('windows',len(last),last[0][0],'..',last[-1][0])
+print('mean abs %.3f median %.3f'%(statistics.mean(ab),statistics.median(ab)))
+# today 1d
+r0,r1=rows[-2],rows[-1]
+print(r0['report_date'],r1['report_date'])
+t=sum((v(r1,*k)/v(r0,*k)-1)*100 for k in T)/3; p=(v(r1,*P)/v(r0,*P)-1)*100
+print('12/18 1d memory3 %.3f XLK %.3f diff %.3f'%(t,p,t-p))
+for k in T+[P,('memory','Nvidia'),('indices','S&P 500')]: print(k[1], v(r1,*k))
+# 3-month memory3 vs XLK
+for back in (5,21,63):
+    a=rows[-1-back]
+    t=sum((v(r1,*k)/v(a,*k)-1)*100 for k in T)/3; p=(v(r1,*P)/v(a,*P)-1)*100
+    print('since',a['report_date'],'mem3 %.2f XLK %.2f diff %.2f'%(t,p,t-p))

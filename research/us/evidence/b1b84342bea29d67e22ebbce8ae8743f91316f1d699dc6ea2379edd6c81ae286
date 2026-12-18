@@ -1,0 +1,32 @@
+import json
+rows={}
+for l in open('data/history/market.jsonl'):
+    r=json.loads(l); rows[r['report_date']]=r
+def px(d,g,n): return rows[d][g][n] if isinstance(rows[d][g][n],(int,float)) else rows[d][g][n]['last']
+def ret(d0,d1,g,n): return (px(d1,g,n)/px(d0,g,n)-1)*100
+D='2026-12-18'
+print('sample', rows[D]['indices']['S&P 500'])
+# H1 ai buildout 12/11 -> 12/18
+pw=[('ai_infra','GE Vernova'),('ai_infra','Vertiv')]; op=[('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+for d0 in ['2026-12-11']:
+    p=[ret(d0,D,*a) for a in pw]; o=[ret(d0,D,*a) for a in op]
+    print('H1 power',[round(x,3) for x in p],round(sum(p)/2,3),'optics',[round(x,3) for x in o],round(sum(o)/3,3),'diff',round(sum(p)/2-sum(o)/3,3))
+    print('H1 SPX',round(ret(d0,D,'indices','S&P 500'),3))
+    for a in pw+op: print('  ',a[1],px(d0,*a),'->',px(D,*a))
+# H2 nvidia 12/14 -> 12/18
+d0='2026-12-14'
+n=ret(d0,D,'memory','Nvidia'); s=ret(d0,D,'indices','S&P 500')
+print('H2 NVDA',px(d0,'memory','Nvidia'),px(D,'memory','Nvidia'),round(n,3),'SPX',px(d0,'indices','S&P 500'),px(D,'indices','S&P 500'),round(s,3),'diff',round(n-s,3))
+eight=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate')]+pw+op
+e=[ret(d0,D,*a) for a in eight]; print('  8 eq',round(sum(e)/8,3),[ (a[1],round(x,3)) for a,x in zip(eight,e)])
+print('  XLK',round(ret(d0,D,'sectors','Technology'),3))
+# H3 micron 12/17->12/18
+d0='2026-12-17'
+m=ret(d0,D,'memory','Micron'); s=ret(d0,D,'indices','S&P 500')
+print('H3 MU',px(d0,'memory','Micron'),px(D,'memory','Micron'),round(m,3),'SPX',round(s,3),'diff',round(m-s,3))
+for a in [('memory','Western Digital'),('memory','Seagate'),('memory','Nvidia'),('memory','SK hynix'),('memory','Samsung Elec')]: print('  ',a[1],round(ret(d0,D,*a),3))
+# H4 euro 12/16 cut -> 12/18 cut
+e0=px('2026-12-16','fx','EUR/USD'); e1=px(D,'fx','EUR/USD')
+print('H4 EUR',e0,e1,round((e1/e0-1)*100,3),'brent',px('2026-12-16','commodities','Brent'),px(D,'commodities','Brent'))
+for k in ['DXY','USD/JPY','USD/KRW']: print('  ',k,round(ret('2026-12-16',D,'fx',k),3), round(ret('2026-12-17',D,'fx',k),3))
+print('  EUR 1d',round(ret('2026-12-17',D,'fx','EUR/USD'),3))
