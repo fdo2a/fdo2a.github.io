@@ -12,7 +12,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.ci import report_handoff as H, us_daily_snapshot as daily, weekly_delivery as wire
+from scripts.ci import regular_delivery as regular, report_handoff as H, us_daily_snapshot as daily, weekly_delivery as wire
 from scripts.ci.codex_report_replay import report_path, unpack
 from scripts.ci.news_snapshot import _git
 from scripts.ci.report_handoff import Hold
@@ -117,6 +117,16 @@ def confirm(day, expected, read):
         raise Hold("Missing US approval or verification record")
 
 
+def compatible(req, remote):
+    """The same-day contested file belongs to the news post, never the US brief."""
+    pin = req["pin"]
+    if remote == pin:
+        return True
+    path = f"data/contested/us/{req['key']}.json"
+    return (wire.git("diff", "--no-renames", "--name-only", pin, remote) == path
+            and regular.linear_changes(pin, remote, [":(exclude,literal)" + path]))
+
+
 def current(req):
     try:
         key = LOCK_KEY.read_text().strip()
@@ -129,8 +139,10 @@ def current(req):
                        timeout=120, check=True)
     except (OSError, subprocess.SubprocessError) as exc:
         raise wire.LostLease("Cannot confirm US lock") from exc
-    if wire.remote_head() != req["pin"]:
+    remote = wire.remote_head()
+    if not compatible(req, remote):
         raise Hold("New remote revision. Recheck collection and publication before retrying")
+    return remote
 
 
 def correction(parent, box, day, pin, raw):
@@ -382,6 +394,17 @@ def start(folder, day, cycle, notes, parent=None, review=None, *, retry=None, fa
     (folder / "submitted").touch()
 
 
+def check_publication(req, expected, base, action):
+    ref = "HEAD" if action == "committed" else ""
+    head = wire.git("rev-parse", "HEAD^" if ref else "HEAD")
+    if head != base and (ref or not compatible(req, head) or wire.git("diff", "--name-only")):
+        raise Hold("Changed publication base")
+    confirm(req["key"], expected, lambda path: _git(ROOT, "show", f"{ref}:{path}"))
+    if head != base:
+        tree = regular.advance_staged(head, req["pin"], base, wire.git("write-tree"))
+        confirm(req["key"], expected, lambda path: _git(ROOT, "show", f"{tree}:{path}"))
+
+
 def finish(folder, day, action):
     req = json.loads((folder / "request.json").read_bytes())
     if (req["kind"] != "us" or req["key"] != day or not all(
@@ -405,12 +428,11 @@ def finish(folder, day, action):
                         f.write(data)
                 if path.is_symlink() or path.read_bytes() != data:
                     raise Hold("Changed US candidate")
+            base = current(req)
             if action != "finish":
-                ref = "" if action == "staged" else "HEAD"
-                if wire.git("rev-parse", "HEAD" if not ref else "HEAD^") != req["pin"]:
-                    raise Hold("Changed publication base")
-                confirm(day, expected, lambda path: _git(ROOT, "show", f"{ref}:{path}"))
-            current(req)
+                check_publication(req, expected, base, action)
+                if current(req) != base:
+                    raise Hold("Remote moved during verification")
             if time.time() >= deadline:
                 raise Hold("Expired US approval")
             return 0

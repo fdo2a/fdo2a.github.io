@@ -84,6 +84,7 @@ def test_lease_belongs_to_initial_session(tmp_path, monkeypatch):
     lock.write_text("us-"+KEY+"\n")
     d.current(req)
     assert calls[0][-2:]==["renew","us-"+KEY]
+    monkeypatch.setattr(wire,"git",lambda *args:"data/market_data.json")
     monkeypatch.setattr(wire,"remote_head",lambda:"e"*40)
     with pytest.raises(Hold):
         d.current(req)
@@ -99,7 +100,7 @@ def test_revalidation_order_and_deadline(tmp_path,monkeypatch,action,elapsed,exp
     clock=[elapsed]
     monkeypatch.setattr(d.time,"time",lambda:clock[0])
     monkeypatch.setattr(d.time,"sleep",lambda n:clock.__setitem__(0,clock[0]+n))
-    monkeypatch.setattr(d,"current",lambda req:None)
+    monkeypatch.setattr(d,"current",lambda req:req["pin"])
     monkeypatch.setattr(wire,"lookup",lambda req: None if expected==11 else dict(status="completed"))
     monkeypatch.setattr(wire,"worker_version",lambda *a,**kw:None)
     monkeypatch.setattr(wire,"receive",lambda *a,**kw:{})
@@ -376,3 +377,56 @@ def test_packet_limit_keeps_sources_before_optional_comparison(tmp_path, monkeyp
     monkeypatch.setattr(d.daily,"MAX_PACKET_BYTES",len(("mandatory"+guide).encode())-(not fits))
     d.start(tmp_path/"request",KEY,"cycle",notes)
     assert (tmp_path/"request/input.json").read_text() == "mandatory"+(guide if fits else "")
+
+
+def test_us_news_refresh_during_review(tmp_path, monkeypatch):
+    import subprocess
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", *args],
+            cwd=tmp_path).decode().strip()
+
+    def commit(path, data):
+        f = tmp_path / path
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(data)
+        git("add", path)
+        git("commit", "-qm", path)
+        return git("rev-parse", "HEAD")
+
+    monkeypatch.setattr(wire, "git", git)
+    monkeypatch.setattr(d, "ROOT", tmp_path)
+    monkeypatch.setattr(d.regular, "ROOT", tmp_path)
+    git("init", "-q")
+    news = f"data/contested/us/{KEY}.json"
+    pin = commit("data/market_data.json", "prices")
+    first = commit(news, "first")
+    base = commit(news, "retry")
+    req = dict(REQ, pin=pin)
+    assert d.compatible(req, first) and d.compatible(req, base)
+    assert not d.compatible(dict(req, pin=base), first)
+    for name in ("data/market_data.json", "data/contested/us/2026-12-15.json",
+                 "japan/data/news.json", "scripts/check_news.py", f"posts/{KEY}.html"):
+        git("checkout", "-q", "--detach", base)
+        assert not d.compatible(req, commit(name, "other"))
+    git("checkout", "-q", "--detach", pin)
+    post = "posts/" + KEY + ".html"
+    (tmp_path / "posts").mkdir(exist_ok=True)
+    (tmp_path / post).write_text("approved")
+    git("add", post)
+    reads = []
+
+    def confirm(day, expected, read):
+        reads.append(read(post))
+        assert reads[-1] == b"approved"
+
+    monkeypatch.setattr(d, "confirm", confirm)
+    d.check_publication(req, {}, base, "staged")
+    assert git("rev-parse", "HEAD") == base
+    assert git("show", ":" + news) == "retry"
+    assert len(reads) == 2
+    git("commit", "-qm", "published")
+    d.check_publication(req, {}, base, "committed")
+    with pytest.raises(Hold):
+        d.check_publication(req, {}, first, "committed")

@@ -42,6 +42,11 @@ def compatible(kind, pin, remote):
         allowed.append(":(exclude,glob)data/contested/kr/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json")
     if kind == "us-news":
         allowed.append(":(exclude)ja/**")
+    return linear_changes(pin, remote, allowed)
+
+
+def linear_changes(pin, remote, allowed):
+    """Require each intervening commit to be a direct child with only allowed changes."""
     parent = pin
     for row in wire.git("rev-list", "--reverse", "--parents", f"{pin}..{remote}").splitlines():
         commit, *parents = row.split()
@@ -269,15 +274,20 @@ def check_publication(req, expected, base, action):
     if not compatible(kind, req["pin"], base) or wire.git("diff", "--name-only"):
         raise Hold("Cannot move staged publication")
 
+    updated = advance_staged(head, req["pin"], base, tree)
+    inspect_tree(kind, day, expected, base, updated)
+
+
+def advance_staged(head, pin, base, tree):
     # Compare paths, file modes and full blob IDs, including archive and sitemap.
     def changes(parent, snapshot):
         return news._git(ROOT, "diff", "--raw", "--no-abbrev", "--no-renames", "-z", parent, snapshot)
     before = changes(head, tree)
-    fast_forward(head, req["pin"], base)
+    fast_forward(head, pin, base)
     updated = wire.git("write-tree")
     if changes(base, updated) != before:
         raise Hold("Changed staged publication")
-    inspect_tree(kind, day, expected, base, updated)
+    return updated
 
 
 def finish(folder, kind, day, action):
