@@ -1,0 +1,30 @@
+import json
+H='/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows={}
+for l in open(H):
+    r=json.loads(l); rows[r['report_date']]=r
+def px(d,g,n): return rows[d][g][n]
+def ret(d0,d1,g,n): return (px(d1,g,n)/px(d0,g,n)-1)*100
+def basket(d0,d1,keys): return sum(ret(d0,d1,g,n) for g,n in keys)/len(keys)
+SP=('indices','S&P 500')
+POWER=[('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+OPT=[('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+SUP=[('memory','Micron'),('memory','Western Digital'),('memory','Seagate')]+POWER+OPT
+for d in ['2026-12-11','2026-12-14','2026-12-17','2026-12-18']:
+    print(d, {k:px(d,*k) for k in [SP,('memory','Nvidia'),('memory','Micron')]}, rows[d].get('dates',{}).get('memory',{}).get('Micron'))
+print('--H1 power vs optics 12/11->12/18')
+p=basket('2026-12-11','2026-12-18',POWER); o=basket('2026-12-11','2026-12-18',OPT)
+print('power',round(p,3),'optics',round(o,3),'gap',round(p-o,3),'SP',round(ret('2026-12-11','2026-12-18',*SP),3))
+for g,n in POWER+OPT: print('  ',n,round(ret('2026-12-11','2026-12-18',g,n),3))
+print('--H2 NVDA vs SP 12/14->12/18')
+nv=ret('2026-12-14','2026-12-18','memory','Nvidia'); sp=ret('2026-12-14','2026-12-18',*SP)
+print('nvda',round(nv,3),'sp',round(sp,3),'gap',round(nv-sp,3),'sup8',round(basket('2026-12-14','2026-12-18',SUP),3))
+print('XLK',round(ret('2026-12-14','2026-12-18','sectors','Technology'),3))
+print('--H3 MU vs SP 12/17->12/18')
+mu=ret('2026-12-17','2026-12-18','memory','Micron'); sp1=ret('2026-12-17','2026-12-18',*SP)
+print('mu',round(mu,3),'sp',round(sp1,3),'gap',round(mu-sp1,3))
+print('WDC',round(ret('2026-12-17','2026-12-18','memory','Western Digital'),3),'STX',round(ret('2026-12-17','2026-12-18','memory','Seagate'),3))
+print('--H4 EURUSD 12/16 cut vs 12/18 cut')
+e16=px('2026-12-16','fx','EUR/USD'); e18=px('2026-12-18','fx','EUR/USD'); print(e16,e18,round((e18/e16-1)*100,3))
+print('brent 12/16',px('2026-12-16','commodities','Brent'),'12/18',px('2026-12-18','commodities','Brent'))
+print('basis',rows['2026-12-18'].get('basis'))

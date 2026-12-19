@@ -1,0 +1,26 @@
+import json, statistics
+H='/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows=[json.loads(l) for l in open(H)]
+rows=[r for r in rows if r['report_date']<='2026-12-18']
+rows.sort(key=lambda r:r['report_date'])
+def v(r,g,n): return (r.get(g) or {}).get(n)
+ser=[(r['report_date'],v(r,'memory','Micron'),v(r,'indices','S&P 500'),v(r,'memory','Western Digital'),v(r,'memory','Seagate')) for r in rows]
+ser=[s for s in ser if s[1] and s[2]]
+N=4
+gaps=[]
+for i in range(len(ser)-N):
+    a,b=ser[i],ser[i+N]
+    gaps.append((b[0],(b[1]/a[1]-1)*100-(b[2]/a[2]-1)*100))
+last=gaps[-60:]
+print('windows',len(last),'first end',last[0][0],'last end',last[-1][0])
+ab=[abs(g) for _,g in last]
+print('mean abs 4-session MU-SP pp',round(statistics.mean(ab),3),'median',round(statistics.median(ab),3))
+# 1-day today
+d=ser[-1]; p=ser[-2]
+print('today',d[0],'MU',round((d[1]/p[1]-1)*100,3),'SP',round((d[2]/p[2]-1)*100,3),'gap',round((d[1]/p[1]-d[2]/p[2])*100,3))
+# 1-day abs gap mean 60
+one=[abs((ser[i+1][1]/ser[i][1]-ser[i+1][2]/ser[i][2])*100) for i in range(len(ser)-1)][-60:]
+print('1d mean abs 60',round(statistics.mean(one),3))
+# MU since 12/15 hyp baseline and 3 month
+for s in ser:
+    if s[0] in ('2026-12-11','2026-12-15','2026-12-16','2026-12-17','2026-12-18'): print(s)

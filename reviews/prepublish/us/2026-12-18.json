@@ -1,0 +1,38 @@
+{
+ "section": "us",
+ "date": "2026-12-18",
+ "request_id": "us-2026-12-18-a4561c0f3a40",
+ "draft_sha": "c3811acfd64ef3e3f1c283ae8d1252fa5919b5b2",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 2,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-19T05:16:25Z",
+ "facts_done": true,
+ "final_sha256": "d999c40accd56c5de51de20cf034ea42a5eccb8f449724c4feb001d74c2d2376",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
