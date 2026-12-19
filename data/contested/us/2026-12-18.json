@@ -3,12 +3,12 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-18",
- "status": "error",
- "reason": "model_extract_is_error_429",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-19T00:47:29+00:00",
- "cutoff_at": "2026-12-19T00:47:29+00:00",
+ "status": "none",
+ "reason": "topic_too_long",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-19T01:50:58+00:00",
+ "cutoff_at": "2026-12-19T01:50:58+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,7 +21,7 @@
   "sha256": "98a599a88c8734431430ab88d610bfa3e49252f45e751fcded3e50b0649d8fc3"
  },
  "counts": {
-  "harvest": 209,
+  "harvest": 206,
   "candidates": 1,
   "articles": [
    4
@@ -29,26 +29,24 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 0,
-   "out": 0
+   "in": 21565,
+   "out": 6241
   },
-  "notes": [
-   "model_error: You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message · your 5-hour limit resets 10:30am (Asia/Seoul)"
-  ],
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "aljazeera.com": "ok",
    "bbc.co.uk": "ok"
   },
-  "gdelt": "throttled"
+  "notes": [],
+  "gdelt": "ok"
  },
  "event": {
   "topic_ko": "",
   "query": "",
   "trigger": []
  },
- "content_hash": "61e3ea9d0269b0f7"
+ "content_hash": "c8a38b3e85efd51a"
 }
