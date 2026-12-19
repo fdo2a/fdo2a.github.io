@@ -208,6 +208,18 @@ _KO_INDEX_MOVE = re.compile(r"만\s+(?:[+−-]?\d+(?:\.\d+)?\s*%|올랐|올라|�
 _KO_TARIFF_SECTION = re.compile(r"(?:122|301)조\s+관세")
 
 
+# 「3분의 1만 검사가 잡아냈다」의 만은 한정 조사다. 금액·인원 등 실제 규모는 계속 대조한다.
+_KO_DENOMINATOR = re.compile(r"(?<![\d.,])([1-9]\d{0,3})분의\s+$")
+_KO_DETECTION = re.compile(r"만\s+(?:검사|검진)(?:가|이|에서|로|는|은)\s+(?:잡아냈|잡아내|발견|검출|찾아냈)")
+
+
+def _fraction_only(head, number, tail):
+    if not _KO_DETECTION.match(tail) or not re.fullmatch(r"[1-9]\d{0,3}", number):
+        return False
+    den = _KO_DENOMINATOR.search(head)
+    return den is not None and int(number) < int(den.group(1))
+
+
 def scaled_numbers(s: str, ja: bool = False) -> list:
     """[(숫자, 규모)] — 문서 순서. 숫자는 `numbers()` 와 **같은 토큰**(`NUM`)이다 — 따로 읽으면 한쪽 검사만
     보는 숫자가 생긴다. 규모는 일본어 글자로 맞춘다. 원문 쪽은 일본어 규모도 읽는다(원제 머리)."""
@@ -222,6 +234,7 @@ def scaled_numbers(s: str, ja: bool = False) -> list:
             if (_KO_NAMED.search(head)
                     or (sc.group(0) == "조" and _KO_ARTICLE.search(head))
                     or _KO_TARIFF_SECTION.match(t, m.start())
+                    or (sc.group() == "만" and _fraction_only(head, m.group(), t[m.end():]))
                     or (m.group() == "2000" and _KO_RUSSELL.search(head) and _KO_INDEX_MOVE.match(t, m.end()))):
                 sc = None
         out.append((m.group(0).replace(",", ""), _scale(sc.group(0)) if sc else ""))

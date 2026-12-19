@@ -254,3 +254,18 @@ def test_real_scales_still_count(ko, ja, wrong):
 def test_index_particle_and_tariff_sections_preserve_amounts(ko, ja, wrong):
     assert "scale" not in codes(ko, ja, soft=False)
     assert "scale" in codes(ko, wrong, soft=False)
+
+
+def test_fraction_only_is_not_ten_thousand():
+    ko = '의사가 진단한 암의 3분의 1만 검사가 잡아냈고, 3만 5천 명을 추적했다.'
+    ja = '医師が診断したがんの3分の1しか検査で検出できず、3万5千人を追跡した。'
+    assert codes(ko, ja, soft=False) == []
+    assert 'scale' in codes(ko, ja.replace('3分の1', '3分の1万'), soft=False)
+    assert 'scale' in codes(ko, ja.replace('3万5千', '3億5千'), soft=False)
+    assert GT.scaled_numbers('3분의 1만 검사가 잡아냈다. 1만 명') == [('3', ''), ('1', ''), ('1', '万')]
+
+
+@pytest.mark.parametrize('ko', ['3분의 1만 달러', '3분의 1만 명', '3분의 1만 5천 명',
+                                 '1만 검사가 발견했다', '2분의 3만 검사가 발견했다'])
+def test_fraction_does_not_remove_real_scales(ko):
+    assert any(scale == '万' for number, scale in GT.scaled_numbers(ko))
