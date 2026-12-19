@@ -1,12 +1,45 @@
 {
  "section": "kr",
  "date": "2026-12-18",
- "request_id": "kr-2026-12-18-1b9734889298",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-18T18:00:12Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "kr-2026-12-18-f45fc090ee50",
+ "draft_sha": "6974668b463e8c4a78efd17bf1f1e2fb72f4086b",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 1,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-19T05:51:27Z",
+ "facts_done": true,
+ "final_sha256": "4bfebc6be1719b2f41ef062da5459094f8124f8e25d2b7cb989b022d89d14071",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "두 관측 모두 직전 미국장과 같은 날의",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }

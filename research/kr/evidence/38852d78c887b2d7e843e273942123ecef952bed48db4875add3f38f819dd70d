@@ -1,0 +1,195 @@
+{
+ "source": "kr/data commit 1659e66 (collect-kr-data workflow_dispatch run 50449054823, 2026-12-19T05:35:56Z)",
+ "indices": {
+  "KOSPI": {
+   "close": 5150.48,
+   "change_pct": -0.06
+  },
+  "KOSDAQ": {
+   "close": 746.92,
+   "change_pct": 0.47
+  }
+ },
+ "flows_provisional": {
+  "KOSPI": true,
+  "KOSDAQ": true
+ },
+ "kospi_foreign_rows": [
+  {
+   "date": "2026-12-18",
+   "foreign": -2675,
+   "institution": 4440,
+   "individual": -2451
+  },
+  {
+   "date": "2026-12-17",
+   "foreign": -4259,
+   "institution": 8578,
+   "individual": -4618
+  },
+  {
+   "date": "2026-12-16",
+   "foreign": -9316,
+   "institution": 2146,
+   "individual": -2072
+  },
+  {
+   "date": "2026-12-15",
+   "foreign": -28033,
+   "institution": 2926,
+   "individual": 16974
+  },
+  {
+   "date": "2026-12-14",
+   "foreign": -9626,
+   "institution": 4125,
+   "individual": -3869
+  },
+  {
+   "date": "2026-12-11",
+   "foreign": -26647,
+   "institution": -5203,
+   "individual": 23093
+  }
+ ],
+ "kosdaq_flows_1218": {
+  "date": "2026-12-18",
+  "individual": -1537,
+  "foreign": 797,
+  "institution": 1035
+ },
+ "econ": {
+  "국고채 3년": {
+   "value": 3.543,
+   "date": "2026-12-18",
+   "bp": 3.3
+  },
+  "국고채 10년": {
+   "value": 3.677,
+   "date": "2026-12-18",
+   "bp": 3.2
+  },
+  "CD 91일": {
+   "value": 3.42,
+   "date": "2026-12-18",
+   "bp": 0.0
+  },
+  "회사채 AA- 3년": {
+   "value": 4.229,
+   "date": "2026-12-18",
+   "bp": 3.0
+  },
+  "한국은행 기준금리": {
+   "value": 3.25,
+   "date": "2026-11",
+   "bp": 25.0
+  }
+ },
+ "movers": [
+  {
+   "id": "g1",
+   "industry": "반도체와반도체장비",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위"
+   ],
+   "members": [
+    {
+     "name": "삼성전자",
+     "change_pct": -0.5,
+     "close": 178100,
+     "value": 3126153
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "industry": "자동차부품",
+   "direction": "up",
+   "reasons": [
+    "지수 기여 상위",
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "현대모비스",
+     "change_pct": 5.64,
+     "close": 412000,
+     "value": 320293
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "industry": "석유와가스",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위",
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "SK",
+     "change_pct": -5.18,
+     "close": 531000,
+     "value": 115239
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "industry": "조선",
+   "direction": "up",
+   "reasons": [
+    "지수 기여 상위",
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "HD현대중공업",
+     "change_pct": 6.18,
+     "close": 275000,
+     "value": 131084
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "industry": "복합기업",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "두산",
+     "change_pct": 6.85,
+     "close": 671000,
+     "value": 91913
+    }
+   ]
+  }
+ ],
+ "kospi_ohlc": {
+  "open": 5145.57,
+  "high": 5236.44,
+  "low": 5113.76,
+  "prevClose": 5153.66
+ },
+ "asia_peers": {
+  "닛케이": 1.2,
+  "항셍": 0.61,
+  "상해종합": 0.1,
+  "대만가권": 0.44
+ },
+ "usdkrw_intraday": {
+  "high": 1345.9,
+  "high_t": "12:30",
+  "low": 1335.27,
+  "low_t": "09:00",
+  "close": 1342.53,
+  "last_t": "15:30",
+  "bars": 14
+ },
+ "note": "kr_session.us_prev 는 수집기가 us_prev:2026-12-18≠2026-12-17 로 결측 표시 — 사용하지 않음"
+}
