@@ -659,3 +659,19 @@ def test_a_japan_late_week_fires_before_the_post_day():
     sat = utc(2026, 12, 5, 4, 7)                                # 토 13:07 KST — 키 W49, 게시일 12/7
     assert rg.action('japan', 'WAIT 2026-W49 MOF 금요일 커브 게시일(2026-12-07) 전', sat, NO_HOL, 'gate')[0] == 'noop'
     assert rg.action('japan', 'LATE 2026-W48 미발행: japan/posts/2026-W48.html', sat, NO_HOL, 'gate') == ('fire', 'LATE')
+
+
+def test_kr_scheduled_collection_uses_only_existing_due_gate():
+    _, doc, on = _wf()
+    assert on['workflow_run'] == dict(workflows=['Collect KR market data'], branches=['main'], types=['completed'])
+    job = doc['jobs']['kr_collected']
+    for check in ["github.event_name == 'workflow_run'", "workflow_run.conclusion == 'success'",
+                  "workflow_run.event == 'schedule'", "workflow_run.head_branch == 'main'",
+                  "workflow_run.head_repository.full_name == github.repository",
+                  "workflow_run.repository.full_name == github.repository", "workflow_run.run_attempt == 1"]:
+        assert check in job['if']
+    assert job['steps'][0]['with'] == {'ref': 'main', 'fetch-depth': 0}
+    step = job['steps'][1]
+    assert set(step['env']) == {'ROUTINE_FIRE_TOKEN_KR', 'RETRY_GATE_LIVE'}
+    assert step['run'] == 'python3 scripts/ci/retry_gate.py --kinds kr --mode gate'
+    assert "github.event_name != 'workflow_run'" in doc['jobs']['gate']['if']

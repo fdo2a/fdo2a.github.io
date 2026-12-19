@@ -118,6 +118,10 @@ def test_korean_collection_overlap(tmp_path, monkeypatch, kind):
     news_only = commit("data/contested/kr/2026-12-16.json")
     nested = commit("data/contested/kr/extra/2026-12-16.json")
     git("checkout", "-q", "--detach", pin)
+    archive = commit("versions/kr/2026-12-14/runs/run/manifest.json")
+    git("rm", "-q", "versions/kr/2026-12-14/runs/run/manifest.json")
+    removed = commit("versions/kr/2026-12-14/runs/run2/manifest.json")
+    git("checkout", "-q", "--detach", pin)
     shared = commit("sitemap.xml")
     git("checkout", "-q", "--detach", pin)
     translation = commit("ja/posts.json")
@@ -131,6 +135,8 @@ def test_korean_collection_overlap(tmp_path, monkeypatch, kind):
     assert d.compatible(kind, pin, news_only) == (kind == "kr")
     assert not d.compatible("us-news", pin, news_only)
     assert not d.compatible(kind, pin, nested)
+    assert d.compatible(kind, pin, archive)
+    assert not d.compatible(kind, pin, removed)
     assert d.compatible(kind, pin, collected)
     assert d.compatible("us-news", pin, collected)
     for bad in (mixed, reverted, shared, translation, moved, merged):
@@ -265,3 +271,58 @@ def test_kr_contested_matches_publication_tree(current, recorded):
             data[f"verification/kr/{DAY}.json"] = json.dumps({**checks, "inputs": invalid})
             with pytest.raises(Hold, match="news"):
                 d.confirm(*args)
+
+
+@pytest.mark.parametrize('bad', ['date', 'section', 'state', 'hold', 'post', 'record', 'none'])
+def test_kr_route(bad):
+    from datetime import datetime, timedelta
+    end = datetime.fromisoformat("2026-12-15T09:00:00+09:00")
+    hold = dict(section="kr", date=DAY, state="recovery_needed", hold=True, request_id=f"kr-{DAY}-123456789abc")
+    files = {"kr/data/kr_market_data.json": dict(report_date=DAY, complete=True),
+             "kr/data/kr_movers.json": dict(report_date=DAY, groups=[{}], collect=dict(
+                 status="ok", required_ok=True, empty="has_data", as_of=DAY, checked=56, expected=60))}
+    early = end - timedelta(seconds=1)
+    assert d.kr_route(files, DAY, early) == 'regular'
+    assert d.kr_route(files, DAY, end) == 'recovery'
+    files[f"reviews/prepublish/kr/{DAY}.json"] = hold
+    assert d.kr_route(files, DAY, early) == 'recovery'
+    if bad == 'none':
+        files["kr/data/kr_movers.json"]["collect"]["checked"] = 0
+        assert d.kr_route(files, DAY, early) == 'refresh'
+        assert d.kr_route(files, DAY, end) == 'refresh'
+        return
+    if bad in ('post', 'record'):
+        files[(f"kr/posts/{DAY}.html" if bad == 'post' else f"verification/kr/{DAY}.json")] = {}
+    else:
+        hold[bad] = False
+    with pytest.raises(Hold):
+        d.kr_route(files, DAY, end)
+
+
+def test_kr_start_checks_before_author(monkeypatch, tmp_path):
+    monkeypatch.setattr(wire, "git", lambda *args: "a"*40)
+    monkeypatch.setattr(wire, "worker_version", lambda: "b"*40)
+    monkeypatch.setattr(d, "current", lambda req: req["pin"])
+    monkeypatch.setattr(d, "kr_preflight", lambda pin, day: "refresh")
+    with pytest.raises(d.KoreanRoute, match="refresh"):
+        d.start(tmp_path/"out", "kr", DAY, tmp_path/"absent", "cycle")
+
+
+def test_late_kr_news_keeps_approved_brief_and_stops_on_prior_output(monkeypatch):
+    from datetime import datetime, timedelta
+    end = datetime.fromisoformat("2026-12-15T09:00:00+09:00")
+    prior = set()
+    monkeypatch.setattr(d, 'current', lambda req: req['pin'])
+    monkeypatch.setattr(wire, 'git', lambda *args: '\n'.join(prior) if args[0] == 'ls-tree' else 'a'*40)
+    with pytest.raises(Hold):
+        d.kr_news_route(DAY, end)
+    prior.update({f'kr/posts/{DAY}.html', f'verification/kr/{DAY}.json'})
+    assert d.kr_news_route(DAY, end - timedelta(seconds=1)) == 'regular'
+    assert d.kr_news_route(DAY, end) == 'recovery'
+    prior.add(f'reviews/prepublish/kr-news/{DAY}.json')
+    with pytest.raises(Hold):
+        d.kr_news_route(DAY, end)
+    prior.remove(f'reviews/prepublish/kr-news/{DAY}.json')
+    prior.add(f'kr/news/{DAY}.html')
+    with pytest.raises(Hold):
+        d.kr_news_route(DAY, end)

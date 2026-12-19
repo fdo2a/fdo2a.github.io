@@ -24,8 +24,20 @@
    아래 1·2 로 `report_date` 가 예상 세션과 맞고 `kr/posts/<report_date>.html` 이 이미 커밋돼 있으면 **「already published」만 보고하고 끝낸다**(잠금을 풀고, 알림 없이). **단 2026-11-06 부터는 뉴스 글도 본다** — 브리프가 있고 `kr/news/<report_date>.html` 이 origin 에 없으면 `python3 scripts/ci/routine_due.py kr-news-input <report_date> <워크스페이스 루트>/kr_news_data` 를 돌린다. `expected` 면(브리프 발행 뒤 한도로 죽은 런) STEP 1~3 을 건너뛰고 **STEP 3.5 만** 한다. `none` 이면 「already published」다. `error …` 면 판정할 수 없으니 쓰지 않고 잠금을 풀고 그 줄을 붙여 PushNotification 으로 보고한다(재시도 루틴이 다음 회차에 다시 본다). 이 명령은 잠금을 보지 않으므로 잠금을 쥔 채 돌려도 된다(`routine_due.py kr` 은 자기 잠금에 BUSY 를 낸다 — 이 판단에 쓰지 않는다). 잠금은 잡은 그대로다. 데이터가 예상 세션보다 이르면 이 가드로 멈추지 말고 3번 재수집으로 내려간다 — 어제 글이 있는 건 당연하다.
 
 1. `git -C <repo> pull` 후 `kr/data/kr_market_data.json` Read.
-2. `report_date`가 예상 세션과 맞고 `"complete": true`(코어 4종: indices = 코스피·코스닥 두 지수 모두 종가·검증된 등락률, flows = 코스피·코스닥 두 시장 모두, top_value·sectors. 2026-11-12 부터 못 읽은 값은 0 이 아니라 결측이라 등락률을 못 읽거나 검증하지 못한 날은 `indices` 결측이다 — 계산값으로 채워 발행하지 않는다)면 그대로 사용. `missing`에 `econ`·`themes`·`flows_intraday`만 있으면 발행 가능(전부 비-코어 — `flows_intraday` 결측 시 §6 장중 수급 서브블록만 생략). `econ`은 ECOS 금리 일부/전량 결측 — writer가 결측 행을 빼고 §9를 재구성한다(2026-07-29 ECOS 연동, 인증키는 레포 시크릿 `ECOS_API_KEY`). `themes`는 2026-07-29 테마 섹션 폐지로 강등.
-3. 없거나 stale/`complete:false`면 **수집 워크플로를 직접 돌린다**. 이게 1순위다: 2026-08-27 이래 GitHub 예약 실행이 2~5시간씩 밀려(cron 08:00·08:30 UTC 가 실제로는 12:40·12:57 UTC) **수집이 이 루틴보다 늦게 도착하는 날이 정상이 됐다**. 수동 dispatch 는 밀리지 않고 즉시 뜬다.
+2. `report_date`가 예상 세션과 맞고 `"complete": true`(코어 4종: indices = 코스피·코스닥 두 지수 모두 종가·검증된 등락률, flows = 코스피·코스닥 두 시장 모두, top_value·sectors. 2026-11-12 부터 못 읽은 값은 0 이 아니라 결측이라 등락률을 못 읽거나 검증하지 못한 날은 `indices` 결측이다 — 계산값으로 채워 발행하지 않는다)면 아래 종목 자료 검사까지 통과해야 사용한다. `missing`에 `econ`·`themes`·`flows_intraday`만 있으면 발행 가능(전부 비-코어 — `flows_intraday` 결측 시 §6 장중 수급 서브블록만 생략). `econ`은 ECOS 금리 일부/전량 결측 — writer가 결측 행을 빼고 §9를 재구성한다(2026-07-29 ECOS 연동, 인증키는 레포 시크릿 `ECOS_API_KEY`). `themes`는 2026-07-29 테마 섹션 폐지로 강등.
+
+   **작성 전 검사** — 잠금을 잡은 뒤 이미 발행한 글과 뉴스 이어 쓰기를 먼저 판정한다. 마감 글이 없으면 아래 명령으로 잠금과 원격 커밋을 확인하고 마지막 줄을 읽는다. 실패하면 작성하지 않는다. 잠금을 잃었으면 그대로 끝내고 나머지는 기존 중단 절차를 따른다.
+
+   ```bash
+   D=$(cut -d- -f2- /tmp/kr-lock-key)
+   python3 -m scripts.ci.regular_delivery preflight kr "$D"
+   ```
+
+   - `refresh`이면 3번으로 간다. 지수 등 네 항목이 완전해도 종목 등락 자료의 날짜·상태·측정 비율을 확인한다. 충분히 측정한 뒤 해당 종목이 없다고 확인한 날은 정상이다.
+   - `regular`이면 STEP 1 뒤 정규 작성으로 간다.
+   - `recovery`이면 같은 날짜의 보류 기록이 남았거나 정규 작성 시간이 지났다. STEP 1은 현재 시각으로 새로 진행한다. STEP 2에서는 아래의 기존 복구 절차(kr-report-writer)를 쓰고 STEP 2.7의 독립 검토, STEP 3의 검증과 발행을 모두 거친다. 기존 보류 기록은 지우지 않는다. 새 검토를 마치고 record가 교체한다. 검증 기록의 verified가 참이어야 발행한다. 뉴스는 STEP 3.5에서 별도로 판정한다.
+
+3. 자료가 없거나 낡았거나 `refresh`이면 실행당 한 번만 **수집 워크플로를 직접 돌린다**. 이게 1순위다: 2026-08-27 이래 GitHub 예약 실행이 2~5시간씩 밀려(cron 08:00·08:30 UTC 가 실제로는 12:40·12:57 UTC) **수집이 이 루틴보다 늦게 도착하는 날이 정상이 됐다**. 수동 dispatch 는 밀리지 않고 즉시 뜬다.
 
    ```
    gh workflow run collect-kr-data.yml -f force=true
@@ -40,7 +52,7 @@
 
    **실행 ID 를 집고 `--exit-status` 를 붙인다** — 맨 `gh run watch` 는 엉뚱한 예약 실행을 기다리거나 대화형 선택으로 빠지고, `--exit-status` 가 없으면 실패한 수집도 「기다렸다」로 통과해 낡은 데이터로 발행된다. 워크플로를 못 돌리는 환경이면 `python scripts/collect_kr_data.py --outdir kr/data`를 직접 실행한다(네트워크 열린 환경에서만).
 
-   **폴백이 끝나면 다시 확인한다** — `report_date`가 여전히 예상 세션보다 이르거나 `complete:false`면 **발행하지 않고 중단한다**. 뒤의 completeness 게이트는 필드가 있는지만 보고 날짜는 보지 않으므로, 여기서 막지 않으면 전 거래일 자료로 오늘 글이 나간다. 한국 휴장일이면 예상 세션 자체가 전 거래일이라는 점에 주의 — 요일 산술이 아니라 `report_date`가 정본이다.
+   **재수집 뒤에는 원격에서 새 자료를 받은 다음 2번 검사 명령을 다시 실행한다.** 클라우드 도구로 수집했다면 `git pull --ff-only`로 최신판을 받는다. 여전히 `refresh`이면 자료 부족을 알리고 잠금을 풀고 끝낸다. 재수집을 반복하지 않는다. `regular`와 `recovery`는 위의 각 절차를 따른다.  `report_date`가 여전히 예상 세션보다 이르거나 `complete:false`면 **발행하지 않고 중단한다**. 뒤의 completeness 게이트는 필드가 있는지만 보고 날짜는 보지 않으므로, 여기서 막지 않으면 전 거래일 자료로 오늘 글이 나간다. 한국 휴장일이면 예상 세션 자체가 전 거래일이라는 점에 주의 — 요일 산술이 아니라 `report_date`가 정본이다.
 
 **수급 신선도**: `flows_date`·`flows_provisional`을 STEP 2에 그대로 넘긴다. 당일 확정치가 없으면 writer가 "당일 잠정"/"전 거래일 기준"으로 라벨링한다 — 오케스트레이터가 수급을 창작하지 않는다.
 
@@ -71,7 +83,7 @@ python3 scripts/check_research.py check --span daily --html <새 초안> --root 
 
 ## STEP 2 — 리포트 작성 (subagent: kr-report-writer)
 
-정규 실행에서는 `config/regular_roles.json`의 `kr`를 확인한다. true이면 `.claude/REGULAR_DELIVERY.md`를 읽고 그 문서의 작성·검토·발행 절차를 우선한다. false이면 기존 절차를 따른다. 설정을 읽지 못하면 중단한다. 늦은 글과 수동 복구는 기존 절차를 유지한다.
+STEP 0에서 `recovery`가 나온 경우에는 정규 요청을 보내지 않는다. 정규 실행에서는 `config/regular_roles.json`의 `kr`를 확인한다. true이면 `.claude/REGULAR_DELIVERY.md`를 읽고 그 문서의 작성·검토·발행 절차를 우선한다. false이면 기존 절차를 따른다. 설정을 읽지 못하면 중단한다. 늦은 글과 수동 복구는 기존 절차를 유지한다.
 
 **텔레그램(2026-11-06)** — 작성자를 부르기 직전에 한 번, 어느 경로로 왔든 같은 방법으로: `W=<워크스페이스 루트>; rm -f $W/kr_telegram.json; C=$(git -C <repo> rev-parse --verify HEAD) && [ -n "$C" ] && git -C <repo> show "$C:kr/data/kr_market_data.json" | cmp -s - <repo>/kr/data/kr_market_data.json && { git -C <repo> show "$C:kr/data/telegram/<DATE>.json" > $W/kr_telegram.json 2>/dev/null || rm -f $W/kr_telegram.json; }`. 작성자가 읽는 `kr/data/kr_market_data.json` 이 그 커밋의 것과 **바이트까지 같을 때만** 쓴다(로컬 `collect_kr_data.py` 폴백이면 텔레그램 없음). `report_date` 가 `<DATE>` 가 아니면 지운다(다른 날짜로 대체 금지). 이 스냅샷 경로를 작성자 프롬프트에 **명시**하고 게이트도 같은 파일을 쓴다. `stats` 한 줄을 최종 보고에 옮긴다. 규칙: `.claude/agents/kr-report-writer.md` 「텔레그램 견해·의견」.
 
@@ -168,7 +180,9 @@ cp <워크스페이스 루트>/kr_stance_next.json <repo>/kr/data/kr_stance.json
 
 ## STEP 3.5 — KR 뉴스 글 (subagent: kr-news-writer) — 브리프를 발행한 **뒤에** (2026-11-06 부터)
 
-정규 실행에서는 `config/regular_roles.json`의 `kr-news`를 확인한다. true이면 `.claude/REGULAR_DELIVERY.md`를 읽고 그 문서의 작성·검토·발행 절차를 우선한다. false이면 기존 절차를 따른다. 설정을 읽지 못하면 중단한다. 늦은 글과 수동 복구는 기존 절차를 유지한다.
+마감 글을 확인하고 잠금을 유지한 채 `python3 -m scripts.ci.regular_delivery preflight kr-news "$D"`를 실행한다. 여기서 D는 잠금 키의 거래일이다. 실패하면 새 요청을 보내지 않는다. `recovery`이면 정규 작성 시간이 지났으므로 아래 0부터 시황 최초 발행 커밋의 자료로 뉴스만 새로 작성하고 2-2의 독립 검토를 거친다. 검토가 끝나지 않은 비교용 초안을 복사하지 않는다. 확인 요청을 받은 기사마다 원자료를 대조하고 오류가 있으면 대체 기사를 우선한다. 요약 정정은 PREPUB_REVIEW §7-2의 정정 기록과 대조를 거친다. 발행 직전에는 잠금을 갱신하고 원격에 그날 뉴스와 뉴스 검토 기록이 모두 없는지 다시 확인한다. `run_lock: repair`가 있는 회차의 발행은 REPORT_RECOVERY를 따른다.
+
+`regular`이면 `config/regular_roles.json`의 `kr-news`를 확인한다. true이면 `.claude/REGULAR_DELIVERY.md`를 읽고 그 문서의 작성·검토·발행 절차를 우선한다. false이면 기존 절차를 따른다. 설정을 읽지 못하면 중단한다. 늦은 글과 수동 복구는 기존 절차를 유지한다.
 
 2026-11-05 사용자 지시 「한국 레포트 칸에도 미국처럼 뉴스탭을 새로 만들어 분리해서 발행하자. 미국처럼 정치, 매크로, 특정 이슈가 있는 산업으로 각각 최소 3개씩」. US STEP 3.5 와 같은 모양이다. **브리프가 먼저다** — 이 단계는 STEP 3 커밋·푸시 다음에 시작하고, 이 글이 게이트를 끝내 못 넘으면 이 글만 빼고 최종 보고·알림에 사유를 적는다. 브리프를 다시 열지 않는다.
 

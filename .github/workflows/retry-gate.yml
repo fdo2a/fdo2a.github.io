@@ -11,6 +11,10 @@ name: Retry gate (routine fire on DUE)
 # 현재 키 + 늦은 글 창 2주), gate 잡이 다섯 판정을 한 번 돌린다 — 3시간 틱 하나를 앞당길 뿐 판정 규칙은 같다.
 # 설계: docs/superpowers/specs/2026-11-19-retry-gate.md · ../plans/attachments/2026-11-17-prepub-all/auto_resume_design_v2.md (로컬)
 on:
+  workflow_run:
+    workflows: ['Collect KR market data']
+    branches: [main]
+    types: [completed]
   push:
     branches: [main]
     paths: ['scripts/**', 'config/**', '.claude/**']
@@ -73,10 +77,32 @@ jobs:
           done
           exit $rc
 
+  # 예약 수집이 늦게 끝났을 때만 기존 판정을 앞당긴다. 수동 재수집은 다시 호출하지 않는다.
+  kr_collected:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'schedule' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.repository.full_name == github.repository &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check Korean publication after scheduled collection
+        env:
+          RETRY_GATE_LIVE: ${{ vars.RETRY_GATE_LIVE }}
+          ROUTINE_FIRE_TOKEN_KR: ${{ secrets.ROUTINE_FIRE_TOKEN_KR }}
+        run: python3 scripts/ci/retry_gate.py --kinds kr --mode gate
+
   gate:
-    # push 실행에서는 resume 뒤에 한 번(resume 이 실패해도 판정은 돈다). 예약·손 실행에서는 resume 이 건너뛰어진다.
     needs: resume
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.event_name != 'workflow_run' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

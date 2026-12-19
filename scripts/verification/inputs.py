@@ -109,8 +109,9 @@ _ORDER = ('failed', 'stale', 'incomplete_fields', 'changed_after_collect', 'unst
 COLLECT_STATUS = ('ok', 'failed', 'partial')
 EMPTY = ('has_data', 'confirmed_none', 'unknown')
 STATUS_FILE = '_collect_status.json'
-ROOTS = ('datadir', 'tg', 'stance_next', 'contested')
-FILE_ROOTS = ('tg', 'stance_next', 'contested')      # contested = us-news 의 쟁점 분석(2026-11-22)
+# contested는 미국 뉴스 검사, news_contested는 한국 마감 글에서 후속 뉴스에 넘기는 원본이다.
+FILE_ROOTS = ('tg', 'stance_next', 'contested', 'news_contested')
+ROOTS = ('datadir', *FILE_ROOTS)
 PRODUCERS = ('collector', 'reference', 'writer', 'ledger', 'meta')
 # 적용일부터 `_collect_status.json` 에 항목·해시가 있어야 하는 생산자 — 수집 잡이 쓰는 파일(stamp_collect 등록표).
 # reference = 수집기가 쓰지만 수집 상태 칸을 쓰지 않는 참고 파일(검사기가 날짜를 직접 본다 — scorecard.json).
@@ -144,7 +145,7 @@ def validate(pol):
             if e.get('class') not in ('gate', 'writer', 'unused'):
                 raise PolicyError(f'{market} {e.get("path")} 분류가 gate·writer·unused 가 아니다')
             if _root_of(e.get('path')) is None:
-                raise PolicyError(f'{market} {e.get("path")} 경로가 <datadir>/·<tg>·<stance_next> 로 시작하지 않는다')
+                raise PolicyError(f'{market} {e.get("path")} 경로가 등록된 입력 경로로 시작하지 않는다')
             if e['class'] == 'writer' and ('risk' not in e or 'covered_by' not in e):
                 raise PolicyError(f'{market} {e["path"]} writer 분류에 risk·covered_by 가 없다')
             if e.get('produced_by', 'collector') not in PRODUCERS:
@@ -278,7 +279,7 @@ def enforced(date):
 
 
 def _present(ctx):
-    """{정책 경로: 실제 파일} — 정책 경로는 `<datadir>/상대경로`, 파일 뿌리는 `<tg>`·`<stance_next>` 그대로."""
+    """{정책 경로: 실제 파일} — 정책 경로는 `<datadir>/상대경로`, 개별 파일은 FILE_ROOTS의 키 그대로."""
     out = {}
     root = ctx.get('datadir')
     if root and os.path.isdir(root):
@@ -547,7 +548,7 @@ def _health(e, key, full, date, status_files, excuse, ref=None, on=False):
 def assess(pol, market, ctx):
     """→ {files: {정책 경로: {...}}, unclassified: [...], discontinued: [...], enforced, effective, _objs}.
 
-    정책 경로 = `<datadir>/상대경로` 또는 파일 뿌리 `<tg>`·`<stance_next>`(실제 파일 이름은 `file`)."""
+    정책 경로 = `<datadir>/상대경로` 또는 FILE_ROOTS의 개별 파일(실제 파일 이름은 `file`)."""
     files, disc = entries(pol, market)
     date = ctx.get('date')
     present = _present(ctx)

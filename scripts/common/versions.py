@@ -331,6 +331,21 @@ def _save_run(dest, rdir, files, manifest=None):
         _write(dest, rdir + 'manifest.json', jdump(manifest))
 
 
+def _keep_remote(repo, market, date, incoming, target):
+    """새 수집이 불완전하면 같은 거래일의 온전한 자료 묶음을 보존한다."""
+    if market != 'kr':
+        return False
+    from kr.publication import ready
+
+    def usable(rev):
+        paths = ('kr/data/kr_market_data.json', 'kr/data/kr_movers.json')
+        present = set(out(repo, 'ls-tree', '--name-only', rev, '--', *paths).splitlines())
+        return all(p in present for p in paths) and ready(
+            date, *(jload(git(repo, 'show', f'{rev}:{p}').stdout) for p in paths))
+
+    return not usable(incoming) and usable(target)
+
+
 def reconcile(repo, wt, A, market, date, O, base, rid, mode, collected_utc, tmpdir=None):
     """임시 작업 폴더 wt(원격 최신) 위에 이번 실행을 다시 세운다. → manifest dict."""
     target = f'{REMOTE}/{BRANCH}'
@@ -349,7 +364,14 @@ def reconcile(repo, wt, A, market, date, O, base, rid, mode, collected_utc, tmpd
             changes.append((st, path))
     freeze = mode == 'enforce' and published
 
-    if not freeze:
+    keep = mode == 'enforce' and not published and _keep_remote(repo, market, date, O or base, target)
+    if keep:
+        print(f'::warning::KR {date} 재수집 자료 부족 — 기존 자료 전체를 유지하고 새 판은 실행 기록에만 남긴다')
+        # 동결 목록 밖의 금통위 원문 등도 새 수집에서만 바뀌었다면 원본을 보관한다.
+        for status, path in changes:
+            if not status.startswith('D') and path not in run_files:
+                run_files[path] = git(repo, 'show', f'{O}:{path}').stdout
+    elif not freeze:
         if O and git(wt, 'cherry-pick', '--allow-empty', '--keep-redundant-commits', O, check=False).returncode != 0:
             git(wt, 'cherry-pick', '--abort', check=False)
             raise Fallback('원격 최신 위에 이번 수집을 올리다 충돌')
@@ -375,7 +397,7 @@ def reconcile(repo, wt, A, market, date, O, base, rid, mode, collected_utc, tmpd
                     _remove(wt, path)
         else:                                          # 발행됐는데 P 를 못 찾음 — 덮지 않고 보류(구현 검토 3회 #18)
             raise Fallback('발행이 확인됐는데 발행 커밋을 찾지 못했다')
-    if freeze or mode == 'enforce':
+    if mode == 'enforce' and not keep:
         _overlay_shared(repo, wt, A, market, date, run_files, p_files, freeze, target)
 
     manifest = {
@@ -390,6 +412,8 @@ def reconcile(repo, wt, A, market, date, O, base, rid, mode, collected_utc, tmpd
         'field_status': field_status(run_files, date, collected_utc),
         'diff_vs_published': diff_files(p_files, run_files) if p_files else None,
     }
+    if keep:
+        manifest['kept_remote'] = 'incomplete KR market or movers data'
     if hasattr(A, 'run_checks'):                       # 검사 기록 사본 — 기록만(고정 경로·동결 불변, 2026-11-12)
         manifest['checks'] = A.run_checks(run_files)
         manifest['field_status'].update(A.checks_field_status(manifest['checks']))
@@ -510,6 +534,8 @@ def _guarded_fallback(repo, A, market, date, O, rid, saved, reason):
             return _hold(market, date, rid, '그 사이 발행됐다', saved)
         wt = None
         try:
+            if _keep_remote(repo, market, date, O, target):
+                return _hold(market, date, rid, '재수집 자료 부족으로 기존 자료 유지', saved)
             if 'guarded_worktree' in os.environ.get('VERSIONS_TEST_FAIL', '').split(','):
                 raise Fallback('시험용 worktree 실패')
             wt = Worktree(repo, target)

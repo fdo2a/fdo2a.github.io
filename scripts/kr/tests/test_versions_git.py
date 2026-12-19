@@ -548,3 +548,39 @@ def test_bok_documents_ride_the_commit_even_on_a_published_day(world, mode):
     assert r.returncode == 0, r.stderr.decode()
     assert remote(tmp, origin, 'kr/data/bok/events.json')['events'][0]['key'] == 'bok-minutes-20261022'
     assert (tmp / 'view' / 'kr' / 'data' / 'bok' / 'bok-minutes-20261022.txt').read_text(encoding='utf-8') == '의사록 원문'
+
+
+@pytest.mark.parametrize('mode,fail,prior,latest,keep', [
+    ('enforce', '', D, 0, True), ('enforce', 'reconcile1', D, 0, True),
+    ('shadow', '', D, 0, False), ('enforce', '', PREV, 0, False),
+    ('enforce', '', D, 57, False), ('enforce', '', D, None, True), ('enforce', '', D, 58, True),
+])
+def test_unpublished_movers_regression(world, mode, fail, prior, latest, keep):
+    tmp, origin, seed = world
+    path = 'kr/data/kr_movers.json'
+
+    def movers(day, n):
+        return dict(report_date=day, groups=[], collect=dict(
+            status='ok' if n else 'failed', required_ok=bool(n), as_of=day,
+            checked=n, expected=60, empty='confirmed_none' if n else 'unknown'))
+
+    wj(seed, path, movers(prior, 56))
+    sh(seed, 'git', 'add', path)
+    sh(seed, 'git', 'commit', '-qm', 'evening')
+    sh(seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+    c = clone(tmp, origin)
+    night(c)
+    if latest == 58:
+        wj(c, 'kr/data/kr_market_data.json', dict(report_date=D, complete=False))
+    wj(c, 'kr/data/bok/events.json', {'events': []})
+    wj(c, path, movers(D, latest) if latest is not None else '{')
+    r = run(c, 'commit', '--mode', mode, '--message', 'night', env={'VERSIONS_TEST_FAIL': fail})
+    assert r.returncode == 0, r.stderr.decode()
+    assert remote(tmp, origin, path) == (movers(D, 56) if keep else movers(D, latest))
+    if keep:
+        assert sh(origin, 'git', 'rev-parse', 'main:kr/data').stdout == sh(seed, 'git', 'rev-parse', 'HEAD:kr/data').stdout
+        assert b'::warning::' in r.stdout
+        if not fail:
+            m = manifests(tmp, origin)[-1]
+            assert m['kept_remote'] and m['stored'][path] == 'copied'
+            assert m['stored']['kr/data/bok/events.json'] == 'copied'

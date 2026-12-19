@@ -525,6 +525,13 @@
      "covered_by": null
     },
     {
+     "path": "<datadir>/review-notes.md",
+     "class": "writer",
+     "name": "미국 시황 검토용 조사 노트와 연구 원장 발췌",
+     "risk": "검토자에게 넘긴 조사 내용과 거시경제 판단 초안의 문장을 자동 검사로 대조하지 않는다.",
+     "covered_by": null
+    },
+    {
      "path": "<datadir>/research_notes.md",
      "class": "writer",
      "name": "작성자 웹 조사 노트",
@@ -901,6 +908,13 @@
      "date": "report_date",
      "target": "items",
      "stamp_key": "telegram/{date}.json"
+    },
+    {
+     "path": "<news_contested>",
+     "class": "writer",
+     "name": "한국 뉴스에 넘기는 쟁점 분석 원본",
+     "risk": "마감 시황은 이 파일을 보관만 한다. 뉴스 작성 시 인용한 쟁점의 근거는 뉴스 검토에서 확인한다.",
+     "covered_by": "한국 뉴스의 check_contested"
     },
     {
      "path": "<stance_next>",

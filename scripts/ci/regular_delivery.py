@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import secrets
 import subprocess
 from tempfile import TemporaryDirectory
@@ -14,6 +15,7 @@ from scripts.ci import us_daily_snapshot as daily, weekly_delivery as wire
 from scripts.ci.codex_report_replay import correction_evidence, report_path, unpack
 from scripts.ci.report_handoff import Hold
 from scripts.prepub import submit
+from scripts.kr.publication import ready
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config/regular_roles.json"
@@ -37,21 +39,26 @@ def compatible(kind, pin, remote):
     if kind not in KINDS:
         return False
     allowed = [":(exclude)japan/data/**"]
+    if kind in ("kr", "kr-news"):
+        allowed.append(":(exclude,glob)versions/kr/*/runs/**")
     if kind == "kr":
         # The separate news article owns these records, never the Korean close.
         allowed.append(":(exclude,glob)data/contested/kr/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json")
     if kind == "us-news":
         allowed.append(":(exclude)ja/**")
-    return linear_changes(pin, remote, allowed)
+    return linear_changes(pin, remote, allowed, archives=kind in ("kr", "kr-news"))
 
 
-def linear_changes(pin, remote, allowed):
+def linear_changes(pin, remote, allowed, *, archives=False):
     """Require each intervening commit to be a direct child with only allowed changes."""
     parent = pin
     for row in wire.git("rev-list", "--reverse", "--parents", f"{pin}..{remote}").splitlines():
         commit, *parents = row.split()
         if parents != [parent] or wire.git("diff", "--no-renames", "--name-only",
                                            parent, commit, "--", ".", *allowed):
+            return False
+        if archives and wire.git("diff", "--no-renames", "--name-only", "--diff-filter=a",
+                                 parent, commit, "--", ":(glob)versions/kr/*/runs/**"):
             return False
         parent = commit
     return parent == remote
@@ -101,6 +108,55 @@ def current(req, *, before_copy=False):
     return remote
 
 
+class KoreanRoute(Hold):
+    """The caller must refresh inputs or follow the existing recovery procedure."""
+
+
+def kr_route(files, day, now):
+    start, end = daily.kr_window(day)
+    if now < start or f"kr/posts/{day}.html" in files or f"verification/kr/{day}.json" in files:
+        raise Hold("Unexpected Korean publication or session")
+    review = f"reviews/prepublish/kr/{day}.json"
+    if review in files:
+        r = files[review]
+        if not (isinstance(r, dict) and r.get("section") == "kr" and r.get("date") == day
+                and r.get("hold") is True and r.get("state") == "recovery_needed"
+                and re.fullmatch(f"kr-{day}-[0-9a-f]{{12}}", str(r.get("request_id")))):
+            raise Hold("Unexpected Korean review record")
+    if not ready(day, files.get("kr/data/kr_market_data.json"), files.get("kr/data/kr_movers.json")):
+        return "refresh"
+    return "recovery" if review in files or now >= end else "regular"
+
+
+def kr_preflight(pin, day):
+    paths = ("kr/data/kr_market_data.json", "kr/data/kr_movers.json",
+             f"reviews/prepublish/kr/{day}.json", f"kr/posts/{day}.html", f"verification/kr/{day}.json")
+    files = {}
+    for row in wire.git("ls-tree", pin, "--", *paths).splitlines():
+        header, path = row.split("\t")
+        if path not in paths or not header.startswith("100644 blob "):
+            raise Hold("Unexpected Korean input")
+        try:
+            files[path] = json.loads(wire.git("show", f"{pin}:{path}")) if path.endswith(".json") else None
+        except ValueError:
+            files[path] = None
+    return kr_route(files, day, datetime.now(timezone.utc))
+
+
+def kr_news_route(day, now):
+    pin = wire.git("rev-parse", "HEAD")
+    current(dict(kind="kr-news", key=day, pin=pin))
+    brief = {f"kr/posts/{day}.html", f"verification/kr/{day}.json"}
+    found = wire.git("ls-tree", "--name-only", pin, "--", *sorted(brief), f"kr/news/{day}.html",
+                     f"reviews/prepublish/kr-news/{day}.json", f"verification/kr-news/{day}.json")
+    if set(found.splitlines()) != brief:
+        raise Hold("Missing Korean brief or unexpected news output")
+    start, end = daily.kr_window(day)
+    if now < start:
+        raise Hold("Unexpected Korean news session")
+    return "recovery" if now >= end else "regular"
+
+
 def start(folder, kind, day, notes=None, cycle=None):
     pin = wire.git("rev-parse", "HEAD")
     if kind in ("us-news", "kr-news"):
@@ -112,6 +168,9 @@ def start(folder, kind, day, notes=None, cycle=None):
     current(req)
     args = dict(kind=kind, key=day, commit=pin, delivery_id=req["delivery"])
     if kind == "kr":
+        route = kr_preflight(pin, day)
+        if route != "regular":
+            raise KoreanRoute(route)
         if not notes or not cycle:
             raise Hold("Missing Korean research")
         raw = daily.build(ROOT, pin, day, cycle, notes.read_text(encoding="utf-8"), market=kind)
@@ -329,15 +388,25 @@ def finish(folder, kind, day, action):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("start", "finish", "staged", "committed"))
+    parser.add_argument("action", choices=("preflight", "start", "finish", "staged", "committed"))
     parser.add_argument("kind", choices=KINDS)
     parser.add_argument("day")
-    parser.add_argument("folder", type=Path)
+    parser.add_argument("folder", type=Path, nargs="?")
     parser.add_argument("--notes", type=Path)
     parser.add_argument("--cycle")
     a = parser.parse_args()
     try:
         report_path(a.kind, a.day)
+        if a.action == "preflight" and a.kind == "kr-news":
+            print(kr_news_route(a.day, datetime.now(timezone.utc)))
+            return 0
+        if a.action == "preflight" and a.kind == "kr":
+            pin = wire.git("rev-parse", "HEAD")
+            current(dict(kind="kr", key=a.day, pin=pin))
+            print(kr_preflight(pin, a.day))
+            return 0
+        if a.action == "preflight" or a.folder is None:
+            parser.error("preflight is for kr and kr-news only. Other actions require a folder")
         if not enabled(a.kind):
             raise Hold("Regular delivery is disabled")
         if a.action == "start":
@@ -347,6 +416,9 @@ def main():
     except wire.LostLease as exc:
         print(exc)
         return 12
+    except KoreanRoute as exc:
+        print(exc)
+        return 13 if str(exc) == "refresh" else 14
     except Hold as exc:
         print(exc)
         return 10

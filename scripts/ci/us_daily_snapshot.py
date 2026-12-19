@@ -57,6 +57,11 @@ def build(root, pin, day, cycle, notes, *, market="us"):
     return encode(pin, day, cycle, delta, evidence, notes)
 
 
+def kr_window(day):
+    start = datetime.combine(date.fromisoformat(day), time(17), ZoneInfo("Asia/Seoul"))
+    return start, start + timedelta(hours=16)
+
+
 def prepare(root, raw, digest, pin, day, *, market="us"):
     prefix, ledger_name = paths(market)
     kr = market == "kr"
@@ -111,8 +116,7 @@ def prepare(root, raw, digest, pin, day, *, market="us"):
     start = datetime.combine(date.fromisoformat(day), time(16, 45), ZoneInfo("America/New_York"))
     end = start + timedelta(hours=16, minutes=45)
     if kr:
-        start = datetime.combine(date.fromisoformat(day), time(17), ZoneInfo("Asia/Seoul"))
-        end = start + timedelta(hours=16)
+        start, end = kr_window(day)
     for entry in entries:
         stamp = datetime.fromisoformat(entry["recorded_at"])
         if stamp.tzinfo is None or not start <= stamp < end:
