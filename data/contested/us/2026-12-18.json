@@ -3,12 +3,12 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-18",
- "status": "none",
- "reason": "analysis_unverified",
+ "status": "error",
+ "reason": "model_extract_is_error_429",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-18T23:41:39+00:00",
- "cutoff_at": "2026-12-18T23:41:39+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-19T00:47:29+00:00",
+ "cutoff_at": "2026-12-19T00:47:29+00:00",
  "model": {
   "pick": "sonnet",
   "extract": "opus",
@@ -21,65 +21,34 @@
   "sha256": "98a599a88c8734431430ab88d610bfa3e49252f45e751fcded3e50b0649d8fc3"
  },
  "counts": {
-  "harvest": 214,
+  "harvest": 209,
   "candidates": 1,
   "articles": [
-   5
+   4
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 67047,
-   "out": 16535
+   "in": 0,
+   "out": 0
   },
+  "notes": [
+   "model_error: You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message · your 5-hour limit resets 10:30am (Asia/Seoul)"
+  ],
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "aljazeera.com": "ok",
    "bbc.co.uk": "ok"
   },
-  "notes": [],
-  "gdelt": "throttled",
-  "grounded": {
-   "claims": "4/4",
-   "pairs": "2/2",
-   "obs": "7/7"
-  },
-  "verified": {
-   "pairs": 2,
-   "claims": 4,
-   "obs": 7,
-   "strict_pairs": 0,
-   "same_statistic_dropped": 0,
-   "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[2]"
-   ],
-   "outcome": "partial",
-   "remaining": [
-    "variables[0]:unverified",
-    "edges[0]:unverified",
-    "edges[2]:unverified",
-    "worry.moderate[0]:unverified",
-    "worry.unlikely[0]:unverified"
-   ]
-  }
+  "gdelt": "throttled"
  },
  "event": {
-  "topic_ko": "엔비디아 칩 대중국 우회 수출과 상무부 엔티티 리스트 집행 책임 논란",
-  "query": "nvidia lutnick hearing",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "variables[0]:unverified",
-  "edges[0]:unverified",
-  "edges[2]:unverified",
-  "worry.moderate[0]:unverified",
-  "worry.unlikely[0]:unverified"
- ],
- "content_hash": "e630ee36a84f3a69"
+ "content_hash": "61e3ea9d0269b0f7"
 }
