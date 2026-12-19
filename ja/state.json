@@ -1789,16 +1789,16 @@
     "japan/data/news/daily/2026-12-16.json": "c2acfd6f3d82d456fc4894eab92128b5afba6f5c",
     "japan/data/news/daily/2026-12-17.json": "27b587771242e1109007d0787ec1693b2b6dc7df",
     "japan/data/news/daily/2026-12-18.json": "0078b265e28846ec832d2d889af444b5db48bfb3",
-    "link:posts/2026-12-18.html": "0",
+    "link:posts/2026-12-18.html": "1",
     "list:news.json": "02c3e4dcb9314513"
    },
-   "reason": "검토 실패(Claude 응답)",
+   "reason": "",
    "renderer": "r4",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "991d45eb15d96fafe6b53527524737758cb46f60",
-   "status": "held",
+   "status": "published",
    "text_hash": "f92d349899fe3206",
-   "updated": "2026-12-19T15:18:10+09:00"
+   "updated": "2026-12-19T16:14:48+09:00"
   },
   "posts/2026-11-16.html": {
    "deps": {
@@ -2940,13 +2940,13 @@
     "japan/data/news/daily/2026-12-18.json": "0078b265e28846ec832d2d889af444b5db48bfb3",
     "list:posts.json": "09bd6482f6491452"
    },
-   "reason": "검토 실패(Claude 응답)",
+   "reason": "",
    "renderer": "r4",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "46c58255d2f683488dc6a5e1d057347077c4b4fc",
-   "status": "held",
+   "status": "published",
    "text_hash": "2aaf6f32ab2abcbe",
-   "updated": "2026-12-19T15:18:10+09:00"
+   "updated": "2026-12-19T16:14:48+09:00"
   }
  },
  "version": 1
