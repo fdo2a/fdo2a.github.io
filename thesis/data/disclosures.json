@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-20",
   "window": {
-    "bgn": "20261217",
-    "end": "20261219"
+    "bgn": "20261218",
+    "end": "20261220"
   },
   "note": "DART 는 18:00 까지 접수한다 — 17:40 수집 이후 공시는 다음 창에 잡힌다",
   "tickers": {
@@ -29,56 +29,7 @@
     },
     "000660.KS": {
       "corp_code": "00164779",
-      "events": [
-        {
-          "rcept_no": "20261217800724",
-          "date": "2026-12-17",
-          "title": "조회공시요구(풍문또는보도)에대한답변(미확정)",
-          "corp": "SK하이닉스",
-          "filer": "SK하이닉스",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800724",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261217000584",
-          "date": "2026-12-17",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "SK하이닉스",
-          "filer": "김경훈",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000584",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261217000579",
-          "date": "2026-12-17",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "SK하이닉스",
-          "filer": "이강욱",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000579",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        },
-        {
-          "rcept_no": "20261217000575",
-          "date": "2026-12-17",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "corp": "SK하이닉스",
-          "filer": "안현",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000575",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false
-        }
-      ],
+      "events": [],
       "axes": [],
       "confirmed_count": 0
     },
@@ -148,8 +99,8 @@
   "missing": [],
   "sec": {
     "window": {
-      "first": "2026-12-16",
-      "last": "2026-12-19"
+      "first": "2026-12-17",
+      "last": "2026-12-20"
     },
     "note": "SEC filingDate(미 동부 영업일) 기준, 직전 수집 전날부터 — DART 와 같이 하루 겹친다"
   }
