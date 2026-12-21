@@ -184,7 +184,7 @@ def test_slots_cover_current_retry_times():
         'weekly': {(6, h) for h in (9, 12, 15, 18, 21)},
     }
     got = {k: set() for k in want}
-    pairs = list(rg.SLOTS.items()) + [(c, (k,)) for k, c in rg.BACKSTOPS.items() if not c.startswith('CRON_TZ')]
+    pairs = list(rg.SLOTS.items())
     for cron, kinds in pairs:
         _, hours, _, _, dows = cron.split()
         for k in kinds:
@@ -525,10 +525,12 @@ def test_force_probe_cannot_publish(monkeypatch):
 
 
 def test_spec_lists_the_backstop_crons_from_code():
-    """루틴 안전망 시각의 정본은 BACKSTOPS 다 — 본 세션이 이 표로 루틴을 고친다. 설계 문서가 옛 시각을 적고 있으면 안 된다."""
+    """루틴 안전망 시각의 정본은 BACKSTOPS 다 — 워크플로의 실제 판정 대상에 모두 포함한다. 설계 문서가 옛 시각을 적고 있으면 안 된다."""
     with open(os.path.join(ROOT, 'docs', 'superpowers', 'specs', '2026-11-19-retry-gate.md'), encoding='utf-8') as fh:
         spec = fh.read()
+    assert set(rg.BACKSTOPS) == set(rg.ROUTINES)
     for kind, cron in rg.BACKSTOPS.items():
+        assert rg.SLOTS[cron] == (kind,)
         assert f'`{cron}`' in spec, (kind, cron)
     for old in ('45 3 * * 2-6', '40 16 * * 1-5', '30 14 * * 1-5', '40 16 * * 6'):
         assert old not in spec, old

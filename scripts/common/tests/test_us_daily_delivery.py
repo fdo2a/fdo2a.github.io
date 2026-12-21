@@ -20,7 +20,7 @@ def test_us_wire_not_weekly(issue):
     if issue == "research":
         proof["inputs"]["research_sha256"] = "d"*64
     if issue == "author":
-        proof["harness_commit"] = wire.AUTHOR
+        proof["harness_commit"] = "50a9a8d429e9d8a0df142bd51fcd5b69a922acae"
     if issue == "mode":
         proof["mode"] = wire.weekly.MODE
     with ZipFile(buf,"w") as z:

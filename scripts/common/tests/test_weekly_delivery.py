@@ -159,9 +159,9 @@ def test_use_the_markets_own_lease(kind, lock, monkeypatch):
 
 
 def test_japan_author_and_prior_pins():
-    assert D.author_for("jp-weekly") == "6a172b8e62f489a053e1a8a80a6f8f3be3785789"
-    assert D.author_for("kr-weekly") == "187b2bc4aa742422857635b6d610b0e603949915"
-    assert D.author_for("us-weekly") == "ea43b972cc8d6062887f2d4bf36c9cf0fd1aff6c"
+    assert D.author_for("jp-weekly") == "82ad00156d5084f5a45b2c5c58a177731b7bee75"
+    assert D.author_for("kr-weekly") == "82ad00156d5084f5a45b2c5c58a177731b7bee75"
+    assert D.author_for("us-weekly") == "82ad00156d5084f5a45b2c5c58a177731b7bee75"
 
 
 def test_japan_index_preserves_history_and_rejects_duplicates():

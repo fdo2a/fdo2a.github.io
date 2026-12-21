@@ -19,11 +19,17 @@ import routine_due as rd  # noqa: E402
 FIRE_URL = 'https://api.github.com/repos/fdo2a/review-runner/actions/workflows/astra-retry.yml/dispatches'
 ROUTINES = ('us','kr','jp_daily','weekly','japan')
 
-# 예약 문자열(UTC) → 판정할 종류. 지금 재시도 슬롯과 같은 시(정각은 7분 밀었다 — KR 과 같은 분에 걸리는 일본 일간·주간은
-# 17·22분: 두 줄이 같은 분에 맞을 때 실행이 줄마다 따로 뜨는지 확인되지 않는다, 시험 test_no_two_slots_share_a_minute). 일요일 일본 재시도는 뺐다 —
-# 일요일에는 언제나 WAIT(시험 test_sunday_japan_is_never_due). 워크플로의 cron 과 글자까지 같아야 한다(시험).
-# US 20:30·KR 06:xx 는 아래 안전망 cron 이 제시각에 맡는다 — 세션 경계 직전의 마지막 기회라 예약 지연을 태우지 않는다.
+# UTC. 세션 경계 직전의 마지막 확인도 같은 잠금과 발행 여부 검사를 거친다.
+BACKSTOPS = {
+    'us': '5 20 * * 2-6',
+    'kr': '7 6 * * 1-6',
+    'jp_daily': '30 20 * * 1-5',
+    'japan': '27 14 * * 1-5',
+    'weekly': '30 20 * * 6',
+}
+
 SLOTS = {
+    **{cron: (kind,) for kind, cron in BACKSTOPS.items()},
     '30 0,2,5,8,11,14,17 * * 2-6': ('us',),
     '7 0,3,12,15,18,21 * * 1-6': ('kr',),
     '17 12 * * 1-5': ('jp_daily',),
@@ -32,16 +38,6 @@ SLOTS = {
     # 화-금 13:37 KST — 주간 늦은 글(2026-12-03, 주간 설계 v1.4 §2.7(3)). 보통 키가 넘어간 뒤라 현재 주는 WAIT(본 런 전 —
     # 조용하다)이고 지난 2주의 빠진 글만 LATE 로 쏜다. 고친 코드 push 가 더 없어도(풀린 뒤 한도로 죽은 런) 이 틱이 깨운다.
     '37 4 * * 2-5': ('weekly',),
-}
-
-# 루틴 쪽에 남기는 안전망 cron(claude.ai 스케줄러 — 제시각에 뜬다). 레포가 루틴을 바꾸지는 않는다 — 본 세션이 이 값으로
-# RemoteTrigger 를 고친다. 세션 경계 직전의 마지막 기회 자리다(codex 구현 2회차 #4). 시험이 게이트 슬롯과 합쳐 옛 시각을 덮는지 본다.
-BACKSTOPS = {
-    'us': '30 20 * * 2-6',                       # 15:30 EST · 16:30 EDT — 경계 16:45 ET 전
-    'kr': '30 6 * * 1-6',                        # 15:30 KST — 경계 16:00 KST 전
-    'jp_daily': '30 20 * * 1-5',                 # 05:30 KST — 보충 창 06:00 JST 전
-    'japan': 'CRON_TZ=Asia/Seoul 30 23 * * 1-5',  # 23:30 KST — 21시 이후 STALE 알림 규칙이 산다
-    'weekly': '30 20 * * 6',                     # 일 05:30 KST
 }
 
 GRACE = timedelta(hours=2)
