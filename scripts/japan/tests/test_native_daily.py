@@ -154,3 +154,42 @@ def test_private_translation_feedback_does_not_include_unrelated_figures():
     assert details == {'field': 'equity', 'ja': ['3', '1250', '3'], 'ko': ['1250', '3']}
     assert '1250' not in flow.translation_failure_type(held.value)
     assert flow.numeric_feedback(N.Invalid('조립 불가'), ja, ko) is None
+
+
+def test_review_history_survives_assembly_failure_in_same_round(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from scripts import jp_native_daily as flow
+
+    seen = []
+    def author(label, prompt, payload, keys):
+        seen.append(dict(payload))
+        return {'lead': label}
+
+    def render(draft, *args):
+        if draft['lead'] == 'author-2':
+            raise N.Invalid('bad assembly')
+        return draft['lead']
+
+    daily = SimpleNamespace(packet={}, keys=['lead'], expanded=False, central_bank=SimpleNamespace(events=[]),
+                            render=render, chrome=lambda f: '', binding=lambda a: {})
+    models = SimpleNamespace(codex=author, claude=lambda *a: {'reviewed': ['lead'], 'findings': ['bad source']})
+    monkeypatch.setattr(flow, 'review_evidence', lambda d: {})
+    monkeypatch.setattr(flow.native_handoff, 'metadata', lambda packet: {})
+    with pytest.raises(N.Invalid, match='日本語原稿'):
+        flow.build_once(daily, tmp_path, models, 'test', None, None, None, None, None, None, '')
+    assert len(seen) == 4
+    assert seen[2]['rejected_draft']['lead'] == 'author-2'
+    assert 'bad source' in str(seen[2]['prior_checks'])
+    assert 'bad assembly' in seen[2]['review_required_changes']
+
+
+def test_review_prompt_lists_exact_keys_and_keeps_missing_review_blocking(monkeypatch, tmp_path):
+    from scripts import jp_native_daily as flow
+    draft = {'headline': '引け', 'today_turn': 'OMIT'}
+    def review(prompt, **kwargs):
+        assert '["headline", "today_turn"]' in prompt
+        return {'reviewed': ['headline'], 'findings': []}
+    monkeypatch.setattr(flow.review, '_call', review)
+    result = flow.Models(tmp_path).claude('review-ja-1', {'ja': draft})
+    with pytest.raises(N.Invalid):
+        N.approve(result, draft, 'html', {})
