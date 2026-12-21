@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-21-1797865629-20544",
+ "session": "2026-12-21",
+ "input_commit": "f0374cdbbeb181c4a70b3f25a1ef5cf696e31c02",
+ "html_sha256": "097f3991e66e202ab63b0119b8a8d28bdd409767f0147fb80460727ae4b17b91",
+ "snapshot_sha256": "ce26c6f96075c785290cf048172b6e97270cd37fd15c965cd57b87872d0b1efd",
+ "news_sha256": "227100085defcec2d34e320a95f1df2e24d91a49ee0594f7b193b2e53f8f6636",
+ "telegram_sha256": "998d0af0e89cf3753e42688683a77d82e8da85ba03440086d7ffdcba31b96e57",
+ "stock_news_sha256": "24d6dc6128bb0b7a7b1ce4258fad4ae5350799ca4deef2064335cfe40a29c343",
+ "title": "닛케이지수 연속 상승, 미국 증시 강세에 AI 관련주로 매수세…기계·자동차·운송장비도 상승",
+ "summary": "미국 증시 강세에 일본 증시도 상승세를 이어갔다. 업종별로는 기계와 자동차·운송장비의 상승세가 두드러졌다. 은행도 올랐지만 소매는 상승폭이 작았다. 엔화는 달러 대비 약세를 보였고 국채 금리는 중기물과 장기·초장기물의 방향이 엇갈렸다.",
+ "research_sha256": "05a4790c23f60c3e45d92c71512033f27e02835195cd64734b603734998a2265",
+ "research_evidence": [
+  "ce26c6f96075c785290cf048172b6e97270cd37fd15c965cd57b87872d0b1efd"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "80726448b9d85d9d5cf9029f7a0aca21b89bf7a30d5a01f2b8b106d0fee0f65e",
+  "ja_sha256": "c7d54062faebbbab134aca1a7fab46b92399ad5dc662a13664d4e875034ff72e",
+  "news_sha256": "c228880199042e072065180bc9c1099e142db96f5d691742c13dcae4f207bcc8"
+ },
+ "finished_at": "2026-12-21T15:21:11.980749+00:00",
+ "published_at": "2026-12-21T15:21:16.015841+00:00"
+}

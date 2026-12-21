@@ -1,0 +1,190 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-21",
+  "titles": {
+    "ja": {
+      "date": "2026-12-21",
+      "title": "日経平均続伸、米株高でAI関連に買い　機械や自動車・輸送機も上昇",
+      "headline": "米株高を受けて日本株は続伸した。業種別では機械と自動車・輸送機の上昇が目立った。銀行も上昇したが、小売の上げは小さかった。円は対ドルで下落し、国債利回りは中期と長期・超長期で方向が分かれた。"
+    },
+    "ko": {
+      "date": "2026-12-21",
+      "title": "닛케이지수 연속 상승, 미국 증시 강세에 AI 관련주로 매수세…기계·자동차·운송장비도 상승",
+      "headline": "미국 증시 강세에 일본 증시도 상승세를 이어갔다. 업종별로는 기계와 자동차·운송장비의 상승세가 두드러졌다. 은행도 올랐지만 소매는 상승폭이 작았다. 엔화는 달러 대비 약세를 보였고 국채 금리는 중기물과 장기·초장기물의 방향이 엇갈렸다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/cd93f89f87b6b5b3e1a39589be247174c511fea7",
+    "news_title": "日経平均は3日続伸、米株高を好感　6万1000円台を回復",
+    "news_published": "2026-12-21T16:08:26+09:00",
+    "official_url": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
+    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+    "official_published": "2026-12-21",
+    "brokers": {
+      "broker_nomura_0": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0991/index.html",
+        "published": "2026-12-17T14:00:00+09:00",
+        "modified": "2026-12-17T14:00:00+09:00",
+        "sha256": "b61396fbf799f17ea7f749ca36f026e7bcad9de4d6dc4e48a2db7ea796069d82"
+      },
+      "broker_nomura_1": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0988/index.html",
+        "published": "2026-12-15T18:00:00+09:00",
+        "modified": "2026-12-15T18:00:00+09:00",
+        "sha256": "863f20b84d2bff854caad674d2cc511aa76a058c8d491d332e24272b3fd86a16"
+      },
+      "broker_dir_2": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026266.html",
+        "published": "2026-12-18",
+        "modified": "2026-12-18",
+        "sha256": "9f5260239b9ed287629ba9ff267e58934853c2859403135291b24a8d669a6f5c"
+      },
+      "broker_dir_3": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026264.html",
+        "published": "2026-12-18",
+        "modified": "2026-12-18",
+        "sha256": "5418afe27f8e8b32823ef29f5aa1d5293fdb48022e30a514da8e009b053f83ec"
+      },
+      "broker_rakuten_4": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54048",
+        "published": "2026-12-21T12:20:00+09:00",
+        "modified": "2026-12-21T12:20:00+09:00",
+        "sha256": "fbd5d1c93268e10f93917a9fe81a0602458899be29ed5a9c47152bc1ea627a19"
+      },
+      "broker_rakuten_5": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54372",
+        "published": "2026-12-18T21:00:00+09:00",
+        "modified": "2026-12-18T21:00:00+09:00",
+        "sha256": "3cb0a1bca141cd240777fdf7ce13e0e54856c8a8ca9a0ddedddcb874083459e0"
+      },
+      "broker_monex_6": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30750",
+        "published": "2026-12-21T16:15:00+09:00",
+        "modified": "2026-12-21T16:15:22+09:00",
+        "sha256": "46cbb4880fd4aa6fe8aa1e2ac4f243ed18b720965324ada97f100884081eb175"
+      },
+      "broker_monex_7": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30752",
+        "published": "2026-12-21T15:53:00+09:00",
+        "modified": "2026-12-21T15:53:26+09:00",
+        "sha256": "668cdcb6efe3957fb86cbc803044db12f0bf47f0659643e50eae6c7931764b43"
+      }
+    }
+  },
+  "news_body": "로이터에 따르면 2026년 12월 21일 도쿄 증시에서는 지난주 마지막 거래일 미국 증시가 오른 영향으로 AI·반도체 관련주를 중심으로 매수세가 확산되면서 닛케이지수가 3거래일 연속 상승했다. 미국에서 투자자의 불안 심리를 나타내는 VIX지수의 하락세가 두드러졌고 투자심리 개선이 일본 증시를 뒷받침했다는 해석이 나왔다. 닛케이지수의 주가수익비율(PER)이 15배대로 지난 수년간 평균이 16─18배에서 움직였던 만큼 저평가 매력에 주목하는 의견도 있었다. 도쿄증권거래소 프라임시장의 거래대금은 7조3393억2500만 엔으로 예년 연말보다 거래 규모가 커지는 추세라고 로이터는 전했다. 개별 종목으로는 소프트뱅크그룹과 레이저테크, IHI, 미쓰비시UFJ파이낸셜그룹이 강세를 보인 반면 키옥시아홀딩스는 부진했다. 다이와증권의 기노우치 에이지 수석 기술적 분석가는 닛케이지수가 2026년 6월 최고치를 기록할 무렵 체결된 제도신용거래의 상환기일이 다가오는 데 우려를 나타냈다. 다만 과거에는 고점 형성 6개월 뒤 바닥을 다지는 경향이 있었다며 이번 주부터 다음 주 사이에 수급 부담이 완화될 가능성을 제시했다. 로이터가 보도한 닛케이지수 종가는 니혼게이자이신문사의 일별 데이터와 일치했다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "2ede18d1b75c91dcf9941d3419190d870ccfecbce08c107948e989071274dde4",
+      "html_sha256": "c7d54062faebbbab134aca1a7fab46b92399ad5dc662a13664d4e875034ff72e",
+      "units": [
+        "boj_idea_0",
+        "boj_intro_0",
+        "boj_invalidation_0",
+        "boj_quote_0_a",
+        "boj_quote_0_b",
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-21",
+      "snapshot_sha256": "d8cd99aff796034f05b2129f543f43f4077b5b1482cea38a8fd985ba4e3d5b46",
+      "sources_sha256": "54efdbe4cd5b1880c31e5865492d085e844600e803d14b8001cbb64f85d0eb69",
+      "research_sha256": "1f27fb853f8de7a856b7c66dec24a93e178c4c0e1d4fde62806c98f049190c47",
+      "previous_sha256": "e745b8a95c6c9b166e61a43b0fc28f2d262971e534d4e5e11393708f44f958c6",
+      "hypotheses": [],
+      "macro_sha256": "782689f9b4484834c26e03a0271f3b386070706d0760b69e8f53f167ca5fa9ae",
+      "boj_sha256": "5dd4a7017aa3be78c0e3e191b6d6c7748ff073687060f55f8505a5d04196b08c",
+      "input_commit": "f0374cdbbeb181c4a70b3f25a1ef5cf696e31c02",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "814b79340f7115522b010ec0833fcb5517367700e0f46c6b77881a745708f0f0",
+      "schedule_run_id": "jpd-2026-12-21-1797865629-20544",
+      "script_commit": "40f0c7332dc693c76fd10644e7c5c7e3d6683962",
+      "research_ledger_sha256": "05a4790c23f60c3e45d92c71512033f27e02835195cd64734b603734998a2265",
+      "verdict_sha256": "9ca5d47313ed1502cfe66f7175c59637319572aa1b8f72dd0b2dd418fb2ce62a",
+      "review_input_sha256": "07a2ad2bc831feeac12384e9b27ba2fa949adb1b4e77bfbc1cf4d9fe6141da13"
+    },
+    "ko": {
+      "prose_sha256": "e922ff136cd173a56919e238efa55197fe3faa298886a08d1181d15b40f91e47",
+      "html_sha256": "097f3991e66e202ab63b0119b8a8d28bdd409767f0147fb80460727ae4b17b91",
+      "units": [
+        "boj_idea_0",
+        "boj_intro_0",
+        "boj_invalidation_0",
+        "boj_quote_0_a",
+        "boj_quote_0_b",
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-21",
+      "snapshot_sha256": "d8cd99aff796034f05b2129f543f43f4077b5b1482cea38a8fd985ba4e3d5b46",
+      "sources_sha256": "54efdbe4cd5b1880c31e5865492d085e844600e803d14b8001cbb64f85d0eb69",
+      "research_sha256": "1f27fb853f8de7a856b7c66dec24a93e178c4c0e1d4fde62806c98f049190c47",
+      "previous_sha256": "e745b8a95c6c9b166e61a43b0fc28f2d262971e534d4e5e11393708f44f958c6",
+      "hypotheses": [],
+      "macro_sha256": "782689f9b4484834c26e03a0271f3b386070706d0760b69e8f53f167ca5fa9ae",
+      "boj_sha256": "5dd4a7017aa3be78c0e3e191b6d6c7748ff073687060f55f8505a5d04196b08c",
+      "input_commit": "f0374cdbbeb181c4a70b3f25a1ef5cf696e31c02",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "814b79340f7115522b010ec0833fcb5517367700e0f46c6b77881a745708f0f0",
+      "schedule_run_id": "jpd-2026-12-21-1797865629-20544",
+      "script_commit": "40f0c7332dc693c76fd10644e7c5c7e3d6683962",
+      "research_ledger_sha256": "05a4790c23f60c3e45d92c71512033f27e02835195cd64734b603734998a2265",
+      "original_approval_sha256": "6e4d79ef6b77e402c3c901884450bc121798c6d8cc659c5ecc39d809e440605c",
+      "verdict_sha256": "9ca5d47313ed1502cfe66f7175c59637319572aa1b8f72dd0b2dd418fb2ce62a",
+      "review_input_sha256": "dfab9ff17063acd7f53e399a1895ffd53e35750e244f896a89b64f0b1992d60b"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}
