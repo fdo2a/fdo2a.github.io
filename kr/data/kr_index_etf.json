@@ -3,56 +3,56 @@
     "name": "KODEX 200",
     "kind": "index_etf",
     "direction": null,
-    "value": 1414371,
-    "volume": 17582990
+    "value": 1447809,
+    "volume": 17734405
   },
   {
     "name": "KODEX 레버리지",
     "kind": "index_lev",
     "direction": "long",
-    "value": 1242192,
-    "volume": 23045854
+    "value": 1217491,
+    "volume": 21928959
   },
   {
     "name": "KODEX 인버스",
     "kind": "index_lev",
     "direction": "short",
-    "value": 1020903,
-    "volume": 798506382
-  },
-  {
-    "name": "TIGER 미국S&P500",
-    "kind": "overseas_etf",
-    "direction": null,
-    "value": 771201,
-    "volume": 32332583
+    "value": 864562,
+    "volume": 686493857
   },
   {
     "name": "KODEX 200선물인버스2X",
     "kind": "index_lev",
     "direction": "short",
-    "value": 679444,
-    "volume": 6228183117
-  },
-  {
-    "name": "KODEX 미국S&P500",
-    "kind": "overseas_etf",
-    "direction": null,
-    "value": 633926,
-    "volume": 29307543
+    "value": 760259,
+    "volume": 7112563230
   },
   {
     "name": "TIGER 200",
     "kind": "index_etf",
     "direction": null,
-    "value": 605863,
-    "volume": 7551516
+    "value": 498755,
+    "volume": 6125028
+  },
+  {
+    "name": "TIGER 미국S&P500",
+    "kind": "overseas_etf",
+    "direction": null,
+    "value": 493520,
+    "volume": 20333362
+  },
+  {
+    "name": "KODEX 코스닥150",
+    "kind": "index_etf",
+    "direction": null,
+    "value": 487530,
+    "volume": 39870767
   },
   {
     "name": "KODEX 코스닥150레버리지",
     "kind": "index_lev",
     "direction": "long",
-    "value": 569652,
-    "volume": 123219072
+    "value": 481014,
+    "volume": 101242674
   }
 ]
