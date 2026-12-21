@@ -406,7 +406,6 @@
   ],
   "_sessions": {
     "2026-12-21": {
-      "flows": {},
       "industry": {
         "자동차": 12.65,
         "생명과학도구및서비스": 10.51,
@@ -643,7 +642,15 @@
         "백화점과일반상점",
         "사무용전자제품",
         "비철금속"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-12-21": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
     }
   }
 }

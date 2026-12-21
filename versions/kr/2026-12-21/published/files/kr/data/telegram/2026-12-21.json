@@ -1,0 +1,283 @@
+{
+ "report_date": "2026-12-21",
+ "market": "kr",
+ "collected_utc": "2026-12-21T09:15:26+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-17T22:51:32+00:00",
+  "kwusa": "2026-12-18T12:05:23+00:00",
+  "lim_econ": "2026-12-17T22:40:09+00:00",
+  "d_ticker": "2026-12-18T13:59:54+00:00",
+  "aethersemiconductor": "2026-12-18T14:20:22+00:00",
+  "FastStockNews": "2026-12-18T08:28:44+00:00",
+  "FastStockNewsUSA": "2026-12-18T11:32:19+00:00",
+  "insidertracking": "2026-12-18T11:57:13+00:00"
+ },
+ "window_note": [
+  "hedgecat0301: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "lim_econ: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNews: 직전 커서가 72시간보다 오래돼 72시간만 읽음"
+ ],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-18T09:15:26.965644+00:00",
+   "last_id": 3037,
+   "last_dt": "2026-12-20T23:35:53+00:00",
+   "read": 2
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-18T12:05:23+00:00",
+   "last_id": 61993,
+   "last_dt": "2026-12-21T08:24:10+00:00",
+   "read": 33
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-18T09:15:26.965644+00:00",
+   "last_id": 2173,
+   "last_dt": "2026-12-21T02:31:56+00:00",
+   "read": 2
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-18T13:59:54+00:00",
+   "last_id": 4517,
+   "last_dt": "2026-12-21T07:44:30+00:00",
+   "read": 11
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-18T14:20:22+00:00",
+   "last_id": 27867,
+   "last_dt": "2026-12-20T15:03:58+00:00",
+   "read": 11
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-18T09:15:26.965644+00:00",
+   "last_id": 129787,
+   "last_dt": "2026-12-21T08:45:32+00:00",
+   "read": 75
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-18T11:32:19+00:00",
+   "last_id": 25442,
+   "last_dt": "2026-12-21T07:56:29+00:00",
+   "read": 24
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 7,
+   "truncated": false,
+   "from_dt": "2026-12-18T11:57:13+00:00",
+   "last_id": 72164,
+   "last_dt": "2026-12-21T09:07:41+00:00",
+   "read": 136
+  }
+ },
+ "items": [
+  {
+   "id": "FastStockNews/129716",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-19T01:27:54+00:00",
+   "url": "https://t.me/FastStockNews/129716",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "JP모건이 양자내성암호 도입 목표 시점을 2027년 7월 1일로 잡고 있다는 소식이 전해졌다. 다이먼 CEO가 다른 은행 CEO들과의 비공개 회의에서 이를 언급했으며, 해당 기한 안에 모든 전환을 마치기는 어려워 일부 영역부터 새 암호 기술을 적용하고 외부 공급업체와도 협력한다고 한다. 여기에 미국 NSA와 기술기업 연합의 경고, AI 발전에 따른 양자컴퓨팅 가속 우려가 맞물리며 금융권 전반의 전환 압력이 커지고 있다는 시각이 제시됐다. BofA 애널리스트들은 기존에 2030년 이후를 목표로 하던 은행권이 일정을 재검토하는 중이라고 분석했으며, 내부 시스템과 외부 공급망 모두의 소프트웨어·하드웨어 업그레이드가 필요한 대규모 작업이라는 의견을 내놓았다."
+  },
+  {
+   "id": "d_ticker/4507",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-19T06:53:48+00:00",
+   "url": "https://t.me/d_ticker/4507",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "PJM이 12월 16일 공개한 전력 용량 시장 개편 로드맵은 경매를 공급 직전에 여름·겨울로 나눠 진행하고, 발전소별 믿을 수 있는 공급능력을 계절 조건에 맞춰 다시 산정하자는 내용을 담았다. 여기에 주정부와 전력공급사가 양자계약, 직접 건설, 수요반응 등으로 자체 조달을 늘리고, 건설 기간이 긴 신규 발전소에는 장기 계약으로 금융조달을 뒷받침하는 방안도 포함됐다. 아울러 공급 측에는 빠듯한 시기 보상을 키우고 소비 측에는 전력 절감 유인을 주며, 용량 가격을 미리 고정하거나 나눠 매입하는 방식은 2028년부터 공식 논의할 계획이라는 것이 이번 발표의 요지다. 이는 현행 용량 시장만으로는 신규 투자가 충분히 이뤄지기 어렵다는 문제의식에서 나온 개편이라는 시각이 담긴 것으로 읽힌다."
+  },
+  {
+   "id": "d_ticker/4508",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-19T07:01:42+00:00",
+   "url": "https://t.me/d_ticker/4508",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "PJM이 12월 16일 공개한 용량 시장 개편 로드맵은 현행 시장만으로는 신규 발전 투자를 충분히 끌어내기 어렵다는 문제의식에서 나왔다. 개편안의 핵심은 두 가지다. 하나는 일반 경매를 공급 3년 전에서 공급 직전으로 옮겨 수급을 더 정확히 반영하자는 것이고, 다른 하나는 신규 발전소가 1년치 용량 수입만으로는 건설 자금을 빌리기 어렵다는 점을 고려해 장기 용량 계약을 도입하자는 것이다. 이 개편안은 FERC 심사를 거쳐 2030/31 공급연도부터 적용될 계획이며, 2027년 2월, 9월, 11월에 단계적으로 FERC에 제출될 예정이라는 시각이다."
+  },
+  {
+   "id": "aethersemiconductor/27862",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-20T00:28:49+00:00",
+   "url": "https://t.me/aethersemiconductor/27862",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "젠슨 황 NVIDIA CEO가 바이든 행정부 때부터 AI 반도체 수출규제에 강하게 반대하며 백악관 고위 당국자들에게 직접 압력을 넣었다는 내용을 NYT가 관계자 인용으로 보도했다. 보도에 따르면 황 CEO는 2025년 1월 규제 발표를 앞두고 백악관과의 화상회의에서 설리번 국가안보보좌관의 규제를 '미친 규정'이라고 비판하며 매출 성장 지속의 필요성을 강조했다. 이후 러몬도 전 상무장관과도 접촉해 규제에 따른 매출 손실을 거듭 제기했다. 이에 대해 국가안보 당국자들은 황 CEO가 국가안보보다 기업 이익을 우선한다고 비판했으며, 한 관계자는 NVIDIA를 '애국 기업이 아니다'라고 평가했다는 시각이 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27864",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-20T10:45:17+00:00",
+   "url": "https://t.me/aethersemiconductor/27864",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450499",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "금융감독원이 증권사 모바일트레이딩시스템(MTS)에서 투자 고수들의 매수 종목 등을 실시간으로 공개하는 서비스를 제한하는 '증권사 디지털 플랫폼 설계·운영 등에 관한 가이드라인'을 마련했다. 추종매매와 불필요한 거래로 인한 투자자 피해를 막기 위해 금융투자협회와 함께 만들었으며, 지난 8월부터 이달까지 업계 의견을 수렴했다. 가이드라인은 신규 기능 사전검토 등 관리체계 구축, 제공정보의 정확성 검증과 커뮤니티 접근권 관리, 사후 모니터링 강화를 핵심으로 한다. 증권사는 AI 분석 리포트의 정확성과 중립성, 출처와 오류 가능성을 투자자에게 고지해야 하며, 투자 권유나 투자 광고에 해당하면 자본시장법 적용을 받는다는 점을 인지해야 한다. 투자정보 주요 화면에는 추종매매 위험을 안내하고, 커뮤니티의 매매정보는 장 종료 후 공개하도록 했다. 허위정보 유포 등이 우려되는 다수 팔로워 보유 이용자는 집중 모니터링하며, 내부통제 담당 임원을 별도로 지정해 그 결과를 대표이사에게 보고하도록 했다. 금융투자협회는 이달 중 제정안을 사전 예고한 뒤 내년 1월 제정을 마칠 계획이다."
+  },
+  {
+   "id": "aethersemiconductor/27865",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-20T10:46:05+00:00",
+   "url": "https://t.me/aethersemiconductor/27865",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "금융감독원이 증권사 MTS에서 다른 투자자의 매매활동 공개나 알림 발송이 추종매매를 부추길 수 있다는 점을 문제 삼아 이를 손보겠다는 방침이다. 이에 따라 증권사는 투자정보가 공개되는 주요 화면에 추종매매의 위험과 유의사항을 충분히 안내해야 하고, 정보의 종류와 제공 목적에 따른 위험도에 맞춰 공개 시기를 달리해 투자자가 충분히 검토할 시간을 갖도록 해야 한다는 내용이다. 여기에 커뮤니티에서는 이런 규제 취지를 살리면서 투자자를 보호하는 안전한 화면 구성을 고민한 사례도 소개됐다는 시각이 함께 전해졌다."
+  },
+  {
+   "id": "FastStockNews/129724",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-20T22:44:06+00:00",
+   "url": "https://t.me/FastStockNews/129724",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-20",
+   "summary_ko": "미국 상원이 중국의 첨단 AI 반도체 접근을 막기 위한 수출규제 강화 법안 패키지를 만장일치 동의 방식으로 통과시켰다는 소식이다. 기존 국방수권법에 담겼던 반도체 규제 조항을 법안 처리가 무산된 뒤 별도 입법으로 밀어붙인 것으로, 엔비디아 AI 반도체의 중국 우회 수출 의혹이 초당적 규제 강화 움직임을 키웠다는 배경이 전해졌다. 법안에는 AI 반도체 수출 허가 과정에서 의회 감독을 강화하는 내용, 위치 확인과 불법 우회 수출 방지 보안 기능을 도입하는 내용, 동맹국 반도체 제조장비 규제를 미국 수준으로 높이는 내용 등이 포함되며, AI 모델 불법 탈취와 수출규제 위반에 대한 처벌 강화 조항도 들어간 것으로 보도됐다. 하원은 12월 21일 표결을 추진할 가능성이 있다는 시각이 나오지만, 최종 세부 조항은 아직 확인되지 않았다."
+  },
+  {
+   "id": "hedgecat0301/3036",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-20T22:44:47+00:00",
+   "url": "https://t.me/hedgecat0301/3036",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "금요일 미국 증시는 마이크론 급락에도 소비심리 개선과 기대인플레이션 하락, 앤트로픽 강세 등에 힘입어 3거래일 연속 상승했다고 전해졌다. 이번 주는 연말 휴장과 폐장을 앞두고 매매가 소극적일 수 있으나 대형 악재가 적다는 점에서 국내 증시가 지난주 뒤처진 반등분을 만회할 것이라는 시각이 제시됐다. 특히 11월 PCE 물가는 이미 CPI로 인플레이션 환경이 확인된 데다 유가 하락으로 영향력이 줄어들 것이라는 의견이 담겼다. 또한 EWY 분배금 재투자 기대와 외국인 순매도 압력 완화가 주중 회복력을 뒷받침할 수 있다는 관측도 함께 언급됐다."
+  },
+  {
+   "id": "FastStockNews/129769",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-21T05:47:21+00:00",
+   "url": "https://t.me/FastStockNews/129769",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "삼성전자가 비메모리 외주 물량 일부를 두산테스나에서 윈팩으로 점진적으로 옮기고 있다는 업계 소식이 전해졌다. 21일 반도체 업계에 따르면 삼성전자는 후공정 외주 기업인 윈팩에 2단계 시스템 반도체의 웨이퍼 테스트 할당량을 늘리고 있으며, 윈팩은 이 외주 물량을 500억원 이상으로 키울 계획이라는 것이다. 이번 움직임은 외주 거래처 재편의 신호로 읽힌다는 시각도 함께 제시됐다."
+  },
+  {
+   "id": "FastStockNews/129770",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-21T05:52:47+00:00",
+   "url": "https://t.me/FastStockNews/129770",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "머니투데이",
+    "url": "https://www.mt.co.kr/thebio/2026/12/21/2026122113285021104",
+    "basis": "link"
+   },
+   "article_date": "2026-12-21",
+   "summary_ko": "국내 제약·바이오 분야에서는 중국 푸싱이 아리바이오의 먹는 치매약에 베팅해 글로벌 판권 본계약을 체결했다. JW중외제약은 GLP-1 작용제 보팡글루타이드의 당뇨병 국내 3상 승인을 받았고, 메타바이오메드는 지투지바이오에 맞서 176억원 규모 자사주 공개매수에 나섰다. 식품의약품안전처는 의약품 부작용 피해구제 진료비 상한을 5000만원으로 확대한다고 밝혔다. 유한과 한미는 수장 교체를 앞두고 있으며, 종근당과 대웅에서는 최장수 최고경영자가 나올지 주목받고 있다. 미국 증시에서는 나스닥이 5.5% 급등하며 산타 랠리로 이어질지에 관심이 쏠렸다. 다만 이번 본문은 개별 기사 없이 뉴스 제목만 나열된 형태여서, 각 사안의 세부 배경과 시장 영향은 확인할 수 없다."
+  },
+  {
+   "id": "FastStockNews/129771",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-21T06:01:19+00:00",
+   "url": "https://t.me/FastStockNews/129771",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "시타델 증권은 여름 이후 처음으로 AI 부문에 낙관적인 전망을 내놓았다. 토큰 가격이 11월 저점 대비 60% 반등하고 GPU 임대료가 사상 최고치를 기록했으며, AI 인프라 가치는 6월 최고치 대비 50% 넘게 떨어졌다는 점을 근거로 들었다. 이에 따라 기업의 월별 AI 지출이 12% 반등할 것이라는 시각이다."
+  },
+  {
+   "id": "d_ticker/4517",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-21T07:44:30+00:00",
+   "url": "https://t.me/d_ticker/4517",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "합쇼체·해요체 「합니다.」"
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-21",
+  "collected_at": "2026-12-21T18:17:01+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data",
+  "detail": "요약 실패 1건"
+ },
+ "stats": {
+  "items": 12,
+  "summarized": 11,
+  "summary_failed": 1,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
