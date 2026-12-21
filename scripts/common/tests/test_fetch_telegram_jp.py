@@ -272,9 +272,10 @@ def test_workflow_step_cannot_hold_the_core_collection_back():
     names = list(steps)
     assert names.index('Collect') < names.index('Fetch Telegram notes') < names.index('Commit data')
     step = steps['Fetch Telegram notes']
-    assert 'continue-on-error: true' in step and 'timeout-minutes: 6' in step
-    assert 'fetch_telegram_jp.py --session "$S" --prev "$P" --datadir japan/data --bodydir _workspace/telegram_jp' in step
-    assert 'ANTHROPIC_FEDERATION_RULE_ID' in step and 'TYPESAFE_API_KEY' not in step
+    assert 'continue-on-error: true' in step and 'timeout-minutes: 16' in step
+    assert 'python -m scripts.ci.subscription_collection jp-tg --date "$S" --prev "$P"' in step
+    assert 'GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}' in step
+    assert all(k not in step for k in ('ANTHROPIC_', 'CODEX_AUTH', 'TYPESAFE_API_KEY'))
     assert 'if: always()' in steps['Commit data']
     # serialised runs: two collectors never write the same session file at once
     assert "group: collect-japan-daily" in text and 'cancel-in-progress: false' in text
