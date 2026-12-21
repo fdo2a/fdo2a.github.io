@@ -354,6 +354,7 @@ class Daily:
             raise Invalid("当日の市場判断記録が必要")
         self.hypotheses = list(dict.fromkeys(
             (self.cycle or {}).get("reviewed_ids", []) + (self.cycle or {}).get("candidate_ids", [])))
+        self.replay = replay
         self.expanded = "desk" in snapshot
         self.research = []
         if self.expanded and self.cycle:

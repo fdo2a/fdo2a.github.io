@@ -14,6 +14,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from uuid import uuid4
+import unicodedata
 import time
 
 from scripts import jp_daily_gates
@@ -27,6 +28,8 @@ DISPLAY_RULES = """為替表は東京時間の観測値と前営業日の同時�
 株式の場中値は bar_end の時刻、国債は観測日を確認する。異なる時点を同時点として扱わない。
 証券会社などの引用キーは comment、comment_*、today、today_* のうち存在する段落だけで使う。
 金融政策の見通しも、各社の根拠と条件をこの範囲で比較する。macro は筆者の判断に限り、他の欄に引用を移さない。
+市場本文では業種数や数字入りの業種指数名を繰り返さない。表があるときだけ「表の業種区分」と呼び、
+短観を東証の業種区分に合わせて集計した分析とは区別する。区分の違いが伝わらなければ比較を見送る。
 会合日と議事資料の公表日を区別する。業種指数の上昇率だけで値上がりした銘柄の多さは判断できない。
 前回の戦略は売買代金の増加などの条件を落とさずに要約する。比較する指数の正式な対象範囲、期間、場中値と終値の違いを保つ。前回と売買条件を変えるなら変更点と理由を示す。
 DIの変化を企業数の変化と読み替えない。予想利益は対象銘柄、予想年度と比較期間を明示する。"""
@@ -137,6 +140,9 @@ news_body は新聞記事の事実と会社開示を混同せず自然な平文1
 {{advances}} 等には「개 종목」が自動で付く。集計上位とその他が指数を動かした幅は「지수를 … 끌어올렸다」のように、
 「지수 기여」「기여도」を使わずに書く。market_refs_ko の負数には「합계는 …였다」と書き、下落の動詞を重ねない。
 company_names の韓国語社名を使う。「国内」は日本を指すとき「일본」と明記する。回復率は「직전 거래일 낙폭의 …를 만회했다」とし当日騰落率と区別する。
+企業の計画は「회사가 제시한 실적 전망」、分析担当者の予想は「애널리스트가 추정한 이익」のように主体を明記し、
+市場予想と混同しない。経済指標に異変がない条件は「경제지표에 이상 징후가 나타나지 않으면」、
+発表後の市場の安定が条件なら「지표 발표 뒤 시장이 안정을 유지하면」と区別し、未発表と混同しない。
 観測値の表現で「동결된 자료」「스냅샷」は使わず時点を伝える。"""
 
 REVIEW = DISPLAY_RULES + "\n" + RESEARCH_SCOPE + "\n" + """rendered_fx は各言語の完成ページから抜き出した為替表である。
@@ -302,6 +308,19 @@ def build(daily, output, models, input_commit, earlier=None, note=None,
     raise N.Invalid("対訳検証で判明した日本語原稿の問題を解消できない")
 
 
+def check_sector_counts(daily, draft):
+    """Keep literal sector counts out of prose before the translation must preserve them."""
+    if getattr(daily, "replay", False):
+        return
+    for key, text in draft.items():
+        if key.startswith(("news_", "boj_")) or not isinstance(text, str):
+            continue
+        plain = unicodedata.normalize("NFKC", N.REF.sub("", text))
+        if hit := re.search(r"(?:TOPIX|トピックス)\s*[-‐–—−]?\s*17(?!\d)|\d+\s*(?:種類)?の?業種", plain, re.I):
+            raise N.Invalid(f"{key}: {hit[0]} の業種数は本文に重ねず、対象の違いを保つ。"
+                            "表があれば表の業種区分と呼び、東証の業種区分や短観とは区別する。")
+
+
 def build_once(daily, output, models, input_commit, earlier, note, correction_commit,
                prior_approval, prepared, feedback, prefix, request=None):
     evidence = review_evidence(daily)
@@ -361,6 +380,7 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
                 prompt += "\n" + BROKER_AUTHOR
             author = models.codex(f"{prefix}author-{i}", prompt, author_inputs, daily.keys)
             try:
+                check_sector_counts(daily, author)
                 ja_html = daily.render(author, "ja", frame)
                 ja_approval = approve_ja(f"review-ja-{i}", author, ja_html)
             except N.Invalid as exc:

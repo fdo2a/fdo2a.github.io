@@ -234,3 +234,16 @@ def test_broker_comparison_cannot_move_to_macro_or_hypothesis(lang):
                 check()
         else:
             check()
+
+
+@pytest.mark.parametrize('phrase', ['TOPIX-17シリーズ', 'ＴＯＰＩＸ－１７', '東証33業種', '３３ 業種',
+                                    'トピックス17シリーズ', 'TOPIX—17シリーズ', '東証の33種類の業種'])
+def test_sector_count_feedback_before_translation(phrase):
+    from scripts import jp_native_daily as flow
+    from types import SimpleNamespace
+    with pytest.raises(N.Invalid, match='comment_evidence'):
+        flow.check_sector_counts(SimpleNamespace(replay=False), {'comment_evidence': phrase})
+    flow.check_sector_counts(SimpleNamespace(replay=True), {'comment_evidence': phrase})
+    flow.check_sector_counts(SimpleNamespace(replay=False), {
+        'news_body': phrase, 'boj_quote_0': phrase, 'comment': '12月17日。30年債。上位3社と{{top_three}}。'})
+    assert '業種数' in flow.REVIEW and '業種数' in flow.AUTHOR
