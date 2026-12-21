@@ -133,3 +133,24 @@ def test_native_calls_pin_astra_high(tmp_path, monkeypatch, label):
     args = run.calls[0]["args"]
     assert args.count("--model") == 1 and args[args.index("--model") + 1] == "gpt-6.3-astra"
     assert [a for a in args if a.startswith("model_reasoning_effort=")] == ['model_reasoning_effort="high"']
+
+
+def test_numeric_mismatch_between_two_unbound_checks_still_returns_to_author():
+    from scripts import jp_native_daily as flow
+    failure = "어느 원본에도 없는 수치가 본문에 있다: 8000 — 스냅샷 값만 쓴다"
+    mismatch = "equity: 数値・通貨・規模・符号が変わった (number)"
+    assert flow.repeated_unbound([failure, mismatch, failure]) == ['8000']
+    assert not flow.repeated_unbound([failure, mismatch, failure.replace('8000', '15')])
+    assert not flow.repeated_unbound([failure, mismatch, mismatch])
+
+
+def test_private_translation_feedback_does_not_include_unrelated_figures():
+    from scripts import jp_native_daily as flow
+    ja = {'equity': '上位3社と{{usd}}、1,250、3', 'other': '987'}
+    ko = {'equity': '상위 세 회사와 {{usd}}, 1,250, 3', 'other': '987'}
+    with pytest.raises(N.Invalid) as held:
+        N.check_translation(ja, ko)
+    details = flow.numeric_feedback(held.value, ja, ko)
+    assert details == {'field': 'equity', 'ja': ['3', '1250', '3'], 'ko': ['1250', '3']}
+    assert '1250' not in flow.translation_failure_type(held.value)
+    assert flow.numeric_feedback(N.Invalid('조립 불가'), ja, ko) is None

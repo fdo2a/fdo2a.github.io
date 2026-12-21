@@ -108,6 +108,8 @@ TRANSLATE = """{{broker_...}} は機関名と日付に置き換わる。段落�
 説明を加えず、主語・時点・単位・引用の範囲・仮定・確信度・判断を保つ。韓国語の人名は入力にある読みや
 確認できる表記だけを使う。氏名全体が不確かなら確認できる姓・役職を使い、本文に仮名を残さない。
 アラビア数字の順番、桁、符号と数値参照 {{usd}} などを維持する。数字を韓国語や漢数字に置き換えない。
+例えば「上位3社」は「상위 3개사」とし、「상위 세 회사」にはしない。漢数字を算用数字に変えるのも避ける。
+numeric_feedback がある場合は該当欄の ja と ko の数列を比べ、ja の順序と個数を守る。
 兆と億のような数字の規模を変えない。引用は原稿の内容を構造の変更なしに移す。市場データは既定の
 表と共通文を重複して書かない。「TOPIX」「토픽스」「업종지수」と曲線・スプレッド語は生成済みの表に
 出るので、本文では不要な繰り返しを避け、市場の広がりや金利の期間別の動きで同じ意味を伝える。
@@ -225,7 +227,21 @@ def repeated_unbound(errors):
         return []
     pattern = r"어느 원본에도 없는 수치가 본문에 있다: ([-0-9.]+) —"
     previous, current = (set(re.findall(pattern, text)) for text in errors[-2:])
-    return sorted(previous | current) if previous and current else []
+    if not current:
+        return []
+    if previous:
+        return sorted(previous | current)
+    # A different translation failure can prevent the source check on the intervening pass.
+    return sorted(current.intersection(re.findall(pattern, "\n".join(errors[:-2]))))
+
+
+def numeric_feedback(error, ja, ko):
+    """Provide the failed field's digit sequences only to the private translator."""
+    key, separator, reason = str(error).partition(": ")
+    if not separator or key not in ja or key not in ko or not reason.startswith("数値・通貨・規模・符号が変わった"):
+        return None
+    return {"field": key, "ja": N.gate.numbers(N.REF.sub("", ja[key])),
+            "ko": N.gate.numbers(N.REF.sub("", ko[key]))}
 
 
 class OriginalNeedsRevision(N.Invalid):
@@ -354,15 +370,17 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
             errors.append(str(exc))
             translation_errors.append(str(exc))
             print(f"JP_NATIVE_TRANSLATION_CHECK {translation_failure_type(exc)}", flush=True)
-            print(f"{prefix}translate-{i} held: {exc}", flush=True)
             unbound = repeated_unbound(translation_errors)
             if unbound:
                 raise OriginalNeedsRevision(author, [{
                     "edition": "ja", "field": "market prose",
-                    "problem": "韓国語版で数値の出所を二度続けて確認できなかった。日本語原稿も再確認し、"
+                    "problem": "韓国語版で数値の出所を二度確認できなかった。日本語原稿も再確認し、"
                                "本文では市場データ参照を使う。裏付けのない数字は使わず、記事だけの数字はニュース本文に限る。",
                     "evidence": ", ".join(unbound),
                 }]) from exc
+            translation_inputs.pop("numeric_feedback", None)
+            if details := numeric_feedback(exc, author, korean):
+                translation_inputs["numeric_feedback"] = details
             translation_inputs |= {"rejected_ko": korean, "review_required_changes": str(exc)}
             continue
         break
