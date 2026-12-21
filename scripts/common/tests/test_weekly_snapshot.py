@@ -262,8 +262,8 @@ def test_japan_archived_hold_only(tmp_path, monkeypatch):
     dict(next="retry"), dict(reason="unexpected")])
 def test_japan_ambiguous_review_stays_blocked(tmp_path, change):
     path = japan_hold(tmp_path, **change)
-    with pytest.raises(ValueError):
-        W.validate(tmp_path, "jp-weekly", KEY, STAMP)
+    with pytest.raises(ValueError, match="Unexpected weekly receipt"):
+        W.validate(tmp_path, "jp-weekly", KEY, "2026-12-15T00:00:00+09:00")
     assert path.exists()
 
 
@@ -281,3 +281,29 @@ def test_japan_hold_never_masks_publication(tmp_path, other):
     with pytest.raises(ValueError):
         W.validate(tmp_path, "jp-weekly", KEY, "2026-12-15T00:00:00+09:00")
     assert path.exists()
+
+@pytest.mark.parametrize("initial", [True, False])
+def test_readiness_cannot_create_or_replace_review(tmp_path, monkeypatch, initial):
+    path = japan_hold(tmp_path)
+    if not initial:
+        path.unlink()
+    monkeypatch.setattr(W, "run", lambda *a: write(path, dict(state="reviewed")))
+    with pytest.raises(ValueError, match="receipt"):
+        W.validate(tmp_path, "jp-weekly", KEY, "2026-12-15T00:00:00+09:00")
+    assert path.exists()
+
+
+@pytest.mark.parametrize("missing", [".json", ".news.json"])
+def test_diagnostic_needs_both_new_outputs(tmp_path, monkeypatch, missing):
+    japan_hold(tmp_path)
+    files = {ext: tmp_path / f"japan/data/{KEY}{ext}" for ext in (".json", ".news.json")}
+    for p in files.values():
+        write(p, {})
+    def run(work, *args):
+        if "diag" in args:
+            for ext, p in files.items():
+                if ext != missing:
+                    write(p, {})
+    monkeypatch.setattr(W, "run", run)
+    with pytest.raises(ValueError, match="fresh weekly output"):
+        W.prepare(tmp_path, "jp-weekly", KEY, "2026-12-15T00:00:00+09:00")

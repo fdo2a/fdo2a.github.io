@@ -28,6 +28,23 @@ def contains_relay(draft):
                 or word_violations(html))
 
 
+def japan_hold(work, receipt, kind, friday):
+    from scripts.prepub_review import _carried
+    if any(p.is_symlink() for p in (work, *receipt.parents[:3], receipt)):
+        raise ValueError("Linked weekly receipt")
+    if not receipt.exists():
+        return None
+    if not receipt.is_file() or receipt.stat().st_nlink != 1:
+        raise ValueError("Unsafe weekly receipt")
+    raw = receipt.read_bytes()
+    record = json.loads(raw)
+    if (_carried(raw, kind, friday) is None or record.get("state") != "recovery_needed"
+            or record.get("next") != "person" or not re.fullmatch(
+                rf"{kind}-{friday}-[0-9a-f]{{12}}", record.get("request_id") or "")):
+        raise ValueError("Unexpected weekly receipt")
+    return raw
+
+
 def validate(work, kind, key, as_of):
     if kind not in KINDS or date.fromisoformat(key + "-1").strftime("%G-W%V") != key:
         raise ValueError("Unknown weekly market or key")
@@ -54,23 +71,15 @@ def validate(work, kind, key, as_of):
     cal = json.loads((work / "data/market_holidays.json").read_bytes())
     if market == "jp":
         # Only in the unpacked snapshot. The retry gate owns the live lock.
-        if any(p.is_symlink() for p in (work, *receipt.parents[:3], receipt)):
-            raise ValueError("Linked weekly receipt")
-        if receipt.exists():
-            from scripts.prepub_review import _carried
-            if not receipt.is_file() or receipt.stat().st_nlink != 1:
-                raise ValueError("Unsafe weekly receipt")
-            raw = receipt.read_bytes()
-            record = json.loads(raw)
-            if (_carried(raw, kind, friday) is None or record.get("state") != "recovery_needed"
-                    or record.get("next") != "person" or not re.fullmatch(
-                        rf"{kind}-{friday}-[0-9a-f]{{12}}", record.get("request_id") or "")):
-                raise ValueError("Unexpected weekly receipt")
+        original = japan_hold(work, receipt, kind, friday)
         post = due.japan_post_day(key, cal["jp"]["dates"])
         if now.astimezone(due.SEOUL).date() < post or post > date.fromisoformat(cal["jp"]["valid_through"]):
             raise ValueError("Missing MOF publication date or calendar coverage")
         run(work, "scripts/ci/snapshot_ready.py", "japan", "--key", key, "--end", friday)
-        receipt.unlink(missing_ok=True)
+        if original != japan_hold(work, receipt, kind, friday):
+            raise ValueError("Weekly receipt changed during preflight")
+        if original is not None:
+            receipt.unlink()
         return
     markets = {"us", market}
     calendars = {m: (cal[m]["dates"], cal[m]["valid_through"]) for m in markets}
@@ -137,8 +146,15 @@ def japan_upcoming(events, as_of):
 def prepare(work, kind, key, as_of):
     agg = validate(work, kind, key, as_of)
     if kind == "jp-weekly":
-        run(work, "scripts/build_japan_weekly.py", "diag", "--key", key)
         diagnostic = work / f"japan/data/{key}.json"
+        outputs = (diagnostic, work / f"japan/data/{key}.news.json")
+        for path in outputs:
+            if path.resolve() != work.resolve() / path.relative_to(work) or path.is_symlink():
+                raise ValueError("Linked weekly output")
+            path.unlink(missing_ok=True)
+        run(work, "scripts/build_japan_weekly.py", "diag", "--key", key)
+        if not all(p.is_file() and not p.is_symlink() and p.stat().st_nlink == 1 for p in outputs):
+            raise ValueError("Missing fresh weekly output")
         data = json.loads(diagnostic.read_bytes())
         calendar = json.loads((work / "japan/data/calendar.json").read_bytes())
         data["next_events"] = japan_upcoming(calendar["events"], as_of)
