@@ -1,104 +1,100 @@
 {
-  "start_date": "2026-12-07",
-  "end_date": "2026-12-11",
-  "key": "2026-W50",
+  "start_date": "2026-12-14",
+  "end_date": "2026-12-18",
+  "key": "2026-W51",
   "assets": {
     "equities": {
       "grade": 0,
-      "realized": -3.1643,
+      "realized": 3.328,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-12-07",
-          "to": "2026-12-11"
+          "from": "2026-12-14",
+          "to": "2026-12-18"
         }
       ]
     },
     "bonds": {
       "grade": 1,
-      "realized": 12.3,
-      "verdict": "무판정",
+      "realized": -8.8,
+      "verdict": "미스",
+      "score": -1.0,
       "segments": [
         {
-          "grade": 0,
-          "from": "2026-12-07",
-          "to": "2026-12-10"
-        },
-        {
           "grade": 1,
-          "from": "2026-12-10",
-          "to": "2026-12-11"
+          "from": "2026-12-14",
+          "to": "2026-12-18"
         }
       ]
     },
     "fx": {
       "grade": 0,
-      "realized": 0.5623,
+      "realized": 0.9146,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-12-07",
-          "to": "2026-12-11"
+          "from": "2026-12-14",
+          "to": "2026-12-18"
         }
       ]
     },
     "energy": {
       "grade": 0,
-      "realized": -7.4955,
+      "realized": 5.0773,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-12-07",
-          "to": "2026-12-11"
+          "from": "2026-12-14",
+          "to": "2026-12-18"
         }
       ]
     },
     "metals": {
       "grade": 0,
-      "realized": -1.7921,
+      "realized": -2.0813,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-12-07",
-          "to": "2026-12-11"
+          "from": "2026-12-14",
+          "to": "2026-12-18"
         }
       ]
     },
     "memory": {
       "grade": 1,
-      "realized": -1.4701,
+      "realized": 7.3806,
       "verdict": "적중",
       "score": 1.0,
       "segments": [
         {
           "grade": 1,
-          "from": "2026-12-07",
-          "to": "2026-12-11"
+          "from": "2026-12-14",
+          "to": "2026-12-18"
         }
       ]
     },
     "ai_infra": {
       "grade": 0,
-      "realized": -0.9636,
+      "realized": 13.3356,
       "verdict": "중립",
       "segments": [
         {
           "grade": 0,
-          "from": "2026-12-07",
-          "to": "2026-12-11"
+          "from": "2026-12-14",
+          "to": "2026-12-18"
         }
       ]
     }
   },
-  "judged": 1,
+  "judged": 2,
   "neutral": 5,
   "total": 7,
   "neutral_share": 0.7143,
-  "weighted": 1.0,
+  "weighted": 0.0,
   "span": "weekly",
   "regime": {
     "verdict": "기준 보합",
@@ -107,7 +103,7 @@
       "growth": 0,
       "inflation": 1,
       "since": "2026-11-10",
-      "thesis": "비용압박 유지(11월 10일부터, 23일째). 12월 10일 신규 발표는 11월 CPI와 주간 실업수당 청구다. CPI 헤드라인은 휘발유 급락으로 전월비 -0.1%, 근원은 0.2%(FRED 0.24%)로 직전 석 달 0.3%에서 내려왔지만, 물가 축은 3개월 평균 비교라 재가속을 유지했다. 성장 점수 0.104(보합)와 물가 점수 0.72(재가속, 8개 중 6개 가용 지표 기준)가 그대로 현재 국면을 가리킨다. 실업수당 청구 19.3만 건은 추수감사절 다음 주 계절 변동으로 해고 신호가 약하다. 다음 점검은 12월 15일 PPI, 16일 소매판매·산업생산이다."
+      "thesis": "성장 점수는 +0.052로 보합이다. 실업수당 청구 추세는 개선됐으나 일부 주의 온라인 접속 제한이 청구 건수에 미친 영향은 불분명하고 주택착공과 허가는 함께 감소했다. 가용 지표 기준 물가 점수는 +0.60으로 재가속을 가리켜 비용압박 국면을 유지한다."
     },
     "days_expected": 5,
     "days_scanned": 5,
@@ -115,79 +111,95 @@
     "excluded_new": [],
     "prints": [
       {
-        "name": "Trade Balance",
-        "label_ko": "무역수지",
-        "axis": "Activity",
-        "ref_period": "2026-10-01",
-        "date": "2026-12-08",
-        "trend": "악화"
-      },
-      {
-        "name": "Existing Home Sales",
-        "label_ko": "기존주택 판매",
-        "axis": "Activity",
-        "ref_period": "2026-11-01",
-        "date": "2026-12-09",
-        "trend": "악화"
-      },
-      {
-        "name": "CPI MoM",
-        "label_ko": "소비자물가 전월비",
+        "name": "PPI Final Demand MoM",
+        "label_ko": "생산자물가",
         "axis": "Inflation",
         "ref_period": "2026-11-01",
-        "date": "2026-12-10",
+        "date": "2026-12-15",
         "trend": "재가속"
+      },
+      {
+        "name": "Industrial Production MoM",
+        "label_ko": "산업생산",
+        "axis": "Activity",
+        "ref_period": "2026-11-01",
+        "date": "2026-12-16",
+        "trend": "악화"
+      },
+      {
+        "name": "Retail Sales MoM",
+        "label_ko": "소매판매",
+        "axis": "Consumption",
+        "ref_period": "2026-11-01",
+        "date": "2026-12-16",
+        "trend": "보합"
       },
       {
         "name": "Continuing Jobless Claims",
         "label_ko": "계속 실업수당 청구",
         "axis": "Labor",
-        "ref_period": "2026-11-28",
-        "date": "2026-12-10",
-        "trend": "보합"
+        "ref_period": "2026-12-05",
+        "date": "2026-12-17",
+        "trend": "개선"
       },
       {
-        "name": "Core CPI MoM",
-        "label_ko": "근원 소비자물가 전월비",
-        "axis": "Inflation",
+        "name": "Housing Starts",
+        "label_ko": "주택착공",
+        "axis": "Activity",
         "ref_period": "2026-11-01",
-        "date": "2026-12-10",
-        "trend": "재가속"
+        "date": "2026-12-17",
+        "trend": "악화"
       },
       {
         "name": "Initial Claims 4-wk MA",
         "label_ko": "신규 청구 4주 평균",
         "axis": "Labor",
-        "ref_period": "2026-12-05",
-        "date": "2026-12-10",
-        "trend": "보합"
+        "ref_period": "2026-12-12",
+        "date": "2026-12-17",
+        "trend": "개선"
       },
       {
         "name": "Initial Jobless Claims",
         "label_ko": "신규 실업수당 청구",
         "axis": "Labor",
-        "ref_period": "2026-12-05",
-        "date": "2026-12-10",
+        "ref_period": "2026-12-12",
+        "date": "2026-12-17",
         "trend": "개선"
+      },
+      {
+        "name": "Michigan 1-Yr Inflation Exp",
+        "label_ko": "미시간대 1년 기대인플레",
+        "axis": "Inflation",
+        "ref_period": "2026-11-01",
+        "date": "2026-12-18",
+        "trend": "교착"
+      },
+      {
+        "name": "Michigan Consumer Sentiment",
+        "label_ko": "미시간대 소비자심리",
+        "axis": "Consumption",
+        "ref_period": "2026-11-01",
+        "date": "2026-12-18",
+        "trend": "악화"
       }
     ],
     "growth": {
       "verdict": "기준 보합",
       "note": "발표 직전 판단이 보합이라 맞고 틀림 대신 기울기만 잰다",
-      "total": 5,
+      "total": 7,
       "scored": 0,
       "agree": 0,
       "against": 0,
       "flat": 0,
-      "neutral_book": 5,
+      "neutral_book": 7,
       "no_book": 0,
       "no_trend": 0,
       "ratio": null,
       "pct": null,
       "lean": {
-        "up": 1,
-        "down": 2,
-        "flat": 2
+        "up": 3,
+        "down": 3,
+        "flat": 1
       },
       "stale": [],
       "uncertain": []
@@ -197,9 +209,9 @@
       "note": "마지막 거래일까지 수집되지 않은 지표가 있다",
       "total": 2,
       "scored": 2,
-      "agree": 2,
+      "agree": 1,
       "against": 0,
-      "flat": 0,
+      "flat": 1,
       "neutral_book": 0,
       "no_book": 0,
       "no_trend": 0,
@@ -220,7 +232,7 @@
   "rollup": {
     "last_4": {
       "periods": 4,
-      "weighted": -0.5,
+      "weighted": -0.25,
       "insufficient": false
     },
     "last_12": {
@@ -229,8 +241,8 @@
       "insufficient": false
     },
     "all": {
-      "periods": 14,
-      "weighted": -0.2167,
+      "periods": 15,
+      "weighted": -0.2022,
       "insufficient": false
     }
   },
