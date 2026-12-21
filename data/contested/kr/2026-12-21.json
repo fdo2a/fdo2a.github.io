@@ -5,9 +5,9 @@
  "report_date": "2026-12-21",
  "status": "error",
  "reason": "fetch_incomplete",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-21T11:56:33+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-21T12:12:56+00:00",
  "cutoff_at": "2026-12-21T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 530,
+  "harvest": 523,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "discovery": "truncated",
   "hosts": {
    "segye": "ok",
@@ -45,19 +45,19 @@
    "nocut": "ok"
   },
   "notes": [
-   "discover:530"
+   "discover:523"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 15017,
-   "out": 6166
+   "in": 15003,
+   "out": 4901
   }
  },
  "event": {
-  "topic_ko": "12월 1~20일 수출 역대 최대와 대미 무역흑자 확대",
-  "query": "12월 수출 최대",
+  "topic_ko": "12월 1~20일 수출 역대 최대와 반도체 집중·대미 무역흑자 확대",
+  "query": "수출 12월 최대",
   "trigger": []
  },
- "content_hash": "898b303e820c115c"
+ "content_hash": "fca0e8c4b1680e73"
 }
