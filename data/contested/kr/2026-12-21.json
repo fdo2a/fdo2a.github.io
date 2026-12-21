@@ -1,0 +1,63 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-21",
+ "status": "error",
+ "reason": "fetch_incomplete",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-21T11:07:10+00:00",
+ "cutoff_at": "2026-12-21T20:00:00+09:00",
+ "model": {
+  "extract": "opus",
+  "verify": "opus"
+ },
+ "prompt_version": "2026-11-04.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "78440e927291bc17664bd855cdd7955e436c4104",
+  "sha256": "bbd1e2fd11ff38aa7fe517ac24ed7c939fe1d751b9b0f5a6fed711b41b52ecee",
+  "extra": {
+   "kr_econ.json": "597bebe3f95cea403cedf49ad70b99570be59c937143a18a0ace34f22d9bf754",
+   "kr_flows.json": "3ac7b6255f6e0af4642356103332090358c7683e51d503664b0d45d542fb12f9",
+   "kr_session.json": "8340a08b8f3b5d841713681a0579b344a3c3f19fd47668dcc0a36f28ee2bf95c"
+  }
+ },
+ "counts": {
+  "harvest": 549,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "segye": "ok",
+   "hankyung": "ok",
+   "herald": "ok",
+   "mk": "fail:robots_unavailable",
+   "joongang": "ok",
+   "dailian": "ok",
+   "nocut": "ok"
+  },
+  "notes": [
+   "discover:549"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "tokens": {
+   "in": 14939,
+   "out": 5174
+  }
+ },
+ "event": {
+  "topic_ko": "12월 1~20일 수출 역대 최대와 대미 통상 압박",
+  "query": "12월 수출 최대",
+  "trigger": []
+ },
+ "content_hash": "0e9228ce7b580933"
+}
