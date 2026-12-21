@@ -28,7 +28,7 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 from .hidden import is_hidden, unsure_note
 
 SCHEMA_VERSION = 1
-PROMPT_VERSION = '2026-11-04.1'
+PROMPT_VERSION = '2026-12-21.1'
 MARKER = '<!--CONTESTED-->'
 SECTION_ID = 'contested'
 OMIT_RE = re.compile(r'<!--contested-omitted:([a-z_]+)-->')

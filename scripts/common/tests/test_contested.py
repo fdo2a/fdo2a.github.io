@@ -524,22 +524,6 @@ def test_throttled_is_retried_by_the_next_tick_within_the_cap():
     assert p['reason'] == 'gdelt_throttled' and p['retryable']
 
 
-def test_claude_cli_parsing():
-    class P:
-        def __init__(self, out, rc=0):
-            self.stdout, self.returncode = out, rc
-    ok = json.dumps({'is_error': False, 'subtype': 'success', 'structured_output': {'a': 1},
-                     'usage': {'input_tokens': 10, 'output_tokens': 2}})
-    diag = {}
-    assert Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P(ok), diag=diag) == {'a': 1}
-    assert diag['tokens'] == {'in': 10, 'out': 2}
-    with pytest.raises(Bld.ModelError):
-        Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P('not json', 1))
-    with pytest.raises(Bld.ModelError):
-        Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P(json.dumps({'is_error': True})))
-
-
-# ── 로컬 러너 계획 ───────────────────────────────────────────────────────
 def test_runner_plan():
     ok = payload()
     none = rehash({'schema_version': 1, 'market': 'us', 'span': 'daily', 'report_date': DATE,
@@ -1082,15 +1066,121 @@ def test_verifier_callback_cannot_edit_published_text():
     assert seq.payloads[3][1]['result']['topic_ko'] == '프랑스 시위'      # 재검증에도 같은 제목
 
 
-def test_claude_error_keeps_the_cli_message():
-    """is_error 인데 subtype 이 success 면 이유가 「success」 한 낱말로만 남았다(2026-11-19 실측) — 이유와 진단에 무엇이 났는지 남긴다."""
-    class P:
-        def __init__(self, out, rc=0):
-            self.stdout, self.returncode = out, rc
-    out = json.dumps({'is_error': True, 'subtype': 'success', 'api_error_status': 429,
-                      'result': 'Claude AI usage limit reached|1763560800'})
+
+def test_astra_subscription_and_failure_modes(monkeypatch):
+    from scripts.ja import translate as t
+    seen = []
+    def invoke(*args, **opts):
+        seen.append(opts['model'])
+        return {'order': ['k1']}, {'input_tokens': 10, 'output_tokens': 3}
+    monkeypatch.setattr(t, 'call', invoke)
     diag = {}
-    with pytest.raises(Bld.ModelError) as e:
-        Bld.claude('p', {}, {}, 'opus', run=lambda *a, **k: P(out), diag=diag)
-    assert str(e.value) == 'is_error_429'
-    assert any('usage limit reached' in n for n in diag['notes'])
+    assert Bld.ranker(diag=diag)([]) == ['k1']
+    assert diag['tokens'] == {'in': 10, 'out': 3}
+    assert seen == ['gpt-6.3-astra'] and set(Bld.MODELS.values()) == set(seen)
+    with pytest.raises(Bld.ModelError, match='schema'):
+        Bld.astra('p', {}, Bld.EXTRACT_SCHEMA, seen[0])
+    def limited(*a, **k):
+        raise t.LimitReached('private message')
+    monkeypatch.setattr(t, 'call', limited)
+    with pytest.raises(Bld.ModelError, match='^limit$'):
+        Bld.astra('p', {}, Bld.PICK_SCHEMA, seen[0])
+
+
+def test_jev_headlines_only_and_fail_open():
+    from common.contested_hints import hints
+    arts = [dict(article_id=str(i), title=str(i), body='private', origin_group=i//2) for i in range(12)]
+    def ask(rows):
+        assert len(rows) == 6 and rows[0] == ['0', '2']
+        assert 'private' not in str(rows)
+        return '100000'
+    assert hints(arts, {}, ask) == [['0','2']]
+    assert hints(arts[:2], {}, ask) == []
+    diag = {}
+    assert hints(arts, diag, lambda p: (_ for _ in ()).throw(TimeoutError())) == []
+    assert diag['jev']['status'] == 'unavailable'
+
+
+def test_jev_does_not_freeze_empty_astra_answer(monkeypatch):
+    from common import contested_hints as h
+    from scripts.ja import translate as t
+    seen = []
+    monkeypatch.setattr(h, 'hints', lambda *a: [['a', 'b']])
+    def fake(prompt, payload, schema, *args, **kw):
+        seen.append(payload['headline_hints'])
+        return {}, {}
+    monkeypatch.setattr(t, 'call', fake)
+    p = Bld.analyze(_bundle(arts3()), _base())
+    assert seen == [[['a', 'b']]]
+    assert p['status'] == 'error' and p['retryable']
+
+
+def test_verifier_never_sees_jev_hints(monkeypatch):
+    from common import contested_hints
+    arts = arts3()
+    x = _fit_analysis(_x(arts))
+    received = []
+    def provider(prompt, payload, schema, model, **kwargs):
+        received.append(payload)
+        return x if schema is Bld.EXTRACT_SCHEMA else _verdict(x)
+    monkeypatch.setattr(Bld, 'astra', provider)
+    monkeypatch.setattr(contested_hints, 'hints', lambda *a: [['a', 'b']])
+    p = Bld.analyze(_bundle(arts), _base(), call=provider)
+    assert p['status'] == 'ok'
+    assert received[0]['headline_hints'] and 'headline_hints' not in received[1]
+
+
+def test_invalid_evidence_flag_cannot_pass():
+    arts = arts3()
+    x = _fit_analysis(_x(arts))
+    v = _verdict(x)
+    assert Bld.matches(v, Bld.VERIFY_SCHEMA)
+    for claim in v['claims']:
+        claim['evidence_supported'] = 'false'
+    assert not Bld.matches(v, Bld.VERIFY_SCHEMA)
+    assert Bld.analyze(_bundle(arts), _base(), call=_fake(x, v))['status'] != 'ok'
+
+
+@pytest.mark.parametrize('flag', ['101', '11', '10x'])
+def test_jev_bridge_binds_result_to_nonce_and_pair_count(monkeypatch, flag):
+    from common import contested_hints as h
+    monkeypatch.setattr(h.time, 'sleep', lambda n: None)
+    nonce = []
+    def api(path, payload=None, *, timeout):
+        if payload:
+            nonce.append(payload['inputs']['nonce'])
+            return
+        if path.endswith('/jobs'):
+            assert '/runs/42/attempts/1/' in path
+            return dict(jobs=[dict(name='flags-'+flag, conclusion='success')])
+        row = dict(display_title='jev-'+nonce[0], id=42, run_attempt=1, status='completed', conclusion='success')
+        return dict(workflow_runs=[dict(row, id=41, display_title='jev-unrelated'), row])
+    if flag == '101':
+        assert h.dispatch([['A','B']]*3, request=api) == flag
+    else:
+        with pytest.raises(ValueError):
+            h.dispatch([['A','B']]*3, request=api)
+
+def test_jev_discards_late_dispatch(monkeypatch):
+    from common import contested_hints as h
+    clock = [0]
+    monkeypatch.setattr(h.time, 'monotonic', lambda: clock[0])
+    def slow(path, payload, *, timeout):
+        assert timeout == 3
+        clock[0] += 4
+    with pytest.raises(TimeoutError):
+        h.dispatch([['A','B']], request=slow, timeout=3)
+
+
+def test_rank_reserves_collection_time(monkeypatch):
+    from scripts.ja import translate
+    import signal
+    seen = []
+    def stall(*a, **kw):
+        seen.append(kw['timeout'])
+        raise translate.ModelError('timeout')
+    monkeypatch.setattr(translate, 'call', stall)
+    for remaining in (800, 142, 100):
+        monkeypatch.setattr(signal, 'getitimer', lambda _: (remaining, 0))
+        assert Bld.ranker()([]) == []
+    assert seen == [60, 22]

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """쟁점 분석 로컬 러너 — Mac 의 launchd 가 15분마다 부른다(`runner_launch.py contested run`).
 
-2026-10-21 사용자: 「최대한 claude 주간한도를 사용하도록」 → 「로컬로 하자」. 판단은 Mac 에 로그인된
-Claude Code(`claude -p`, 구독)가 하고, 이 러너는 수집·대조·조립·발행을 맡는다. 클라우드 루틴은
+공개 제목은 비공개 실행기에서 JEV가 대조하고, 본문 분석과 검증은 Mac의 Codex 구독 Astra가 맡는다. 클라우드 루틴은
 결과 JSON 을 읽어 섹션을 찍기만 한다.
 
 한 tick 이 하는 일(대부분의 tick 은 할 일이 없어 몇 초 만에 끝난다):
@@ -210,7 +209,7 @@ ANALYZE_MAX_HOURS = 36        # 기준일 발행 뒤 이만큼 지나면 분석�
 THROTTLE_COOLDOWN_MIN = 60    # 검색(GDELT·네이버)이 막힌 시도(세든 안 세든) 뒤에는 이만큼 쉰다
 # 돌려주는 사유 — 검색이 막혀 후보가 모자라 **추출·검증 모델을 부르기 전에** 끝난 시도뿐(2026-11-19).
 # 추출이 한 번이라도 돈 시도는 센다: us 11-17 은 막힌 검색 아래에서 추출·검증을 끝까지 돌고도(약 44k 토큰)
-# 돌려받아 22번 돌았다. US 고르기(sonnet, 제목만)는 수집의 일부로 본다 — 그 횟수는 MAX_RUNS 가 묶는다.
+# 돌려받아 22번 돌았다. US 고르기(Astra, 제목만)는 수집의 일부로 본다 — 그 횟수는 MAX_RUNS 가 묶는다.
 REFUND_REASONS = ('gdelt_throttled', 'search_throttled')
 MAX_RUNS = 8                  # 날짜·시장당 `analyze_date` 호출 상한 — 돌려준 시도까지 센다(시험 운행 제외)
 
@@ -619,7 +618,7 @@ def tick(root, date=None, dry=False, markets=None):
             return 'dry-run: ' + ' / '.join(notes)
         mk = sorted({f.split('/')[2] for f in files if f.startswith('data/contested/')}) or ['page']
         msg = f'data: contested analysis {"+".join(mk)} — ' + ' / '.join(notes) + \
-            '\n\n로컬 러너(claude -p, 구독)가 만든 쟁점 분석 결과.'
+            '\n\n로컬 러너(Codex 구독 Astra)가 만든 쟁점 분석 결과.'
         return ' / '.join(notes) + ' · ' + push(clone, sorted(set(files)), msg, shas)
 
 

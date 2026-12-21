@@ -4,7 +4,7 @@
 일본 평가(10/22-10/27 층화 표본, 정답 347): 정규식이 국내로 남긴 199건 중 해외 21건 → 이 규칙으로 6건, 잘못 뺀
 국내 0건. **US·KR 은 평가 없이 바꿨다**(사용자 결정 — 나중에 `candidates` 감사로 잰다). US 는 경제·매크로·정치만.
 
-**빼기만 한다** — 정규식이 그 시장의 국내 갈래로 남긴 후보 가운데서. 되살리지 않는다(codex 설계 검토 #3·#6),
+구독 수집에서는 Astra가 같은 회차의 국내 근거와 연결되는 제외 후보를 세 건까지 재검토한다.
 foreign_impact 는 남긴다, **그날 파일에 이미 있는 기사는 빼지 않는다**(재수집이 작성 중인 글의 근거를 지우지 않게 —
 US·KR 설계 검토 #1). 라벨 정의·질문은 `common/region_labels.py`, 모델은 `jev-1.14.0` 고정(다른 응답 모델은 정규식).
 
@@ -28,12 +28,13 @@ REQUEST_TIMEOUT = 10
 TRANSIENT_STOP, SCHEMA_STOP = 3, 5
 
 
-def apply(rows, verdicts, threshold=JEV_MIN_CONF, exempt=()):
+def apply(rows, verdicts, threshold=JEV_MIN_CONF, exempt=(), restored=()):
     """(남길 행, 뺀 기록). 원래 순서를 지키는 필터 — 행은 고치지 않는다. `exempt` guid 는 빼지 않는다."""
     kept, dropped = [], []
     for r in rows:
         v = verdicts.get(L.title_key(r.get('title')))
-        if v and v[0] == 'foreign' and v[1] >= threshold and r.get('guid') not in exempt:
+        if (v and v[0] == 'foreign' and v[1] >= threshold and r.get('guid') not in exempt
+                and id(r) not in restored):
             dropped.append({'guid': r.get('guid'), 'title': r.get('title'), 'label': v[0], 'confidence': v[1]})
             continue
         kept.append(r)
@@ -178,6 +179,16 @@ def run(rows, env, market='japan', post=None, deadline=DEADLINE, timeout=REQUEST
     kept, meta['dropped'] = apply(rows, verdicts, exempt=exempt)
     meta['mode'] = 'jev' if verdicts else 'regex'
     meta['candidates'] = _candidates(rows, verdicts, exempt, status, 'unasked')
+    if env.get('REPORT_ASTRA_SELECTION') == '1' and meta['dropped']:
+        try:
+            from common import news_second_look
+            pairs, state = news_second_look.select(rows, kept, meta['candidates'], market)
+            restored = [{'guid': a['guid'], 'anchor': b['guid']} for a, b in pairs]
+            kept, dropped = apply(rows, verdicts, exempt=exempt, restored={id(a) for a, _ in pairs})
+            meta.update(dropped=dropped, astra=dict(status=state, model=news_second_look.MODEL,
+                                                    restored=restored))
+        except Exception:
+            meta['astra'] = {'status': 'unavailable', 'restored': []}
     return kept, meta
 
 
