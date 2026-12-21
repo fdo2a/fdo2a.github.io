@@ -317,6 +317,11 @@ def review_scope(kind, key):
     )
     if kind == "us":
         scope += daily.US_DAILY_ANALYSIS
+    elif kind == "kr":
+        scope += daily.KR_US_YIELD_CHECK
+        scope += ("Verify the U.S. comparison directly but never cite data/market_data.json in "
+                  "the representative evidence array. Cite 2 to 4 excerpts covering both kr/data/ and research/kr/. "
+                  "Block any unsupported U.S. rate claim. ")
     if kind.endswith("-news"):
         return scope + (f"Check {data}/news/{key}.json, {data}/telegram/{key}.json if present, "
                         f"and data/contested/{market}/{key}.json if present. ")

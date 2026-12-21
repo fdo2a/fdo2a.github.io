@@ -502,3 +502,26 @@ def test_review_copy_matches_the_visible_citation_source():
              '<p hidden>hidden</p><div aria-hidden="true">extra</div><script>script</script>'
              '<p>2년물 금리</p></body>').encode()
     assert replay.visible_draft(draft).splitlines() == ["S&P 500은 1.30% 하락", "2년물 금리"]
+
+
+def test_kr_daily_cross_market_yield_stays_out_of_representative_citations(tmp_path):
+    key = '2026-12-21'
+    writer = replay.daily.instructions('cycle', 'kr')
+    review = replay.review_scope('kr', key)
+    agent = (Path(__file__).resolve().parents[3] / '.claude/agents/kr-report-writer.md').read_text()
+    for prompt in (writer, review):
+        assert 'missing bp' in prompt and 'missing prev_date' in prompt and 'U.S. holidays' in prompt
+    for prompt in (writer, review, agent):
+        for term in ('data/market_data.json', 'yields.10Y', 'report_date', 'stamp_et',
+                     'cut_1600_et', 'kr/data/kr_econ.json', '국고채 10년'):
+            assert term in prompt
+    assert 'never cite data/market_data.json' in review
+    assert 'yields.10Y' not in replay.daily.instructions('cycle', 'us')
+    for kind in ('us', 'kr-news', 'us-news', 'kr-weekly', 'jp-weekly', 'us-weekly'):
+        assert 'yields.10Y' not in replay.review_scope(kind, '2026-W51' if kind.endswith('weekly') else key)
+    source = tmp_path / 'data/market_data.json'
+    source.parent.mkdir()
+    source.write_text('treasury')
+    row = dict(claim='treasury', excerpt='treasury', path='data/market_data.json')
+    with pytest.raises(ValueError, match='Invalid evidence path'):
+        replay.validate_evidence(tmp_path, 'kr', b'treasury', [row, row])

@@ -164,6 +164,20 @@ US_DAILY_ANALYSIS = (
 )
 
 
+KR_US_YIELD_CHECK = (
+    "For any comparison with the prior U.S. session, read data/market_data.json in this frozen "
+    "checkout. For the U.S. 10-year Treasury check yields.10Y. The U.S. file's report_date and "
+    "row date must both match the last completed U.S. trading session before the Korean close. "
+    "Skip U.S. holidays and weekends. A later or stale observation, missing row, missing bp or "
+    "missing prev_date cannot support a direction. Verify source, level, bp and prev_date. "
+    "For basis cut_1600_et use the actual stamp_et "
+    "near 16:00 ET, not an official close. Check Korean yields separately in kr/data/kr_econ.json "
+    "using each series' own observation date. Identify both tenors explicitly and compare the "
+    "U.S. 10Y with 국고채 10년 independently of any Korean 3Y quote. Notes alone cannot "
+    "substantiate either rate. "
+)
+
+
 def instructions(cycle, market="us"):
     if market == "kr":
         return (f"KR STEP 1 is complete. The active research cycle is {cycle}. Read research_notes.md "
@@ -172,7 +186,10 @@ def instructions(cycle, market="us"):
                 "Use trial/ for scratch files and --workspace, kr/data as --datadir. Render the report, "
                 "fill numbers, apply readability, and check gates. For gate commands use a dated HTML "
                 "copy and --stance-next trial/kr_stance_next.json. Preserve trial/first.html on revision, "
-                "record any removed numbers in trial/removed.json. Never change the original data. ")
+                "record any removed numbers in trial/removed.json. Never change the original data. "
+                + KR_US_YIELD_CHECK
+                + "If the U.S. observation is missing, stale or inconsistent, omit the unsupported "
+                  "comparison and explain the data limitation. ")
 
     return (f"US daily STEP 1 is complete. Use the active cycle {cycle} from research/us/ledger.jsonl "
             "and research_notes.md. data/macro.json is the PREVIOUS session's book. Write a NEW "
