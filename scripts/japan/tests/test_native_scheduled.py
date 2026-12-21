@@ -161,3 +161,124 @@ def test_finish_can_read_the_same_approval_again_after_an_interrupted_accept(tmp
     S.finish_run(tmp_path, tmp_path, session, 420)
     assert len(attempts) == 2
     assert len(published) == 1
+
+
+def test_private_revision_is_optional_and_bound_to_market_inputs(tmp_path, monkeypatch):
+    rec = dict(session='2026-12-21', previous_daily='previous', files={S.G.BOJ_COVERED: 'a', 'news': 'b'}, research={})
+    prior = {'macro': '前回'}
+    monkeypatch.setattr(S, 'previous_macro', lambda *args: prior)
+    monkeypatch.setattr(S, 'ROOT', tmp_path)
+    monkeypatch.setattr(S.subprocess, 'run', lambda *a, **kw: type('Checked', (), {'returncode': 0})())
+    tmp_path = tmp_path / '_workspace' / 'jpd' / 'jpd-2026-12-21-1-1'
+    path = tmp_path / 'native-revision.json'
+    assert S.load_revision(tmp_path, rec) == {}
+    covered = tmp_path / 'root' / S.G.BOJ_COVERED
+    covered.parent.mkdir(parents=True)
+    covered.write_text(json.dumps({'keys': ['presser'], 'input_commit': 'x'}))
+    ledger = tmp_path / 'root' / S.G.RESEARCH_LEDGER
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_bytes(b'cycle')
+    seed = dict(session=rec['session'], files_sha256=S.revision_digest(tmp_path, rec, prior),
+                rejected_draft={'yen': '東京時間の観測値', 'comment': '{{broker_dir_1}}の判断'}, review_required_changes='比較時点を確認する。')
+    path.write_text(json.dumps(seed))
+    path.chmod(0o644)
+    with pytest.raises(S.N.Invalid):
+        S.load_revision(tmp_path, rec)
+    path.chmod(0o600)
+    path.write_bytes(b'x'*96_001)
+    with pytest.raises(S.N.Invalid):
+        S.load_revision(tmp_path, rec)
+    path.write_text(json.dumps(seed))
+    rec['files'][S.G.BOJ_COVERED] = 'new'
+    assert S.load_revision(tmp_path, rec) == {'revision': seed}
+    import shutil
+    other = tmp_path.with_name('jpd-2026-12-21-2-2')
+    (tmp_path / 'inputs.json').write_text(json.dumps(rec))
+    shutil.copytree(tmp_path, other)
+    assert S.load_revision(other, rec) == {'revision': seed}
+    monkeypatch.setattr(S, 'request_for', lambda folder, *a: {'script_commit': 'v', 'session': rec['session'],
+                                                            **S.load_revision(folder, rec)})
+    submitted = S.request_for(other)
+    other_path = other / path.name
+    other_path.write_text(json.dumps(seed | {'review_required_changes': '変更'}))
+    with pytest.raises(S.N.Invalid, match='inputs changed'):
+        S.accept(other, submitted, other)
+    other_path.unlink()
+    with pytest.raises(S.N.Invalid, match='inputs changed'):
+        S.accept(other, submitted, other)
+    assert set(S.revision_feedback(seed, tmp_path, rec, prior)) == {'rejected_draft', 'review_required_changes'}
+    for changes in [dict(session='2026-12-20'), dict(evidence={}), dict(rejected_draft={'news_body': 'raw'}),
+                    dict(rejected_draft={'yen': 'a'*5000}), dict(rejected_draft={'yen': 'a\nb'}), dict(review_required_changes='')]:
+        with pytest.raises(S.N.Invalid):
+            S.revision_feedback(seed | changes, tmp_path, rec, prior)
+    with pytest.raises(S.N.Invalid):
+        S.revision_feedback(seed, tmp_path, rec, {})
+    ledger.write_bytes(b'changed')
+    with pytest.raises(S.N.Invalid):
+        S.load_revision(tmp_path, rec)
+    ledger.write_bytes(b'cycle')
+    covered.write_text(json.dumps({'keys': []}))
+    with pytest.raises(S.N.Invalid):
+        S.load_revision(tmp_path, rec)
+    path.write_text('{"a":1,"a":2}')
+    with pytest.raises(S.N.Invalid):
+        S.load_revision(tmp_path, rec)
+    path.unlink()
+    path.symlink_to(covered)
+    with pytest.raises(S.N.Invalid):
+        S.load_revision(tmp_path, rec)
+
+
+def test_repeat_submit_preserves_first_request(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, '_renew', lambda *a: None)
+    monkeypatch.setattr(S.release, '_git', lambda *a: b'commit')
+    monkeypatch.setattr(S, 'request_for', lambda *a: {'different': True})
+    request = tmp_path / 'native-request.json'
+    request.write_text('{}')
+    (tmp_path / 'native-dispatch.json').write_text('{}')
+    with pytest.raises(S.N.Invalid):
+        S.submit_run(tmp_path, tmp_path, '2026-12-21', 'commit')
+    assert request.read_text() == '{}'
+
+    (tmp_path / 'native-dispatch.json').unlink()
+    with pytest.raises(S.N.Invalid):
+        S.write_request(tmp_path, {'different': True})
+    assert request.read_text() == '{}'
+    request.unlink()
+    S.write_request(tmp_path, {'private': True})
+    assert not request.stat().st_mode & 0o077
+
+
+@pytest.mark.parametrize('with_seed', [False, True])
+def test_worker_still_starts_new_authoring_with_its_own_evidence(tmp_path, monkeypatch, with_seed):
+    from types import SimpleNamespace
+    from scripts.japan import native_sources
+    source = tmp_path / 'source.json'
+    source.write_text('{}')
+    rec = dict(session='2026-12-21', files={}, previous_daily=None, research={}, input_commit='a'*40)
+    req = dict(session=rec['session'], input_commit='a'*40, script_commit='b'*40,
+               schedule_run_id='test-run', research_ledger_sha256='c'*64)
+    run = tmp_path / 'test-run'
+    ledger = run / 'root' / S.G.RESEARCH_LEDGER
+    ledger.parent.mkdir(parents=True)
+    ledger.write_bytes(b'cycle')
+    monkeypatch.setattr(S.G, 'pin', lambda *a, **kw: rec)
+    monkeypatch.setattr(S, 'replay_research', lambda *a: None)
+    monkeypatch.setattr(S.N.J, 'snapshot_path', lambda *a: source)
+    monkeypatch.setattr(S.N.J, 'news_path', lambda *a: source)
+    monkeypatch.setattr(S, 'previous_macro', lambda *a: None)
+    monkeypatch.setattr(native_sources, 'collect_daily', lambda *a: {'data': 'fresh'})
+    monkeypatch.setattr(S.N, 'load_daily', lambda _, session, packet, prior:
+                        SimpleNamespace(keys=['yen'], packet=packet))
+    draft = {'yen': '東京時間の観測値'}
+    if with_seed:
+        req['revision'] = dict(session=rec['session'], files_sha256=S.revision_digest(run, rec, None),
+                               rejected_draft=draft, review_required_changes='時刻を確認する。')
+    def build(daily, out, models, commit, *, request, feedback):
+        assert daily.packet == {'data': 'fresh'} and request == S.identity(req)
+        assert feedback == (dict(rejected_draft=draft, review_required_changes='時刻を確認する。') if with_seed else None)
+        raise S.N.Invalid('review blocked')
+    monkeypatch.setattr(S.flow, 'build', build)
+    with pytest.raises(S.N.Invalid, match='review blocked'):
+        S.work(tmp_path, req, tmp_path, tmp_path / 'out', models=object())
+    assert not list((tmp_path / 'out').iterdir())

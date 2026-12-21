@@ -25,6 +25,54 @@ def identity(request):
     return {key: request[key] for key in IDENTITY}
 
 
+def revision_digest(run_dir, rec, previous):
+    files = dict(rec["files"])
+    if G.BOJ_COVERED in files:
+        # covered.json embeds the commit even when only the code has changed.
+        files[G.BOJ_COVERED] = json.loads((run_dir / "root" / G.BOJ_COVERED).read_bytes())["keys"]
+    ledger = (run_dir / "root" / G.RESEARCH_LEDGER).read_bytes()
+    return N.digest([rec["session"], files, rec["previous_daily"], previous, rec["research"], G.sha256(ledger)])
+
+
+def revision_feedback(seed, run_dir, rec, previous):
+    """Only editorial input. Neither worker evidence nor approvals come from this file."""
+    fields = {"session", "files_sha256", "rejected_draft", "review_required_changes"}
+    if (not isinstance(seed, dict) or set(seed) != fields or seed["session"] != rec["session"]
+            or seed["files_sha256"] != revision_digest(run_dir, rec, previous)):
+        raise N.Invalid("Revision does not match the frozen Japan inputs")
+    draft = seed["rejected_draft"]
+    note = seed["review_required_changes"]
+    allowed = set(N.BASE_FIELDS) | set(N.PARAGRAPHS["comment"]) | set(N.PARAGRAPHS["today"])
+    if (not isinstance(draft, dict) or not draft or not set(draft) <= allowed
+            or any(not isinstance(v, str) or not v.strip() or len(v) > 4000 or re.search(r"[<>\r\n]", v)
+                   for v in [note, *draft.values()])):
+        raise N.Invalid("Invalid Japan revision paragraphs")
+    return {"rejected_draft": draft, "review_required_changes": note}
+
+
+def load_revision(run_dir, rec):
+    path = run_dir / "native-revision.json"
+    if not path.is_symlink() and not path.exists():
+        return {}
+    if (run_dir.resolve().parent != ROOT / "_workspace" / "jpd" or
+            subprocess.run(["git", "check-ignore", "-q", "--", str(path.resolve())], cwd=ROOT).returncode):
+        raise N.Invalid("Japan revisions require an ignored _workspace/jpd run directory")
+    if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077 or path.stat().st_size > 96_000:
+        raise N.Invalid("Invalid Japan revision file")
+
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise N.Invalid("Duplicate Japan revision keys")
+        return dict(pairs)
+
+    try:
+        seed = json.loads(path.read_bytes(), object_pairs_hook=unique)
+    except (ValueError, RecursionError):
+        raise N.Invalid("Invalid Japan revision JSON") from None
+    revision_feedback(seed, run_dir, rec, previous_macro(ROOT, run_dir, rec, rec["session"]))
+    return {"revision": seed}
+
+
 def request_for(run_dir, session, script_commit):
     run_id = G.check_run_id(str(run_dir), session)
     if not re.fullmatch(r"[0-9a-f]{40}", script_commit):
@@ -44,7 +92,8 @@ def request_for(run_dir, session, script_commit):
         path = G.RESEARCH_EVIDENCE + name
         delta[path] = b64encode(actual[path]).decode()
     return {"session": session, "schedule_run_id": run_id, "input_commit": rec["input_commit"],
-            "script_commit": script_commit, "research_ledger_sha256": ledger_sha, "research_delta": delta}
+            "script_commit": script_commit, "research_ledger_sha256": ledger_sha, "research_delta": delta,
+            **load_revision(run_dir, rec)}
 
 
 def replay_research(run_dir, rec, request):
@@ -93,11 +142,17 @@ def work(root, request, scratch, out, *, models=None):
     snap = json.loads(N.J.snapshot_path(frozen, session).read_bytes())
     packet = S.collect_daily(news, snap, session)
     print("JP_NATIVE_STAGE collected", flush=True)
-    daily = N.load_daily(frozen, session, packet, previous_macro(root, run_dir, rec, session))
+    previous = previous_macro(root, run_dir, rec, session)
+    daily = N.load_daily(frozen, session, packet, previous)
+    feedback = None
+    if "revision" in request:
+        feedback = revision_feedback(request["revision"], run_dir, rec, previous)
+        if not set(feedback["rejected_draft"]) <= set(daily.keys):
+            raise N.Invalid("Revision does not match Japan paragraph keys")
     out.mkdir(mode=0o700)
     print("JP_NATIVE_STAGE authoring", flush=True)
     flow.build(daily, out, models or flow.Models(out),
-               rec["input_commit"], request=identity(request))
+               rec["input_commit"], feedback=feedback, request=identity(request))
 
 
 def accept(run_dir, request, incoming, *, root=ROOT):
@@ -181,16 +236,25 @@ def publish_pair(root, run_dir, request):
     raise N.Invalid("Publication push did not complete")
 
 
+def write_request(run_dir, request):
+    if (run_dir / "native-dispatch.json").exists():
+        raise N.Invalid("This scheduled run has already submitted a private worker")
+    try:
+        with open(run_dir / "native-request.json", "x", encoding="utf-8",
+                  opener=lambda path, flags: os.open(path, flags, 0o600)) as stream:
+            json.dump(request, stream, ensure_ascii=False, indent=2)
+    except FileExistsError:
+        raise N.Invalid("Japan request already exists. Use a fresh run directory.") from None
+
+
 def submit_run(root, run_dir, session, script_commit, trial_bundle=None, trial_base=None):
     key = f"jpd-{session}"
     _renew(root, key)
     if script_commit != release._git(ROOT, "rev-parse", "HEAD").decode().strip():
         raise N.Invalid("Scheduled site scripts do not match their declared commit")
     request = request_for(run_dir, session, script_commit)
-    flow.write_json(run_dir / "native-request.json", request)
     path = run_dir / "native-dispatch.json"
-    if path.exists():
-        raise N.Invalid("This scheduled run has already submitted a private worker")
+    write_request(run_dir, request)
     committed = native_dispatch.stage_request(run_dir, request, trial_bundle)
     workflow = native_dispatch.dispatch(request, committed, trial_base)
     flow.write_json(path, {"workflow": workflow, "request_sha256": N.digest(request),
@@ -250,7 +314,7 @@ def main(argv=None):
     try:
         if args.command == "request":
             request = request_for(args.run_dir.resolve(), args.session, args.script_commit)
-            flow.write_json(args.run_dir / "native-request.json", request)
+            write_request(args.run_dir, request)
         elif args.command == "work":
             request = json.loads(args.request.read_bytes())
             work(ROOT, request, args.scratch, args.out)
