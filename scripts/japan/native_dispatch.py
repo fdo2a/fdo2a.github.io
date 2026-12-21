@@ -4,8 +4,10 @@ from base64 import b64decode
 from hashlib import sha256
 from io import BytesIO
 import re
+import stat
 import subprocess
 import time
+from tempfile import TemporaryFile
 from zipfile import BadZipFile, ZipFile
 
 from scripts.japan import native_handoff as H
@@ -64,6 +66,8 @@ def unpack_result(data, out):
         with ZipFile(BytesIO(data)) as archive:
             if sorted(archive.namelist()) != sorted(H.ARTIFACTS):
                 raise submit.SubmitError("Private worker result contains unexpected files")
+            if any(stat.S_IFMT(item.external_attr >> 16) not in (0, stat.S_IFREG) for item in archive.infolist()):
+                raise submit.SubmitError("Private worker result contains a special file")
             if any(item.file_size > ARTIFACT_LIMIT for item in archive.infolist()):
                 raise submit.SubmitError("Private result file exceeded its size limit")
             files = {name: archive.read(name) for name in H.ARTIFACTS}
@@ -101,6 +105,69 @@ def read_result(worker_id, attempt):
     return data
 
 
+def _download(cmd, limit):
+    with TemporaryFile() as out:
+        try:
+            subprocess.run(["gh", *cmd], stdout=out, stderr=subprocess.DEVNULL, timeout=60, check=True)
+        except (OSError, subprocess.SubprocessError):
+            raise submit.SubmitError("Could not read private approval evidence") from None
+        if out.tell() > limit:
+            raise submit.SubmitError("Private approval evidence exceeds its size limit")
+        out.seek(0)
+        return out.read()
+
+
+def _undelivered(worker, worker_id, run_id):
+    """Recover an attested first upload only if the packaging job never started."""
+    invalid = submit.SubmitError(f"Private Japan worker {worker_id}: failure (no eligible approved upload)")
+    repo = worker.get("repository", {})
+    if (worker.get("id") != worker_id or worker.get("run_attempt") != 1
+            or worker.get("event") != "workflow_dispatch" or worker.get("head_branch") != "main"
+            or worker.get("display_title") != f"Japan native {run_id}"
+            or worker.get("path") != f".github/workflows/{WORKFLOW}"
+            or repo.get("full_name") != REPO or not repo.get("id")
+            or (worker.get("head_repository") or {}).get("id") != repo["id"]):
+        raise invalid
+    base = f"actions/runs/{worker_id}"
+    result = api(base + "/attempts/1/jobs")
+    jobs = result.get("jobs", [])
+    by_name = {j.get("name"): j for j in jobs}
+    if (result.get("total_count") != 2 or len(jobs) != 2 or set(by_name) != {"native", RESULT_JOB}
+            or any(j.get("run_id") != worker_id or j.get("run_attempt") != 1 or j.get("status") != "completed"
+                   or j.get("head_sha") != worker["head_sha"] for j in jobs)):
+        raise invalid
+    native, delivery = by_name["native"], by_name[RESULT_JOB]
+    if (delivery.get("steps") != [] or delivery.get("conclusion") != "failure"
+            or native.get("conclusion") != "success" or type(native.get("id")) is not int):
+        raise invalid
+    for name in ("Generate and review both editions", "Run actions/upload-artifact@v4"):
+        if [s.get("conclusion") for s in native.get("steps", []) if s.get("name") == name] != ["success"]:
+            raise invalid
+
+    listing = api(base + "/artifacts")
+    if listing.get("total_count") != 1 or len(listing.get("artifacts", [])) != 1:
+        raise invalid
+    artifact = listing["artifacts"][0]
+    aid, size = artifact.get("id"), artifact.get("size_in_bytes")
+    origin = artifact.get("workflow_run", {})
+    if (artifact.get("name") != "jp-approved-editions" or artifact.get("expired") is not False
+            or type(aid) is not int or aid < 1 or type(size) is not int or not 0 < size <= RESULT_LIMIT
+            or origin.get("id") != worker_id or origin.get("head_sha") != worker["head_sha"]
+            or origin.get("head_branch") != "main" or origin.get("repository_id") != repo["id"]
+            or origin.get("head_repository_id") != repo["id"]):
+        raise invalid
+    log = _download(["run", "view", "--repo", REPO, "--job", str(native["id"]), "--log"], 5_000_000)
+    prefix = rb"(?m)^native\tRun actions/upload-artifact@v4\t[0-9T:.-]+Z "
+    hashes = re.findall(prefix + rb"SHA256 digest of uploaded artifact zip is ([0-9a-f]{64})\r?$", log)
+    ids = re.findall(prefix + rb"Artifact jp-approved-editions\.zip successfully finalized\. Artifact ID (\d+)\r?$", log)
+    if ids != [str(aid).encode()] or len(hashes) != 1 or artifact.get("digest") != "sha256:" + hashes[0].decode():
+        raise invalid
+    data = _download(["api", f"repos/{REPO}/actions/artifacts/{aid}/zip"], RESULT_LIMIT)
+    if len(data) != size or sha256(data).hexdigest() != hashes[0].decode():
+        raise invalid
+    return data
+
+
 def wait(run_id, workflow, out, renew, *, seconds=ATTEMPT_LIMIT):
     end = time.monotonic() + seconds
     interval = time.monotonic() + 8 * 60
@@ -117,15 +184,20 @@ def wait(run_id, workflow, out, renew, *, seconds=ATTEMPT_LIMIT):
         if worker_id is not None:
             worker = api(f"actions/runs/{worker_id}")
             if worker["status"] == "completed":
-                if worker["conclusion"] != "success":
+                if worker["conclusion"] not in ("success", "failure"):
                     raise submit.SubmitError(f"Private Japan worker {worker_id}: {worker['conclusion']}")
                 if not re.fullmatch(r"[0-9a-f]{40}", worker["head_sha"]) or workflow_blob(worker["head_sha"]) != workflow:
                     raise submit.SubmitError("Private Japan worker ran an unrecognized workflow version")
                 attempt = worker["run_attempt"]
-                data = read_result(worker_id, attempt)
+                if worker["conclusion"] == "failure":
+                    data = _undelivered(worker, worker_id, run_id)
+                else:
+                    data = read_result(worker_id, attempt)
                 latest = api(f"actions/runs/{worker_id}")
+                if worker["conclusion"] == "failure" and latest != worker:
+                    raise submit.SubmitError("Japan worker changed during recovery")
                 if (latest["status"], latest["conclusion"], latest["head_sha"], latest["run_attempt"]) == (
-                        "completed", "success", worker["head_sha"], attempt):
+                        "completed", worker["conclusion"], worker["head_sha"], attempt):
                     unpack_result(data, out)
                     return worker_id
         if time.monotonic() >= interval:

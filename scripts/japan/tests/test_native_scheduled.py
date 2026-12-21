@@ -329,3 +329,67 @@ def test_bilingual_draft_only_contains_proposed_prose(monkeypatch, tmp_path):
             validate(bad)
     with pytest.raises(S.N.Invalid):
         json.loads('{"ja": {}, "ja": {}}', object_pairs_hook=S.unique)
+
+
+@pytest.mark.parametrize('issue', [
+    None, 'steps', 'missing', 'extra_job', 'retry', 'title', 'repo', 'failed_review', 'expired',
+    'replaced', 'wrong_run', 'duplicate', 'spoof', 'corrupt', 'oversize', 'race', 'symlink',
+])
+def test_recover_only_a_verified_upload_when_delivery_never_started(tmp_path, monkeypatch, issue):
+    from zipfile import ZipInfo
+    buf = io.BytesIO()
+    with ZipFile(buf, 'w') as z:
+        for name in handoff.ARTIFACTS:
+            entry = ZipInfo(name)
+            if issue == 'symlink':
+                entry.external_attr = 0o120777 << 16
+            z.writestr(entry, 'approved')
+    data = buf.getvalue()
+    sha = hashlib.sha256(data).hexdigest()
+    repo = dict(full_name=dispatch.REPO, id=8)
+    worker = dict(id=42, status='completed', conclusion='failure', run_attempt=1, head_sha='a'*40,
+                  display_title='Japan native daily', event='workflow_dispatch', head_branch='main',
+                  path='.github/workflows/jp-native.yml', repository=repo, head_repository=repo)
+    common = dict(run_id=42, run_attempt=1, head_sha=worker['head_sha'], status='completed')
+    steps = [dict(name=n, conclusion='success') for n in
+             ['Generate and review both editions', 'Run actions/upload-artifact@v4']]
+    native = dict(common, id=23, name='native', conclusion='success', steps=steps)
+    delivery = dict(common, id=24, name=dispatch.RESULT_JOB, conclusion='failure', steps=[])
+    origin = dict(id=42, head_sha=worker['head_sha'], head_branch='main', repository_id=8, head_repository_id=8)
+    artifact = dict(id=55, name='jp-approved-editions', size_in_bytes=len(data), expired=False,
+                    digest='sha256:'+sha, workflow_run=origin)
+    prefix = 'native\tRun actions/upload-artifact@v4\t2026-12-21T15:19:40.1234567Z '
+    log = (prefix+'SHA256 digest of uploaded artifact zip is '+sha+'\n'+prefix+
+           'Artifact jp-approved-editions.zip successfully finalized. Artifact ID 55\n')
+    if issue == 'steps': delivery['steps'] = [dict(conclusion='failure')]
+    if issue == 'missing': del delivery['steps']
+    if issue == 'retry': worker['run_attempt'] = 2
+    if issue == 'title': worker['display_title'] += '-wrong'
+    if issue == 'repo': repo['full_name'] = 'other/other'
+    if issue == 'failed_review': steps[0]['conclusion'] = 'failure'
+    if issue == 'expired': artifact['expired'] = True
+    if issue == 'replaced': artifact['id'] = 56
+    if issue == 'wrong_run': origin['id'] = 41
+    if issue == 'duplicate': log *= 2
+    if issue == 'spoof': log = log.replace('Run actions/upload-artifact@v4', 'other')
+    if issue == 'corrupt': data = b'X'+data[1:]
+    if issue == 'oversize': artifact['size_in_bytes'] = dispatch.RESULT_LIMIT+1
+    runs = iter([worker, worker | {'run_attempt': 2 if issue == 'race' else 1}])
+    def api(path):
+        if path.startswith('actions/workflows/'):
+            return {'workflow_runs': [dict(display_title='Japan native daily', head_branch='main', id=42)]}
+        if path == 'actions/runs/42': return next(runs)
+        if path.endswith('/jobs'): return dict(total_count=3 if issue == 'extra_job' else 2, jobs=[native, delivery])
+        if path.endswith('/artifacts'): return dict(total_count=1, artifacts=[artifact])
+        pytest.fail(path)
+    monkeypatch.setattr(dispatch, 'api', api)
+    monkeypatch.setattr(dispatch, 'workflow_blob', lambda _: 'blob')
+    monkeypatch.setattr(dispatch, '_download', lambda cmd, limit: log.encode() if 'view' in cmd else data)
+    out = tmp_path/'approved'
+    if issue:
+        with pytest.raises(SubmitError):
+            dispatch.wait('daily', 'blob', out, lambda: None)
+        assert not out.exists()
+    else:
+        assert dispatch.wait('daily', 'blob', out, lambda: None) == 42
+        assert {f.name for f in out.iterdir()} == set(handoff.ARTIFACTS)
