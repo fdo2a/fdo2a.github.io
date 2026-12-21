@@ -52,11 +52,11 @@ def test_an_out_of_band_summary_gets_one_rewrite(tmp_path):
     assert len(c.calls) == 2 and its[0]['summary_ko'] == GOOD
 
 
-def test_the_default_model_is_haiku_5_5(tmp_path, monkeypatch):
+def test_the_default_model_is_astra(tmp_path, monkeypatch):
     monkeypatch.delenv('NEWS_SUMMARY_MODEL', raising=False)
     its, c = items(tmp_path), Client([GOOD])
     NS.summarize_items(its, str(tmp_path), client=c, log=lambda *_: None)
-    assert c.calls[0]['model'] == 'claude-haiku-5-5' == its[0]['summary_model']
+    assert c.calls[0]['model'] == 'gpt-6.3-astra' == its[0]['summary_model']
 
 
 def test_haiku_5_5_gets_low_effort_and_room_for_thinking(tmp_path):
@@ -114,130 +114,14 @@ def test_articles_without_a_body_are_not_sent(tmp_path):
 
 
 def test_no_credentials_marks_every_article_and_calls_nothing(tmp_path, monkeypatch):
-    for k in ('ANTHROPIC_API_KEY', *NS._WIF_VARS):
-        monkeypatch.delenv(k, raising=False)
+    monkeypatch.delenv('NEWS_SUMMARY_PROVIDER', raising=False)
     its = items(tmp_path, 2)
     assert NS.summarize_items(its, str(tmp_path), log=lambda *_: None) == 0
     assert all(it['summary_note'] == '자격 증명 없음' for it in its)
 
 
-WIF = {'ANTHROPIC_FEDERATION_RULE_ID': 'fdrl_1', 'ANTHROPIC_ORGANIZATION_ID': '0f3c9a52-7d1e-4b8a-9c2d-5e6f7a8b9c0d',
-       'ANTHROPIC_SERVICE_ACCOUNT_ID': 'svac_1', 'ANTHROPIC_WORKSPACE_ID': 'wrkspc_1',
-       'ACTIONS_ID_TOKEN_REQUEST_URL': 'https://gh/token?api-version=2.0',
-       'ACTIONS_ID_TOKEN_REQUEST_TOKEN': 'req-tok'}
-
-
-def test_credential_source_follows_sdk_precedence():
-    assert NS.credential_source({}) is None
-    assert NS.credential_source(WIF) == 'wif'
-    assert NS.credential_source(dict(WIF, ANTHROPIC_API_KEY='k')) == 'api_key'
-    # 워크플로 변수가 비어 있으면 빈 문자열로 온다 — 설정된 것으로 치지 않는다
-    assert NS.credential_source(dict(WIF, ANTHROPIC_FEDERATION_RULE_ID='')) is None
-    # Actions 밖이면 OIDC 토큰을 받을 곳이 없다
-    assert NS.credential_source({k: v for k, v in WIF.items()
-                                 if not k.startswith('ACTIONS_')}) is None
-
-
-class _Resp:
-    def __init__(self, body):
-        self.body = body
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *a):
-        return False
-
-    def read(self):
-        return self.body
-
-
-def test_oidc_token_is_requested_with_the_anthropic_audience():
-    seen = {}
-
-    def opener(req, timeout):
-        seen['url'], seen['auth'] = req.full_url, req.get_header('Authorization')
-        return _Resp(b'{"value": "jwt-abc"}')
-
-    assert NS.github_oidc_token(WIF, opener=opener) == 'jwt-abc'
-    assert seen['url'] == 'https://gh/token?api-version=2.0&audience=https%3A%2F%2Fapi.anthropic.com'
-    assert seen['auth'] == 'Bearer req-tok'
-
-
-class FakeSDK:
-    """anthropic 모듈 흉내 — 생성자에 넘긴 값을 기록한다."""
-    def __init__(self):
-        self.creds = None
-
-    def WorkloadIdentityCredentials(self, **kw):
-        self.creds = kw
-        return ('creds', kw)
-
-    def Anthropic(self, **kw):
-        return kw
-
-
-def test_wif_client_gets_a_provider_that_fetches_a_fresh_token_each_time(monkeypatch):
-    calls = []
-    monkeypatch.setattr(NS, 'github_oidc_token', lambda env=None: calls.append(1) or f'jwt{len(calls)}')
-    sdk = FakeSDK()
-    client = NS.make_client(dict(WIF, ANTHROPIC_WORKSPACE_ID=''), sdk=sdk)
-    assert client['credentials'][0] == 'creds'
-    kw = sdk.creds
-    assert (kw['federation_rule_id'], kw['organization_id'], kw['service_account_id']) == \
-        ('fdrl_1', '0f3c9a52-7d1e-4b8a-9c2d-5e6f7a8b9c0d', 'svac_1')
-    assert kw['workspace_id'] is None            # 빈 문자열을 넘기지 않는다
-    # 1회용 토큰 — 교환할 때마다 새로 받아야 한다
-    assert kw['identity_token_provider']() == 'jwt1'
-    assert kw['identity_token_provider']() == 'jwt2'
-
-
-def test_pasted_whitespace_is_stripped_before_the_exchange(monkeypatch):
-    sdk = FakeSDK()
-    NS.make_client(dict(WIF, ANTHROPIC_ORGANIZATION_ID=' ' + WIF['ANTHROPIC_ORGANIZATION_ID'] + '\n',
-                        ANTHROPIC_SERVICE_ACCOUNT_ID='svac_1 '), sdk=sdk)
-    assert sdk.creds['organization_id'] == WIF['ANTHROPIC_ORGANIZATION_ID']
-    assert sdk.creds['service_account_id'] == 'svac_1'
-
-
-def test_wif_id_shapes_are_checked_before_the_exchange():
-    assert NS.wif_config_problems(WIF) == []
-    assert NS.wif_config_problems(dict(WIF, ANTHROPIC_WORKSPACE_ID='default')) == []
-    # 2026-09-24 첫 실행: 교환 400 「organization_id: must be…」
-    for bad in ('org_01ABC', 'My Org', ''):
-        (p,) = NS.wif_config_problems(dict(WIF, ANTHROPIC_ORGANIZATION_ID=bad))
-        assert 'ANTHROPIC_ORGANIZATION_ID' in p
-    # 붙여 넣기 공백은 문제로 치지 않는다 — make_client 가 걷어 낸다
-    assert NS.wif_config_problems(dict(WIF, ANTHROPIC_ORGANIZATION_ID=WIF['ANTHROPIC_ORGANIZATION_ID'] + '\n')) == []
-    (p,) = NS.wif_config_problems(dict(WIF, ANTHROPIC_FEDERATION_RULE_ID='rule-1'))
-    assert 'ANTHROPIC_FEDERATION_RULE_ID' in p
-    (p,) = NS.wif_config_problems(dict(WIF, ANTHROPIC_SERVICE_ACCOUNT_ID='sa_1'))
-    assert 'ANTHROPIC_SERVICE_ACCOUNT_ID' in p
-    (p,) = NS.wif_config_problems(dict(WIF, ANTHROPIC_WORKSPACE_ID='Default Workspace'))
-    assert 'ANTHROPIC_WORKSPACE_ID' in p
-    # 2026-09-24: 규칙이 Default 워크스페이스 하나뿐인데도 워크스페이스 ID 없이 교환하면 401
-    for missing in ('', '  '):
-        (p,) = NS.wif_config_problems(dict(WIF, ANTHROPIC_WORKSPACE_ID=missing))
-        assert 'ANTHROPIC_WORKSPACE_ID' in p
-    env = dict(WIF)
-    del env['ANTHROPIC_WORKSPACE_ID']
-    (p,) = NS.wif_config_problems(env)
-    assert 'ANTHROPIC_WORKSPACE_ID' in p
-
-
-def test_a_malformed_org_id_skips_without_calling_the_api(tmp_path, monkeypatch):
-    monkeypatch.delenv('ANTHROPIC_API_KEY', raising=False)
-    for k, v in dict(WIF, ANTHROPIC_ORGANIZATION_ID='org_01ABCDEF').items():
-        monkeypatch.setenv(k, v)
-    monkeypatch.setattr(NS, 'make_client', lambda *a, **k: (_ for _ in ()).throw(AssertionError))
-    logs, its = [], items(tmp_path, 2)
-    assert NS.summarize_items(its, str(tmp_path), log=logs.append) == 0
-    assert all(it['summary_note'] == 'WIF 설정 형식 오류' for it in its)
-    assert any("'org_…' 12자" in line for line in logs)   # 값 전체는 공개 로그에 찍지 않는다
-
-
-def test_no_sdk_or_no_credentials_means_no_client():
-    assert NS.make_client({}, sdk=FakeSDK()) is None
+def test_no_implicit_fallback_to_api_key_or_oidc():
+    assert NS.make_client({"ANTHROPIC_API_KEY": "ignored", "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "ignored"}) is None
 
 
 class Boom(Exception):
@@ -263,31 +147,6 @@ def test_a_token_exchange_failure_stops_quietly_instead_of_raising(tmp_path):
     assert NS.summarize_items(its, str(tmp_path), model='m', client=c, log=lambda *_: None) == 0
     assert len(c.calls) == 1                      # 같은 벽에 세 번 부딪히지 않는다
     assert all('인증 실패' in it['summary_note'] for it in its)
-
-
-def _jwt(claims):
-    import base64
-    import json
-    b = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip('=')
-    return f"{b({'alg': 'RS256'})}.{b(claims)}.sig"
-
-
-def test_the_token_claims_are_logged_when_the_exchange_is_refused(tmp_path, monkeypatch):
-    claims = {'iss': 'https://token.actions.githubusercontent.com', 'aud': 'https://api.anthropic.com',
-              'sub': 'repo:fdo2a/fdo2a.github.io:ref:refs/heads/main', 'ref': 'refs/heads/main',
-              'repository_owner': 'fdo2a', 'jti': 'secret-ish', 'run_id': '1'}
-    NS.github_oidc_token(WIF, opener=lambda req, timeout: _Resp(
-        ('{"value": "%s"}' % _jwt(claims)).encode()))
-    assert NS.last_claims == {k: claims[k] for k in ('iss', 'aud', 'sub', 'ref', 'repository_owner')}
-    WorkloadIdentityError = type('WorkloadIdentityError', (Exception,), {})
-    logs = []
-    NS.summarize_items(items(tmp_path), str(tmp_path), model='m',
-                       client=Raising(WorkloadIdentityError('HTTP 401')), log=logs.append)
-    assert any('refs/heads/main' in line and 'jti' not in line for line in logs)
-
-
-def test_a_malformed_token_yields_no_claims():
-    assert NS.token_claims('not-a-jwt') == {}
 
 
 def test_a_401_stops_and_a_529_skips_only_that_article(tmp_path):
@@ -692,3 +551,57 @@ def test_beyond_the_new_ceiling_still_gets_a_rewrite(tmp_path):
 
 def test_the_target_stays_where_haiku_already_writes():
     assert (NS.TARGET_MIN, NS.TARGET_MAX) == (270, 370)
+
+
+
+def test_codex_configuration_does_not_fall_back_to_anthropic(monkeypatch):
+    env = {"NEWS_SUMMARY_PROVIDER": "codex", "ANTHROPIC_API_KEY": "existing"}
+    monkeypatch.setattr(NS.shutil, "which", lambda value: None)
+    assert NS.credential_source(env) is None
+    assert NS.make_client(env) is None
+    monkeypatch.setattr(NS.shutil, "which", lambda value: value)
+    assert NS.credential_source(env) == "codex"
+    assert NS.configured_model("claude-haiku-5-5", env) == "gpt-6.3-astra"
+    assert isinstance(NS.make_client(env), NS._CodexSummaryClient)
+
+
+def test_codex_summary_and_structured_labels_use_the_same_isolated_transport(monkeypatch):
+    from scripts.ja import translate as T
+
+    calls = []
+    def call(prompt, payload, schema, effort, **kwargs):
+        assert kwargs["model"] == "gpt-6.3-astra"
+        calls.append((prompt, payload, schema, effort, kwargs))
+        result = {"summary": GOOD} if schema == NS._CodexSummaryClient.SUMMARY else {"labels": []}
+        return result, {}
+    monkeypatch.setattr(T, "call", call)
+    client = NS._CodexSummaryClient()
+    reply = client.create(model="codex", max_tokens=500, system="summary",
+                          messages=[{"role": "user", "content": "news body"}])
+    assert NS._text(reply) == GOOD
+    schema = {"type": "object"}
+    labels = client.create(model="codex", max_tokens=500, system="labels",
+                           messages=[{"role": "assistant", "content": reply.content}],
+                           output_config={"format": {"type": "json_schema", "schema": schema}})
+    assert NS._text(labels) == '{"labels": []}'
+    assert calls[1][1] == [{"role": "assistant", "content": GOOD}]
+    assert calls[1][2] == schema
+
+
+def test_transient_retry_keeps_model_but_expired_login_stops(monkeypatch):
+    import pytest
+    from scripts.ja import translate
+    seen = []
+    def fake(*args, **kwargs):
+        seen.append(kwargs["model"])
+        if len(seen) == 1:
+            raise translate.ModelError('timeout')
+        if len(seen) > 2:
+            raise translate.AuthExpired('expired')
+        return {"summary": GOOD}, {}
+    monkeypatch.setattr(translate, "call", fake)
+    c = NS._CodexSummaryClient()
+    assert NS.summarize_one(c, NS.CODEX_MODEL, {}, GOOD)[0] == GOOD
+    with pytest.raises(NS.CodexUnavailable):
+        NS.summarize_one(c, NS.CODEX_MODEL, {}, GOOD)
+    assert seen == ['gpt-6.3-astra']*3

@@ -1,6 +1,6 @@
 name: Region shadow (Japan)
 
-# 국내/해외 판정 섀도(2026-10-27) — 일본 일간 후보 제목을 Haiku·Jev 로 판정해 정규식과 나란히 기록한다.
+# 국내/해외 판정 섀도(2026-10-27) — 일본 일간 후보 제목을 Codex·Jev 로 판정해 정규식과 나란히 기록한다.
 # 발행·게이트는 이 결과를 읽지 않는다. 입력(region_shadow/input/)은 일간 수집이 쓰고, 이 잡은 판정(result/)만 쓴다 —
 # 운영 데이터 커밋과 같은 파일을 만지지 않게(codex 설계 검토 #1). 일간 수집이 끝난 뒤 따로 돌아 루틴을 늦추지 않는다(#2).
 on:
@@ -22,7 +22,6 @@ on:
 
 permissions:
   contents: write
-  id-token: write          # Haiku = Workload Identity Federation, 일본 뉴스 잡과 같은 Variables
 
 concurrency:
   group: region-shadow
@@ -33,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATADIR: ${{ inputs.datadir || 'japan/data' }}
-    timeout-minutes: 16
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,20 +41,21 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install deps
-        run: pip install --quiet certifi pytest 'anthropic>=1.8,<2'
+        run: pip install --quiet certifi pytest
       - name: Run unit tests
         run: python -m pytest scripts/japan/tests/test_region_shadow.py -q
       # 공급자마다 단계를 나눠 단계 시간 제한으로 강제로 끊는다 — 한쪽이 멈춰도 다른 쪽은 돈다(codex 구현 검토 #1)
-      - name: Classify (Haiku)
+      - name: Classify (Codex)
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 16
         env:
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          REGION_SHADOW_MODEL: ${{ vars.REGION_SHADOW_MODEL }}
-        run: python scripts/japan_region_shadow.py classify --datadir "$DATADIR" --providers haiku
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: |
+          # Private collector runs japan_region_shadow.py with subscription authentication.
+          task=shadow
+          if [[ "$DATADIR" = japan/data/eval ]]; then task=shadow-eval; fi
+          python -m scripts.ci.subscription_collection "$task"
+
       - name: Classify (Jev)
         continue-on-error: true
         timeout-minutes: 6

@@ -77,8 +77,6 @@ def summarize(items, bodies, client=None, model=None, log=print):
         return 0, 0
     if client is None:
         try:
-            if ns.credential_source() == 'wif' and ns.wif_config_problems():
-                raise RuntimeError('WIF 설정 형식 오류')
             client = ns.make_client()
             if client is None:
                 raise RuntimeError('자격 증명 없음')
@@ -87,7 +85,7 @@ def summarize(items, bodies, client=None, model=None, log=print):
                 it['summary_note'] = f'요약 클라이언트 없음 {type(e).__name__}'
             log(f'  텔레그램 요약 건너뜀 — {type(e).__name__}')
             return 0, len(todo)
-    model = model or os.environ.get('NEWS_SUMMARY_MODEL') or ns.DEFAULT_MODEL
+    model = ns.configured_model(model)
     done = failed = 0
     for it in todo:
         body = bodies.get(it['id']) or ''
