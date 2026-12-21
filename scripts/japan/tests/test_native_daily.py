@@ -202,6 +202,9 @@ def test_review_respects_rendered_times_and_citation_scope(monkeypatch, tmp_path
         for rule in ('16:30 JST', 'comment、comment_*、today、today_*', 'bar_end'):
             assert rule in flow.AUTHOR and rule in prompt
         assert 'rendered_fx' in prompt
+        assert flow.RESEARCH_SCOPE in flow.AUTHOR and flow.RESEARCH_SCOPE in prompt
+        assert '一社' in flow.RESEARCH_SCOPE and '反証' in flow.RESEARCH_SCOPE
+        assert '変更のない段落' in prompt and 'OMIT' in prompt
         return {'reviewed': ['yen'], 'findings': []}
     monkeypatch.setattr(flow.review, '_call', review)
     flow.Models(tmp_path).review(label, {'ja': {'yen': '円'}})
