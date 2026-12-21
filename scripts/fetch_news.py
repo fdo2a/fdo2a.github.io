@@ -620,7 +620,7 @@ def scale_checks(chosen, bodydir, fresh, notes, client=None, log=print, system=N
                     log(f'  자릿수 확인 — 요약기 연결 실패 ({type(e).__name__})')
             new = None
             if client is not None:
-                model = it.get('summary_model') or os.environ.get('NEWS_SUMMARY_MODEL') or NS.DEFAULT_MODEL
+                model = NS.configured_model(it.get('summary_model'))
                 sysp = system or (SYSTEM_ANALYSIS if it.get('category') == 'insight' else None)
                 new = NS.recheck_scale(client, model, it, body, summary, vals, system=sysp)
             before = '·'.join(raw for raw, _ in sus)
@@ -630,6 +630,7 @@ def scale_checks(chosen, bodydir, fresh, notes, client=None, log=print, system=N
             same = new is None or any(raw == r and raw in new for raw, _ in sus for r, _ in flagged)
             if not same and new.strip() != summary.strip():
                 it['summary_ko'] = new
+                it['summary_model'] = model
                 status, after = 'changed', '·'.join(_after(new, raw, hits, flagged) for raw, hits in sus)
             else:
                 status, after = 'kept', before

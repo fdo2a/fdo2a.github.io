@@ -22,8 +22,6 @@ on:
 
 permissions:
   contents: write
-  # 뉴스 요약의 Claude API 인증 = Workload Identity Federation — 일본 뉴스 잡과 같은 Variables.
-  id-token: write
 
 concurrency:
   group: collect-japan-daily
@@ -41,7 +39,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install deps
-        run: pip install --quiet beautifulsoup4 yfinance pandas requests certifi curl_cffi pypdf pytest 'anthropic>=1.8,<2'
+        run: pip install --quiet beautifulsoup4 yfinance pandas requests certifi curl_cffi pypdf pytest
       - name: Run unit tests
         run: python -m pytest scripts/japan/tests scripts/common/tests/test_routine_due_jp_daily.py -q
       - name: Resolve session
@@ -60,16 +58,14 @@ jobs:
           echo "session=$S prev=$P"
       - name: Fetch daily news
         continue-on-error: true
+        timeout-minutes: 16
         env:
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
-          # 국내/해외 필터(common/region_filter.py) — 없으면 정규식만, 오늘과 같다. 이 단계에만 들어간다
-          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           S: ${{ steps.when.outputs.session }}
-        run: python scripts/fetch_japan_news.py --datadir japan/data --bodydir _workspace/japan_news --daily-session "$S"
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: |
+          # Private collector runs fetch_japan_news.py with subscription authentication.
+          python -m scripts.ci.subscription_collection jp --date "$S"
+
       - name: Collect Japanese research for the close
         continue-on-error: true
         timeout-minutes: 3
@@ -83,36 +79,27 @@ jobs:
           P: ${{ steps.when.outputs.prev }}
         run: python scripts/collect_japan_daily.py --session "$S" --prev "$P" --scheduled-at "${{ github.event_name }}"
       - name: Fetch stock evidence
-        # 닛케이 기여 묶음 종목의 「왜」 근거(2026-12-02) — 비차단. 경제 뉴스와 같은 야후 파이낸스(일본) 서버라
-        # 반드시 경제 뉴스 단계 **뒤**에 둔다(종목마다 빠르게 요청하면 막힌다 — 12/02 실측 81번째). 기여도 날이 아니면
-        # 아무것도 받지 않는다. 파일이 없으면 그날 근거 없음 — 작성자는 「확인된 재료는 없다」 로 쓴다.
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 16
         env:
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
           S: ${{ steps.when.outputs.session }}
           P: ${{ steps.when.outputs.prev }}
-        run: python scripts/fetch_japan_stock_news.py --session "$S" --prev "$P" --datadir japan/data --bodydir _workspace/japan_stock_news
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: |
+          # Private collector runs fetch_japan_stock_news.py with subscription authentication.
+          python -m scripts.ci.subscription_collection stocks --date "$S" --prev "$P"
+
       - name: Fetch Telegram notes
-        # 일본 일간 「증권사 견해·시장 의견」(2026-11-15) — 비차단. 실패하거나 6분을 넘겨도 코어 수집분은 아래에서
-        # 그대로 커밋된다. 파일은 끝에 한 번만 쓰이고 `usable: true` 가 아니면 없는 것으로 친다.
-        # 이 워크플로는 직렬(concurrency)이고 루틴은 japan/data/telegram/ 을 쓰지 않는다 — 같은 잡에 둔 이유.
-        # 설계 docs/superpowers/specs/2026-11-15-telegram-japan-daily.md
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 16
         env:
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
           S: ${{ steps.when.outputs.session }}
           P: ${{ steps.when.outputs.prev }}
-        run: python scripts/fetch_telegram_jp.py --session "$S" --prev "$P" --datadir japan/data --bodydir _workspace/telegram_jp
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: |
+          # Private collector runs fetch_telegram_jp.py with subscription authentication.
+          python -m scripts.ci.subscription_collection jp-tg --date "$S" --prev "$P"
+
       - name: Fetch Bank of Japan MPM documents
         # 일본은행 결정회의 공표문·전망 기본 견해·총재 회견 기록·主な意見·議事要旨(일본어 PDF) → japan/data/boj/
         # (2026-11-27). 무엇을 찾을지는 손으로 채운 japan/data/boj/schedule.json 이 정한다(세션으로부터 10일 창).

@@ -40,9 +40,6 @@ on:
 
 permissions:
   contents: write
-  # 뉴스 요약의 Claude API 인증 = Workload Identity Federation (2026-09-24). 레포에 정적 키를
-  # 두지 않고 이 잡의 GitHub OIDC 토큰을 Anthropic 토큰으로 교환한다.
-  id-token: write
 
 concurrency:
   group: collect-market-data
@@ -195,52 +192,26 @@ jobs:
       - name: Fetch market news
         id: news                    # stamp_collect.STEP_OF — 이 단계의 결과로 news/D.json 의 run 을 판정한다(2026-11-22)
         if: steps.collect.outputs.skipped != 'true'
-        # Non-core (2026-09-19 사용자 지시, 2026-09-24 갈래 개편): CNBC·Yahoo 피드를 받아
-        # 정치·경제·매크로·산업·AI 로 분류해 추린 뒤 기사 본문까지 읽어 온다. 2026-09-26 부터
-        # 글로벌(CNBC 세계·Investing.com 의 로이터 전재·가디언·알자지라·BBC·ECB·BoE)과
-        # 리포트·칼럼(ING THINK·BIS 연설·ECB 블로그·Investing.com 분석)도 받는다. 에이전트 웹서치로
-        # 뉴스를 모으면 발행본에 실린 기사가 실재했는지 사후에 확인할 방법이 없는데, 파일로
-        # 커밋하면 check_news.py 가 대조할 수 있다 — 지어낸 헤드라인이 막힌다.
-        # 본문은 _workspace/ (gitignore) 에만 떨어뜨리고, **여기서 한국어 요약(summary_ko)
-        # 까지 만들어** 요약만 커밋한다: 이 레포는 공개이고 기사는 상업 저작물이며, 클라우드
-        # 루틴은 CNBC·Yahoo 에 403 이라 본문을 다시 받을 수 없다(2026-09-24 실측).
-        # 인증은 WIF 다 — ID 넷(규칙·조직·서비스 계정·워크스페이스)은 비밀이 아니라 레포 Variables 에
-        # 둔다. 규칙이 워크스페이스 하나여도 워크스페이스 ID 가 없으면 교환이 401 이다(2026-09-24 실측).
-        # GitHub OIDC 토큰은 약 5분짜리 1회용이라 파일로 미리 받아 두지 않는다 —
-        # news_summary 가 SDK 에 공급자 함수를 넘겨, 교환할 때마다 새 토큰을 받는다.
-        # 값이 없으면 요약 없이 커밋되고 그날 뉴스 섹션은 빠진다(수집분은 남는다).
-        # 피드가 죽으면 그날 뉴스 섹션이 빠질 뿐이므로 수집 잡을 세우지 않는다.
         continue-on-error: true
+        timeout-minutes: 16
         env:
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
-          # 국내/해외 필터(common/region_filter.py) — 없으면 정규식만, 오늘과 같다. 이 단계에만 들어간다
-          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
         run: |
-          pip install --quiet 'anthropic>=1.8,<2'
+          # Private collector runs fetch_news.py with subscription authentication.
           RD=$(python -c "import json;print(json.load(open('data/market_data.json'))['report_date'])" 2>/dev/null || date -u +%F)
-          python scripts/fetch_news.py --datadir data --bodydir _workspace/news --date "$RD"
+          python -m scripts.ci.subscription_collection us --date "$RD"
 
       - name: Fetch Telegram channels
         id: telegram
         if: steps.collect.outputs.skipped != 'true'
-        # Non-core (2026-11-06 사용자 지시): 텔레그램 공개 채널 8개 → data/telegram/<date>.json. 증권사 글은 그
-        # 증권사 견해로, 나머지는 「이런 의견도 있었다」·원문 출처로 인용한다. 원문은 _workspace/ 에만, 요약만
-        # 커밋한다. 요약이 있는 날 파일은 동결된다. 설계: docs/superpowers/specs/2026-11-06-telegram-source.md
         continue-on-error: true
+        timeout-minutes: 16
         env:
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          NEWS_SUMMARY_MODEL: ${{ vars.NEWS_SUMMARY_MODEL }}
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
         run: |
-          pip install --quiet 'anthropic>=1.8,<2'
+          # Private collector runs fetch_telegram.py with subscription authentication.
           RD=$(python -c "import json;print(json.load(open('data/market_data.json'))['report_date'])" 2>/dev/null || date -u +%F)
-          python scripts/fetch_telegram.py --market us --datadir data --bodydir _workspace/telegram --date "$RD"
+          python -m scripts.ci.subscription_collection us-tg --date "$RD"
 
       - name: Fetch Fed events
         id: fed

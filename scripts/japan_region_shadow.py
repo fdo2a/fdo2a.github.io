@@ -10,8 +10,7 @@
   python3 scripts/japan_region_shadow.py bootstrap --datadir japan/data --session 2026-10-27
 
 **판정은 섀도다** — 선택·발행·게이트·검토 러너는 이 파일들을 읽지 않는다. 일치율은 정확도가 아니다(#10).
-자격 증명: Haiku 는 `us.news_summary.make_client`(WIF 또는 API 키), Jev 는 `TYPESAFE_API_KEY`. 없으면 그
-공급자만 건너뛴다. 키는 헤더에만 싣고, 로그·파일에는 HTTP 코드와 예외 이름만 남긴다.
+구독 판정은 비공개 폴더에서만 실행한다. 기존 Haiku 판정은 비교용으로 보존한다.
 """
 import argparse
 import glob
@@ -19,10 +18,12 @@ import json
 import os
 import re
 import sys
+import subprocess
 import time
 import urllib.error
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,11 +34,11 @@ from japan import region_shadow as R  # noqa: E402
 
 JEV_URL, JEV_TIMEOUT = J.JEV_URL, J.JEV_TIMEOUT
 HAIKU_TIMEOUT = 30
-REQUEST_TIMEOUT = {'haiku': HAIKU_TIMEOUT, 'jev': JEV_TIMEOUT}
+REQUEST_TIMEOUT = {'haiku': HAIKU_TIMEOUT, 'jev': JEV_TIMEOUT, 'codex': 75}
 # 공급자별 초. **부드러운 마감이다** — 새 요청을 시작할지만 정하고, 진행 중인 요청은 끊지 못한다. 실제 상한은
 # 워크플로가 공급자마다 나눈 단계의 `timeout-minutes` 다(codex 재검토 #1)
-BUDGETS = {'haiku': 240, 'jev': 240}
-TRANSIENT_STOP = {'haiku': 2, 'jev': 3}     # 연속 일시 오류가 이만큼이면 이번 실행은 그만
+BUDGETS = {'haiku': 240, 'jev': 240, 'codex': 240}
+TRANSIENT_STOP = {'haiku': 2, 'jev': 3, 'codex': 2}     # 연속 일시 오류가 이만큼이면 이번 실행은 그만
 SCHEMA_STOP = 5                             # Jev 400·422 연속 — 요청 모양이 틀린 것이다
 _UNSET = object()
 _DATA_NEWS = re.compile(r'\bdata-news="([0-9a-f]+)"')
@@ -80,7 +81,26 @@ def jev_post(body, key):
 
 
 # ── 판정 ─────────────────────────────────────────────────────────────────
+class ConfigurationError(ValueError):
+    """The selected provider cannot safely run with these settings."""
+
+
+def _codex_version():
+    from scripts.ja import translate
+    try:
+        version = subprocess.check_output([translate.cli_path(), '--version'], env=translate.child_env(),
+                                          timeout=10, text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ConfigurationError('Codex CLI 버전을 확인하지 못했다') from exc
+    match = re.fullmatch(r'codex-cli ([0-9]+[.][0-9]+[.][0-9]+)', version.strip())
+    if not match:
+        raise ConfigurationError('Codex CLI 버전 형식이 다르다')
+    return match[1]
+
+
 def _haiku_client(env):
+    if env.get('NEWS_SUMMARY_PROVIDER') == 'codex':
+        return None
     from us.news_summary import make_client
     client = make_client(env)
     # 요약 클라이언트의 재시도 3·60초를 물려받지 않는다 — SDK 재시도는 `Retry-After` 를 그대로 기다려
@@ -124,8 +144,9 @@ class _Book:
         save_json(path, self.results[s])
 
 
-def _run_haiku(book, client, model, budget, now):
-    cfg = R.config_id('haiku', model)
+def _run_labels(book, client, model, budget, now, provider):
+    from us.news_summary import CodexUnavailable
+    cfg = R.config_id(provider, model)
     stat = {'done': 0, 'stopped': None, 'errors': Counter()}
     if client is None:
         stat['stopped'] = 'no_credentials'
@@ -136,9 +157,9 @@ def _run_haiku(book, client, model, budget, now):
         output_config['effort'] = EFFORT_MODELS[model]
     start, transient = now(), 0
     for s in book.inputs:
-        todo = R.missing(book.inputs[s], book.results[s], 'haiku', cfg)
+        todo = R.missing(book.inputs[s], book.results[s], provider, cfg)
         for i in range(0, len(todo), R.BATCH):
-            if now() - start + HAIKU_TIMEOUT > budget:      # 요청 하나가 끝나기 전에 마감이 오면 시작하지 않는다
+            if now() - start + REQUEST_TIMEOUT[provider] > budget:      # 요청 하나가 끝나기 전에 마감이 오면 시작하지 않는다
                 stat['stopped'] = 'deadline'
                 return stat
             rows = todo[i:i + R.BATCH]
@@ -149,11 +170,14 @@ def _run_haiku(book, client, model, budget, now):
                     output_config=output_config)
             except Exception as e:
                 stat['errors'][_err_kind(e)] += 1
+                if isinstance(e, CodexUnavailable):
+                    stat['stopped'] = 'limit' if 'limit' in str(e) else 'login'
+                    return stat
                 if _is_auth(e):
                     stat['stopped'] = 'auth'
                     return stat
                 transient += 1
-                if transient >= TRANSIENT_STOP['haiku']:
+                if transient >= TRANSIENT_STOP[provider]:
                     stat['stopped'] = 'transient'
                     return stat
                 continue
@@ -167,9 +191,13 @@ def _run_haiku(book, client, model, budget, now):
                 stat['errors'][f'schema:{e}'] += 1
                 continue
             # 응답이 밝힌 실제 모델(#4) — 모델 ID 모양일 때만, 아니면 'other'(재검토 2차 #1)
-            at, used = _now_iso(), R.safe_claude_model(getattr(resp, 'model', None) or model, model)
+            if provider == 'codex' and len(got) != len(rows):
+                stat['errors']['incomplete'] += len(rows) - len(got)
+            at = _now_iso()
+            used = ('gpt-6.3-astra' if provider == 'codex' else
+                    R.safe_claude_model(getattr(resp, 'model', None) or model, model))
             for key, label in got.items():
-                R.record(book.results[s], 'haiku', cfg, key,
+                R.record(book.results[s], provider, cfg, key,
                          {'label': label, 'model': used, 'requested': model, 'at': at})
             stat['done'] += len(got)
             book.save(s)                      # 묶음마다 저장 — 죽어도 한 일은 남는다(#4)
@@ -230,17 +258,41 @@ def _run_jev(book, key, model, budget, now, post):
 def classify(datadir, providers=R.PROVIDERS, env=None, haiku_client=_UNSET, jev_post=jev_post,
              now=time.monotonic, budgets=None, haiku_model=None, jev_model=None, sessions=None):
     env = os.environ if env is None else env
+    from us import news_summary as ns
+    if not providers or set(providers) - set(R.SUPPORTED):
+        raise ConfigurationError('알 수 없는 분류 공급자')
+    private = env.get('NEWS_SUMMARY_PROVIDER') == 'codex'
+    block_haiku = private or isinstance(haiku_client, ns._CodexSummaryClient)
+    if 'codex' in providers:
+        destination = Path(_dir(datadir, 'result')).resolve()
+        if (Path(__file__).resolve().parents[1] in destination.parents or
+                any((parent / '.git').exists() for parent in (destination, *destination.parents))):
+            raise ConfigurationError('Codex 시험 결과는 저장소 밖의 비공개 폴더에만 쓴다')
+    if 'codex' in providers and not private:
+        raise ConfigurationError('비공개 시험에서 NEWS_SUMMARY_PROVIDER=codex를 지정한다')
+
+    def codex_labels():
+        client = ns.make_client(env)
+        if not isinstance(client, ns._CodexSummaryClient):
+            return {'done': 0, 'stopped': 'no_credentials', 'errors': Counter()}
+        client = client.with_options(timeout=REQUEST_TIMEOUT['codex'], max_retries=0)
+        return _run_labels(book, client, 'gpt-6.3-astra codex-cli ' + _codex_version(), budgets['codex'], now, 'codex')
+
     budgets = budgets or BUDGETS
     book = _Book(datadir)
     book.load(sessions or _sessions(datadir))
     out = {'bad_inputs': list(book.bad)}
-    runs = {'haiku': lambda: _run_haiku(book, _haiku_client(env) if haiku_client is _UNSET else haiku_client,
+    runs = {'codex': codex_labels,
+            'haiku': lambda: _run_labels(book, _haiku_client(env) if haiku_client is _UNSET else haiku_client,
                                         haiku_model or env.get('REGION_SHADOW_MODEL') or R.HAIKU_MODEL,
-                                        budgets['haiku'], now),
+                                        budgets['haiku'], now, 'haiku'),
             'jev': lambda: _run_jev(book, env.get('TYPESAFE_API_KEY'), jev_model or R.JEV_MODEL,
                                     budgets['jev'], now, jev_post)}
-    for p in R.PROVIDERS:
+    for p in R.SUPPORTED:
         if p not in providers:
+            continue
+        if p == 'haiku' and block_haiku:
+            out[p] = {'done': 0, 'stopped': 'codex_env', 'errors': Counter()}
             continue
         try:                                  # 한 공급자의 예상 못 한 실패가 다른 공급자를 막지 않는다(#2)
             out[p] = runs[p]()
@@ -271,36 +323,38 @@ def _published_guids(html_root, s):
         return set(_DATA_NEWS.findall(fh.read()))
 
 
-def build_report(datadir, html_root='.', since=None, until=None, haiku_model=None, jev_model=None):
+def build_report(datadir, html_root='.', since=None, until=None, haiku_model=None, jev_model=None, *, with_codex=False):
     """일치율·적용 범위·단계별 수. 정확도는 아니다 — 셋이 같이 틀린 행은 여기서 보이지 않는다(#10).
     단계 수는 **캡처된 비공식 코호트 안**의 수다 — 공식 출처(일본은행) 발행분은 들어가지 않는다(#3)."""
     from us.news_summary import summary_problem
     haiku_model = haiku_model or os.environ.get('REGION_SHADOW_MODEL') or R.HAIKU_MODEL
     jev_model = jev_model or R.JEV_MODEL
-    cfg = {'haiku': R.config_id('haiku', haiku_model), 'jev': R.config_id('jev', jev_model)}
+    primary = 'codex' if with_codex else 'haiku'
+    models = {primary: 'gpt-6.3-astra codex-cli ' + _codex_version() if with_codex else haiku_model, 'jev': jev_model}
+    cfg = {name: R.config_id(name, model) for name, model in models.items()}
     book = _Book(datadir)
     book.load(_sessions(datadir, since, until))
     no_capture = [s for s in _expected_sessions(datadir, html_root, since, until)
                   if s not in book.inputs and s not in book.bad]
     cohorts = Counter(book.inputs[s].get('cohort') for s in book.inputs)
     incomplete = [s for s in book.inputs if book.inputs[s].get('collection_complete') is False]
-    coverage = {p: {'done': 0, 'missing': 0} for p in R.PROVIDERS}
-    actual = {p: Counter() for p in R.PROVIDERS}
+    coverage = {p: {'done': 0, 'missing': 0} for p in models}
+    actual = {p: Counter() for p in models}
     stage_names = ('captured', 'collector_chosen', 'summary_usable', 'published')
     stages, stale = Counter(), 0
-    by_stage = {st: {'regex': Counter(), 'haiku': Counter(), 'jev': Counter()} for st in stage_names}
+    by_stage = {st: {'regex': Counter(), primary: Counter(), 'jev': Counter()} for st in stage_names}
     pairs = {}
     disagree, other_configs = [], Counter()
     for s, inp in book.inputs.items():
         res = book.results[s]
-        for p in R.PROVIDERS:
+        for p in models:
             other_configs[p] += len(set((res.get('results', {}).get(p) or {})) - {cfg[p]})
         daily, published = _daily_items(datadir, s), _published_guids(html_root, s)
         for r in inp['rows']:
-            hv = R.verdict_of(res, 'haiku', cfg['haiku'], r['key']) or {}
+            hv = R.verdict_of(res, primary, cfg[primary], r['key']) or {}
             jv = R.verdict_of(res, 'jev', cfg['jev'], r['key']) or {}
             h, j = hv.get('label'), jv.get('label')
-            for p, v in (('haiku', hv), ('jev', jv)):
+            for p, v in ((primary, hv), ('jev', jv)):
                 coverage[p]['done' if v else 'missing'] += 1
                 if v:
                     actual[p][v.get('model')] += 1
@@ -316,17 +370,17 @@ def build_report(datadir, html_root='.', since=None, until=None, haiku_model=Non
                 if flags[st]:
                     stages[st] += 1
                     by_stage[st]['regex'][r['regex_region']] += 1
-                    by_stage[st]['haiku'][h or 'missing'] += 1
+                    by_stage[st][primary][h or 'missing'] += 1
                     by_stage[st]['jev'][j or 'missing'] += 1
             # 일치율은 실제 모델별로 나눈다 — 별칭이 움직이면 다른 실험이다(#4)
             # 정규식 쪽은 기준선 지문으로도 나눈다 — 정규식이 바뀐 날과 섞지 않는다(재검토 #4)
             hm, jm, fp = hv.get('model'), jv.get('model'), inp.get('regex_fp') or 'unknown'
-            pairs.setdefault(('regex~haiku', f'{hm}|regex:{fp}'), []).append((r['regex_region'], R.binary(h)))
+            pairs.setdefault((f'regex~{primary}', f'{hm}|regex:{fp}'), []).append((r['regex_region'], R.binary(h)))
             pairs.setdefault(('regex~jev', f'{jm}|regex:{fp}'), []).append((r['regex_region'], R.binary(j)))
-            pairs.setdefault(('haiku~jev', f'{hm}|{jm}'), []).append((h, j))
+            pairs.setdefault((f'{primary}~jev', f'{hm}|{jm}'), []).append((h, j))
             if len({x for x in (r['regex_region'], R.binary(h), R.binary(j)) if x}) > 1 or (h and j and h != j):
                 disagree.append({'session': s, 'title': r['title'], 'regex': r['regex_region'],
-                                 'regex_category': r.get('regex_category'), 'haiku': h, 'jev': j,
+                                 'regex_category': r.get('regex_category'), primary: h, 'jev': j,
                                  'jev_p': (R.verdict_of(res, 'jev', cfg['jev'], r['key']) or {}).get('p'),
                                  'chosen': r.get('collector_chosen'), 'published': flags['published']})
     agreement = {}
@@ -336,7 +390,7 @@ def build_report(datadir, html_root='.', since=None, until=None, haiku_model=Non
             agreement[f'{name} [{model}]'] = c
     return {'sessions': list(book.inputs), 'bad': book.bad, 'no_capture': no_capture,
             'incomplete_collection': incomplete, 'cohorts': dict(cohorts),
-            'models': {'haiku': haiku_model, 'jev': jev_model}, 'config': cfg,
+            'models': models, 'config': cfg,
             'actual_models': {p: dict(c) for p, c in actual.items()},
             'other_configs': dict(other_configs), 'coverage': coverage, 'stale_rows': stale,
             'stages': {st: stages[st] for st in stage_names},
@@ -345,6 +399,7 @@ def build_report(datadir, html_root='.', since=None, until=None, haiku_model=Non
 
 
 def print_report(rep):
+    primary = 'codex' if 'codex' in rep['models'] else 'haiku'
     print(f"세션 {len(rep['sessions'])}개 · 코호트 {rep['cohorts']} · 읽지 못한 세션 {rep['bad'] or '없음'}")
     print(f"캡처 없음 {rep['no_capture'] or '없음'} · 수집 미완주 {rep['incomplete_collection'] or '없음'}"
           f" · 제목이 바뀐 행 {rep['stale_rows']}")
@@ -352,10 +407,10 @@ def print_report(rep):
         other = rep['other_configs'].get(p)
         print(f"  {p} ({rep['models'][p]}): 판정 {c['done']} · 빠짐 {c['missing']} · 실제 모델 "
               f"{rep['actual_models'][p] or '-'}" + (f' · 다른 설정 묶음 {other}' if other else ''))
-    print('단계별 — 캡처된 비공식 코호트 안의 수 (정규식 지역 / Haiku / Jev):')
+    print(f'단계별 — 캡처된 비공식 코호트 안의 수 (정규식 지역 / {primary.title()} / Jev):')
     for st, n in rep['stages'].items():
         d = rep['by_stage'][st]
-        print(f"  {st:16s} {n:4d}  regex {d['regex']}  haiku {d['haiku']}  jev {d['jev']}")
+        print(f"  {st:16s} {n:4d}  regex {d['regex']}  {primary} {d[primary]}  jev {d['jev']}")
     print('일치율 — 정확도가 아니다(셋이 같이 틀린 행은 보이지 않는다):')
     for k, a in rep['agreement'].items():
         rate = f"{a['agree'] / a['n']:.0%}" if a['n'] else '-'
@@ -363,7 +418,7 @@ def print_report(rep):
     print(f"불일치 {len(rep['disagreements'])}건:")
     for d in rep['disagreements']:
         mark = '발행' if d['published'] else ('확정' if d['chosen'] else '')
-        print(f"  {d['session']} [{mark:2s}] regex={d['regex']} haiku={d['haiku']} jev={d['jev']} {d['title']}")
+        print(f"  {d['session']} [{mark:2s}] regex={d['regex']} {primary}={d[primary]} jev={d['jev']} {d['title']}")
 
 
 # ── CLI ──────────────────────────────────────────────────────────────────
@@ -371,7 +426,6 @@ def _commit():
     """정규식 기준선을 알아볼 커밋 — Actions 는 GITHUB_SHA, 로컬은 HEAD."""
     if os.environ.get('GITHUB_SHA'):
         return os.environ['GITHUB_SHA']
-    import subprocess
     try:
         return subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True,
                               cwd=os.path.dirname(os.path.abspath(__file__)), timeout=10).stdout.strip() or None
@@ -396,13 +450,15 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('classify')
     c.add_argument('--datadir', default='japan/data')
-    c.add_argument('--providers', default='haiku,jev')
+    c.add_argument('--providers', default='haiku,jev',
+                   help='기본 haiku,jev. 비공개 Codex 시험은 NEWS_SUMMARY_PROVIDER=codex와 --providers codex를 함께 지정한다.')
     r = sub.add_parser('report')
     r.add_argument('--datadir', default='japan/data')
     r.add_argument('--html-root', default='.')
     r.add_argument('--since')
     r.add_argument('--until')
     r.add_argument('--json', action='store_true')
+    r.add_argument('--with-codex', action='store_true', help='현재 Codex CLI 버전의 판정과 Jev·정규식을 비교한다.')
     r.add_argument('--haiku-model')
     r.add_argument('--jev-model')
     b = sub.add_parser('bootstrap')
@@ -413,20 +469,30 @@ def main(argv=None):
     if args.cmd == 'bootstrap':
         return bootstrap(args.datadir, args.session, args.force)
     if args.cmd == 'report':
-        rep = build_report(args.datadir, args.html_root, args.since, args.until,
-                           haiku_model=args.haiku_model, jev_model=args.jev_model)
+        try:
+            rep = build_report(args.datadir, args.html_root, args.since, args.until,
+                               haiku_model=args.haiku_model, jev_model=args.jev_model, with_codex=args.with_codex)
+        except ConfigurationError as exc:
+            ap.error(str(exc))
         if args.json:
             print(json.dumps(rep, ensure_ascii=False, indent=2))
         else:
             print_report(rep)
         return 0
-    out = classify(args.datadir, providers=tuple(p for p in args.providers.split(',') if p))
+    try:
+        out = classify(args.datadir, providers=tuple(p for p in args.providers.split(',') if p))
+    except ConfigurationError as exc:
+        ap.error(str(exc))
     if out['bad_inputs']:
         print(f"읽지 못한 입력·판정 파일: {', '.join(out['bad_inputs'])}", file=sys.stderr)
-    for p in R.PROVIDERS:
+    for p in R.SUPPORTED:
         if p in out:
             st = out[p]
             print(f"{p}: 판정 {st['done']} · 끝 {st['stopped']} · 오류 {st['errors'] or '없음'}")
+    if out.get('haiku', {}).get('stopped') == 'codex_env':
+        return 1
+    if 'codex' in out and (out['bad_inputs'] or out['codex']['stopped'] != 'complete' or out['codex']['errors']):
+        return 1
     return 0
 
 
