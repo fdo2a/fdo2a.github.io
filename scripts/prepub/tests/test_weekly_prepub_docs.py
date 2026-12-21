@@ -152,5 +152,5 @@ def test_japan_regular_codex_route_is_explicit_and_checked_before_push():
     route = _sec(doc, "### 정기 발행", "### 기존 작성")
     assert "config/weekly_roles.json" in route and "jp-weekly" in route
     assert "start jp-weekly" in route and "finish jp-weekly" in route
-    assert "--reviewer claude" in route and "posts.json" in route
+    assert "--reviewer codex" in route and "posts.json" in route
     assert route.index("staged jp-weekly") < route.index("committed jp-weekly") < route.index("git push")

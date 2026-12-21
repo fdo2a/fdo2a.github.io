@@ -243,7 +243,8 @@ def _revision(packet):
             or sha256(files["first.html"].encode()).hexdigest() != rev["first_ever_sha256"]
             or sha256(files["draft.html"].encode()).hexdigest() != status["source_html_sha256"]
             or status["state"] != "reviewed" or result["status"] != "reviewed"
-            or result["reviewer"] != "claude" or status["reviewer"] != "claude"
+            or result["reviewer"] != "codex" or status["reviewer"] != "codex"
+            or result.get("model") != "gpt-6.3-astra" or status.get("review_model") != "gpt-6.3-astra"
             or status["section"] != "us" or status["date"] != packet["day"]
             or any(result[k] != status[k] for k in ("request_id", "draft_sha"))
             or not result["review"].strip() or not rev["facts"].strip()

@@ -1,4 +1,4 @@
-name: Retry gate (routine fire on DUE)
+name: Retry gate (Codex subscription)
 
 # 재시도 루틴의 판정(routine_due.py)을 여기서 돌리고, DUE 이고 그 세션 본 런 뒤일 때만 그 루틴의 API 트리거를 친다.
 # 판정이 DONE·BUSY·WAIT·SKIP 이면 클라우드 세션이 뜨지 않는다. 루틴 프롬프트의 Step 1 재판정은 그대로다.
@@ -37,7 +37,7 @@ on:
         type: string
         required: false
       mode:
-        description: 'check = 판정만, gate = DUE 면 발화, force = 판정과 무관하게 발화(토큰 시험)'
+        description: 'check = 판정만, gate = DUE 면 발화, force = 발행 없는 Codex 연결 시험'
         type: choice
         options: [check, gate, force]
         default: check
@@ -96,8 +96,8 @@ jobs:
           fetch-depth: 0
       - name: Check Korean publication after scheduled collection
         env:
+          COLLECT_DISPATCH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
           RETRY_GATE_LIVE: ${{ vars.RETRY_GATE_LIVE }}
-          ROUTINE_FIRE_TOKEN_KR: ${{ secrets.ROUTINE_FIRE_TOKEN_KR }}
         run: python3 scripts/ci/retry_gate.py --kinds kr --mode gate
 
   gate:
@@ -112,18 +112,14 @@ jobs:
           # KR 뉴스 글 판정이 브리프를 처음 넣은 커밋을 이력에서 찾는다 — 얕은 clone 에서는 틀린 커밋을 집는다.
           fetch-depth: 0
       - name: Judge and fire
-        # 표준 라이브러리만(pip 없음). 토큰은 루틴마다 하나 — 웹 화면에서 만든 값을 레포 비밀값에 넣는다.
+        # 표준 라이브러리만(pip 없음). 구독 로그인은 비공개 실행기에만 둔다.
         env:
           RELEASED: ${{ inputs.released }}
           SCHEDULE: ${{ github.event.schedule }}
           KINDS: ${{ github.event_name == 'push' && 'us,kr,jp_daily,weekly,japan' || github.event.inputs.kinds }}
           MODE: ${{ github.event_name == 'push' && 'gate' || github.event.inputs.mode }}
+          COLLECT_DISPATCH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
           RETRY_GATE_LIVE: ${{ vars.RETRY_GATE_LIVE }}
-          ROUTINE_FIRE_TOKEN_US: ${{ secrets.ROUTINE_FIRE_TOKEN_US }}
-          ROUTINE_FIRE_TOKEN_KR: ${{ secrets.ROUTINE_FIRE_TOKEN_KR }}
-          ROUTINE_FIRE_TOKEN_JP_DAILY: ${{ secrets.ROUTINE_FIRE_TOKEN_JP_DAILY }}
-          ROUTINE_FIRE_TOKEN_JAPAN: ${{ secrets.ROUTINE_FIRE_TOKEN_JAPAN }}
-          ROUTINE_FIRE_TOKEN_WEEKLY: ${{ secrets.ROUTINE_FIRE_TOKEN_WEEKLY }}
         run: |
           if [ -n "$SCHEDULE" ]; then
             python3 scripts/ci/retry_gate.py --schedule "$SCHEDULE"

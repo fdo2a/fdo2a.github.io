@@ -101,8 +101,8 @@ def test_exact_kind_only_after_main(kind, name, key, utc, repo, monkeypatch):
         status = 200
     def run(at, line, token=sent[0][1], mode='gate'):
         return gate.main(['--kinds', kind, '--mode',mode,'--released',token],
-                         env={gate.ROUTINES[kind][1]:'x'}, run_due=lambda k:line,
-                         opener=lambda *a, **kw: calls.append(a) or Resp(b'{"type":"routine_fire","claude_code_session_id":"x"}'),
+                         env={gate.TOKEN_PREFIX:'x'}, run_due=lambda k:line,
+                         opener=lambda *a, **kw: calls.append(a) or Resp(b'{"workflow_run_id":12}'),
                          now=datetime(2026,12,*at,tzinfo=timezone.utc),
                          holidays={'us':(), 'kr':(), 'jp':()})
     assert run(utc, line) == 0 and len(calls) == 1

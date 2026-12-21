@@ -212,10 +212,10 @@ def test_actual_revision_preserves_research(tmp_path, tree, monkeypatch, enabled
     draft = b'approved'
     approved = {'first.html':draft, 'draft.html':draft,
                 'macro_next.json':json.dumps({'report_date':DAY}).encode()}
-    status = dict(reviewer='claude', section='us', date=DAY, state='reviewed', request_id='r',
+    status = dict(reviewer='codex', review_model="gpt-6.3-astra", section='us', date=DAY, state='reviewed', request_id='r',
                   draft_sha='hash',source_html_sha256=d.digest(draft))
     manifest = json.dumps(dict(data_commit=pin,request_id='r',source_html_sha256=d.digest(draft)))
-    result = dict(status='reviewed',reviewer='claude',request_id='r',draft_sha='hash',
+    result = dict(status='reviewed',reviewer='codex', model="gpt-6.3-astra",request_id='r',draft_sha='hash',
                   manifest_sha256=d.digest(manifest.encode()),review='check')
     box = tmp_path/'review'
     (box/'bundle').mkdir(parents=True)

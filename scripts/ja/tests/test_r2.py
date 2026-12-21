@@ -142,12 +142,12 @@ def test_before_hook_can_stop_a_codex_translation(monkeypatch):
         T.call("p", {}, {}, "medium", run=lambda *a, **k: pytest.fail("불렀다"))
 
 
-def test_claude_review_is_counted_even_when_it_fails(monkeypatch):
+def test_codex_review_is_counted_even_when_it_fails(monkeypatch):
     seen = []
     monkeypatch.setattr(T, "ON_CALL", lambda *a: seen.append(a[:2]))
 
     def fake_run(args, **kw):
-        assert args[1] == "-p" and "--json-schema" in args
+        assert args[1] == "exec" and "--output-schema" in args
         return subprocess.CompletedProcess(args, 1, stdout="", stderr="boom")
     with pytest.raises(RV.ReviewFailed):
         RV._call("p", run=fake_run, timeout=5)

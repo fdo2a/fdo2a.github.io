@@ -120,7 +120,7 @@ class FakeGh:
 
 
 def test_wait_returns_the_matching_result():
-    gh = FakeGh([None, {'request_id': 'r', 'draft_sha': 's', 'status': 'reviewed', 'review': 'ok'}])
+    gh = FakeGh([None, {'request_id': 'r', 'draft_sha': 's', 'status': 'reviewed', 'review': 'ok', 'model': 'gpt-6.3-astra', 'reviewer': 'codex'}])
     t = [0]
     state, res = submit.wait('r', 's', 600, run=gh, sleep=lambda s: t.__setitem__(0, t[0] + s),
                              clock=lambda: t[0])
@@ -268,14 +268,14 @@ def test_upload_recovers_a_confirmed_commit_when_push_response_is_lost(b, tmp_pa
     assert len(pushes) == 1
 
 
-def test_dispatch_and_wait_bind_the_requested_claude_reviewer():
+def test_dispatch_and_wait_bind_the_requested_codex_reviewer():
     gh = FakeGh([{}])
-    submit.dispatch(RID, DRAFT_SHA, run=gh, reviewer='claude')
-    assert any(part.endswith('/claude-prepub-review.yml/dispatches') for part in gh.calls[0])
-    assert 'inputs[deliver]=true' in gh.calls[0]
+    submit.dispatch(RID, DRAFT_SHA, run=gh, reviewer='codex')
+    assert any(part.endswith('/review.yml/dispatches') for part in gh.calls[0])
+    assert 'inputs[deliver]=true' not in gh.calls[0]
 
     matching = {'request_id': RID, 'draft_sha': DRAFT_SHA, 'status': 'reviewed'}
-    for provider, expected in (({}, 'mismatch'), ({'reviewer': 'claude'}, 'reviewed')):
+    for provider, expected in (({}, 'mismatch'), ({'reviewer':'claude'}, 'mismatch'), ({'reviewer':'codex'}, 'mismatch'), ({'reviewer':'codex','model':'gpt-6.3-astra'},'reviewed')):
         state, _ = submit.wait(RID, DRAFT_SHA, 30, run=FakeGh([matching | provider]),
-                               clock=lambda: 0, reviewer='claude')
+                               clock=lambda: 0, reviewer='codex')
         assert state == expected

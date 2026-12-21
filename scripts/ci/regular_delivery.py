@@ -1,5 +1,6 @@
 """Receive Korean daily and both independent news posts. Never publish here."""
 import argparse
+import os
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -31,7 +32,7 @@ def digest(data):
 
 
 def lock_file(market):
-    return Path(f"/tmp/{market}-lock-key")
+    return Path(os.environ.get("TMPDIR", "/tmp") if os.getenv("REPORT_RETRY_CHANNEL") else "/tmp") / f"{market}-lock-key"
 
 
 def compatible(kind, pin, remote):
@@ -286,7 +287,8 @@ def confirm(kind, day, expected, read):
     counts = [rec.get(key) for key in ("facts_applied", "facts_rejected", "accuracy_findings")]
     if (any(type(n) is not int or n < 0 for n in counts) or counts[0] or counts[1] < counts[2]
             or rec.get("date") != day or rec.get("section") != kind or rec.get("state") != "reviewed"
-            or rec.get("author") != "codex" or rec.get("reviewer") != "claude"
+            or rec.get("author") != "codex" or rec.get("reviewer") != "codex"
+            or rec.get("review_model") != "gpt-6.3-astra"
             or rec.get("facts_done") is not True or rec.get("final_sha256") != expected[post]):
         raise Hold("Missing independent approval")
     if kind != "kr-news":

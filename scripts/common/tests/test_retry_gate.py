@@ -200,9 +200,8 @@ def test_every_kind_has_a_routine_and_a_secret_in_the_workflow():
     step_env = {}
     for step in doc['jobs']['gate']['steps']:
         step_env.update(step.get('env') or {})
-    for kind, (trig, secret) in rg.ROUTINES.items():
-        assert trig.startswith('trig_')
-        assert step_env.get(secret) == '${{ secrets.%s }}' % secret
+    assert step_env['COLLECT_DISPATCH_TOKEN'] == '${{ secrets.COLLECT_DISPATCH_TOKEN }}'
+    assert 'ROUTINE_FIRE_TOKEN' not in text
     assert set(rg.ROUTINES) == {k for kinds in rg.SLOTS.values() for k in kinds}
 
 
@@ -220,7 +219,7 @@ def test_workflow_is_read_only_full_history_and_has_no_expressions_in_comments()
 
 # ── 실행: 판정 줄을 받아 쏘거나 말거나, 실패는 빨갛게 ─────────────────────────────────
 
-OK_BODY = json.dumps({'type': 'routine_fire', 'claude_code_session_id': 'session_x'}).encode()
+OK_BODY = b'{"workflow_run_id":123}'
 
 
 class FakeResp(io.BytesIO):
@@ -250,7 +249,7 @@ def _run(monkeypatch, lines, env=None, now=LATE, argv=None, fire_exc=None):
 
     out = io.StringIO()
     code = rg.main(argv or ['--schedule', '30 0,2,5,8,11,14,17 * * 2-6'],
-                   env=env if env is not None else {'ROUTINE_FIRE_TOKEN_US': 'sk-ant-oat01-SECRET'},
+                   env=env if env is not None else {'COLLECT_DISPATCH_TOKEN': 'sk-ant-oat01-SECRET'},
                    run_due=due, opener=opener, now=now, holidays=NO_HOL, out=out)
     return code, calls, out.getvalue()
 
@@ -259,14 +258,10 @@ def test_main_fires_on_due_with_the_documented_request(monkeypatch):
     code, calls, text = _run(monkeypatch, {'us': 'DUE 2026-11-18 미발행: news/2026-11-18.html'})
     assert code == 0 and len(calls) == 1
     req = calls[0]
-    assert req.full_url == ('https://api.anthropic.com/v1/claude_code/routines/'
-                            f'{rg.ROUTINES["us"][0]}/fire')
+    assert req.full_url == 'https://api.github.com/repos/fdo2a/review-runner/actions/workflows/astra-retry.yml/dispatches'
     assert req.get_method() == 'POST'
-    h = {k.lower(): v for k, v in req.header_items()}
-    assert h['authorization'] == 'Bearer sk-ant-oat01-SECRET'
-    assert h['anthropic-beta'] == 'experimental-cc-routine-2026-04-01'
-    assert h['anthropic-version'] == '2023-06-01'
-    assert 'text' in json.loads(req.data)
+    assert json.loads(req.data) == {'ref':'main','inputs':{'kind':'us','key':'2026-11-18','probe':'false','released':''}}
+    assert req.get_header('Authorization') == 'Bearer sk-ant-oat01-SECRET'
     assert 'SECRET' not in text
 
 
@@ -291,10 +286,10 @@ def test_fire_http_error_fails_the_run(monkeypatch):
 def test_routine_due_crash_fails_without_firing_and_other_kinds_still_run(monkeypatch):
     code, calls, text = _run(
         monkeypatch, {'us': RuntimeError('boom'), 'kr': 'DUE x'},
-        env={'ROUTINE_FIRE_TOKEN_KR': 't'}, now=utc(2026, 11, 19, 12, 30),
+        env={'COLLECT_DISPATCH_TOKEN': 't'}, now=utc(2026, 11, 19, 12, 30),
         argv=['--kinds', 'us,kr', '--mode', 'gate'])
     assert code == 1
-    assert [r.full_url.split('/')[-2] for r in calls] == [rg.ROUTINES['kr'][0]]
+    assert [json.loads(r.data)['inputs']['kind'] for r in calls] == ['kr']
 
 
 def test_unknown_schedule_fails(monkeypatch):
@@ -316,7 +311,7 @@ def test_force_without_token_fails_even_before_go_live(monkeypatch):
 def test_fire_text_does_not_carry_the_verdict(monkeypatch):
     # 루틴 Step 2 는 낱말 DUE 로 멈출지 정한다 — 그 판단은 루틴 자신의 Step 1 출력만 봐야 한다.
     code, calls, _ = _run(monkeypatch, {'us': 'DUE 2026-11-18 미발행: news/2026-11-18.html'})
-    sent = json.loads(calls[0].data)['text']
+    sent = calls[0].data.decode()
     assert 'DUE' not in sent and '미발행' not in sent
 
 
@@ -367,7 +362,7 @@ def test_session_rollover_during_judgement_does_not_fire(monkeypatch):
         return FakeResp(OK_BODY)
 
     out = io.StringIO()
-    code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'ROUTINE_FIRE_TOKEN_KR': 't'},
+    code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'COLLECT_DISPATCH_TOKEN': 't'},
                    run_due=lambda k: 'DUE 2026-11-19 미발행: kr/posts/2026-11-19.html', opener=opener,
                    holidays=NO_HOL, out=out, clock=lambda: next(times))
     assert code == 0 and calls == [] and '세션이 넘어감' in out.getvalue()
@@ -378,7 +373,7 @@ def test_window_is_checked_at_the_time_after_judgement(monkeypatch):
     times = iter([utc(2026, 11, 19, 10, 59), utc(2026, 11, 19, 11, 0, 5)])
     calls = []
     out = io.StringIO()
-    rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'ROUTINE_FIRE_TOKEN_KR': 't'},
+    rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'COLLECT_DISPATCH_TOKEN': 't'},
             run_due=lambda k: 'DUE x', opener=lambda r, timeout=None: calls.append(r) or FakeResp(OK_BODY),
             holidays=NO_HOL, out=out, clock=lambda: next(times))
     assert len(calls) == 1
@@ -395,11 +390,11 @@ def test_judge_child_never_sees_fire_tokens(monkeypatch):
         seen['_had_env'] = 'env' in kw
         return R()
 
-    monkeypatch.setenv('ROUTINE_FIRE_TOKEN_US', 'sk-ant-oat01-SECRET')
+    monkeypatch.setenv('COLLECT_DISPATCH_TOKEN', 'sk-ant-oat01-SECRET')
     monkeypatch.setenv('PATH_MARKER_FOR_TEST', 'kept')
     monkeypatch.setattr(rg.subprocess, 'run', fake_run)
     assert rg.run_due('us') == 'DONE x'
-    assert seen['_had_env'] and 'ROUTINE_FIRE_TOKEN_US' not in seen and seen['PATH_MARKER_FOR_TEST'] == 'kept'
+    assert seen['_had_env'] and 'COLLECT_DISPATCH_TOKEN' not in seen and seen['PATH_MARKER_FOR_TEST'] == 'kept'
 
 
 def test_redirect_is_not_followed_and_counts_as_failure(monkeypatch):
@@ -427,8 +422,8 @@ def test_redirect_is_not_followed_and_counts_as_failure(monkeypatch):
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     try:
-        monkeypatch.setattr(rg, 'FIRE_URL', f'http://127.0.0.1:{srv.server_port}/v1/{{}}/fire')
-        status, _ = rg.fire('trig_x', 'sk-ant-oat01-SECRET', 'x', rg.DEFAULT_OPENER)
+        monkeypatch.setattr(rg, 'FIRE_URL', f'http://127.0.0.1:{srv.server_port}/dispatches')
+        status, _ = rg.fire('us', 'sk-ant-oat01-SECRET', {}, rg.DEFAULT_OPENER)
     finally:
         srv.shutdown()
     assert status == 302
@@ -444,10 +439,10 @@ def test_bad_response_shape_fails_only_that_kind(monkeypatch):
 
     out = io.StringIO()
     code = rg.main(['--kinds', 'us,kr', '--mode', 'force'],
-                   env={'ROUTINE_FIRE_TOKEN_US': 'a', 'ROUTINE_FIRE_TOKEN_KR': 'b'},
+                   env={'COLLECT_DISPATCH_TOKEN': 'a'},
                    run_due=lambda k: 'DONE x', opener=opener, now=LATE, holidays=NO_HOL, out=out)
     assert code == 1 and len(calls) == 2
-    assert 'fired trig_01NtK' in out.getvalue()
+    assert 'kr: DONE x → fire' in out.getvalue()
 
 
 # ── codex 구현 검토 2회차 지적 ────────────────────────────────────────────────
@@ -462,18 +457,18 @@ def test_no_fire_within_margin_of_session_boundary():
                                   b'{"type":"routine_fire","claude_code_session_id":7}'])
 def test_success_needs_the_documented_response(monkeypatch, body):
     out = io.StringIO()
-    code = rg.main(['--kinds', 'us', '--mode', 'force'], env={'ROUTINE_FIRE_TOKEN_US': 'a'},
+    code = rg.main(['--kinds', 'us', '--mode', 'force'], env={'COLLECT_DISPATCH_TOKEN': 'a'},
                    run_due=lambda k: 'DONE x', opener=lambda r, timeout=None: FakeResp(body),
                    now=LATE, holidays=NO_HOL, out=out)
     assert code == 1 and 'fired' not in out.getvalue()
 
 
 def test_tokens_leave_the_process_environment(monkeypatch):
-    monkeypatch.setenv('ROUTINE_FIRE_TOKEN_US', 'sk-ant-oat01-SECRET')
+    monkeypatch.setenv('COLLECT_DISPATCH_TOKEN', 'sk-ant-oat01-SECRET')
     seen = []
 
     def due(kind):
-        seen.append(os.environ.get('ROUTINE_FIRE_TOKEN_US'))
+        seen.append(os.environ.get('COLLECT_DISPATCH_TOKEN'))
         return 'DUE x'
 
     calls = []
@@ -518,21 +513,15 @@ def test_stale_holiday_calendar_does_not_fire_before_the_main_run(monkeypatch):
     assert rg.action('kr', 'DUE x', now, stale, 'gate')[0] == 'fire'      # 옛 달력으로 보면 쏜다 — 막아야 할 경로
     calls = []
     out = io.StringIO()
-    code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'ROUTINE_FIRE_TOKEN_KR': 't'},
+    code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'COLLECT_DISPATCH_TOKEN': 't'},
                    run_due=lambda k: fetched.append(k) or 'DUE 2026-11-19 미발행: kr/posts/2026-11-19.html',
                    opener=lambda r, timeout=None: calls.append(r) or FakeResp(OK_BODY), now=now, out=out)
     assert code == 0 and calls == [] and 'early' in out.getvalue()
 
 
-def test_session_id_only_needs_to_be_a_non_empty_string(monkeypatch):
-    # 문서의 예시는 `session_…` 이지만 접두사는 계약이 아니다 — 접두사가 바뀌면 떴는데 빨갛게 읽는다.
-    for body, want in ((b'{"type":"routine_fire","claude_code_session_id":"cse_01abc"}', 0),
-                       (b'{"type":"routine_fire","claude_code_session_id":""}', 1)):
-        out = io.StringIO()
-        code = rg.main(['--kinds', 'us', '--mode', 'force'], env={'ROUTINE_FIRE_TOKEN_US': 'a'},
-                       run_due=lambda k: 'DONE x', opener=lambda r, timeout=None, b=body: FakeResp(b),
-                       now=LATE, holidays=NO_HOL, out=out)
-        assert code == want, body
+def test_force_probe_cannot_publish(monkeypatch):
+    code, calls, _ = _run(monkeypatch, {'us':'DONE x'}, argv=['--kinds','us','--mode','force'])
+    assert code==0 and json.loads(calls[0].data)['inputs']['probe']=='true'
 
 
 def test_spec_lists_the_backstop_crons_from_code():
@@ -563,7 +552,7 @@ def test_boundary_guard_uses_the_clock_after_holiday_lookup(monkeypatch):
     monkeypatch.setattr(rg, 'load_holidays', hol)
     calls = []
     out = io.StringIO()
-    code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'ROUTINE_FIRE_TOKEN_KR': 't'}, run_due=due,
+    code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'COLLECT_DISPATCH_TOKEN': 't'}, run_due=due,
                    opener=lambda r, timeout=None: calls.append(r) or FakeResp(OK_BODY),
                    out=out, clock=lambda: t['now'])
     assert code == 0 and calls == [] and 'boundary' in out.getvalue()
@@ -605,7 +594,7 @@ def test_held_is_weekly_wait_only():
 
 
 def test_main_ends_red_on_a_held_week_and_fires_nothing(monkeypatch):
-    env = {'ROUTINE_FIRE_TOKEN_WEEKLY': 'sk-ant-oat01-SECRET', 'RETRY_GATE_LIVE': 'true'}
+    env = {'COLLECT_DISPATCH_TOKEN': 'sk-ant-oat01-SECRET', 'RETRY_GATE_LIVE': 'true'}
     code, calls, out = _run(monkeypatch, {'weekly': HELD}, env=env, now=utc(2026, 11, 21, 9, 22), argv=WEEKLY_SLOT)
     assert code == 1 and not calls
     assert '::error::retry-gate weekly: ' + HELD in out and '묶였다' in out
@@ -672,6 +661,6 @@ def test_kr_scheduled_collection_uses_only_existing_due_gate():
         assert check in job['if']
     assert job['steps'][0]['with'] == {'ref': 'main', 'fetch-depth': 0}
     step = job['steps'][1]
-    assert set(step['env']) == {'ROUTINE_FIRE_TOKEN_KR', 'RETRY_GATE_LIVE'}
+    assert set(step['env']) == {'COLLECT_DISPATCH_TOKEN', 'RETRY_GATE_LIVE'}
     assert step['run'] == 'python3 scripts/ci/retry_gate.py --kinds kr --mode gate'
     assert "github.event_name != 'workflow_run'" in doc['jobs']['gate']['if']

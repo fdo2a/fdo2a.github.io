@@ -16,12 +16,13 @@ def test_distinct_regular_kinds(kind):
     assert us.WORKER_FILES==wire.WORKER_FILES
 
 @pytest.mark.parametrize("kind", ["kr","us-news","kr-news"])
-@pytest.mark.parametrize("bad", [None, "author","reviewer","sha","verification","evidence"])
+@pytest.mark.parametrize("bad", [None, "author","reviewer","model","sha","verification","evidence"])
 def test_final_bytes(kind,bad):
     path=d.report_path(kind,DAY)
     digest=sha256(b'article').hexdigest()
     record=dict(section=kind, date=DAY, author="claude" if bad=="author" else "codex",
-                reviewer="codex" if bad=="reviewer" else "claude", state="reviewed",
+                reviewer="claude" if bad=="reviewer" else "codex", state="reviewed",
+                review_model="old" if bad=="model" else "gpt-6.3-astra",
                 facts_done=True, facts_applied=0, facts_rejected=1, accuracy_findings=1, final_sha256="x" if bad=="sha" else digest)
     check=dict(market=kind,date=DAY,post=dict(path=path,sha256=digest),inputs=dict(files=[]),
                summary=dict(verified=True,publish_ok=bad!="verification"))
@@ -166,7 +167,7 @@ def test_korean_collection_overlap(tmp_path, monkeypatch, kind):
 def test_missing_or_inconsistent_review(changes):
     post = d.report_path("kr-news", DAY)
     digest = d.digest(b"post")
-    rec = dict(section="kr-news", date=DAY, author="codex", reviewer="claude", state="reviewed",
+    rec = dict(section="kr-news", date=DAY, author="codex", reviewer="codex", review_model="gpt-6.3-astra", state="reviewed",
                facts_done=True, final_sha256=digest, facts_applied=0, facts_rejected=1, accuracy_findings=1)
     payload = None if changes is None else json.dumps({**rec, **changes}).encode()
     with pytest.raises(Hold):
@@ -255,7 +256,7 @@ def test_kr_contested_matches_publication_tree(current, recorded):
     files = [{"ref": "repo:" + name, "sha256": d.digest(b"none")}] if recorded else []
     checks = dict(market="kr", date=DAY, post=dict(path=post, sha256=article),
                   summary=dict(verified=True, publish_ok=True), inputs=dict(files=files))
-    review = dict(section="kr", date=DAY, author="codex", reviewer="claude", state="reviewed",
+    review = dict(section="kr", date=DAY, author="codex", reviewer="codex", review_model="gpt-6.3-astra", state="reviewed",
                   facts_done=True, facts_applied=0, facts_rejected=0, accuracy_findings=0, final_sha256=article)
     data = {post: b"article", name: current, f"verification/kr/{DAY}.json": json.dumps(checks),
             f"reviews/prepublish/kr/{DAY}.json": json.dumps(review)}

@@ -96,7 +96,7 @@ def work(root, request, scratch, out, *, models=None):
     daily = N.load_daily(frozen, session, packet, previous_macro(root, run_dir, rec, session))
     out.mkdir(mode=0o700)
     print("JP_NATIVE_STAGE authoring", flush=True)
-    flow.build(daily, out, models or flow.Models(out, subscription_token=os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")),
+    flow.build(daily, out, models or flow.Models(out),
                rec["input_commit"], request=identity(request))
 
 
@@ -123,7 +123,7 @@ def accept(run_dir, request, incoming, *, root=ROOT):
     gates = json.loads((run_dir / "gates.json").read_bytes())
     flow.write_json(run_dir / "prepub_record.json", {
         "section": "jp", "date": session, "state": "reviewed", "facts_done": True,
-        "final_sha256": gates["html_sha256"], "reviewer": "claude",
+        "final_sha256": gates["html_sha256"], "reviewer": "codex", "review_model": "gpt-6.3-astra",
         "workflow": "jp-native", "input_commit": request["input_commit"],
         "schedule_run_id": request["schedule_run_id"], "script_commit": request["script_commit"],
         "japanese_sha256": gates["native"]["ja_sha256"],

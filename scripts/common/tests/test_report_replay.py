@@ -42,11 +42,11 @@ def test_retry_reuses_first_draft_and_fresh_evidence(tmp_path, monkeypatch):
         assert (cwd / "trial/first.html").read_text() == "first"
         return replay.subprocess.CompletedProcess(cmd, int((cwd / "trial/draft.html").read_text() == "first"))
     monkeypatch.setattr(replay.subprocess, "run", check)
-    monkeypatch.setattr(replay.claude_review, "review", lambda *a, **kw: {"verdict": "approved", "findings": []})
+    monkeypatch.setattr(replay.astra_review, "review", lambda *a, **kw: {"verdict": "approved", "findings": []})
     out = tmp_path / "trial"
     replay.replay(tmp_path, "jp-weekly", "2026-W50", "ref", out, 10, 2)
     proof = json.loads((out / "replay.json").read_bytes())
-    assert proof["attempt"] == 2 and proof["reviewer"] == "claude"
+    assert proof["attempt"] == 2 and proof["reviewer"] == "codex"
     assert proof["first_sha256"] == replay.hashlib.sha256(b"first").hexdigest()
     assert proof["draft_sha256"] == replay.hashlib.sha256(b"corrected").hexdigest()
 
@@ -65,7 +65,7 @@ def test_replay_does_not_accept_an_incomplete_approval(tmp_path, monkeypatch):
     monkeypatch.setattr(replay, "unpack", lambda *a: None)
     monkeypatch.setattr(replay, "hide_publication", lambda *a: None)
     monkeypatch.setattr(replay.subprocess, "run", lambda *a, **kw: replay.subprocess.CompletedProcess([], 0))
-    monkeypatch.setattr(replay.claude_review, "review", lambda *a, **kw: {"verdict": "approved"})
+    monkeypatch.setattr(replay.astra_review, "review", lambda *a, **kw: {"verdict": "approved"})
     with pytest.raises(ValueError, match="review"):
         replay.private_review(tmp_path, "base", "jp-weekly", "2026-W50", "post.html",
                               b"draft", tmp_path / "work", tmp_path, 30, "cutoff", b"first")
@@ -139,7 +139,7 @@ def test_review_and_revision_see_bounded_failures_even_before_long_logs(tmp_path
     def review(work, prompt, **kwargs):
         assert "bad paragraph" in prompt and "noisy success" not in prompt
         return {"verdict": "changes_required", "findings": ["bad paragraph"]}
-    monkeypatch.setattr(replay.claude_review, "review", review)
+    monkeypatch.setattr(replay.astra_review, "review", review)
     replay.private_review(tmp_path, "base", "jp-weekly", "2026-W50", "post.html",
                           b"draft", tmp_path / "work", tmp_path, 30, "cutoff", b"first")
     assert "bad paragraph" in (tmp_path / "failures.log").read_text()
@@ -176,7 +176,7 @@ def test_unconfirmed_news_cannot_pass(kind, tmp_path, monkeypatch):
         assert ("wider group" in prompt) == (kind == "kr-news")
         assert "lead with a specific verified action" not in prompt
         return {"verdict":"approved","findings":[],"articles":[]}
-    monkeypatch.setattr(replay.claude_review, "review", review)
+    monkeypatch.setattr(replay.astra_review, "review", review)
     checks, _, _ = replay.private_review(tmp_path, "base", kind, "2026-12-14", "post.html",
                                          "확인필요".encode(), tmp_path / "work", tmp_path, 30, "cutoff", b"first")
     assert checks["unconfirmed"] == 1
@@ -409,7 +409,7 @@ def test_daily_approval_rechecks_only_the_eligible_draft(tmp_path, monkeypatch, 
         if len(calls) == 1 or failure == "invalid":
             raise replay.QuoteMismatch(1, "excerpt")
     monkeypatch.setattr(replay, "validate_evidence", check)
-    monkeypatch.setattr(replay.claude_review, "review", review)
+    monkeypatch.setattr(replay.astra_review, "review", review)
     def run():
         return replay.review_once_or_recheck(tmp_path, "base", "kr", "2026-12-14", "post.html",
                                             b"draft", tmp_path / "source", tmp_path, 420, "cutoff", b"draft",
@@ -453,16 +453,16 @@ def test_us_snapshot_read_denial_is_never_an_approval(tmp_path, monkeypatch, cas
         seen.append((work, kw["timeout"]))
         clock[0] += 280 if case == "time" else 50
         if case == "unrelated":
-            raise replay.claude_review.ReviewError("stop")
+            raise replay.astra_review.ReviewError("stop")
         if len(seen) == 1 or case == "repeat":
-            raise replay.claude_review.ReadDenied("read denied")
+            raise replay.astra_review.ReadDenied("read denied")
         verdict = "insufficient_evidence" if case == "missing" else "approved"
         return dict(verdict=verdict, findings=[], evidence=[])
     def validate(*args):
         if case == "quote":
             raise replay.QuoteMismatch(1, "claim")
     monkeypatch.setattr(replay, "validate_evidence", validate)
-    monkeypatch.setattr(replay.claude_review, "review", review)
+    monkeypatch.setattr(replay.astra_review, "review", review)
     def invoke():
         return replay.review_once_or_recheck(
             tmp_path, "base", "us", "2026-12-15", "post", b"draft", tmp_path / "work",
@@ -471,10 +471,10 @@ def test_us_snapshot_read_denial_is_never_an_approval(tmp_path, monkeypatch, cas
     if case in ("clean", "missing"):
         assert invoke()[1] == ("approved" if case == "clean" else "insufficient_evidence")
     else:
-        with pytest.raises((replay.claude_review.ReviewError, replay.QuoteMismatch)) as caught:
+        with pytest.raises((replay.astra_review.ReviewError, replay.QuoteMismatch)) as caught:
             invoke()
         if case == "gate":
-            assert type(caught.value) is replay.claude_review.ReviewError
+            assert type(caught.value) is replay.astra_review.ReviewError
         assert not (tmp_path / "review.json").exists()
     retries = case in ("clean", "repeat", "quote", "missing")
     assert len(seen) == (2 if retries else 1)
@@ -488,9 +488,9 @@ def test_no_denial_retry_outside_live_us_daily(tmp_path, monkeypatch, kind, sess
     calls = []
     def blocked(*args, **kwargs):
         calls.append(args[6])
-        raise replay.claude_review.ReadDenied("read denied")
+        raise replay.astra_review.ReadDenied("read denied")
     monkeypatch.setattr(replay, "private_review", blocked)
-    with pytest.raises(replay.claude_review.ReadDenied):
+    with pytest.raises(replay.astra_review.ReadDenied):
         replay.review_once_or_recheck(tmp_path, "base", kind, "2026-12-15", "post", b"draft",
                                       tmp_path / "work", tmp_path, 420, "cutoff", b"draft",
                                       session=session)

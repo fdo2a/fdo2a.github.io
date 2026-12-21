@@ -336,7 +336,7 @@ def test_auth_trial_failing_again_rearms(env):
 
 
 @pytest.mark.parametrize("legacy", [False, True])
-def test_review_auth_stays_latched_until_claude_answers(env, legacy):
+def test_old_review_auth_is_cleared_by_successful_codex_review(env, legacy):
     def claude_expired(*args, **kwargs):
         raise AuthExpired("Please run /login", provider="claude")
 

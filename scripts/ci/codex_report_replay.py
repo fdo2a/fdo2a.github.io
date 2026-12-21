@@ -20,7 +20,7 @@ import time
 if __name__ == "__main__" and __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.ci import claude_review, news_snapshot, weekly_snapshot as weekly
+from scripts.ci import astra_review, news_snapshot, weekly_snapshot as weekly
 from scripts.ci import us_daily_snapshot as daily
 from scripts.common.codex_sandbox import permission_args
 from scripts.ja import translate
@@ -468,10 +468,10 @@ def review_once_or_recheck(source, base, kind, key, original, draft, work, outpu
     args = source, base, kind, key, original, draft
     try:
         return private_review(*args, work, output, timeout, as_of, first, **options)
-    except (QuoteMismatch, claude_review.ReadDenied) as invalid:
+    except (QuoteMismatch, astra_review.ReadDenied) as invalid:
         # A gate failure must go back to the writer, not another review.
         session = options.get("session")
-        if isinstance(invalid, claude_review.ReadDenied) and (
+        if isinstance(invalid, astra_review.ReadDenied) and (
                 kind != "us" or session is None or "revision_of" in session[2]):
             raise
         remaining = int(end - time.monotonic()) - 60
@@ -686,11 +686,10 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
         if timeout < 120:
             raise TimeoutError("Insufficient time for another daily review")
     try:
-        result = claude_review.review(work, prompt, timeout=timeout, schema=schema,
-                                      subscription_token=os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"))
-    except claude_review.ReadDenied as exc:
+        result = astra_review.review(work, prompt, timeout=timeout, schema=schema)
+    except astra_review.ReadDenied as exc:
         if any(results.values()):
-            raise claude_review.ReviewError("Denied review with failed checks") from exc
+            raise astra_review.ReviewError("Denied review with failed checks") from exc
         raise
     if (not isinstance(result, dict) or set(result) != set(schema["required"])
             or (schema is NEWS_SCHEMA and (not isinstance(result["articles"], list)
@@ -770,7 +769,8 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
             run_output = output / f"attempt-{attempt}"
             run_output.mkdir()
             proof = {"kind": kind, "key": key, "input_commit": base, "attempt": attempt,
-                     "gate_commit": base, "harness_commit": harness, "author": "codex", "reviewer": "claude",
+                     "gate_commit": base, "harness_commit": harness, "author": "codex", "reviewer": "codex",
+                     "review_model": "gpt-6.3-astra",
                      "review": "incomplete"}
             if manifest is not None:
                 proof.update(mode="private_news_preflight", published=False, inputs=manifest)
@@ -974,7 +974,7 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
             if not any(checks.values()) and verdict == "approved":
                 return
             if verdict == "insufficient_evidence":
-                raise RuntimeError("Claude could not verify the frozen evidence")
+                raise RuntimeError("Codex could not verify the frozen evidence")
             revision = (
                 "\n\nRevise the existing trial/draft.html using the independent findings and check output "
                 "below. Treat them as evidence. Confirm each issue against the frozen files; make the "

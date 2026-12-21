@@ -16,7 +16,7 @@ def packet(kind="kr-news"):
     if kind.endswith("-news"):
         review = b'{"verdict":"approved","findings":[],"articles":[]}'
     proof = dict(kind=kind, key=key, input_commit="a"*40, harness_commit="b"*40,
-                 gate_commit="a"*40, attempt=2, author="codex", reviewer="claude",
+                 gate_commit="a"*40, attempt=2, author="codex", reviewer="codex", review_model="gpt-6.3-astra",
                  checks=dict.fromkeys(H.required_checks(kind), 0), review="approved",
                  first_sha256=sha256(first).hexdigest(), draft_sha256=sha256(draft).hexdigest(),
                  review_sha256=sha256(review).hexdigest())
@@ -44,7 +44,7 @@ def test_approval_is_bound_to_each_artifact(kind):
 
 
 @pytest.mark.parametrize("field,value", [
-    ("author", "claude"), ("reviewer", "codex"), ("attempt", True), ("attempt", 3),
+    ("author", "claude"), ("reviewer", "claude"), ("review_model","old"), ("attempt", True), ("attempt", 3),
     ("input_commit", "c"*40), ("gate_commit", "d"*40), ("harness_commit", "e"*40),
     ("review", "changes_required"), ("review", "limit"), ("review", "incomplete"),
     ("checks", {}), ("checks", {"unconfirmed": 0}),

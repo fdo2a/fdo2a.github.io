@@ -99,7 +99,7 @@ class Cfg:
     start: date | None = None
     max_pages_per_tick: int = 2
     weekly_token_budget: int = 2_500_000
-    max_review_calls_per_day: int = 16    # Claude 검토+판정, KST 날짜
+    max_review_calls_per_day: int = 16    # Codex 검토+판정, KST 날짜
     windows_kst: tuple = ((10, 15), (23, 29))
     week_reset: tuple = (5, 9)       # (요일 월=0, 시) KST
     executor: str = "local"
@@ -602,7 +602,7 @@ def _ids(xs, n=5):
     return "·".join(f"#{x}" for x in xs[:n]) + (f" 외 {len(xs) - n}" if len(xs) > n else "")
 
 
-FIXED_REASON = {"review_failed": "검토 실패(Claude 응답)", "missing_units": "번역이 빠진 단위", "limit": "한도",
+FIXED_REASON = {"review_failed": "검토 실패(Codex 응답)", "missing_units": "번역이 빠진 단위", "limit": "한도",
                 "model": "모델 오류", "auth": "로그인 만료", "budget": "주간 예산", "review_cap": "하루 검토 상한", "fixed": "고정 번역 지적",
                 "news_lang": "원문 언어 불확실", "news_malformed": "뉴스 항목 꼴", "error": "처리 오류"}
 
@@ -728,12 +728,12 @@ class _Meter:
         """자식 프로세스 하나마다(`translate.ON_CALL`). 띄우기 전에 상한을 보고, 끝나면 바로 적는다."""
         t = self.t
         if phase == "before":
-            if kind == "translate" and budget_used(t.loc, t.now, t.cfg) >= t.cfg.weekly_token_budget:
+            if budget_used(t.loc, t.now, t.cfg) >= t.cfg.weekly_token_budget:
                 raise T.CapReached("budget", "주간 토큰 예산")
             n = review_calls(t.loc, t.now)
             if kind == "review" and n >= t.cfg.max_review_calls_per_day:
                 raise T.CapReached("review_cap", f"하루 검토 상한({n}/{t.cfg.max_review_calls_per_day})")
-        elif kind == "translate":
+        else:
             if usage is None:
                 tok = dict(UNKNOWN_CALL)     # 시간 초과·깨진 응답 — 쓴 양을 모른다. 0 으로 두면 예산이 샌다
             else:
@@ -742,9 +742,9 @@ class _Meter:
             self._tokens(tok)
             for k in tok:
                 self.tok[k] += tok[k]
-        else:
-            add_review_calls(t.loc, t.now, 1)
-            self.rev += 1
+            if kind == "review":
+                add_review_calls(t.loc, t.now, 1)
+                self.rev += 1
 
     @contextmanager
     def hooked(self):
@@ -786,7 +786,7 @@ class _Meter:
                 raise
             add_review_calls(self.t.loc, self.t.now, max(0, out.calls - (self.rev - before)))
             if out.calls:
-                self.answered.add("claude")
+                self.answered.add("codex")
             return out
         return call
 
@@ -832,7 +832,7 @@ class _Tick:
         until = _parse_ts(a.get("until"))
         if until:
             self.rep.auth = until.isoformat()
-            self.rep.auth_provider = a.get("provider", "claude")  # 이전 기록은 Claude 번역기에서 생겼다
+            self.rep.auth_provider = "codex"  # 이전 검토자의 만료 기록도 현재 로그인으로 재확인한다
             if until > now:
                 out.append(f"로그인 만료({_hm(until)}까지)")
             else:
@@ -1141,7 +1141,7 @@ class _Tick:
             self.add_brake(f"일본어판 한도({_hm(until)}까지)")
         if code == "auth":
             until = self.now + AUTH_HOLD
-            provider = res.detail.get("provider", "claude")
+            provider = res.detail.get("provider", "codex")
             self.loc.put("auth.json", {"since": self.now.isoformat(), "until": until.isoformat(),
                                        "provider": provider})
             self.rep.auth = until.isoformat()

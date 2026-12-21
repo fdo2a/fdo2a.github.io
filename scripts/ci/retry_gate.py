@@ -1,28 +1,6 @@
-#!/usr/bin/env python3
-"""재시도 판정 게이트 — 판정은 Actions 에서, 클라우드 세션은 DUE 일 때만 띄운다 (2026-11-19).
-
-    python3 scripts/ci/retry_gate.py --schedule '<cron 문자열>'          # 예약 실행 (github.event.schedule)
-    python3 scripts/ci/retry_gate.py --kinds us,kr [--mode check|gate|force]   # 손 실행, 기본 check
-
-재시도 루틴은 주 116회 떴고 거의 전부 `routine_due.py` → DONE 으로 8초 만에 끝났다. 그래도 매번 새 클라우드
-세션을 냈다. 여기서 같은 `routine_due.py <kind>` 를 부르고(루틴이 보는 것과 같은 한 줄), 줄이 `DUE` 로 시작하고
-그 세션 본 런 뒤일 때만 그 루틴의 API 트리거(`/fire`)를 친다. `LATE`(US 늦은 글 2026-11-27, 주간·일본 주간 2026-12-03)는
-본 런 창 없이 쏜다.
-고친 코드가 main 에 올라오면 retry-gate.yml 의 push 실행이 `--kinds us,kr,jp_daily,weekly,japan --mode gate`(KR 은 2026-11-30,
-일본 일간은 2026-12-03, 주간 둘은 2026-12-03 주간 발행 전 검토)로 틱 하나를 앞당긴다. 루틴 프롬프트의 Step 1 재판정은 그대로라
-잘못 쏜 발화는 8초짜리 no-op 이다. 이중 발화는 `run_lock.sh` 가 가른다.
-
-**창**: 예약은 2-5시간 늦게 온다(AGENTS 규칙 10). 늦은 틱이 다음 세션의 「본 런 전」 구간에 떨어지면 `routine_due`
-는 DUE 를 낸다 — 세션은 본 런보다 먼저 넘어간다(US 16:45 NY vs 본 런 16:50 — 2026-11-23, KR 16:00 KST vs 18:00). 그 세션의
-본 런 시작 + 여유 전에는 쏘지 않는다.
-
-**묶인 주간**: 주간 판정이 본 런 창(토 15:00 KST + 여유) 뒤에도 `WAIT` 면 쏘지 않고 **실행을 빨갛게 끝낸다**
-(`held`) — 집계가 주 끝까지 못 왔거나 휴장 달력이 끝난 것이라 재시도로 풀리지 않는다. Actions 실패 메일이 알림이다.
-
-토큰: 레포 비밀값 `ROUTINE_FIRE_TOKEN_<KIND>`(루틴마다 하나, 웹 화면에서만 만든다). 없으면 `RETRY_GATE_LIVE=true`
-전에는 경고, 뒤에는 실패. 토큰은 출력하지 않는다.
-
-설계: docs/superpowers/specs/2026-11-19-retry-gate.md
+"""Dispatch due retries to the private Codex subscription worker.
+The worker checks the trading session and lease again before doing any work.
+Force only runs an isolated nonpublishing probe.
 """
 import argparse
 import json
@@ -38,23 +16,8 @@ sys.path.insert(0, HERE)
 import retry_release as release  # noqa: E402
 import routine_due as rd  # noqa: E402
 
-FIRE_URL = 'https://api.anthropic.com/v1/claude_code/routines/{}/fire'
-FIRE_HEADERS = {
-    'anthropic-beta': 'experimental-cc-routine-2026-04-01',
-    'anthropic-version': '2023-06-01',
-    'Content-Type': 'application/json',
-}
-
-# 종류 → (쏠 루틴, 토큰 비밀값 이름). 일본 주간은 재시도 루틴 하나로 모은다 — 옛 일요일 재시도(trig_01QoHr…)에 평일 재시도의
-# 지시문을 옮겨 쓴다. 평일 재시도(trig_019f…)·MOF 본 루틴(trig_01Vo5…)은 대화에서 만든 루틴이라 웹 화면에 없어 토큰을
-# 만들 수 없었다(11/19). 둘은 끈다. 알림 규칙은 시각(서울 21시)으로 정한다.
-ROUTINES = {
-    'us': ('trig_01HteZubmVtg18xyKfKU5gGV', 'ROUTINE_FIRE_TOKEN_US'),
-    'kr': ('trig_01NtKZrNrQj1veWCbuQhL4Eh', 'ROUTINE_FIRE_TOKEN_KR'),
-    'jp_daily': ('trig_016v1gDVjFtuYP7KnTfXxudt', 'ROUTINE_FIRE_TOKEN_JP_DAILY'),
-    'japan': ('trig_01QoHrHqXPEy2m3eKdrsjpo2', 'ROUTINE_FIRE_TOKEN_JAPAN'),
-    'weekly': ('trig_01KoxpP7cSdkWXyh36YzGYpe', 'ROUTINE_FIRE_TOKEN_WEEKLY'),
-}
+FIRE_URL = 'https://api.github.com/repos/fdo2a/review-runner/actions/workflows/astra-retry.yml/dispatches'
+ROUTINES = ('us','kr','jp_daily','weekly','japan')
 
 # 예약 문자열(UTC) → 판정할 종류. 지금 재시도 슬롯과 같은 시(정각은 7분 밀었다 — KR 과 같은 분에 걸리는 일본 일간·주간은
 # 17·22분: 두 줄이 같은 분에 맞을 때 실행이 줄마다 따로 뜨는지 확인되지 않는다, 시험 test_no_two_slots_share_a_minute). 일요일 일본 재시도는 뺐다 —
@@ -83,8 +46,7 @@ BACKSTOPS = {
 
 GRACE = timedelta(hours=2)
 BOUNDARY_MARGIN = timedelta(minutes=30)
-TOKEN_PREFIX = 'ROUTINE_FIRE_TOKEN_'
-FIRE_TEXT = 'retry-gate workflow fire (no payload)'
+TOKEN_PREFIX = 'COLLECT_DISPATCH_TOKEN'
 
 
 def expand(field):
@@ -183,22 +145,22 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 DEFAULT_OPENER = urllib.request.build_opener(_NoRedirect).open
 
 
-def fire(trig, token, text, opener):
-    req = urllib.request.Request(FIRE_URL.format(trig), method='POST',
-                                 data=json.dumps({'text': text[:900]}, ensure_ascii=False).encode(),
-                                 headers=dict(FIRE_HEADERS, Authorization=f'Bearer {token}'))
+def fire(kind, token, inputs, opener):
+    req = urllib.request.Request(FIRE_URL, method='POST',
+        data=json.dumps({'ref':'main','inputs':dict(inputs,kind=kind)}).encode(),
+        headers={'Authorization':f'Bearer {token}', 'Content-Type':'application/json',
+                 'Accept':'application/vnd.github+json'})
     try:
         with opener(req, timeout=30) as resp:
+            if resp.status == 204 and not resp.read():
+                return 204, 'dispatched'
             body = json.loads(resp.read() or b'{}')
-            if not isinstance(body, dict):
-                raise ValueError('응답이 JSON 객체가 아니다')
-            # 성공 = 문서의 응답 모양(type routine_fire + 새 세션 id). 아니면 2xx 라도 실패로 돌린다(codex 구현 2회차 #5).
-            sid = body.get('claude_code_session_id')
-            if body.get('type') != 'routine_fire' or not (isinstance(sid, str) and sid.strip()):
-                return 0, f'응답 모양이 다르다(type={str(body.get("type"))[:30]})'
-            return resp.status, 'routine_fire'
-    except urllib.error.HTTPError as e:
-        return e.code, str(e.reason or '')[:80]
+            if (resp.status == 200 and isinstance(body,dict)
+                    and type(body.get('workflow_run_id')) is int and body['workflow_run_id'] > 0):
+                return 200, 'dispatched'
+            return 0, 'Invalid dispatch receipt'
+    except urllib.error.HTTPError as exc:
+        return exc.code, 'GitHub request failed'
 
 
 def load_holidays():
@@ -244,7 +206,7 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
     live = (env.get('RETRY_GATE_LIVE') or '').strip().lower() == 'true'
     failed = False
     for kind in kinds:
-        trig, secret = ROUTINES[kind]
+        secret = TOKEN_PREFIX
         before = clock()
         try:
             line = run_due(kind)
@@ -281,14 +243,16 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
                 say(f'::warning::retry-gate {kind}: 비밀값 {secret} 없음 — 쏘지 않음(RETRY_GATE_LIVE 전)')
             continue
         try:
-            # 판정 줄을 싣지 않는다 — 루틴 Step 2 는 낱말 DUE 로 멈출지 정하고, 그 판단은 Step 1 의 출력만 봐야 한다.
-            status, kind_ = fire(trig, token, FIRE_TEXT, opener)
+            words = line.split()
+            key = words[1] if len(words)>1 and 'fetch 실패' not in line else ''
+            inputs = dict(key=key, released=a.released, probe='true' if mode=='force' else 'false')
+            status, kind_ = fire(kind, token, inputs, opener)
         except Exception as e:                 # noqa: BLE001 — 응답 모양 오류도 이 종류만 실패, 나머지는 마저 본다
             say(f'::error::retry-gate {kind}: 발화 실패 — {type(e).__name__}')
             failed = True
             continue
         if 200 <= status < 300:
-            say(f'retry-gate {kind}: fired {trig} (HTTP {status}, {kind_})')
+            say(f'retry-gate {kind}: dispatched Codex (HTTP {status}, {kind_})')
         else:
             say(f'::error::retry-gate {kind}: 발화 거부 HTTP {status} {kind_}')
             failed = True

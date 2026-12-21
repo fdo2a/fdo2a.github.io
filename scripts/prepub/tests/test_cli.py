@@ -484,11 +484,11 @@ def test_japan_weekly_claude_record_requires_unchanged_codex_draft(tmp_path, mon
     args = ['record', '--dir', str(tmp_path), '--html', str(article),
             '--section', 'jp-weekly', '--date', '2026-12-11']
     def stamp(digest):
-        status(tmp_path, state='facts_done', section='jp-weekly', date='2026-12-11', reviewer='claude',
+        status(tmp_path, state='facts_done', section='jp-weekly', date='2026-12-11', reviewer='codex', review_model="gpt-6.3-astra",
                request_id='jp-weekly-2026-12-11-0123456789ab', source_html_sha256=digest)
     stamp('a' * 64)
     assert cli.main(args) == cli.FALLBACK
     stamp(hashlib.sha256(article.read_bytes()).hexdigest())
     assert cli.main(args) == 0
     row = json.loads((tmp_path / 'repo/reviews/prepublish/jp-weekly/2026-12-11.json').read_text())
-    assert (row['author'], row['reviewer']) == ('codex', 'claude')
+    assert (row['author'], row['reviewer']) == ('codex', 'codex')

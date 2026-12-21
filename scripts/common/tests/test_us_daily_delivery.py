@@ -50,14 +50,14 @@ def test_confirm_us_publication(issue):
     proof=dict(date=KEY,market="us",summary={"verified":True,"publish_ok":True},
                post=dict(path="posts/"+KEY+".html",sha256=digest))
     record=dict(date=KEY,section="us",state="reviewed",facts_done=True,author="codex",
-                reviewer="claude",final_sha256=digest)
+                reviewer="codex", review_model="gpt-6.3-astra",final_sha256=digest)
     expected={k:sha256(v).hexdigest() for k,v in files.items()}
     if issue in ("post","ledger","book","curve"):
         files[list(files)[["book","ledger","post","curve"].index(issue)]]=b"changed"
     if issue=="decision":
         record["facts_done"]=False
     if issue=="approval":
-        record["reviewer"]="codex"
+        record["reviewer"]="claude"
     if issue=="receipt":
         proof["summary"]["publish_ok"]=False
     files["reviews/prepublish/us/"+KEY+".json"]=json.dumps(record).encode()
@@ -264,11 +264,11 @@ def test_rejection_archive_is_diagnostic_only(fault, monkeypatch):
 
 def review_box(folder, raw, approved, run):
     draft = approved["draft.html"]
-    status = dict(reviewer="claude", section="us", date=KEY, state="reviewed", request_id=f"r{run}",
+    status = dict(reviewer="codex", review_model="gpt-6.3-astra", section="us", date=KEY, state="reviewed", request_id=f"r{run}",
                   draft_sha="hash",source_html_sha256=d.digest(draft))
     manifest = json.dumps(dict(data_commit=REQ["pin"],request_id=status["request_id"],
                                source_html_sha256=d.digest(draft)))
-    result = dict(status="reviewed",reviewer="claude",request_id=status["request_id"],draft_sha="hash",
+    result = dict(status="reviewed",reviewer="codex", model="gpt-6.3-astra",request_id=status["request_id"],draft_sha="hash",
                   manifest_sha256=d.digest(manifest.encode()),review="check")
     (folder/"bundle").mkdir(parents=True)
     for name, text in {"status.json":json.dumps(status), "result.json":json.dumps(result),

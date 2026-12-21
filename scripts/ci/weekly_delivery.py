@@ -285,7 +285,8 @@ def confirm_bytes(request, outputs, inputs, action):
             raise Hold("Unexpected Japan weekly publication files")
     if (post != outputs["draft.html"] or record.get("final_sha256") != sha256(post).hexdigest()
             or record.get("state") != "reviewed" or record.get("facts_done") is not True
-            or record.get("reviewer") != "claude" or record.get("author") != "codex"
+            or record.get("reviewer") != "codex"
+            or record.get("review_model") != "gpt-6.3-astra" or record.get("author") != "codex"
             or record.get("section") != kind or record.get("date") != day):
         raise Hold("Publication differs from approved weekly submission")
 

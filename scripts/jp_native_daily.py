@@ -187,9 +187,8 @@ def translation_failure_type(error):
 
 
 class Models:
-    def __init__(self, output, *, subscription_token=None):
+    def __init__(self, output):
         self.output = output
-        self.subscription_token = subscription_token
 
     def codex(self, label, prompt, payload, keys):
         if "author-" in label:
@@ -203,19 +202,19 @@ class Models:
         print(f"{label}: Codex complete", flush=True)
         return result
 
-    def claude(self, label, payload):
+    def review(self, label, payload):
         required = json.dumps(list(payload["ja"]), ensure_ascii=False)
         scope = "\n検証対象の段落キー（OMIT を含む）: " + required + "\n資料のキーは含めない。全段落の検証後に漏れと重複を確認する。"
-        answer = review._call(REVIEW + scope + "\n\n資料と原稿:\n" + json.dumps(payload, ensure_ascii=False),
+        answer = review._call(REVIEW + scope + "\n\n資料と原稿:\n",
                               run=subprocess.run, timeout=240, schema=REVIEW_SCHEMA,
-                              subscription_token=self.subscription_token)
+                              payload=payload)
         write_json(self.output / f"{label}.json", answer)
-        print(f"{label}: Claude complete", flush=True)
+        print(f"{label}: Codex complete", flush=True)
         return answer
 
 
 def review_evidence(daily):
-    # Tables contain the prices used by the machine. Claude reviews the prose
+    # Tables contain the prices used by the machine. Codex reviews the prose
     # and the Japanese original sources, without needing the rendered CSS/HTML.
     return daily.evidence()
 
@@ -281,7 +280,7 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
 
     def approve_ja(label, author, page):
         payload = {"evidence": evidence, "ja": author, "html_sha256": N.digest(page), **correction}
-        verdict = models.claude(prefix + label, payload)
+        verdict = models.review(prefix + label, payload)
         return N.approve(verdict, author, page, binding(author), payload)
     if prepared:
         ja_approval = json.loads((prepared / "ja-approved.json").read_bytes())
@@ -369,7 +368,7 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
             daily.check_ko(ko_html, korean)
             payload = {"evidence": evidence, "ja": author, "ko": korean,
                        "html_sha256": N.digest(ko_html), **correction}
-            verdict = models.claude(f"{prefix}review-pair-{i}", payload)
+            verdict = models.review(f"{prefix}review-pair-{i}", payload)
             originals = [item for item in verdict["findings"] if item["edition"] == "ja"]
             if originals:
                 raise OriginalNeedsRevision(author, originals)

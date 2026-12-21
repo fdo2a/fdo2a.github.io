@@ -64,9 +64,9 @@ def test_daily_fresh_book_and_revision(monkeypatch, tmp_path, correction):
     raw = packet(tmp_path)
     if correction:
         approved = f'<p data-research-cycle="{CYCLE}">parent</p>'.encode()
-        status = dict(state="reviewed", section="us", date=DAY, reviewer="claude", request_id="us-x",
+        status = dict(state="reviewed", section="us", date=DAY, reviewer="codex", review_model="gpt-6.3-astra", request_id="us-x",
                       source_html_sha256=sha256(approved).hexdigest(), draft_sha=PIN)
-        result = dict(status="reviewed", reviewer="claude", review="check", request_id="us-x", draft_sha=PIN)
+        result = dict(status="reviewed", reviewer="codex", model="gpt-6.3-astra", review="check", request_id="us-x", draft_sha=PIN)
         raw = daily.revise(raw, {"draft.html":approved, "first.html":b"oldest",
                             "macro_next.json":json.dumps(dict(report_date=DAY)).encode()},
                            status, result, "check claims", 123, manifest_for(status, result))
@@ -104,7 +104,7 @@ def test_daily_fresh_book_and_revision(monkeypatch, tmp_path, correction):
                     evidence=[dict(claim="market claim",path="data/market_data.json",excerpt="complete"),
                               dict(claim="research claim",path=daily.LEDGER,excerpt=CYCLE)])
     monkeypatch.setattr(R, "codex", write)
-    monkeypatch.setattr(R.claude_review, "review", review)
+    monkeypatch.setattr(R.astra_review, "review", review)
     out=tmp_path/"output"
     R.replay(tmp_path,"us",DAY,PIN,out,10,2,daily_input=data)
     proof=json.loads((out/"replay.json").read_bytes())
@@ -142,10 +142,10 @@ def test_one_supplementary_revision(tmp_path, fault):
     raw = packet(tmp_path)
     html = f'<p data-research-cycle="{CYCLE}">initial</p>'.encode()
     approved = html.replace(b"initial",b"approved")
-    review = dict(status="reviewed", reviewer="claude", review="check claims", request_id="us-x",draft_sha=PIN)
+    review = dict(status="reviewed", reviewer="codex", model="gpt-6.3-astra", review="check claims", request_id="us-x",draft_sha=PIN)
     if fault == "reviewer":
-        review["reviewer"]="codex"
-    status = dict(state="reviewed",section="us",date=DAY,reviewer="claude",request_id="us-x",
+        review["reviewer"]="claude"
+    status = dict(state="reviewed",section="us",date=DAY,reviewer="codex", review_model="gpt-6.3-astra",request_id="us-x",
                   source_html_sha256=sha256(approved).hexdigest(),draft_sha=PIN)
     if fault == "stale":
         status["source_html_sha256"]="0"*64

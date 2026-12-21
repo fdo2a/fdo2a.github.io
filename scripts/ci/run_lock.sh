@@ -64,6 +64,10 @@ push_err= read_err=              # set -u: 실패 경로가 읽기 전에 늘 �
 after_release() {
   # A confirmed release remains successful even if the retry service is unavailable.
   if [ "$word" = released ] && [ "$remote" = origin ]; then
+    if [ "${REPORT_RETRY_WORKER:-}" = 1 ]; then
+      printf '%s\n' "$sha" > "$own.released"
+      return
+    fi
     python3 "$(dirname "$0")/retry_release.py" "$name" "$sha" ||
       echo "run_lock: immediate retry unavailable for ${name}; scheduled retries remain" >&2
   fi

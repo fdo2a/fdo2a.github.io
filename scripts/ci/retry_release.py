@@ -82,7 +82,7 @@ def dispatch(kind, ticket):
                    input=json.dumps(body), capture_output=True, text=True, timeout=30, check=True)
 
 
-def request(name, sha, due):
+def request(name, sha, due, *, send=None):
     kind, key = target(name)
     if not kind or not OID.fullmatch(sha) or not matches(due(kind), key):
         return
@@ -98,7 +98,7 @@ def request(name, sha, due):
     result = git('push', '--porcelain', '--force-with-lease='+ref+':', 'origin', sha+':'+ref)
     if not any(row.startswith('*\t') for row in result.splitlines()):
         return
-    dispatch(kind, f'{name}/{slot}/{sha}')
+    (send or dispatch)(kind, f'{name}/{slot}/{sha}')
     action = '원인 진단과 복구' if slot == REPAIR else f'즉시 재시도 {slot}/{MAX_RETRIES}'
     print(f'immediate: {name} {action} 요청')
 

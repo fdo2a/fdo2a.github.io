@@ -91,10 +91,10 @@ def test_timeout_blocks_any_receipt(tmp_path, monkeypatch):
 def test_last_version_before_push(monkeypatch, defect):
     r = request()
     html = b"approved"
-    rec = dict(section="kr-weekly", date="2026-12-11", author="codex", reviewer="claude",
+    rec = dict(section="kr-weekly", date="2026-12-11", author="codex", reviewer="codex", review_model="gpt-6.3-astra",
                facts_done=True, state="reviewed", final_sha256=sha256(html).hexdigest())
     if defect == "wrong reviewer":
-        rec["reviewer"] = "codex"
+        rec["reviewer"] = "claude"
     if defect == "missing approval":
         rec["facts_done"] = False
     def show(root, command, path):
@@ -208,7 +208,7 @@ def test_japan_staged_and_committed_trees(tmp_path, monkeypatch, defect):
     monkeypatch.setattr(D, "ROOT", tmp_path)
     req = dict(request(), pin=pin, kind="jp-weekly")
     out = {"draft.html": b"approved", "posts.json": b"[]"}
-    rec = dict(section="jp-weekly", date="2026-12-11", author="codex", reviewer="claude",
+    rec = dict(section="jp-weekly", date="2026-12-11", author="codex", reviewer="codex", review_model="gpt-6.3-astra",
                facts_done=True, state="reviewed", final_sha256=sha256(out["draft.html"]).hexdigest())
     files = {"japan/posts/2026-W50.html": b"edited" if defect == "post" else out["draft.html"],
              "japan/posts.json": b"[1]" if defect == "listing" else out["posts.json"],

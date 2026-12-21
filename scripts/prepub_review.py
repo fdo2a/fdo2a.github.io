@@ -147,7 +147,7 @@ def cmd_wait(a):
         return FALLBACK
     with open(os.path.join(a.dir, 'review.md'), 'w', encoding='utf-8') as fh:
         fh.write(res.get('review') or '')
-    status['state'] = 'reviewed'
+    status.update(state='reviewed', reviewer=res.get('reviewer'), review_model=res.get('model'))
     _write(path, status)
     print(f"prepub: reviewed rid={status['request_id']}")
     return 0
@@ -785,17 +785,20 @@ def cmd_record(a):
            'recorded_at': __import__('datetime').datetime.now(
                __import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'facts_done': True, 'final_sha256': final}
-    if status.get('reviewer') in ('codex', 'claude'):
-        rec['reviewer'] = status['reviewer']
+    if status.get('reviewer') == 'codex':
+        if status.get('review_model') != 'gpt-6.3-astra':
+            print('prepub: fallback wrong review model')
+            return FALLBACK
+        rec.update(reviewer='codex', review_model=status['review_model'])
     daily_author = getattr(a, "us_codex_author", False)
-    if daily_author and (a.section != "us" or status.get("reviewer") != "claude"):
+    if daily_author and (a.section != "us" or status.get("reviewer") != "codex"):
         print("prepub: fallback wrong daily author or reviewer")
         return FALLBACK
     regular = getattr(a, "regular_codex_author", False)
-    if regular and (a.section not in ("kr", "us-news", "kr-news") or status.get("reviewer") != "claude"):
+    if regular and (a.section not in ("kr", "us-news", "kr-news") or status.get("reviewer") != "codex"):
         print("prepub: fallback wrong regular author or reviewer")
         return FALLBACK
-    if regular or daily_author or (status.get("reviewer") == "claude" and a.section in ("kr-weekly", "us-weekly", "jp-weekly")):
+    if regular or daily_author or (status.get("reviewer") == "codex" and a.section in ("kr-weekly", "us-weekly", "jp-weekly")):
         if final != status.get("source_html_sha256"):
             print("prepub: fallback facts_unmarked — 독립 검토 후 원고가 바뀌었다")
             return FALLBACK
@@ -834,7 +837,7 @@ def main(argv=None):
     p.add_argument('--notes', default=None, help='작성자가 읽은 research_notes.md')
     p.add_argument('--out', required=True)
     p.add_argument('--deadline-min', type=int, default=25)
-    p.add_argument('--reviewer', choices=('codex', 'claude'), default=None)
+    p.add_argument('--reviewer', choices=('codex',), default='codex')
     p.add_argument('--data-commit', default=None,
                    help='늦은 글 — 근거를 꺼낼 그날 수집 커밋(late_workspace.py 가 찍은 C). 없으면 HEAD. '
                         '뉴스 글(us-news·kr-news)은 늘 — 브리프 발행 커밋 P, US 늦은 글은 C. '

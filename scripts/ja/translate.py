@@ -179,7 +179,7 @@ def _events(stdout):
     return completed, usage, errors
 
 
-def call(prompt, payload, schema, effort, *, model=None, run=subprocess.run, timeout=CALL_TIMEOUT):
+def call(prompt, payload, schema, effort, *, model=None, run=subprocess.run, timeout=CALL_TIMEOUT, purpose="translate"):
     """Codex 한 번 → (구조화 출력 dict, usage dict)."""
     from scripts.review.runner import is_limit_error
 
@@ -198,12 +198,12 @@ def call(prompt, payload, schema, effort, *, model=None, run=subprocess.run, tim
                 "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
                 "-c", f"model_reasoning_effort={json.dumps(effort)}",
                 "-C", str(work), "--output-schema", str(schema_path), "-o", str(last_path), "-"]
-        hook("before", "translate")
+        hook("before", purpose)
         try:
             p = run(args, input=prompt + "\n\n" + json.dumps(payload, ensure_ascii=False), cwd=work,
                     capture_output=True, text=True, timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
-            hook("after", "translate")
+            hook("after", purpose)
             raise ModelError("codex timeout") from exc
         except OSError as exc:
             raise ModelError(f"codex 실행 실패 ({args[0]})") from exc
@@ -217,11 +217,11 @@ def call(prompt, payload, schema, effort, *, model=None, run=subprocess.run, tim
             for msg in diagnostics:
                 if _AUTH.search(msg):
                     raise AuthExpired(msg.strip()[:300])
-            hook("after", "translate", usage)
+            hook("after", purpose, usage)
             why = next((msg.strip() for msg in diagnostics if msg.strip()), "")
             raise ModelError(f"codex exit {p.returncode}: {why[:200]}")
 
-        hook("after", "translate", usage)
+        hook("after", purpose, usage)
         try:
             result = json.loads(last_path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
@@ -295,7 +295,7 @@ def _one(batch, *, order, known, names, effort, hints, run, out):
             row["hint"] = {k: h[k] for k in ("prev", "problem", "suggestion") if h.get(k)}
         units.append(row)
     payload = {"units": units, "context": _context_for(batch, order, known), "names": names}
-    so, usage = call(PROMPT, payload, SCHEMA, effort, run=run)
+    so, usage = call(PROMPT, payload, SCHEMA, effort, model="gpt-6.3-astra", run=run)
     out.calls += 1
     _add_usage(out.tokens, usage)
     for nm in so.get("unverified_names") or []:

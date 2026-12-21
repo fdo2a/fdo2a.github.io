@@ -21,7 +21,7 @@ from scripts.prepub import submit
 ROOT = Path(__file__).resolve().parents[2]
 AUTHOR = "50a9a8d429e9d8a0df142bd51fcd5b69a922acae"
 WORKER_FILES = wire.WORKER_FILES
-LOCK_KEY = Path("/tmp/us-lock-key")
+LOCK_KEY = Path(os.environ.get("TMPDIR", "/tmp") if os.getenv("REPORT_RETRY_CHANNEL") else "/tmp") / "us-lock-key"
 CONFIG = ROOT / "config/us_daily_roles.json"
 
 
@@ -109,7 +109,8 @@ def confirm(day, expected, read):
     rec = json.loads(read(f"reviews/prepublish/us/{day}.json"))
     checks = json.loads(read(f"verification/us/{day}.json"))
     if (rec.get("section") != "us" or rec.get("date") != day or rec.get("author") != "codex"
-            or rec.get("reviewer") != "claude" or rec.get("facts_done") is not True
+            or rec.get("reviewer") != "codex"
+            or rec.get("review_model") != "gpt-6.3-astra" or rec.get("facts_done") is not True
             or rec.get("state") != "reviewed" or rec.get("final_sha256") != expected[post]
             or checks["market"] != "us" or checks["date"] != day or checks["post"]["path"] != post
             or checks["post"]["sha256"] != expected[post] or checks["summary"]["verified"] is not True
@@ -189,7 +190,15 @@ def rejected_revision(job, req):
         return False
     artifact = rows[0]
     url = f"repos/{submit.RUNNER_REPO}/actions/artifacts/{int(artifact['id'])}/zip"
-    data = subprocess.run(["gh", "api", url], capture_output=True, timeout=25, check=True).stdout
+    if os.environ.get("REPORT_RETRY_CHANNEL"):
+        from base64 import b64decode
+        from scripts.prepub.retry_channel import request
+        code, encoded, _ = request({"artifact": int(artifact["id"])})
+        if code:
+            raise Hold("Recovery artifact unavailable")
+        data = b64decode(encoded, validate=True)
+    else:
+        data = subprocess.run(["gh", "api", url], capture_output=True, timeout=25, check=True).stdout
     if len(data) > LIMIT or artifact.get("digest") != "sha256:" + digest(data):
         return False
     try:

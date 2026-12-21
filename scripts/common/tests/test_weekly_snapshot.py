@@ -120,7 +120,7 @@ def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
         return dict(verdict="approved" if revised else "changes_required", findings=[])
 
     monkeypatch.setattr(R, "codex", author)
-    monkeypatch.setattr(R.claude_review, "review", review)
+    monkeypatch.setattr(R.astra_review, "review", review)
     out = tmp_path / "result"
     R.replay(tmp_path, "us-weekly", KEY, pin, out, 10, 2, weekly_preflight=True)
     proof = json.loads((out / "replay.json").read_bytes())

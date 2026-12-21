@@ -59,7 +59,8 @@ def verify_trial(kind, key, data_commit, harness_commit, proof, first, draft, re
             or proof["attempt"] not in (1, 2)):
         raise Hold("Invalid trial identity")
     identity = dict(kind=kind, key=key, input_commit=data_commit, gate_commit=data_commit,
-                    harness_commit=harness_commit, author="codex", reviewer="claude", review="approved")
+                    harness_commit=harness_commit, author="codex", reviewer="codex",
+                    review_model="gpt-6.3-astra", review="approved")
     if any(proof.get(name) != value for name, value in identity.items()):
         raise Hold("Trial mismatch or no approval")
     if "correction" in proof or original is not None or prior is not None:
