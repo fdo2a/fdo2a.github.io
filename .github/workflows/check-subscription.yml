@@ -1,0 +1,20 @@
+name: Check subscription handoff
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check synthetic summary and independent numeric review
+        env:
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: python -m scripts.ci.subscription_collection probe
