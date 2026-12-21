@@ -1,0 +1,1080 @@
+{
+ "kr_market_data.json": {
+  "report_date": "2026-12-21",
+  "complete": true,
+  "missing": [
+   "flows_intraday"
+  ],
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-21",
+   "collected_at": "2026-12-21T18:11:34+09:00",
+   "source": "Naver + yfinance",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [
+    "flows_intraday"
+   ],
+   "empty": "has_data"
+  },
+  "indices": {
+   "KOSPI": {
+    "close": 5290.34,
+    "change_pct": 2.72
+   },
+   "KOSDAQ": {
+    "close": 759.19,
+    "change_pct": 1.64
+   }
+  },
+  "flows_date": {
+   "KOSPI": "2026-12-21",
+   "KOSDAQ": "2026-12-21"
+  },
+  "flows_provisional": {
+   "KOSPI": true,
+   "KOSDAQ": true
+  },
+  "checks": {
+   "index_pct": {
+    "mode": "warn",
+    "config_status": "ok",
+    "KOSPI": {
+     "status": "ok",
+     "naver_pct": 2.72,
+     "derived_pct": 2.7155,
+     "prev_close": 5150.48,
+     "prev_source": "basic",
+     "integ_prev": 5150.48,
+     "matched": true,
+     "cross_note": false
+    },
+    "KOSDAQ": {
+     "status": "ok",
+     "naver_pct": 1.64,
+     "derived_pct": 1.6427,
+     "prev_close": 746.92,
+     "prev_source": "basic",
+     "integ_prev": 746.92,
+     "matched": true,
+     "cross_note": false
+    }
+   },
+   "flows": {
+    "KOSPI": {
+     "state": "ok",
+     "faults": []
+    },
+    "KOSDAQ": {
+     "state": "ok",
+     "faults": []
+    }
+   },
+   "top_value": {
+    "rows": 2496,
+    "dash": 266,
+    "bad": 0,
+    "dash_top100": 0,
+    "positive_rows": 10
+   }
+  }
+ },
+ "kr_flows.json": {
+  "KOSPI": {
+   "rows": [
+    {
+     "date": "2026-12-21",
+     "individual": -8620,
+     "foreign": -4808,
+     "institution": 13015
+    },
+    {
+     "date": "2026-12-18",
+     "individual": -2451,
+     "foreign": -2675,
+     "institution": 4440
+    },
+    {
+     "date": "2026-12-17",
+     "individual": -4618,
+     "foreign": -4259,
+     "institution": 8578
+    },
+    {
+     "date": "2026-12-16",
+     "individual": -2072,
+     "foreign": -9316,
+     "institution": 2146
+    },
+    {
+     "date": "2026-12-15",
+     "individual": 16974,
+     "foreign": -28033,
+     "institution": 2926
+    },
+    {
+     "date": "2026-12-14",
+     "individual": -3869,
+     "foreign": -9626,
+     "institution": 4125
+    },
+    {
+     "date": "2026-12-11",
+     "individual": 23093,
+     "foreign": -26647,
+     "institution": -5203
+    },
+    {
+     "date": "2026-12-10",
+     "individual": -5682,
+     "foreign": -5429,
+     "institution": 1575
+    },
+    {
+     "date": "2026-12-09",
+     "individual": 3409,
+     "foreign": -9306,
+     "institution": -3592
+    },
+    {
+     "date": "2026-12-08",
+     "individual": -1523,
+     "foreign": -10520,
+     "institution": 2850
+    }
+   ],
+   "latest_date": "2026-12-21",
+   "flows_date": "2026-12-21",
+   "flows_provisional": true,
+   "label": "당일 잠정치",
+   "stale": false,
+   "diagnostics": []
+  },
+  "KOSDAQ": {
+   "rows": [
+    {
+     "date": "2026-12-21",
+     "individual": 115,
+     "foreign": -1080,
+     "institution": 1290
+    },
+    {
+     "date": "2026-12-18",
+     "individual": -1537,
+     "foreign": 797,
+     "institution": 1035
+    },
+    {
+     "date": "2026-12-17",
+     "individual": -1397,
+     "foreign": 373,
+     "institution": 901
+    },
+    {
+     "date": "2026-12-16",
+     "individual": 3616,
+     "foreign": -3165,
+     "institution": -535
+    },
+    {
+     "date": "2026-12-15",
+     "individual": 389,
+     "foreign": -1450,
+     "institution": 1102
+    },
+    {
+     "date": "2026-12-14",
+     "individual": -2145,
+     "foreign": 1352,
+     "institution": 857
+    },
+    {
+     "date": "2026-12-11",
+     "individual": 3792,
+     "foreign": -2319,
+     "institution": -1309
+    },
+    {
+     "date": "2026-12-10",
+     "individual": -687,
+     "foreign": 416,
+     "institution": 441
+    },
+    {
+     "date": "2026-12-09",
+     "individual": 604,
+     "foreign": -1227,
+     "institution": 795
+    },
+    {
+     "date": "2026-12-08",
+     "individual": 10,
+     "foreign": -943,
+     "institution": 877
+    }
+   ],
+   "latest_date": "2026-12-21",
+   "flows_date": "2026-12-21",
+   "flows_provisional": true,
+   "label": "당일 잠정치",
+   "stale": false,
+   "diagnostics": []
+  },
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-21",
+   "collected_at": "2026-12-21T18:11:34+09:00",
+   "source": "Naver 투자자별 매매동향",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data"
+  }
+ },
+ "kr_movers.json": {
+  "report_date": "2026-12-21",
+  "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
+  "threshold_pct": 5.0,
+  "groups": [
+   {
+    "id": "g1",
+    "industry": "반도체와반도체장비",
+    "direction": "up",
+    "reasons": [
+     "지수 기여 상위",
+     "이상 등락"
+    ],
+    "members": [
+     {
+      "name": "삼성전자",
+      "change_pct": 4.21,
+      "close": 185600,
+      "value": 3553970
+     },
+     {
+      "name": "SK하이닉스",
+      "change_pct": 1.8,
+      "close": 1247000,
+      "value": 2755924
+     },
+     {
+      "name": "삼성전자우",
+      "change_pct": 5.84,
+      "close": 161400,
+      "value": 760643
+     }
+    ]
+   },
+   {
+    "id": "g2",
+    "industry": "제약",
+    "direction": "down",
+    "reasons": [
+     "지수 기여 하위"
+    ],
+    "members": [
+     {
+      "name": "셀트리온",
+      "change_pct": -1.89,
+      "close": 207500,
+      "value": 96686
+     }
+    ]
+   },
+   {
+    "id": "g3",
+    "industry": "화학",
+    "direction": "down",
+    "reasons": [
+     "지수 기여 하위"
+    ],
+    "members": [
+     {
+      "name": "포스코퓨처엠",
+      "change_pct": -4.09,
+      "close": 175800,
+      "value": 84759
+     }
+    ]
+   },
+   {
+    "id": "g4",
+    "industry": "자동차",
+    "direction": "up",
+    "reasons": [
+     "이상 등락"
+    ],
+    "members": [
+     {
+      "name": "현대차",
+      "change_pct": 15.23,
+      "close": 314000,
+      "value": 681119
+     },
+     {
+      "name": "기아",
+      "change_pct": 7.17,
+      "close": 103200,
+      "value": 101124
+     }
+    ]
+   },
+   {
+    "id": "g5",
+    "industry": "자동차부품",
+    "direction": "up",
+    "reasons": [
+     "이상 등락"
+    ],
+    "members": [
+     {
+      "name": "현대모비스",
+      "change_pct": 8.5,
+      "close": 447000,
+      "value": 333785
+     }
+    ]
+   }
+  ],
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-21",
+   "collected_at": "2026-12-21T18:11:23+09:00",
+   "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data",
+   "checked": 56,
+   "expected": 60
+  }
+ },
+ "kr_sector.json": {
+  "report_date": "2026-12-21",
+  "sectors": {
+   "반도체": {
+    "1D": 3.268,
+    "1W": 8.9342,
+    "1M": 12.0567,
+    "6M": -48.0548,
+    "1Y": 64.5833
+   },
+   "2차전지": {
+    "1D": -0.1136,
+    "1W": -0.9391,
+    "1M": 15.5059,
+    "6M": -22.6913,
+    "1Y": -18.9862
+   },
+   "자동차": {
+    "1D": 6.6079,
+    "1W": 7.2604,
+    "1M": 22.0461,
+    "6M": -29.5243,
+    "1Y": 1.2351
+   },
+   "은행": {
+    "1D": 1.4998,
+    "1W": -3.0444,
+    "1M": -6.4616,
+    "6M": -13.8173,
+    "1Y": 6.6588
+   },
+   "증권": {
+    "1D": 5.1666,
+    "1W": 2.996,
+    "1M": 21.0485,
+    "6M": -35.5417,
+    "1Y": 3.2366
+   },
+   "철강소재": {
+    "1D": 0.689,
+    "1W": -0.5896,
+    "1M": 20.6384,
+    "6M": -17.2518,
+    "1Y": -14.7745
+   },
+   "건설": {
+    "1D": 1.8227,
+    "1W": 4.5957,
+    "1M": 15.5075,
+    "6M": -18.012,
+    "1Y": 52.2924
+   },
+   "헬스케어": {
+    "1D": -0.286,
+    "1W": -3.2079,
+    "1M": 7.099,
+    "6M": -15.3036,
+    "1Y": -27.4619
+   },
+   "소프트웨어": {
+    "1D": 2.8151,
+    "1W": -0.2483,
+    "1M": 12.535,
+    "6M": -13.7876,
+    "1Y": -15.643
+   },
+   "조선": {
+    "1D": 0.3655,
+    "1W": 2.4247,
+    "1M": 14.7463,
+    "6M": -49.4077,
+    "1Y": -45.2811
+   },
+   "방산": {
+    "1D": 5.0172,
+    "1W": 0.7882,
+    "1M": 17.8254,
+    "6M": -48.9326,
+    "1Y": -31.4522
+   },
+   "로봇": {
+    "1D": 4.1638,
+    "1W": 2.6021,
+    "1M": 25.9839,
+    "6M": -25.8253,
+    "1Y": 17.3664
+   }
+  },
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-21",
+   "collected_at": "2026-12-21T18:11:34+09:00",
+   "source": "yfinance 섹터 대표 ETF 일봉",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data"
+  }
+ },
+ "kr_stock_moves.json": [
+  {
+   "name": "삼성전자",
+   "change_pct": 4.21,
+   "close": 185600,
+   "value": 3553970
+  },
+  {
+   "name": "SK하이닉스",
+   "change_pct": 1.8,
+   "close": 1247000,
+   "value": 2755924
+  },
+  {
+   "name": "삼성전자우",
+   "change_pct": 5.84,
+   "close": 161400,
+   "value": 760643
+  },
+  {
+   "name": "현대차",
+   "change_pct": 15.23,
+   "close": 314000,
+   "value": 681119
+  },
+  {
+   "name": "삼성전기",
+   "change_pct": 2.35,
+   "close": 1000000,
+   "value": 419378
+  },
+  {
+   "name": "현대모비스",
+   "change_pct": 8.5,
+   "close": 447000,
+   "value": 333785
+  },
+  {
+   "name": "LG씨엔에스",
+   "change_pct": 1.34,
+   "close": 98500,
+   "value": 317629
+  },
+  {
+   "name": "삼성에스디에스",
+   "change_pct": 1.93,
+   "close": 290000,
+   "value": 301083
+  },
+  {
+   "name": "SK스퀘어",
+   "change_pct": 3.09,
+   "close": 734000,
+   "value": 265341
+  },
+  {
+   "name": "LG전자",
+   "change_pct": 4.27,
+   "close": 168600,
+   "value": 220102
+  },
+  {
+   "name": "삼성SDI",
+   "change_pct": 0.0,
+   "close": 470000,
+   "value": 165405
+  },
+  {
+   "name": "현대오토에버",
+   "change_pct": 13.69,
+   "close": 473500,
+   "value": 155851
+  },
+  {
+   "name": "한화에어로스페이스",
+   "change_pct": 11.48,
+   "close": 699000,
+   "value": 134854
+  },
+  {
+   "name": "삼성E&A",
+   "change_pct": 0.56,
+   "close": 72200,
+   "value": 121314
+  },
+  {
+   "name": "NAVER",
+   "change_pct": 3.78,
+   "close": 156600,
+   "value": 117960
+  },
+  {
+   "name": "기아",
+   "change_pct": 7.17,
+   "close": 103200,
+   "value": 101124
+  },
+  {
+   "name": "셀트리온",
+   "change_pct": -1.89,
+   "close": 207500,
+   "value": 96686
+  },
+  {
+   "name": "삼성물산",
+   "change_pct": 6.94,
+   "close": 316000,
+   "value": 96620
+  },
+  {
+   "name": "두산에너빌리티",
+   "change_pct": 2.98,
+   "close": 51900,
+   "value": 89173
+  },
+  {
+   "name": "KB금융",
+   "change_pct": 1.96,
+   "close": 140200,
+   "value": 89124
+  },
+  {
+   "name": "포스코퓨처엠",
+   "change_pct": -4.09,
+   "close": 175800,
+   "value": 84759
+  },
+  {
+   "name": "삼성바이오로직스",
+   "change_pct": -0.87,
+   "close": 1365000,
+   "value": 84729
+  },
+  {
+   "name": "삼성생명",
+   "change_pct": 7.37,
+   "close": 284000,
+   "value": 83767
+  },
+  {
+   "name": "SK텔레콤",
+   "change_pct": 1.52,
+   "close": 73600,
+   "value": 77841
+  },
+  {
+   "name": "SK",
+   "change_pct": 3.95,
+   "close": 552000,
+   "value": 71751
+  },
+  {
+   "name": "대덕전자",
+   "change_pct": 0.59,
+   "close": 85400,
+   "value": 66560
+  },
+  {
+   "name": "하나금융지주",
+   "change_pct": 1.09,
+   "close": 110800,
+   "value": 66521
+  },
+  {
+   "name": "LIG디펜스앤에어로스페이스",
+   "change_pct": 7.31,
+   "close": 418500,
+   "value": 65187
+  },
+  {
+   "name": "한미반도체",
+   "change_pct": 1.12,
+   "close": 179800,
+   "value": 64273
+  },
+  {
+   "name": "LG에너지솔루션",
+   "change_pct": -0.14,
+   "close": 352000,
+   "value": 63942
+  },
+  {
+   "name": "HD현대일렉트릭",
+   "change_pct": 4.01,
+   "close": 571000,
+   "value": 61892
+  },
+  {
+   "name": "HD현대중공업",
+   "change_pct": 0.36,
+   "close": 276000,
+   "value": 59675
+  },
+  {
+   "name": "LS ELECTRIC",
+   "change_pct": 1.16,
+   "close": 156700,
+   "value": 56767
+  },
+  {
+   "name": "한화시스템",
+   "change_pct": 6.72,
+   "close": 71500,
+   "value": 56598
+  },
+  {
+   "name": "대한항공",
+   "change_pct": 0.51,
+   "close": 29650,
+   "value": 54786
+  },
+  {
+   "name": "이수스페셜티케미컬",
+   "change_pct": 6.7,
+   "close": 92400,
+   "value": 54036
+  },
+  {
+   "name": "효성중공업",
+   "change_pct": 1.6,
+   "close": 2224000,
+   "value": 54008
+  },
+  {
+   "name": "POSCO홀딩스",
+   "change_pct": -0.18,
+   "close": 273500,
+   "value": 53206
+  },
+  {
+   "name": "삼양식품",
+   "change_pct": -2.11,
+   "close": 1114000,
+   "value": 50274
+  },
+  {
+   "name": "카카오",
+   "change_pct": 3.76,
+   "close": 30350,
+   "value": 50233
+  },
+  {
+   "name": "한국전력",
+   "change_pct": 3.82,
+   "close": 27150,
+   "value": 50076
+  },
+  {
+   "name": "LG이노텍",
+   "change_pct": 5.43,
+   "close": 340000,
+   "value": 49930
+  },
+  {
+   "name": "우리금융지주",
+   "change_pct": 1.38,
+   "close": 29350,
+   "value": 49007
+  },
+  {
+   "name": "한화오션",
+   "change_pct": -1.89,
+   "close": 52000,
+   "value": 47308
+  },
+  {
+   "name": "HD한국조선해양",
+   "change_pct": 3.56,
+   "close": 261500,
+   "value": 44332
+  },
+  {
+   "name": "신한지주",
+   "change_pct": 1.21,
+   "close": 83600,
+   "value": 43957
+  },
+  {
+   "name": "에이피알",
+   "change_pct": 0.18,
+   "close": 284500,
+   "value": 40997
+  },
+  {
+   "name": "KT&G",
+   "change_pct": -0.74,
+   "close": 160200,
+   "value": 40547
+  },
+  {
+   "name": "이수페타시스",
+   "change_pct": 1.8,
+   "close": 79100,
+   "value": 40418
+  },
+  {
+   "name": "미래에셋증권",
+   "change_pct": 8.14,
+   "close": 25900,
+   "value": 39890
+  },
+  {
+   "name": "삼성중공업",
+   "change_pct": 0.5,
+   "close": 16000,
+   "value": 39402
+  },
+  {
+   "name": "현대글로비스",
+   "change_pct": 1.12,
+   "close": 225000,
+   "value": 38757
+  },
+  {
+   "name": "두산",
+   "change_pct": 0.3,
+   "close": 673000,
+   "value": 38400
+  },
+  {
+   "name": "LG화학",
+   "change_pct": -0.56,
+   "close": 265500,
+   "value": 36621
+  },
+  {
+   "name": "현대건설",
+   "change_pct": 4.08,
+   "close": 84200,
+   "value": 35167
+  },
+  {
+   "name": "LG",
+   "change_pct": 1.27,
+   "close": 103400,
+   "value": 35090
+  }
+ ],
+ "kr_session.json": {
+  "report_date": "2026-12-21",
+  "us_prev": {
+   "as_of": "2026-12-18",
+   "rows": {
+    "S&P 500": 1.46,
+    "Nasdaq": 1.92,
+    "Dow": 1.23
+   },
+   "lag_sessions": 1
+  },
+  "us_futures_during_kr": {
+   "ES": {
+    "pct": 0.18,
+    "bars": 14,
+    "first_t": "09:00",
+    "last_t": "15:30"
+   },
+   "NQ": {
+    "pct": 0.39,
+    "bars": 14,
+    "first_t": "09:00",
+    "last_t": "15:30"
+   }
+  },
+  "asia_peers": {
+   "rows": {
+    "닛케이": 1.58,
+    "항셍": 0.95,
+    "상해종합": 0.12,
+    "대만가권": 2.82
+   },
+   "dates": {
+    "닛케이": "2026-12-21",
+    "항셍": "2026-12-21",
+    "상해종합": "2026-12-21",
+    "대만가권": "2026-12-21"
+   },
+   "avg_pct": 1.37,
+   "relative_pp": 1.35
+  },
+  "asia_peers_missing": {},
+  "usdkrw_intraday": {
+   "high": 1343.68,
+   "high_t": "09:00",
+   "low": 1331.53,
+   "low_t": "13:30",
+   "close": 1332.54,
+   "last_t": "15:30",
+   "bars": 14
+  },
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-21",
+   "collected_at": "2026-12-21T18:11:39+09:00",
+   "source": "yfinance + data/market_data.json",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data",
+   "detail": "장중 창 완결 기준: 마지막 봉 15:00 KST 이후(정규장 15:30, 조기 마감·개장 지연 달력 없음 — 다른 마감 시각을 추정하지 않는다)"
+  }
+ },
+ "kr_econ.json": {
+  "source": "ECOS (한국은행 경제통계시스템)",
+  "series": {
+   "국고채 3년": {
+    "value": 3.528,
+    "date": "2026-12-21",
+    "unit": "연%",
+    "item_name": "국고채(3년)",
+    "prev": 3.543,
+    "prev_date": "2026-12-18",
+    "bp": -1.5
+   },
+   "국고채 10년": {
+    "value": 3.671,
+    "date": "2026-12-21",
+    "unit": "연%",
+    "item_name": "국고채(10년)",
+    "prev": 3.677,
+    "prev_date": "2026-12-18",
+    "bp": -0.6
+   },
+   "CD 91일": {
+    "value": 3.42,
+    "date": "2026-12-21",
+    "unit": "연%",
+    "item_name": "CD(91일)",
+    "prev": 3.42,
+    "prev_date": "2026-12-18",
+    "bp": 0.0
+   },
+   "회사채 AA- 3년": {
+    "value": 4.212,
+    "date": "2026-12-21",
+    "unit": "연%",
+    "item_name": "회사채(3년, AA-)",
+    "prev": 4.229,
+    "prev_date": "2026-12-18",
+    "bp": -1.7
+   },
+   "한국은행 기준금리": {
+    "value": 3.25,
+    "date": "2026-11",
+    "unit": "연%",
+    "item_name": "한국은행 기준금리",
+    "prev": 3.0,
+    "prev_date": "2026-10",
+    "bp": 25.0
+   }
+  },
+  "missing": [],
+  "expectations": {
+   "policy": {
+    "label": "정책 기대",
+    "numerator": "국고채 3년",
+    "denominator": "한국은행 기준금리",
+    "note": "3년물이 기준금리보다 얼마나 위인가 — 정책 경로와 기간프리미엄이 섞여 있다",
+    "bp": 27.8,
+    "date": "2026-12-21",
+    "sessions": 537,
+    "change_bp": -1.5,
+    "prev_date": "2026-12-18",
+    "standing": {
+     "percentile": 48.8,
+     "sessions": 537,
+     "window": "2년",
+     "days": null,
+     "share_pct": null,
+     "side": "mid",
+     "short": "한가운데쯤",
+     "text": "최근 2년(537거래일)의 한가운데쯤"
+    }
+   },
+   "growth": {
+    "label": "성장 기대",
+    "numerator": "국고채 10년",
+    "denominator": "국고채 3년",
+    "note": "커브 기울기 — 장기 성장·물가 기대가 단기 정책 기대를 얼마나 웃도나",
+    "bp": 14.3,
+    "date": "2026-12-21",
+    "sessions": 537,
+    "change_bp": 0.9,
+    "prev_date": "2026-12-18",
+    "standing": {
+     "percentile": 4.5,
+     "sessions": 537,
+     "window": "2년",
+     "days": 24,
+     "share_pct": null,
+     "side": "low",
+     "short": "이보다 좁았던 날이 24일뿐",
+     "text": "최근 2년(537거래일) 가운데 이보다 좁았던 날이 24일뿐"
+    }
+   },
+   "credit": {
+    "label": "신용 가격",
+    "numerator": "회사채 AA- 3년",
+    "denominator": "국고채 3년",
+    "note": "같은 만기에서 신용 위험에 매겨진 값",
+    "bp": 68.4,
+    "date": "2026-12-21",
+    "sessions": 537,
+    "change_bp": -0.2,
+    "prev_date": "2026-12-18",
+    "standing": {
+     "percentile": 85.8,
+     "sessions": 537,
+     "window": "2년",
+     "days": null,
+     "share_pct": 14,
+     "side": "high",
+     "short": "넓은 쪽 14% 안",
+     "text": "최근 2년(537거래일) 가운데 넓은 쪽 14% 안"
+    }
+   }
+  },
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-21",
+   "collected_at": "2026-12-21T18:11:34+09:00",
+   "source": "ECOS (한국은행 경제통계시스템)",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data",
+   "checked": 5,
+   "expected": 5
+  }
+ },
+ "kr_technical.json": {
+  "코스피": {
+   "as_of": "2026-12-21",
+   "close": 5290.34,
+   "ma": {
+    "ma20": 5147.45,
+    "ma60": 5588.49,
+    "ma120": 6234.41
+   },
+   "ma_alignment": "역배열",
+   "disparity": {
+    "vs_ma20": 2.78,
+    "vs_ma60": -5.34,
+    "vs_ma120": -15.14
+   },
+   "bollinger": {
+    "upper": 5554.56,
+    "mid": 5147.45,
+    "lower": 4740.34,
+    "pct_b": 0.675,
+    "bandwidth": 0.1582
+   },
+   "ichimoku": {
+    "tenkan": 5154.05,
+    "kijun": 5134.67,
+    "senkou_a": 5615.38,
+    "senkou_b": 6041.4,
+    "cloud_top": 6041.4,
+    "cloud_bottom": 5615.38,
+    "price_vs_cloud": "below"
+   },
+   "chikou_above_price_26ago": false,
+   "swing": {
+    "high_20": 5682.55,
+    "low_20": 4672.55,
+    "high_60": 7153.99,
+    "low_60": 4586.8
+   }
+  },
+  "코스닥": {
+   "as_of": "2026-12-21",
+   "close": 759.19,
+   "ma": {
+    "ma20": 720.45,
+    "ma60": 746.96,
+    "ma120": 779.25
+   },
+   "ma_alignment": "역배열",
+   "disparity": {
+    "vs_ma20": 5.38,
+    "vs_ma60": 1.64,
+    "vs_ma120": -2.57
+   },
+   "bollinger": {
+    "upper": 780.67,
+    "mid": 720.45,
+    "lower": 660.24,
+    "pct_b": 0.822,
+    "bandwidth": 0.1672
+   },
+   "ichimoku": {
+    "tenkan": 734.28,
+    "kijun": 692.35,
+    "senkou_a": 721.82,
+    "senkou_b": 775.45,
+    "cloud_top": 775.45,
+    "cloud_bottom": 721.82,
+    "price_vs_cloud": "inside"
+   },
+   "chikou_above_price_26ago": true,
+   "swing": {
+    "high_20": 765.96,
+    "low_20": 641.08,
+    "high_60": 921.73,
+    "low_60": 618.74
+   }
+  }
+ },
+ "kr_stance_eval.json": {
+  "verdict": "유효",
+  "prior_date": "2026-12-18",
+  "prior_exposure": "유지",
+  "prior_horizon": "다음 세션",
+  "prior_thesis": "코스피는 0.06% 내린 5,150.48로 20일 이동평균 위를 지켰다. 마이크론 실적 뒤 반도체 대형주가 보합에 머문 사이 조선·자동차·원전 대형주와 기관 순매수(4,440억원, 당일 잠정)가 지수를 받쳤고, 외국인은 11거래일째 순매도했지만 규모는 2,675억원(당일 잠정)으로 3거래일 연속 줄었다. 20일선 회복을 반등의 출발점으로 보는 판단은 유지하되 60일선과 일목 구름대 아래라 추세 전환으로 보기는 이르다.",
+  "metric": "KOSPI",
+  "level": 5118.0,
+  "side": "below",
+  "observed": 5290.34,
+  "note": "KOSPI 종가 5,290.34 로 5,118.00 를 아래로 깨지 않았다",
+  "collect": {
+   "status": "ok",
+   "as_of": "2026-12-21",
+   "collected_at": "2026-12-21T18:11:34+09:00",
+   "source": "kr_stance.json + 그날 지수 종가",
+   "response": "ok",
+   "required_ok": true,
+   "missing": [],
+   "empty": "has_data"
+  }
+ }
+}
