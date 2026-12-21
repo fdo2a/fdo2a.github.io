@@ -16,7 +16,9 @@ WORKFLOW = "jp-native.yml"
 BRANCH = "drafts"
 RESULT_JOB = "Deliver approved editions"
 RESULT_STEP = re.compile(r"Store approved ZIP ([0-9a-f]{64})")
-ATTEMPT_LIMIT = 49 * 60  # 42 minutes for approval, 5 for delivery, 2 for job transitions.
+# One serialized worker may be running when a new request arrives. Poll immediately.
+QUEUE_BUDGET = 42 * 60
+ATTEMPT_LIMIT = QUEUE_BUDGET + (42 + 5 + 2) * 60  # approval, delivery, transitions
 RESULT_LIMIT = 1_000_000  # GitHub Contents returns Base64 for files up to 1 MB.
 ARTIFACT_LIMIT = 5_000_000
 

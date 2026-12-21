@@ -282,3 +282,34 @@ def test_worker_still_starts_new_authoring_with_its_own_evidence(tmp_path, monke
     with pytest.raises(S.N.Invalid, match='review blocked'):
         S.work(tmp_path, req, tmp_path, tmp_path / 'out', models=object())
     assert not list((tmp_path / 'out').iterdir())
+
+
+@pytest.mark.parametrize('expire_at', ['wait', 'accept'])
+def test_queue_budget_never_renews_an_existing_deadline(tmp_path, monkeypatch, expire_at):
+    req = dict(session='2026-12-21', schedule_run_id='run')
+    state = dict(workflow='workflow', request_sha256=S.N.digest(req), deadline=600)
+    (tmp_path / 'native-request.json').write_text(json.dumps(req))
+    (tmp_path / 'native-dispatch.json').write_text(json.dumps(state))
+    now = [200]
+    monkeypatch.setattr(S, '_renew', lambda *a: None)
+    monkeypatch.setattr(S.time, 'time', lambda: now[0])
+    def wait(*a, seconds):
+        assert seconds == 400
+        if expire_at == 'wait':
+            now[0] = 600
+    def accept(*a, **kwargs):
+        assert expire_at == 'accept'
+        now[0] = 601
+    monkeypatch.setattr(dispatch, 'wait', wait)
+    monkeypatch.setattr(S, 'accept', accept)
+    monkeypatch.setattr(S, 'publish_pair', lambda *a: pytest.fail('expired publication'))
+    with pytest.raises(S.N.Invalid, match='deadline'):
+        S.finish_run(tmp_path, tmp_path, req['session'], 420)
+    assert dispatch.ATTEMPT_LIMIT == (42 + 42 + 5 + 2)*60
+
+
+def test_reserve_the_git_push_timeout(monkeypatch):
+    monkeypatch.setattr(S.time, 'time', lambda: 100)
+    with pytest.raises(S.N.Invalid, match='deadline'):
+        S.check_deadline(190, reserve=S.PUSH_TIMEOUT)
+    S.check_deadline(191, reserve=S.PUSH_TIMEOUT)

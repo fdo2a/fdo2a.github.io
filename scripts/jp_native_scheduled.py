@@ -211,7 +211,15 @@ def _confirm_frozen_base(root, run_dir, session, base):
         raise N.Invalid("Frozen market, news, BOJ or previous-day inputs moved while the report was in review")
 
 
-def publish_pair(root, run_dir, request):
+PUSH_TIMEOUT = 90
+
+
+def check_deadline(deadline, reserve=0):
+    if time.time() + reserve >= deadline:
+        raise N.Invalid("The private Japan worker missed the publication deadline")
+
+
+def publish_pair(root, run_dir, request, deadline):
     """Use the existing publisher, start guard and one non-forced push."""
     session, key = request["session"], f'jpd-{request["session"]}'
     for attempt in range(3):
@@ -227,7 +235,8 @@ def publish_pair(root, run_dir, request):
         release._git(root, "commit", "-m", f"Add JP daily [{session}]")
         publish.verify_head(str(root), str(run_dir))
         _renew(root, key)
-        pushed = subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"], cwd=root, timeout=90,
+        check_deadline(deadline, reserve=PUSH_TIMEOUT)
+        pushed = subprocess.run(["git", "push", "origin", "HEAD:refs/heads/main"], cwd=root, timeout=PUSH_TIMEOUT,
                                 capture_output=True, text=True)
         if not pushed.returncode:
             return release._git(root, "rev-parse", "HEAD").decode().strip()
@@ -275,10 +284,10 @@ def finish_run(root, run_dir, session, seconds):
         bundle = Path(tmp) / "approved"
         worker = native_dispatch.wait(request["schedule_run_id"], state["workflow"], bundle,
                                       lambda: _renew(root, key), seconds=min(seconds, remaining))
-        if time.time() > state["deadline"]:
-            raise N.Invalid("The private Japan worker missed the publication deadline")
+        check_deadline(state["deadline"])
         accept(run_dir, request, bundle, root=root)
-    commit = publish_pair(root, run_dir, request)
+    check_deadline(state["deadline"])
+    commit = publish_pair(root, run_dir, request, state["deadline"])
     print(f"Published both Japan daily editions in {commit}; private worker {worker}")
 
 
