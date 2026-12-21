@@ -313,3 +313,19 @@ def test_reserve_the_git_push_timeout(monkeypatch):
     with pytest.raises(S.N.Invalid, match='deadline'):
         S.check_deadline(190, reserve=S.PUSH_TIMEOUT)
     S.check_deadline(191, reserve=S.PUSH_TIMEOUT)
+
+
+def test_bilingual_draft_only_contains_proposed_prose(monkeypatch, tmp_path):
+    monkeypatch.setattr(S, 'revision_digest', lambda *a: 'pin')
+    keys = [*S.N.BASE_FIELDS, 'news_head', 'news_body', 'hypothesis_0', 'boj_intro_0', 'boj_quote_0_a']
+    ja, ko = dict.fromkeys(keys, '原稿'), dict.fromkeys(keys, '원고')
+    seed = dict(type='paired_draft', session='2026-12-21', files_sha256='pin', ja=ja, ko=ko)
+    def validate(change):
+        return S.revision_feedback(seed | change, tmp_path, {'session': seed['session']}, {})
+    assert validate({}) == {'paired_draft': {'ja': ja, 'ko': ko}}
+    for bad in [{'approvals': {}}, {'ja': ja | {'news_body': '<html>'}}, {'files_sha256': 'changed'},
+                {'ko': {}}, {'ko': ko | {'extra': 'x'}}, {'ja': ja | {'sources': 'x'}, 'ko': ko | {'sources': 'x'}}]:
+        with pytest.raises(S.N.Invalid):
+            validate(bad)
+    with pytest.raises(S.N.Invalid):
+        json.loads('{"ja": {}, "ja": {}}', object_pairs_hook=S.unique)

@@ -296,12 +296,13 @@ class OriginalNeedsRevision(N.Invalid):
 
 
 def build(daily, output, models, input_commit, earlier=None, note=None,
-          correction_commit=None, prior_approval=None, prepared=None, feedback=None, request=None):
+          correction_commit=None, prior_approval=None, prepared=None, feedback=None, request=None, paired_draft=None):
     for restart in range(3):
         prefix = f"recheck-{restart}-" if restart else ""
+        options = {"paired_draft": paired_draft} if not restart and paired_draft is not None else {}
         try:
             return build_once(daily, output, models, input_commit, earlier, note, correction_commit,
-                              prior_approval, prepared, feedback, prefix, request)
+                              prior_approval, prepared, feedback, prefix, request, **options)
         except OriginalNeedsRevision as exc:
             feedback, prepared = exc.feedback, None
             print(f"Japanese original needs revision after paired review: {exc}", flush=True)
@@ -322,7 +323,7 @@ def check_sector_counts(daily, draft):
 
 
 def build_once(daily, output, models, input_commit, earlier, note, correction_commit,
-               prior_approval, prepared, feedback, prefix, request=None):
+               prior_approval, prepared, feedback, prefix, request=None, paired_draft=None):
     evidence = review_evidence(daily)
     correction = {"approved_previous_ja": earlier, "requested_correction": note} if earlier else {}
     author_inputs = {"evidence": evidence, **correction, **(feedback or {})}
@@ -378,12 +379,16 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
                 prompt += "\n" + DESK_AUTHOR
             if daily.packet.get("brokers"):
                 prompt += "\n" + BROKER_AUTHOR
-            author = models.codex(f"{prefix}author-{i}", prompt, author_inputs, daily.keys)
+            if paired_draft is not None and i == 1:
+                author = paired_draft["ja"]
+            else:
+                author = models.codex(f"{prefix}author-{i}", prompt, author_inputs, daily.keys)
             try:
                 check_sector_counts(daily, author)
                 ja_html = daily.render(author, "ja", frame)
                 ja_approval = approve_ja(f"review-ja-{i}", author, ja_html)
             except N.Invalid as exc:
+                paired_draft = None
                 errors.append(str(exc))
                 print(f"{prefix}author-{i} held: {exc}", flush=True)
                 # Keep the latest finding intact. Earlier checks are reminders scoped to this original.
@@ -415,7 +420,10 @@ def build_once(daily, output, models, input_commit, earlier, note, correction_co
     for i in range(1, 5):
         N.check_approval(ja_approval, author, ja_html, binding(author))
         prompt = TRANSLATE + ("\n" + BOJ_TRANSLATE if daily.central_bank.events else "")
-        korean = models.codex(f"{prefix}translate-{i}", prompt, translation_inputs, daily.keys)
+        if paired_draft is not None and i == 1 and author == paired_draft["ja"]:
+            korean = paired_draft["ko"]
+        else:
+            korean = models.codex(f"{prefix}translate-{i}", prompt, translation_inputs, daily.keys)
         if daily.expanded:
             korean = korean_endings(korean)
         try:

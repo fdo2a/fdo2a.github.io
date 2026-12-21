@@ -37,17 +37,37 @@ def revision_digest(run_dir, rec, previous):
 def revision_feedback(seed, run_dir, rec, previous):
     """Only editorial input. Neither worker evidence nor approvals come from this file."""
     fields = {"session", "files_sha256", "rejected_draft", "review_required_changes"}
+    paired = isinstance(seed, dict) and seed.get("type") == "paired_draft"
+    if paired:
+        fields = {"session", "files_sha256", "type", "ja", "ko"}
     if (not isinstance(seed, dict) or set(seed) != fields or seed["session"] != rec["session"]
             or seed["files_sha256"] != revision_digest(run_dir, rec, previous)):
         raise N.Invalid("Revision does not match the frozen Japan inputs")
+    allowed = set(N.BASE_FIELDS) | set(N.PARAGRAPHS["comment"]) | set(N.PARAGRAPHS["today"])
+    if paired:
+        ja, ko = seed["ja"], seed["ko"]
+        allowed.update(("news_head", "news_body", "boj_change"))
+        dynamic = r"hypothesis_[0-9]+|boj_(?:intro|idea|invalidation)_[0-9]+|boj_quote_[0-9]+_[ab]"
+        if (not isinstance(ja, dict) or not isinstance(ko, dict) or ja.keys() != ko.keys()
+                or not set(N.BASE_FIELDS + ("news_head", "news_body")) <= ja.keys()
+                or any(not re.fullmatch(dynamic, k) for k in ja.keys() - allowed)
+                or any(not isinstance(v, str) or not v.strip() or len(v) > 4000 or re.search(r"[<>\r\n]", v)
+                       for v in [*ja.values(), *ko.values()])):
+            raise N.Invalid("Invalid Japan editorial pair")
+        return {"paired_draft": {"ja": ja, "ko": ko}}
     draft = seed["rejected_draft"]
     note = seed["review_required_changes"]
-    allowed = set(N.BASE_FIELDS) | set(N.PARAGRAPHS["comment"]) | set(N.PARAGRAPHS["today"])
     if (not isinstance(draft, dict) or not draft or not set(draft) <= allowed
             or any(not isinstance(v, str) or not v.strip() or len(v) > 4000 or re.search(r"[<>\r\n]", v)
                    for v in [note, *draft.values()])):
         raise N.Invalid("Invalid Japan revision paragraphs")
     return {"rejected_draft": draft, "review_required_changes": note}
+
+
+def unique(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise N.Invalid("Duplicate Japan revision keys")
+    return dict(pairs)
 
 
 def load_revision(run_dir, rec):
@@ -59,11 +79,6 @@ def load_revision(run_dir, rec):
         raise N.Invalid("Japan revisions require an ignored _workspace/jpd run directory")
     if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077 or path.stat().st_size > 96_000:
         raise N.Invalid("Invalid Japan revision file")
-
-    def unique(pairs):
-        if len(dict(pairs)) != len(pairs):
-            raise N.Invalid("Duplicate Japan revision keys")
-        return dict(pairs)
 
     try:
         seed = json.loads(path.read_bytes(), object_pairs_hook=unique)
@@ -144,15 +159,19 @@ def work(root, request, scratch, out, *, models=None):
     print("JP_NATIVE_STAGE collected", flush=True)
     previous = previous_macro(root, run_dir, rec, session)
     daily = N.load_daily(frozen, session, packet, previous)
-    feedback = None
+    feedback, options = None, {}
     if "revision" in request:
         feedback = revision_feedback(request["revision"], run_dir, rec, previous)
-        if not set(feedback["rejected_draft"]) <= set(daily.keys):
+        if "paired_draft" in feedback:
+            options, feedback = feedback, None
+            if set(options["paired_draft"]["ja"]) != set(daily.keys):
+                raise N.Invalid("Editorial pair does not match Japan paragraph keys")
+        elif not set(feedback["rejected_draft"]) <= set(daily.keys):
             raise N.Invalid("Revision does not match Japan paragraph keys")
     out.mkdir(mode=0o700)
     print("JP_NATIVE_STAGE authoring", flush=True)
     flow.build(daily, out, models or flow.Models(out),
-               rec["input_commit"], feedback=feedback, request=identity(request))
+               rec["input_commit"], feedback=feedback, request=identity(request), **options)
 
 
 def accept(run_dir, request, incoming, *, root=ROOT):
@@ -325,10 +344,10 @@ def main(argv=None):
             request = request_for(args.run_dir.resolve(), args.session, args.script_commit)
             write_request(args.run_dir, request)
         elif args.command == "work":
-            request = json.loads(args.request.read_bytes())
+            request = json.loads(args.request.read_bytes(), object_pairs_hook=unique)
             work(ROOT, request, args.scratch, args.out)
         elif args.command == "accept":
-            request = json.loads(args.request.read_bytes())
+            request = json.loads(args.request.read_bytes(), object_pairs_hook=unique)
             accept(args.run_dir.resolve(), request, args.bundle)
         elif args.command == "submit":
             submit_run(ROOT, args.run_dir.resolve(), args.session, args.script_commit)

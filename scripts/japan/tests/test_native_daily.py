@@ -247,3 +247,50 @@ def test_sector_count_feedback_before_translation(phrase):
     flow.check_sector_counts(SimpleNamespace(replay=False), {
         'news_body': phrase, 'boj_quote_0': phrase, 'comment': '12月17日。30年債。上位3社と{{top_three}}。'})
     assert '業種数' in flow.REVIEW and '業種数' in flow.AUTHOR
+
+
+@pytest.mark.parametrize('failure', ['', 'ja', 'ko', 'pair-ja', 'always'])
+def test_editorial_pair_requires_both_fresh_reviews_and_falls_back(monkeypatch, tmp_path, failure):
+    from types import SimpleNamespace
+    from scripts import jp_native_daily as flow
+    seed = {'ja': {'yen': '円'}, 'ko': {'yen': '엔'}}
+    calls, checks = [], []
+    def codex(label, prompt, payload, keys):
+        calls.append(label)
+        return {'yen': '円高' if 'author' in label else '엔화 강세'}
+    def review(label, payload):
+        calls.append(label)
+        bad = (failure == 'ja' and label == 'review-ja-1' or
+               failure in ('ko', 'pair-ja') and label == 'review-pair-1' or
+               failure == 'always' and 'pair' in label)
+        return {'reviewed': ['yen'], 'findings': [{'edition': 'ko' if failure in ('ko', 'always') else 'ja'}] if bad else []}
+    def frame(fn):
+        calls.append('chrome')
+        return 'fixed'
+    daily = SimpleNamespace(packet={}, keys=['yen'], expanded=False, central_bank=SimpleNamespace(events=[]),
+                            render=lambda prose, *a, **kw: prose['yen'], chrome=frame, binding=lambda a: {},
+                            session='2026-12-21', check_ko=lambda html, prose: checks.append(html))
+    models = SimpleNamespace(codex=codex, review=review)
+    monkeypatch.setattr(flow, 'review_evidence', lambda d: {})
+    monkeypatch.setattr(flow.native_handoff, 'metadata', lambda packet: {})
+    def run():
+        flow.build(daily, tmp_path, models, 'test', paired_draft=seed)
+    if failure == 'always':
+        with pytest.raises(N.Invalid, match='韓国語訳'):
+            run()
+        assert len(checks) == 4 and not (tmp_path / 'pair.json').exists()
+        return
+    run()
+    assert calls[:2] == ['chrome', 'review-ja-1']
+    assert 'review-pair-1' in calls
+    if not failure:
+        assert calls == ['chrome', 'review-ja-1', 'review-pair-1']
+    if failure == 'ja':
+        assert 'author-2' in calls and checks == ['엔화 강세']
+    if failure == 'ko':
+        assert 'translate-2' in calls and checks == ['엔', '엔화 강세']
+    if failure == 'pair-ja':
+        assert 'recheck-1-author-1' in calls and 'recheck-1-translate-1' in calls
+    pair = flow.json.loads((tmp_path / 'pair.json').read_bytes())
+    for lang in ('ja', 'ko'):
+        assert pair['approvals'][lang]['html_sha256'] == N.digest((tmp_path / f'{lang}.html').read_text())
