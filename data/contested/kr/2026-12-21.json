@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-21T11:23:21+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-21T11:56:33+00:00",
  "cutoff_at": "2026-12-21T20:00:00+09:00",
  "model": {
   "extract": "opus",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 541,
+  "harvest": 530,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 4,
   "discovery": "truncated",
   "hosts": {
    "segye": "ok",
@@ -45,19 +45,19 @@
    "nocut": "ok"
   },
   "notes": [
-   "discover:541"
+   "discover:530"
   ],
   "source": "naver",
   "source_switch": "",
   "tokens": {
-   "in": 14978,
-   "out": 4336
+   "in": 15017,
+   "out": 6166
   }
  },
  "event": {
-  "topic_ko": "12월 1~20일 수출 역대 최대와 대미 통상 압박",
+  "topic_ko": "12월 1~20일 수출 역대 최대와 대미 무역흑자 확대",
   "query": "12월 수출 최대",
   "trigger": []
  },
- "content_hash": "b127f31fe957f2c9"
+ "content_hash": "898b303e820c115c"
 }
