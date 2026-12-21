@@ -193,3 +193,41 @@ def test_review_prompt_lists_exact_keys_and_keeps_missing_review_blocking(monkey
     result = flow.Models(tmp_path).review('review-ja-1', {'ja': draft})
     with pytest.raises(N.Invalid):
         N.approve(result, draft, 'html', {})
+
+
+@pytest.mark.parametrize('label', ['review-ja-1', 'review-ja-resumed', 'review-pair-1'])
+def test_review_respects_rendered_times_and_citation_scope(monkeypatch, tmp_path, label):
+    from scripts import jp_native_daily as flow
+    def review(prompt, **kwargs):
+        for rule in ('16:30 JST', 'comment、comment_*、today、today_*', 'bar_end'):
+            assert rule in flow.AUTHOR and rule in prompt
+        assert 'rendered_fx' in prompt
+        return {'reviewed': ['yen'], 'findings': []}
+    monkeypatch.setattr(flow.review, '_call', review)
+    flow.Models(tmp_path).review(label, {'ja': {'yen': '円'}})
+
+
+def test_fx_evidence_uses_the_page_not_the_prose():
+    from scripts import jp_native_daily as flow
+    d = dict(session='2026-12-21', prev_session='2026-12-18',
+             fx={'usdjpy': dict(label='USD/JPY', value=154.55, chg_pct=0.2)})
+    page = '<section data-section="yen"><p>誤記 14:15</p>' + N.R._t_fx(d) + '</section>'
+    table = flow.rendered_fx(page)
+    assert '14:15' not in table and table.count('16:30 JST') == 2
+    assert '154.55' in table and '12월 18일' in table
+    assert flow.rendered_fx(page.replace('yen', 'other')) == ''
+    missing = page.replace(N.R._t_fx(d), N.R._t_fx({}))
+    assert '환율을 확인하지 못했다' in flow.rendered_fx(missing)
+    assert '14:15' not in flow.rendered_fx(missing)
+
+
+@pytest.mark.parametrize('lang', ['ja', 'ko'])
+def test_broker_comparison_cannot_move_to_macro_or_hypothesis(lang):
+    for key in ('comment', 'comment_other', 'today', 'today_cross', 'macro', 'hypothesis_0', 'yen'):
+        def check():
+            N.check_prose({key: '{{broker_dir_0}}'}, [key], lang, {}, {'broker_dir_0': {}})
+        if key in ('macro', 'hypothesis_0', 'yen'):
+            with pytest.raises(N.Invalid, match='リサーチ'):
+                check()
+        else:
+            check()
