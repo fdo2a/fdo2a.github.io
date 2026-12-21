@@ -324,7 +324,7 @@ def test_us_daily_depth_guidance_reaches_writer_and_independent_review_only():
 @pytest.mark.parametrize("kind", ["us", "kr"])
 def test_review_scope_names_local_files_and_preserves_permissions(kind):
     text = replay.review_scope(kind, "2026-12-11")
-    assert "Read, Glob and Grep" in text and "/tmp" in text and "home" in text
+    assert "read-only commands such as cat, find and grep" in text and "/tmp" in text and "home" in text
     assert f"research/{kind}/evidence/" in text and "data/news/2026-12-11.json" in text
     assert "article cutoff" in text
     assert ("kr/data/" in text) == (kind == "kr")

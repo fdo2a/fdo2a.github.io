@@ -172,7 +172,7 @@ def test_review_history_survives_assembly_failure_in_same_round(monkeypatch, tmp
 
     daily = SimpleNamespace(packet={}, keys=['lead'], expanded=False, central_bank=SimpleNamespace(events=[]),
                             render=render, chrome=lambda f: '', binding=lambda a: {})
-    models = SimpleNamespace(codex=author, claude=lambda *a: {'reviewed': ['lead'], 'findings': ['bad source']})
+    models = SimpleNamespace(codex=author, review=lambda *a: {'reviewed': ['lead'], 'findings': ['bad source']})
     monkeypatch.setattr(flow, 'review_evidence', lambda d: {})
     monkeypatch.setattr(flow.native_handoff, 'metadata', lambda packet: {})
     with pytest.raises(N.Invalid, match='日本語原稿'):
@@ -190,6 +190,6 @@ def test_review_prompt_lists_exact_keys_and_keeps_missing_review_blocking(monkey
         assert '["headline", "today_turn"]' in prompt
         return {'reviewed': ['headline'], 'findings': []}
     monkeypatch.setattr(flow.review, '_call', review)
-    result = flow.Models(tmp_path).claude('review-ja-1', {'ja': draft})
+    result = flow.Models(tmp_path).review('review-ja-1', {'ja': draft})
     with pytest.raises(N.Invalid):
         N.approve(result, draft, 'html', {})
