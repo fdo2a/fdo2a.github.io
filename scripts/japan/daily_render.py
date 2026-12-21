@@ -297,7 +297,7 @@ def _t_jgb_v2(d):
 
 # ── 금리 곡선 그림(2026-12-03) — `daily_rates.has_six` 판만. 미국 일간 곡선과 같은 모양(오늘 실선 · 1주 전 점선) ──
 # 그림 파일이 아니라 페이지 안 SVG — 일본 수집 환경에 그림 도구가 없고, 그림 속 글자를 게이트가 그대로 본다.
-# 글자는 표와 같은 함수 출력이다: 금리 `_num(value, 3, '%')`, 1주 bp `_b_cell(.., 'b.jgb.{t}.chg5', ..)`.
+# 금리와 등락 폭은 표와 같은 _num, _cd로 표시한다.
 JGBC_CSS = ('\n.jgbc { margin: 14px 0 4px; max-width: 680px; }\n'
             '.jgbc svg { display: block; width: 100%; height: auto; }\n')
 # 좁은 그림(420) 하나를 넓혀 쓴다 — 휴대폰(≈350px)에서 글자가 0.83배, 데스크톱(680px 상한)에서 1.6배(미국 PNG 와 비슷)
@@ -307,11 +307,18 @@ _JGBC_BLUE, _JGBC_AMBER, _JGBC_INK, _JGBC_MUTED, _JGBC_GRID = '#0064FF', '#D9770
 
 def jgbcurve_points(d):
     """-> (오늘 [(만기, 값, 글자)], 1주 전 [(만기, 값, bp 글자)] | None, 1주 전 날짜 | None, 빠진 만기).
-    1주 전 선은 그려진 모든 만기에 current 5거래일 변화(같은 끝점 날짜)가 있을 때만 — 일부만 긋지 않는다."""
+    전주 비교값이 없는 구판은 표의 5거래일 전 값으로 기존 그림을 재현한다."""
     jgb = d.get('jgb') or {}
     today = [(t, jgb[t]['value'], _num(jgb[t]['value'], 3, '%')) for t in RT.TENORS
              if isinstance(jgb.get(t), dict) and jgb[t].get('value') is not None]
     gone = [t for t in RT.TENORS if t not in {x[0] for x in today}]
+    if 'jgb_week' in d:
+        ref = d['jgb_week']
+        changes = B.week_changes(d, [t for t, _, _ in today])
+        if not changes:
+            return today, None, None, gone
+        week = [(t, ref['points'][t], _cd(*changes[t], 'bp', 1, color=False)) for t, _, _ in today]
+        return today, week, ref['date'], gone
     week, dates = [], set()
     for t, _, _ in today:
         it = B.get(d, f'b.jgb.{t}.chg5')
@@ -331,6 +338,21 @@ def _tick(span):
         if span / step <= 6:
             return step
     return 1.0
+
+
+def _curve_rows(xs, today, week, t_day, wdate):
+    """곡선의 기울기와 관계없이 각 만기 바로 아래에 두 금리와 등락 폭을 맞춘다."""
+    rows = [(t_day[5:].replace('-', '/'), _JGBC_BLUE, [text for _, _, text in today]),
+            (wdate[5:].replace('-', '/'), '#A45106', [_num(v, 3, '%') for _, v, _ in week]),
+            ('변동', '#4E5968', [text for _, _, text in week])]
+    parts = []
+    for i, (label, color, values) in enumerate(rows):
+        y = JGBC_H + 9 + 17 * i
+        parts.append(f'<text x="4" y="{y}" font-size="10" font-weight="600" fill="{color}">{label}</text>')
+        for x, text in zip(xs, values):
+            parts.append(f'<text x="{x:.1f}" y="{y}" text-anchor="middle" font-size="10.5" '
+                         f'font-weight="600" fill="{color}">{text}</text>')
+    return ''.join(parts)
 
 
 def _t_jgbcurve(d):
@@ -369,9 +391,12 @@ def _t_jgbcurve(d):
                          f'stroke-width="1.6"/>')
     pts = ' '.join(f'{x:.1f},{y(v):.1f}' for x, (_, v, _) in zip(xs, today))
     parts.append(f'<polyline points="{pts}" fill="none" stroke="{_JGBC_BLUE}" stroke-width="2.2"/>')
+    calendar_week = 'jgb_week' in d and bool(week)
     for i, (x, (_, v, text)) in enumerate(zip(xs, today)):
-        parts.append(f'<circle cx="{x:.1f}" cy="{y(v):.1f}" r="3.8" fill="{_JGBC_BLUE}" stroke="#fff" stroke-width="1.5"/>'
-                     f'<text x="{x:.1f}" y="{y(v) - 9:.1f}" text-anchor="middle" font-size="11" font-weight="700" '
+        parts.append(f'<circle cx="{x:.1f}" cy="{y(v):.1f}" r="3.8" fill="{_JGBC_BLUE}" stroke="#fff" stroke-width="1.5"/>')
+        if calendar_week:
+            continue
+        parts.append(f'<text x="{x:.1f}" y="{y(v) - 9:.1f}" text-anchor="middle" font-size="11" font-weight="700" '
                      f'fill="{_JGBC_INK}">{text}</text>')
         if week:
             low = max(y(v), y(week[i][1]))
@@ -381,11 +406,17 @@ def _t_jgbcurve(d):
     parts.append(f'<line x1="{left}" y1="12" x2="{left + 18}" y2="12" stroke="{_JGBC_BLUE}" stroke-width="2.2"/>'
                  f'<text x="{left + 23}" y="15.5" font-size="10.5" font-weight="700" fill="#4E5968">{_md(t_day)}</text>')
     if week:
+        basis = '전주' if calendar_week else '5거래일 전'
         parts.append(f'<line x1="{left + 90}" y1="12" x2="{left + 108}" y2="12" stroke="{_JGBC_AMBER}" '
                      f'stroke-width="1.6" stroke-dasharray="5 3"/><text x="{left + 113}" y="15.5" font-size="10.5" '
-                     f'fill="{_JGBC_MUTED}">{_md(wdate)}(5거래일 전)</text>')
+                     f'fill="{_JGBC_MUTED}">{_md(wdate)}({basis})</text>')
     label = '일본 국채 금리 곡선' + (f' — {_md(t_day)}과 1주 전 {_md(wdate)}' if week else f' — {_md(t_day)}')
-    svg = (f'<svg viewBox="0 0 {JGBC_W} {JGBC_H}" role="img" aria-label="{_e(label)}" '
+    height = JGBC_H
+    if calendar_week:
+        parts.append(_curve_rows(xs, today, week, t_day, wdate))
+        height += 54
+        label = f'일본 국채 금리 곡선 — {_md(t_day)}, 전주 {_md(wdate)}'
+    svg = (f'<svg viewBox="0 0 {JGBC_W} {height}" role="img" aria-label="{_e(label)}" '
            f'font-family="Pretendard, \'Apple SD Gothic Neo\', sans-serif">' + ''.join(parts) + '</svg>')
     return f'<div class="jgbc">{svg}</div><p class="caption">{jgbcurve_caption(d, today, week, wdate, gone)}</p>'
 
@@ -397,7 +428,14 @@ def jgbcurve_caption(d, today, week, wdate, gone):
         cap = f'금리 곡선 — 네이버증권 지표물 도쿄 마감 호가, 실선은 {day_ko(t_day)}'
     else:
         cap = f'금리 곡선 — 재무성 커브, 실선은 {day_ko(t_day)} 값(오늘 값이 아니다)'
-    if week:
+    if 'jgb_week' in d:
+        if week:
+            cap += f', 점선은 전주 {day_ko(wdate)}. 맨 아래 줄은 전주 대비 금리 변동 폭(bp)이다.'
+        elif (d.get('fetch_status') or {}).get('jgb_week'):
+            cap += '. 전주 금리 자료 조회 오류로 비교선을 생략했다.'
+        else:
+            cap += '. 같은 출처에서 전주 금리를 만기별로 모두 확인하지 못해 비교선을 생략했다.'
+    elif week:
         cap += f', 점선은 5거래일 전 {day_ko(wdate)}. 점 아래 숫자는 5거래일 변화(bp).'
     else:
         cap += '. 1주 전과 비교할 수 있는 값이 없어 오늘 곡선만 그렸다.'

@@ -253,6 +253,61 @@ def _usual(h, field):
     return rets[0] / mean, ends, None
 
 
+def _week_dates(period):
+    """관측일 기준 지난주 같은 요일부터 앞당긴 뒤, 남은 요일도 지난주 안에서 찾는다."""
+    target = date.fromisoformat(period) - timedelta(days=7)
+    monday = target - timedelta(days=target.weekday())
+    return [monday + timedelta(days=i) for i in
+            (*range(target.weekday(), -1, -1), *range(target.weekday() + 1, 5))]
+
+
+def jgb_week(root, session, jgb, hol, mof):
+    """표의 5거래일 변화와 별도로, 전주 중 출처와 만기가 일치하는 하루를 고정한다."""
+    rows = {t: jgb[t] for t in RT.TENORS if isinstance(jgb.get(t), dict) and _finite(jgb[t].get('value'))}
+    bases = {(r.get('period'), r.get('source')) for r in rows.values()}
+    if len(rows) < 4 or len(bases) != 1:
+        return None
+    period, source = bases.pop()
+    if source not in ('naver', 'mof') or not period or (source == 'naver' and period != session):
+        return None
+    hist = History(root, session, {}, hol) if source == 'naver' else None
+    for day in _week_dates(period):
+        if not is_trading(day, hol):
+            continue
+        s = day.isoformat()
+        if hist:
+            points = {t: hist.value(s, f'jgb.{t}')[0] for t in rows}
+        else:
+            prev = next((r for r in (mof or []) if r.get('date') == s), {})
+            points = {t: prev.get(t) for t in rows}
+        if all(_finite(v) for v in points.values()):
+            return dict(date=s, source=source, points=points)
+    return None
+
+
+def week_changes(d, tenors):
+    """고정된 두 관측값을 검증하고 표와 같은 단위·반올림으로 표시한다."""
+    jgb, week = d['jgb'], d['jgb_week']
+    if not isinstance(week, dict) or not isinstance(week.get('points'), dict) or not tenors:
+        return None
+    points = week['points']
+    period = jgb[tenors[0]]['period']
+    if (week.get('source') not in ('naver', 'mof') or
+            week.get('date') not in {day.isoformat() for day in _week_dates(period)} or
+            any(jgb[t].get('source') != week['source'] or jgb[t]['period'] != period
+                or not _finite(points.get(t)) for t in tenors)):
+        return None
+    changes = {}
+    for t in tenors:
+        # 표와 비교일이 같으면 두 곳의 원자료도 일치해야 한다. 반올림은 차이를 낸 뒤 한 번만 한다.
+        ends = (get(d, f'b.jgb.{t}.chg5') or {}).get('ends') or []
+        if ends and ends[0].get('date') == week['date'] and ends[0].get('value') != points[t]:
+            return None
+        bp = (_dec(jgb[t]['value']) - _dec(points[t])) * 100
+        changes[t] = (_q(bp, 'bp'), _sign(bp))
+    return changes
+
+
 def _bp(h, field, n):
     s = h.session
     a, sa = h.value(s, field)

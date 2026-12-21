@@ -249,11 +249,13 @@ def cmd_diag(args):
             for line in (d.get('facts') or {}).get('p_diag') or []:
                 print(f'  ! {line}')
         if RT.has_six(d):
-            today, week, _, gone = R.jgbcurve_points(d)
+            today, week, wdate, gone = R.jgbcurve_points(d)
             extra = (d.get('fetch_status') or {}).get('jgb_naver_extra') or {}
-            print(f'금리 곡선 — {len(today)}개 만기' + (', 1주 전 선 있음' if week else ', 1주 전 선 없음(오늘 곡선만)')
+            print(f'금리 곡선 — {len(today)}개 만기' + (f', 비교일 {wdate}' if week else ', 비교선 없음')
                   + ' — 채권 절 바로 아래, <!--T:jgb--> 뒤에 <!--T:jgbcurve--> 자리를 하나 더 둔다. '
                   '곡선의 금리·bp 를 본문에 옮겨 쓰지 않는다(표와 그림이 말한다)')
+            if (error := (d.get('fetch_status') or {}).get('jgb_week')):
+                print(f'  ! 전주 금리 조회 오류 — {error}')
             for t, why in extra.items():
                 print(f'  ! {t} 비움 — {why}')
         if MB.has_board(d):

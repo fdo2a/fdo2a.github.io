@@ -230,7 +230,7 @@ def _rates(fetch, session, prev, status, holidays=(), now=None, raw=None):
         status['call_rate'] = _why(e)
         call = None
     # 마감 확정 전 수집(16:30 예약 실행)의 후보는 루틴이 다시 수집한다 — 오케스트레이터 STEP 1
-    return jgb, call, not RT.naver_ready(session, fetched)
+    return jgb, call, not RT.naver_ready(session, fetched), mof
 
 
 def _boj_macro(fetch, status):
@@ -496,7 +496,12 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
             rows.append({'code': code, 'name': name, 'change_pct': r['chg_pct'], 'close': r['value']})
     hol = _jp_holidays(root) if holidays is None else holidays
     raw = {}
-    jgb, call, recollect = _rates(fetch, session, prev, status, hol, now, raw=raw)
+    jgb, call, recollect, mof_rows = _rates(fetch, session, prev, status, hol, now, raw=raw)
+    try:
+        week = BD.jgb_week(root, session, jgb, hol, mof_rows)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        status['jgb_week'] = _why(exc)
+        week = None
     curve = RT.spreads(jgb, raw, session)
     for seg, c in curve.items():
         status[f'curve_{seg}'] = 'ok' if c['status'] != 'invalid' else c['why']
@@ -512,7 +517,7 @@ def collect(session, prev, fetch, now, root='.', calendar=None, scheduled_at=Non
         'indices': {'nikkei': nikkei}, 'stocks': stocks,
         'movers': CB.movers(session, contrib) if CB.is_on({'contrib': contrib}) else MOV.build(session, rows),
         'contrib': contrib,
-        'jgb': jgb, 'jgb_tenors': list(RT.TENORS), 'jgb_recollect': recollect,
+        'jgb': jgb, 'jgb_week': week, 'jgb_tenors': list(RT.TENORS), 'jgb_recollect': recollect,
         'call_rate': call, 'fx': _fx(fetch, session, prev, status),
         'macro': macro, 'macro_periods': periods, 'macro_board': board,
         'calendar': {'version': CAL.version(cal), 'today': today,
