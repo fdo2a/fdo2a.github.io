@@ -6,6 +6,9 @@ import glob
 import hashlib
 import json
 import os
+from pathlib import Path
+import re
+import subprocess
 
 import pytest
 
@@ -58,8 +61,37 @@ def _published():
     return sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'japan', 'daily', '2026-*.html')))
 
 
+def _published_boj(session, tmp_path):
+    """Rebuild the publication input, including only events covered before this session."""
+    from build_japan_daily import BOJ_START, boj_state
+    from jp_daily_gates import boj_blobs
+    from scripts.japan.native_news import digest
+
+    if session < BOJ_START:
+        return None
+    base = Path(ROOT) / 'japan/data/daily'
+    run = json.loads((base / 'runs' / f'{session}.json').read_bytes())
+    assert run['session'] == session
+    commit = run['input_commit']
+    assert re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', commit)
+    # A shallow checkout must not silently test against today's calendar.
+    subprocess.run(['git', 'merge-base', '--is-ancestor', commit, 'HEAD'], cwd=ROOT, check=True)
+    for name, raw in boj_blobs(ROOT, commit, session).items():
+        if raw is not None:
+            dest = tmp_path / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+    state = boj_state(tmp_path, session)
+    native = base / 'native' / f'{session}.json'
+    if run.get('native') is not None or native.exists():
+        approvals = json.loads(native.read_bytes())['approvals']
+        for lang in ('ja', 'ko'):
+            assert approvals[lang]['boj_sha256'] == digest(state)
+    return state
+
+
 @pytest.mark.parametrize('session', _published())
-def test_every_published_post_still_passes_both_gates(session):
+def test_every_published_post_still_passes_both_gates(session, tmp_path):
     """기존 발행본에 새 발행 전 게이트를 소급하지 않는다."""
     import sys
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -77,6 +109,25 @@ def test_every_published_post_still_passes_both_gates(session):
     stocks = json.loads(sp.read_text(encoding='utf-8')) if sp.exists() else None
     research = load_research(ROOT, session) if R.judgment_layout(html, session) == 'new' else None
     assert G.check(html, snap, session, filename=f'{session}.html', news=news, tg=tg, pairs=[], stocks=stocks,
-                   research=research) == []
+                   research=research, boj=_published_boj(session, tmp_path)) == []
     if news:
         assert NG.check(html, news, session) == []
+
+
+def test_boj_replay_uses_published_meeting_and_prior_coverage(tmp_path):
+    session = '2026-12-18'
+    state = _published_boj(session, tmp_path)
+    assert [event['key'] for event in state['due']] == ['boj-statement-20261218']
+    assert (Path(ROOT) / 'japan/data/daily/native' / f'{session}.json').is_file()
+    assert any(source.get('text') for source in state['due'][0]['sources'])
+
+
+def test_boj_replay_fails_on_missing_history(tmp_path, monkeypatch):
+    session = '2026-12-18'
+    record = tmp_path / 'japan/data/daily/runs' / f'{session}.json'
+    record.parent.mkdir(parents=True)
+    record.write_text(json.dumps({'session': session, 'input_commit': '0' * 40}))
+    subprocess.run(['git', 'init', '-q', str(tmp_path)], check=True)
+    monkeypatch.setitem(globals(), 'ROOT', str(tmp_path))
+    with pytest.raises(subprocess.CalledProcessError):
+        _published_boj(session, tmp_path / 'replay')
