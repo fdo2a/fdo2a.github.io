@@ -4,13 +4,14 @@
 - 수치 창작 — 진단 파일과 그 주 일본 뉴스 요약에 없는 숫자
 - 부호 뒤집기 — 「해외채권 순매수」가 실제로는 순매도인 문장(주간/4주 구분)
 - 근사를 정밀로 — 헤지를 말하는 문단에 「근사」가 없음
-- 기준일 누락 — CFTC 포지션을 말하면서 화요일 기준일을 밝히지 않음
+- 기준일 누락 — CFTC 포지션을 말하면서 실제 기준일을 밝히지 않음
 - 한쪽 시나리오만 — 시나리오 절이 두 갈래를 다 말하지 않음
 - 못 받은 소스 — 스냅샷 실패가 남아 있음
 - 「이번 주 뉴스」 — 게재 후보(`digest`)만, 그 절 안에서만, 갈래당 3건, 같은 사건 두 번 금지(2026-10-18)
 """
 import re
 import unicodedata
+from datetime import date
 from html.parser import HTMLParser
 
 from japan.news import DIGEST_CATEGORIES, LABELS, PER_CATEGORY, same_event
@@ -257,9 +258,39 @@ def check(html, diag, news_texts=(), digest=None):
 
     pos = diag.get('positioning')
     yen = ' '.join(_prose(secs.get('yen', '')))
+    if pos and pos.get('prev_date'):
+        # Compare the actual cells. A correction below a stale table cannot fix its labels.
+        dates = [pos[k] for k in ('prev_date', 'four_back_date') if pos.get(k)]
+        for section in ('core', 'yen', 'scenario'):
+            if section == 'scenario' and len(dates) < 2:
+                continue
+            table = next((t for t in re.findall(r'<table\b[^>]*>.*?</table>', secs.get(section, ''), re.S)
+                          if '레버리지' in t and '엔' in t), '')
+            row = next((r for r in re.findall(r'<tr\b[^>]*>.*?</tr>', table, re.S)
+                        if '레버리지' in r), '')
+            cells = re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.S)
+            if section == 'scenario':
+                ok = bool(cells and f"{dates[-1]}~{pos['date']}" in cells[0])
+            else:
+                if section == 'yen':
+                    cells = re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)
+                ok = all(i < len(cells) and f"{day} 대비" in cells[i]
+                         for i, day in enumerate(dates, 2))
+            if section == 'core':
+                ok = ok and len(cells) == 6 and cells[-1] == pos['date']
+            if section == 'yen':
+                after = secs.get('yen', '').partition(table)[2] if table else ''
+                ok = ok and after.startswith(f'</div><p class="caption">{pos["date"]} 기준')
+            if not ok:
+                v.append(f'{section} 표의 엔 선물 기준일 또는 비교일이 CFTC 관측일과 다르다')
+        weekday = '월화수목금토일'[date.fromisoformat(pos['date']).weekday()]
+        for form in _date_forms(pos['date']):
+            for day in re.findall(r'(?<!\d)' + re.escape(form) + r'\s*(?:기준)?\s*[(]?([월화수목금토일])요일', yen):
+                if day != weekday:
+                    v.append('엔 선물 기준일의 요일이 CFTC 관측일과 다르다')
     if pos and re.search(r'CFTC|포지션|투기', yen):
         if not any(f in yen for f in _date_forms(pos['date'])):
-            v.append(f'엔 선물 포지션을 말하면서 기준일({pos["date"]}, 화요일)을 밝히지 않았다')
+            v.append(f'엔 선물 포지션을 말하면서 기준일({pos["date"]})을 밝히지 않았다')
 
     scen = ' '.join(_prose(secs.get('scenario', '')))
     for w in ('인상 지속', '인상 중단'):

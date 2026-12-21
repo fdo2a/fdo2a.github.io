@@ -5,6 +5,7 @@ SECTIONS 순서로, 표 자리에 `<!--T:이름-->`.
 """
 import re
 
+from japan.core import POSITION_DATES_FROM
 from scripts.common import post_shell as S
 from scripts.common import signcolor
 from scripts.common.datelabel import range_ko
@@ -48,9 +49,24 @@ def _us_4w_blank(d):
 def _t_core(d):
     note = (' 미 국채와 금리차의 4주는 같은 기준(뉴욕 오후 4시)의 주간 값이 네 주 쌓이기 전까지 비워 둔다.'
             if _us_4w_blank(d) else '')
-    return _table(['지표', '수준', '1주', '4주', '1년 백분위', '기준일'], _core_rows(d),
-                  '1주는 그 주 시작 전 마지막 값, 4주는 그보다 3주 앞선 마지막 값과 비교한다. '
-                  'JGB는 도쿄, 미 국채는 뉴욕 마감이라 기준일이 다를 수 있다. 엔 선물 백분위는 3년 기준.' + note)
+    if d.get('key', POSITION_DATES_FROM) < POSITION_DATES_FROM:
+        return _table(['지표', '수준', '1주', '4주', '1년 백분위', '기준일'], _core_rows(d),
+                      '1주는 그 주 시작 전 마지막 값, 4주는 그보다 3주 앞선 마지막 값과 비교한다. '
+                      'JGB는 도쿄, 미 국채는 뉴욕 마감이라 기준일이 다를 수 있다. 엔 선물 백분위는 3년 기준.' + note)
+    count = (d.get('positioning') or {}).get('pct_observations')
+    position_note = (f' 엔 선물은 각 칸의 관측일과 비교하고 최근 {count}회 관측값으로 백분위를 계산했다.'
+                     if count else '')
+    return _table(['지표', '수준', '단기 변화', '중기 변화', '백분위', '기준일'], _core_rows(d),
+                  '금리와 환율의 단기 변화는 직전 주 마지막 값과, 중기 변화는 4주 전 마지막 값과 비교했다. '
+                  '금리의 백분위는 1년 기준이다. JGB는 도쿄, 미 국채는 뉴욕 마감이라 기준일이 다를 수 있다.'
+                  + position_note + note)
+
+
+def _position_change(p, field, start):
+    change = _c(p.get(field), '', 0)
+    if p.get(field) is not None and p.get(start):
+        return f"{change}<br>{_e(p[start])} 대비"
+    return change
 
 
 def _core_rows(d):
@@ -72,8 +88,8 @@ def _core_rows(d):
                      f"4주 합계 {_cv(f['res_foreign_ltdebt_4w'], _int(f['res_foreign_ltdebt_4w']))}", '—', f"{_e(f['week_end'])} 주"])
     p = d.get('positioning')
     if p:
-        rows.append(['엔 선물 레버리지 펀드(계약)', _cv(p['lev_net'], _int(p['lev_net'])), _c(p.get('lev_net_chg'), '', 0),
-                     _c(p.get('lev_net_chg_4w'), '', 0), str(p['pct_3y']), _e(p['date'])])
+        rows.append(['엔 선물 레버리지 펀드(계약)', _cv(p['lev_net'], _int(p['lev_net'])), _position_change(p, 'lev_net_chg', 'prev_date'),
+                     _position_change(p, 'lev_net_chg_4w', 'four_back_date'), str(p['pct_3y']), _e(p['date'])])
     return rows
 
 
@@ -101,9 +117,16 @@ def _t_yen(d):
                   _c(p.get('lev_net_chg_4w'), '', 0), str(p['pct_3y'])]]
         if p.get('nc_net') is not None:
             rows2.append(['비상업(투기) 순포지션', _cv(p['nc_net'], _int(p['nc_net'])), '—', '—', '—'])
-        t += _table(['CFTC 엔 선물(계약)', '순포지션', '전주 대비', '4주 변화', '3년 백분위'], rows2,
-                    f"{p['date']} 기준(화요일). 금요일에 공개돼 수요일 이후 움직임은 반영돼 있지 않다. "
-                    '+ 가 엔 매수 쪽이다.')
+        if d.get('key', POSITION_DATES_FROM) < POSITION_DATES_FROM:
+            t += _table(['CFTC 엔 선물(계약)', '순포지션', '전주 대비', '4주 변화', '3년 백분위'], rows2,
+                        f"{p['date']} 기준(화요일). 금요일에 공개돼 수요일 이후 움직임은 반영돼 있지 않다. "
+                        '+ 가 엔 매수 쪽이다.')
+            return t
+        prev = f"{p['prev_date']} 대비" if p.get('prev_date') else '직전 관측 대비'
+        earlier = f"{p['four_back_date']} 대비" if p.get('four_back_date') else '네 번 전 관측 대비'
+        rank = f"최근 {p['pct_observations']}회 백분위" if p.get('pct_observations') else '백분위'
+        t += _table(['CFTC 엔 선물(계약)', '순포지션', prev, earlier, rank], rows2,
+                    f"{_e(p['date'])} 기준이다. 양수는 엔 순매수, 음수는 순매도를 뜻한다.")
     return t
 
 

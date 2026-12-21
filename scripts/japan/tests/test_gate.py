@@ -135,3 +135,23 @@ def test_research_estimates_and_article_urls_never_authorize_market_numbers():
     diag = _diag(brokers={'broker_dir_0': {'url':'https://www.dir.co.jp/54328', 'summary_ko':'3.7% 전망'}})
     for n in ('3.7', '54328'):
         assert any(n in v for v in G.check(_html(boj=f'물가가 {n}% 올랐다.'), diag))
+
+
+def test_cftc_dates_are_checked_inside_the_corresponding_cells():
+    from japan import core, render
+    p = dict(date='2026-12-16', prev_date='2026-12-14', four_back_date='2026-11-24',
+             lev_net=-27749, lev_net_chg=-6865, lev_net_chg_4w=-20067, pct_3y=63)
+    d = _diag(positioning=p, core={}, flows=None, signals=core.signals({}, [], p))
+    tables = dict(core=render._t_core(d), yen=render._t_yen(d), scenario=render._t_signals(d))
+    def issues(tables):
+        return [v for v in G.check(_html(**tables), d) if '비교일' in v]
+    assert not issues(tables)
+    for key, table in tables.items():
+        altered = table.replace('2026-11-24', '2026-12-14') + '<p>2026-11-24 대비</p>'
+        assert any(key in v for v in issues(dict(tables, **{key: altered})))
+
+    for key in ('core', 'yen'):
+        altered = tables[key].replace('2026-12-16', '2026-12-15')
+        assert any(key in v for v in issues(dict(tables, **{key: altered})))
+    bad = _html(**dict(tables, yen='12월 16일 화요일 기준 엔 선물 포지션.</p>' + tables['yen']))
+    assert any('요일' in v for v in G.check(bad, d))

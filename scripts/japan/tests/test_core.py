@@ -112,3 +112,28 @@ def test_published_cut_is_not_spliced_onto_fred_closes():
     rows = [('2026-11-05', 4.80)]
     agg = {'end_date': '2026-11-06', 'yields': {'10Y': {'end': 4.86}}, 'yields_basis': 'cut_1600_et'}
     assert C.with_published_close(rows, agg, '10Y') == rows
+
+
+def test_odd_cftc_intervals_keep_dates_in_all_tables():
+    from japan import render as R
+    days = ['2026-11-24', '2026-12-01', '2026-12-08', '2026-12-14', '2026-12-16', '2026-12-22']
+    nets = [-7682, -25512, -644, -20884, -27749, 0]
+    rows = [dict(date=d, lev_long=0, lev_short=-n) for d,n in zip(days,nets)]
+    p = C.yen_positioning({'cftc': {'097741': {'rows': rows}}}, '2026-12-18')
+    assert p['pct_observations'] == 5
+    assert (p['lev_net_chg'],p['lev_net_chg_4w']) == (-6865,-20067)
+    d = dict(core={}, positioning=p, signals=C.signals({}, [], p))
+    core, yen, signals = R._t_core(d), R._t_yen(d), R._t_signals(d)
+    for table in (core, yen):
+        assert '2026-12-14 대비' in table and '2026-11-24 대비' in table
+        assert '2026-12-16' in table and '화요일' not in table
+    assert '2026-11-24' in signals and '2026-12-16' in signals
+    assert '엔 레버리지 순포지션 4주 변화' not in signals
+    assert '전주 대비' not in yen and '수요일 이후' not in yen
+
+
+def test_cftc_one_observation_has_no_invented_comparisons():
+    from japan import render as R
+    p = C.yen_positioning(_snap(), '2026-09-08')
+    html = R._t_yen(dict(core={}, positioning=p))
+    assert '2026-09-08' in html and 'None' not in html and '화요일' not in html

@@ -236,7 +236,11 @@ def _agg_spread(leg, fred_us, jp, start, end, label):
             'pctile_1y': _pctile(hist, end), 'source': 'us_weekly'}
 
 
-def yen_positioning(snap, end):
+# W40–W50 diagnostics and tables must reproduce the released bytes.
+POSITION_DATES_FROM = '2026-W51'
+
+
+def yen_positioning(snap, end, *, dated=True):
     c = (snap.get('cftc') or {}).get('097741') or {}
     rows = [r for r in c.get('rows') or [] if r['date'] <= end
             and r.get('lev_long') is not None and r.get('lev_short') is not None]
@@ -247,7 +251,14 @@ def yen_positioning(snap, end):
     out = {'date': last['date'], 'lev_net': nets[-1],
            'lev_net_chg': nets[-1] - nets[-2] if len(nets) > 1 else None,
            'pct_3y': round(100 * sum(1 for v in nets if v <= nets[-1]) / len(nets))}
+    # Comparison offsets are observations. Holiday reports can be days apart.
+    if dated:
+        out['pct_observations'] = len(nets)
+    if dated and len(nets) > 1:
+        out['prev_date'] = rows[-2]['date']
     if len(nets) >= 5:
+        if dated:
+            out['four_back_date'] = rows[-5]['date']
         out['lev_net_chg_4w'] = nets[-1] - nets[-5]
     if last.get('nc_long') is not None and last.get('nc_short') is not None:
         out['nc_net'] = last['nc_long'] - last['nc_short']
@@ -359,6 +370,8 @@ def signals(core, eq, pos):
     }
     items = []
     for key, label, unit, thr, why in SIGNALS:
+        if key == 'yen_lev_4w' and (pos or {}).get('four_back_date'):
+            label = f"엔 레버리지 순포지션 변화({pos['four_back_date']}~{pos['date']})"
         items.append({'key': key, 'label': label, 'value': val[key], 'unit': unit,
                       'threshold': thr, 'side': _side(key, val[key], thr), 'why': why})
     tally = {'A': 0, 'B': 0, '중립': 0}
@@ -399,7 +412,7 @@ def build(snap, calendar, key, us_agg=None, us_prev=None, us_calendar=None):
                          for t in JGB_TENORS) if r]
     j10, j30 = _jgb_rows(snap, '10Y'), _jgb_rows(snap, '30Y')
     tenthirty = _rate_row(spread_rows(j30, j10), start, end, 'JGB 10-30년 차')
-    pos = yen_positioning(snap, end)
+    pos = yen_positioning(snap, end, dated=key >= POSITION_DATES_FROM)
     eq = equities(snap, start, end)
     return {
         'key': key, 'start_date': start, 'end_date': end,
