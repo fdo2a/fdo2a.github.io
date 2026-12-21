@@ -1,0 +1,266 @@
+{
+ "source": "collect_kr_data.py kr/data commit 78440e9 (KRX 종가, Naver 투자자별 순매수 당일 잠정, ECOS 금리)",
+ "indices": {
+  "KOSPI": {
+   "close": 5290.34,
+   "change_pct": 2.72
+  },
+  "KOSDAQ": {
+   "close": 759.19,
+   "change_pct": 1.64
+  }
+ },
+ "flows_kospi_rows": [
+  {
+   "date": "2026-12-21",
+   "individual": -8620,
+   "foreign": -4808,
+   "institution": 13015
+  },
+  {
+   "date": "2026-12-18",
+   "individual": -2451,
+   "foreign": -2675,
+   "institution": 4440
+  },
+  {
+   "date": "2026-12-17",
+   "individual": -4618,
+   "foreign": -4259,
+   "institution": 8578
+  },
+  {
+   "date": "2026-12-16",
+   "individual": -2072,
+   "foreign": -9316,
+   "institution": 2146
+  },
+  {
+   "date": "2026-12-15",
+   "individual": 16974,
+   "foreign": -28033,
+   "institution": 2926
+  },
+  {
+   "date": "2026-12-14",
+   "individual": -3869,
+   "foreign": -9626,
+   "institution": 4125
+  },
+  {
+   "date": "2026-12-11",
+   "individual": 23093,
+   "foreign": -26647,
+   "institution": -5203
+  }
+ ],
+ "flows_provisional": {
+  "KOSPI": true,
+  "KOSDAQ": true
+ },
+ "movers": [
+  {
+   "id": "g1",
+   "industry": "반도체와반도체장비",
+   "direction": "up",
+   "reasons": [
+    "지수 기여 상위",
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "삼성전자",
+     "change_pct": 4.21,
+     "close": 185600,
+     "value": 3553970
+    },
+    {
+     "name": "SK하이닉스",
+     "change_pct": 1.8,
+     "close": 1247000,
+     "value": 2755924
+    },
+    {
+     "name": "삼성전자우",
+     "change_pct": 5.84,
+     "close": 161400,
+     "value": 760643
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "industry": "제약",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위"
+   ],
+   "members": [
+    {
+     "name": "셀트리온",
+     "change_pct": -1.89,
+     "close": 207500,
+     "value": 96686
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "industry": "화학",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위"
+   ],
+   "members": [
+    {
+     "name": "포스코퓨처엠",
+     "change_pct": -4.09,
+     "close": 175800,
+     "value": 84759
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "industry": "자동차",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "현대차",
+     "change_pct": 15.23,
+     "close": 314000,
+     "value": 681119
+    },
+    {
+     "name": "기아",
+     "change_pct": 7.17,
+     "close": 103200,
+     "value": 101124
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "industry": "자동차부품",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "현대모비스",
+     "change_pct": 8.5,
+     "close": 447000,
+     "value": 333785
+    }
+   ]
+  }
+ ],
+ "rates": {
+  "국고채 3년": {
+   "value": 3.528,
+   "date": "2026-12-21",
+   "unit": "연%",
+   "item_name": "국고채(3년)",
+   "prev": 3.543,
+   "prev_date": "2026-12-18",
+   "bp": -1.5
+  },
+  "국고채 10년": {
+   "value": 3.671,
+   "date": "2026-12-21",
+   "unit": "연%",
+   "item_name": "국고채(10년)",
+   "prev": 3.677,
+   "prev_date": "2026-12-18",
+   "bp": -0.6
+  },
+  "CD 91일": {
+   "value": 3.42,
+   "date": "2026-12-21",
+   "unit": "연%",
+   "item_name": "CD(91일)",
+   "prev": 3.42,
+   "prev_date": "2026-12-18",
+   "bp": 0.0
+  },
+  "회사채 AA- 3년": {
+   "value": 4.212,
+   "date": "2026-12-21",
+   "unit": "연%",
+   "item_name": "회사채(3년, AA-)",
+   "prev": 4.229,
+   "prev_date": "2026-12-18",
+   "bp": -1.7
+  },
+  "한국은행 기준금리": {
+   "value": 3.25,
+   "date": "2026-11",
+   "unit": "연%",
+   "item_name": "한국은행 기준금리",
+   "prev": 3.0,
+   "prev_date": "2026-10",
+   "bp": 25.0
+  }
+ },
+ "industry_selected": [
+  {
+   "name": "자동차",
+   "change_pct": 12.65,
+   "total": 13,
+   "rise": 10,
+   "breadth": 0.769,
+   "no": 273,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "자동차부품",
+   "change_pct": 5.44,
+   "total": 148,
+   "rise": 104,
+   "breadth": 0.703,
+   "no": 270,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "반도체와반도체장비",
+   "change_pct": 3.22,
+   "total": 180,
+   "rise": 135,
+   "breadth": 0.75,
+   "no": 278,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "전기장비",
+   "change_pct": 1.77,
+   "total": 37,
+   "rise": 28,
+   "breadth": 0.757,
+   "no": 306,
+   "liquidity_backed": true,
+   "leading": true,
+   "note": "폭넓은 상승 주도"
+  },
+  {
+   "name": "조선",
+   "change_pct": 1.08,
+   "total": 33,
+   "rise": 19,
+   "breadth": 0.576,
+   "no": 291,
+   "liquidity_backed": false,
+   "leading": false,
+   "note": "좁은 상승·개별종목"
+  }
+ ]
+}
