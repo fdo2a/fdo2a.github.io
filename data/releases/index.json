@@ -1,24 +1,16 @@
 {
-  "report_date": "2026-12-18",
-  "run_id": "50395782899-1",
+  "report_date": "2026-12-21",
+  "run_id": "50907625787-1",
   "status": "complete",
-  "releases": [
-    {
-      "key": "michigan",
-      "landing_url": "https://www.sca.isr.umich.edu/",
-      "ok": false,
-      "note": "https://www.sca.isr.umich.edu/: period_mismatch"
-    }
-  ],
+  "releases": [],
   "collect": {
-    "status": "failed",
-    "as_of": "2026-12-18",
-    "collected_at": "2026-12-19T06:53:51+09:00",
+    "status": "partial",
+    "as_of": "2026-12-21",
+    "collected_at": "2026-12-22T06:53:50+09:00",
     "source": "agency press releases (BLS·BEA·Census·DOL …)",
-    "response": "missing: michigan, metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
+    "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
     "missing": [
-      "michigan",
       "metrics:econ:no_value:CPI YoY",
       "metrics:econ:no_value:Core CPI YoY"
     ],
