@@ -24,16 +24,15 @@ from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
 FLOW = "codex-report-replay.yml"
-REPORT_AUTHOR = "84bff30eefbc99b0c06b2076ad271344a6a8eca2"
-AUTHOR = "187b2bc4aa742422857635b6d610b0e603949915"
-JAPAN_AUTHOR = "6a172b8e62f489a053e1a8a80a6f8f3be3785789"
+REPORT_AUTHOR = "82ad00156d5084f5a45b2c5c58a177731b7bee75"
+AUTHOR = "82ad00156d5084f5a45b2c5c58a177731b7bee75"
+JAPAN_AUTHOR = "82ad00156d5084f5a45b2c5c58a177731b7bee75"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "3c3faeec4d2c580aeeebeda42abd8ebe69ba64ad",
+    ".github/workflows/codex-report-replay.yml": "9c797de120fbfd78fe25aea8b9cbd9ab6cd6134a",
     "bin/weekly_delivery.py": "86618793cb5bf07192d2f8e6bc9be8dd0434281a",
-    ".github/workflows/claude-prepub-review.yml": "473b1bd9525ceb5cfa00e911bc774e6e979b988b",
-    "bin/run_claude_review.py": "3797f2259959e817a77aba729bdda8fbee512e7c",
+    ".github/workflows/review.yml": "f90c4c8d6cfb6c47390a82cfe7d95afb7bb3ed23",
     "bin/assemble.py": "5cc97e4543f8d2dd72946df7cd16998810d84e78",
-    "bin/run_review.py": "c59cd6da815b618a05ef0b8dbdf7fa11020de453",
+    "bin/run_review.py": "de36de4a49cf575f36bd9370e9c656def677afc2",
 }
 CONFIG = ROOT / "config/weekly_roles.json"
 
@@ -61,9 +60,9 @@ def author_for(kind):
     if kind == "kr-weekly":
         return AUTHOR
     if kind == "us-weekly":
-        return "ea43b972cc8d6062887f2d4bf36c9cf0fd1aff6c"
+        return "82ad00156d5084f5a45b2c5c58a177731b7bee75"
     if kind == "kr-news":
-        return "f3cb8f4443bb5219d815aa99ef7cead98c8b5f69"
+        return "82ad00156d5084f5a45b2c5c58a177731b7bee75"
     if kind in ("kr", "us-news"):
         return REPORT_AUTHOR
     raise Hold("No regular author for this kind")
