@@ -1,0 +1,66 @@
+{
+ "report_date": "2026-12-21",
+ "market": "jp",
+ "collected_utc": "2026-12-21T10:55:47+00:00",
+ "window": {
+  "floor": "2026-12-18T16:30:00+09:00",
+  "ceiling": "2026-12-21T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27841",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T08:42:49+00:00",
+   "url": "https://t.me/aethersemiconductor/27841",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "씨티",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "마이크론의 9~11월 분기 NAND 매출은 166억 달러로 전 분기보다 18% 늘었으며, 물량은 한 자릿수 %로 줄었지만 가격이 20% 초반 올라 실적을 끌어올렸다는 점이 전해졌다. 중국·소비자용 수요와 수출 규제의 영향이 일부 있었으나 데이터센터 수요는 강했다고 한다. 2027~2028년 비트 성장률 전망은 소폭 낮춰졌음에도 공급 부족이 이어질 것이라는 시각이다. 12~2월 분기 매출총이익률 가이던스 87%는 컨센서스를 조금 웃돌아, 시장이 예상보다 가격이 강하게 움직인다는 전제를 깔고 있을 수 있다는 해석이다. 이러한 가격 강세가 키옥시아 실적 전망에도 긍정적이지만, 중국·소비자용 수요의 약세가 확인돼 시장 우려를 해소하기엔 부족하다는 견해다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27845",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-18T12:51:14+00:00",
+   "url": "https://t.me/aethersemiconductor/27845",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "씨티",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "마이크론의 9~11월 분기 NAND 매출은 166억 달러로 전 분기 대비 18% 늘었다. 물량은 한 자릿수 % 줄었지만 가격이 20% 초반 오르며 실적을 끌어올렸다는 것이 씨티의 정리다. 씨티는 중국, 소비자용 수요, 수출 규제의 영향이 일부 있었으나 데이터센터 수요는 강했다고 보고 있다. 소비자용 NAND 약세는 이미 시장에 충분히 알려져 있다고 본다는 시각이다. 단기 수요 전망은 다소 약해졌지만 CY28까지 데이터센터 수요와 타이트한 수급은 유지될 것이라는 견해를 제시했으며, 이에 따라 SNDK에 대해 매수 의견을 유지하고 있다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 45,
+  "outside": 18,
+  "chatter": 5,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 20,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 2,
+  "summarized": 2,
+  "news_use": 2
+ },
+ "usable": true
+}

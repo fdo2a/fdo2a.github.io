@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-18",
+  "report_date": "2026-12-21",
   "events": [
     {
       "key": "boj-statement-20261218",
@@ -19,6 +19,27 @@
           "ok": true,
           "note": "impersonate=chrome131",
           "chars": 3896
+        }
+      ]
+    },
+    {
+      "key": "boj-presser-20261218",
+      "kind": "boj_presser",
+      "kind_ko": "총재 정례 기자회견",
+      "tier": 1,
+      "date": "2026-12-21",
+      "meeting_date": "2026-12-18",
+      "title": "총재 정례 기자회견",
+      "url": "https://www.boj.or.jp/about/press/kaiken_2026/kk261221a.pdf",
+      "first_seen": "2026-12-21",
+      "sources": [
+        {
+          "role": "presser",
+          "label": "총재 정례 기자회견 기록",
+          "url": "https://www.boj.or.jp/about/press/kaiken_2026/kk261221a.pdf",
+          "ok": true,
+          "note": "impersonate=chrome131",
+          "chars": 19375
         }
       ]
     }
@@ -48,8 +69,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-18",
-    "collected_at": "2026-12-18T23:18:58+09:00",
+    "as_of": "2026-12-21",
+    "collected_at": "2026-12-21T19:56:02+09:00",
     "source": "boj.or.jp 결정회의 자료",
     "response": "ok",
     "required_ok": true,
