@@ -1,0 +1,59 @@
+{
+ "section": "kr",
+ "date": "2026-12-21",
+ "request_id": "kr-2026-12-21-3810ccb5c040",
+ "draft_sha": "72328852d44e856431caf25b55d423d32e8ebd59",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 4,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 6,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-21T11:57:11Z",
+ "facts_done": true,
+ "final_sha256": "125adbfcb6e4c0fb0eb651b99e8e4645d18b1d2689d142ab3689724ec972eb4f",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "이 차이를 법안 때문으로 볼 근거는 아직 없다",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
