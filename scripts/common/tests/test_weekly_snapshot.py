@@ -234,3 +234,50 @@ def test_japan_upcoming_uses_the_frozen_tokyo_time_instead_of_friday():
     assert W.japan_upcoming(events, "2026-12-13T23:49:00+00:00") == [events[0], *events[2:4]]
     assert W.japan_upcoming(events, "2026-12-14T08:50:00+09:00") == events[2:4]
     assert W.japan_upcoming(events, "2026-12-14T23:12:46+09:00") == events[2:4]
+
+
+def japan_hold(root, **changes):
+    from scripts import prepub_review as pub
+    path = root / "reviews/prepublish/jp-weekly/2026-12-11.json"
+    write(root / "japan/posts.json", [])
+    write(root / "data/market_holidays.json", {"jp": dict(dates=[], valid_through="2026-12-31")})
+    obj, _ = pub._hold_rec("jp-weekly", "2026-12-11", "jp-weekly-2026-12-11-0123456789ab",
+                           "recovery_needed", (0, None), True)
+    obj.update(changes)
+    path.parent.mkdir(parents=True)
+    path.write_text(pub._dumps(obj))
+    return path
+
+
+def test_japan_archived_hold_only(tmp_path, monkeypatch):
+    path = japan_hold(tmp_path)
+    monkeypatch.setattr(W, "run", lambda *a: None)
+    W.validate(tmp_path, "jp-weekly", KEY, "2026-12-15T00:00:00+09:00")
+    assert not path.exists()
+
+
+@pytest.mark.parametrize("change", [dict(section="us-weekly"), dict(date="2026-12-04"),
+    dict(request_id="jp-weekly-2026-12-04-0123456789ab"), dict(request_id=None),
+    dict(state="reviewed"), dict(hold=False), dict(facts_done=True), dict(final_sha256="a"*64),
+    dict(next="retry"), dict(reason="unexpected")])
+def test_japan_ambiguous_review_stays_blocked(tmp_path, change):
+    path = japan_hold(tmp_path, **change)
+    with pytest.raises(ValueError):
+        W.validate(tmp_path, "jp-weekly", KEY, STAMP)
+    assert path.exists()
+
+
+@pytest.mark.parametrize("other", [".git", "japan/posts/2026-W50.html", "japan/posts.json",
+     "verification/jp-weekly/2026-12-11.json", "symlink", "duplicate"])
+def test_japan_hold_never_masks_publication(tmp_path, other):
+    path = japan_hold(tmp_path)
+    if other == "symlink":
+        path.rename(tmp_path / "real")
+        path.symlink_to(tmp_path / "real")
+    elif other == "duplicate":
+        path.write_text('{"state":"reviewed",' + path.read_text()[1:])
+    else:
+        write(tmp_path / other, [dict(key=KEY)])
+    with pytest.raises(ValueError):
+        W.validate(tmp_path, "jp-weekly", KEY, "2026-12-15T00:00:00+09:00")
+    assert path.exists()

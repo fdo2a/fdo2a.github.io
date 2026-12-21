@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -37,20 +38,39 @@ def validate(work, kind, key, as_of):
     base = "kr/" if market == "kr" else ""
     friday = date.fromisoformat(key + "-5").isoformat()
     posts = "japan/posts" if market == "jp" else f"{base}weekly"
-    forbidden = [".git", f"{posts}/{key}.html", f"reviews/prepublish/{kind}/{friday}.json",
+    receipt = work / f"reviews/prepublish/{kind}/{friday}.json"
+    forbidden = [".git", f"{posts}/{key}.html",
                  f"verification/{kind}/{friday}.json"]
     if market == "us":
         forbidden.append(f"data/weekly_ext/{key}.insight.json")
+    if market == "jp":
+        forbidden.extend([f"reviews/prepublish/{kind}/{key}.json", f"verification/{kind}/{key}.json"])
+    else:
+        forbidden.append(receipt.relative_to(work))
     if any((work / name).exists() or (work / name).is_symlink() for name in forbidden):
         raise ValueError("Weekly snapshot contains a published answer")
     if any(row.get("key") == key for row in json.loads((work / f"{posts}.json").read_bytes())):
         raise ValueError("Weekly report already listed")
     cal = json.loads((work / "data/market_holidays.json").read_bytes())
     if market == "jp":
+        # Only in the unpacked snapshot. The retry gate owns the live lock.
+        if any(p.is_symlink() for p in (work, *receipt.parents[:3], receipt)):
+            raise ValueError("Linked weekly receipt")
+        if receipt.exists():
+            from scripts.prepub_review import _carried
+            if not receipt.is_file() or receipt.stat().st_nlink != 1:
+                raise ValueError("Unsafe weekly receipt")
+            raw = receipt.read_bytes()
+            record = json.loads(raw)
+            if (_carried(raw, kind, friday) is None or record.get("state") != "recovery_needed"
+                    or record.get("next") != "person" or not re.fullmatch(
+                        rf"{kind}-{friday}-[0-9a-f]{{12}}", record.get("request_id") or "")):
+                raise ValueError("Unexpected weekly receipt")
         post = due.japan_post_day(key, cal["jp"]["dates"])
         if now.astimezone(due.SEOUL).date() < post or post > date.fromisoformat(cal["jp"]["valid_through"]):
             raise ValueError("Missing MOF publication date or calendar coverage")
         run(work, "scripts/ci/snapshot_ready.py", "japan", "--key", key, "--end", friday)
+        receipt.unlink(missing_ok=True)
         return
     markets = {"us", market}
     calendars = {m: (cal[m]["dates"], cal[m]["valid_through"]) for m in markets}
