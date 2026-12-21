@@ -1,106 +1,49 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "window": {
-    "bgn": "20261218",
-    "end": "20261221"
+    "bgn": "20261221",
+    "end": "20261222"
   },
   "note": "DART 는 18:00 까지 접수한다 — 17:40 수집 이후 공시는 다음 창에 잡힌다",
   "tickers": {
     "005930.KS": {
       "corp_code": "00126380",
-      "events": [
-        {
-          "rcept_no": "20261218000460",
-          "date": "2026-12-18",
-          "title": "주식등의대량보유상황보고서(일반)",
-          "corp": "삼성전자",
-          "filer": "삼성물산",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000460",
-          "axis": "ownership",
-          "kind": "주식등의대량보유상황보고서",
-          "correction": false,
-          "confirmed": true
-        }
-      ],
-      "axes": [
-        "ownership"
-      ],
-      "confirmed_count": 1
+      "events": [],
+      "axes": [],
+      "confirmed_count": 0
     },
     "000660.KS": {
       "corp_code": "00164779",
-      "events": [],
+      "events": [
+        {
+          "rcept_no": "20261221000336",
+          "date": "2026-12-21",
+          "title": "자기주식취득결과보고서",
+          "corp": "SK하이닉스",
+          "filer": "SK하이닉스",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000336",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        }
+      ],
       "axes": [],
       "confirmed_count": 0
     },
     "MU": {
       "cik": "0000723125",
-      "events": [
-        {
-          "rcept_no": "0001104659-26-138624",
-          "date": "2026-12-18",
-          "title": "S-3ASR",
-          "corp": "MICRON TECHNOLOGY INC",
-          "filer": null,
-          "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926138624/tm2632039-1_s3asr.htm",
-          "form": "S-3ASR",
-          "items": [],
-          "accepted_et": "2026-12-17 14:20:50 ET",
-          "axis": null,
-          "kind": null,
-          "correction": false,
-          "confirmed": false,
-          "notable": false
-        },
-        {
-          "rcept_no": "0000723125-26-000044",
-          "date": "2026-12-18",
-          "title": "10-Q",
-          "corp": "MICRON TECHNOLOGY INC",
-          "filer": null,
-          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
-          "form": "10-Q",
-          "items": [],
-          "accepted_et": "2026-12-17 14:07:14 ET",
-          "axis": "financials",
-          "kind": "10-Q",
-          "correction": false,
-          "confirmed": true,
-          "notable": false
-        },
-        {
-          "rcept_no": "0000723125-26-000042",
-          "date": "2026-12-17",
-          "title": "8-K Item 2.02, 9.01",
-          "corp": "MICRON TECHNOLOGY INC",
-          "filer": null,
-          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
-          "form": "8-K",
-          "items": [
-            "2.02",
-            "9.01"
-          ],
-          "accepted_et": "2026-12-17 11:02:00 ET",
-          "axis": "contract",
-          "kind": "8-K 2.02",
-          "correction": false,
-          "confirmed": true,
-          "notable": false
-        }
-      ],
-      "axes": [
-        "contract",
-        "financials"
-      ],
-      "confirmed_count": 2,
+      "events": [],
+      "axes": [],
+      "confirmed_count": 0,
       "notable_count": 0
     }
   },
   "missing": [],
   "sec": {
     "window": {
-      "first": "2026-12-17",
-      "last": "2026-12-21"
+      "first": "2026-12-20",
+      "last": "2026-12-22"
     },
     "note": "SEC filingDate(미 동부 영업일) 기준, 직전 수집 전날부터 — DART 와 같이 하루 겹친다"
   }
