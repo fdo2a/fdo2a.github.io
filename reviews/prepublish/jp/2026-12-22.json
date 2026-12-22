@@ -1,0 +1,16 @@
+{
+  "section": "jp",
+  "date": "2026-12-22",
+  "state": "reviewed",
+  "facts_done": true,
+  "final_sha256": "95d9f88d242b6ef39315cb5f232524a6e252f5b3f2ea1103c41882cd3da2e6b1",
+  "reviewer": "codex",
+  "review_model": "gpt-6.3-astra",
+  "workflow": "jp-native",
+  "input_commit": "a98e3a4229ab5836f9c81ed785d734dabae31b59",
+  "schedule_run_id": "jpd-2026-12-22-1797935661-17441",
+  "script_commit": "a98e3a4229ab5836f9c81ed785d734dabae31b59",
+  "japanese_sha256": "0fab824dfc64317c0a3a7da839ec6fde1851dd7e03f4d4e28b77f36e1f2d2106",
+  "original_verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3",
+  "pair_verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3"
+}

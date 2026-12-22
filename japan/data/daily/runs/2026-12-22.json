@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-22-1797935661-17441",
+ "session": "2026-12-22",
+ "input_commit": "a98e3a4229ab5836f9c81ed785d734dabae31b59",
+ "html_sha256": "95d9f88d242b6ef39315cb5f232524a6e252f5b3f2ea1103c41882cd3da2e6b1",
+ "snapshot_sha256": "7170aebd8721c736690a036453c35ce2321e93de1ebc16ef663ab88672274704",
+ "news_sha256": "2ce321e2c7954e102a6652e86ccc960c58c284fa5e3e732b2db16b43814660fa",
+ "telegram_sha256": "60dab60f9b308c8b836006bf7c80b34912ade5f0925d438396fee04d97a07554",
+ "stock_news_sha256": "28365003f36c209d1b660604be2fc1d6df47afbea476e47833b15796ed3cf3c2",
+ "title": "닛케이지수 반락, 반도체주에 차익 매물…도요타·IHI는 상승",
+ "summary": "닛케이지수 하락은 어드밴테스트 등 일부 종목에 집중됐고 구성 종목의 과반이 상승했다. 엔화는 달러 대비 소폭 강세를 보였고 국채 금리는 초장기물을 중심으로 올랐다.",
+ "research_sha256": "9458d5c70e9f6ba8ed3b26067b4fe6660d17b8467432ac78cee9c5b0e144c628",
+ "research_evidence": [
+  "7170aebd8721c736690a036453c35ce2321e93de1ebc16ef663ab88672274704"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "03ceba1451143b1bc275f36bbd081e5d1c886b844813889a5d427f4fddbe6bde",
+  "ja_sha256": "0fab824dfc64317c0a3a7da839ec6fde1851dd7e03f4d4e28b77f36e1f2d2106",
+  "news_sha256": "c50c41d9ad0c733c555c04f661a18400e780204a5ca539ed14a996eadf094b78"
+ },
+ "finished_at": "2026-12-22T11:29:23.794173+00:00",
+ "published_at": "2026-12-22T11:29:26.198563+00:00"
+}

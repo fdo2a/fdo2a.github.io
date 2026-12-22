@@ -1,0 +1,187 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-22",
+  "titles": {
+    "ja": {
+      "date": "2026-12-22",
+      "title": "日経平均は反落、半導体株に利益確定売り　トヨタやIHIは上昇",
+      "headline": "日経平均の下げはアドバンテストなどに集中し、構成銘柄の過半が上昇した。円は対ドルで小幅高となり、国債利回りは超長期を中心に上昇した。"
+    },
+    "ko": {
+      "date": "2026-12-22",
+      "title": "닛케이지수 반락, 반도체주에 차익 매물…도요타·IHI는 상승",
+      "headline": "닛케이지수 하락은 어드밴테스트 등 일부 종목에 집중됐고 구성 종목의 과반이 상승했다. 엔화는 달러 대비 소폭 강세를 보였고 국채 금리는 초장기물을 중심으로 올랐다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/8eb33056f853917167b6e3b728ff1567ccab5692",
+    "news_title": "日経平均は4日ぶり反落、大幅上昇後の利益確定売り　全体は底堅いとの見方も",
+    "news_published": "2026-12-22T16:24:25+09:00",
+    "official_url": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
+    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+    "official_published": "2026-12-22",
+    "brokers": {
+      "broker_nomura_0": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0997/index.html",
+        "published": "2026-12-22T16:30:00+09:00",
+        "modified": "2026-12-22T16:30:00+09:00",
+        "sha256": "073b333cd1758044fe02df8d9084d7ae5f0373a99a91d2e848fb0dc1e0847367"
+      },
+      "broker_nomura_1": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0996/index.html",
+        "published": "2026-12-21T18:00:00+09:00",
+        "modified": "2026-12-21T18:00:00+09:00",
+        "sha256": "c58f34a87f522e5cdc42030d7f1f4888443e896d0c86f609b72e620baabe5692"
+      },
+      "broker_daiwa_2": {
+        "firm": "daiwa",
+        "url": "https://www.daiwa.jp/market/report/weekly/",
+        "published": "2026-12-21",
+        "modified": "2026-12-21",
+        "sha256": "3600a56a1cf1c22c063b40156b20f3fb7e569a68db6ad4e15da2b1efd4d1394c"
+      },
+      "broker_dir_3": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026266.html",
+        "published": "2026-12-18",
+        "modified": "2026-12-18",
+        "sha256": "9f5260239b9ed287629ba9ff267e58934853c2859403135291b24a8d669a6f5c"
+      },
+      "broker_dir_4": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026264.html",
+        "published": "2026-12-18",
+        "modified": "2026-12-18",
+        "sha256": "5418afe27f8e8b32823ef29f5aa1d5293fdb48022e30a514da8e009b053f83ec"
+      },
+      "broker_rakuten_5": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54381",
+        "published": "2026-12-21T16:54:00+09:00",
+        "modified": "2026-12-21T16:54:00+09:00",
+        "sha256": "020bdfe8583ee8e24c9ca913f552f7d1d303053ca42bc19b737020225a3a6252"
+      },
+      "broker_rakuten_6": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54048",
+        "published": "2026-12-21T12:20:00+09:00",
+        "modified": "2026-12-21T12:20:00+09:00",
+        "sha256": "fbd5d1c93268e10f93917a9fe81a0602458899be29ed5a9c47152bc1ea627a19"
+      },
+      "broker_monex_7": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30758",
+        "published": "2026-12-22T14:40:00+09:00",
+        "modified": "2026-12-22T14:41:53+09:00",
+        "sha256": "5e4fd383c8c3b0a5def8524a79a1ddee84c37695aadf7915f4f06459ec970466"
+      },
+      "broker_monex_8": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30754",
+        "published": "2026-12-21T16:38:00+09:00",
+        "modified": "2026-12-21T16:38:25+09:00",
+        "sha256": "4e8b5b46dad645fddf3d47a5a4c900e5db27a577c0a1d4d88d028b925f7dd5d6"
+      }
+    }
+  },
+  "news_body": "로이터에 따르면 2026년 12월 22일 도쿄 주식시장에서 닛케이지수는 4거래일 만에 반락했다. 니혼게이자이신문사의 일별 데이터에 기록된 이날 종가는 로이터가 보도한 종가와 일치했다. 로이터는 직전 3거래일간 닛케이지수가 큰 폭으로 오른 반작용으로 AI·반도체 관련주를 중심으로 차익 실현 매물이 먼저 나왔다고 전했다. 한편 기업의 수익력에 비춰 주가가 저평가됐다는 인식도 확산되면서 주가가 내릴 때 저가 매수세가 유입됐다. 닛케이지수는 한때 상승 전환하기도 했다. 개별 종목 중 어드밴테스트, 도쿄일렉트론, 소프트뱅크그룹이 하락한 반면 도요타자동차와 방산주 IHI는 상승했다. 반도체 이외의 주요 종목 중에는 주가가 견조한 종목이 눈에 띄었고 시장에서는 투자심리가 악화된 징후가 보이지 않는다는 견해도 나왔다. 도요증권의 오쓰카 류타 스트래티지스트는 해외 투자자들의 크리스마스 휴가로 거래가 점차 줄어드는 가운데 새로운 거래 재료도 부족해 닛케이지수가 기존 박스권 상단을 돌파하려면 시간이 걸릴 것으로 보인다고 지적했다. 도쿄증권거래소 프라임시장 거래대금은 7조 0314억 2700만 엔이었다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "f47a801d56122657a983ed2443ea18da10fa32b01f9bdcab515055963b7cfd3b",
+      "html_sha256": "0fab824dfc64317c0a3a7da839ec6fde1851dd7e03f4d4e28b77f36e1f2d2106",
+      "units": [
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-22",
+      "snapshot_sha256": "6ccfbae63f94cd54046f83aec12f91196b65c21564434f4552fa585ab4adac1b",
+      "sources_sha256": "7864ebda52f76afbab262b7ece1be4018f1652aa92cd01e09c4c9311d511d700",
+      "research_sha256": "050786ae35d98ca8d4ed35168284f51572f867932f24fca9f1ac3c3fa79200d9",
+      "previous_sha256": "2a5f716434dd06ce50b2d8a238aedb511598193df7317e9563b249a59b83571c",
+      "hypotheses": [],
+      "macro_sha256": "7363b2eeab5c49ddb7042eac820b5012d3680d553df4cc9a908aba5f02d0ec26",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "a98e3a4229ab5836f9c81ed785d734dabae31b59",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "1153c48b55c213933915494536aa6bba0b8b49a2909c7c8dee38fe1215ad9ca0",
+      "schedule_run_id": "jpd-2026-12-22-1797935661-17441",
+      "script_commit": "a98e3a4229ab5836f9c81ed785d734dabae31b59",
+      "research_ledger_sha256": "9458d5c70e9f6ba8ed3b26067b4fe6660d17b8467432ac78cee9c5b0e144c628",
+      "verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3",
+      "review_input_sha256": "07beb02d25f004113ba86dc737f8d97a07c01dfb95582c9d93905a67479d00af"
+    },
+    "ko": {
+      "prose_sha256": "3c406abad650144f28803a88d5ef74204eb91ea92090fa06e561fc72dea09fd1",
+      "html_sha256": "95d9f88d242b6ef39315cb5f232524a6e252f5b3f2ea1103c41882cd3da2e6b1",
+      "units": [
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-22",
+      "snapshot_sha256": "6ccfbae63f94cd54046f83aec12f91196b65c21564434f4552fa585ab4adac1b",
+      "sources_sha256": "7864ebda52f76afbab262b7ece1be4018f1652aa92cd01e09c4c9311d511d700",
+      "research_sha256": "050786ae35d98ca8d4ed35168284f51572f867932f24fca9f1ac3c3fa79200d9",
+      "previous_sha256": "2a5f716434dd06ce50b2d8a238aedb511598193df7317e9563b249a59b83571c",
+      "hypotheses": [],
+      "macro_sha256": "7363b2eeab5c49ddb7042eac820b5012d3680d553df4cc9a908aba5f02d0ec26",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "a98e3a4229ab5836f9c81ed785d734dabae31b59",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "1153c48b55c213933915494536aa6bba0b8b49a2909c7c8dee38fe1215ad9ca0",
+      "schedule_run_id": "jpd-2026-12-22-1797935661-17441",
+      "script_commit": "a98e3a4229ab5836f9c81ed785d734dabae31b59",
+      "research_ledger_sha256": "9458d5c70e9f6ba8ed3b26067b4fe6660d17b8467432ac78cee9c5b0e144c628",
+      "original_approval_sha256": "e44f97a8e076a4a9875fe829acf5ac651ffcb660117eb813255bce135862c9a8",
+      "verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3",
+      "review_input_sha256": "523aa3da30b8c1b8262157861c79c94aa902a78126511f429aeeae81adb3b062"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}
