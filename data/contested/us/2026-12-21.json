@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-21",
  "status": "none",
- "reason": "topic_too_long",
+ "reason": "schema_invalid",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-22T00:07:27+00:00",
- "cutoff_at": "2026-12-22T00:07:27+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-22T00:25:48+00:00",
+ "cutoff_at": "2026-12-22T00:25:48+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 200302,
-   "out": 4774
+   "in": 394256,
+   "out": 9509
   },
   "discovery": "ok",
   "hosts": {
@@ -45,12 +45,36 @@
   "gdelt": "ok",
   "jev": {
    "status": "unavailable"
+  },
+  "grounded": {
+   "claims": "8/8",
+   "pairs": "4/4",
+   "obs": "9/9"
+  },
+  "verified": {
+   "pairs": 3,
+   "claims": 6,
+   "obs": 9,
+   "strict_pairs": 1,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]"
+   ],
+   "outcome": "fixed",
+   "remaining": []
   }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "미국의 대중 AI 반도체 수출 통제 강화와 엔비디아 관련 의혹",
+  "query": "nvidia house export",
   "trigger": []
  },
- "content_hash": "00a3c3237fba3fe8"
+ "problems": [
+  "claims",
+  "edges"
+ ],
+ "content_hash": "425e3515adaa61a9"
 }
