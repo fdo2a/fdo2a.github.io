@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-21",
  "status": "none",
- "reason": "schema_invalid",
+ "reason": "topic_too_long",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-21T23:01:20+00:00",
- "cutoff_at": "2026-12-21T23:01:20+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-22T00:07:27+00:00",
+ "cutoff_at": "2026-12-22T00:07:27+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -21,51 +21,36 @@
   "sha256": "3575f3c1e957d4c72819833e0868d70612b3b4de0add95262cbe9ff026770c8a"
  },
  "counts": {
-  "harvest": 158,
+  "harvest": 161,
   "candidates": 1,
   "articles": [
-   4
+   6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 219368,
-   "out": 5677
+   "in": 200302,
+   "out": 4774
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "aljazeera.com": "ok",
-   "bbc.co.uk": "ok"
+   "bbc.co.uk": "ok",
+   "theguardian.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
+  "gdelt": "ok",
   "jev": {
    "status": "unavailable"
-  },
-  "grounded": {
-   "claims": "4/4",
-   "pairs": "2/2",
-   "obs": "7/7"
-  },
-  "verified": {
-   "pairs": 2,
-   "claims": 4,
-   "obs": 7,
-   "strict_pairs": 1,
-   "same_statistic_dropped": 0,
-   "topic": true
   }
  },
  "event": {
-  "topic_ko": "미국의 대중 AI 칩 수출통제 강화와 엔비디아 관련 의혹",
-  "query": "nvidia house export",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "claims"
- ],
- "content_hash": "3c6320feaf172e27"
+ "content_hash": "00a3c3237fba3fe8"
 }
