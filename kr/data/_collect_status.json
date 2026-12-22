@@ -295,7 +295,11 @@
    "run": "written"
   },
   "news/2026-12-22.json": {
-   "present": false
+   "present": true,
+   "sha256": "34850b2058eb250b816123335b1a5887a2665530bf61efc93b0dc490b8ad734c",
+   "bytes": 37177,
+   "collect_in": "none",
+   "run": "untracked"
   },
   "telegram/2026-12-22.json": {
    "present": true,
