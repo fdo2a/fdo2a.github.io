@@ -2,7 +2,7 @@
   "schema_version": 1,
   "calculation_version": "2026-10-06",
   "report_date": "2026-12-22",
-  "generated_at": "2026-12-22 18:11 KST",
+  "generated_at": "2026-12-22 19:02 KST",
   "status": "ok",
   "missing": [],
   "source_dates": {
@@ -107,7 +107,7 @@
       "unit_name": "방산",
       "kind": "industry",
       "name": "우주항공과국방",
-      "change_pct": 3.0,
+      "change_pct": 3.06,
       "breadth": 0.605,
       "leading": true,
       "date": "2026-12-22"
@@ -141,8 +141,8 @@
       "unit_name": "산업재",
       "kind": "industry",
       "name": "조선",
-      "change_pct": 0.53,
-      "breadth": 0.303,
+      "change_pct": 0.56,
+      "breadth": 0.333,
       "leading": false,
       "date": "2026-12-22"
     },
@@ -175,8 +175,8 @@
       "unit_name": "금속·광업",
       "kind": "industry",
       "name": "철강",
-      "change_pct": 0.79,
-      "breadth": 0.623,
+      "change_pct": 0.82,
+      "breadth": 0.574,
       "leading": true,
       "date": "2026-12-22"
     },
@@ -185,8 +185,8 @@
       "unit_name": "금속·광업",
       "kind": "industry",
       "name": "비철금속",
-      "change_pct": 0.72,
-      "breadth": 0.548,
+      "change_pct": 0.95,
+      "breadth": 0.581,
       "leading": true,
       "date": "2026-12-22"
     },
@@ -203,7 +203,7 @@
       "unit_name": "금융",
       "kind": "industry",
       "name": "은행",
-      "change_pct": 0.14,
+      "change_pct": 0.13,
       "breadth": 0.545,
       "leading": true,
       "date": "2026-12-22"
@@ -213,8 +213,8 @@
       "unit_name": "금융",
       "kind": "industry",
       "name": "증권",
-      "change_pct": -0.35,
-      "breadth": 0.385,
+      "change_pct": -0.28,
+      "breadth": 0.41,
       "leading": false,
       "date": "2026-12-22"
     },
@@ -239,8 +239,8 @@
       "unit_name": "소프트웨어",
       "kind": "industry",
       "name": "소프트웨어",
-      "change_pct": 1.57,
-      "breadth": 0.309,
+      "change_pct": 1.6,
+      "breadth": 0.346,
       "leading": false,
       "date": "2026-12-22"
     },
@@ -249,8 +249,8 @@
       "unit_name": "소프트웨어",
       "kind": "industry",
       "name": "IT서비스",
-      "change_pct": -0.39,
-      "breadth": 0.475,
+      "change_pct": -0.3,
+      "breadth": 0.467,
       "leading": false,
       "date": "2026-12-22"
     },
@@ -298,7 +298,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-22",
-    "collected_at": "2026-12-22T18:11:32+09:00",
+    "collected_at": "2026-12-22T19:02:19+09:00",
     "source": "KR collector in-memory (fund view)",
     "response": "ok",
     "required_ok": true,

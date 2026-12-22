@@ -1,0 +1,213 @@
+{
+ "report_date": "2026-12-22",
+ "market": "kr",
+ "collected_utc": "2026-12-22T10:24:48+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-20T23:35:53+00:00",
+  "kwusa": "2026-12-21T08:24:10+00:00",
+  "lim_econ": "2026-12-21T02:31:56+00:00",
+  "d_ticker": "2026-12-21T07:44:30+00:00",
+  "aethersemiconductor": "2026-12-20T15:03:58+00:00",
+  "FastStockNews": "2026-12-21T08:45:32+00:00",
+  "FastStockNewsUSA": "2026-12-21T07:56:29+00:00",
+  "insidertracking": "2026-12-21T09:07:41+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-20T23:35:53+00:00",
+   "last_id": 3037,
+   "last_dt": "2026-12-20T23:35:53+00:00",
+   "read": 0
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T08:24:10+00:00",
+   "last_id": 62008,
+   "last_dt": "2026-12-21T23:09:05+00:00",
+   "read": 15
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T02:31:56+00:00",
+   "last_id": 2174,
+   "last_dt": "2026-12-21T22:42:17+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T07:44:30+00:00",
+   "last_id": 4519,
+   "last_dt": "2026-12-21T22:59:23+00:00",
+   "read": 2
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-20T15:03:58+00:00",
+   "last_id": 27870,
+   "last_dt": "2026-12-22T06:16:08+00:00",
+   "read": 3
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-21T08:45:32+00:00",
+   "last_id": 129850,
+   "last_dt": "2026-12-22T09:32:35+00:00",
+   "read": 63
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T07:56:29+00:00",
+   "last_id": 25445,
+   "last_dt": "2026-12-22T09:06:09+00:00",
+   "read": 3
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-21T09:07:41+00:00",
+   "last_id": 72235,
+   "last_dt": "2026-12-22T09:55:59+00:00",
+   "read": 68
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27868",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-21T09:38:21+00:00",
+   "url": "https://t.me/aethersemiconductor/27868",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "소액 개인투자자 가운데 10배 레버리지를 활용해 투자한 비율이 25%에 달한다는 보도가 나왔다. 강제청산을 당한 횟수는 평균 5.3회로 집계됐다."
+  },
+  {
+   "id": "FastStockNews/129804",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-21T23:59:58+00:00",
+   "url": "https://t.me/FastStockNews/129804",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "공개매수신고서에 따르면 2026년 12월 22일부터 2027년 1월 11일까지 21일간 메타바이오메드 보통주 3,200,000주(12.04%)를 공개매수한다. 매수가는 현재가 대비 10.6% 높은 주당 5,500원이며 매수대금 176억원은 현금으로 지급한다. 목표 수량을 모두 사들이면 매수자 지분율은 24.28%에서 36.32%로 높아진다."
+  },
+  {
+   "id": "FastStockNews/129813",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-22T00:31:34+00:00",
+   "url": "https://t.me/FastStockNews/129813",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "삼성전자가 빛을 이용해 데이터를 주고받는 광연결 기술을 인공지능 반도체에 적용하기 위해 관련 기술 개발 경쟁에 뛰어들었다는 소식이 전해졌다."
+  },
+  {
+   "id": "FastStockNews/129834",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-22T04:22:53+00:00",
+   "url": "https://t.me/FastStockNews/129834",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "인터엑스 IR 자료에 따르면 삼성전자와 SK하이닉스, 마이크론 등은 기판 공급사들이 인터엑스의 AI 검사 솔루션을 도입하면서 신청한 검사 공정 변경을 승인했다. 검사 정확도가 99.95%로 알려진 이 솔루션은 심텍의 반도체 패키지 기판 양산라인 등에 적용됐다."
+  },
+  {
+   "id": "FastStockNews/129836",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-22T04:46:23+00:00",
+   "url": "https://t.me/FastStockNews/129836",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "아시아경제",
+    "url": "https://view.asiae.co.kr/article/2026122213392057438",
+    "basis": "link"
+   },
+   "article_date": "2026-12-22",
+   "summary_ko": "PS일렉트로닉스는 12월 22일 인공지능(AI) 서버 사업 확대를 위해 영구전환사채 460억원과 교환사채 약 203억원을 발행해 총 663억원을 조달하기로 했다고 밝혔다. 두 사채 모두 최초 표면이자율과 만기이자율은 0%이며 납입일은 12월 29일과 내년 1월 5일이다. 영구전환사채는 주가가 하락해도 전환가액을 낮추지 않으며 발행 3년 뒤 회사가 미상환분 전액을 상환할 수 있다. 이후에는 약정에 따라 금리가 오른다. 회사는 영구전환사채 발행으로 자본을 확충하고 재무구조를 개선할 수 있을 것으로 기대했다. 조달 자금은 고성능 서버 장비 매입 등 운영자금으로 써 서버 수주 경쟁력과 공급 역량을 높일 계획이다. 올해 3분기까지 고성능 서버 누적 매출은 약 1093억원으로 연결 매출의 52%를 차지했다."
+  },
+  {
+   "id": "aethersemiconductor/27870",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T06:16:08+00:00",
+   "url": "https://t.me/aethersemiconductor/27870",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "트렌드포스는 중국 클라우드 업체의 주문 감소로 RDIMM 재고가 쌓이고 PC 업체도 구매를 줄이자 2027년 D램 수급 전망을 공급 부족에서 소폭 공급과잉으로 수정했다. 연말 소비자용 D램 가격은 하락하겠지만 연평균 단가와 공급사 매출은 증가할 것으로 봤다. 낸드는 상반기부터 계약가가 하락하고 연평균 단가는 보합세를 보여 매출 성장이 비트 출하량에 달렸다고 전망했다. 미국 클라우드 업체의 추가 발주에도 RDIMM 재고가 계속 늘면 하반기 범용 D램 계약가 전망치부터 낮출 만하다는 의견이다."
+  },
+  {
+   "id": "FastStockNews/129845",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-22T07:15:48+00:00",
+   "url": "https://t.me/FastStockNews/129845",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "매일경제",
+    "url": "https://www.mk.co.kr/news/business/12240357",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "제이에스링크는 북미 고객사에 2027년 말까지 약 100억원어치의 희토류 영구자석을 공급하는 계약을 맺었다고 22일 밝혔다. 휴머노이드 로봇의 모터와 액추에이터에 쓰이는 소결 네오디뮴 영구자석으로, 자력이 강하고 열에 잘 견디는 45SH 등급 등을 포함해 완제품 기준 총 25톤을 납품한다. 중국이 오랫동안 세계 소결 네오디뮴 영구자석 시장을 장악한 가운데 제이에스링크는 호주 라이나스와 협력해 중국 이외 지역에서 희토류 원료를 조달할 수 있는 공급망을 구축했다. 연간 생산능력이 1000톤인 국내 공장에서는 초도 발주 물량을 양산 중이다. 회사는 북미 고객사들과 협의한 결과 휴머노이드 로봇용 영구자석 수요가 예상보다 빠르게 늘고 있다며 이번 계약 물량 외에 추가 공급 논의도 시작됐다고 밝혔다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-22",
+  "collected_at": "2026-12-22T19:27:10+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 7,
+  "summarized": 7,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
