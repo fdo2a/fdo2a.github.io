@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-22 06:52 KST",
+  "generated": "2026-12-22 19:01 KST",
   "source": "github-actions/collect_market_data.py",
-  "collection_started": "2026-12-21T21:51:53+00:00",
-  "collection_run": "50907625787-1",
+  "collection_started": "2026-12-22T10:00:08+00:00",
+  "collection_run": "51028425430-1",
   "report_date": "2026-12-21",
   "indices": {
     "Nasdaq": {
-      "last": 25017.283203125,
-      "chg": 129.103515625,
-      "pct": 0.5187342635984082,
+      "last": 25017.279296875,
+      "chg": 129.099609375,
+      "pct": 0.5187185683967144,
       "date": "2026-12-21"
     },
     "S&P 500": {
@@ -24,9 +24,9 @@
       "date": "2026-12-21"
     },
     "Russell 2000": {
-      "last": 2695.65869140625,
-      "chg": 8.48876953125,
-      "pct": 0.3158999906238469,
+      "last": 2695.659912109375,
+      "chg": 8.489990234375,
+      "pct": 0.31594541771482465,
       "date": "2026-12-21"
     },
     "S&P 500 Growth": {
@@ -45,68 +45,68 @@
   "sectors": {
     "Technology": {
       "last": 168.58999633789062,
-      "chg": 0.3199920654296875,
-      "pct": 0.19016583901165784,
+      "chg": 0.57598876953125,
+      "pct": 0.3428218741207578,
       "date": "2026-12-21"
     },
     "Energy": {
       "last": 60.54999923706055,
-      "chg": 0.5,
-      "pct": 0.8326394776894785,
+      "chg": 0.8979988098144531,
+      "pct": 1.5053959689242724,
       "date": "2026-12-21"
     },
     "Communication Services": {
       "last": 115.2300033569336,
-      "chg": 1.2400054931640625,
-      "pct": 1.0878195599635099,
+      "chg": 1.6090087890625,
+      "pct": 1.4161192613935114,
       "date": "2026-12-21"
     },
     "Consumer Discretionary": {
       "last": 117.54000091552734,
-      "chg": -0.12999725341796875,
-      "pct": -0.1104761242804897,
+      "chg": 0.141998291015625,
+      "pct": 0.12095460556496018,
       "date": "2026-12-21"
     },
     "Utilities": {
       "last": 42.84000015258789,
-      "chg": -0.13000106811523438,
-      "pct": -0.3025391306077041,
+      "chg": 0.21999740600585938,
+      "pct": 0.5161834627603445,
       "date": "2026-12-21"
     },
     "Consumer Staples": {
       "last": 87.26000213623047,
-      "chg": -1.8799972534179688,
-      "pct": -2.1090388897133994,
+      "chg": -0.9889984130859375,
+      "pct": -1.1206907805525246,
       "date": "2026-12-21"
     },
     "Health Care": {
       "last": 178.05999755859375,
-      "chg": 0.0200042724609375,
-      "pct": 0.011235830833133953,
+      "chg": 0.7340087890625,
+      "pct": 0.41393187437206436,
       "date": "2026-12-21"
     },
     "Industrials": {
       "last": 166.75,
-      "chg": 0.7700042724609375,
-      "pct": 0.4639139006395121,
+      "chg": 1.31500244140625,
+      "pct": 0.7948756072248209,
       "date": "2026-12-21"
     },
     "Financials": {
       "last": 54.95000076293945,
-      "chg": 0.04000091552734375,
-      "pct": 0.072848143577664,
+      "chg": 0.2530021667480469,
+      "pct": 0.46255219343180887,
       "date": "2026-12-21"
     },
     "Materials": {
       "last": 48.849998474121094,
-      "chg": -0.1100006103515625,
-      "pct": -0.2246744534487699,
+      "chg": 0.2909965515136719,
+      "pct": 0.5992638645610171,
       "date": "2026-12-21"
     },
     "Real Estate": {
       "last": 43.939998626708984,
-      "chg": -0.3600006103515625,
-      "pct": -0.8126424752856298,
+      "chg": 0.0670013427734375,
+      "pct": 0.15271658405242583,
       "date": "2026-12-21"
     }
   },
@@ -468,23 +468,23 @@
       "breakeven_5y": {
         "label_ko": "5년 기대인플레",
         "level": 2.13,
-        "date": "2026-12-18",
-        "chg_1d_bp": 2.0,
-        "chg_5d_bp": 4.0
+        "date": "2026-12-21",
+        "chg_1d_bp": 0.0,
+        "chg_5d_bp": 6.0
       },
       "breakeven_10y": {
         "label_ko": "10년 기대인플레",
-        "level": 2.14,
-        "date": "2026-12-18",
+        "level": 2.15,
+        "date": "2026-12-21",
         "chg_1d_bp": 1.0,
-        "chg_5d_bp": 5.0
+        "chg_5d_bp": 7.0
       },
       "breakeven_5y5y": {
         "label_ko": "5년 후 5년 기대인플레",
-        "level": 2.15,
-        "date": "2026-12-18",
-        "chg_1d_bp": 0.0,
-        "chg_5d_bp": 6.0
+        "level": 2.17,
+        "date": "2026-12-21",
+        "chg_1d_bp": 2.0,
+        "chg_5d_bp": 8.0
       },
       "term_premium_10y": {
         "label_ko": "10년 기간프리미엄",
@@ -552,91 +552,91 @@
   "sector_performance": {
     "Technology": {
       "date": "2026-12-21",
-      "1D": 0.19,
-      "1W": 10.05,
-      "1M": 13.14,
-      "6M": -12.16,
-      "1Y": 17.19
+      "1D": 0.34,
+      "1W": 10.22,
+      "1M": 13.31,
+      "6M": -12.03,
+      "1Y": 17.37
     },
     "Energy": {
       "date": "2026-12-21",
-      "1D": 0.83,
-      "1W": 3.89,
-      "1M": 0.07,
-      "6M": 12.67,
-      "1Y": 41.12
+      "1D": 1.51,
+      "1W": 4.59,
+      "1M": 0.73,
+      "6M": 13.42,
+      "1Y": 42.06
     },
     "Communication Services": {
       "date": "2026-12-21",
-      "1D": 1.09,
-      "1W": 5.86,
-      "1M": 15.2,
-      "6M": 8.19,
-      "1Y": 0.12
+      "1D": 1.42,
+      "1W": 6.21,
+      "1M": 15.57,
+      "6M": 8.54,
+      "1Y": 0.44
     },
     "Consumer Discretionary": {
       "date": "2026-12-21",
-      "1D": -0.11,
-      "1W": 1.83,
-      "1M": 4.52,
-      "6M": 2.49,
-      "1Y": -2.75
+      "1D": 0.12,
+      "1W": 2.06,
+      "1M": 4.76,
+      "6M": 2.72,
+      "1Y": -2.52
     },
     "Utilities": {
       "date": "2026-12-21",
-      "1D": -0.3,
-      "1W": 1.64,
-      "1M": 0.35,
-      "6M": -3.5,
-      "1Y": 3.36
+      "1D": 0.52,
+      "1W": 2.47,
+      "1M": 1.18,
+      "6M": -2.71,
+      "1Y": 4.21
     },
     "Consumer Staples": {
       "date": "2026-12-21",
-      "1D": -2.11,
-      "1W": -2.01,
-      "1M": -3.54,
-      "6M": 6.88,
-      "1Y": 13.8
+      "1D": -1.12,
+      "1W": -1.02,
+      "1M": -2.56,
+      "6M": 7.96,
+      "1Y": 14.95
     },
     "Health Care": {
       "date": "2026-12-21",
-      "1D": 0.01,
-      "1W": -0.19,
-      "1M": 0.46,
-      "6M": 19.11,
-      "1Y": 16.84
+      "1D": 0.41,
+      "1W": 0.21,
+      "1M": 0.87,
+      "6M": 19.59,
+      "1Y": 17.31
     },
     "Industrials": {
       "date": "2026-12-21",
-      "1D": 0.46,
-      "1W": 2.84,
-      "1M": 6.64,
-      "6M": -8.03,
-      "1Y": 8.21
+      "1D": 0.79,
+      "1W": 3.18,
+      "1M": 6.99,
+      "6M": -7.73,
+      "1Y": 8.57
     },
     "Financials": {
       "date": "2026-12-21",
-      "1D": 0.07,
-      "1W": 2.4,
-      "1M": 0.7,
-      "6M": 2.69,
-      "1Y": 1.78
+      "1D": 0.46,
+      "1W": 2.8,
+      "1M": 1.09,
+      "6M": 3.09,
+      "1Y": 2.18
     },
     "Materials": {
       "date": "2026-12-21",
-      "1D": -0.22,
-      "1W": -0.51,
-      "1M": 1.06,
-      "6M": -4.93,
-      "1Y": 9.62
+      "1D": 0.6,
+      "1W": 0.31,
+      "1M": 1.89,
+      "6M": -4.15,
+      "1Y": 10.52
     },
     "Real Estate": {
       "date": "2026-12-21",
-      "1D": -0.81,
-      "1W": 0.92,
-      "1M": 3.49,
-      "6M": 0.66,
-      "1Y": 12.8
+      "1D": 0.15,
+      "1W": 1.9,
+      "1M": 4.49,
+      "6M": 1.64,
+      "1Y": 13.89
     }
   },
   "sector_performance_as_of": "2026-12-21",
@@ -754,7 +754,7 @@
         }
       },
       "Nasdaq": {
-        "value": 25017.283,
+        "value": 25017.279,
         "percentile": 74.0,
         "band": "중간",
         "sessions": 504,
@@ -770,7 +770,7 @@
         }
       },
       "Russell 2000": {
-        "value": 2695.659,
+        "value": 2695.66,
         "percentile": 67.3,
         "band": "중간",
         "sessions": 504,
@@ -1060,55 +1060,55 @@
       "rows": [
         {
           "name": "Communication Services",
-          "change": 1.09,
-          "contribution": 0.14
-        },
-        {
-          "name": "Consumer Staples",
-          "change": -2.11,
-          "contribution": -0.08
+          "change": 1.42,
+          "contribution": 0.18
         },
         {
           "name": "Technology",
-          "change": 0.19,
-          "contribution": 0.06
-        },
-        {
-          "name": "Industrials",
-          "change": 0.46,
-          "contribution": 0.03
-        },
-        {
-          "name": "Energy",
-          "change": 0.83,
-          "contribution": 0.03
-        },
-        {
-          "name": "Consumer Discretionary",
-          "change": -0.11,
-          "contribution": -0.01
-        },
-        {
-          "name": "Utilities",
-          "change": -0.3,
-          "contribution": -0.01
+          "change": 0.34,
+          "contribution": 0.12
         },
         {
           "name": "Financials",
-          "change": 0.07,
-          "contribution": 0.01
+          "change": 0.46,
+          "contribution": 0.05
+        },
+        {
+          "name": "Energy",
+          "change": 1.51,
+          "contribution": 0.05
+        },
+        {
+          "name": "Industrials",
+          "change": 0.79,
+          "contribution": 0.05
+        },
+        {
+          "name": "Consumer Staples",
+          "change": -1.12,
+          "contribution": -0.04
         },
         {
           "name": "Health Care",
-          "change": 0.01,
-          "contribution": 0.0
+          "change": 0.41,
+          "contribution": 0.04
+        },
+        {
+          "name": "Utilities",
+          "change": 0.52,
+          "contribution": 0.02
+        },
+        {
+          "name": "Consumer Discretionary",
+          "change": 0.12,
+          "contribution": 0.02
         }
       ],
       "unidentified": [
         "Materials",
         "Real Estate"
       ],
-      "residual": 0.49
+      "residual": 0.18
     },
     "forward_5y5y": {
       "nominal": 5.14,
@@ -1116,7 +1116,7 @@
       "real": 2.99,
       "chg_1d_bp": -2.0,
       "breakeven_implied": 2.15,
-      "breakeven_gap_bp": 0.0
+      "breakeven_gap_bp": null
     }
   },
   "session": {
@@ -1132,8 +1132,8 @@
             "date": "2026-12-21",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 61438.76,
-              "yahoo_source": "quote",
+              "yahoo_close": 61438.76171875,
+              "yahoo_source": "bar",
               "yahoo_prev": 60482.3515625,
               "prev_date": "2026-12-18"
             }
@@ -1146,8 +1146,8 @@
             "date": "2026-12-21",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 22214.8,
-              "yahoo_source": "quote",
+              "yahoo_close": 22214.80078125,
+              "yahoo_source": "bar",
               "yahoo_prev": 22006.640625,
               "prev_date": "2026-12-18"
             }
@@ -1160,8 +1160,8 @@
             "date": "2026-12-21",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 3624.261,
-              "yahoo_source": "quote",
+              "yahoo_close": 3624.260986328125,
+              "yahoo_source": "bar",
               "yahoo_prev": 3619.739990234375,
               "prev_date": "2026-12-18"
             }
@@ -1198,7 +1198,7 @@
             "date": "2026-12-21",
             "basis": "naver_close",
             "xcheck": {
-              "yahoo_close": 10753.4501953125,
+              "yahoo_close": 10753.5,
               "yahoo_source": "bar",
               "yahoo_prev": 10684.7998046875,
               "prev_date": "2026-12-18"
@@ -1254,10 +1254,10 @@
       "direction": "상승 출발"
     },
     "participation": {
-      "gap_pp": -0.68,
+      "gap_pp": -0.3,
       "spy_pct": 0.56,
       "date": "2026-12-21",
-      "band": "소수가 끌어올림"
+      "band": "중립"
     },
     "tape": {
       "S&P 500": {
@@ -1296,7 +1296,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-21",
-    "collected_at": "2026-12-22T06:53:05+09:00",
+    "collected_at": "2026-12-22T19:01:54+09:00",
     "source": "yfinance + Naver 국채 + FRED",
     "response": "ok",
     "required_ok": true,
