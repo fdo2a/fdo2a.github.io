@@ -2,9 +2,15 @@
   "KOSPI": {
     "rows": [
       {
+        "date": "2026-12-22",
+        "individual": 10081,
+        "foreign": -11373,
+        "institution": 59
+      },
+      {
         "date": "2026-12-21",
-        "individual": -8620,
-        "foreign": -4808,
+        "individual": -8689,
+        "foreign": -4757,
         "institution": 13015
       },
       {
@@ -54,16 +60,10 @@
         "individual": 3409,
         "foreign": -9306,
         "institution": -3592
-      },
-      {
-        "date": "2026-12-08",
-        "individual": -1523,
-        "foreign": -10520,
-        "institution": 2850
       }
     ],
-    "latest_date": "2026-12-21",
-    "flows_date": "2026-12-21",
+    "latest_date": "2026-12-22",
+    "flows_date": "2026-12-22",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -72,10 +72,16 @@
   "KOSDAQ": {
     "rows": [
       {
+        "date": "2026-12-22",
+        "individual": 3150,
+        "foreign": -1481,
+        "institution": -1493
+      },
+      {
         "date": "2026-12-21",
-        "individual": 115,
-        "foreign": -1080,
-        "institution": 1290
+        "individual": 155,
+        "foreign": -1104,
+        "institution": 1287
       },
       {
         "date": "2026-12-18",
@@ -124,16 +130,10 @@
         "individual": 604,
         "foreign": -1227,
         "institution": 795
-      },
-      {
-        "date": "2026-12-08",
-        "individual": 10,
-        "foreign": -943,
-        "institution": 877
       }
     ],
-    "latest_date": "2026-12-21",
-    "flows_date": "2026-12-21",
+    "latest_date": "2026-12-22",
+    "flows_date": "2026-12-22",
     "flows_provisional": true,
     "label": "당일 잠정치",
     "stale": false,
@@ -141,8 +141,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-21",
-    "collected_at": "2026-12-21T18:11:34+09:00",
+    "as_of": "2026-12-22",
+    "collected_at": "2026-12-22T18:11:26+09:00",
     "source": "Naver 투자자별 매매동향",
     "response": "ok",
     "required_ok": true,
