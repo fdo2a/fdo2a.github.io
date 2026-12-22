@@ -1,0 +1,24 @@
+name: Check missed report callbacks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: report-callbacks
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'fdo2a/fdo2a.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check for completed jobs missing their resume event
+        env:
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: python3 -m scripts.ci.retry_callbacks
