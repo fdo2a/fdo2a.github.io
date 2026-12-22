@@ -3,11 +3,11 @@
  "market": "kr",
  "span": "daily",
  "report_date": "2026-12-22",
- "status": "error",
- "reason": "fetch_incomplete",
+ "status": "none",
+ "reason": "schema_invalid",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-22T11:20:43+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-22T11:32:53+00:00",
  "cutoff_at": "2026-12-22T20:00:00+09:00",
  "model": {
   "extract": "gpt-6.3-astra",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 600,
+  "harvest": 598,
   "candidates": 1,
   "articles": [
    6
@@ -33,18 +33,18 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "discovery": "truncated",
   "hosts": {
    "nocut": "ok",
    "dailian": "ok",
-   "aju": "ok",
    "edaily": "ok",
-   "herald": "ok",
-   "fnnews": "ok"
+   "aju": "ok",
+   "chosun": "ok",
+   "etnews": "ok"
   },
   "notes": [
-   "discover:600"
+   "discover:598"
   ],
   "source": "naver",
   "source_switch": "",
@@ -54,14 +54,30 @@
    "opposed": 0
   },
   "tokens": {
-   "in": 90786,
-   "out": 2094
+   "in": 107291,
+   "out": 4353
+  },
+  "grounded": {
+   "claims": "2/2",
+   "pairs": "1/1",
+   "obs": "5/5"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 5,
+   "strict_pairs": 1,
+   "same_statistic_dropped": 0,
+   "topic": true
   }
  },
  "event": {
-  "topic_ko": "외국인 부동산 이상거래 기획조사와 위법 의심행위의 분포",
-  "query": "외국인 543건 아파트",
+  "topic_ko": "외국인·한국인 부부의 18억3000만원 아파트 매수자금 대여자",
+  "query": "외국인 543건 적발",
   "trigger": []
  },
- "content_hash": "87aa4047a4334ffe"
+ "problems": [
+  "issues"
+ ],
+ "content_hash": "e3f8d347ebb08dd4"
 }
