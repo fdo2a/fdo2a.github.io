@@ -1,10 +1,10 @@
 {
  "report_date": "2026-12-21",
- "collected_at": "2026-12-22T10:02:46Z",
+ "collected_at": "2026-12-22T10:34:08Z",
  "collect": {
   "status": "partial",
   "as_of": "2026-12-21",
-  "collected_at": "2026-12-22T19:03:01+09:00",
+  "collected_at": "2026-12-22T19:34:20+09:00",
   "source": "FRED·야후·네이버·Alternative Markets.AI",
   "response": "missing: ff_post_m1, ff_gap_m1, ff_post_m2, ff_gap_m2, ff_implied_3m, ff_gap_3m",
   "required_ok": false,
@@ -17,7 +17,7 @@
    "ff_gap_3m"
   ],
   "empty": "has_data",
-  "run": "51028425430"
+  "run": "51033090892"
  },
  "fomc": {
   "as_of_kst": "2026-12-22",

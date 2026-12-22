@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-22 19:01 KST",
+  "generated": "2026-12-22 19:33 KST",
   "source": "github-actions/collect_market_data.py",
-  "collection_started": "2026-12-22T10:00:08+00:00",
-  "collection_run": "51028425430-1",
+  "collection_started": "2026-12-22T10:32:28+00:00",
+  "collection_run": "51033090892-1",
   "report_date": "2026-12-21",
   "indices": {
     "Nasdaq": {
@@ -162,9 +162,9 @@
   },
   "commodities": {
     "WTI": {
-      "last": 81.72000122070312,
-      "chg": 0.8000030517578125,
-      "pct": 0.9886345401139973,
+      "last": 81.70999908447266,
+      "chg": 0.7900009155273438,
+      "pct": 0.976274015575207,
       "date": "2026-12-21",
       "prev": 80.91999816894531,
       "prev_date": "2026-12-18",
@@ -199,10 +199,10 @@
     },
     "Gold": {
       "last": 3634.699951171875,
-      "chg": -30.300048828125,
-      "pct": -0.8267407592939979,
+      "chg": -30.199951171875,
+      "pct": -0.8240320875492868,
       "date": "2026-12-21",
-      "prev": 3665.0,
+      "prev": 3664.89990234375,
       "prev_date": "2026-12-18",
       "basis": "close_1600_et",
       "contract": "GCG27.CMX",
@@ -707,14 +707,14 @@
       },
       "WTI": {
         "ticker": "CL=F",
-        "change": 0.989,
+        "change": 0.976,
         "unit": "%",
-        "multiple": 0.36,
+        "multiple": 0.35,
         "band": "미미"
       },
       "Gold": {
         "ticker": "GC=F",
-        "change": -0.827,
+        "change": -0.824,
         "unit": "%",
         "multiple": -0.49,
         "band": "미미"
@@ -850,7 +850,7 @@
         }
       },
       "WTI": {
-        "value": 81.72,
+        "value": 81.71,
         "percentile": 67.7,
         "band": "중간",
         "sessions": 504,
@@ -1247,7 +1247,7 @@
         }
       },
       "gap": {
-        "S&P 500": 0.56,
+        "S&P 500": 0.6,
         "Nasdaq": 0.75,
         "Russell 2000": 0.2
       },
@@ -1296,7 +1296,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-21",
-    "collected_at": "2026-12-22T19:01:54+09:00",
+    "collected_at": "2026-12-22T19:33:31+09:00",
     "source": "yfinance + Naver 국채 + FRED",
     "response": "ok",
     "required_ok": true,

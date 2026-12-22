@@ -1,0 +1,545 @@
+{
+ "report_date": "2026-12-21",
+ "market": "us",
+ "collected_utc": "2026-12-22T10:51:54+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-17T22:51:32+00:00",
+  "kwusa": "2026-12-18T12:05:23+00:00",
+  "lim_econ": "2026-12-17T22:40:09+00:00",
+  "d_ticker": "2026-12-18T13:59:54+00:00",
+  "aethersemiconductor": "2026-12-18T15:47:24+00:00",
+  "FastStockNews": "2026-12-18T08:28:44+00:00",
+  "FastStockNewsUSA": "2026-12-18T11:32:19+00:00",
+  "insidertracking": "2026-12-18T11:57:13+00:00"
+ },
+ "window_note": [
+  "hedgecat0301: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "kwusa: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "lim_econ: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "d_ticker: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "aethersemiconductor: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNews: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNewsUSA: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "insidertracking: 직전 커서가 72시간보다 오래돼 72시간만 읽음"
+ ],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 3037,
+   "last_dt": "2026-12-20T23:35:53+00:00",
+   "read": 2
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 62008,
+   "last_dt": "2026-12-21T23:09:05+00:00",
+   "read": 48
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 2174,
+   "last_dt": "2026-12-21T22:42:17+00:00",
+   "read": 3
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 4519,
+   "last_dt": "2026-12-21T22:59:23+00:00",
+   "read": 8
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 27871,
+   "last_dt": "2026-12-22T10:52:04+00:00",
+   "read": 12
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 7,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 129850,
+   "last_dt": "2026-12-22T09:32:35+00:00",
+   "read": 133
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 25445,
+   "last_dt": "2026-12-22T09:06:09+00:00",
+   "read": 24
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 9,
+   "truncated": false,
+   "from_dt": "2026-12-19T10:51:54.992552+00:00",
+   "last_id": 72240,
+   "last_dt": "2026-12-22T10:51:19+00:00",
+   "read": 171
+  }
+ },
+ "items": [
+  {
+   "id": "d_ticker/4512",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-20T04:29:52+00:00",
+   "url": "https://t.me/d_ticker/4512",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 개인투자자 관심 종목은 앤트로픽, 마이크론, 엔비디아 순으로 나타났다. 상장 한 달 만에 시가총액이 $2T를 넘어선 앤트로픽을 두고 나스닥100 편입에 따른 매수세를 기대하는 시각과 적자에도 매출의 57배에 달하는 기업가치와 보호예수 해제를 우려하는 의견이 맞섰다. 아이렌은 텍사스 전력망에서 3.2GW를 확보해 경쟁 우위를 갖췄다는 평가와 사업 확장에 필요한 자금 조달이 불투명하다는 시각이 엇갈렸다."
+  },
+  {
+   "id": "aethersemiconductor/27866",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-20T11:41:31+00:00",
+   "url": "https://t.me/aethersemiconductor/27866",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "파이낸셜타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "OpenAI의 손실과 지출이 늘면서 신용도를 우려한 대출기관들이 칩 담보 금융 협상에서 통상 5년인 계약 기간을 3년으로 줄일 것을 요구한 것으로 전해졌다. OpenAI는 투자 수요가 부진해 비상장 투자 유치 목표를 300억 달러에서 200억 달러로 낮췄지만 아직 목표액을 채우지 못했다. 자금 조달 여건 악화로 컴퓨팅 용량 확대와 자체 칩 도입에 차질이 생길 수 있다는 시각이다."
+  },
+  {
+   "id": "d_ticker/4513",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-20T12:45:27+00:00",
+   "url": "https://t.me/d_ticker/4513",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "파이낸셜타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "주요 신용평가사의 등급이 없어 회사채 발행이 막힌 오픈AI가 조달 비용이 더 높은 칩 담보 대출을 추진하고 있다. 올해 약 $45B의 손실이 예상되는 가운데 현금 흐름을 우려한 일부 투자자는 대출 만기를 5년에서 3년으로 단축해 달라고 요구한 것으로 전해졌다. 상장하면 자금 조달의 어려움이 상당 부분 해소되겠지만 상장이 늦어져 기업가치가 낮아지면 신규 투자자만 이득을 볼 수 있다는 시각이다."
+  },
+  {
+   "id": "aethersemiconductor/27867",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-20T15:03:58+00:00",
+   "url": "https://t.me/aethersemiconductor/27867",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-20",
+   "summary_ko": "미 민주당 상원의원 13명이 정부의 광대역 보급 사업에서 스페이스X가 특혜를 받았다는 의혹을 제기하자 회사는 오히려 불리한 대우를 받았다고 반박했다. 하원에서는 우크라이나 위성통신 서비스 제한에 대한 독립 검토가 끝날 때까지 해당 업체에 대한 정부 지원을 중단하는 법안이 발의됐다. 민주당이 내년 상·하원을 모두 장악할 경우 머스크와 그의 기업들을 상대로 본격적인 조사에 나설 수 있다는 시각이다."
+  },
+  {
+   "id": "lim_econ/2172",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-20T22:39:11+00:00",
+   "url": "https://t.me/lim_econ/2172",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "미 상원이 블랙웰급 AI칩의 대중 판매를 금지하는 법안을 통과시켰고 상무부는 한국 마인드에스제이를 비롯한 47개 기업·기관을 수출통제 명단에 올렸다. 미 국채 10년물 금리의 4% 하회를 겨냥한 대규모 옵션 거래는 AI 거품 붕괴나 경기 둔화에 대비한 것이라는 분석이 나왔다. 월가 전략가 22명이 제시한 2027년 말 S&P 500 목표치는 평균 8250이다. 세르비아 폭약공장 폭발과 관련해 미 정보당국이 러시아 군사정보기관을 배후로 지목했다는 보도가 나왔으나 러시아는 의혹을 부인했다."
+  },
+  {
+   "id": "insidertracking/72126",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-20T22:41:03+00:00",
+   "url": "https://t.me/insidertracking/72126",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-20",
+   "summary_ko": "미국 상원이 12월 20일 중국으로의 첨단 AI 반도체 수출 규제를 강화하는 법안들을 만장일치로 통과시켰다. 의회의 수출 허가 감독 권한을 확대하고 우회 수출을 막기 위해 반도체에 위치 확인 기능을 도입하는 방안 등이 담긴 것으로 전해졌다. 최종 세부 조항은 아직 확인되지 않았으며 하원은 12월 21일 표결을 추진 중이다."
+  },
+  {
+   "id": "hedgecat0301/3036",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-20T22:44:47+00:00",
+   "url": "https://t.me/hedgecat0301/3036",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "지난주 코스피는 1.7% 올라 미국 주요 지수보다 반등 폭이 작았지만 장중 낙폭을 여러 차례 줄인 점은 기존 악재에 대한 내성이 커졌다는 신호로 해석됐다. EWY 분배금 재투자 수요는 아직 확인되지 않았으나 분배금 지급에 따른 일시적 매도 압력이 사라져 외국인 순매도가 줄면 이번 주 코스피가 4,980~5,380pt 범위에서 회복세를 이어갈 수 있다는 전망이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25433",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-21T00:25:45+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25433",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "테라울프는 투자자 간담회에서 앤트로픽 관련 차입금 52.5억 달러의 조달 시기를 공개했다. 오펜하이머는 이번 조달로 400MW 규모의 호스빌 데이터센터 사업 자금을 전액 확보한 것으로 봤다. 앤트로픽의 지원으로 실질 이자 부담이 명목금리 10.25%보다 낮은 8.56%로 줄어든 점은 긴밀한 고객 관계가 유리한 조달 조건으로 이어진 사례라고 평가했다. 투자의견은 시장수익률 상회로 유지하고 목표주가는 25달러에서 20달러로 낮췄다."
+  },
+  {
+   "id": "kwusa/61966",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T00:49:42+00:00",
+   "url": "https://t.me/kwusa/61966",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "필자는 미국 증시가 3일 연속 상승한 가운데 자동차 및 부품(4.32%), 통신(3.94%), 소프트웨어(2.94%) 업종의 강세가 두드러졌다고 짚었다. 나스닥 종합지수가 1.92% 오른 데 비해 필라델피아 반도체지수의 상승폭이 0.14%에 그친 배경으로는 마이크론(-6.22%)의 급락을 꼽았다."
+  },
+  {
+   "id": "insidertracking/72141",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-21T02:34:53+00:00",
+   "url": "https://t.me/insidertracking/72141",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "월스트리트저널",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "월스트리트저널은 엔비디아가 동남아 현지 수요만으로는 대규모 데이터센터 사업을 추진하기 어렵다고 판단해 중국 기업에 원격 컴퓨팅 서비스를 제공하는 업체들에 반도체 공급을 늘렸다고 보도했다. 일부 구매사의 사업 이력이 미미하거나 중국 기업과의 관계가 불분명한 것으로 파악되자 엔비디아는 지난 11월부터 메가스피드 등 여러 업체를 공식 협력사 명단에서 제외해 왔다."
+  },
+  {
+   "id": "FastStockNewsUSA/25435",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-21T05:05:10+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25435",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "씨티는 비트코인의 향후 12개월 가격 전망치를 11만3,000달러에서 7만2,597달러로 낮추면서 스트래티지의 목표주가도 240달러에서 105달러로 내렸다. 매수 의견은 유지했다. 씨티는 인공지능을 활용한 사이버 공격과 양자컴퓨터 발전 가능성으로 암호 보안 우려가 커지면서 디지털 자산 가격이 하락 압력을 받고 있다고 분석했다. 기관투자자가 본격적으로 복귀하려면 비트코인 보안 강화 계획이 구체화돼야 한다는 시각이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25436",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-21T05:41:20+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25436",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "마이크론의 FY27 1분기 실적 발표 후 레이먼드 제임스와 TD 코웬은 기존 투자의견을 유지하면서 목표주가를 각각 990달러와 1,200달러로 낮췄다. 레이먼드 제임스는 메모리 공급 부족과 가격 강세, ’28년까지 이어질 것으로 예상되는 견조한 AI 수요를 고려하면 주가 낙폭이 과도하다고 평가했다. TD 코웬은 FY 2분기 NAND 비트 출하량 감소 전망이 업황 우려를 키울 수 있으나 DRAM 호조가 실적 안정을 뒷받침할 것으로 봤다."
+  },
+  {
+   "id": "kwusa/61992",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T07:07:16+00:00",
+   "url": "https://t.me/kwusa/61992",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "필자는 지난주 미국 증시 반등을 주도한 것은 고베타 종목에 몰린 공매도 상환 매수였다고 봤다. 마이크론이 호실적에도 6.2% 하락한 점을 들어 반도체 투자심리가 회복됐다고 판단하기엔 이르다고 진단했다. 이번 주 초에는 반도체주를 중심으로 변동성이 커지고 23일 PCE 발표를 기점으로 증시가 소폭 하락할 것으로 예상해 추격 매수에 앞서 AI 칩 수출통제 법안 표결 결과와 물가 지표를 확인하라고 조언했다."
+  },
+  {
+   "id": "d_ticker/4517",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-21T07:44:30+00:00",
+   "url": "https://t.me/d_ticker/4517",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "DDR5 16Gb 칩의 평균 현물가가 전고점 $61.5에서 52일 만에 17.3% 내린 $50.8을 기록해 11월 고정거래가 $51을 밑돌았다. 같은 칩의 현물가가 고정거래가를 밑돈 사례는 2023년 하락기인 3월에도 있었다. 유통상의 연말 재고 처분과 과도한 프리미엄 해소로 모듈 가격이 하락했고 그 여파가 시차를 두고 칩 단품 가격에도 미치고 있다는 시각이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25444",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-21T12:51:53+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25444",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 상원이 대중 AI 칩 수출 규제를 강화하는 법안 패키지를 만장일치로 가결했다. 칩 위치 추적과 위반 건당 벌금 인상, 칩 전용 우려가 있는 동남아 지역에 대한 수출 통제 등이 담겼으며 하원 표결은 오늘로 예정됐다. 미중 무역 휴전 만료를 몇 주 앞두고 왕이 중국 외교부장은 AI 분야에 실리콘 장막을 치지 말라고 경고했다. 이런 가운데 미국 증시 선물은 상승세를 보였고 나스닥 지수는 0.7% 올랐다."
+  },
+  {
+   "id": "kwusa/62001",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T13:35:06+00:00",
+   "url": "https://t.me/kwusa/62001",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "미국 개장 전 거래에서 엔비디아는 1.5% 상승했다. 지난주 앤트로픽이 엔비디아 반도체 구매를 위해 170억 달러 차입을 추진한 점이 견조한 수요를 뒷받침한다는 시각이다. 오라클은 뉴멕시코주 데이터센터의 에너지 인프라 구축 지연에도 3.5% 올랐다. 윌리엄스 트레이딩은 관세 부담과 물가 상승, 북미 배송 지연으로 나이키의 성장 전망이 어두워졌다고 보고 투자의견을 보유에서 매도로 낮췄다. 나이키 주가 등락률은 -0.7%였다. 캔터 피츠제럴드가 최선호주로 꼽은 네오클라우드 종목들은 혼조세를 보였다."
+  },
+  {
+   "id": "kwusa/62002",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T13:51:09+00:00",
+   "url": "https://t.me/kwusa/62002",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "스페이스X가 20일로 예정했던 스타십 16차 시험비행을 미뤘다. 21~22일에도 발사하지 못하면 일정은 1월로 넘어간다. 이번 비행의 관건은 우주선과 슈퍼헤비 부스터를 모두 발사장으로 회수하는 것이다. 스페이스X를 분석하는 월가 애널리스트의 약 80%가 매수를 권하고 평균 목표주가는 254달러로, 발사 연기에도 투자자들의 기대감이 여전히 높다는 평가다."
+  },
+  {
+   "id": "kwusa/62003",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T14:42:08+00:00",
+   "url": "https://t.me/kwusa/62003",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "오펜하이머는 로블록스가 12월 중반까지 견조한 성장세를 보였다고 평가해 목표주가를 55달러에서 84달러로 높였다. 스티펄은 소비자들의 지출 부담이 커지면서 달러 제너럴에서 식료품 구매가 늘어날 것으로 보고 투자의견을 보유에서 매수로 올렸다. 모간스탠리는 스페이스X의 27년 스타십 발사 횟수가 크게 늘 것으로, 도이체방크는 테슬라의 4분기 인도량이 예상치를 웃돌 것으로 전망했다."
+  },
+  {
+   "id": "kwusa/62004",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T15:05:06+00:00",
+   "url": "https://t.me/kwusa/62004",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "배런스는 메모리 가격 고점 우려가 마이크론 주가를 억누르고 있지만 가격 상승세가 여전히 이어질 전망이어서 주가 반등 여력이 크다는 시각을 전했다. 다만 투자심리 회복에는 HBM 부문의 뚜렷한 성과가 필요하다고 봤다. 카운터포인트 리서치는 이번 분기 DRAM 가격이 전분기 대비 약 50% 오를 수 있으며 마이크론의 HBM 시장 점유율은 26년 22%에서 27년 23%로 높아질 것으로 전망했다."
+  },
+  {
+   "id": "kwusa/62005",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T15:25:08+00:00",
+   "url": "https://t.me/kwusa/62005",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "브로드컴이 오픈AI와 공동 개발한 맞춤형 인공지능 반도체 할라페뇨의 자금 조달액 대부분을 보증하기로 했다는 보도가 나왔다. 양사는 합의 여부를 공식 확인하지 않았다. 오픈AI의 반도체 수요를 충족하는 데 수백억 달러가 필요할 것으로 예상되는 가운데 보증이 이뤄지면 양사의 협력이 강화되면서도 브로드컴의 재무 위험은 커질 수 있다는 시각이 제시됐다."
+  },
+  {
+   "id": "aethersemiconductor/27869",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-21T22:35:29+00:00",
+   "url": "https://t.me/aethersemiconductor/27869",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "앤트로픽의 Claude Opus 5.6은 최대 추론 강도에서 AAII 65점을 기록해 기존 1위 Fable 5.2를 3점 차로 제쳤다. 추론 강도를 xhigh로 설정하면 Fable 5.2의 최대 추론 성능을 작업당 약 10%의 비용으로 구현했다. API 단가는 그대로지만 토큰 사용량이 줄어 비용이 낮아졌다. 코딩과 자동화 역량은 크게 향상됐지만 에이전트 기반 지식 업무에서는 개선 폭이 제한적이라는 평가다."
+  },
+  {
+   "id": "lim_econ/2174",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-21T22:42:17+00:00",
+   "url": "https://t.me/lim_econ/2174",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "미 의회가 AI 반도체 수출 통제 강화 법안을 가결하자 중국은 대응 조치를 예고했다. 모간스탠리는 내년 전 세계 AI 관련 차입 규모가 40% 늘어 약 9400억달러에 이를 것으로 전망했다. 오픈AI는 미공개 모델을 일부 기업과 연구기관에 유료로 제공하는 프로그램을 도입했고 앤트로픽은 외부 연구 목적의 모델 이용을 제한하기로 했다. 홍콩 증권당국은 약 3580만홍콩달러 규모의 주식 무단 매도 조사에 착수했다. 제프리스는 미국 금리 트레이딩 부문에서 11명을 해고했다."
+  },
+  {
+   "id": "d_ticker/4519",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-21T22:59:23+00:00",
+   "url": "https://t.me/d_ticker/4519",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국의 대중 수출통제 법안들이 12월 20일 상원에서 만장일치로, 12월 21일 하원에서 찬성 331표, 반대 0표로 가결됐다. AI 칩 수출을 직접 제한하고 수출용 AI 칩에 추적 기술 탑재를 의무화하는 한편 반도체 제조 장비의 우회 판매를 차단하는 내용으로, 트럼프 대통령의 서명 여부만 남았다."
+  },
+  {
+   "id": "kwusa/62007",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T23:08:36+00:00",
+   "url": "https://t.me/kwusa/62007",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김진영",
+   "source": null,
+   "summary_ko": "필자는 12/21 미국 주요 지수 ETF가 모두 올랐지만 업종별 ETF 수익률은 통신서비스가 1.09%, 필수 소비재가 -2.11%로 엇갈렸다고 짚었다. 국내에서는 단일종목 레버리지 ETF 거래대금이 과거의 20-30분의 1로 줄면서 일부 상품의 유동성 확보와 괴리율 관리가 어려워져 소규모 상품의 상장폐지 방안이 논의되고 있다고 전했다."
+  },
+  {
+   "id": "kwusa/62008",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-21T23:09:05+00:00",
+   "url": "https://t.me/kwusa/62008",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "필자는 알파벳과 메타가 강세를 보인 가운데 미국 증시가 4일 연속 상승했다고 전했다. S&P500과 나스닥 종합지수가 각각 0.66%, 0.52% 오른 반면 필라델피아 반도체지수는 약세를 보였다고 짚었다. 업종별로는 엔터테인먼트·미디어가 2.13%로 상승률이 가장 높았고 에너지와 유통이 뒤를 이었다고 정리했다."
+  },
+  {
+   "id": "insidertracking/72238",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-22T10:44:37+00:00",
+   "url": "https://t.me/insidertracking/72238",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미 하원이 대중 반도체 수출 규제 강화 법안을 통과시키자 중국 정부는 보복 가능성을 경고했다. 화요일 유럽 증시는 0.7% 올랐지만 나스닥100 선물은 약 1% 내렸다. 미 달러화 가치는 21개월 만의 최고치 부근에 머물렀고 국제유가는 호르무즈 해협을 통한 원유 공급 차질 우려로 등락을 거듭했다. 비트코인은 연초 대비 약 50% 하락한 약 4만 5,536달러에 거래됐다."
+  },
+  {
+   "id": "insidertracking/72239",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-22T10:50:04+00:00",
+   "url": "https://t.me/insidertracking/72239",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "블룸버그에 따르면 일본 이비덴은 AI 반도체용 패키징 기판 생산 물량이 신규 공장 4곳의 물량까지 사실상 예약돼 빨라야 2035년에 신규 고객 주문을 받을 수 있을 전망이다. 이비덴은 2030년까지 생산능력이 현재의 2배로 늘어나는 동안 수요는 3.5배 증가할 것으로 내다봤다. 가와시마 고지 최고경영자는 경쟁사 생산능력까지 합쳐도 시장 수요를 감당하기 어렵다는 견해를 밝혔다."
+  },
+  {
+   "id": "aethersemiconductor/27871",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T10:52:04+00:00",
+   "url": "https://t.me/aethersemiconductor/27871",
+   "market_basis": "default",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450891",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "SK이노베이션이 배터리 분리막 자회사 SK아이이테크놀로지(SKIET)를 분사 약 8년 만에 흡수합병한다. SKIET 임시 주주총회에서 의결권을 행사한 주식의 94.5%가 합병안에 찬성했다. SKIET는 2019년 4월 SK이노베이션의 소재사업 부문을 물적분할해 출범한 뒤 2021년 5월 유가증권시장에 상장했다. 세계 전기차 수요 둔화와 중국 경쟁사들의 저가 공세로 분리막 사업 수익성이 떨어지면서 재무구조 개선이 시급해졌다. 양사는 합병을 계기로 중복 업무를 통합하고 금융비용을 줄이는 한편 분리막 생산과 공급의 효율을 높일 계획이다. SKIET 주주의 주식매수청구권 행사와 채권자 보호 절차를 거쳐 내년 2월 1일 합병하고 같은 달 19일 합병 신주를 상장할 예정이다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-21",
+  "collected_at": "2026-12-22T19:57:57+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 28,
+  "summarized": 28,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
