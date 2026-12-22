@@ -141,6 +141,18 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 DEFAULT_OPENER = urllib.request.build_opener(_NoRedirect).open
 
 
+def pending(kind, key, token, opener, now):
+    since = (now - timedelta(hours=2)).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    url = FIRE_URL.rsplit('/', 1)[0] + '/runs?branch=main&event=workflow_dispatch&per_page=100&created=%3E%3D' + since
+    req = urllib.request.Request(url, headers={'Authorization': f'Bearer {token}'})
+    with opener(req, timeout=15) as resp:
+        rows = json.load(resp)['workflow_runs']
+    title = f'Astra retry {kind} {key} probe=false'
+    return any(row['display_title'] == title and row['status'] != 'completed'
+               and datetime.fromisoformat(row['created_at'].replace('Z', '+00:00')) > now - timedelta(hours=2)
+               for row in rows)
+
+
 def fire(kind, token, inputs, opener):
     req = urllib.request.Request(FIRE_URL, method='POST',
         data=json.dumps({'ref':'main','inputs':dict(inputs,kind=kind)}).encode(),
@@ -201,7 +213,7 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
         del os.environ[k]
     live = (env.get('RETRY_GATE_LIVE') or '').strip().lower() == 'true'
     failed = False
-    for kind in kinds:
+    for kind in dict.fromkeys(kinds):
         secret = TOKEN_PREFIX
         before = clock()
         try:
@@ -242,6 +254,13 @@ def main(argv=None, env=None, run_due=run_due, opener=None, now=None,
             words = line.split()
             key = words[1] if len(words)>1 and 'fetch 실패' not in line else ''
             inputs = dict(key=key, released=a.released, probe='true' if mode=='force' else 'false')
+            if mode == 'gate' and not a.released and key:
+                try:
+                    if pending(kind, key, token, opener, after):
+                        say(f'retry-gate {kind}: {key} already queued')
+                        continue
+                except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                    say('::warning::Cannot check queue. Worker will check the lease.')
             status, kind_ = fire(kind, token, inputs, opener)
         except Exception as e:                 # noqa: BLE001 — 응답 모양 오류도 이 종류만 실패, 나머지는 마저 본다
             say(f'::error::retry-gate {kind}: 발화 실패 — {type(e).__name__}')

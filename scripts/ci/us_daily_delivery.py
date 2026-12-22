@@ -401,6 +401,8 @@ def start(folder, day, cycle, notes, parent=None, review=None, *, retry=None, fa
     wire.api(f"actions/workflows/{wire.FLOW}/dispatches", dict(ref="main", inputs=dict(
         kind="us", key=day, commit=pin, delivery_id=req["delivery"], research_sha256=req["research"])))
     (folder / "submitted").touch()
+    from scripts.prepub.retry_channel import suspend
+    suspend(folder)
 
 
 def check_publication(req, expected, base, action):

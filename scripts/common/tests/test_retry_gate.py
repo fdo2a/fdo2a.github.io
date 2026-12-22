@@ -242,6 +242,8 @@ def _run(monkeypatch, lines, env=None, now=LATE, argv=None, fire_exc=None):
         return v
 
     def opener(req, timeout=None):
+        if req.get_method() == 'GET':
+            return FakeResp(b'{"workflow_runs":[]}')
         calls.append(req)
         if fire_exc:
             raise fire_exc
@@ -374,7 +376,7 @@ def test_window_is_checked_at_the_time_after_judgement(monkeypatch):
     calls = []
     out = io.StringIO()
     rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'COLLECT_DISPATCH_TOKEN': 't'},
-            run_due=lambda k: 'DUE x', opener=lambda r, timeout=None: calls.append(r) or FakeResp(OK_BODY),
+            run_due=lambda k: 'DUE x', opener=lambda r, timeout=None: FakeResp(b'{"workflow_runs":[]}') if r.get_method() == "GET" else calls.append(r) or FakeResp(OK_BODY),
             holidays=NO_HOL, out=out, clock=lambda: next(times))
     assert len(calls) == 1
 
@@ -474,7 +476,7 @@ def test_tokens_leave_the_process_environment(monkeypatch):
     calls = []
     out = io.StringIO()
     code = rg.main(['--kinds', 'us', '--mode', 'gate'], run_due=due,
-                   opener=lambda r, timeout=None: calls.append(r) or FakeResp(OK_BODY),
+                   opener=lambda r, timeout=None: FakeResp(b'{"workflow_runs":[]}') if r.get_method() == "GET" else calls.append(r) or FakeResp(OK_BODY),
                    now=LATE, holidays=NO_HOL, out=out)
     assert code == 0 and seen == [None] and len(calls) == 1
     assert dict(calls[0].header_items())['Authorization'] == 'Bearer sk-ant-oat01-SECRET'
@@ -515,7 +517,7 @@ def test_stale_holiday_calendar_does_not_fire_before_the_main_run(monkeypatch):
     out = io.StringIO()
     code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'COLLECT_DISPATCH_TOKEN': 't'},
                    run_due=lambda k: fetched.append(k) or 'DUE 2026-11-19 미발행: kr/posts/2026-11-19.html',
-                   opener=lambda r, timeout=None: calls.append(r) or FakeResp(OK_BODY), now=now, out=out)
+                   opener=lambda r, timeout=None: FakeResp(b'{"workflow_runs":[]}') if r.get_method() == "GET" else calls.append(r) or FakeResp(OK_BODY), now=now, out=out)
     assert code == 0 and calls == [] and 'early' in out.getvalue()
 
 
@@ -555,7 +557,7 @@ def test_boundary_guard_uses_the_clock_after_holiday_lookup(monkeypatch):
     calls = []
     out = io.StringIO()
     code = rg.main(['--kinds', 'kr', '--mode', 'gate'], env={'COLLECT_DISPATCH_TOKEN': 't'}, run_due=due,
-                   opener=lambda r, timeout=None: calls.append(r) or FakeResp(OK_BODY),
+                   opener=lambda r, timeout=None: FakeResp(b'{"workflow_runs":[]}') if r.get_method() == "GET" else calls.append(r) or FakeResp(OK_BODY),
                    out=out, clock=lambda: t['now'])
     assert code == 0 and calls == [] and 'boundary' in out.getvalue()
 
@@ -666,3 +668,41 @@ def test_kr_scheduled_collection_uses_only_existing_due_gate():
     assert set(step['env']) == {'COLLECT_DISPATCH_TOKEN', 'RETRY_GATE_LIVE'}
     assert step['run'] == 'python3 scripts/ci/retry_gate.py --kinds kr --mode gate'
     assert "github.event_name != 'workflow_run'" in doc['jobs']['gate']['if']
+
+
+@pytest.mark.parametrize("status", ["queued", "in_progress", "waiting", "pending", "completed"])
+def test_retry_gate_deduplicates_by_exact_session(status):
+    sent = []
+    def opener(req, timeout):
+        if req.get_method() == 'GET':
+            assert '/astra-retry.yml/runs?' in req.full_url
+            return FakeResp(json.dumps(dict(workflow_runs=[
+                dict(display_title='Astra retry us 2026-11-18 probe=false', status=status, created_at=LATE.isoformat()),
+                dict(display_title='Astra retry us 2026-11-17 probe=false', status='queued'),
+                dict(display_title='Astra retry us 2026-11-18 probe=true', status='queued'),
+            ])).encode())
+        sent.append(req)
+        return FakeResp(OK_BODY)
+    assert rg.main(['--kinds','us,us','--mode','gate'], env={'COLLECT_DISPATCH_TOKEN':'t'},
+                   run_due=lambda k:'DUE 2026-11-18', opener=opener, now=LATE, holidays=NO_HOL) == 0
+    assert len(sent) == int(status == 'completed')
+
+
+def test_gate_serializes_collection_and_schedule():
+    _, doc, _ = _wf()
+    queues = [doc['jobs'][key]['concurrency'] for key in ('gate','kr_collected')]
+    assert queues == [dict(group='retry-dispatch', queue='max')]*2
+
+
+def test_queue_outage_keeps_backstop_without_leaking_secret():
+    calls=[]
+    def opener(req,timeout):
+        if req.get_method()=='GET':
+            raise OSError('secret-value')
+        calls.append(req)
+        return FakeResp(OK_BODY)
+    out=io.StringIO()
+    code=rg.main(['--kinds','us','--mode','gate'], env={'COLLECT_DISPATCH_TOKEN':'secret-value'},
+                 run_due=lambda k:'DUE 2026-11-18', opener=opener, now=LATE, holidays=NO_HOL, out=out)
+    assert code==0 and len(calls)==1
+    assert '::warning::' in out.getvalue() and 'secret-value' not in out.getvalue()

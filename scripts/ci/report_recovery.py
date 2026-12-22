@@ -100,6 +100,26 @@ def api(path, deadline):
     return result
 
 
+def private_replay(run, deadline):
+    artifacts = api(f'actions/runs/{run}/artifacts', deadline)['artifacts']
+    bundles = [a for a in artifacts if a['name'] == 'private-replay' and not a['expired']
+               and 0 < a['size_in_bytes'] <= LIMIT]
+    if len(bundles) == 1:
+        aid = int(bundles[0]['id'])
+        data = subprocess.run(['gh', 'api', f'repos/{submit.RUNNER_REPO}/actions/artifacts/{aid}/zip'],
+                              capture_output=True, timeout=budget(23, deadline), check=True).stdout
+        return data
+
+
+def previous_failure(kind, key, current):
+    deadline = time.monotonic() + 35
+    path = f'actions/workflows/{workflow(kind)}/runs?branch=main&event=workflow_dispatch&per_page=100'
+    rows = api(path, deadline)['workflow_runs']
+    row = latest([r for r in rows if r['id'] < current], kind, key)
+    if row and row['conclusion'] == 'failure' and row['run_attempt'] == 1:
+        return private_replay(row['id'], deadline)
+
+
 def history(kind, key, deadline=None):
     runs = api(f'actions/workflows/{workflow(kind)}/runs?branch=main&event=workflow_dispatch&per_page=100', deadline)
     row = latest(runs['workflow_runs'], kind, key)
@@ -109,13 +129,8 @@ def history(kind, key, deadline=None):
         return 'HANDOFF'
     run = int(row['id'])
     if kind != 'jp':
-        artifacts = api(f'actions/runs/{run}/artifacts', deadline)['artifacts']
-        bundles = [a for a in artifacts if a['name'] == 'private-replay' and not a['expired']
-                   and 0 < a['size_in_bytes'] <= LIMIT]
-        if len(bundles) == 1:
-            aid = int(bundles[0]['id'])
-            data = subprocess.run(['gh', 'api', f'repos/{submit.RUNNER_REPO}/actions/artifacts/{aid}/zip'],
-                                  capture_output=True, timeout=budget(23, deadline), check=True).stdout
+        data = private_replay(run, deadline)
+        if data:
             return classify(data, kind, key)
     jobs = api(f'actions/runs/{run}/jobs', deadline)['jobs']
     failed = {s['name'] for job in jobs for s in job['steps'] if s['conclusion'] == 'failure'}

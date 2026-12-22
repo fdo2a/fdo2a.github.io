@@ -287,6 +287,8 @@ def submit_run(root, run_dir, session, script_commit, trial_bundle=None, trial_b
     workflow = native_dispatch.dispatch(request, committed, trial_base)
     flow.write_json(path, {"workflow": workflow, "request_sha256": N.digest(request),
                            "deadline": time.time() + native_dispatch.ATTEMPT_LIMIT})
+    from scripts.prepub.retry_channel import suspend
+    suspend(run_dir)
 
 
 def finish_run(root, run_dir, session, seconds):

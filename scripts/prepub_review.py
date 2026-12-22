@@ -114,6 +114,8 @@ def cmd_submit(a):
     status.update(state='submitted', deadline=_now() + a.deadline_min * 60)
     _write(os.path.join(a.out, 'status.json'), status)
     print(f'prepub: submitted rid={rid}')
+    from prepub.retry_channel import suspend
+    suspend(a.out)
     return 0
 
 

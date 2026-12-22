@@ -82,6 +82,9 @@ jobs:
 
   # 예약 수집이 늦게 끝났을 때만 기존 판정을 앞당긴다. 수동 재수집은 다시 호출하지 않는다.
   kr_collected:
+    concurrency:
+      group: retry-dispatch
+      queue: max
     if: >-
       github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
@@ -104,6 +107,9 @@ jobs:
         run: python3 scripts/ci/retry_gate.py --kinds kr --mode gate
 
   gate:
+    concurrency:
+      group: retry-dispatch
+      queue: max
     needs: resume
     if: ${{ !cancelled() && github.event_name != 'workflow_run' }}
     runs-on: ubuntu-latest

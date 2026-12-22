@@ -199,6 +199,8 @@ def start(folder, kind, key):
     (folder / "request.json").write_text(json.dumps(request))
     api(f"actions/workflows/{FLOW}/dispatches", dict(ref="main", inputs=dict(
         kind=kind, key=key, commit=pin, delivery_id=request["delivery"])))
+    from scripts.prepub.retry_channel import suspend
+    suspend(folder)
 
 
 def japan_index(key, title, rows):

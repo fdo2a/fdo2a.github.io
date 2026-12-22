@@ -193,6 +193,8 @@ def start(folder, kind, day, notes=None, cycle=None):
     req.update(deadline=time.time()+3600, since=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     (folder/"request.json").write_text(json.dumps(req))
     wire.api(f"actions/workflows/{wire.FLOW}/dispatches", dict(ref="main", inputs=args))
+    from scripts.prepub.retry_channel import suspend
+    suspend(folder)
 
 
 def unpack_result(data, checksum, req):
