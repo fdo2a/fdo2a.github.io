@@ -1,0 +1,335 @@
+{
+ "report_date": "2026-12-22",
+ "market": "us",
+ "collected_utc": "2026-12-22T22:02:55+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-20T23:35:53+00:00",
+  "kwusa": "2026-12-21T23:09:05+00:00",
+  "lim_econ": "2026-12-21T22:42:17+00:00",
+  "d_ticker": "2026-12-21T22:59:23+00:00",
+  "aethersemiconductor": "2026-12-22T10:52:04+00:00",
+  "FastStockNews": "2026-12-22T09:32:35+00:00",
+  "FastStockNewsUSA": "2026-12-22T09:06:09+00:00",
+  "insidertracking": "2026-12-22T10:51:19+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-20T23:35:53+00:00",
+   "last_id": 3037,
+   "last_dt": "2026-12-20T23:35:53+00:00",
+   "read": 0
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T23:09:05+00:00",
+   "last_id": 62008,
+   "last_dt": "2026-12-21T23:09:05+00:00",
+   "read": 0
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T22:42:17+00:00",
+   "last_id": 2174,
+   "last_dt": "2026-12-21T22:42:17+00:00",
+   "read": 0
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T22:59:23+00:00",
+   "last_id": 4522,
+   "last_dt": "2026-12-22T11:59:09+00:00",
+   "read": 3
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T10:52:04+00:00",
+   "last_id": 27880,
+   "last_dt": "2026-12-22T15:25:50+00:00",
+   "read": 9
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T09:32:35+00:00",
+   "last_id": 129851,
+   "last_dt": "2026-12-22T12:21:50+00:00",
+   "read": 1
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T09:06:09+00:00",
+   "last_id": 25448,
+   "last_dt": "2026-12-22T13:39:53+00:00",
+   "read": 3
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-22T10:51:19+00:00",
+   "last_id": 72279,
+   "last_dt": "2026-12-22T21:53:29+00:00",
+   "read": 38
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27872",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T10:52:30+00:00",
+   "url": "https://t.me/aethersemiconductor/27872",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미 의회가 국방수권법과 별도로 MATCH법 조항을 담은 2026년 수출통제 현대화법안을 통과시켜 대통령에게 송부했다. 법안은 아직 발효되지 않았다. JP모건은 중국 매출 비중이 높은 일본 반도체 제조장비 업체에 악재지만 주당순이익에 미칠 약 15~30%의 영향은 이미 주가에 반영됐다고 봤다. 규제 유예기간에 중국 고객사들이 주문을 앞당겨 단기적으로 수주와 매출이 늘어날 수 있다는 전망도 내놨다."
+  },
+  {
+   "id": "FastStockNewsUSA/25446",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-22T11:46:24+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25446",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "머크와 모더나의 암 백신이 내년 여름 승인을 받을 수 있다는 전망이 나왔다. 이 전망대로라면 mRNA 기반 암 백신이 처음으로 승인되는 셈이다."
+  },
+  {
+   "id": "aethersemiconductor/27874",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:47:41+00:00",
+   "url": "https://t.me/aethersemiconductor/27874",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건과 지정학센터의 공동 웨비나에서는 미·중 정상 간 대화가 이어져도 2027년 양국의 기술·무역 경쟁은 계속되고 타협은 일부 사안에 그칠 것이라는 전망이 나왔다. JP모건은 미국이 액침 노광을 규제하면 중국의 일부 파운드리·메모리 생산능력 확충이 2~3년 늦어질 수 있다고 추산했다. 공급망 재편 과정에서는 현지 생산시설을 새로 갖춘 경우와 중국산 투입재에 의존해 최종 조립만 옮긴 경우를 구분해야 한다는 의견을 제시했다."
+  },
+  {
+   "id": "aethersemiconductor/27875",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:47:51+00:00",
+   "url": "https://t.me/aethersemiconductor/27875",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아에 반도체 패키지 기판을 공급하는 일본 이비덴은 총 124억 달러를 들여 공장 4곳을 신설해도 신규 고객의 주문은 빨라야 2035년에 받을 수 있다고 밝혔다. 2030년까지 이비덴의 생산능력은 현재의 2배로 늘지만 수요는 3.5배로 증가할 전망이다. 가와시마 코지 이비덴 최고경영자는 경쟁사의 생산능력까지 합쳐도 수요를 감당하기 어려울 것으로 봤다."
+  },
+  {
+   "id": "FastStockNewsUSA/25447",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-22T11:49:15+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25447",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "AI 칩용 기판의 면적과 층수가 늘면서 가공 수요가 기존 대비 5.4배 증가했다. 핵심 공급사 이비덴의 생산 일정이 2035년까지 예약되자 엔비디아는 납기를 맞추기 위해 삼성전기와 유니마이크론을 공급사로 추가했다. 이비덴의 생산능력 확대는 2028년에야 가능할 전망이다. 신규 공장들이 기판 휨에 따른 수율 문제를 해결하고 안정적인 납품 능력을 입증해야 하는 만큼 당분간 이비덴이 주도권을 유지할 것이라는 시각이다."
+  },
+  {
+   "id": "d_ticker/4520",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:49:39+00:00",
+   "url": "https://t.me/d_ticker/4520",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-12-22",
+   "summary_ko": "이비덴의 와시마 코지 CEO는 기존 공장과 총 ¥2T를 투자해 2030년부터 가동할 신규 공장 4곳에서 2035년까지 생산할 패키지기판 물량이 연말이면 모두 팔릴 것으로 내다봤다. 이비덴은 2030년까지 생산 능력을 현재의 2배로 늘릴 계획이지만 시장 수요는 3.5배 증가할 것으로 전망했다."
+  },
+  {
+   "id": "d_ticker/4521",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:51:19+00:00",
+   "url": "https://t.me/d_ticker/4521",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성전자와 브로드컴이 패널레벨패키징(PLP) 공동 개발에 나섰다. 브로드컴은 삼성전자 천안 5공장에서 차세대 AI 칩에 PLP를 적용하는 공정을 검증하고 있다. 삼성전자는 현재 1개인 PLP 생산라인을 2개까지 늘리는 방안도 검토 중인 것으로 전해졌다. 이번 공동 개발은 양사가 지난 7월 2030년까지 2000억 달러 이상 규모로 맺은 업무협약의 첫 성과라는 평가다."
+  },
+  {
+   "id": "d_ticker/4522",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:59:09+00:00",
+   "url": "https://t.me/d_ticker/4522",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "월스트리트저널",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "오라클은 FY30까지 데이터센터 구축에 필요한 자금의 절반인 약 $110B를 고객 선수금 $40B, 고객의 컴퓨팅 자원 직접 조달 $45B, 벤더 파이낸싱 $25B로 충당할 계획이다. 나머지는 임대료 등으로 충당해야 하는 만큼 수주잔고의 약 절반을 차지하는 OpenAI가 임대료를 제때 내지 않으면 11월 기준 보유 현금 약 $34B로는 오래 버티기 어려워 OpenAI의 자금 여력이 관건이라는 시각이다."
+  },
+  {
+   "id": "aethersemiconductor/27876",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:59:58+00:00",
+   "url": "https://t.me/aethersemiconductor/27876",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "하모닉 드라이브 시스템즈의 카미조 CFO는 휴머노이드 로봇 양산에 근접한 고객사가 최소 3-4곳으로, 분기당 수억 엔 규모의 수주가 기대된다고 밝혔다. 씨티는 다음 회계연도부터 실적이 꾸준히 성장할 것으로 전망했다. 다만 피지컬 AI에 따른 수요 증가폭을 가늠하기 어려운 상황에서 기대감으로 주가가 급등해 단기 조정 위험이 커졌다고 봤다."
+  },
+  {
+   "id": "FastStockNewsUSA/25448",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-22T13:39:53+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25448",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국에서 생산된 반도체 제품에 대한 관세를 두고 중국 반도체 협회가 입장을 밝혔다. 협회는 이들 제품에 적용되는 관세를 다시 검토할 것을 촉구했다."
+  },
+  {
+   "id": "aethersemiconductor/27880",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T15:25:50+00:00",
+   "url": "https://t.me/aethersemiconductor/27880",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "뉴욕타임스",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": "2026-12-22",
+   "summary_ko": "그렉 카사르 미국 연방 하원의원은 텍사스주 환경품질위원회에 보낸 서한에서 가스 발전소 2곳이 대기오염 규정을 위반할 소지가 있고 주민 의견 수렴도 미흡하다고 지적했다. 스페이스X는 브라운즈빌 인근 발사장에 가스 터빈 43기 설치 허가를 신청했다. 주 허가 기록에 따르면 스페이스X는 다른 업체가 클레버그 카운티에 신청한 최대 129기 규모의 터빈 사업 심사를 앞당기기 위해 2만 달러를 납부했다."
+  },
+  {
+   "id": "insidertracking/72256",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-22T21:33:21+00:00",
+   "url": "https://t.me/insidertracking/72256",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 증시 3대 지수가 일제히 하락했다. 엔비디아의 신용등급이 AA에서 AA-로 낮아지고 반도체주 매도세가 이어지면서 나스닥은 1.08% 떨어졌다. 바클레이스 조사에서 투자자 약 4분의 3은 AI 인프라 지출이 2년 안에 정점에 이를 것으로 내다봤다. 12월 미국 소비자신뢰지수는 전월 102.4에서 92.2로 급락했다. 중동 해역에서 선박 공격이 잇따랐다는 보도가 나온 가운데 WTI는 3.47% 올랐으나 호르무즈 해협 인근 유조선 4척의 화재 여부는 확인되지 않았다."
+  },
+  {
+   "id": "insidertracking/72257",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-22T21:34:27+00:00",
+   "url": "https://t.me/insidertracking/72257",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "S&P는 지배구조 위험과 수출통제 위반 가능성 등을 들어 엔비디아의 신용등급을 AA에서 AA-로 낮추고 등급 전망을 부정적으로 제시했다. 인텔은 중국 기업들로부터 AI 반도체 200만 개 이상의 구매 약정을 받은 것으로 알려졌으나 발주는 아직 확정되지 않았다. 스페이스X는 스타십 16차 시험비행에서 부스터와 우주선을 모두 회수했다. 미국 FDA는 길리어드의 다발골수종 치료제 ZENDDMYA를 가속승인했다."
+  },
+  {
+   "id": "insidertracking/72258",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-22T21:35:05+00:00",
+   "url": "https://t.me/insidertracking/72258",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "증권사들이 테슬라와 비스트라의 목표주가를 올리고 메타와 로켓랩은 낮췄다. 제프리스는 2027년 생명과학·진단 업종이 약 5% 성장할 것으로 전망했다. JP모건은 알파벳의 4분기 검색 매출 성장률이 시장 예상치인 10%를 밑돌겠지만 AI 검색 확산으로 장기 성장 전망은 밝다는 시각이다. S&P는 지배구조 리스크와 수출통제 위반 가능성 등을 이유로 엔비디아의 신용등급을 AA에서 AA-로 낮추고 등급 전망을 부정적으로 제시했다."
+  },
+  {
+   "id": "insidertracking/72262",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-22T21:40:40+00:00",
+   "url": "https://t.me/insidertracking/72262",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "한국시간 12월 23일 22시 30분 미국의 3분기 GDP와 11월 근원 개인소비지출(PCE) 물가지수가 함께 발표된다. GDP 성장률 예상치는 4.3%다. 근원 PCE는 물가 상승세 둔화 여부와 연준의 금리 정책 방향을 가늠할 지표로, 발표 결과가 예상과 크게 다르면 미국 증시와 국채금리, 달러의 변동성이 커질 수 있다는 시각이다."
+  },
+  {
+   "id": "insidertracking/72279",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-22T21:53:29+00:00",
+   "url": "https://t.me/insidertracking/72279",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "뉴욕타임스는 미국 정보당국이 최근 중동의 미군 시설 공격에 쓰인 이란제 드론에서 수출 금지 대상인 엔비디아 젯슨 반도체를 발견했다고 보도했다. 중개업자들은 말레이시아 등 동남아시아와 중국을 거쳐 엔비디아와 AMD의 고성능 반도체 부품을 밀수해 수십 년간 이어진 미국의 무역 규제를 피한 것으로 전해졌다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-22",
+  "collected_at": "2026-12-23T07:05:50+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 16,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
