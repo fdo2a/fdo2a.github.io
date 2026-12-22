@@ -1,0 +1,22 @@
+{
+  "verdict": "유효",
+  "prior_date": "2026-12-22",
+  "prior_exposure": "유지",
+  "prior_horizon": "다음 세션",
+  "prior_thesis": "코스피는 5,173.41로 20일선 위에서 마감했다. 자동차와 방산이 강해 단기 반등이 이어질 여지는 남았다. 다만 기관 순매수가 60억원(당일 잠정)으로 줄고 삼성전자와 SK하이닉스가 20일선을 밑돌아 반등이 시장 전반으로 확산될 가능성은 전날보다 낮게 본다.",
+  "metric": "KOSPI",
+  "level": 5156.0,
+  "side": "below",
+  "observed": 5173.41,
+  "note": "KOSPI 종가 5,173.41 로 5,156.00 를 아래로 깨지 않았다",
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-22",
+    "collected_at": "2026-12-23T00:39:33+09:00",
+    "source": "kr_stance.json + 그날 지수 종가",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data"
+  }
+}

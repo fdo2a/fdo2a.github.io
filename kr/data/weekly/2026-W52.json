@@ -764,7 +764,6 @@
       }
     },
     "2026-12-22": {
-      "flows": {},
       "industry": {
         "가구": 3.09,
         "우주항공과국방": 3.06,
@@ -994,7 +993,19 @@
         "무역회사와판매업체",
         "도로와철도운송",
         "은행"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-12-22": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
+    },
+    "2026-12-21": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
     }
   }
 }
