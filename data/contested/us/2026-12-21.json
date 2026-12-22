@@ -5,10 +5,10 @@
  "report_date": "2026-12-21",
  "status": "none",
  "reason": "schema_invalid",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-22T00:46:10+00:00",
- "cutoff_at": "2026-12-22T00:46:10+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-22T01:53:39+00:00",
+ "cutoff_at": "2026-12-22T01:53:39+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -24,58 +24,50 @@
   "harvest": 161,
   "candidates": 1,
   "articles": [
-   4
+   6
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 5,
+  "runs": 6,
   "tokens": {
-   "in": 319522,
-   "out": 8668
+   "in": 188287,
+   "out": 5592
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "aljazeera.com": "ok",
-   "bbc.co.uk": "ok"
+   "bbc.co.uk": "ok",
+   "theguardian.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
+  "gdelt": "ok",
   "jev": {
    "status": "unavailable"
   },
   "grounded": {
    "claims": "6/6",
    "pairs": "3/3",
-   "obs": "7/7"
+   "obs": "8/8"
   },
   "verified": {
-   "pairs": 2,
-   "claims": 4,
-   "obs": 7,
+   "pairs": 3,
+   "claims": 6,
+   "obs": 8,
    "strict_pairs": 1,
    "same_statistic_dropped": 0,
    "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[1]",
-    "memo[1]",
-    "structure",
-    "worry.moderate[0]"
-   ],
-   "outcome": "fixed",
-   "remaining": []
   }
  },
  "event": {
-  "topic_ko": "미국의 대중국 AI 반도체 수출 통제 강화와 동맹국 규제의 실효성",
-  "query": "nvidia house export",
+  "topic_ko": "미국의 대중 AI 반도체 수출 통제 강화와 엔비디아 관련 의혹",
+  "query": "nvidia house scandal",
   "trigger": []
  },
  "problems": [
-  "claims"
+  "claims",
+  "issues"
  ],
- "content_hash": "02e40cbcdcb847b5"
+ "content_hash": "aa8510279adc18c9"
 }
