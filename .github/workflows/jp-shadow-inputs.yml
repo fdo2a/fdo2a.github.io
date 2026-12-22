@@ -1,0 +1,104 @@
+name: Prepare Japan daily trial
+run-name: Prepare Japan daily trial ${{ inputs.session }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      session:
+        description: Tokyo trading day (YYYY-MM-DD)
+        required: true
+        type: string
+      source_commit:
+        description: Tested Japan daily author
+        required: true
+        type: choice
+        options:
+          - f59512246ea4f0e418592918ef8c7a9b09b1b083
+          - e849e33fe3af402dbf481f17e4f7b71749071417
+      data_commit:
+        description: Full SHA of frozen sources, or current for the timed private trial
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jp-shadow-${{ inputs.session }}-${{ inputs.source_commit }}
+  queue: max
+
+jobs:
+  inputs:
+    if: github.repository == 'fdo2a/fdo2a.github.io' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 93
+    steps:
+      - name: Validate dispatch inputs
+        env:
+          SESSION: ${{ inputs.session }}
+          SOURCE_SHA: ${{ inputs.source_commit }}
+          DATA_SHA: ${{ inputs.data_commit }}
+        run: |
+          [[ "$SESSION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$DATA_SHA" =~ ^[0-9a-f]{40}$ || "$DATA_SHA" == current ]]
+      - name: Use the requested historical snapshot
+        id: manual
+        if: inputs.data_commit != 'current'
+        env:
+          DATA_SHA: ${{ inputs.data_commit }}
+        run: echo "sha=$DATA_SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: inputs.data_commit == 'current'
+        with:
+          repository: fdo2a/fdo2a.github.io
+          ref: main
+          path: site
+          persist-credentials: false
+      - name: Observe the regular Japan daily inputs without touching production
+        id: timed
+        if: inputs.data_commit == 'current'
+        working-directory: site
+        env:
+          SESSION: ${{ inputs.session }}
+        run: |
+          fetch_head() {
+            git fetch -q --no-tags --depth 1 origin '+refs/heads/main:refs/remotes/origin/main'
+          }
+          fetch_head
+          sessions=$(python3 scripts/ci/routine_due.py jp-session)
+          read -r picked previous <<< "$sessions"
+          if [[ "$picked" != "$SESSION" ]]; then
+            echo "The Tokyo market calendar selects $picked instead of $SESSION"
+            exit 1
+          fi
+          if bash scripts/ci/wait_for_kr.sh 4320; then
+            echo 'KR wait finished'
+          elif [[ "$?" -eq 2 ]]; then
+            echo 'KR wait reached the existing 72-minute limit'
+          else
+            exit 1
+          fi
+          deadline=$(( $(date +%s) + 900 ))
+          while true; do
+            fetch_head
+            pinned=$(git rev-parse origin/main)
+            if git show "$pinned:japan/data/daily/candidate/$SESSION.json" 2>/dev/null |
+                 jq -e --arg day "$SESSION" '.session == $day and .complete == true and .schema == 2 and .jgb_recollect == false' >/dev/null; then
+              echo "sha=$pinned" >> "$GITHUB_OUTPUT"
+              break
+            fi
+            [[ "$(date +%s)" -lt "$deadline" ]] || { echo 'The complete snapshot did not arrive'; exit 1; }
+            sleep 60
+          done
+      - name: Start the trial on the pinned inputs
+        env:
+          SESSION: ${{ inputs.session }}
+          SOURCE_SHA: ${{ inputs.source_commit }}
+          DATA_SHA: ${{ steps.manual.outputs.sha || steps.timed.outputs.sha }}
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: |
+          [[ "$DATA_SHA" =~ ^[0-9a-f]{40}$ ]]
+          echo "Pinned $DATA_SHA"
+          gh api --method POST repos/fdo2a/review-runner/actions/workflows/jp-daily-shadow.yml/dispatches \
+            -f ref=main -f "inputs[session]=$SESSION" -f "inputs[source_commit]=$SOURCE_SHA" -f "inputs[data_commit]=$DATA_SHA"

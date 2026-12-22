@@ -61,7 +61,7 @@ jobs:
         run: python scripts/collect_kr_data.py --outdir kr/data
       - name: Fetch news (non-core)
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
         env:
           GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
         run: |
@@ -72,7 +72,7 @@ jobs:
       - name: Fetch Telegram channels (non-core)
         id: telegram
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
         env:
           GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
         run: |

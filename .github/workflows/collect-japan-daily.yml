@@ -58,7 +58,7 @@ jobs:
           echo "session=$S prev=$P"
       - name: Fetch daily news
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
         env:
           S: ${{ steps.when.outputs.session }}
           GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
@@ -80,7 +80,7 @@ jobs:
         run: python scripts/collect_japan_daily.py --session "$S" --prev "$P" --scheduled-at "${{ github.event_name }}"
       - name: Fetch stock evidence
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
         env:
           S: ${{ steps.when.outputs.session }}
           P: ${{ steps.when.outputs.prev }}
@@ -91,7 +91,7 @@ jobs:
 
       - name: Fetch Telegram notes
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
         env:
           S: ${{ steps.when.outputs.session }}
           P: ${{ steps.when.outputs.prev }}

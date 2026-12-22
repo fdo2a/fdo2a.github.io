@@ -1,7 +1,7 @@
 """Hand off one collector to the private subscription worker. Never transfer raw articles."""
 import argparse
 from base64 import b64decode, b64encode
-from datetime import date
+from datetime import date, datetime
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -140,7 +140,11 @@ def dispatch(r):
     flow = f"workflows/{FLOW}"
     title = "collect-" + r["nonce"]
     api(flow+"/dispatches", {"ref": "main", "inputs": {"nonce": r["nonce"], "request": json.dumps(r)}})
-    end = time.monotonic() + (1800 if r["task"] == "weekly" else 840)
+    # The shared subscription lock can queue multiple markets before a daily job starts.
+    daily = r["task"] in {"us", "kr", "jp", "us-tg", "kr-tg", "jp-tg", "stocks"}
+    execution = 1800 if r["task"] == "weekly" else 840
+    end = time.monotonic() + (1200 if daily else execution)
+    started = False
     rid = None
     while time.monotonic() < end:
         time.sleep(10)
@@ -150,6 +154,9 @@ def dispatch(r):
             if not rid:
                 continue
         run = api(f"runs/{rid}")
+        if daily and not started and run["status"] == "in_progress":
+            started = True
+            end = time.monotonic() + execution
         if run["status"] != "completed":
             continue
         if (run["conclusion"] != "success" or run["run_attempt"] != 1 or run["head_branch"] != "main"
@@ -173,6 +180,38 @@ def dispatch(r):
     raise TimeoutError("Subscription worker did not finish")
 
 
+def needs_worker(task, day, refresh):
+    """Only skip work when the collector itself would return without writing."""
+    if refresh:
+        return True
+    if task == "weekly":
+        from scripts import fetch_japan_news as news
+        today = datetime.now(news.N.JST).date().isoformat()
+        if day:
+            return day >= today or not news.done(news._path("japan/data", day))
+        return bool(news.pending_dates("japan/data", today))
+    if not day:
+        return True
+    if task == "us":
+        from scripts import fetch_news
+        path = Path(f"data/news/{day}.json")
+        return not fetch_news.frozen(path) or fetch_news.stamp_unfinished(path, day)
+    if task in ("us-tg", "kr-tg"):
+        from scripts import fetch_telegram
+        root = Path("kr/data" if task == "kr-tg" else "data")
+        return not fetch_telegram.frozen(root / "telegram" / f"{day}.json")
+    if task == "stocks":
+        return not Path(f"japan/data/news/daily/stocks/{day}.json").is_file()
+    if task in ("jp", "jp-tg") and Path(f"japan/data/daily/{day}.json").is_file():
+        return False
+    if task == "jp-tg":
+        path = Path(f"japan/data/telegram/{day}.json")
+        if path.is_file():
+            old = json.loads(path.read_bytes())
+            return not (old.get("usable") is True and old.get("report_date") == day)
+    return True
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("task", choices=TASKS)
@@ -180,6 +219,14 @@ def main():
     p.add_argument("--prev", default="")
     p.add_argument("--refresh", action="store_true")
     a = p.parse_args()
+    if a.date and date.fromisoformat(a.date).isoformat() != a.date:
+        raise ValueError("Bad session")
+    try:
+        if not needs_worker(a.task, a.date, a.refresh):
+            print(f"Already collected: {a.task} {a.date}")
+            return 0
+    except Exception as exc:  # The worker still validates the full request.
+        print(f"Collection status uncertain ({type(exc).__name__}), checking on the worker")
     extra = None
     if a.task == "stocks":
         from scripts.fetch_japan_stock_news import members

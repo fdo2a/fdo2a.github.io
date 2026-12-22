@@ -48,3 +48,22 @@ def test_no_paid_model_credentials_in_collectors():
         y=(root/'.github/workflows'/f'{f}.yml').read_text()
         assert 'ANTHROPIC_' not in y and 'anthropic>=' not in y and 'id-token: write' not in y
         assert 'COLLECT_DISPATCH_TOKEN' in y and 'CODEX_REPORT_AUTH' not in y
+
+
+def test_queued_daily_job_gets_its_own_execution_window(monkeypatch):
+    clock = [0]
+    monkeypatch.setattr(C.time, 'monotonic', lambda: clock[0])
+    monkeypatch.setattr(C.time, 'sleep', lambda seconds: clock.__setitem__(0, clock[0] + seconds))
+
+    def api(path, body=None, binary=False):
+        if path.endswith('/dispatches'):
+            return {}
+        if '/runs?' in path:
+            return {'workflow_runs': [{'id': 1, 'display_title': 'collect-'+REQ['nonce']}]}
+        assert path == 'runs/1'
+        return {'status': 'pending' if clock[0] < 950 else 'in_progress'}
+
+    monkeypatch.setattr(C, 'api', api)
+    with pytest.raises(TimeoutError):
+        C.dispatch(REQ)
+    assert clock[0] == 950 + 840

@@ -1,0 +1,28 @@
+name: Check published translation inputs
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3,11,15,23 * * *'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'fdo2a/fdo2a.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check published pages and dependencies
+        id: check
+        continue-on-error: true
+        run: |
+          python3 -S -m scripts.ci.ja_due | tee -a "$GITHUB_OUTPUT"
+        shell: bash
+      - name: Request translation if needed or uncertain
+        if: steps.check.outcome != 'success' || steps.check.outputs.due != 'false'
+        env:
+          GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
+        run: gh api --method POST repos/fdo2a/review-runner/actions/workflows/ja-cloud.yml/dispatches -f ref=main

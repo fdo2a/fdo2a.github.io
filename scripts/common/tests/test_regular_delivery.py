@@ -12,7 +12,7 @@ def test_distinct_regular_kinds(kind):
     assert wire.title(req)==f"Report {kind} {DAY} "+req["delivery"]
     assert not d.enabled("us")
     assert wire.author_for("kr-weekly")==wire.author_for("us-weekly")==us.AUTHOR
-    assert us.AUTHOR=="72ddb72fbbbc6af668a57b41c7fa01f8f82d8cb4"
+    assert us.AUTHOR=="e34cfd1ac9847f4cd812565a4baacc9a1cc3a6f8"
     assert us.WORKER_FILES==wire.WORKER_FILES
 
 @pytest.mark.parametrize("kind", ["kr","us-news","kr-news"])
@@ -242,10 +242,10 @@ def test_late_collection_keeps_exact_staged_bytes(tmp_path, monkeypatch, kind):
 
 
 def test_reviewed_harness_is_shared_by_all_markets():
-    assert wire.author_for("us-weekly") == "72ddb72fbbbc6af668a57b41c7fa01f8f82d8cb4"
-    assert wire.author_for("kr-weekly") == "72ddb72fbbbc6af668a57b41c7fa01f8f82d8cb4"
-    assert wire.author_for("kr-news") == "72ddb72fbbbc6af668a57b41c7fa01f8f82d8cb4"
-    assert wire.author_for("kr") == wire.author_for("us-news") == "72ddb72fbbbc6af668a57b41c7fa01f8f82d8cb4"
+    assert wire.author_for("us-weekly") == "e34cfd1ac9847f4cd812565a4baacc9a1cc3a6f8"
+    assert wire.author_for("kr-weekly") == "e34cfd1ac9847f4cd812565a4baacc9a1cc3a6f8"
+    assert wire.author_for("kr-news") == "e34cfd1ac9847f4cd812565a4baacc9a1cc3a6f8"
+    assert wire.author_for("kr") == wire.author_for("us-news") == "e34cfd1ac9847f4cd812565a4baacc9a1cc3a6f8"
 
 @pytest.mark.parametrize("current", [b"none", None, b"changed"])
 @pytest.mark.parametrize("recorded", [True, False])

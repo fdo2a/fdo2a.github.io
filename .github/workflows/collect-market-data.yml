@@ -193,7 +193,7 @@ jobs:
         id: news                    # stamp_collect.STEP_OF — 이 단계의 결과로 news/D.json 의 run 을 판정한다(2026-11-22)
         if: steps.collect.outputs.skipped != 'true'
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
         env:
           GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
         run: |
@@ -205,7 +205,7 @@ jobs:
         id: telegram
         if: steps.collect.outputs.skipped != 'true'
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
         env:
           GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}
         run: |

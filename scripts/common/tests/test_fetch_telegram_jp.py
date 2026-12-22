@@ -272,7 +272,7 @@ def test_workflow_step_cannot_hold_the_core_collection_back():
     names = list(steps)
     assert names.index('Collect') < names.index('Fetch Telegram notes') < names.index('Commit data')
     step = steps['Fetch Telegram notes']
-    assert 'continue-on-error: true' in step and 'timeout-minutes: 16' in step
+    assert 'continue-on-error: true' in step and 'timeout-minutes: 36' in step
     assert 'python -m scripts.ci.subscription_collection jp-tg --date "$S" --prev "$P"' in step
     assert 'GH_TOKEN: ${{ secrets.COLLECT_DISPATCH_TOKEN }}' in step
     assert all(k not in step for k in ('ANTHROPIC_', 'CODEX_AUTH', 'TYPESAFE_API_KEY'))
