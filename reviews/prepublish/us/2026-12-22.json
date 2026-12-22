@@ -1,0 +1,81 @@
+{
+ "section": "us",
+ "date": "2026-12-22",
+ "request_id": "us-2026-12-22-5ba388ce4d68",
+ "draft_sha": "c7aa352015de361295479719afa0865e76bcea71",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 2,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 11,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "금리 변화를 물가 하나에만 귀속하기 어렵다."
+  }
+ ],
+ "recorded_at": "2026-12-22T23:09:51Z",
+ "facts_done": true,
+ "final_sha256": "3d4ad4f074196fa83bd688ce8744ad37c4278edf142ff9796557ff0560a223ab",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "대형주 지수의 회복을 소형주까지 확산된 반등으로 보기는 어렵다.",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "달러 자산의 이자 수익이 상대적으로 커졌다.",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "나스닥과 러셀 2000은 일중 범위 중단에서 마쳤다.",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "최근 252거래일 지수·업종 수익률로 추정한 비중을 곱한 값이다.",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "지수 대비 격차가 -7.27%p 이하면 상대 약세 전망을 지지하고",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "경계에 가까운 수치여서 확신은 낮다.",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

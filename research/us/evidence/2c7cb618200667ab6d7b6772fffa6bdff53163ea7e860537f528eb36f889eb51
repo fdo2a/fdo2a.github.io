@@ -1,0 +1,19 @@
+import json
+rows={}
+for l in open('data/history/market.jsonl'):
+    r=json.loads(l); rows[r['report_date']]=r
+days=sorted(rows)
+K=[('indices','S&P 500'),('sectors','Technology'),('memory','Nvidia'),('memory','Micron'),('memory','Seagate'),('memory','Western Digital'),('ai_infra','GE Vernova'),('ai_infra','Vertiv'),('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+def v(d,g,n):
+    x=rows[d][g][n]; return x['last'] if isinstance(x,dict) else x
+print('days',days[-8:])
+def ret(a,b,g,n): return (v(b,g,n)/v(a,g,n)-1)*100
+for a,b in [('2026-12-21','2026-12-22'),('2026-12-11','2026-12-21'),('2026-12-14','2026-12-21'),('2026-11-20','2026-12-21'),('2026-12-18','2026-12-22'),('2026-12-18','2026-12-21')]:
+    print(a,'->',b)
+    for g,n in K: print('  %-16s %8.3f'%(n,ret(a,b,g,n)))
+# micron interim
+mu=ret('2026-12-18','2026-12-22','memory','Micron'); sp=ret('2026-12-18','2026-12-22','indices','S&P 500')
+st=ret('2026-12-18','2026-12-22','memory','Seagate'); wd=ret('2026-12-18','2026-12-22','memory','Western Digital')
+print('MU',mu,'SP',sp,'gap',mu-sp,'disk_ew',(st+wd)/2,'MU-disk',mu-(st+wd)/2)
+for d in ['2026-12-18','2026-12-21','2026-12-22']:
+    print(d,[round(v(d,g,n),3) for g,n in K])

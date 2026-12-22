@@ -1,0 +1,37 @@
+# Threshold: mean absolute 6-session gap, optics EW (Marvell, Coherent, Lumentum) minus S&P 500,
+# simple returns from daily closes, 60 overlapping windows ending 2026-12-22 or earlier.
+import json, statistics
+rows={}
+for l in open('data/history/market.jsonl'):
+    r=json.loads(l); rows[r['report_date']]=r
+days=sorted(d for d in rows if d<='2026-12-22')
+def v(d,g,n):
+    x=(rows[d].get(g) or {}).get(n); 
+    return (x['last'] if isinstance(x,dict) else x)
+OPT=[('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum')]
+POW=[('ai_infra','GE Vernova'),('ai_infra','Vertiv')]
+N=6
+gaps=[];gapsn=[]
+ends=days[-60:]
+for e in ends:
+    i=days.index(e); s=days[i-N]
+    vals=[v(s,g,n) for g,n in OPT]+[v(e,g,n) for g,n in OPT]+[v(s,'indices','S&P 500'),v(e,'indices','S&P 500'),v(s,'memory','Nvidia'),v(e,'memory','Nvidia')]
+    if any(x is None for x in vals): print('missing',s,e); continue
+    o=sum((v(e,g,n)/v(s,g,n)-1)*100 for g,n in OPT)/3
+    sp=(v(e,'indices','S&P 500')/v(s,'indices','S&P 500')-1)*100
+    nv=(v(e,'memory','Nvidia')/v(s,'memory','Nvidia')-1)*100
+    gaps.append(abs(o-sp)); gapsn.append(abs(o-nv))
+print('windows',len(gaps),'first_end',ends[0],'last_end',ends[-1])
+print('mean_abs_gap_optics_vs_spx %.3f median %.3f'%(statistics.mean(gaps),statistics.median(gaps)))
+print('mean_abs_gap_optics_vs_nvda %.3f median %.3f'%(statistics.mean(gapsn),statistics.median(gapsn)))
+# day 12/22 values
+d0,d1='2026-12-21','2026-12-22'
+o=sum((v(d1,g,n)/v(d0,g,n)-1)*100 for g,n in OPT)/3
+p=sum((v(d1,g,n)/v(d0,g,n)-1)*100 for g,n in POW)/2
+sp=(v(d1,'indices','S&P 500')/v(d0,'indices','S&P 500')-1)*100
+nv=(v(d1,'memory','Nvidia')/v(d0,'memory','Nvidia')-1)*100
+print('12/22 optics_ew %.3f power_ew %.3f spx %.3f nvda %.3f optics-spx %.3f'%(o,p,sp,nv,o-sp))
+# 1M (11/20->12/21) optics ew
+o1=sum((v('2026-12-21',g,n)/v('2026-11-20',g,n)-1)*100 for g,n in OPT)/3
+print('optics_ew 11/20->12/21 %.3f'%o1)
+# largest absolute S&P 6-session move in sample
