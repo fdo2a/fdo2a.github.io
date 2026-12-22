@@ -525,3 +525,12 @@ def test_kr_daily_cross_market_yield_stays_out_of_representative_citations(tmp_p
     row = dict(claim='treasury', excerpt='treasury', path='data/market_data.json')
     with pytest.raises(ValueError, match='Invalid evidence path'):
         replay.validate_evidence(tmp_path, 'kr', b'treasury', [row, row])
+
+
+@pytest.mark.parametrize('kind', ['jp-weekly', 'us-weekly', 'kr-weekly', 'us', 'kr', 'us-news', 'kr-news'])
+def test_reviewer_can_read_the_frozen_snapshot_without_running_its_code(kind):
+    scope = replay.review_scope(kind, '2026-W51' if kind.endswith('weekly') else '2026-12-21')
+    assert 'read-only commands such as cat, find and grep' in scope
+    assert 'Do not run commands.' not in scope
+    assert 'Never execute code from the snapshot' in scope
+    assert 'return insufficient_evidence' in scope
