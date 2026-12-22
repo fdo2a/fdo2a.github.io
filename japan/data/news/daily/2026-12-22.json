@@ -32,16 +32,16 @@
    "summary_model": "gpt-6.3-astra"
   },
   {
-   "guid": "3c7fcc13d9828e8d60e252b9737c7bc3573b7639",
-   "url": "https://finance.yahoo.co.jp/news/detail/3c7fcc13d9828e8d60e252b9737c7bc3573b7639",
-   "title": "豪金融政策、引き締め的に当面維持する必要＝中銀議事要旨",
+   "guid": "7c92fbd57f488790b55b27da440ca4ac4229ccc4",
+   "url": "https://finance.yahoo.co.jp/news/detail/7c92fbd57f488790b55b27da440ca4ac4229ccc4",
+   "title": "金が約3週間ぶり安値圏、米利上げ観測で",
    "source": "ロイター",
-   "published": "2026-12-22T10:01:22+09:00",
+   "published": "2026-12-22T14:02:05+09:00",
    "category": "macro",
    "feed": "bus_all",
-   "body_chars": 738,
-   "body_file": "05-macro.txt",
-   "summary_ko": "호주중앙은행이 22일 공개한 12월 이사회 의사록에 따르면 이사회는 2026년 5차례 금리 인상으로 물가 상승세를 억제하기에 충분한 수준까지 기준금리를 올렸을 가능성이 크다고 판단했다. 이사회는 그간의 긴축 효과가 아직 충분히 나타나지 않아 기준금리를 18년 만에 최고 수준인 4.85%로 동결했다. 근원물가 상승률이 3.8%로 목표 범위인 2~3%를 크게 웃돌아 중앙은행은 고용보다 물가 안정을 우선하고 있다. 이사회는 물가 상승률이 적정 기간 안에 목표 범위로 복귀하려면 당분간 긴축 기조를 유지해야 할 가능성이 크지만 추가 긴축과 완화 가능성도 모두 열려 있다고 봤다. 2027년에는 높은 에너지 비용과 기업의 이익률 회복 노력으로 물가 상승세가 지속되거나 주택시장 부진과 실업률 상승으로 경기가 예상보다 빠르게 둔화할 위험이 있다고 지적했다.",
+   "body_chars": 398,
+   "body_file": "04-macro.txt",
+   "summary_ko": "미국의 추가 금리 인상 전망에 이자가 붙지 않는 금의 투자 매력이 떨어지면서 12월 22일 국제 금값이 약 3주 만에 최저 수준으로 내렸다. 한국시간 낮 12시 49분 기준 금 현물 가격은 온스당 3613.85달러로 0.1% 하락했다. 장중 한때 3603.09달러까지 밀려 이달 2일 이후 최저치를 기록했다. 미국 금 선물 2월물도 0.1% 내린 온스당 3630.70달러에 거래됐다. 토니 세이지 크리티컬 메탈스 최고경영자는 시장이 내년 1월 금리 인상과 이후 최소 1차례의 추가 인상을 거의 다 반영하면서 미국 국채 금리가 높은 수준을 유지해 금 보유의 기회비용이 커졌다고 설명했다. 중동 전쟁에 따른 물가 상승에 대응해 각국 중앙은행이 금리를 올리면서 금값은 올해 들어 16% 넘게 하락해 2013년 이후 최대 연간 하락률을 기록할 전망이다.",
    "summary_model": "gpt-6.3-astra"
   },
   {
@@ -154,26 +154,20 @@
   "market": "japan",
   "model": "jev-1.14.0",
   "threshold": 0.9,
-  "asked": 135,
-  "answered": 135,
+  "asked": 123,
+  "answered": 123,
   "dropped": [
    {
     "guid": "6dbb5f8737e2ee99dfd90f693973cf5a3ed31eac",
     "title": "インドネシア、27年の国債発行・買い入れ慎重に＝財務省・中銀",
     "label": "foreign",
-    "confidence": 0.96
+    "confidence": 0.94
    },
    {
     "guid": "f022e9fe9d37ef0cc2ff497c8b99cdfc92cbd6c4",
     "title": "アンソロピック、来夏にも自己改善ＡＩ実現と予測＝ＦＴ",
     "label": "foreign",
     "confidence": 1.0
-   },
-   {
-    "guid": "7c92fbd57f488790b55b27da440ca4ac4229ccc4",
-    "title": "金が約3週間ぶり安値圏、米利上げ観測で",
-    "label": "foreign",
-    "confidence": 0.94
    },
    {
     "guid": "fdebd9de08b189bd671df74b81f0f445bc4ed00a",
@@ -209,13 +203,13 @@
     "guid": "4ed584f241bea5914c2416e1c4f084ed925a90b9",
     "title": "今日の注目スケジュール：消費者物価のコア指標、英GDP、米消費者信頼感指数など",
     "label": "foreign",
-    "confidence": 1.0
+    "confidence": 0.98
    },
    {
     "guid": "460aaf86802ba302906ad487cba8c89fa9aa7563",
     "title": "12月21日のNY為替概況",
     "label": "foreign",
-    "confidence": 0.98
+    "confidence": 1.0
    },
    {
     "guid": "1a08e3195b1c8ac83dadcfbe0698f357dacb0c45",
@@ -231,10 +225,10 @@
     "guid": "8eb33056f853917167b6e3b728ff1567ccab5692",
     "title": "日経平均は4日ぶり反落、大幅上昇後の利益確定売り 全体は底堅いとの見方も",
     "category": "market",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "d09ff671ea51747a3557279e8a899ab4599919fc",
@@ -250,7 +244,7 @@
     "title": "インドネシア、27年の国債発行・買い入れ慎重に＝財務省・中銀",
     "category": "macro",
     "label": "foreign",
-    "confidence": 0.96,
+    "confidence": 0.94,
     "exempt": false,
     "status": "judged"
    },
@@ -267,17 +261,17 @@
     "guid": "34844611667b0c3d20a78c3f7281a84695c2f2be",
     "title": "特殊要因除くコアＣＰＩ、11月は＋3.8％ 23年8月以来の高い伸び＝日銀",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "7c92fbd57f488790b55b27da440ca4ac4229ccc4",
     "title": "金が約3週間ぶり安値圏、米利上げ観測で",
     "category": "macro",
     "label": "foreign",
-    "confidence": 0.94,
+    "confidence": 0.89,
     "exempt": false,
     "status": "judged"
    },
@@ -285,10 +279,10 @@
     "guid": "0e8ad765d429b68195c50c5c823a6f65f1e46dcf",
     "title": "フィジカルAIで産業用ロボット進化＝システム制御が「勝ち筋」に―山田昭雄・NEC執行役兼CAIOインタビュー詳報",
     "category": "industry",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "1a1bcfde193d0c1e8c0ca8f8ddd65f73c04b04b0",
@@ -312,19 +306,19 @@
     "guid": "1194041759a77e9a0f884fd52d14d857e5d26085",
     "title": "オアシス、東急リアル・エステートなどにＴＯＢ 最大49％取得目指す",
     "category": "industry",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "5929a41b166b75178f06a4ad72f4d41caed6e2e1",
     "title": "インタビュー：ＭＬＣＣ供給追いつかず、5年で1兆円投資 ＡＩ需要にも備え＝村田製社長",
     "category": "industry",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "62d3035090c9c0841a250deff8bf67d5bb2d1a37",
@@ -348,28 +342,28 @@
     "guid": "815395c0af08874ab16f135e276728c876a43f79",
     "title": "伊経済ほぼ停滞、物価高と金利上昇で 第4四半期も低成長＝産業連盟",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 0.76,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "3c7fcc13d9828e8d60e252b9737c7bc3573b7639",
     "title": "豪金融政策、引き締め的に当面維持する必要＝中銀議事要旨",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 0.98,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "f15df45c8a4fc9701ad33234c3aef7cb7a213dcb",
     "title": "米、半導体輸出規制法案が議会通過＝日本企業も影響",
     "category": "policy",
-    "label": "foreign_impact",
-    "confidence": 0.91,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "fc3ab73e7d9346d391e8d261375bae38a682289f",
@@ -385,7 +379,7 @@
     "title": "アマゾン、買い物支援で外部ＡＩサービスと提携 異例の開放",
     "category": "industry",
     "label": "foreign",
-    "confidence": 0.89,
+    "confidence": 0.86,
     "exempt": false,
     "status": "judged"
    },
@@ -394,7 +388,7 @@
     "title": "米エヌビディアのハギングフェイス買収、ウォーレン議員が精査要求",
     "category": "industry",
     "label": "foreign",
-    "confidence": 0.8,
+    "confidence": 0.86,
     "exempt": false,
     "status": "judged"
    },
@@ -438,17 +432,17 @@
     "guid": "903002e1662839687583e0a7d07c8fe827dc96f4",
     "title": "トランプ氏、無煙炭輸入に100％関税 日本などは上限15％",
     "category": "policy",
-    "label": "foreign_impact",
-    "confidence": 0.91,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "f3ad5a32928f8956d45d5ebbe259a9cae65d499e",
     "title": "英インペリアル、4度目の拒否＝JTと米アルトリアの買収提案",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.77,
+    "confidence": 0.82,
     "exempt": false,
     "status": "judged"
    },
@@ -457,7 +451,7 @@
     "title": "本日の経済スケジュール ─ ユニテックフーズが新規上場",
     "category": "industry",
     "label": "domestic",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -475,7 +469,7 @@
     "title": "インペリアル、アルトリアとＪＴの381億ドル新買収案拒否 なお過小評価",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.5,
+    "confidence": 0.43,
     "exempt": false,
     "status": "judged"
    },
@@ -493,7 +487,7 @@
     "title": "〔JPXエネルギー〕ドバイ原油、おおむね続伸＝中心限月は伸び悩む（22日）",
     "category": "market",
     "label": "foreign",
-    "confidence": 0.4,
+    "confidence": 0.73,
     "exempt": false,
     "status": "judged"
    },
@@ -501,10 +495,10 @@
     "guid": "b06ad6ce30385985cb90a3357187cc60134a9f59",
     "title": "〔新興株式〕グロース250、小反落＝利食いが重し（22日）",
     "category": "market",
-    "label": "domestic",
-    "confidence": 0.98,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "a990e4ee7965bc593a5a50fbc63ced684aa0cd8a",
@@ -528,17 +522,17 @@
     "guid": "7c42bea96bc5a929e9bb9215ff0cdc51533a5e46",
     "title": "〔東京株式〕4日ぶり反落＝AI株中心に売り（22日）☆差替",
     "category": "market",
-    "label": "domestic",
-    "confidence": 1.0,
-    "exempt": false,
-    "status": "judged"
+    "label": null,
+    "confidence": null,
+    "exempt": true,
+    "status": "exempt"
    },
    {
     "guid": "975e355b15cfb343a3515c3ced83d3921bed7133",
     "title": "明日の決算発表予定 ＹＥデジタル、ＮａＩＴＯなど3社 (12月22日)",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.88,
+    "confidence": 0.92,
     "exempt": false,
     "status": "judged"
    },
@@ -579,15 +573,6 @@
     "status": "judged"
    },
    {
-    "guid": "4bfd9d9649605ee9bc51aa640631e0b40f2f390d",
-    "title": "東証スタンダード（大引け）＝値上がり優勢、ミクロンがS高",
-    "category": "market",
-    "label": "domestic",
-    "confidence": 0.97,
-    "exempt": false,
-    "status": "judged"
-   },
-   {
     "guid": "b879b024f050a60cd95560bea09dff9e5d6f7d15",
     "title": "日経平均、425円16銭安の6万1013円60銭で終了＝東京株式",
     "category": "market",
@@ -610,7 +595,7 @@
     "title": "〔東京外為〕ドル、161円台半ば＝日経平均軟化受け小幅下落（22日午後3時）",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.94,
+    "confidence": 0.92,
     "exempt": false,
     "status": "judged"
    },
@@ -655,7 +640,7 @@
     "title": "東京為替：ドル・円は安値圏、ユーロは軟調",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.92,
+    "confidence": 0.91,
     "exempt": false,
     "status": "judged"
    },
@@ -664,7 +649,7 @@
     "title": "14時の日経平均は181円安の6万1257円、アドテストが204.96円押し下げ",
     "category": "macro",
     "label": "domestic",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -682,7 +667,7 @@
     "title": "日経平均は278円安、韓国株安く東京市場の株価の重しに",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.76,
+    "confidence": 0.79,
     "exempt": false,
     "status": "judged"
    },
@@ -781,7 +766,7 @@
     "title": "東京為替：ドル・円は小幅反発、ユーロは対ドル・対円で本日安値更新",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.92,
+    "confidence": 0.89,
     "exempt": false,
     "status": "judged"
    },
@@ -817,7 +802,7 @@
     "title": "東京為替：ドル・円は反落、161円68銭付近に下落",
     "category": "macro",
     "label": "domestic",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -826,7 +811,7 @@
     "title": "日米利上げ後の相場展開、「辛」と「幸」はインフレ次第 ＜伊賀大記のクロマなマクロ展望＞",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.31,
+    "confidence": 0.48,
     "exempt": false,
     "status": "judged"
    },
@@ -906,8 +891,8 @@
     "guid": "6007fc939132fc6e88c489f220bce353411e47d1",
     "title": "今日の為替市場ポイント：クリスマス休暇に伴う流動性が低下に注意したい",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 0.19,
+    "label": "foreign",
+    "confidence": 0.24,
     "exempt": false,
     "status": "judged"
    },
@@ -934,7 +919,7 @@
     "title": "シカゴ日経平均先物 大取終値比 55円安 （12月21日）",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.82,
+    "confidence": 0.79,
     "exempt": false,
     "status": "judged"
    },
@@ -943,7 +928,7 @@
     "title": "今日の注目スケジュール：消費者物価のコア指標、英GDP、米消費者信頼感指数など",
     "category": "macro",
     "label": "foreign",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -952,7 +937,7 @@
     "title": "12月21日のNY為替概況",
     "category": "macro",
     "label": "foreign",
-    "confidence": 0.98,
+    "confidence": 1.0,
     "exempt": false,
     "status": "judged"
    },
@@ -979,7 +964,7 @@
     "title": "【決算速報】日本オラクル、上期経常が20％増益で着地・9-11月期も15％増益",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.97,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -1042,7 +1027,7 @@
     "title": "ルクレ---続伸、JFEエンジニアリングとAIによる工事現場の安全管理を共同試行",
     "category": "market",
     "label": "domestic",
-    "confidence": 0.97,
+    "confidence": 0.94,
     "exempt": false,
     "status": "judged"
    },
@@ -1096,7 +1081,7 @@
     "title": "ミラタップ---2027年9月期は営業利益率6.5%への改善を計画、AI活用と海外展開を推進",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.96,
+    "confidence": 0.94,
     "exempt": false,
     "status": "judged"
    },
@@ -1168,7 +1153,7 @@
     "title": "話題株ピックアップ【昼刊】：ペプドリ、ジーエヌアイ、トヨタ",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.94,
+    "confidence": 0.96,
     "exempt": false,
     "status": "judged"
    },
@@ -1195,7 +1180,7 @@
     "title": "インタートレード Research Memo（6）：2027年9月期は業績予想を厳格に見積もり、達成を期す",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.97,
+    "confidence": 0.96,
     "exempt": false,
     "status": "judged"
    },
@@ -1204,7 +1189,7 @@
     "title": "インタートレード Research Memo（4）：2026年9月期は、営業利益と最終利益が黒字化",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.92,
+    "confidence": 0.94,
     "exempt": false,
     "status": "judged"
    },
@@ -1213,7 +1198,7 @@
     "title": "インタートレード Research Memo（1）：2026年9月期業績は増収、営業利益は黒字化",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.98,
+    "confidence": 0.97,
     "exempt": false,
     "status": "judged"
    },
@@ -1231,7 +1216,7 @@
     "title": "ペプチドリーム---大幅反発、メルクとの創薬契約拡大を発表",
     "category": "market",
     "label": "domestic",
-    "confidence": 1.0,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -1267,7 +1252,7 @@
     "title": "ＴｒｕｅＤａｔａ Research Memo（3）：2027年3月期中間期は増収減益、飛躍のための基盤づくり（2）",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.77,
+    "confidence": 0.76,
     "exempt": false,
     "status": "judged"
    },
@@ -1276,7 +1261,7 @@
     "title": "ＴｒｕｅＤａｔａ Research Memo（2）：2027年3月期中間期は増収減益、飛躍のための基盤づくり（1）",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.73,
+    "confidence": 0.74,
     "exempt": false,
     "status": "judged"
    },
@@ -1285,7 +1270,7 @@
     "title": "ＴｒｕｅＤａｔａ Research Memo（1）：2027年3月期は増収減益計画、成長に向け体質強化を推進",
     "category": "industry",
     "label": "domestic",
-    "confidence": 0.82,
+    "confidence": 0.83,
     "exempt": false,
     "status": "judged"
    },
@@ -1330,7 +1315,7 @@
     "title": "外為：1ドル161円55銭前後とドル安・円高で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.97,
+    "confidence": 0.98,
     "exempt": false,
     "status": "judged"
    },
@@ -1357,7 +1342,7 @@
     "title": "外為：ブラジルレアル、28円64銭前後とレアル高・円安で推移",
     "category": "macro",
     "label": "foreign_impact",
-    "confidence": 0.37,
+    "confidence": 0.31,
     "exempt": false,
     "status": "judged"
    },
@@ -1366,7 +1351,7 @@
     "title": "外為：スイスフラン、186円60銭前後とフラン高・円安で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.33,
+    "confidence": 0.19,
     "exempt": false,
     "status": "judged"
    },
@@ -1374,8 +1359,8 @@
     "guid": "26debcd8a33650c8dc8b22d191fc9957764f5648",
     "title": "外為：英ポンド、206円24銭前後とポンド安・円高で推移",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 0.3,
+    "label": "foreign_impact",
+    "confidence": 0.24,
     "exempt": false,
     "status": "judged"
    },
@@ -1383,8 +1368,8 @@
     "guid": "c06a9ef41aa20803fa24d4053023a52a4d528dc1",
     "title": "外為：カナダドル、112円52銭前後とカナダドル高・円安で推移",
     "category": "macro",
-    "label": "domestic",
-    "confidence": 0.28,
+    "label": "foreign_impact",
+    "confidence": 0.2,
     "exempt": false,
     "status": "judged"
    },
@@ -1393,7 +1378,7 @@
     "title": "外為：ブラジルレアル、28円66銭前後とレアル高・円安で推移",
     "category": "macro",
     "label": "foreign_impact",
-    "confidence": 0.38,
+    "confidence": 0.4,
     "exempt": false,
     "status": "judged"
    },
@@ -1402,7 +1387,7 @@
     "title": "外為：スイスフラン、186円63銭前後とフラン高・円安で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.4,
+    "confidence": 0.38,
     "exempt": false,
     "status": "judged"
    },
@@ -1411,7 +1396,7 @@
     "title": "外為：NZドル、86円76銭前後とNZドル高・円安で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.4,
+    "confidence": 0.34,
     "exempt": false,
     "status": "judged"
    },
@@ -1420,7 +1405,7 @@
     "title": "外為：カナダドル、112円50銭前後とカナダドル高・円安で推移",
     "category": "macro",
     "label": "domestic",
-    "confidence": 0.25,
+    "confidence": 0.22,
     "exempt": false,
     "status": "judged"
    },
@@ -1444,7 +1429,7 @@
    }
   ],
   "late": 0,
-  "seconds": 8.2,
+  "seconds": 8.4,
   "astra": {
    "status": "ok",
    "model": "gpt-6.3-astra",
