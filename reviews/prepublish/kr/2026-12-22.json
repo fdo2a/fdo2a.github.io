@@ -1,0 +1,52 @@
+{
+ "section": "kr",
+ "date": "2026-12-22",
+ "request_id": "kr-2026-12-22-bee2a96061cb",
+ "draft_sha": "5c326213340fc245ae511fb9d79820503cac6b32",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 2,
+ "style_dropped": 0,
+ "facts_applied": 8,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "하락을 설명할 개별 재료는 확인되지 않았다"
+  }
+ ],
+ "recorded_at": "2026-12-22T11:42:41Z",
+ "facts_done": true,
+ "final_sha256": "3b659d16a2349364799bea7bbf990c75009f2fb572273e244020632ca16aaf81",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "용어",
+   "quote": "아시아 세션 유닛 관측",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "용어",
+   "quote": "미국 참조 지수",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
