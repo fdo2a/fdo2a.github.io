@@ -293,3 +293,41 @@ def test_a_late_weekly_gets_the_same_late_line_as_the_daily():
     assert S.late_note_errors({'late': True}, '2026-11-27')
     assert S.late_note_errors({'late': True, 'published': '2026-11-27'}, '2026-11-27')    # 그 주 끝 뒤여야
     assert S.late_note_errors({'late': 'yes', 'published': '2026-12-08'}, '2026-11-27')
+
+
+def test_weekly_caption_includes_negative_moves_at_the_threshold():
+    row = I._anom('USD/KRW', 'fx', -4.0, '%', 2.0)
+    html = I._t_anomalies({'z_flag': I.Z_FLAG, 'anomalies': [row]})
+    assert row['flagged'] and '설명 필요' in html
+    assert '반올림 전 배수의 절댓값이 2.0 이상' in html
+
+
+def test_position_caption_uses_each_contracts_actual_report_date():
+    rows = [dict(label='엔 선물', lev_net=-1, date='2026-12-16')]
+    html = I._t_positioning({'positioning': rows})
+    assert '2026-12-16' in html and '각 선물의 기준일 이후' in html
+    assert '화요일' not in html and '금요일' not in html
+
+
+def test_position_change_is_between_observations_even_in_the_same_week():
+    rows = [dict(date='2026-12-14', lev_long=10, lev_short=4),
+            dict(date='2026-12-16', lev_long=8, lev_short=6)]
+    data = I.positioning({'cftc': {'test': {'rows': rows}}}, '2026-12-18')
+    assert data[0]['lev_net_chg'] == -4
+    assert '직전 관측 대비' in I._t_positioning({'positioning': data})
+
+
+def test_style_return_and_prices_identify_the_tracker_etfs():
+    diag = {'regime': {'growth_minus_value': 0.5}}
+    agg = {'indices': {'S&P 500 Growth': {'end': 102, 'pct': 2},
+                       'S&P 500 Value': {'end': 101.5, 'pct': 1.5}}}
+    table = I._t_regime(diag)
+    prices = I._perf_rows(agg, 'indices')
+    for ticker, row in zip(('IVW', 'IVE'), prices):
+        assert ticker in table and ticker in row[0] and 'ETF' in row[0]
+
+
+def test_position_label_changes_at_w51_without_rewriting_the_archives():
+    d = {'positioning': [dict(date='2026-12-16', label='엔 선물', lev_net=1)]}
+    assert '전주 대비' in I._t_positioning(dict(d, key='2026-W50'))
+    assert '직전 관측 대비' in I._t_positioning(dict(d, key='2026-W51'))

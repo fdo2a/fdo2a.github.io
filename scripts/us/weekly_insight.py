@@ -438,6 +438,11 @@ def _table(head, rows, caption=None):
             f'<tbody>{body}</tbody></table></div>{cap}')
 
 
+def _legacy_labels(data):
+    # Period checks regenerate the original tables byte-for-byte.
+    return bool(data.get('key')) and data['key'] < '2026-W51'
+
+
 def _t_anomalies(d):
     rows = []
     for a in d['anomalies'][:8]:
@@ -446,10 +451,12 @@ def _t_anomalies(d):
         rows.append([_e(a['label']), _c(a['move'], a['unit'], digits, invert=bp),
                      f"{a['vol']:.{digits}f}{a['unit']}", _cv(a['z'], _ratio_text(a['z']), invert=bp),
                      '설명 필요' if a['flagged'] else ''])
+    rule = (f'반올림 전 {d["z_flag"]:.1f}배 이상이 평소의 두 배 넘게 움직인 자산이다.'
+            if _legacy_labels(d) else
+            f'반올림 전 배수의 절댓값이 {d["z_flag"]:.1f} 이상이면 ‘설명 필요’로 표시했다.')
     return _table(['자산', '주간 변화', '평소 주간 변동폭', '평소 대비 배수', ''], rows,
                   f'배수는 주간 변화를 평소 주간 변동폭(직전 {d.get("lookback_weeks", LOOKBACK)}주 '
-                  '주간 변화의 표준편차)으로 나눈 값이다. 평균은 빼지 않았다. '
-                  f'반올림 전 {d["z_flag"]:.1f}배 이상이 평소의 두 배 넘게 움직인 자산이다.')
+                  '주간 변화의 표준편차)으로 나눈 값이다. 평균은 빼지 않았다. ' + rule)
 
 
 def _t_regime(d):
@@ -465,7 +472,8 @@ def _t_regime(d):
         rows.append(['주가·금리 상관', f"{c['now']:+.2f}",
                      f"대형주 지수 일간 수익률과 미 국채 장기물 일간 변화, 최근 {c['window']}일{prev}"])
     if r.get('growth_minus_value') is not None:
-        rows.append(['성장주 − 가치주', _c(r['growth_minus_value'], '%p'), '대형주 스타일 지수'])
+        basis = '대형주 스타일 지수' if _legacy_labels(d) else '성장주 ETF(IVW)와 가치주 ETF(IVE)'
+        rows.append(['성장주 − 가치주', _c(r['growth_minus_value'], '%p'), basis])
         # 설명 칸에 「S&P 500」을 쓰면 기간 게이트가 다음 행의 %p 를 그 지수 값으로 읽는다.
     if r.get('nasdaq_minus_russell') is not None:
         rows.append(['나스닥 − 러셀 2000', _c(r['nasdaq_minus_russell'], '%p'), '대형 기술주 대 소형주'])
@@ -486,9 +494,14 @@ def _t_positioning(d):
         rows.append([_e(p['label']), _cv(p['lev_net'], f"{p['lev_net']:+,}"),
                      _cv(p['lev_net_chg'], f"{p['lev_net_chg']:+,}") if p.get('lev_net_chg') is not None else '—',
                      f"{p['pct_3y']}" if p.get('pct_3y') is not None else '—', _e(p['date'])])
-    return _table(['선물', '레버리지 펀드 순포지션(계약)', '전주 대비', '3년 백분위', '기준일'], rows,
-                  'CFTC 금융선물 보유 현황. 화요일 기준으로 금요일에 공개된다 — 수요일 이후의 '
-                  '가격 움직임은 반영돼 있지 않다. 백분위 100은 3년 중 가장 순매수 쪽이다.')
+    if _legacy_labels(d):
+        change = '전주 대비'
+        timing = '화요일 기준으로 금요일에 공개된다 — 수요일 이후의 가격 움직임은 반영돼 있지 않다.'
+    else:
+        change = '직전 관측 대비'
+        timing = '각 선물의 기준일 이후 포지션 변화는 반영하지 않았다.'
+    return _table(['선물', '레버리지 펀드 순포지션(계약)', change, '3년 백분위', '기준일'], rows,
+                  f'CFTC 금융선물 보유 현황. {timing} 백분위 100은 3년 중 가장 순매수 쪽이다.')
 
 
 def _t_fed(d):
@@ -522,7 +535,8 @@ def _perf_rows(agg, g):
              if isinstance(v, dict) and v.get('pct') is not None]
     if g == 'sectors':
         items.sort(key=lambda kv: kv[1].get('rank') or 99)
-    return [[_e(LABEL.get(k, k)),
+    labels = LABEL if _legacy_labels(agg) else {**LABEL, 'S&P 500 Growth': 'S&P 성장주 ETF(IVW)', 'S&P 500 Value': 'S&P 가치주 ETF(IVE)'}
+    return [[_e(labels.get(k, k)),
              f"{v['end']:,.2f}" if isinstance(v.get('end'), (int, float)) else '—',
              _c(v['pct'], '%')] for k, v in items]
 
@@ -532,6 +546,8 @@ def _t_performance(agg):
     end = agg['end_date']
     out = []
     for title, g in _PERF_GROUPS[:1]:
+        if not _legacy_labels(agg):
+            title = '주식 지수와 ETF'
         out.append((title, _table(['자산', f'종가({end})', '주간 등락'], _perf_rows(agg, g))))
     rows = [[_e(LABEL.get(t, t)), f"{v.get('end'):.3f}%", _c(v.get('chg_bp'), 'bp', 1, invert=True)]
             for t, v in (agg.get('yields') or {}).items()]
