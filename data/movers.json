@@ -2,17 +2,36 @@
   "report_date": "2026-12-22",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
-  "groups": [],
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "Industrial Machinery & Supplies & Components",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Hubbell Incorporated (HUBB)",
+          "change_pct": -1.77,
+          "close": 432.31,
+          "value": 159768805.8
+        }
+      ]
+    }
+  ],
   "collect": {
-    "status": "failed",
+    "status": "partial",
     "as_of": "2026-12-22",
-    "collected_at": "2026-12-23T10:48:15+09:00",
+    "collected_at": "2026-12-23T11:46:09+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
-    "response": "후보 503종목 중 그날 봉을 잰 종목 0",
+    "response": "missing: coverage:1/503",
     "required_ok": false,
-    "missing": [],
-    "empty": "unknown",
-    "checked": 0,
+    "missing": [
+      "coverage:1/503"
+    ],
+    "empty": "has_data",
+    "checked": 1,
     "expected": 503
   }
 }

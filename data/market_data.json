@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-23 10:47 KST",
+  "generated": "2026-12-23 11:45 KST",
   "source": "github-actions/collect_market_data.py",
-  "collection_started": "2026-12-23T01:46:41+00:00",
-  "collection_run": "51221546081-1",
+  "collection_started": "2026-12-23T02:44:33+00:00",
+  "collection_run": "51230844686-1",
   "report_date": "2026-12-22",
   "indices": {
     "Nasdaq": {
@@ -1300,7 +1300,7 @@
   "collect": {
     "status": "partial",
     "as_of": "2026-12-22",
-    "collected_at": "2026-12-23T10:47:52+09:00",
+    "collected_at": "2026-12-23T11:45:45+09:00",
     "source": "yfinance + Naver 국채 + FRED",
     "response": "missing: indices/S&P 500 Growth/stale:2026-12-21, indices/S&P 500 Value/stale:2026-12-21, sectors/Technology/stale:2026-12-21, sectors/Energy/stale:2026-12-21, sectors/Communication Services/stale:202",
     "required_ok": false,

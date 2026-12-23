@@ -1,16 +1,16 @@
 {
  "report_date": "2026-12-22",
- "collected_at": "2026-12-23T01:48:18Z",
+ "collected_at": "2026-12-23T02:46:13Z",
  "collect": {
   "status": "ok",
   "as_of": "2026-12-22",
-  "collected_at": "2026-12-23T10:48:32+09:00",
+  "collected_at": "2026-12-23T11:46:39+09:00",
   "source": "FRED·야후·네이버·Alternative Markets.AI",
   "response": "ok",
   "required_ok": true,
   "missing": [],
   "empty": "has_data",
-  "run": "51221546081"
+  "run": "51230844686"
  },
  "fomc": {
   "as_of_kst": "2026-12-23",
@@ -1435,12 +1435,12 @@
    "asset": "energy",
    "kind": "usd",
    "in_table": true,
-   "value": 6.32,
+   "value": 6.35,
    "prev": null,
    "benchmark": null,
    "gap": null,
-   "chg_1w": 3.18,
-   "chg_1m": 0.68,
+   "chg_1w": 3.21,
+   "chg_1m": 0.71,
    "pctile": null,
    "freq": "daily",
    "observed_at": "2026-12-22",
@@ -1474,5 +1474,8 @@
  "scheduled_releases": [
   "adp",
   "cb_confidence"
- ]
+ ],
+ "survey_refresh_errors": {
+  "cb_confidence": "미국 설문 발표 일정 수집 실패 (URLError)"
+ }
 }
