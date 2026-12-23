@@ -114,8 +114,22 @@ def apply(r, result):
         data = b64decode(encoded, validate=True)
         validate(r, name, data)
         p = Path(name)
-        if p.resolve() != Path.cwd()/p or digest(p.read_bytes() if p.exists() else b"") != before:
+        if p.resolve() != Path.cwd()/p:
             raise ValueError("Local input changed")
+        current = p.read_bytes() if p.exists() else b""
+        if digest(current) != before:
+            raise ValueError("Local input changed")
+        # The overnight listing can be empty even when the crawler reports complete.
+        if r["task"] == "jp" and current and not json.loads(data)["items"]:
+            try:
+                prior = json.loads(current)
+            except ValueError:
+                prior = None
+            if (isinstance(prior, dict) and prior.get("report_date") == r["day"]
+                    and prior.get("cut") == "16:30" and prior.get("complete") is True
+                    and isinstance(prior.get("items"), list) and prior["items"]):
+                print(f"Keeping {name}: no articles returned on retry")
+                continue
         writes.append((p, data))
     for p, data in writes:
         p.parent.mkdir(exist_ok=True, parents=True)

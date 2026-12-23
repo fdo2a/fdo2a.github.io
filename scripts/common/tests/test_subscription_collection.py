@@ -67,3 +67,41 @@ def test_queued_daily_job_gets_its_own_execution_window(monkeypatch):
     with pytest.raises(TimeoutError):
         C.dispatch(REQ)
     assert clock[0] == 950 + 840
+
+
+def test_empty_japan_retry_keeps_completed_close(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    req = dict(REQ, task='jp')
+    path = Path(f'japan/data/news/daily/{DAY}.json')
+    full = json.dumps(dict(DATA, cut='16:30', complete=True)).encode()
+    empty = json.dumps(dict(DATA, cut='16:30', complete=True, items=[])).encode()
+
+    def receive(old, new):
+        return C.apply(req, C.bundle(req, 0, {str(path): (old, new)}))
+
+    assert receive(b'', empty) == 0
+    assert receive(empty, full) == 0
+    assert receive(full, empty) == 0
+    assert path.read_bytes() == full
+    with pytest.raises(ValueError, match='Local input changed'):
+        receive(empty, empty)
+    updated = json.dumps(dict(DATA, cut='16:30', complete=True, items=[dict(guid='new')])).encode()
+    assert receive(full, updated) == 0
+    assert path.read_bytes() == updated
+
+
+@pytest.mark.parametrize('old', [
+    dict(DATA, cut='16:30', complete=False),
+    dict(DATA, cut='15:30', complete=True),
+    dict(DATA, cut='16:30', complete=True, report_date='2026-12-17'),
+    [], None,
+])
+def test_japan_empty_can_replace_ineligible_snapshot(tmp_path, monkeypatch, old):
+    monkeypatch.chdir(tmp_path)
+    req = dict(REQ, task='jp')
+    path = Path(f'japan/data/news/daily/{DAY}.json')
+    path.parent.mkdir(parents=True)
+    path.write_bytes(json.dumps(old).encode() if old is not None else b'invalid')
+    empty = json.dumps(dict(DATA, cut='16:30', complete=True, items=[])).encode()
+    assert C.apply(req, C.bundle(req, 0, {str(path): (path.read_bytes(), empty)})) == 0
+    assert path.read_bytes() == empty
