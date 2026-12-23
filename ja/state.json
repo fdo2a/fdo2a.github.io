@@ -598,13 +598,13 @@
     "japan/data/news/daily/2026-12-04.json": "4f92c1b50c52a3d3bbe61342aff0ef8957803418",
     "list:japan/daily.json": "e7faa00f05bf4399"
    },
-   "reason": "확인 안 된 인명: 시라카와",
+   "reason": "",
    "renderer": "r4",
-   "rounds": 4,
+   "rounds": 5,
    "source_blob": "398939a5527af03f5f63add8e0aef09f9a3db566",
-   "status": "held",
+   "status": "published",
    "text_hash": "da4354843ca639bf",
-   "updated": "2026-12-18T03:48:01+09:00"
+   "updated": "2026-12-24T00:17:27+09:00"
   },
   "japan/daily/2026-12-07.html": {
    "deps": {
@@ -1313,13 +1313,13 @@
     "link:posts/2026-12-04.html": "1",
     "list:news.json": "ec0f8e2df25d079f"
    },
-   "reason": "확인 안 된 인명: 야마다 츠토무",
+   "reason": "고정 번역 지적 1단위(#11)",
    "renderer": "r4",
-   "rounds": 3,
+   "rounds": 4,
    "source_blob": "af06aa86fdcaba8b9d228363dd203f3085791ac0",
    "status": "held",
    "text_hash": "25f5b5862621204e",
-   "updated": "2026-12-18T03:53:00+09:00"
+   "updated": "2026-12-24T00:17:27+09:00"
   },
   "news/2026-12-07.html": {
    "deps": {
