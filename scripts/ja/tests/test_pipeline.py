@@ -859,11 +859,12 @@ def test_boj_tie_only_in_localized_news_summary_still_counts(tmp_path):
 
 
 @pytest.mark.parametrize('path,affiliation,name,ja', [
+    ('japan/daily/2026-11-24.html', '소프트뱅크', '손정의 회장', '孫正義会長'),
     ('japan/daily/2026-11-24.html', 'GCI자산운용의', '이케다 다카마사 포트폴리오매니저', '池田隆政ポートフォリオマネジャー'),
     ('news/2026-12-04.html', '미쓰비시UFJ모건스탠리 이스마트증권의', '야마다 츠토무 애널리스트', '山田勉アナリスト'),
     ('japan/daily/2026-12-04.html', '모건스탠리', '시라카와 애널리스트', '白川アナリスト'),
 ])
-def test_confirmed_analysts_only_reach_the_approved_article_and_affiliation(path, affiliation, name, ja):
+def test_confirmed_names_only_reach_the_approved_article_and_affiliation(path, affiliation, name, ja):
     from types import SimpleNamespace
     page = SimpleNamespace(path=path, roster_strong=frozenset(), titles=[])
     batch = [SimpleNamespace(ko=f'{affiliation} {name}는 말했다.')]

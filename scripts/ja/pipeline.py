@@ -276,8 +276,7 @@ class _Page:
 
     def _names(self, batch):
         terms = {**glossary.NAMES, **glossary.page_terms(self.roster_strong)}
-        if self.path in glossary.ARTICLE_ANALYSTS:
-            employer, name, spelling = glossary.ARTICLE_ANALYSTS[self.path]
+        for employer, name, spelling in glossary.ARTICLE_NAMES.get(self.path, ()):
             if any(f"{employer} {name}" in u.ko for u in batch):
                 terms[name] = spelling
         return {"terms": terms, "titles": list(self.titles)}
