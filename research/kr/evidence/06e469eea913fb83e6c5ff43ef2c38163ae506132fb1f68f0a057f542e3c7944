@@ -1,0 +1,19 @@
+{
+  "report_date": "2026-12-22",
+  "yields": {
+    "10Y": {
+      "level": 5.016,
+      "date": "2026-12-22",
+      "stamp_et": "15:59",
+      "bp": -0.39999999999995595,
+      "prev_date": "2026-12-21",
+      "prev_source": "naver",
+      "week_ago": 4.831,
+      "week_ago_date": "2026-12-15",
+      "week_ago_source": "naver",
+      "source": "naver",
+      "basis": "cut_1600_et"
+    }
+  },
+  "note": "yields = 발행용 기준값. 16:00 ET 에 가장 가까운 장중 스냅숏(15:45-16:15, stamp_et), 전 만기 한 원천(source: naver=레피니티브, cnbc=트레이드웹)·한 날짜. 전일(bp)·1주 전(week_ago)도 같은 규칙으로 고른 값이다(prev_source·week_ago_source). 국채 현물 마감(17:05 ET) 종가가 아니다 — 표 캡션에 기준을 밝힌다. yields_fred는 전 만기 FRED(T-1) 대조용."
+}
