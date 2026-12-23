@@ -1,0 +1,87 @@
+{
+ "section": "us",
+ "date": "2026-12-21",
+ "request_id": "us-2026-12-21-667896efcded",
+ "draft_sha": "887ad3273c96de836ffff87bbb911a61b0677cf8",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 3,
+ "style_dropped": 0,
+ "facts_applied": 14,
+ "facts_rejected": 5,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "업종 비중을 직접 받지 않아"
+  }
+ ],
+ "recorded_at": "2026-12-23T14:12:31Z",
+ "facts_done": true,
+ "final_sha256": "e29e5dd9bc81060ad0796f1b3b85a7369c12360ae1625bb95b9c400ffeaa4f86",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "용어",
+   "quote": "",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "연합인포맥스를 인용해 레이먼드 제임스가",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "그보다 덜 움직여도 대중 수출통제 강화 법안과",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "주가 반등이 멈췄을 때도 금리차가 유지되는 가운데",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
