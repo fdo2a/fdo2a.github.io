@@ -4,7 +4,7 @@
     python3 scripts/ci/late_workspace.py --date D --out <ws> [--ref HEAD]
       stdout 마지막 줄 = 기준 커밋 C (40자). exit 1 = 그날 수집 커밋 없음(이유는 stderr) — 아무것도 꺼내지 않는다.
 
-`data/market_data.json` 의 `report_date == D` 인 **마지막** 커밋이 C 다. 이력을 최신부터 거꾸로 보며 그 판의
+`data/market_data.json` 의 `report_date == D` 인 **마지막** 커밋이 C 다. complete가 true인 판만 쓴다. 이력을 최신부터 거꾸로 보며 그 판의
 report_date 를 읽고, D 보다 이른 판을 만나면 멈춘다. C 의 `data/` 를 접두어 없이 <ws> 에 푼다 — 작업 공간의
 배치(`<ws>/market_data.json`·`<ws>/news/D.json`·`<ws>/telegram/D.json`)와 같다. `_collect_status.json` 도 그 커밋 것이다.
 
@@ -55,8 +55,11 @@ def find_commit(day, ref='HEAD', git=None, path='data/market_data.json'):
         if shown.returncode:
             continue                      # 그 커밋에서 파일이 지워졌다
         try:
-            got = json.loads(shown.stdout).get('report_date')
+            snapshot = json.loads(shown.stdout)
+            got = snapshot.get('report_date')
         except (ValueError, AttributeError):
+            continue
+        if snapshot.get('complete') is not True:
             continue
         if got == day:
             return sha

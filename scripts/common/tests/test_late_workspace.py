@@ -23,7 +23,7 @@ def _commit(repo, day, extra=None, msg=None):
     data = repo / 'data'
     data.mkdir(exist_ok=True)
     # 수집마다 시장 데이터가 바뀐다(같은 날 재수집도)
-    (data / 'market_data.json').write_text(json.dumps({'report_date': day, 'run': msg or day}))
+    (data / 'market_data.json').write_text(json.dumps({'report_date': day, 'complete': True, 'run': msg or day}))
     for path, text in (extra or {}).items():
         (data / path).parent.mkdir(parents=True, exist_ok=True)
         (data / path).write_text(text)
@@ -102,13 +102,13 @@ def _weekly_repo(tmp_path):
         _git(repo, 'add', '-A')
         _git(repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', msg)
         return _git(repo, 'rev-parse', 'HEAD')
-    c = put({'data/market_data.json': '{"report_date": "2026-11-27"}', 'data/calendar.json': '{"week": "W48"}',
-             'kr/data/kr_market_data.json': '{"report_date": "2026-11-27"}',
+    c = put({'data/market_data.json': '{"report_date": "2026-11-27", "complete": true}', 'data/calendar.json': '{"week": "W48"}',
+             'kr/data/kr_market_data.json': '{"report_date": "2026-11-27", "complete": true}',
              'kr/data/kr_flows.json': '{"latest_date": "2026-11-27"}', 'kr/data/kr_econ.json': '{"same": 1}',
              'kr/data/weekly/2026-W48.json': '{"v": "고치기 전"}', 'data/history/market.jsonl': '{"d": 1}\n'},
             'data 2026-11-27')
-    put({'data/market_data.json': '{"report_date": "2026-12-03"}', 'data/calendar.json': '{"week": "W49"}',
-         'kr/data/kr_market_data.json': '{"report_date": "2026-12-03"}',
+    put({'data/market_data.json': '{"report_date": "2026-12-03", "complete": true}', 'data/calendar.json': '{"week": "W49"}',
+         'kr/data/kr_market_data.json': '{"report_date": "2026-12-03", "complete": true}',
          'kr/data/kr_flows.json': '{"latest_date": "2026-12-03"}', 'kr/data/weekly/2026-W48.json': '{"v": "고친 집계"}',
          'data/history/market.jsonl': '{"d": 1}\n{"d": 2}\n', 'kr/data/new_since.json': '{}'}, 'data 2026-12-03')
     return repo, c
@@ -146,3 +146,25 @@ def test_cli_find_and_pin(tmp_path, monkeypatch, capsys):
     capsys.readouterr()
     assert lw.main(['pin', '--commit', c, '--dir', 'kr/data']) == 0
     assert capsys.readouterr().out.split() == ['kr/data/kr_flows.json', 'kr/data/kr_market_data.json']
+
+
+def test_incomplete_us_recollection_does_not_replace_valid_session(tmp_path):
+    repo, _, _, valid, _ = _repo(tmp_path)
+    git = lambda *args: subprocess.run(['git', *args], cwd=repo, capture_output=True, text=True)
+    for day in ('2026-11-24', '2026-11-26'):
+        _commit(repo, day, {'market_data.json': json.dumps({'report_date': day, 'complete': False})})
+    for extra in ({}, {'complete': None}, {'complete': 'false'}):
+        _commit(repo, '2026-11-24', {'market_data.json': json.dumps({'report_date': '2026-11-24', **extra})})
+    _commit(repo, '2026-11-23', {'market_data.json': json.dumps({'report_date': '2026-11-23', 'complete': False})})
+    assert lw.find_commit('2026-11-24', git=git) == valid
+    assert lw.find_commit('2026-11-26', git=git) is None
+
+
+def test_incomplete_kr_recollection_preserves_the_completed_week_end(tmp_path):
+    repo, valid = _weekly_repo(tmp_path)
+    path = 'kr/data/kr_market_data.json'
+    (repo / path).write_text(json.dumps({'report_date': '2026-11-27', 'complete': False}))
+    _git(repo, 'add', path)
+    _git(repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'incomplete KR')
+    git = lambda *args: subprocess.run(['git', *args], cwd=repo, capture_output=True, text=True)
+    assert lw.find_commit('2026-11-27', git=git, path=path) == valid
