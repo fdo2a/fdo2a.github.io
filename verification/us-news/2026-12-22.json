@@ -1,0 +1,2473 @@
+{
+ "code": {
+  "dirty": false,
+  "dirty_sha256": null,
+  "head": "c6807f96a68efd3f737c60e23efec6ffb98d9d27",
+  "python": "3.13.5"
+ },
+ "created_at": {
+  "kst": "2026-12-23T23:05:00+09:00",
+  "utc": "2026-12-23T14:05:00+00:00"
+ },
+ "date": "2026-12-22",
+ "disabled": [],
+ "format": "prepub-record/1",
+ "gates": [
+  {
+   "argv": [],
+   "ended": "2026-12-23T23:04:59+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "structure",
+   "name": "unconfirmed",
+   "note": null,
+   "output_sha256": null,
+   "reason": "",
+   "required": true,
+   "script_sha256": null,
+   "seconds": 0.0,
+   "started": "2026-12-23T23:04:59+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_news.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-23T23:04:59+09:00",
+   "exit": 0,
+   "items": [
+    "뉴스 게이트 통과 — 수집 25건 대조 완료"
+   ],
+   "kind": "structure",
+   "name": "check_news",
+   "note": null,
+   "output_sha256": "7524d4aa8d9e98c2f6f69baad7a711db5592a28c0d83c0df004b959c81db9ff5",
+   "reason": "",
+   "required": true,
+   "script_sha256": "b13e22196a21cc4776c49771fcaa727a70ba065ef39f33ccd414ba99a54a4acd",
+   "seconds": 0.08,
+   "started": "2026-12-23T23:04:59+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_telegram.py",
+    "--html",
+    "{html}",
+    "--tg",
+    "{tg}",
+    "--news",
+    "{datadir}/news/{date}.json",
+    "--date",
+    "{date}",
+    "--layout",
+    "news"
+   ],
+   "ended": "2026-12-23T23:04:59+09:00",
+   "exit": 0,
+   "items": [
+    "텔레그램 인용 이상 없음 — <html>",
+    "다시 읽기 7건, 문단 4개 — 두 가지를 읽는다.",
+    "① 문단(글 순서 그대로, [id] 뒤가 그 항목의 문장, 나머지는 잇는 말): 문장마다 누구의 말로 읽히는지 — 이름·「같은 보도는」·「시장에서는」이 가리키는 범위, 앞 문장 안에 다른 화자가 있을 때 — 와 「반면」·「같은 흐름」 같은 관계어가 맞는지, 잇는 말이 요약에 없는 사실·평가·전망을 말하지 않는지.",
+    "문단 1: 대중 수출 규제를 놓고 단기 수주와 장기 증설 전망이 엇갈렸다. [aethersemiconductor/27872] JP모건은 수출 규제가 중국 매출 비중이 높은 일본 반도체 장비 업체에 악재지만 주당순이익에 미칠 약 15~30%의 영향은 이미 주가에 반영됐다고 봤다는 전언이다. 규제 유예기간에 중국 고객이 주문을 앞당기면 단기적으로 수주와 매출이",
+    "문단 2: [insidertracking/72257] 인텔이 중국 기업들로부터 AI 반도체 200만 개 이상의 구매 약정을 받았지만 발주는 아직 확정되지 않았다는 소식이다. S&P는 수출통제 위반 가능성과 지배구조 위험 등을 들어 엔비디아의 신용등급을 AA에서 AA-로 낮추고 등급 전망을 부정적으로 제시했다고 한다.",
+    "문단 3: AI 반도체용 기판은 공급 여력이 변수다. [d_ticker/4520] 블룸버그발 소식으로는 이비덴이 기존 공장과 신규 공장 4곳에서 2035년까지 생산할 패키지기판 물량이 연말이면 모두 팔릴 것으로 내다봤다고 한다. 이비덴은 2030년까지 생산 능력을 현재의 2배로 늘릴 계획이지만 시장 수요는 3.5배 증가할 것으로 전망했다. [FastStoc",
+    "문단 4: [d_ticker/4522] 월스트리트저널발 소식으로는 오라클이 FY30까지 데이터센터 구축에 필요한 자금의 절반을 고객 선수금과 고객의 컴퓨팅 자원 직접 조달, 공급업체 금융으로 충당할 계획이라고 한다. 나머지는 임대료 등으로 마련해야 해 수주잔고의 약 절반을 차지하는 오픈AI가 임대료를 제때 낼 수 있느냐가 중요하다는 시각이다. [inside",
+    "② 항목: 문장이 요약과 같은 뜻인지, 요약에 없는 평가·날짜·기간을 덧붙이지 않았는지.",
+    "[aethersemiconductor/27872]",
+    "문장: JP모건은 수출 규제가 중국 매출 비중이 높은 일본 반도체 장비 업체에 악재지만 주당순이익에 미칠 약 15~30%의 영향은 이미 주가에 반영됐다고 봤다는 전언이다. 규제 유예기간에 중국 고객이 주문을 앞당기면 단기적으로 수주와 매출이 늘 수 있다는 전망도 내놨다고 한다.",
+    "요약: 미 의회가 국방수권법과 별도로 MATCH법 조항을 담은 2026년 수출통제 현대화법안을 통과시켜 대통령에게 송부했다. 법안은 아직 발효되지 않았다. JP모건은 중국 매출 비중이 높은 일본 반도체 제조장비 업체에 악재지만 주당순이익에 미칠 약 15~30%의 영향은 이미 주가에 반영됐다고 봤다. 규제 유예기간에 중국 고객사들이 주문을 앞당겨 단기적으로 ",
+    "[aethersemiconductor/27874]",
+    "문장: 미국이 액침 노광을 규제하면 중국의 일부 파운드리·메모리 생산능력 확충이 2~3년 늦어질 수 있다는 JP모건의 추산도 전해졌다.",
+    "요약: JP모건과 지정학센터의 공동 웨비나에서는 미·중 정상 간 대화가 이어져도 2027년 양국의 기술·무역 경쟁은 계속되고 타협은 일부 사안에 그칠 것이라는 전망이 나왔다. JP모건은 미국이 액침 노광을 규제하면 중국의 일부 파운드리·메모리 생산능력 확충이 2~3년 늦어질 수 있다고 추산했다. 공급망 재편 과정에서는 현지 생산시설을 새로 갖춘 경우와 중국",
+    "[insidertracking/72257]",
+    "문장: 인텔이 중국 기업들로부터 AI 반도체 200만 개 이상의 구매 약정을 받았지만 발주는 아직 확정되지 않았다는 소식이다. S&P는 수출통제 위반 가능성과 지배구조 위험 등을 들어 엔비디아의 신용등급을 AA에서 AA-로 낮추고 등급 전망을 부정적으로 제시했다고 한다.",
+    "요약: S&P는 지배구조 위험과 수출통제 위반 가능성 등을 들어 엔비디아의 신용등급을 AA에서 AA-로 낮추고 등급 전망을 부정적으로 제시했다. 인텔은 중국 기업들로부터 AI 반도체 200만 개 이상의 구매 약정을 받은 것으로 알려졌으나 발주는 아직 확정되지 않았다. 스페이스X는 스타십 16차 시험비행에서 부스터와 우주선을 모두 회수했다. 미국 FDA는 길",
+    "[d_ticker/4520]",
+    "문장: 블룸버그발 소식으로는 이비덴이 기존 공장과 신규 공장 4곳에서 2035년까지 생산할 패키지기판 물량이 연말이면 모두 팔릴 것으로 내다봤다고 한다. 이비덴은 2030년까지 생산 능력을 현재의 2배로 늘릴 계획이지만 시장 수요는 3.5배 증가할 것으로 전망했다.",
+    "요약: 이비덴의 와시마 코지 CEO는 기존 공장과 총 ¥2T를 투자해 2030년부터 가동할 신규 공장 4곳에서 2035년까지 생산할 패키지기판 물량이 연말이면 모두 팔릴 것으로 내다봤다. 이비덴은 2030년까지 생산 능력을 현재의 2배로 늘릴 계획이지만 시장 수요는 3.5배 증가할 것으로 전망했다.",
+    "[FastStockNewsUSA/25447]",
+    "문장: 업계에서는 엔비디아가 납기를 맞추기 위해 삼성전기와 유니마이크론을 공급사로 추가했다는 소식도 나왔다. 신규 공장이 기판 휨에 따른 수율 문제를 해결하고 안정적으로 납품할 수 있음을 입증하기까지는 이비덴이 주도권을 유지할 것이라는 시각이다.",
+    "요약: AI 칩용 기판의 면적과 층수가 늘면서 가공 수요가 기존 대비 5.4배 증가했다. 핵심 공급사 이비덴의 생산 일정이 2035년까지 예약되자 엔비디아는 납기를 맞추기 위해 삼성전기와 유니마이크론을 공급사로 추가했다. 이비덴의 생산능력 확대는 2028년에야 가능할 전망이다. 신규 공장들이 기판 휨에 따른 수율 문제를 해결하고 안정적인 납품 능력을 입증해",
+    "[d_ticker/4522]",
+    "문장: 월스트리트저널발 소식으로는 오라클이 FY30까지 데이터센터 구축에 필요한 자금의 절반을 고객 선수금과 고객의 컴퓨팅 자원 직접 조달, 공급업체 금융으로 충당할 계획이라고 한다. 나머지는 임대료 등으로 마련해야 해 수주잔고의 약 절반을 차지하는 오픈AI가 임대료를 제때 낼 수 있느냐가 중요하다는 시각이다.",
+    "요약: 오라클은 FY30까지 데이터센터 구축에 필요한 자금의 절반인 약 $110B를 고객 선수금 $40B, 고객의 컴퓨팅 자원 직접 조달 $45B, 벤더 파이낸싱 $25B로 충당할 계획이다. 나머지는 임대료 등으로 충당해야 하는 만큼 수주잔고의 약 절반을 차지하는 OpenAI가 임대료를 제때 내지 않으면 11월 기준 보유 현금 약 $34B로는 오래 버티기 ",
+    "[insidertracking/72256]",
+    "문장: 시장에서는 바클레이스가 조사한 투자자의 약 4분의 3이 AI 인프라 지출이 2년 안에 정점에 이를 것으로 봤다는 전언도 나왔다.",
+    "요약: 미국 증시 3대 지수가 일제히 하락했다. 엔비디아의 신용등급이 AA에서 AA-로 낮아지고 반도체주 매도세가 이어지면서 나스닥은 1.08% 떨어졌다. 바클레이스 조사에서 투자자 약 4분의 3은 AI 인프라 지출이 2년 안에 정점에 이를 것으로 내다봤다. 12월 미국 소비자신뢰지수는 전월 102.4에서 92.2로 급락했다. 중동 해역에서 선박 공격이 잇"
+   ],
+   "kind": "structure",
+   "name": "check_telegram",
+   "note": null,
+   "output_sha256": "a5e6aa588d9a6a1b3c6ed833f6f85182654e8591831a6639ee0ae581d08ca66d",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d021abadb1a5efdd7133fad9a15568cee40be1d675d1336edbf304ca77ad5805",
+   "seconds": 0.18,
+   "started": "2026-12-23T23:04:59+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_contested.py",
+    "--html",
+    "{html}",
+    "--json",
+    "{contested}",
+    "--market",
+    "us",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-23T23:04:59+09:00",
+   "exit": 0,
+   "items": [
+    "OK 쟁점 분석 (미도착 → 자리표시(로컬 러너가 채운다))"
+   ],
+   "kind": "structure",
+   "name": "check_contested",
+   "note": null,
+   "output_sha256": "f3fd8a116223e308513b414b2f6a489aa7dc626b965900c65c9d137eeec87a9c",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2c0e86b4164a89f960889fe690f333371363e74dab519a1e3303d1f118ca2592",
+   "seconds": 0.12,
+   "started": "2026-12-23T23:04:59+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_readability.py",
+    "--strict",
+    "--no-inline-images",
+    "{html}"
+   ],
+   "ended": "2026-12-23T23:04:59+09:00",
+   "exit": 0,
+   "items": [
+    "== <html>",
+    "문장 163 · 중앙 61자 · P90 92자 · 120자 초과 0문장 · 수치 중앙 0개/P90 2개 · 문단 P90 411자"
+   ],
+   "kind": "structure",
+   "name": "check_readability",
+   "note": null,
+   "output_sha256": "54104c420ea28e42cfd1d9d01149793fed08b0ad6e8221e91f78a3fdc5024c48",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2a3dbeb2e5e018c7879a70567adc7ebbff4a71f0a078f2bb477df9a1fb07b007",
+   "seconds": 0.04,
+   "started": "2026-12-23T23:04:59+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_style.py",
+    "{html}"
+   ],
+   "ended": "2026-12-23T23:04:59+09:00",
+   "exit": 0,
+   "items": [
+    "경고 1건(발행은 막지 않는다) — <html>",
+    "· 문단이 「미」로 시작한 것이 5번이다 — 다시 읽어 보고, 자연스러우면 그대로 둔다"
+   ],
+   "kind": "format",
+   "name": "check_style",
+   "note": null,
+   "output_sha256": "c22949bb76578045493c83aeddc0ce62e74f535d860bb1f57aef5452437f5982",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ffd7ef01b1b78a44d60afab21a10479758e3b54404214f30baf75077484a4a9",
+   "seconds": 0.03,
+   "started": "2026-12-23T23:04:59+09:00",
+   "status": "warn",
+   "timed_out": false,
+   "warn_count": 1
+  },
+  {
+   "argv": [
+    "scripts/check_number_sources.py",
+    "--market",
+    "us-news",
+    "--date",
+    "{date}",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-23T23:05:00+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_number_sources",
+   "note": null,
+   "output_sha256": "aac7bcfcc27b5f558b52f75202db3fa538992ee20cd26d674604b4d7f117462c",
+   "reason": "",
+   "required": false,
+   "script_sha256": "4ec15c9daea30cde8fc846ad56029dd615b2d3a8f78bc45cfb0f9effa44aaaea",
+   "seconds": 0.52,
+   "sources": {
+    "counts": {
+     "article": 101,
+     "data": 22,
+     "excluded": 109,
+     "level": 0,
+     "table": 0,
+     "telegram": 11,
+     "total": 284,
+     "unknown": 41,
+     "web": 0
+    },
+    "declared": [],
+    "detail": {
+     "abs_refs": 0,
+     "article_common": 7,
+     "dv": 0,
+     "excluded_code": 109,
+     "excluded_enum": 0,
+     "invalid_refs": 0,
+     "lvl": 0,
+     "marker_empty": 0,
+     "stale_refs": 0,
+     "zone_contested": 0,
+     "zone_note": 0
+    },
+    "dv_list": [],
+    "first_sha256": "85f422544e809f2e17173b837d7f688ada3b6a218d536ea5e1bf5df642cd0b37",
+    "history": {
+     "ambiguous": 0,
+     "first_unknown": 41,
+     "fixed": 0,
+     "gone": 0,
+     "gone_printed": [],
+     "still": 41
+    },
+    "history_why": "",
+    "runs": {
+     "article": 104,
+     "data": 22,
+     "excluded": 183,
+     "level": 0,
+     "table": 0,
+     "telegram": 11,
+     "total": 362,
+     "unknown": 42,
+     "web": 0
+    },
+    "unknown": [
+     {
+      "text": "2건 — 더그 버검 미국 내무장관은 12월 21일 장관 명령 ·을 발령해 국립공원 관리와 야생동물 보호, 에너지 개발",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "8개 — 국립공원관리청은 소수의 거점 공원에 인근 소규모 공원 관리까지 맡기고 어류·야생동물관리국은 관할 권역을 ·에",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "6개 — 국립공원관리청은 소수의 거점 공원에 인근 소규모 공원 관리까지 맡기고 어류·야생동물관리국은 관할 권역을 ·에",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3분 — 트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 ·의 ·, 국립공원관리청은 약",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1 — 트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 ·의 ·, 국립공원관리청은 약",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "4분 — 트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 ·의 ·, 국립공원관리청은 약",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1 — 트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 ·의 ·, 국립공원관리청은 약",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "7주 — 비자가 22일 발표한 자료에 따르면 11월 1일부터 12월 20일까지 ·간 미국의 연말 소매 매출은 전년 동",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "2배 — 지난해 같은 기간 증가율 ·의 ·로 비자가 예상한 ·~12월 매출 증가율 ·를 웃돌았다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1 — 세금 신고 유형별 소득 기준에 따라 ·인당 연간 납입액 중 ·까지 최대 ·를 지원한다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1 — 연간 지원 한도는 ·인당 ·이며 최소 납입액 요건은 없다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "2배 — 반면 비자에 따르면 11월 1일부터 12월 20일까지 미국의 현금과 직불·신용카드 결제액은 전년 동기 대비",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "6분 — 21일 오후 미국 텍사스주 스타베이스에서 발사된 ·단 추진체 슈퍼헤비는 엔진 ·가 재점화에 실패했지만 이륙",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3세 — 스페이스엑스는 이번 비행에서 위성 인터넷망의 용량과 통신 속도를 높이기 위해 스타링크 ·대 위성 ·기도 배치",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3개 — 시스코의 방화벽 주문은 · 분기 연속 · 넘게 늘었다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "200명 — 현재 이용자 · 가운데 펜던트 보유자는 ·가량이다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1 — 시프먼은 서비스를 활발히 쓰는 이용자 ·인당 인공지능 추론 비용이 월 ·~·에 달한다고 설명했다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3개월 — 기존 펜던트 보유자는 새 앱을 처음 ·간 무료로 쓸 수 있다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "19억 1천만 유로 — 닛세이기초연구소는 유럽연합 집행위원회가 틱톡의 디지털서비스법 위반을 이유로 2026년 12월 17일 틱톡에",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "20거래일 — 마이크론·웨스턴디지털·시게이트의 동일가중 수익률에서 S&P 500 수익률을 뺀 일별 격차는 12월 22일까지",
+      "why": "표식 없음"
+     },
+     {
+      "text": "14.83%p — 마이크론·웨스턴디지털·시게이트의 동일가중 수익률에서 S&P 500 수익률을 뺀 일별 격차는 12월 22일까지",
+      "why": "칸 없음"
+     },
+     {
+      "text": "1.43%p — 이 가운데 반도체 업종의 상대 강세가 ·, 성장주와 가치주의 수익률 차이가 ·를 설명한다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "0.21%p — 이 가운데 반도체 업종의 상대 강세가 ·, 성장주와 가치주의 수익률 차이가 ·를 설명한다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "60거래일 — 최근 · 수익률로 기여도를 추정했다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "13.73%p — 세 요인으로 설명되지 않는 몫은 ·다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "3 — 향후 ·~· 마이크론의 이익 증가 여력은 판매량에 달렸다고 본다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개월 — 향후 ·~· 마이크론의 이익 증가 여력은 판매량에 달렸다고 본다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20거래일 — 이날 하락에도 표의 다섯 종목을 동일가중으로 묶으면 12월 22일까지 ·간 S&P 500 대비 일별 초과수익",
+      "why": "표식 없음"
+     },
+     {
+      "text": "10.30%p — 이날 하락에도 표의 다섯 종목을 동일가중으로 묶으면 12월 22일까지 ·간 S&P 500 대비 일별 초과수익",
+      "why": "칸 없음"
+     },
+     {
+      "text": "60거래일 — 최근 · 자료로 추정한 초과수익률 기여도는 반도체 업종이 ·, 성장주와 가치주의 수익률 차이가 ·, 대형주와",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1.36%p — 최근 · 자료로 추정한 초과수익률 기여도는 반도체 업종이 ·, 성장주와 가치주의 수익률 차이가 ·, 대형주와",
+      "why": "칸 없음"
+     },
+     {
+      "text": "0.37%p — 최근 · 자료로 추정한 초과수익률 기여도는 반도체 업종이 ·, 성장주와 가치주의 수익률 차이가 ·, 대형주와",
+      "why": "칸 없음"
+     },
+     {
+      "text": "-0.40%p — 최근 · 자료로 추정한 초과수익률 기여도는 반도체 업종이 ·, 성장주와 가치주의 수익률 차이가 ·, 대형주와",
+      "why": "칸 없음"
+     },
+     {
+      "text": "8.98%p — 세 요인으로 설명되지 않는 ·에는 시장 등락에 따른 종목별 반응 차이도 반영됐을 수 있다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "3 — 향후 ·~·에는 데이터센터 사업자가 예정대로 장비를 인수하는지에 무게를 둔다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개월 — 향후 ·~·에는 데이터센터 사업자가 예정대로 장비를 인수하는지에 무게를 둔다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2배 — 인공지능 서버에 많이 쓰이는 적층세라믹콘덴서를 생산하는 무라타제작소의 상반기 데이터센터 매출은 전년 동기의",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "1.28배 — 2분기 수주액도 역대 최대인 ·으로 매출액의 ·에 달했다.",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "12개월 — 현금흐름할인 모형은 다이요유덴이 콘덴서 수요를 바탕으로 최근 ·간 약 ·이었던 잉여현금흐름을 2030년대 초",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "text": "3 — 향후 ·~·에는 무라타가 데이터센터용 부품 수주를 얼마나 빨리 매출로 바꾸는지가 중요하다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6개월 — 향후 ·~·에는 무라타가 데이터센터용 부품 수주를 얼마나 빨리 매출로 바꾸는지가 중요하다.",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_all": [
+     {
+      "n": "2건",
+      "s": "더그 버검 미국 내무장관은 12월 21일 장관 명령 2건을 발령해 국립공원 관리와 야생동물 보호, 에너지 개발을 담당하는 기관들의 조직 개편에 착수했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "8개",
+      "s": "국립공원관리청은 소수의 거점 공원에 인근 소규모 공원 관리까지 맡기고 어류·야생동물관리국은 관할 권역을 8개에서 6개로 줄인다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "6개",
+      "s": "국립공원관리청은 소수의 거점 공원에 인근 소규모 공원 관리까지 맡기고 어류·야생동물관리국은 관할 권역을 8개에서 6개로 줄인다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3분",
+      "s": "트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 3분의 1, 국립공원관리청은 약 4분의 1 줄었다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1",
+      "s": "트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 3분의 1, 국립공원관리청은 약 4분의 1 줄었다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "4분",
+      "s": "트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 3분의 1, 국립공원관리청은 약 4분의 1 줄었다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1",
+      "s": "트럼프 행정부 들어 토지관리국 인력은 절반 가까이, 어류·야생동물관리국은 약 3분의 1, 국립공원관리청은 약 4분의 1 줄었다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "7주",
+      "s": "비자가 22일 발표한 자료에 따르면 11월 1일부터 12월 20일까지 7주간 미국의 연말 소매 매출은 전년 동기 대비 5% 늘었다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "2배",
+      "s": "지난해 같은 기간 증가율 2.5%의 2배로 비자가 예상한 11~12월 매출 증가율 4.5%를 웃돌았다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1",
+      "s": "세금 신고 유형별 소득 기준에 따라 1인당 연간 납입액 중 2,000달러까지 최대 50%를 지원한다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1",
+      "s": "연간 지원 한도는 1인당 1,000달러이며 최소 납입액 요건은 없다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "2배",
+      "s": "반면 비자에 따르면 11월 1일부터 12월 20일까지 미국의 현금과 직불·신용카드 결제액은 전년 동기 대비 5% 늘어 지난해 같은 기간 증가율 2.5%의 2배에 달했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "6분",
+      "s": "21일 오후 미국 텍사스주 스타베이스에서 발사된 1단 추진체 슈퍼헤비는 엔진 1개가 재점화에 실패했지만 이륙 약 6분 만에 발사탑으로 돌아왔다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3세",
+      "s": "스페이스엑스는 이번 비행에서 위성 인터넷망의 용량과 통신 속도를 높이기 위해 스타링크 3세대 위성 24기도 배치했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3개",
+      "s": "시스코의 방화벽 주문은 3개 분기 연속 30% 넘게 늘었다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "200명",
+      "s": "현재 이용자 5000명 가운데 펜던트 보유자는 200명가량이다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1",
+      "s": "시프먼은 서비스를 활발히 쓰는 이용자 1인당 인공지능 추론 비용이 월 500~900달러에 달한다고 설명했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3개월",
+      "s": "기존 펜던트 보유자는 새 앱을 처음 3개월간 무료로 쓸 수 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "19억 1천만 유로",
+      "s": "닛세이기초연구소는 유럽연합 집행위원회가 틱톡의 디지털서비스법 위반을 이유로 2026년 12월 17일 틱톡에 19억 1천만 유로의 과징금을 부과했다고 전했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "20거래일",
+      "s": "마이크론·웨스턴디지털·시게이트의 동일가중 수익률에서 S&P 500 수익률을 뺀 일별 격차는 12월 22일까지 20거래일간 합계 14.83%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "14.83%p",
+      "s": "마이크론·웨스턴디지털·시게이트의 동일가중 수익률에서 S&P 500 수익률을 뺀 일별 격차는 12월 22일까지 20거래일간 합계 14.83%p였다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "1.43%p",
+      "s": "이 가운데 반도체 업종의 상대 강세가 1.43%p, 성장주와 가치주의 수익률 차이가 0.21%p를 설명한다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "0.21%p",
+      "s": "이 가운데 반도체 업종의 상대 강세가 1.43%p, 성장주와 가치주의 수익률 차이가 0.21%p를 설명한다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "60거래일",
+      "s": "최근 60거래일 수익률로 기여도를 추정했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "13.73%p",
+      "s": "세 요인으로 설명되지 않는 몫은 13.73%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "3",
+      "s": "향후 3~6개월 마이크론의 이익 증가 여력은 판매량에 달렸다고 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개월",
+      "s": "향후 3~6개월 마이크론의 이익 증가 여력은 판매량에 달렸다고 본다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20거래일",
+      "s": "이날 하락에도 표의 다섯 종목을 동일가중으로 묶으면 12월 22일까지 20거래일간 S&P 500 대비 일별 초과수익률 합계는 10.30%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "10.30%p",
+      "s": "이날 하락에도 표의 다섯 종목을 동일가중으로 묶으면 12월 22일까지 20거래일간 S&P 500 대비 일별 초과수익률 합계는 10.30%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "60거래일",
+      "s": "최근 60거래일 자료로 추정한 초과수익률 기여도는 반도체 업종이 1.36%p, 성장주와 가치주의 수익률 차이가 0.37%p, 대형주와 소형주의 수익률 차이가 -0.40%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1.36%p",
+      "s": "최근 60거래일 자료로 추정한 초과수익률 기여도는 반도체 업종이 1.36%p, 성장주와 가치주의 수익률 차이가 0.37%p, 대형주와 소형주의 수익률 차이가 -0.40%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "0.37%p",
+      "s": "최근 60거래일 자료로 추정한 초과수익률 기여도는 반도체 업종이 1.36%p, 성장주와 가치주의 수익률 차이가 0.37%p, 대형주와 소형주의 수익률 차이가 -0.40%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "-0.40%p",
+      "s": "최근 60거래일 자료로 추정한 초과수익률 기여도는 반도체 업종이 1.36%p, 성장주와 가치주의 수익률 차이가 0.37%p, 대형주와 소형주의 수익률 차이가 -0.40%p다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "8.98%p",
+      "s": "세 요인으로 설명되지 않는 8.98%p에는 시장 등락에 따른 종목별 반응 차이도 반영됐을 수 있다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "3",
+      "s": "향후 3~6개월에는 데이터센터 사업자가 예정대로 장비를 인수하는지에 무게를 둔다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개월",
+      "s": "향후 3~6개월에는 데이터센터 사업자가 예정대로 장비를 인수하는지에 무게를 둔다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2배",
+      "s": "인공지능 서버에 많이 쓰이는 적층세라믹콘덴서를 생산하는 무라타제작소의 상반기 데이터센터 매출은 전년 동기의 2배가 넘는 1649억엔으로 전체 매출의 15.1%를 차지했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "1.28배",
+      "s": "2분기 수주액도 역대 최대인 7534억엔으로 매출액의 1.28배에 달했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "12개월",
+      "s": "현금흐름할인 모형은 다이요유덴이 콘덴서 수요를 바탕으로 최근 12개월간 약 98억엔이었던 잉여현금흐름을 2030년대 초 수백억엔까지 늘린 뒤 증가세가 완만해진다고 가정했다.",
+      "t": 0,
+      "w": "body",
+      "why": "기사 목록에 없음"
+     },
+     {
+      "n": "3",
+      "s": "향후 3~6개월에는 무라타가 데이터센터용 부품 수주를 얼마나 빨리 매출로 바꾸는지가 중요하다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6개월",
+      "s": "향후 3~6개월에는 무라타가 데이터센터용 부품 수주를 얼마나 빨리 매출로 바꾸는지가 중요하다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_by": {
+     "기사 목록에 없음": 22,
+     "칸 없음": 9,
+     "표식 없음": 10
+    },
+    "unknown_total": 41,
+    "web_by": {}
+   },
+   "started": "2026-12-23T23:04:59+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  }
+ ],
+ "generator": {
+  "prepub_gates.json": "cd0d1e7b42ff0c56d6f73c592b9883e9761fd4484a785d142c9625c086ee5ffc",
+  "record.py": "21baea5002c5e9892700606cef57083e3de823279ce559b04216cf5f5cc94d49",
+  "run_gates.py": "00494d921b1be51ea5edf3e32b9e05a664ebc7ef1fa4dde5a794aaa8132666a8"
+ },
+ "inputs": {
+  "capped": false,
+  "count": 331,
+  "files": [
+   {
+    "path": "<datadir>/_collect_status.json",
+    "ref": "workspace-only",
+    "sha256": "f8a92491137054cc7dafea9a5251d5ba5e4575f646d78fe83ec25d684bdef286"
+   },
+   {
+    "path": "<datadir>/auction_table.html",
+    "ref": "repo:data/auction_table.html",
+    "sha256": "7f7e7c794b295c9b0468d02e1a550e5b581eb8a42b454cb9e97cf3cd848dfa6c"
+   },
+   {
+    "path": "<datadir>/auctions.json",
+    "ref": "workspace-only",
+    "sha256": "4222b98b32f52e00e05fa1903cfb504fbbc45734c6e60c1472d1ef5b8b57d59a"
+   },
+   {
+    "path": "<datadir>/calendar.json",
+    "ref": "workspace-only",
+    "sha256": "9a3ae6c1bea6d5658bdb45f3cfc40284f5a5a6af2797ea418689c2f8133f14e5"
+   },
+   {
+    "path": "<datadir>/econ_indicators.json",
+    "ref": "workspace-only",
+    "sha256": "f82fdbccaf41dd82ab032c940cc8ac0e08647671de81a5fa922a487f605929c0"
+   },
+   {
+    "path": "<datadir>/fomc_dates.json",
+    "ref": "repo:data/fomc_dates.json",
+    "sha256": "0ce746713c724cd3f57b3cbab1bac806e122dd562beab73840178620f79b6596"
+   },
+   {
+    "path": "<datadir>/fund_board.html",
+    "ref": "workspace-only",
+    "sha256": "4bad572608c7c307f699f56f863320aceae518413bf8acf647a19f9046d327ef"
+   },
+   {
+    "path": "<datadir>/fund_board.json",
+    "ref": "workspace-only",
+    "sha256": "cd4877ff0463511a7261594e7a4169482a22c11535009f3b7db22d89b81d7cfa"
+   },
+   {
+    "path": "<datadir>/fund_factors.json",
+    "ref": "workspace-only",
+    "sha256": "9793fcf30cfa1fbc235c7cf7a94574742d6dec65faec0f7af7a301de93e8123b"
+   },
+   {
+    "path": "<datadir>/fund_factors_check.json",
+    "ref": "repo:data/fund_factors_check.json",
+    "sha256": "4533a57cce15c2680603524d9d8510d50db05714809e3a1eb8d2dcabf87d0cd8"
+   },
+   {
+    "path": "<datadir>/fund_factors_french.csv",
+    "ref": "repo:data/fund_factors_french.csv",
+    "sha256": "5d8d90fb5221c4053074c3b093b6f7edb454a42d341005ac7eefe6f6f0daddf7"
+   },
+   {
+    "path": "<datadir>/fund_factors_inputs.json",
+    "ref": "repo:data/fund_factors_inputs.json",
+    "sha256": "3541befbfb08c30a321745157da41ad7123b6b07b77698917e423f66cb7b27ee"
+   },
+   {
+    "path": "<datadir>/intraday.json",
+    "ref": "workspace-only",
+    "sha256": "84b3245d75827290b06816d775a455d8cbfb7f9f1a2ba0a3d196a9fe04c39a28"
+   },
+   {
+    "path": "<datadir>/macro.json",
+    "ref": "repo:data/macro.json",
+    "sha256": "6c66611805c8d7080e0bfadcc6bd9397e6aa260753b0e789e9f3f3b114477288"
+   },
+   {
+    "path": "<datadir>/macro_eval.json",
+    "ref": "workspace-only",
+    "sha256": "51ae66f095b0398456857d6c7fc5992bd8d0c03e159a7f9bc29a4689feabc15b"
+   },
+   {
+    "path": "<datadir>/macro_lens.json",
+    "ref": "workspace-only",
+    "sha256": "d4126188bdbcbe59c9d800b9b28332758b4dd295c5253ce83b016ba92afc71bc"
+   },
+   {
+    "path": "<datadir>/macro_lens_tables.html",
+    "ref": "workspace-only",
+    "sha256": "b8d570fda484edbc31d85c7eab6e99ad3665df798baab248c07d40210d84c818"
+   },
+   {
+    "path": "<datadir>/macro_metrics.json",
+    "ref": "workspace-only",
+    "sha256": "e41ef7daf53c7c3a982836c3da4a601b29b94373845fa636fa11afa7adb4fe13"
+   },
+   {
+    "path": "<datadir>/market_data.json",
+    "ref": "workspace-only",
+    "sha256": "b43522c71e8fb3511716b7e522047cd94d9048c98ce34a53429ad261473b5cd6"
+   },
+   {
+    "path": "<datadir>/market_holidays.json",
+    "ref": "repo:data/market_holidays.json",
+    "sha256": "1e4b5a552fc630ad0d0e461aa24fb1c07225006ca925c1312d4ce75959b70b70"
+   },
+   {
+    "path": "<datadir>/movers.json",
+    "ref": "workspace-only",
+    "sha256": "465bd4b44859a6af0986ef48fd8ff339892238483b7c93b7279b9e99325dbc9f"
+   },
+   {
+    "path": "<datadir>/period_scorecard.json",
+    "ref": "repo:data/period_scorecard.json",
+    "sha256": "be56beb6319a6b234635e3bc887d1aea015c29490027c46242539aa9b26f40f7"
+   },
+   {
+    "path": "<datadir>/scorecard.json",
+    "ref": "workspace-only",
+    "sha256": "ab76b1fbffb1a4c68fe28b8a3ea541c407de6c970c84463dbf48b51650f3f171"
+   },
+   {
+    "path": "<datadir>/sector_performance.html",
+    "ref": "workspace-only",
+    "sha256": "33ecd9017760edc93d68c11c06f6b508116a0d12d8992437295e79ddcfdfa117"
+   },
+   {
+    "path": "<datadir>/yield_curve.png",
+    "ref": "repo:data/yield_curve.png",
+    "sha256": "7eeb35b63f85359cdc1ea68ab32354380b60d37d2d8e9d6811b313304722e468"
+   },
+   {
+    "path": "<datadir>/yields_1600.json",
+    "ref": "repo:data/yields_1600.json",
+    "sha256": "68f3c88f48764257e7dbdfd8300e79d252bcfb44f6cb64784a62b9401a605610"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-21.json",
+    "ref": "repo:data/contested/kr/2026-10-21.json",
+    "sha256": "9c64de1250fa0b06d556eaac57ae27c5291792d7d85d0b6ea3dd5900dbfbbcc6"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-22.json",
+    "ref": "repo:data/contested/kr/2026-10-22.json",
+    "sha256": "95beb38d60626d8d8fa5d36cea5c8da561c4e59ac87230de5f5feb14bc22cdb7"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-23.json",
+    "ref": "repo:data/contested/kr/2026-10-23.json",
+    "sha256": "db05e33c3f6b95b45d061899e8a0e0247af36fbdf53f86e00fc2f977289a46ac"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-26.json",
+    "ref": "repo:data/contested/kr/2026-10-26.json",
+    "sha256": "73fd44de8a21a3ebdd04ad3f4d0290575dc4a952597f79fde4ad8dc1c1eca46b"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-27.json",
+    "ref": "repo:data/contested/kr/2026-10-27.json",
+    "sha256": "348d8d491dee5a1af9d0796c87f5c4f06ec9f4a77fc9a08f0094957d7eb80205"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-28.json",
+    "ref": "repo:data/contested/kr/2026-10-28.json",
+    "sha256": "404f729dc950dfe2f811f3d9ec48163a161dae13c04b02a2dd00d68ec1dc4ee1"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-29.json",
+    "ref": "repo:data/contested/kr/2026-10-29.json",
+    "sha256": "05d33b849cffe2442083d8bac33e85991d6574960b1978229c5cc35b2317861d"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-10-30.json",
+    "ref": "repo:data/contested/kr/2026-10-30.json",
+    "sha256": "08e1a2e6b3b925aa7ae8af785f1c17c54d7d0050a84a801127ef58caad7b45b8"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-02.json",
+    "ref": "repo:data/contested/kr/2026-11-02.json",
+    "sha256": "8f20b4699e8e67aa022d20bc6b5d5bca85c22a90658770e471c3b6d98c880664"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-03.json",
+    "ref": "repo:data/contested/kr/2026-11-03.json",
+    "sha256": "f23e98a490d3a2276a74501d49f5f8866a76ccd0e1915c23191a104804b33b7f"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-04.json",
+    "ref": "repo:data/contested/kr/2026-11-04.json",
+    "sha256": "570c57cc1cb4d0efe11ea266a0c39f80ea9571f0aa546340fa195438a16de735"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-05.json",
+    "ref": "repo:data/contested/kr/2026-11-05.json",
+    "sha256": "90494d919371e936a337cf99ccb0fc9789e5e4d4bc63b3eb76cb091f24e6c70b"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-06.json",
+    "ref": "repo:data/contested/kr/2026-11-06.json",
+    "sha256": "680aae7941401dec640abffa3827831aff155c3bb64de153a90649d9427a80d0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-09.json",
+    "ref": "repo:data/contested/kr/2026-11-09.json",
+    "sha256": "2f219c76140e2aeb6a847464ba501b0e3ada48a952648c6cfc0415d54b05def8"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-10.json",
+    "ref": "repo:data/contested/kr/2026-11-10.json",
+    "sha256": "55725d934e2e8d6152aca771ecdc2c8594da5636fd18bc81237cf0e2446bba80"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-11.json",
+    "ref": "repo:data/contested/kr/2026-11-11.json",
+    "sha256": "49bd17a194417f26a069e00c0a7124b36c0de755f075a09822a4bbc78cc60db1"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-12.json",
+    "ref": "repo:data/contested/kr/2026-11-12.json",
+    "sha256": "eea3e5e3119d742a8a2b729308014c1ec8bec4203a31339aabc4e7e3384d8afb"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-13.json",
+    "ref": "repo:data/contested/kr/2026-11-13.json",
+    "sha256": "ea71bc0a67fd8058360969121cdd9d6567eb22bf04f2da1705fba498cfd285e7"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-16.json",
+    "ref": "repo:data/contested/kr/2026-11-16.json",
+    "sha256": "37cc9f02b687e409fa24a50cb1387b2106677369c3dfdd926e44e5158ac516b8"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-17.json",
+    "ref": "repo:data/contested/kr/2026-11-17.json",
+    "sha256": "3712168e0572fbfcf8e4595c3c54eee2ced826c2cc34b981dec752a7f3ccdec1"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-18.json",
+    "ref": "repo:data/contested/kr/2026-11-18.json",
+    "sha256": "edc0090c7e226568b3c81102addef066c324fc1f1bec2050a17d090e72a9e93c"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-19.json",
+    "ref": "repo:data/contested/kr/2026-11-19.json",
+    "sha256": "312dd34d1c9f5e8cd4652b538729e0c7d8e4856e6f6dacb520201ffc7c9b3a43"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-20.json",
+    "ref": "repo:data/contested/kr/2026-11-20.json",
+    "sha256": "a693217c1ce70748a061c55a6c4f1a9aab8dabcc05e4360a573be25ac18821c4"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-23.json",
+    "ref": "repo:data/contested/kr/2026-11-23.json",
+    "sha256": "97c6ad363122fb6532bf84303a4947b89afbef466896d7eb58572ca2f1175dee"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-24.json",
+    "ref": "repo:data/contested/kr/2026-11-24.json",
+    "sha256": "d8a26e6a528035398784f7527f0f704fef48217e624c8b45030d438b136da63b"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-25.json",
+    "ref": "repo:data/contested/kr/2026-11-25.json",
+    "sha256": "cea81adc75f691dacfb1b789dde0206f7b4249c2087763a7006948d4da830410"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-26.json",
+    "ref": "repo:data/contested/kr/2026-11-26.json",
+    "sha256": "d9222418f0a95bef0115b0e598f7388349ab397af6c0a1dc3a1249e30ecb33a0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-27.json",
+    "ref": "repo:data/contested/kr/2026-11-27.json",
+    "sha256": "e6243cc36f09438441f31121be2dfb227465bad3c9731da7d96837f3cec62d81"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-11-30.json",
+    "ref": "repo:data/contested/kr/2026-11-30.json",
+    "sha256": "e40950e725ccc87cb8d54f9c56631f302fa165be6435f21f2753ab71e9379d1d"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-01.json",
+    "ref": "repo:data/contested/kr/2026-12-01.json",
+    "sha256": "4a15d48f407af5702be6c216cbdcf46fa5e681d03875df635a26055c9cd55e21"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-02.json",
+    "ref": "repo:data/contested/kr/2026-12-02.json",
+    "sha256": "9b5a314ca6a8979fbeaa4cd25aa5efa1c0f880e35765c40d7ee83ba202852fb0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-03.json",
+    "ref": "repo:data/contested/kr/2026-12-03.json",
+    "sha256": "37ed3436b7670921db109d43e327d04d00404a78f3eb129c99fff6f987ead5f0"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-04.json",
+    "ref": "repo:data/contested/kr/2026-12-04.json",
+    "sha256": "926ceae08e800179efa3a3f93d851c075bf3628af0b9e527db98bdeaa58ae058"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-07.json",
+    "ref": "repo:data/contested/kr/2026-12-07.json",
+    "sha256": "34283599f43fd37de233833a4c95e7cc1a6d02e46c5c1fc1e444affdcf670601"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-08.json",
+    "ref": "repo:data/contested/kr/2026-12-08.json",
+    "sha256": "4f61745896cc68c41f81301bf7b92e580f1a92937d8d3c3bc71df0bf4c74383d"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-09.json",
+    "ref": "repo:data/contested/kr/2026-12-09.json",
+    "sha256": "362ab1a226783587dc2a5c324c1177f6efa0be3f49666771ee03e0d445d25328"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-10.json",
+    "ref": "repo:data/contested/kr/2026-12-10.json",
+    "sha256": "8f4504c6eb649954bdfb1fe57580f005434e0d557e110dddef0f23bd2c1ff512"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-11.json",
+    "ref": "repo:data/contested/kr/2026-12-11.json",
+    "sha256": "51faebc138086ed148c54e790bddcc8d0b84b8e81494ff26e0ff5879374dffcf"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-14.json",
+    "ref": "repo:data/contested/kr/2026-12-14.json",
+    "sha256": "b8be2320c17ed4ce8b7b750ad6cb866049b3215f678299b2527de390a8b24ba4"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-15.json",
+    "ref": "repo:data/contested/kr/2026-12-15.json",
+    "sha256": "b03a0226019e342600ae2419ce6bb339d138695836103133f50113623b8211bd"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-16.json",
+    "ref": "repo:data/contested/kr/2026-12-16.json",
+    "sha256": "9472ae26ab233a4151c3b3c6427d8521e97befd521880eef21d478a025a7ac33"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-17.json",
+    "ref": "repo:data/contested/kr/2026-12-17.json",
+    "sha256": "7a7da92405d8b8294e23c043a8124c9f9a7f0b50409d7914e18a6ae78064ffdd"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-18.json",
+    "ref": "repo:data/contested/kr/2026-12-18.json",
+    "sha256": "ee924a7b17ed2b55eb5e43020f4b2eea78be9364f3e6bf53a0d67de78fb81983"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-21.json",
+    "ref": "repo:data/contested/kr/2026-12-21.json",
+    "sha256": "dbbb94f473b2b734b6ca640f94840815a9caeebe2df420469a89e268e4e4ca92"
+   },
+   {
+    "path": "<datadir>/contested/kr/2026-12-22.json",
+    "ref": "repo:data/contested/kr/2026-12-22.json",
+    "sha256": "64c194f8db57118a43a1515cd4c47a7b3eb5df6e51d28741cecabe742ab7d8bf"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-20.json",
+    "ref": "repo:data/contested/us/2026-10-20.json",
+    "sha256": "e0c139155b4857bb7c55e4bc5e0181dfa70fcaad193e51cb7e7e5d85c4502f50"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-21.json",
+    "ref": "repo:data/contested/us/2026-10-21.json",
+    "sha256": "5df8affeda6700409ada7fd90be2da08a59c6d5ad106735bd5c19e04ad8e5104"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-22.json",
+    "ref": "repo:data/contested/us/2026-10-22.json",
+    "sha256": "b7932459e61a4de138a7d92891b8d0ad9b5ea4051a67227706b35cb422a774c0"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-23.json",
+    "ref": "repo:data/contested/us/2026-10-23.json",
+    "sha256": "6ab43c1dad5340f21a7c594827807f781eeeaab2358c6c4332a932c6b2044bdc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-26.json",
+    "ref": "repo:data/contested/us/2026-10-26.json",
+    "sha256": "7fd973f66cb6e71310a6195f3762d92e13f7ef5752d4a8d8581c1d2d7d478e92"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-27.json",
+    "ref": "repo:data/contested/us/2026-10-27.json",
+    "sha256": "21a5f6e4ebccb0bcdd0213b5be069363f6a1a28dd104493f0e612057809ad64f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-28.json",
+    "ref": "repo:data/contested/us/2026-10-28.json",
+    "sha256": "db8585f1650ac078701fd4065280d16472f3db824883b6ee91bdadc070e5837d"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-29.json",
+    "ref": "repo:data/contested/us/2026-10-29.json",
+    "sha256": "49bb11be8ade93505b56e60b3ae0b0b2ba159e75a43592d350f62d32c31423bc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-10-30.json",
+    "ref": "repo:data/contested/us/2026-10-30.json",
+    "sha256": "e1324fe2b8d787b8c7496d8ecb6cc773c9afa21662f98154a5f5cb1862f5b583"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-02.json",
+    "ref": "repo:data/contested/us/2026-11-02.json",
+    "sha256": "ba271bb56744005cf0f155e49656e8643a42b857a4b6d31cdd1a02b9b9fa4a11"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-03.json",
+    "ref": "repo:data/contested/us/2026-11-03.json",
+    "sha256": "818ed756071c997a8e9149175b1cba77e1e0e5bf79e3b06458f687569ddf7855"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-04.json",
+    "ref": "repo:data/contested/us/2026-11-04.json",
+    "sha256": "d7e39c206a62370bd06b24f06d2353a2ebf11588f841eebcc991d82e878d671f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-05.json",
+    "ref": "repo:data/contested/us/2026-11-05.json",
+    "sha256": "2b6da421da35cfb2338987cf7858c8309b52aa4ac4b7fcada737cd3b718706b6"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-06.json",
+    "ref": "repo:data/contested/us/2026-11-06.json",
+    "sha256": "6236c78226ffbd6d84807370ad34f1ed8d6f2a57863cf44a64a6426cb21f0a76"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-09.json",
+    "ref": "repo:data/contested/us/2026-11-09.json",
+    "sha256": "0879d639cd112abe01051de44a2ab411c64eacb7b3b0a04c1b82f3dda877c1c4"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-10.json",
+    "ref": "repo:data/contested/us/2026-11-10.json",
+    "sha256": "dd60bfd32ae09bbfb57e435bcc40958920ae7f3c4e4b9a0a5ef4b11beb3eaaf8"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-11.json",
+    "ref": "repo:data/contested/us/2026-11-11.json",
+    "sha256": "0b97f7dee9b018bb9f9cb2fab84d5bd5117f0d213c8499bf066c9ea3945359e3"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-12.json",
+    "ref": "repo:data/contested/us/2026-11-12.json",
+    "sha256": "3a413bfe3999db2c1c74192b3dcec7f9b33dfa0ec614b74e6bea8f1875b9ca0d"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-13.json",
+    "ref": "repo:data/contested/us/2026-11-13.json",
+    "sha256": "8cd81da96ef4d5768f86d1a2adaaa7aca2b5941ca9821bf125cdbd661812d0bd"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-16.json",
+    "ref": "repo:data/contested/us/2026-11-16.json",
+    "sha256": "0154053267d5bdfbc9a1cb3a9ba377e9161ae66c3ac34f47b3cc3d8553fbcf55"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-17.json",
+    "ref": "repo:data/contested/us/2026-11-17.json",
+    "sha256": "86043f272665b6206e53077cb0f1df3825d77d683de4260806ad59a4dbaf3cd6"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-18.json",
+    "ref": "repo:data/contested/us/2026-11-18.json",
+    "sha256": "95d17816a1cb2961a8d5359d80a099790bde53180d8992e74b99d7a0d97a958f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-19.json",
+    "ref": "repo:data/contested/us/2026-11-19.json",
+    "sha256": "4a1706037a5ecf0da49fac4333ec88a8760a54c044bcb700ab4379d51df41ff9"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-20.json",
+    "ref": "repo:data/contested/us/2026-11-20.json",
+    "sha256": "1dd8848565983a7e4d2603d8aabc6d1ad6e11feeb1349cef7844d36d2678a5e3"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-23.json",
+    "ref": "repo:data/contested/us/2026-11-23.json",
+    "sha256": "62c44aae697023813cf98906c67928a1efe17dccfe3620547af0567111c61eb9"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-24.json",
+    "ref": "repo:data/contested/us/2026-11-24.json",
+    "sha256": "7e141a6a152e44f662bbd8fab51fe974095cd62622028e04dee13d6ded6f5651"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-25.json",
+    "ref": "repo:data/contested/us/2026-11-25.json",
+    "sha256": "0f76bb8c564fdee550be3aa25331412ad7afca5de217ae07955dc934711a7ecc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-27.json",
+    "ref": "repo:data/contested/us/2026-11-27.json",
+    "sha256": "177b41c00ca82097daa5f5887bf3d89a48ffe64fee549d49c0367b444d0b465b"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-11-30.json",
+    "ref": "repo:data/contested/us/2026-11-30.json",
+    "sha256": "c3cb0559ab7dd18a710041c670a50f97e47a64d2189135055421d05d2f8d160b"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-01.json",
+    "ref": "repo:data/contested/us/2026-12-01.json",
+    "sha256": "8f57cf5d0d26e3975d495488d50189e3a52cd380ef4d7e0254f9bee7c722b6dc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-02.json",
+    "ref": "repo:data/contested/us/2026-12-02.json",
+    "sha256": "d6c72ebaf785f2f72b0a0289cbab06e6a4ad23c4e78389d888da145212f152f3"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-03.json",
+    "ref": "repo:data/contested/us/2026-12-03.json",
+    "sha256": "b1b25e1143e02bf41b32e8a0ecf82b9cca51f6e923659b1f2e1ca1d8e5447213"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-04.json",
+    "ref": "repo:data/contested/us/2026-12-04.json",
+    "sha256": "6dbcef4e9d75416b924dc603ebd0228e866c623be8e45583478a7e34f07fbde8"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-07.json",
+    "ref": "repo:data/contested/us/2026-12-07.json",
+    "sha256": "bad023855e86ae7fc1afe722d04b55e8ca82803a9c2596806d995d42c31b0d8f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-08.json",
+    "ref": "repo:data/contested/us/2026-12-08.json",
+    "sha256": "b2e62dce8dd885467a4919e79a65db789cc32d683eb7bc027c38685954c59e45"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-09.json",
+    "ref": "repo:data/contested/us/2026-12-09.json",
+    "sha256": "f323442fe84e5825e7dc439125d81bb30f924dcb5c39875ec1694cd7b4ea178d"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-10.json",
+    "ref": "repo:data/contested/us/2026-12-10.json",
+    "sha256": "8b5859af0bc917f763257b89621bfb492abd71a785e43a0c18464892e450e01f"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-11.json",
+    "ref": "repo:data/contested/us/2026-12-11.json",
+    "sha256": "76509dc34d75f6e85a43824f4cf85688e917eb7dd32d63afa30f63478a15b7dc"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-14.json",
+    "ref": "repo:data/contested/us/2026-12-14.json",
+    "sha256": "c364e1b2652308c3c5e15cd4cb2a5e281c63a639b9935b40e78d9bac846ab79e"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-15.json",
+    "ref": "repo:data/contested/us/2026-12-15.json",
+    "sha256": "f5a70f5f39d59d86cc7cb255b78718cf66ac27af2ef9e848523cee92a437db56"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-16.json",
+    "ref": "repo:data/contested/us/2026-12-16.json",
+    "sha256": "f5a1153cc3ba58abab1c9fe2fc4525614059aaab4d9773de4410587ed97fd582"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-17.json",
+    "ref": "repo:data/contested/us/2026-12-17.json",
+    "sha256": "9c9ece0437658f3ac1ac24fb1934066e6ae8b2418a9521ff9e000f5aa5fb1155"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-18.json",
+    "ref": "repo:data/contested/us/2026-12-18.json",
+    "sha256": "a60e8ef256d0c0371ede136ab6c1a6a3f89b6f3281f3eee01f79e34a5a7bd1e5"
+   },
+   {
+    "path": "<datadir>/contested/us/2026-12-21.json",
+    "ref": "repo:data/contested/us/2026-12-21.json",
+    "sha256": "7bbe910d0d3779094a6c4eeefc7a5c8d4f7e31762490236f89ecaebba4f027db"
+   },
+   {
+    "path": "<datadir>/fed/chair-speech-20261116.txt",
+    "ref": "repo:data/fed/chair-speech-20261116.txt",
+    "sha256": "7aee9676b2a3404dc1ff44a075dfc7635ffb7a5cb025bc3135561f9233060300"
+   },
+   {
+    "path": "<datadir>/fed/events.json",
+    "ref": "workspace-only",
+    "sha256": "76ae2a1eb46de59a7b36ae7b7eda8cbf1f1fa5141fb9fb4ef3989a30eb946612"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261007.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261007.txt",
+    "sha256": "21b33f7348abbb4fd60d957210117d63e95d98e794661d499755d4d321811a01"
+   },
+   {
+    "path": "<datadir>/fed/fomc-minutes-20261118.txt",
+    "ref": "repo:data/fed/fomc-minutes-20261118.txt",
+    "sha256": "1eaa28f4177e5971ff07fe49620ff47a32b0ac01c3d7446fe633aec0389fa374"
+   },
+   {
+    "path": "<datadir>/fed/fomc-projections-20260916.txt",
+    "ref": "repo:data/fed/fomc-projections-20260916.txt",
+    "sha256": "49ce913fe9d12178a38a93c724009e20d4e959320ffe6c0bd7c8d40f921cb02d"
+   },
+   {
+    "path": "<datadir>/fed/fomc-projections-20261209.txt",
+    "ref": "repo:data/fed/fomc-projections-20261209.txt",
+    "sha256": "8a979ec30887c2144b49776dbf8e47283e7b686332fc6569efc21f75b41d6e6d"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20260916.txt",
+    "ref": "repo:data/fed/fomc-statement-20260916.txt",
+    "sha256": "407288109f9ca0f6358730a94e7f0258e16559d53fe6f28d7501c72c7c3b3be4"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20261028.txt",
+    "ref": "repo:data/fed/fomc-statement-20261028.txt",
+    "sha256": "6450a2171d74f47ac85da4f6825d8e8ad71468d109d817e1b425d405d180c72a"
+   },
+   {
+    "path": "<datadir>/fed/fomc-statement-20261209.txt",
+    "ref": "repo:data/fed/fomc-statement-20261209.txt",
+    "sha256": "8623fce3c464bba8b6c32036ec68552d33cd313268adcd956ccb52905b9673aa"
+   },
+   {
+    "path": "<datadir>/fed/jackson-hole-20260828.txt",
+    "ref": "repo:data/fed/jackson-hole-20260828.txt",
+    "sha256": "a0ff7e424cd11b039af1c4304eb77b1c7ce7189147c3e9298af9af59f94a5b9f"
+   },
+   {
+    "path": "<datadir>/fed/seen.json",
+    "ref": "repo:data/fed/seen.json",
+    "sha256": "2199ff89e83d012047f68d7e497391cf7c682162496b813b1e1fa325a15c26dd"
+   },
+   {
+    "path": "<datadir>/fed/statements.json",
+    "ref": "repo:data/fed/statements.json",
+    "sha256": "dcf3ee2d7b98d5b66552371857fb04b3b600fec68cf2c86938d332d7659a2286"
+   },
+   {
+    "path": "<datadir>/history/close_check.jsonl",
+    "ref": "repo:data/history/close_check.jsonl",
+    "sha256": "1c4e9a86d49155157fa2c4bc2236cfdc12b80abd6e6819abb31d2ce0d7e89f35"
+   },
+   {
+    "path": "<datadir>/history/macro.jsonl",
+    "ref": "workspace-only",
+    "sha256": "a6c6898892de71e060a34922d5413a09e43e4a9a3e491dc5b0385114277cfe56"
+   },
+   {
+    "path": "<datadir>/history/macro_series.json",
+    "ref": "repo:data/history/macro_series.json",
+    "sha256": "41e38c3adcb85ea218c6a9bc722093c9eed35bb63607d7fbee25b97fa7f60fd3"
+   },
+   {
+    "path": "<datadir>/history/macro_surveys.json",
+    "ref": "repo:data/history/macro_surveys.json",
+    "sha256": "5567007a78dc5d13ecc5ce0e133a30941d46d2e02712a22acbd2b43fb97a34f3"
+   },
+   {
+    "path": "<datadir>/history/market.jsonl",
+    "ref": "workspace-only",
+    "sha256": "d751ac18557ad4badcbdd72cb3a2c74be57022895c790c8938a36cfd94f65c37"
+   },
+   {
+    "path": "<datadir>/history/period_scorecard.jsonl",
+    "ref": "repo:data/history/period_scorecard.jsonl",
+    "sha256": "2fece5d12b2ece061aff7318c2c5014dcc9f555d77046e8abf513e8d766c619c"
+   },
+   {
+    "path": "<datadir>/history/releases.jsonl",
+    "ref": "workspace-only",
+    "sha256": "faf7a8a6709a3f199c4d454e302e86bd6ad115421677da6ce781d54f209cec47"
+   },
+   {
+    "path": "<datadir>/liquidity/liquidity.json",
+    "ref": "workspace-only",
+    "sha256": "ac829e4f5ec87379c4837770ecb03955f51b5bad8f2795ed9de98c52381fad80"
+   },
+   {
+    "path": "<datadir>/liquidity/state.json",
+    "ref": "workspace-only",
+    "sha256": "5b92516f4882cbf1e4d4fbe251f2651380bf1338327551652b3d2a209b5f34da"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_borrowing.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_borrowing.txt",
+    "sha256": "6e68303d9a23af00f69514852a38445d9bb3493e17a28347fbd4c7e00d46cc80"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_refunding.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_refunding.txt",
+    "sha256": "f553e5b9c3875ed9ba1f8030745c20cb1ea7738048093cc47d0cd7f7d38895a8"
+   },
+   {
+    "path": "<datadir>/liquidity/qra/2026Q4_tbac.txt",
+    "ref": "repo:data/liquidity/qra/2026Q4_tbac.txt",
+    "sha256": "81b285c9d68d029aaaf8bd2dc5d6ce8f663f0d47e1cf533707cc1648302b3b2f"
+   },
+   {
+    "path": "<datadir>/news/2026-09-22.json",
+    "ref": "repo:data/news/2026-09-22.json",
+    "sha256": "82caa2eb69fbc965ce8f15395f1b154d66a3b96b3e25ff3e5643520e965e6d16"
+   },
+   {
+    "path": "<datadir>/news/2026-09-23.json",
+    "ref": "repo:data/news/2026-09-23.json",
+    "sha256": "8afd268e6abe34863989509c1b5bf695217ed6fee15c545a306318e1d5f47b73"
+   },
+   {
+    "path": "<datadir>/news/2026-09-24.json",
+    "ref": "repo:data/news/2026-09-24.json",
+    "sha256": "c7c0af3ab6299938abdf84e5f316281db549af8d55f5778d8f40ee6f44a671b4"
+   },
+   {
+    "path": "<datadir>/news/2026-09-25.json",
+    "ref": "repo:data/news/2026-09-25.json",
+    "sha256": "3514b1cfd7cf19a7807e851f001ae6113bbf806d9d4600ff0bdf50fcb1061592"
+   },
+   {
+    "path": "<datadir>/news/2026-09-28.json",
+    "ref": "repo:data/news/2026-09-28.json",
+    "sha256": "742d330f8eb287428731f567a14c5f5acf771eee8e79e151ecc300cfd74bb61d"
+   },
+   {
+    "path": "<datadir>/news/2026-09-29.json",
+    "ref": "repo:data/news/2026-09-29.json",
+    "sha256": "81c50c48f19a7585b94cd8a47aefcebcd1eacbc76748fc8578bc4fb9f27bb34a"
+   },
+   {
+    "path": "<datadir>/news/2026-09-30.json",
+    "ref": "repo:data/news/2026-09-30.json",
+    "sha256": "7cb2f2db6146dba8be6f35a1b8988a044e0f6b0ca6cef37eb31bb8fa511779b6"
+   },
+   {
+    "path": "<datadir>/news/2026-10-01.json",
+    "ref": "repo:data/news/2026-10-01.json",
+    "sha256": "c419208973340f201935c564f49549e5a2b4b66f38fcbae70801cb4c1ce1cf29"
+   },
+   {
+    "path": "<datadir>/news/2026-10-02.json",
+    "ref": "repo:data/news/2026-10-02.json",
+    "sha256": "50b6f62685d9c69d4fde6945a1fef9a9a31cda60d15acab4d4d5696a71d28869"
+   },
+   {
+    "path": "<datadir>/news/2026-10-05.json",
+    "ref": "repo:data/news/2026-10-05.json",
+    "sha256": "c2910a3385b0eb3dadc3a8ad03a5883cfdc175b67ebd7826cf8417fb1e99d643"
+   },
+   {
+    "path": "<datadir>/news/2026-10-06.json",
+    "ref": "repo:data/news/2026-10-06.json",
+    "sha256": "5933b2fa2de6bba41797a49166e6a156bfa66c99d5c61a3ffaaa45afce3adbe5"
+   },
+   {
+    "path": "<datadir>/news/2026-10-07.json",
+    "ref": "repo:data/news/2026-10-07.json",
+    "sha256": "e257bf799238666ae2f5f949016afcdbbb3ee4c91a47e5c2e48a15704dfd253f"
+   },
+   {
+    "path": "<datadir>/news/2026-10-08.json",
+    "ref": "repo:data/news/2026-10-08.json",
+    "sha256": "07cd514e3c15234d81c7482ff27a9120f6d3b0c81ccc0b91939dff6767e49537"
+   },
+   {
+    "path": "<datadir>/news/2026-10-09.json",
+    "ref": "repo:data/news/2026-10-09.json",
+    "sha256": "fdfe5169bfde1eb933cc6c0340bd864139753cc1bbf27ad3381ef2704b1a1563"
+   },
+   {
+    "path": "<datadir>/news/2026-10-12.json",
+    "ref": "repo:data/news/2026-10-12.json",
+    "sha256": "021ebf16249ad41e4c1cb1269568f448df130ae3c77df1a84cd2bdb1bfc9fb72"
+   },
+   {
+    "path": "<datadir>/news/2026-10-13.json",
+    "ref": "repo:data/news/2026-10-13.json",
+    "sha256": "5ad40b74ec24c47c4269cb9e0f66fc08b135ac42e3e9567f6351b1e618f400e4"
+   },
+   {
+    "path": "<datadir>/news/2026-10-14.json",
+    "ref": "repo:data/news/2026-10-14.json",
+    "sha256": "a9458fd16a932d90ab92fcebd60d9d394c7f8db92fa8064979cdab9481e30e55"
+   },
+   {
+    "path": "<datadir>/news/2026-10-15.json",
+    "ref": "repo:data/news/2026-10-15.json",
+    "sha256": "2a825f06379ad59d8c2bb4b368f9238a09d2f4862ccc3c21e51e4e58b2b0a3b4"
+   },
+   {
+    "path": "<datadir>/news/2026-10-16.json",
+    "ref": "repo:data/news/2026-10-16.json",
+    "sha256": "dc609cc85eb4c7b89400ebc1210c43f3435be4dc4fbadec0f519a26792e80f40"
+   },
+   {
+    "path": "<datadir>/news/2026-10-19.json",
+    "ref": "repo:data/news/2026-10-19.json",
+    "sha256": "b072cf0d7fcb9811bd95d8577d06c31bcff694b422de4679eab648a799ad6608"
+   },
+   {
+    "path": "<datadir>/news/2026-10-20.json",
+    "ref": "repo:data/news/2026-10-20.json",
+    "sha256": "676b3a7136da49f7a16cf84c05e85acdd43dce772d667e3a9ee0d8cf37f66085"
+   },
+   {
+    "path": "<datadir>/news/2026-10-21.json",
+    "ref": "repo:data/news/2026-10-21.json",
+    "sha256": "b3679b1b285a7ba5897f35e290cac3e32fa0201cf141eaf08b5f48ce03deb5d7"
+   },
+   {
+    "path": "<datadir>/news/2026-10-22.json",
+    "ref": "repo:data/news/2026-10-22.json",
+    "sha256": "7cacf867a87674538f85c8ce53a1add6d49d2b9a76c3a421c31a57de682bbc51"
+   },
+   {
+    "path": "<datadir>/news/2026-10-23.json",
+    "ref": "repo:data/news/2026-10-23.json",
+    "sha256": "f00d796c4b35fccfb34a06afeb557534e230b2755a7a87862d77976f4093d73c"
+   },
+   {
+    "path": "<datadir>/news/2026-10-26.json",
+    "ref": "repo:data/news/2026-10-26.json",
+    "sha256": "7850575e7c6721c67ae873d3f38c2e51b873d79a495ac899a309157d35f74752"
+   },
+   {
+    "path": "<datadir>/news/2026-10-27.json",
+    "ref": "repo:data/news/2026-10-27.json",
+    "sha256": "a6b02cbc1ff07748372fc1847101a0cfabae9d8c6c1b1b62f1779f1c4d284988"
+   },
+   {
+    "path": "<datadir>/news/2026-10-28.json",
+    "ref": "repo:data/news/2026-10-28.json",
+    "sha256": "8ff0d89d8812de40071fa6308bbe5005b676c3222f340d6111e5ca8c0aa94ffb"
+   },
+   {
+    "path": "<datadir>/news/2026-10-29.json",
+    "ref": "repo:data/news/2026-10-29.json",
+    "sha256": "8d55178d175a3f25157d27cf2a6b48fba79f1acaac66ead03860d53890d77ad5"
+   },
+   {
+    "path": "<datadir>/news/2026-10-30.json",
+    "ref": "repo:data/news/2026-10-30.json",
+    "sha256": "0356fdd227dc5d57b1a79da800edecee4cccc85265bfd1f783688b5a0d7cd420"
+   },
+   {
+    "path": "<datadir>/news/2026-11-02.json",
+    "ref": "repo:data/news/2026-11-02.json",
+    "sha256": "8fc56e03a02b9bb31bd6a740564635e9139c58c08745109ae21637e933e4d77e"
+   },
+   {
+    "path": "<datadir>/news/2026-11-03.json",
+    "ref": "repo:data/news/2026-11-03.json",
+    "sha256": "19df8389dbdecc65c1ae6f7f64f3ba2c0020fc06176a5ec3ab9050b81732d2d2"
+   },
+   {
+    "path": "<datadir>/news/2026-11-04.json",
+    "ref": "repo:data/news/2026-11-04.json",
+    "sha256": "a2a17b3166b6b6b80875d85e5400e5dd5e916dbb874b6d504e0ba0fa3b6e0666"
+   },
+   {
+    "path": "<datadir>/news/2026-11-05.json",
+    "ref": "repo:data/news/2026-11-05.json",
+    "sha256": "88450f4248ad2b4c039286e4b030c0bfa0a55728195453b57b9cca887f1f0907"
+   },
+   {
+    "path": "<datadir>/news/2026-11-06.json",
+    "ref": "repo:data/news/2026-11-06.json",
+    "sha256": "cfc0bf6c99e169544935936558a4d1171fef5522979e8781870d2f79d9041033"
+   },
+   {
+    "path": "<datadir>/news/2026-11-09.json",
+    "ref": "repo:data/news/2026-11-09.json",
+    "sha256": "ddc420af6df61fb7e4c8952e6f5850a7fc0a4c6d41690a0579e56e99ec01247c"
+   },
+   {
+    "path": "<datadir>/news/2026-11-10.json",
+    "ref": "repo:data/news/2026-11-10.json",
+    "sha256": "5e79978c893df565d2a8bbc54dc07a3c5d0121f7452275b6bae25af56f2f0025"
+   },
+   {
+    "path": "<datadir>/news/2026-11-11.json",
+    "ref": "repo:data/news/2026-11-11.json",
+    "sha256": "b8c625a230aac3af347277c4573b5554068c86ea29add37c117a082732a2d535"
+   },
+   {
+    "path": "<datadir>/news/2026-11-12.json",
+    "ref": "repo:data/news/2026-11-12.json",
+    "sha256": "155239a19a3b64177f62c1a6a3a80447e290427149fa42fcfaa81522b3d8d61f"
+   },
+   {
+    "path": "<datadir>/news/2026-11-13.json",
+    "ref": "repo:data/news/2026-11-13.json",
+    "sha256": "0f34a75f909ef2ecdc4f06a858e1bd4992ec3c304fc79b2b0b209586e405a3e5"
+   },
+   {
+    "path": "<datadir>/news/2026-11-16.json",
+    "ref": "repo:data/news/2026-11-16.json",
+    "sha256": "d59669b7ed86ca20a6a266e8ead05fb3ab3b979d5f2a4d67d2f6cbf5f227013a"
+   },
+   {
+    "path": "<datadir>/news/2026-11-17.json",
+    "ref": "repo:data/news/2026-11-17.json",
+    "sha256": "53a4c64fdf2f2df0372a085bcc5354c1289725e56c638e00ec94a99f55105130"
+   },
+   {
+    "path": "<datadir>/news/2026-11-18.json",
+    "ref": "repo:data/news/2026-11-18.json",
+    "sha256": "83ab7b9ac7d75882e8d8bfa8d045f8566aff0399af84d8ce9fea07f9c82e3bb5"
+   },
+   {
+    "path": "<datadir>/news/2026-11-19.json",
+    "ref": "repo:data/news/2026-11-19.json",
+    "sha256": "f7614c514f1e4010f37e8b5ea7c505458bdcf37ddda1fefe6faca060b99b786a"
+   },
+   {
+    "path": "<datadir>/news/2026-11-20.json",
+    "ref": "repo:data/news/2026-11-20.json",
+    "sha256": "e802ccd93541a0656f848fb34181b6b3184d743f7cd153dd09a23cc18bae64b6"
+   },
+   {
+    "path": "<datadir>/news/2026-11-23.json",
+    "ref": "repo:data/news/2026-11-23.json",
+    "sha256": "0afd1e6d3fd98cca4a066ebb6d5a8eb6c8ad030067483b9decabec78207748fa"
+   },
+   {
+    "path": "<datadir>/news/2026-11-24.json",
+    "ref": "repo:data/news/2026-11-24.json",
+    "sha256": "16bbc158b1bca52a13a9c6ad19fa058e1fd08eb0405de457f3bbc46a198fa27d"
+   },
+   {
+    "path": "<datadir>/news/2026-11-25.json",
+    "ref": "repo:data/news/2026-11-25.json",
+    "sha256": "23255190ebd2e9515ec88a44e76a172e93b4004e1d030b69e10900fd25c7d84c"
+   },
+   {
+    "path": "<datadir>/news/2026-11-27.json",
+    "ref": "repo:data/news/2026-11-27.json",
+    "sha256": "889adaf0ffcf75ccd98ef6948ca9185de28af39ef430bde510eca1f6e1afba6f"
+   },
+   {
+    "path": "<datadir>/news/2026-11-30.json",
+    "ref": "repo:data/news/2026-11-30.json",
+    "sha256": "129037d644ab6a8a226f89dcbd55caeba62059603b16d40be4ffa7f51aa5d3c4"
+   },
+   {
+    "path": "<datadir>/news/2026-12-01.json",
+    "ref": "repo:data/news/2026-12-01.json",
+    "sha256": "7b550c7682741f1b1866433afae29bbb5461f97bd0b847bf388036127dce7191"
+   },
+   {
+    "path": "<datadir>/news/2026-12-02.json",
+    "ref": "repo:data/news/2026-12-02.json",
+    "sha256": "943241d1abb85ea0b70f693b55deae7891ea844f15211512684c05aaab58fcf3"
+   },
+   {
+    "path": "<datadir>/news/2026-12-03.json",
+    "ref": "repo:data/news/2026-12-03.json",
+    "sha256": "7b5be29b2b37306e962fc064f72ba8e1bcf52560e465bf84c98eca61a26d7812"
+   },
+   {
+    "path": "<datadir>/news/2026-12-04.json",
+    "ref": "repo:data/news/2026-12-04.json",
+    "sha256": "0e7c66ddda7f1d3a08750d54ce2f31a5109d862f4cdd2b7440406bb604b97143"
+   },
+   {
+    "path": "<datadir>/news/2026-12-07.json",
+    "ref": "repo:data/news/2026-12-07.json",
+    "sha256": "2ea2e04f1b3704763018c91330390d5833773a69f38db5f957e63c1922dd8e1c"
+   },
+   {
+    "path": "<datadir>/news/2026-12-08.json",
+    "ref": "repo:data/news/2026-12-08.json",
+    "sha256": "164137affee50f14e623c8f1ad4aa180f561071b8524db2c2b7b0b7c0340e36a"
+   },
+   {
+    "path": "<datadir>/news/2026-12-09.json",
+    "ref": "repo:data/news/2026-12-09.json",
+    "sha256": "8d996f350ef1659ddca2c11d4051dc23d4298a83556b103bd460cf233bc9f350"
+   },
+   {
+    "path": "<datadir>/news/2026-12-10.json",
+    "ref": "repo:data/news/2026-12-10.json",
+    "sha256": "e3008369ef695db0e775fcdb6d41a930528736c2b9b82880505940a23e69a941"
+   },
+   {
+    "path": "<datadir>/news/2026-12-11.json",
+    "ref": "repo:data/news/2026-12-11.json",
+    "sha256": "6321c6e002513cf264f2e4e2ab050ff14f0b8b6eb258e4b84c69b3d5c82c99af"
+   },
+   {
+    "path": "<datadir>/news/2026-12-14.json",
+    "ref": "repo:data/news/2026-12-14.json",
+    "sha256": "dc5a60731acd55e4ef4b9bc1508500593998e82527c46c1724aea43f44f7f621"
+   },
+   {
+    "path": "<datadir>/news/2026-12-15.json",
+    "ref": "repo:data/news/2026-12-15.json",
+    "sha256": "e323631a7c10d5dcd68882bb62f96e58c0485f583be4a6ef95ecf84fadef245e"
+   },
+   {
+    "path": "<datadir>/news/2026-12-16.json",
+    "ref": "repo:data/news/2026-12-16.json",
+    "sha256": "02853654d874d873f45be7169c3c3941f89d924bd1664b6cc3fba3e27fd59e77"
+   },
+   {
+    "path": "<datadir>/news/2026-12-17.json",
+    "ref": "repo:data/news/2026-12-17.json",
+    "sha256": "101edfe8055e869428fc522c91b266a8e300be4edc9abc2425e2de647d8db020"
+   },
+   {
+    "path": "<datadir>/news/2026-12-18.json",
+    "ref": "repo:data/news/2026-12-18.json",
+    "sha256": "acd8e33dcba8e442c16ddf87c3529fff884ebb75cf0cc7866044d73b8afb2ba8"
+   },
+   {
+    "path": "<datadir>/news/2026-12-21.json",
+    "ref": "repo:data/news/2026-12-21.json",
+    "sha256": "2360ac21216e60f967fdbd588ff6aff96f3405324fe92d53da16cca22bb718f8"
+   },
+   {
+    "path": "<datadir>/news/2026-12-22.json",
+    "ref": "repo:data/news/2026-12-22.json",
+    "sha256": "894855db6768e18fbb694f15c72d43b2cc6a96b091e60fcf86ac3df96819b161"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-23.json",
+    "ref": "repo:data/news/numbers/2026-11-23.json",
+    "sha256": "dbdd89a7eb3ea9f3d7e73af4ca63ff063e9c1914c97ce487e3640f146a979fee"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-24.json",
+    "ref": "repo:data/news/numbers/2026-11-24.json",
+    "sha256": "7f90ac4fd524060ac3b79e3641f624bb0687df35f2722d20695c67742bf444b4"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-25.json",
+    "ref": "repo:data/news/numbers/2026-11-25.json",
+    "sha256": "3a612fd8d63d8f0fcd4e0164f11352cfcb96e33f26e8bcd57e6c9742967ef9d6"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-27.json",
+    "ref": "repo:data/news/numbers/2026-11-27.json",
+    "sha256": "e97547f2bb29e9c23566486495881866144c8170850f1f2451f5cb612f84548e"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-11-30.json",
+    "ref": "repo:data/news/numbers/2026-11-30.json",
+    "sha256": "6f9d3c4224ff8289d52a56a02b3db0aa629b46465188b7626014c9f4591f239a"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-01.json",
+    "ref": "repo:data/news/numbers/2026-12-01.json",
+    "sha256": "4f9eb0138a29704618a1b5eef79b4c8c13ab19848679067e0e1be94a2eee9ad8"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-02.json",
+    "ref": "repo:data/news/numbers/2026-12-02.json",
+    "sha256": "e7005ba903c9bbc1f1626c33a9049ca90b675f2d7d4a66b4baf1e78f1c83adcc"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-03.json",
+    "ref": "repo:data/news/numbers/2026-12-03.json",
+    "sha256": "5b85cddfe339fd9dad812c059e0ddcb8f5ff6322a90b5ab28c239b1408d2a2f8"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-04.json",
+    "ref": "repo:data/news/numbers/2026-12-04.json",
+    "sha256": "c6237f809abb92b9abfa8fc92df6e1ab359387fb0ccda881c450a39dd357a6ee"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-07.json",
+    "ref": "repo:data/news/numbers/2026-12-07.json",
+    "sha256": "968e70ddef03bf92974b1e968de22fb5809f87eb4b3849da6200760a9ac458fd"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-08.json",
+    "ref": "repo:data/news/numbers/2026-12-08.json",
+    "sha256": "68c97fcf0e906357f65c435a60acdb250affaabef43a33cc967655f50ed83f7e"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-09.json",
+    "ref": "repo:data/news/numbers/2026-12-09.json",
+    "sha256": "37aad3dccc34e857672263e56f46a76eb8afe4de6f36fcbd9b42a41cbab9ffc8"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-10.json",
+    "ref": "repo:data/news/numbers/2026-12-10.json",
+    "sha256": "0dd96504fa5c6f3bf1ea898a26f246fb4cb2a00d126799d0973d40a0be91a88f"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-11.json",
+    "ref": "repo:data/news/numbers/2026-12-11.json",
+    "sha256": "1f097fb0589efc990ff809bb710d05b8ba8c4c6384416151505bbd640ac66b2c"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-14.json",
+    "ref": "repo:data/news/numbers/2026-12-14.json",
+    "sha256": "8f405af7764b22e3c25b1ef3968f0201a75962be3e874991bb54d97e9e0f2838"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-15.json",
+    "ref": "repo:data/news/numbers/2026-12-15.json",
+    "sha256": "e9b2f6aad49427bc1df85b34b278ab7d27f84c9db6c83cfd4ce815adacb217ac"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-16.json",
+    "ref": "repo:data/news/numbers/2026-12-16.json",
+    "sha256": "2c5568539ab1ae5dc3e50936a8c9193338ca70f4b399ec9c1d35e631105c3866"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-17.json",
+    "ref": "repo:data/news/numbers/2026-12-17.json",
+    "sha256": "b902c1d2175f54b3e75d4b39cd7eadacf04c819b3224938b302e03fd86d0a7eb"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-18.json",
+    "ref": "repo:data/news/numbers/2026-12-18.json",
+    "sha256": "08b8834231360151fc096f7ea8bb584cf4d8f131ff8a3cd26aaae47f3cb5f9ad"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-21.json",
+    "ref": "repo:data/news/numbers/2026-12-21.json",
+    "sha256": "1253c2a1eb4a3ac287d2d40f58deb7d78b83accb3a2a7d3fe34ffac8c5cefa97"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-22.json",
+    "ref": "repo:data/news/numbers/2026-12-22.json",
+    "sha256": "b491be1b2dea9dd29582f66a86e4c5e86efe024dcbd26fca99038ed58ab71c53"
+   },
+   {
+    "path": "<datadir>/releases/index.json",
+    "ref": "workspace-only",
+    "sha256": "0d34b95fd24e964cba11e8bfbb3aead7b216968406ef057c84c2b2de8b7e9f4e"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_sector_pmi.json",
+    "sha256": "70ca1b132920c02ea24c192d413620e2c82c5ce8b5baada6935b58cb4cfd04e3"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "ref": "repo:data/releases/manual/2026-11-04_spglobal_us_services_pmi_final.json",
+    "sha256": "21219bc54ed9e8bcbd1673a0088f9e294c65684e2efa055416b019d9447a8085"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "ref": "repo:data/releases/manual/2026-11-11_spglobal_us_business_outlook.json",
+    "sha256": "0fab58d68135e0b4d67bf47a5d7991172f1c09e3f50cca483db5cf45dc2356c7"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "ref": "repo:data/releases/manual/2026-11-23_spglobal_us_pmi_flash.json",
+    "sha256": "903a8b3e32858748c7a690e1767ea25f87010b1ad543c9df16dea8317aa68d88"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "ref": "repo:data/releases/manual/2026-11-24_conference_board_consumer_confidence.json",
+    "sha256": "44042b6f2651c764ccb992568403c3b4c2c0636198b7501b0d2755bda83039fd"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_ism_manufacturing_pmi.json",
+    "sha256": "064d161f42964885c202ac5f416926fb5fcbfb714b599532eb4a0e3f4f81d4d0"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "ref": "repo:data/releases/manual/2026-12-01_jpmorgan_global_manufacturing_pmi.json",
+    "sha256": "1e45fbc308799f787347661b29291253daa069a60bcd6b96b2a5bc636694fc21"
+   },
+   {
+    "path": "<datadir>/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "ref": "repo:data/releases/manual/2026-12-01_spglobal_commodity_price_supply.json",
+    "sha256": "12889131aa96f3927f8d9ca8a6e88941674bf4740ad704bcb95514c00eb7aff9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-06.json",
+    "ref": "repo:data/telegram/2026-11-06.json",
+    "sha256": "002ed15d527942ebb8d3653750b52394355fee52d3a740a3777b6f3da5050db1"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-09.json",
+    "ref": "repo:data/telegram/2026-11-09.json",
+    "sha256": "59538f8dc08a0dcfbc3eef7c214ab8f09a680d4f2c3f7c08199ad06dbb0240a4"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-10.json",
+    "ref": "repo:data/telegram/2026-11-10.json",
+    "sha256": "1742970c1656b6da076c5b8563cf1f487994bae8030773b7cbfbdfd91e7c0287"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-11.json",
+    "ref": "repo:data/telegram/2026-11-11.json",
+    "sha256": "4200b719d31f79c3763c3d0c0fede77fdd1b4e739de6d425bf0241fb76e2e228"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-12.json",
+    "ref": "repo:data/telegram/2026-11-12.json",
+    "sha256": "16ab61371921ed71bbf5e801524a12e91ea0251e49f5599bd7981694d3ad60ed"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-13.json",
+    "ref": "repo:data/telegram/2026-11-13.json",
+    "sha256": "6ad1a7d87c4d1dd290ff5a03e09edc13f20d47745347d6011e24a1b7565f7328"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-16.json",
+    "ref": "repo:data/telegram/2026-11-16.json",
+    "sha256": "35266c38eee0d6f0d42a3da86a887fb0a7d6503b133f6b6ee02d1753f121f4aa"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-17.json",
+    "ref": "repo:data/telegram/2026-11-17.json",
+    "sha256": "50fb5a281e3a6d7a835925a19b37526448cfa2647afa63963115ec925b05a86c"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-18.json",
+    "ref": "repo:data/telegram/2026-11-18.json",
+    "sha256": "c565d87c93ce095ae5d4d774f9e7933be891173aa02004a60182c91fa5860a3d"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-19.json",
+    "ref": "repo:data/telegram/2026-11-19.json",
+    "sha256": "8d60a7427765f32efade6e5d10225e3c30d3d4de2c1e412eb64aab50353814f0"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-20.json",
+    "ref": "repo:data/telegram/2026-11-20.json",
+    "sha256": "fe37f99fcc714451e46a215efb774e9ba1f1245d42163068e544089c48ca3e30"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-23.json",
+    "ref": "repo:data/telegram/2026-11-23.json",
+    "sha256": "a43e12a0ffcecfd4af83e3656f0fbfc1118c754e1e5a7bdd0c2c671d9111abf1"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-24.json",
+    "ref": "repo:data/telegram/2026-11-24.json",
+    "sha256": "894d9672b1208771f7ab9a68ea2ffe969805102b22c706f0ec9defdad41f2726"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-25.json",
+    "ref": "repo:data/telegram/2026-11-25.json",
+    "sha256": "140a393b021067176a4fff09d6a41c06d360a4b08819ca6d599e14e55f1b1d78"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-27.json",
+    "ref": "repo:data/telegram/2026-11-27.json",
+    "sha256": "4c51f825a035100f0c430818aac7418d7ae9bf082faf4600ab2e4d199e039255"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-30.json",
+    "ref": "repo:data/telegram/2026-11-30.json",
+    "sha256": "6ee71b5bc2a0e74bad56d6315f0034a3ce3440b4e7d71e84779bb1c84da16827"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-01.json",
+    "ref": "repo:data/telegram/2026-12-01.json",
+    "sha256": "a910ed58f4e59647a68553e192feafe10a0db486b77cef41f05015ee60a931b8"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-02.json",
+    "ref": "repo:data/telegram/2026-12-02.json",
+    "sha256": "66c56945503b3f9002ed35a464b8da4665a39b7134d2e3b19234cadbfd81d463"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-03.json",
+    "ref": "repo:data/telegram/2026-12-03.json",
+    "sha256": "3d189768554bcdc55dbb60cde4f7ece85f018d3e3febbd8629f50303ee1f39f9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-04.json",
+    "ref": "repo:data/telegram/2026-12-04.json",
+    "sha256": "90021dc203e461170815a105ccc6df5d8433e75b2014c869214b45f5dfbedf91"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-07.json",
+    "ref": "repo:data/telegram/2026-12-07.json",
+    "sha256": "0eb71886b0a8a172e159abea96b07edd096cd112b252bec515a75f9430718b3e"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-08.json",
+    "ref": "repo:data/telegram/2026-12-08.json",
+    "sha256": "988da11bead301b4c40ca86ae1d4730b2f99b1ba06e4093d921f9bea656f05ae"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-09.json",
+    "ref": "repo:data/telegram/2026-12-09.json",
+    "sha256": "5e286d4c2160f08a0d8b44020a8c2a2684fc6f39d345ef1b444ddd9ca33470c2"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-10.json",
+    "ref": "repo:data/telegram/2026-12-10.json",
+    "sha256": "4155cc1fa7bf746db96fd49056d1c663042fea5d57fd35b44b02a748da4e02b4"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-11.json",
+    "ref": "repo:data/telegram/2026-12-11.json",
+    "sha256": "979577dcfdeb5556fe4c5e680ad777ddec4bf663d6cfe6eb31925de398b2afd0"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-14.json",
+    "ref": "repo:data/telegram/2026-12-14.json",
+    "sha256": "976de19f8c73a084bd5dc3784eafefd53f6b9e9b183c4cc4edc2fb6dc6fb64b9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-15.json",
+    "ref": "repo:data/telegram/2026-12-15.json",
+    "sha256": "853407507dfb4146dde2c57a33877fc7ca43bf34c8c21dff4318ede3d804a57e"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-16.json",
+    "ref": "repo:data/telegram/2026-12-16.json",
+    "sha256": "efa9f9dea14b61520c71c416af0b38cb9916185d4b43b5008d20b4d52a148c1c"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-17.json",
+    "ref": "repo:data/telegram/2026-12-17.json",
+    "sha256": "582e5292c7ac9bce6b673828c965c29eeeece91226ae1087076e470abd40c54b"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-18.json",
+    "ref": "repo:data/telegram/2026-12-18.json",
+    "sha256": "08396758d9ceac081226f5a60a616176dcee9f9233caaf266ddbf9faf252f777"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-21.json",
+    "ref": "repo:data/telegram/2026-12-21.json",
+    "sha256": "270217c332b08107f0d4d21c63d62791c5835251cfc70a7d6b2754ede37b8006"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-22.json",
+    "ref": "repo:data/telegram/2026-12-22.json",
+    "sha256": "15bbf5469bdbfdd7b8e7940ef4dd0f272c8f1ed1a4cbd634f8a2bba947b9847f"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-23.json",
+    "ref": "repo:data/telegram/numbers/2026-11-23.json",
+    "sha256": "e11887800674a45b232edf2bf16802340fb183d30c622d5d26e586368cbeadca"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-24.json",
+    "ref": "repo:data/telegram/numbers/2026-11-24.json",
+    "sha256": "1cef8a398ab6f331798059654285187e80ef7e9b5ffea78dcefd897fe464c8b4"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-25.json",
+    "ref": "repo:data/telegram/numbers/2026-11-25.json",
+    "sha256": "17ef28e8f33b47b071782fc8af7242363043775d25c0204064c5899221eb9392"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-27.json",
+    "ref": "repo:data/telegram/numbers/2026-11-27.json",
+    "sha256": "55c2eacf7685e5bda132bd7fdcc9856aa971d40f58edaea9a3b36a1d9424a4b5"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-11-30.json",
+    "ref": "repo:data/telegram/numbers/2026-11-30.json",
+    "sha256": "f7f1f125dbada0338ac94822d3769bb92e6eb8785ece2fde0c317e11fce9d7d6"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-01.json",
+    "ref": "repo:data/telegram/numbers/2026-12-01.json",
+    "sha256": "b272c7d01d7275daa8b5c8b94317fd627523d66eb568939dc45e54566d970204"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-02.json",
+    "ref": "repo:data/telegram/numbers/2026-12-02.json",
+    "sha256": "15c8a4b7cc1858d7fdf86dbedd8b55ed9f38719aa850d0570b93375e7c04509f"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-03.json",
+    "ref": "repo:data/telegram/numbers/2026-12-03.json",
+    "sha256": "cf791c0b9386992222f055f3f4ece65aa5c5a19a32df28e81104bdfd03a8aef1"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-04.json",
+    "ref": "repo:data/telegram/numbers/2026-12-04.json",
+    "sha256": "81e5e4257c95d9b2704eebff62f3fb5f274abdf0b9386b040f9f213af982b345"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-07.json",
+    "ref": "repo:data/telegram/numbers/2026-12-07.json",
+    "sha256": "f8e063643738580bf72483c7c83b9dfe353c5d9ebde41f492bdc6ed6fa27813c"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-08.json",
+    "ref": "repo:data/telegram/numbers/2026-12-08.json",
+    "sha256": "acff99912ec74399dfdc5f73b2e8daf0c171b1d8c37c30739638a3a55d075f59"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-09.json",
+    "ref": "repo:data/telegram/numbers/2026-12-09.json",
+    "sha256": "65c136582f860685a25178d1efcf069a98430318330e8e2744fc3e9d7960bf66"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-10.json",
+    "ref": "repo:data/telegram/numbers/2026-12-10.json",
+    "sha256": "81cff5626c90a5532c7f608c83d64d5cc6247b0dc975a5eed02ca8014890f721"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-11.json",
+    "ref": "repo:data/telegram/numbers/2026-12-11.json",
+    "sha256": "5bd9893f74d9f5a13b4f53e570fa5a705ed5e98689f3699133412111ad991ed5"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-14.json",
+    "ref": "repo:data/telegram/numbers/2026-12-14.json",
+    "sha256": "7a5a71a6322733034cab60075e1228d9686dd69c336f5d51889cde7543edf9f3"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-15.json",
+    "ref": "repo:data/telegram/numbers/2026-12-15.json",
+    "sha256": "d2e89b5d88b499e580c4902b76747363ac769602c558a55e7ad2dde51312c9b5"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-16.json",
+    "ref": "repo:data/telegram/numbers/2026-12-16.json",
+    "sha256": "2ffd329c0fbea1709ead8eef694345d2cf9d3c1d09687f66bfaaa1188423097f"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-17.json",
+    "ref": "repo:data/telegram/numbers/2026-12-17.json",
+    "sha256": "b9a0b68127c790fa8c1c12a6e1b1e4c1b070230f9b695418e08f374c3e45ecd7"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-18.json",
+    "ref": "repo:data/telegram/numbers/2026-12-18.json",
+    "sha256": "298817a6ceb8c3025b79b83073da5676efe744d7af5b698f9052889121206a3e"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-21.json",
+    "ref": "repo:data/telegram/numbers/2026-12-21.json",
+    "sha256": "9cd3027d02d56e722f3400af99608e56a81db19fe524aa0e3914ac4a04a590fc"
+   },
+   {
+    "path": "<datadir>/telegram/numbers/2026-12-22.json",
+    "ref": "repo:data/telegram/numbers/2026-12-22.json",
+    "sha256": "575b8178fc158aa7f3252cc501766b56d040e654b6dd8823651d7f13125a91a7"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W35.json",
+    "ref": "repo:data/weekly/2026-W35.json",
+    "sha256": "55cec97f25cdc0ed9ee46bef0d228299e832cff432b518856506d545d0748f0c"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W36.json",
+    "ref": "repo:data/weekly/2026-W36.json",
+    "sha256": "b6f69ec953e095d7519f41146ee96a4916662dfab3efe4dd391ccc70bb3ac1e8"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W37.json",
+    "ref": "repo:data/weekly/2026-W37.json",
+    "sha256": "cfc6730a97cf629e0034d1e39f4e6906c20379874cc0eae44cadf5d2d25ed6d8"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W38.json",
+    "ref": "repo:data/weekly/2026-W38.json",
+    "sha256": "097881bbf0ced1b6497e558476993b347a4017afb7d1b896511feecbb9743b11"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W39.json",
+    "ref": "repo:data/weekly/2026-W39.json",
+    "sha256": "b659e07f24f84ff33b0e26291ac1d9a53651c8003327b1fce95f4e3236beaa7b"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W40.json",
+    "ref": "repo:data/weekly/2026-W40.json",
+    "sha256": "ac8870fa439c7ff35575428b9c7c9730ab6e62e0a55e4b002b40ed18fb22ee27"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W41.json",
+    "ref": "repo:data/weekly/2026-W41.json",
+    "sha256": "1d5b2e211c23d19d13409fc7112a7696387c8396cb22571693bd75b5f98f9d6f"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W42.json",
+    "ref": "repo:data/weekly/2026-W42.json",
+    "sha256": "0c12aa0023ad1d6b09ce6cafbbd91012b2105e33db772655d9d6fa3e0951dcb0"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W43.json",
+    "ref": "repo:data/weekly/2026-W43.json",
+    "sha256": "1265cfa5915e6cf0191625f229bd1e2d82d8e86fb60b37ccd6a5d059e3607993"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W44.json",
+    "ref": "repo:data/weekly/2026-W44.json",
+    "sha256": "5eea44511326462912815d7598ff87e62c819a48c100ae0dac98002e73637917"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W45.json",
+    "ref": "repo:data/weekly/2026-W45.json",
+    "sha256": "3814585b0fd8db837addb0277b3f012811c666148989b71a229f35dc5ef63371"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W46.json",
+    "ref": "repo:data/weekly/2026-W46.json",
+    "sha256": "1234bd36069b8ab0f06bb357e9c7e51239325f1a72b04245eeaec592ea699cf4"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W47.json",
+    "ref": "repo:data/weekly/2026-W47.json",
+    "sha256": "250d2a1822bdb399fa6ae2735522384662c50e27995bcea9f83fdf9f985ba1e1"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W48.json",
+    "ref": "repo:data/weekly/2026-W48.json",
+    "sha256": "89b8a6b0664b8b33f86b140ab8620a88c8c894f525f359e0f5bfa4efa475e33f"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W49.json",
+    "ref": "repo:data/weekly/2026-W49.json",
+    "sha256": "ef168211e2dcaff18e3816b5baa3c94382af2dc1c4d4aedf48c461142149eac3"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W50.json",
+    "ref": "repo:data/weekly/2026-W50.json",
+    "sha256": "50c2ca875552ddb05a64dfe9ae6bb5a6140b474e95de1dc797ff73950aba8b54"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W51.json",
+    "ref": "repo:data/weekly/2026-W51.json",
+    "sha256": "b9ba6826ace633c9c7341eea9a6bbadfbf0778db704c369d64a8e8cd2db2fa0e"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W52.json",
+    "ref": "workspace-only",
+    "sha256": "cad9a3e502f9b2a45aa534d42272f46a9ee0a49fd9772d2af58026bf6b6810b3"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W39.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W39.insight.json",
+    "sha256": "ade8e13a23074dfbe4de763d29d34226ace63646b87a5a68d77e8b4a2e80d8fa"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W39.json",
+    "ref": "repo:data/weekly_ext/2026-W39.json",
+    "sha256": "ee02c99f2ee10f367f4d373ace84ceb8589328489d9c63960f8d6a9ad5de5c6e"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W40.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W40.insight.json",
+    "sha256": "95694f180f4b485cf13ab334c6e10312f5cf1b2d72b1cfc3431215ed5ec889d4"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W40.json",
+    "ref": "repo:data/weekly_ext/2026-W40.json",
+    "sha256": "a7fe1666adedfe87c06e3f723aaaab0ef4537de34ba5072f1b01feae794169ad"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W41.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W41.insight.json",
+    "sha256": "b11cb1621a970fd5d8d2088f28b4cdb3458e82fdd3adfc5a8ba63b7a07f9ee12"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W41.json",
+    "ref": "repo:data/weekly_ext/2026-W41.json",
+    "sha256": "7b7d3a679b97d909165a6a4a6305606b71945a8ccc20d8b9ae9ebce3dff7adef"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W42.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W42.insight.json",
+    "sha256": "9c052b7d01f96b76119adda47da2f394b01e8a1916bbb210c94be4999e169def"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W42.json",
+    "ref": "repo:data/weekly_ext/2026-W42.json",
+    "sha256": "02316a1334a45c27e5b158bc2575f116033334ebea08d2c19abd38011c3b98ca"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W43.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W43.insight.json",
+    "sha256": "4346b39da1b12ba0f608e9b0296d54f88e8c9106db05beab6c9ca54998ed5372"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W43.json",
+    "ref": "repo:data/weekly_ext/2026-W43.json",
+    "sha256": "564c7aca564ca140526fe722f340fa0cbc7d5339aa72cf6e750b73ac30c230f5"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W44.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W44.insight.json",
+    "sha256": "36a1576bf3b83c193b256a5806f235d6ea92bb918eb7486c62e4291bd0c2dfa7"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W44.json",
+    "ref": "repo:data/weekly_ext/2026-W44.json",
+    "sha256": "33d5f9caa50fa6617f8f915775dd873d80d75dcf6a862bdad0f63df6b8174024"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W45.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W45.insight.json",
+    "sha256": "f4f5719a6af7b521f784b08413986dfcb4b0b7aae131fc9d3872b1bb1be810a5"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W45.json",
+    "ref": "repo:data/weekly_ext/2026-W45.json",
+    "sha256": "351bd85cf8f7c220479a98619de15c3f8b55dcbfffc17e286c216e9a312e8b43"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W46.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W46.insight.json",
+    "sha256": "79aee110ba9915556c9e55481b38e47271ccc522495353eb72b3881187681e29"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W46.json",
+    "ref": "repo:data/weekly_ext/2026-W46.json",
+    "sha256": "9bf685d014e995b997413be52a4a12a42772cae65f02c70dfb77afbaa32e1a98"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W47.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W47.insight.json",
+    "sha256": "97011c23a11971375c1a6550efccbfc6c089167cb1da6d03c76a0a7c521f5b77"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W47.json",
+    "ref": "repo:data/weekly_ext/2026-W47.json",
+    "sha256": "f622e495539f226640757554de98eed431cb6003e4e2a15a4c365a84f6918289"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W48.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W48.insight.json",
+    "sha256": "216ee5deea1c1ee7b4de96136cc543dcf07c1898e59d7d7583d08efd6dad2532"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W48.json",
+    "ref": "repo:data/weekly_ext/2026-W48.json",
+    "sha256": "67ce1f3d42b572c2c04433e60dc0cd0ad88c4e3de6a6896a1f3634a043b31266"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W49.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W49.insight.json",
+    "sha256": "5bed137e3ae0ea08dc2f550de849f5540a01569b16db2f2d41f77f1d0f93c426"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W49.json",
+    "ref": "repo:data/weekly_ext/2026-W49.json",
+    "sha256": "9899ef304571fa2dd1210c820da0cab6e8a453abd9bd4918a1e947a9789df0ff"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W50.insight.json",
+    "ref": "repo:data/weekly_ext/2026-W50.insight.json",
+    "sha256": "9ceeecf43b1a8ffba976d6ca6244ca800b7a1ae5b509814ed9b680efb526dd45"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W50.json",
+    "ref": "repo:data/weekly_ext/2026-W50.json",
+    "sha256": "85ef5c9cb039b5d50ba2fb97e2ba314098c9d17fc5a5b78ff5cd357b26815ac0"
+   },
+   {
+    "path": "<datadir>/weekly_ext/2026-W51.json",
+    "ref": "repo:data/weekly_ext/2026-W51.json",
+    "sha256": "158fbb88cdc3298189a2374f84f3aa49ce26718dcc860326335f51859d5039cc"
+   },
+   {
+    "path": "<tg>/telegram_news.json",
+    "ref": "workspace-only",
+    "sha256": "190545f7a8c285e5fa4fecd1e00a74d323c9082019500568e729e50a1aad628b"
+   }
+  ],
+  "incomplete": false,
+  "unreadable": 0
+ },
+ "manual": "수기 대조(문장 수치 표본 등)는 자동 기록 대상이 아니다 — 이 기록에 들어 있지 않다",
+ "market": "us-news",
+ "post": {
+  "blob": "c745945fdbd996ca31c76da602a8781407b9cb84",
+  "path": "news/2026-12-22.html",
+  "sha256": "0bf0bb4a58d22b059c2ddfe0ee1d78083a19aa056267aa937070ac155940e653"
+ },
+ "preservation": {
+  "note": "같은 바이트가 이 커밋의 레포 경로에 있으면 repo:<경로>, 로컬 origin/main 추적 이력의 앞 커밋에 있으면 git:<커밋>:<경로> 로 참조한다(복원 가능성 — 그 파일을 원본으로 썼다는 증거는 아니다). workspace-only 는 해시만 남는다 — 원본은 보관하지 않았다",
+  "workspace_only": 25,
+  "workspace_only_files": [
+   "<datadir>/_collect_status.json",
+   "<datadir>/auctions.json",
+   "<datadir>/calendar.json",
+   "<datadir>/econ_indicators.json",
+   "<datadir>/fund_board.html",
+   "<datadir>/fund_board.json",
+   "<datadir>/fund_factors.json",
+   "<datadir>/intraday.json",
+   "<datadir>/macro_eval.json",
+   "<datadir>/macro_lens.json",
+   "<datadir>/macro_lens_tables.html",
+   "<datadir>/macro_metrics.json",
+   "<datadir>/market_data.json",
+   "<datadir>/movers.json",
+   "<datadir>/scorecard.json",
+   "<datadir>/sector_performance.html",
+   "<datadir>/fed/events.json",
+   "<datadir>/history/macro.jsonl",
+   "<datadir>/history/market.jsonl",
+   "<datadir>/history/releases.jsonl",
+   "<datadir>/liquidity/liquidity.json",
+   "<datadir>/liquidity/state.json",
+   "<datadir>/releases/index.json",
+   "<datadir>/weekly/2026-W52.json",
+   "<tg>/telegram_news.json"
+  ]
+ },
+ "repo_inputs": {
+  "digest": "024bdc5683d170204ba95c8bfa0d80118b9c7f0cd7b3ec3a2b4f860a6e139f39",
+  "files": 1457,
+  "paths": [
+   "scripts",
+   "config",
+   "research/us",
+   "posts"
+  ]
+ },
+ "summary": {
+  "blocking": [],
+  "integrity": [],
+  "not_run": [],
+  "note_format": [],
+  "note_numbers": [],
+  "publish_ok": true,
+  "status": "pass_with_warnings",
+  "verified": true,
+  "warned": [
+   "check_style"
+  ]
+ }
+}
