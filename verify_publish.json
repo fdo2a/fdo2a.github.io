@@ -1470,7 +1470,7 @@
  "format": "verify-publish/1",
  "holds": {
   "hold:jp-weekly:2026-12-18": {
-   "live": true,
+   "live": false,
    "n": 1,
    "sig": "recovery_needed|person"
   },
@@ -1535,8 +1535,8 @@
    "sig": "recovery_needed|person"
   }
  },
- "last_ok": "2026-12-23T22:48:18.062868+09:00",
- "last_seen": "7c22303e85db640c66fbff6fdc0ce7740f7453bd",
+ "last_ok": "2026-12-23T22:52:08.159724+09:00",
+ "last_seen": "d90fa03a45c43cf4fdb1003f5722910d1c752792",
  "posts": {
   "kr/posts/2026-11-09.html": {
    "first_seen": "d4d49cbce7898ba40ab343215acccd3d4c061e7d",
