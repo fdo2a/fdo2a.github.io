@@ -1,0 +1,109 @@
+{
+  "report_date": "2026-12-22",
+  "collect": {
+    "status": "partial",
+    "as_of": "2026-12-22",
+    "collected_at": "2026-12-23T11:45:45+09:00",
+    "source": "yfinance + Naver 국채 + FRED",
+    "response": "missing: indices/S&P 500 Growth/stale:2026-12-21, indices/S&P 500 Value/stale:2026-12-21, sectors/Technology/stale:2026-12-21, sectors/Energy/stale:2026-12-21, sectors/Communication Services/stale:202",
+    "required_ok": false,
+    "missing": [
+      "indices/S&P 500 Growth/stale:2026-12-21",
+      "indices/S&P 500 Value/stale:2026-12-21",
+      "sectors/Technology/stale:2026-12-21",
+      "sectors/Energy/stale:2026-12-21",
+      "sectors/Communication Services/stale:2026-12-21",
+      "sectors/Consumer Discretionary/stale:2026-12-21",
+      "sectors/Utilities/stale:2026-12-21",
+      "sectors/Consumer Staples/stale:2026-12-21",
+      "sectors/Health Care/stale:2026-12-21",
+      "sectors/Industrials/stale:2026-12-21",
+      "sectors/Financials/stale:2026-12-21",
+      "sectors/Materials/stale:2026-12-21",
+      "sectors/Real Estate/stale:2026-12-21",
+      "memory/Micron/stale:2026-12-21",
+      "memory/Western Digital/stale:2026-12-21",
+      "memory/Seagate/stale:2026-12-21",
+      "memory/Nvidia/stale:2026-12-21",
+      "ai_infra/Marvell/stale:2026-12-21",
+      "ai_infra/Coherent/stale:2026-12-21",
+      "ai_infra/Lumentum/stale:2026-12-21",
+      "ai_infra/GE Vernova/stale:2026-12-21",
+      "ai_infra/Vertiv/stale:2026-12-21",
+      "sector_performance/Technology/stale:2026-12-21",
+      "sector_performance/Energy/stale:2026-12-21",
+      "sector_performance/Communication Services/stale:2026-12-21",
+      "sector_performance/Consumer Discretionary/stale:2026-12-21",
+      "sector_performance/Utilities/stale:2026-12-21",
+      "sector_performance/Consumer Staples/stale:2026-12-21",
+      "sector_performance/Health Care/stale:2026-12-21",
+      "sector_performance/Industrials/stale:2026-12-21",
+      "sector_performance/Financials/stale:2026-12-21",
+      "sector_performance/Materials/stale:2026-12-21",
+      "sector_performance/Real Estate/stale:2026-12-21"
+    ],
+    "empty": "has_data"
+  },
+  "indices": {
+    "Nasdaq": {
+      "last": 24745.98046875,
+      "chg": -271.298828125,
+      "pct": -1.0844457740809887,
+      "date": "2026-12-22"
+    },
+    "S&P 500": {
+      "last": 7318.06982421875,
+      "chg": -31.09033203125,
+      "pct": -0.4230460538379943,
+      "date": "2026-12-22"
+    },
+    "Dow": {
+      "last": 49781.23046875,
+      "chg": -18.59765625,
+      "pct": -0.03734482015342877,
+      "date": "2026-12-22"
+    }
+  },
+  "yields": {
+    "2Y": {
+      "level": 4.85,
+      "date": "2026-12-22",
+      "stamp_et": "15:55",
+      "bp": -1.2000000000000455,
+      "prev_date": "2026-12-21",
+      "prev_source": "naver",
+      "week_ago": 4.681,
+      "week_ago_date": "2026-12-15",
+      "week_ago_source": "naver",
+      "source": "naver",
+      "basis": "cut_1600_et"
+    },
+    "10Y": {
+      "level": 5.016,
+      "date": "2026-12-22",
+      "stamp_et": "15:59",
+      "bp": -0.39999999999995595,
+      "prev_date": "2026-12-21",
+      "prev_source": "naver",
+      "week_ago": 4.831,
+      "week_ago_date": "2026-12-15",
+      "week_ago_source": "naver",
+      "source": "naver",
+      "basis": "cut_1600_et"
+    }
+  },
+  "fx": {
+    "USD/KRW": {
+      "last": 1337.0400390625,
+      "chg": 3.830078125,
+      "pct": 0.2872824414173136,
+      "date": "2026-12-22",
+      "prev": 1333.2099609375,
+      "prev_date": "2026-12-21",
+      "basis": "close_1600_et",
+      "contract": null,
+      "cut_et": "16:00",
+      "prev_cut_et": "16:00"
+    }
+  }
+}

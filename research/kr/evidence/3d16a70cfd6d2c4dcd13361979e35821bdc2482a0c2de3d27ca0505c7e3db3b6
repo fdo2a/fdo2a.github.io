@@ -1,0 +1,710 @@
+{
+  "kr_market_data.json": {
+    "report_date": "2026-12-23",
+    "complete": true,
+    "missing": [
+      "flows_intraday"
+    ],
+    "collect": {
+      "status": "ok",
+      "as_of": "2026-12-23",
+      "collected_at": "2026-12-23T18:11:40+09:00",
+      "source": "Naver + yfinance",
+      "response": "ok",
+      "required_ok": true,
+      "missing": [
+        "flows_intraday"
+      ],
+      "empty": "has_data"
+    },
+    "indices": {
+      "KOSPI": {
+        "close": 5223.44,
+        "change_pct": 0.97
+      },
+      "KOSDAQ": {
+        "close": 740.53,
+        "change_pct": -0.5
+      }
+    },
+    "flows_date": {
+      "KOSPI": "2026-12-23",
+      "KOSDAQ": "2026-12-23"
+    },
+    "flows_provisional": {
+      "KOSPI": true,
+      "KOSDAQ": true
+    },
+    "checks": {
+      "index_pct": {
+        "mode": "warn",
+        "config_status": "ok",
+        "KOSPI": {
+          "status": "ok",
+          "naver_pct": 0.97,
+          "derived_pct": 0.9671,
+          "prev_close": 5173.41,
+          "prev_source": "basic",
+          "integ_prev": 5173.41,
+          "matched": true,
+          "cross_note": false
+        },
+        "KOSDAQ": {
+          "status": "ok",
+          "naver_pct": -0.5,
+          "derived_pct": -0.5025,
+          "prev_close": 744.27,
+          "prev_source": "basic",
+          "integ_prev": 744.27,
+          "matched": true,
+          "cross_note": false
+        }
+      },
+      "flows": {
+        "KOSPI": {
+          "state": "ok",
+          "faults": []
+        },
+        "KOSDAQ": {
+          "state": "ok",
+          "faults": []
+        }
+      },
+      "top_value": {
+        "rows": 2504,
+        "dash": 295,
+        "bad": 0,
+        "dash_top100": 0,
+        "positive_rows": 10
+      }
+    }
+  },
+  "kr_flows.json": {
+    "KOSPI": {
+      "rows": [
+        {
+          "date": "2026-12-23",
+          "individual": -9925,
+          "foreign": 100,
+          "institution": 9547
+        },
+        {
+          "date": "2026-12-22",
+          "individual": 10009,
+          "foreign": -11294,
+          "institution": 61
+        },
+        {
+          "date": "2026-12-21",
+          "individual": -8689,
+          "foreign": -4757,
+          "institution": 13015
+        },
+        {
+          "date": "2026-12-18",
+          "individual": -2451,
+          "foreign": -2675,
+          "institution": 4440
+        },
+        {
+          "date": "2026-12-17",
+          "individual": -4618,
+          "foreign": -4259,
+          "institution": 8578
+        },
+        {
+          "date": "2026-12-16",
+          "individual": -2072,
+          "foreign": -9316,
+          "institution": 2146
+        },
+        {
+          "date": "2026-12-15",
+          "individual": 16974,
+          "foreign": -28033,
+          "institution": 2926
+        },
+        {
+          "date": "2026-12-14",
+          "individual": -3869,
+          "foreign": -9626,
+          "institution": 4125
+        },
+        {
+          "date": "2026-12-11",
+          "individual": 23093,
+          "foreign": -26647,
+          "institution": -5203
+        },
+        {
+          "date": "2026-12-10",
+          "individual": -5682,
+          "foreign": -5429,
+          "institution": 1575
+        }
+      ],
+      "flows_date": "2026-12-23",
+      "flows_provisional": true,
+      "label": "당일 잠정치"
+    },
+    "KOSDAQ": {
+      "rows": [
+        {
+          "date": "2026-12-23",
+          "individual": 1265,
+          "foreign": -861,
+          "institution": -509
+        },
+        {
+          "date": "2026-12-22",
+          "individual": 3131,
+          "foreign": -1463,
+          "institution": -1492
+        },
+        {
+          "date": "2026-12-21",
+          "individual": 155,
+          "foreign": -1104,
+          "institution": 1287
+        },
+        {
+          "date": "2026-12-18",
+          "individual": -1537,
+          "foreign": 797,
+          "institution": 1035
+        },
+        {
+          "date": "2026-12-17",
+          "individual": -1397,
+          "foreign": 373,
+          "institution": 901
+        },
+        {
+          "date": "2026-12-16",
+          "individual": 3616,
+          "foreign": -3165,
+          "institution": -535
+        },
+        {
+          "date": "2026-12-15",
+          "individual": 389,
+          "foreign": -1450,
+          "institution": 1102
+        },
+        {
+          "date": "2026-12-14",
+          "individual": -2145,
+          "foreign": 1352,
+          "institution": 857
+        },
+        {
+          "date": "2026-12-11",
+          "individual": 3792,
+          "foreign": -2319,
+          "institution": -1309
+        },
+        {
+          "date": "2026-12-10",
+          "individual": -687,
+          "foreign": 416,
+          "institution": 441
+        }
+      ],
+      "flows_date": "2026-12-23",
+      "flows_provisional": true,
+      "label": "당일 잠정치"
+    }
+  },
+  "kr_econ.json": {
+    "source": "ECOS (한국은행 경제통계시스템)",
+    "series": {
+      "국고채 3년": {
+        "value": 3.463,
+        "date": "2026-12-23",
+        "unit": "연%",
+        "item_name": "국고채(3년)",
+        "prev": 3.475,
+        "prev_date": "2026-12-22",
+        "bp": -1.2
+      },
+      "국고채 10년": {
+        "value": 3.66,
+        "date": "2026-12-23",
+        "unit": "연%",
+        "item_name": "국고채(10년)",
+        "prev": 3.651,
+        "prev_date": "2026-12-22",
+        "bp": 0.9
+      },
+      "CD 91일": {
+        "value": 3.42,
+        "date": "2026-12-23",
+        "unit": "연%",
+        "item_name": "CD(91일)",
+        "prev": 3.42,
+        "prev_date": "2026-12-22",
+        "bp": 0.0
+      },
+      "회사채 AA- 3년": {
+        "value": 4.15,
+        "date": "2026-12-23",
+        "unit": "연%",
+        "item_name": "회사채(3년, AA-)",
+        "prev": 4.162,
+        "prev_date": "2026-12-22",
+        "bp": -1.2
+      },
+      "한국은행 기준금리": {
+        "value": 3.25,
+        "date": "2026-11",
+        "unit": "연%",
+        "item_name": "한국은행 기준금리",
+        "prev": 3.0,
+        "prev_date": "2026-10",
+        "bp": 25.0
+      }
+    },
+    "missing": [],
+    "expectations": {
+      "policy": {
+        "label": "정책 기대",
+        "numerator": "국고채 3년",
+        "denominator": "한국은행 기준금리",
+        "note": "3년물이 기준금리보다 얼마나 위인가 — 정책 경로와 기간프리미엄이 섞여 있다",
+        "bp": 21.3,
+        "date": "2026-12-23",
+        "sessions": 539,
+        "change_bp": -1.2,
+        "prev_date": "2026-12-22",
+        "standing": {
+          "percentile": 47.3,
+          "sessions": 539,
+          "window": "2년",
+          "days": null,
+          "share_pct": null,
+          "side": "mid",
+          "short": "한가운데쯤",
+          "text": "최근 2년(539거래일)의 한가운데쯤"
+        }
+      },
+      "growth": {
+        "label": "성장 기대",
+        "numerator": "국고채 10년",
+        "denominator": "국고채 3년",
+        "note": "커브 기울기 — 장기 성장·물가 기대가 단기 정책 기대를 얼마나 웃도나",
+        "bp": 19.7,
+        "date": "2026-12-23",
+        "sessions": 539,
+        "change_bp": 2.1,
+        "prev_date": "2026-12-22",
+        "standing": {
+          "percentile": 14.8,
+          "sessions": 539,
+          "window": "2년",
+          "days": null,
+          "share_pct": 15,
+          "side": "low",
+          "short": "좁은 쪽 15% 안",
+          "text": "최근 2년(539거래일) 가운데 좁은 쪽 15% 안"
+        }
+      },
+      "credit": {
+        "label": "신용 가격",
+        "numerator": "회사채 AA- 3년",
+        "denominator": "국고채 3년",
+        "note": "같은 만기에서 신용 위험에 매겨진 값",
+        "bp": 68.7,
+        "date": "2026-12-23",
+        "sessions": 539,
+        "change_bp": 0.0,
+        "prev_date": "2026-12-22",
+        "standing": {
+          "percentile": 87.8,
+          "sessions": 539,
+          "window": "2년",
+          "days": null,
+          "share_pct": 11,
+          "side": "high",
+          "short": "넓은 쪽 11% 안",
+          "text": "최근 2년(539거래일) 가운데 넓은 쪽 11% 안"
+        }
+      }
+    },
+    "collect": {
+      "status": "ok",
+      "as_of": "2026-12-23",
+      "collected_at": "2026-12-23T18:11:40+09:00",
+      "source": "ECOS (한국은행 경제통계시스템)",
+      "response": "ok",
+      "required_ok": true,
+      "missing": [],
+      "empty": "has_data",
+      "checked": 5,
+      "expected": 5
+    }
+  },
+  "kr_session.json": {
+    "report_date": "2026-12-23",
+    "us_prev": {
+      "as_of": "2026-12-22",
+      "rows": {
+        "S&P 500": -0.42,
+        "Nasdaq": -1.08,
+        "Dow": -0.04
+      },
+      "lag_sessions": 1
+    },
+    "us_futures_during_kr": {
+      "ES": {
+        "pct": -0.28,
+        "bars": 14,
+        "first_t": "09:00",
+        "last_t": "15:30"
+      },
+      "NQ": {
+        "pct": -0.64,
+        "bars": 14,
+        "first_t": "09:00",
+        "last_t": "15:30"
+      }
+    },
+    "asia_peers": null,
+    "asia_peers_missing": {
+      "닛케이": {
+        "reason": "previous_disagree",
+        "date": "2026-12-23",
+        "note_ko": "직전 세션이 두 원천에서 맞지 않는다"
+      },
+      "항셍": {
+        "reason": "previous_disagree",
+        "date": "2026-12-23",
+        "note_ko": "직전 세션이 두 원천에서 맞지 않는다"
+      },
+      "상해종합": {
+        "reason": "previous_disagree",
+        "date": "2026-12-23",
+        "note_ko": "직전 세션이 두 원천에서 맞지 않는다"
+      },
+      "대만가권": {
+        "reason": "previous_disagree",
+        "date": "2026-12-23",
+        "note_ko": "직전 세션이 두 원천에서 맞지 않는다"
+      }
+    },
+    "usdkrw_intraday": {
+      "high": 1340.18,
+      "high_t": "09:30",
+      "low": 1334.41,
+      "low_t": "10:00",
+      "close": 1339.35,
+      "last_t": "15:30",
+      "bars": 14
+    },
+    "collect": {
+      "status": "partial",
+      "as_of": "2026-12-23",
+      "collected_at": "2026-12-23T18:11:45+09:00",
+      "source": "yfinance + data/market_data.json",
+      "response": "missing: peer:닛케이, peer:항셍, peer:상해종합, peer:대만가권",
+      "required_ok": false,
+      "missing": [
+        "peer:닛케이",
+        "peer:항셍",
+        "peer:상해종합",
+        "peer:대만가권"
+      ],
+      "empty": "has_data",
+      "detail": "장중 창 완결 기준: 마지막 봉 15:00 KST 이후(정규장 15:30, 조기 마감·개장 지연 달력 없음 — 다른 마감 시각을 추정하지 않는다)"
+    }
+  },
+  "kr_stance_eval.json": {
+    "verdict": "유효",
+    "prior_date": "2026-12-22",
+    "prior_exposure": "유지",
+    "prior_horizon": "다음 세션",
+    "prior_thesis": "코스피는 5,173.41로 20일선 위에서 마감했다. 자동차와 방산이 강해 단기 반등이 이어질 여지는 남았다. 다만 기관 순매수가 60억원(당일 잠정)으로 줄고 삼성전자와 SK하이닉스가 20일선을 밑돌아 반등이 시장 전반으로 확산될 가능성은 전날보다 낮게 본다.",
+    "metric": "KOSPI",
+    "level": 5156.0,
+    "side": "below",
+    "observed": 5223.44,
+    "note": "KOSPI 종가 5,223.44 로 5,156.00 를 아래로 깨지 않았다",
+    "collect": {
+      "status": "ok",
+      "as_of": "2026-12-23",
+      "collected_at": "2026-12-23T18:11:40+09:00",
+      "source": "kr_stance.json + 그날 지수 종가",
+      "response": "ok",
+      "required_ok": true,
+      "missing": [],
+      "empty": "has_data"
+    }
+  },
+  "kr_movers.json": {
+    "report_date": "2026-12-23",
+    "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
+    "threshold_pct": 5.0,
+    "groups": [
+      {
+        "id": "g1",
+        "industry": "반도체와반도체장비",
+        "direction": "up",
+        "reasons": [
+          "지수 기여 상위"
+        ],
+        "members": [
+          {
+            "name": "삼성전자",
+            "change_pct": 1.06,
+            "close": 180800,
+            "value": 2846036
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "industry": "반도체와반도체장비",
+        "direction": "down",
+        "reasons": [
+          "지수 기여 하위"
+        ],
+        "members": [
+          {
+            "name": "SK하이닉스",
+            "change_pct": -0.42,
+            "close": 1177000,
+            "value": 1969938
+          }
+        ]
+      },
+      {
+        "id": "g3",
+        "industry": "기계",
+        "direction": "up",
+        "reasons": [
+          "지수 기여 상위",
+          "이상 등락"
+        ],
+        "members": [
+          {
+            "name": "두산에너빌리티",
+            "change_pct": 7.71,
+            "close": 55900,
+            "value": 341329
+          }
+        ]
+      },
+      {
+        "id": "g4",
+        "industry": "전자장비와기기",
+        "direction": "down",
+        "reasons": [
+          "지수 기여 하위"
+        ],
+        "members": [
+          {
+            "name": "삼성전기",
+            "change_pct": -1.48,
+            "close": 929000,
+            "value": 415450
+          }
+        ]
+      },
+      {
+        "id": "g5",
+        "industry": "전기장비",
+        "direction": "up",
+        "reasons": [
+          "이상 등락"
+        ],
+        "members": [
+          {
+            "name": "LS에코에너지",
+            "change_pct": 29.8,
+            "close": 51400,
+            "value": 67276
+          },
+          {
+            "name": "LS",
+            "change_pct": 5.62,
+            "close": 235000,
+            "value": 37953
+          }
+        ]
+      }
+    ],
+    "collect": {
+      "status": "ok",
+      "as_of": "2026-12-23",
+      "collected_at": "2026-12-23T18:11:27+09:00",
+      "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
+      "response": "ok",
+      "required_ok": true,
+      "missing": [],
+      "empty": "has_data",
+      "checked": 57,
+      "expected": 60
+    }
+  },
+  "kr_stock_moves.json": [
+    {
+      "name": "삼성전자",
+      "change_pct": 1.06,
+      "close": 180800,
+      "value": 2846036
+    },
+    {
+      "name": "SK하이닉스",
+      "change_pct": -0.42,
+      "close": 1177000,
+      "value": 1969938
+    },
+    {
+      "name": "삼성전기",
+      "change_pct": -1.48,
+      "close": 929000,
+      "value": 415450
+    },
+    {
+      "name": "두산에너빌리티",
+      "change_pct": 7.71,
+      "close": 55900,
+      "value": 341329
+    },
+    {
+      "name": "현대차",
+      "change_pct": 0.16,
+      "close": 316500,
+      "value": 298821
+    },
+    {
+      "name": "현대모비스",
+      "change_pct": -1.33,
+      "close": 444500,
+      "value": 167559
+    },
+    {
+      "name": "기아",
+      "change_pct": 2.71,
+      "close": 109900,
+      "value": 102956
+    },
+    {
+      "name": "LS",
+      "change_pct": 5.62,
+      "close": 235000,
+      "value": 37953
+    }
+  ],
+  "kr_sector.json": {
+    "report_date": "2026-12-23",
+    "sectors": {
+      "반도체": {
+        "1D": -0.683,
+        "1W": -0.5215,
+        "1M": 0.0564,
+        "6M": -52.9056,
+        "1Y": 54.4354
+      },
+      "2차전지": {
+        "1D": -0.5818,
+        "1W": -4.2942,
+        "1M": 6.5696,
+        "6M": -22.6848,
+        "1Y": -19.7558
+      },
+      "자동차": {
+        "1D": 1.014,
+        "1W": 10.8496,
+        "1M": 16.7455,
+        "6M": -24.1581,
+        "1Y": 5.135
+      },
+      "은행": {
+        "1D": 1.6254,
+        "1W": 5.1606,
+        "1M": -4.6117,
+        "6M": -7.7465,
+        "1Y": 9.6016
+      },
+      "증권": {
+        "1D": 1.2001,
+        "1W": 8.7108,
+        "1M": 18.5861,
+        "6M": -31.004,
+        "1Y": 6.1947
+      },
+      "철강소재": {
+        "1D": 2.9757,
+        "1W": 5.5941,
+        "1M": 23.4595,
+        "6M": -7.9032,
+        "1Y": -10.7812
+      },
+      "건설": {
+        "1D": 3.0328,
+        "1W": 9.7817,
+        "1M": 19.8284,
+        "6M": -11.9748,
+        "1Y": 52.3636
+      },
+      "헬스케어": {
+        "1D": 0.2522,
+        "1W": 2.4815,
+        "1M": 10.5702,
+        "6M": -9.6077,
+        "1Y": -27.3641
+      },
+      "소프트웨어": {
+        "1D": 0.6854,
+        "1W": 4.6632,
+        "1M": 16.5945,
+        "6M": -9.0602,
+        "1Y": -13.8133
+      },
+      "조선": {
+        "1D": 1.2217,
+        "1W": 4.9596,
+        "1M": 15.549,
+        "6M": -45.0931,
+        "1Y": -43.0035
+      },
+      "방산": {
+        "1D": 1.5145,
+        "1W": 7.5044,
+        "1M": 20.6009,
+        "6M": -44.2503,
+        "1Y": -26.4398
+      },
+      "로봇": {
+        "1D": -0.7057,
+        "1W": 1.4419,
+        "1M": 9.6768,
+        "6M": -24.6965,
+        "1Y": 13.0069
+      }
+    },
+    "collect": {
+      "status": "ok",
+      "as_of": "2026-12-23",
+      "collected_at": "2026-12-23T18:11:40+09:00",
+      "source": "yfinance 섹터 대표 ETF 일봉",
+      "response": "ok",
+      "required_ok": true,
+      "missing": [],
+      "empty": "has_data"
+    }
+  },
+  "kr_intraday.json": {
+    "KOSPI_ohlc": {
+      "open": 5200.64,
+      "high": 5312.77,
+      "low": 5177.49,
+      "prevClose": 5173.41
+    }
+  },
+  "_collect_status.json": {
+    "report_date": "2026-12-23",
+    "stamped_at": "2026-12-23T18:25:17+09:00",
+    "run_id": "51294124103-1"
+  }
+}
