@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-22",
+ "status": "error",
+ "reason": "gdelt_throttled",
+ "retryable": true,
+ "attempts": 0,
+ "collected_at": "2026-12-23T15:02:23+00:00",
+ "cutoff_at": "2026-12-23T15:02:23+00:00",
+ "model": {
+  "pick": "gpt-6.3-astra",
+  "extract": "gpt-6.3-astra",
+  "verify": "gpt-6.3-astra"
+ },
+ "prompt_version": "2026-12-21.1",
+ "market_snapshot": null,
+ "counts": {
+  "harvest": 181,
+  "candidates": 3,
+  "articles": [
+   2,
+   2,
+   3
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 2,
+  "tokens": {
+   "in": 13537,
+   "out": 77
+  },
+  "discovery": "throttled",
+  "hosts": {
+   "cnbc.com": "fail:IncompleteRead",
+   "theguardian.com": "ok",
+   "aljazeera.com": "ok"
+  },
+  "notes": [],
+  "gdelt": "throttled",
+  "attempt_refunded": "discovery_throttled"
+ },
+ "event": {
+  "topic_ko": "",
+  "query": "",
+  "trigger": []
+ },
+ "content_hash": "afbea8513acb3a07"
+}
