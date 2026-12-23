@@ -856,3 +856,17 @@ def test_boj_tie_only_in_localized_news_summary_still_counts(tmp_path):
     build(root, ft=ft, fr=FR())
     assert all("가즈오" not in ko for c in ft.calls for ko in c["kos"])      # 요약은 원제로 바뀌어 번역하지 않는다
     assert ft.calls[0]["names"]["terms"]["우에다 총재"] == "植田総裁"
+
+
+@pytest.mark.parametrize('path,affiliation,name,ja', [
+    ('news/2026-12-04.html', '미쓰비시UFJ모건스탠리 이스마트증권의', '야마다 츠토무 애널리스트', '山田勉アナリスト'),
+    ('japan/daily/2026-12-04.html', '모건스탠리', '시라카와 애널리스트', '白川アナリスト'),
+])
+def test_confirmed_analysts_only_reach_the_approved_article_and_affiliation(path, affiliation, name, ja):
+    from types import SimpleNamespace
+    page = SimpleNamespace(path=path, roster_strong=frozenset(), titles=[])
+    batch = [SimpleNamespace(ko=f'{affiliation} {name}는 말했다.')]
+    assert P._Page._names(page, batch)['terms'][name] == ja
+    assert name not in P._Page._names(page, [SimpleNamespace(ko=f'다른 회사의 {name}')])['terms']
+    page.path = path.replace('12-04', '12-05')
+    assert name not in P._Page._names(page, batch)['terms']

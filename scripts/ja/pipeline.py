@@ -274,8 +274,13 @@ class _Page:
                  **({"ja": t[u.uid]} if u.uid in t and self.key[u.uid] not in exclude_keys else {})}
                 for u in self.units]
 
-    def _names(self):
-        return {"terms": {**glossary.NAMES, **glossary.page_terms(self.roster_strong)}, "titles": list(self.titles)}
+    def _names(self, batch):
+        terms = {**glossary.NAMES, **glossary.page_terms(self.roster_strong)}
+        if self.path in glossary.ARTICLE_ANALYSTS:
+            employer, name, spelling = glossary.ARTICLE_ANALYSTS[self.path]
+            if any(f"{employer} {name}" in u.ko for u in batch):
+                terms[name] = spelling
+        return {"terms": terms, "titles": list(self.titles)}
 
     def translate_keys(self, keys, hints=None, effort=None):
         """키들을 번역해 기계 검사까지. 통과한 것은 cur 에, 남은 것은 gate_failed 에.
@@ -293,7 +298,7 @@ class _Page:
                 uh = {self.rep[k].uid: hints[k] for k in bkeys if k in hints}
                 try:
                     out = self.translate_fn(batch, context=self._context(set(left) - done),
-                                            names=self._names(), effort=effort, hints=uh or None)
+                                            names=self._names(batch), effort=effort, hints=uh or None)
                 except (LimitReached, ModelError, CapReached) as e:
                     part = getattr(e, "partial", None)
                     if part is not None:
