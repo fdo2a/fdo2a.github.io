@@ -476,14 +476,16 @@ def _t_regime(d):
         rows.append(['성장주 − 가치주', _c(r['growth_minus_value'], '%p'), basis])
         # 설명 칸에 「S&P 500」을 쓰면 기간 게이트가 다음 행의 %p 를 그 지수 값으로 읽는다.
     if r.get('nasdaq_minus_russell') is not None:
-        rows.append(['나스닥 − 러셀 2000', _c(r['nasdaq_minus_russell'], '%p'), '대형 기술주 대 소형주'])
+        rows.append(['나스닥 − 러셀 2000', _c(r['nasdaq_minus_russell'], '%p'),
+                     '대형 기술주 대 소형주' if _legacy_labels(d) else '두 지수의 주간 수익률 차'])
     if r.get('sector_spread') is not None:
         rows.append(['섹터 격차', f"{r['sector_spread']:.2f}%p",
                      f"{_e(r['sector_best']['name'])} {_c(r['sector_best']['pct'], '%')} · "
                      f"{_e(r['sector_worst']['name'])} {_c(r['sector_worst']['pct'], '%')}"])
     if r.get('usjp_2y_spread_chg_bp') is not None:
+        fx = '엔·달러' if _legacy_labels(d) else '달러·엔'
         rows.append(['미·일 2년 금리차', _c(r['usjp_2y_spread_chg_bp'], 'bp', 1, invert=True),
-                     f"JGB 2년 {_c(r['jgb2y_bp'], 'bp', 1, invert=True)} · 엔·달러 {_c(r.get('usdjpy_pct'), '%')}"])
+                     f"JGB 2년 {_c(r['jgb2y_bp'], 'bp', 1, invert=True)} · {fx} {_c(r.get('usdjpy_pct'), '%')}"])
     # 「일본 2년물」이라 쓰면 기간 게이트가 「2년물」을 미 국채로 읽고 값이 다르다며 막는다.
     return _table(['관계', '이번 주', '구성'], rows)
 
@@ -535,7 +537,7 @@ def _perf_rows(agg, g):
              if isinstance(v, dict) and v.get('pct') is not None]
     if g == 'sectors':
         items.sort(key=lambda kv: kv[1].get('rank') or 99)
-    labels = LABEL if _legacy_labels(agg) else {**LABEL, 'S&P 500 Growth': 'S&P 성장주 ETF(IVW)', 'S&P 500 Value': 'S&P 가치주 ETF(IVE)'}
+    labels = LABEL if _legacy_labels(agg) else {**LABEL, 'USD/JPY': '달러·엔', 'S&P 500 Growth': 'S&P 성장주 ETF(IVW)', 'S&P 500 Value': 'S&P 가치주 ETF(IVE)'}
     return [[_e(labels.get(k, k)),
              f"{v['end']:,.2f}" if isinstance(v.get('end'), (int, float)) else '—',
              _c(v['pct'], '%')] for k, v in items]
@@ -553,6 +555,8 @@ def _t_performance(agg):
             for t, v in (agg.get('yields') or {}).items()]
     out.append(('미 국채 금리', _table(['만기', f'금리({end})', '주간 변화'], rows)))
     for title, g in _PERF_GROUPS[1:]:
+        if g == 'sectors' and not _legacy_labels(agg):
+            title = '섹터 ETF'
         out.append((title, _table(['자산', f'종가({end})', '주간 등락'], _perf_rows(agg, g))))
     baskets = []
     for key, name in (('memory', '메모리'), ('ai_infra', 'AI 인프라')):

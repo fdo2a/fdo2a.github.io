@@ -331,3 +331,13 @@ def test_position_label_changes_at_w51_without_rewriting_the_archives():
     d = {'positioning': [dict(date='2026-12-16', label='엔 선물', lev_net=1)]}
     assert '전주 대비' in I._t_positioning(dict(d, key='2026-W50'))
     assert '직전 관측 대비' in I._t_positioning(dict(d, key='2026-W51'))
+
+
+def test_weekly_relationship_and_sector_labels_match_the_instruments():
+    d = dict(key='2026-W51', regime=dict(nasdaq_minus_russell=1, usjp_2y_spread_chg_bp=-2,
+                                        jgb2y_bp=7.4, usdjpy_pct=0.29))
+    a = _agg(key=d['key'], fx={'USD/JPY': {'end': 161.86, 'pct': 0.29}})
+    for table in (I._t_regime(d), I._t_performance(a)):
+        assert '달러·엔' in table and '엔·달러' not in table
+    assert '대형 기술주 대 소형주' not in I._t_regime(d)
+    assert '섹터 ETF' in I._t_performance(a)
