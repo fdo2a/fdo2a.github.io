@@ -1,52 +1,43 @@
 {
-  "report_date": "2026-12-22",
+  "report_date": "2026-12-23",
   "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
       "industry": "반도체와반도체장비",
-      "direction": "down",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위",
-        "이상 등락"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "SK하이닉스",
-          "change_pct": -5.21,
-          "close": 1182000,
-          "value": 2063877
-        },
-        {
           "name": "삼성전자",
-          "change_pct": -3.61,
-          "close": 178900,
-          "value": 2496352
-        },
-        {
-          "name": "SK스퀘어",
-          "change_pct": -5.86,
-          "close": 691000,
-          "value": 258493
-        },
-        {
-          "name": "한미반도체",
-          "change_pct": -6.51,
-          "close": 168100,
-          "value": 83941
-        },
-        {
-          "name": "이수페타시스",
-          "change_pct": -5.56,
-          "close": 74700,
-          "value": 38573
+          "change_pct": 1.06,
+          "close": 180800,
+          "value": 2846036
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "제약",
+      "industry": "반도체와반도체장비",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "SK하이닉스",
+          "change_pct": -0.42,
+          "close": 1177000,
+          "value": 1969938
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "기계",
       "direction": "up",
       "reasons": [
         "지수 기여 상위",
@@ -54,32 +45,10 @@
       ],
       "members": [
         {
-          "name": "삼성바이오로직스",
-          "change_pct": 2.93,
-          "close": 1405000,
-          "value": 81033
-        },
-        {
-          "name": "삼성에피스홀딩스",
-          "change_pct": 14.16,
-          "close": 403000,
-          "value": 98996
-        }
-      ]
-    },
-    {
-      "id": "g3",
-      "industry": "자동차",
-      "direction": "up",
-      "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "기아",
-          "change_pct": 3.68,
-          "close": 107000,
-          "value": 122802
+          "name": "두산에너빌리티",
+          "change_pct": 7.71,
+          "close": 55900,
+          "value": 341329
         }
       ]
     },
@@ -88,50 +57,50 @@
       "industry": "전자장비와기기",
       "direction": "down",
       "reasons": [
-        "이상 등락"
+        "지수 기여 하위"
       ],
       "members": [
         {
           "name": "삼성전기",
-          "change_pct": -5.7,
-          "close": 943000,
-          "value": 333122
-        },
-        {
-          "name": "대덕전자",
-          "change_pct": -6.56,
-          "close": 79800,
-          "value": 61425
+          "change_pct": -1.48,
+          "close": 929000,
+          "value": 415450
         }
       ]
     },
     {
       "id": "g5",
-      "industry": "전기제품",
-      "direction": "down",
+      "industry": "전기장비",
+      "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "삼성SDI",
-          "change_pct": -6.17,
-          "close": 441000,
-          "value": 280952
+          "name": "LS에코에너지",
+          "change_pct": 29.8,
+          "close": 51400,
+          "value": 67276
+        },
+        {
+          "name": "LS",
+          "change_pct": 5.62,
+          "close": 235000,
+          "value": 37953
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-22",
-    "collected_at": "2026-12-22T19:02:00+09:00",
+    "as_of": "2026-12-23",
+    "collected_at": "2026-12-23T18:11:27+09:00",
     "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
     "response": "ok",
     "required_ok": true,
     "missing": [],
     "empty": "has_data",
-    "checked": 56,
+    "checked": 57,
     "expected": 60
   }
 }

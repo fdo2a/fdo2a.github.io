@@ -1,0 +1,80 @@
+{
+  "report_date": "2026-12-23",
+  "complete": true,
+  "missing": [
+    "flows_intraday"
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-23",
+    "collected_at": "2026-12-23T18:11:40+09:00",
+    "source": "Naver + yfinance",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [
+      "flows_intraday"
+    ],
+    "empty": "has_data"
+  },
+  "indices": {
+    "KOSPI": {
+      "close": 5223.44,
+      "change_pct": 0.97
+    },
+    "KOSDAQ": {
+      "close": 740.53,
+      "change_pct": -0.5
+    }
+  },
+  "flows_date": {
+    "KOSPI": "2026-12-23",
+    "KOSDAQ": "2026-12-23"
+  },
+  "flows_provisional": {
+    "KOSPI": true,
+    "KOSDAQ": true
+  },
+  "checks": {
+    "index_pct": {
+      "mode": "warn",
+      "config_status": "ok",
+      "KOSPI": {
+        "status": "ok",
+        "naver_pct": 0.97,
+        "derived_pct": 0.9671,
+        "prev_close": 5173.41,
+        "prev_source": "basic",
+        "integ_prev": 5173.41,
+        "matched": true,
+        "cross_note": false
+      },
+      "KOSDAQ": {
+        "status": "ok",
+        "naver_pct": -0.5,
+        "derived_pct": -0.5025,
+        "prev_close": 744.27,
+        "prev_source": "basic",
+        "integ_prev": 744.27,
+        "matched": true,
+        "cross_note": false
+      }
+    },
+    "flows": {
+      "KOSPI": {
+        "state": "ok",
+        "faults": []
+      },
+      "KOSDAQ": {
+        "state": "ok",
+        "faults": []
+      }
+    },
+    "top_value": {
+      "rows": 2504,
+      "dash": 295,
+      "bad": 0,
+      "dash_top100": 0,
+      "positive_rows": 10
+    }
+  }
+}

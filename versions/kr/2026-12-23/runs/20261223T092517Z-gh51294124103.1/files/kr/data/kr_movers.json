@@ -1,0 +1,106 @@
+{
+  "report_date": "2026-12-23",
+  "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
+  "threshold_pct": 5.0,
+  "groups": [
+    {
+      "id": "g1",
+      "industry": "반도체와반도체장비",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "삼성전자",
+          "change_pct": 1.06,
+          "close": 180800,
+          "value": 2846036
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "반도체와반도체장비",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "SK하이닉스",
+          "change_pct": -0.42,
+          "close": 1177000,
+          "value": 1969938
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "기계",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "두산에너빌리티",
+          "change_pct": 7.71,
+          "close": 55900,
+          "value": 341329
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "전자장비와기기",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "삼성전기",
+          "change_pct": -1.48,
+          "close": 929000,
+          "value": 415450
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "전기장비",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "LS에코에너지",
+          "change_pct": 29.8,
+          "close": 51400,
+          "value": 67276
+        },
+        {
+          "name": "LS",
+          "change_pct": 5.62,
+          "close": 235000,
+          "value": 37953
+        }
+      ]
+    }
+  ],
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-23",
+    "collected_at": "2026-12-23T18:11:27+09:00",
+    "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data",
+    "checked": 57,
+    "expected": 60
+  }
+}
