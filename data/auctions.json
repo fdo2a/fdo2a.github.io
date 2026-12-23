@@ -1,12 +1,83 @@
 {
-  "report_date": "2026-12-22",
-  "generated": "2026-12-23 11:47 KST",
+  "report_date": "2026-12-23",
+  "generated": "2026-12-24 07:08 KST",
   "source": "TreasuryDirect TA_WS",
   "ok": true,
   "error": null,
   "complete": true,
   "pending": [],
   "today": [
+    {
+      "date": "2026-12-23",
+      "key": "frn-2y",
+      "kind": "frn",
+      "years": 2,
+      "reopening": true,
+      "label_ko": "2년 FRN 재발행",
+      "term": "1-Year 10-Month",
+      "cusip": "91282CRS2",
+      "offering_amt": 28000000000.0,
+      "close_time_et": "11:30 AM",
+      "bid_to_cover": 2.84,
+      "indirect_pct": 63.2,
+      "direct_pct": 0.7,
+      "dealer_pct": 36.1,
+      "high_margin": 0.075,
+      "high_yield": null,
+      "n_hist": 6,
+      "avg6": {
+        "bid_to_cover": 3.01,
+        "indirect_pct": 64.6,
+        "direct_pct": 0.3,
+        "dealer_pct": 35.1
+      },
+      "prev_offering_amt": 28000000000.0,
+      "prev_date": "2026-11-24",
+      "btc_vs_avg": -0.17,
+      "dealer_vs_avg_pp": 1.0,
+      "indirect_vs_avg_pp": -1.4,
+      "insufficient": false,
+      "demand_ko": "수요 약함",
+      "tail_bp": null,
+      "tail_status": "no_wi_source",
+      "yield_ref": null
+    },
+    {
+      "date": "2026-12-23",
+      "key": "tips-5y",
+      "kind": "tips",
+      "years": 5,
+      "reopening": true,
+      "label_ko": "5년 TIPS 재발행",
+      "term": "4-Year 10-Month",
+      "cusip": "91282CRR4",
+      "offering_amt": 24000000000.0,
+      "close_time_et": "01:00 PM",
+      "bid_to_cover": 2.62,
+      "indirect_pct": 72.3,
+      "direct_pct": 23.0,
+      "dealer_pct": 4.7,
+      "high_yield": 2.712,
+      "n_hist": 6,
+      "avg6": {
+        "bid_to_cover": 2.54,
+        "indirect_pct": 67.4,
+        "direct_pct": 25.4,
+        "dealer_pct": 7.1
+      },
+      "prev_offering_amt": 26000000000.0,
+      "prev_date": "2026-10-22",
+      "btc_vs_avg": 0.08,
+      "dealer_vs_avg_pp": -2.4,
+      "indirect_vs_avg_pp": 4.9,
+      "insufficient": false,
+      "demand_ko": "수요 강함",
+      "tail_bp": null,
+      "tail_status": "no_wi_source",
+      "yield_ref": null
+    }
+  ],
+  "recent": [
     {
       "date": "2026-12-22",
       "key": "nominal-20y",
@@ -42,23 +113,30 @@
       "yield_ref": null
     }
   ],
-  "recent": [],
   "next": [
     {
-      "date": "2026-12-23",
-      "key": "tips-5y",
-      "label_ko": "5년 TIPS 재발행",
-      "offering_amt": 24000000000.0,
-      "close_time_et": "01:00 PM",
-      "reopening": true
+      "date": "2026-12-28",
+      "key": "nominal-2y",
+      "label_ko": "2년물",
+      "offering_amt": 69000000000.0,
+      "close_time_et": "11:30 AM",
+      "reopening": false
     },
     {
-      "date": "2026-12-23",
-      "key": "frn-2y",
-      "label_ko": "2년 FRN 재발행",
-      "offering_amt": 28000000000.0,
-      "close_time_et": "11:30 AM",
-      "reopening": true
+      "date": "2026-12-28",
+      "key": "nominal-5y",
+      "label_ko": "5년물",
+      "offering_amt": 70000000000.0,
+      "close_time_et": "01:00 PM",
+      "reopening": false
+    },
+    {
+      "date": "2026-12-29",
+      "key": "nominal-7y",
+      "label_ko": "7년물",
+      "offering_amt": 44000000000.0,
+      "close_time_et": "01:00 PM",
+      "reopening": false
     }
   ],
   "rule": {
@@ -69,8 +147,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-22",
-    "collected_at": "2026-12-23T11:47:03+09:00",
+    "as_of": "2026-12-23",
+    "collected_at": "2026-12-24T07:08:05+09:00",
     "source": "TreasuryDirect TA_WS",
     "response": "ok",
     "required_ok": true,

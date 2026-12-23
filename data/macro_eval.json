@@ -1,11 +1,11 @@
 {
-  "report_date": "2026-12-22",
+  "report_date": "2026-12-23",
   "macro_date": "2026-12-22",
   "horizon": "3-6개월",
   "scores": {
-    "growth_score": -0.015,
-    "inflation_score": 0.637,
-    "growth_diffusion": 0.611,
+    "growth_score": -0.104,
+    "inflation_score": 0.801,
+    "growth_diffusion": 0.5,
     "inflation_diffusion": 1.0
   },
   "implied": {
@@ -13,12 +13,325 @@
     "inflation": 1,
     "name": "비용압박"
   },
-  "new_releases": [],
-  "headline_releases": [],
+  "new_releases": [
+    "Durable Goods Orders MoM",
+    "New Home Sales",
+    "PCE Price Index YoY",
+    "Core PCE YoY"
+  ],
+  "headline_releases": [
+    {
+      "key": "pce",
+      "label": "개인소비지출(PCE)",
+      "tier": 1,
+      "agency": "BEA",
+      "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index",
+      "role": "scored",
+      "primary": "Core PCE YoY",
+      "max_abs_z": 0.758,
+      "indicators": [
+        {
+          "name": "PCE Price Index YoY",
+          "axis": "Inflation",
+          "actual": 3.75,
+          "previous": 3.9,
+          "ref_period": "2026-11-01",
+          "momentum_z": 0.646,
+          "fred_id": "PCEPI",
+          "transform": "yoy_pct",
+          "units": "%"
+        },
+        {
+          "name": "Core PCE YoY",
+          "axis": "Inflation",
+          "actual": 3.41,
+          "previous": 3.32,
+          "ref_period": "2026-11-01",
+          "momentum_z": 0.758,
+          "fred_id": "PCEPILFE",
+          "transform": "yoy_pct",
+          "units": "%"
+        }
+      ],
+      "components": [],
+      "anatomy": {
+        "release_date": "2026-12-23",
+        "round": "no_registry",
+        "candidates": []
+      },
+      "anatomy_status": "text",
+      "anatomy_reason": "no_registry"
+    },
+    {
+      "key": "new-home-sales",
+      "label": "신규주택 판매",
+      "tier": 2,
+      "agency": "Census",
+      "url": "https://www.census.gov/construction/nrs/pdf/newressales.pdf",
+      "role": "scored",
+      "primary": "New Home Sales",
+      "max_abs_z": 1.198,
+      "indicators": [
+        {
+          "name": "New Home Sales",
+          "axis": "Activity",
+          "actual": 562.0,
+          "previous": 632.0,
+          "ref_period": "2026-11-01",
+          "momentum_z": -1.198,
+          "fred_id": "HSN1F",
+          "transform": "level",
+          "units": "K"
+        }
+      ],
+      "components": [
+        {
+          "label": "재고 개월 수",
+          "fred_id": "MSACSR",
+          "transform": "level",
+          "unit": "개월",
+          "aliases": [
+            "개월",
+            "재고 소진"
+          ],
+          "actual": 10.1,
+          "cite_values": [
+            10.1
+          ],
+          "cite_forms": [
+            [
+              10.1,
+              ""
+            ]
+          ],
+          "text_value": 10.1,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "판매가격 중위값",
+          "fred_id": "MSPNHSUS",
+          "transform": "level",
+          "unit": "달러",
+          "aliases": [
+            "중위",
+            "중간값"
+          ],
+          "actual": 411800,
+          "cite_values": [
+            411800
+          ],
+          "cite_forms": [
+            [
+              411800,
+              ""
+            ]
+          ],
+          "text_value": 411800.0,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "판매 대기 재고",
+          "fred_id": "HNFSEPUSSA",
+          "transform": "level",
+          "unit": "채",
+          "aliases": [
+            "판매 대기",
+            "매물",
+            "판매용 재고"
+          ],
+          "actual": 471000,
+          "cite_values": [
+            471000,
+            471,
+            47.1
+          ],
+          "cite_forms": [
+            [
+              471000,
+              ""
+            ],
+            [
+              471,
+              "천"
+            ],
+            [
+              47.1,
+              "만"
+            ]
+          ],
+          "text_value": 471000.0,
+          "ref_period": "2026-11-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-23",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "재고 개월 수",
+            "fred_id": "MSACSR",
+            "transform": "level",
+            "unit": "개월",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 10.1,
+            "text_ok": true,
+            "text_value": 10.1
+          },
+          {
+            "label": "판매가격 중위값",
+            "fred_id": "MSPNHSUS",
+            "transform": "level",
+            "unit": "달러",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 411800.0,
+            "text_ok": true,
+            "text_value": 411800.0
+          },
+          {
+            "label": "판매 대기 재고",
+            "fred_id": "HNFSEPUSSA",
+            "transform": "level",
+            "unit": "채",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 471.0,
+            "text_ok": true,
+            "text_value": 471000.0
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    },
+    {
+      "key": "durable-goods",
+      "label": "내구재 주문",
+      "tier": 2,
+      "agency": "Census",
+      "url": "https://www.census.gov/manufacturing/m3/adv/pdf/durgd.pdf",
+      "role": "scored",
+      "primary": "Durable Goods Orders MoM",
+      "max_abs_z": 0.185,
+      "indicators": [
+        {
+          "name": "Durable Goods Orders MoM",
+          "axis": "Activity",
+          "actual": -1.64,
+          "previous": 0.07,
+          "ref_period": "2026-11-01",
+          "momentum_z": -0.185,
+          "fred_id": "DGORDER",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [
+        {
+          "label": "운송 제외",
+          "fred_id": "ADXTNO",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "운송 제외",
+            "수송 제외",
+            "운송장비 제외"
+          ],
+          "actual": -0.2,
+          "cite_values": [
+            -0.2
+          ],
+          "cite_forms": [
+            [
+              -0.2,
+              ""
+            ]
+          ],
+          "text_value": -0.2,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "국방 제외",
+          "fred_id": "ADXDNO",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "국방 제외",
+            "방산 제외"
+          ],
+          "actual": -2.1,
+          "cite_values": [
+            -2.1
+          ],
+          "cite_forms": [
+            [
+              -2.1,
+              ""
+            ]
+          ],
+          "text_value": -2.1,
+          "ref_period": "2026-11-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-23",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "운송 제외",
+            "fred_id": "ADXTNO",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -0.24331650981861408,
+            "text_ok": true,
+            "text_value": -0.2
+          },
+          {
+            "label": "국방 제외",
+            "fred_id": "ADXDNO",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -2.125453763334373,
+            "text_ok": true,
+            "text_value": -2.1
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    }
+  ],
   "anatomy_gaps": [],
   "stale": false,
-  "abbreviated": true,
-  "abbreviated_reason": null,
+  "abbreviated": false,
+  "abbreviated_reason": "tier 1 발표가 있는 날",
   "axis_directions": {
     "Labor": "개선",
     "Activity": "악화",
@@ -33,11 +346,11 @@
     "inflation_label": "재가속",
     "name": "비용압박",
     "since": "2026-11-10",
-    "days_held": 31,
+    "days_held": 32,
     "thesis": "성장 점수 -0.015로 보합이다. 고용 지표 개선을 생산·주택 부진과 소비 둔화가 상쇄했다. 가용 지표 기준 물가 점수는 +0.637로 재가속을 가리켜 비용압박 국면을 유지한다. 12월 소비자신뢰 하락과 연말 실질 소매 매출 증가는 수요에 대해 엇갈린 신호를 준다."
   },
   "regime_change_allowed": false,
-  "regime_block": "no_new_release",
+  "regime_block": "scores_agree",
   "allowed_regimes": [
     [
       0,
@@ -58,8 +371,8 @@
       "basis": "가용 지표 기준 10월 근원 PCE 3개월 연율 3.63%는 목표 2%를 웃돌고 11월 실업률 4.0%는 연준 장기 전망 4.2%보다 낮으며 실질 정책금리 0.83%도 중립 추정치 1.40%를 밑돌지만, 고용 증가세 둔화와 실질임금 감소, 주택 경기 위축이 상반기 수요와 가격 전가를 제약할 것으로 봐 6개월 동결을 예상한다.",
       "vs_market_bp": -57
     },
-    "change_allowed": false,
-    "change_block": "no_new_release"
+    "change_allowed": true,
+    "change_block": null
   },
   "transmission": {
     "equities": {
@@ -68,9 +381,11 @@
       "channel": "12월 고용 사정에 대한 소비자 평가가 악화됐지만 연말 실질 소매 매출은 늘었다. 실질임금과 주택 거래가 줄어 내구재 매출 회복이 지연될 수 있다.",
       "confirm": "ISM 제조업 확장세 강화와 산업생산 반등 또는 10년물 4.5% 하회",
       "since": "2026-08-17",
-      "days_held": 92,
+      "days_held": 93,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "bonds": {
@@ -79,7 +394,7 @@
       "channel": "상반기 동결 전망이 맞으면 6월물 내재금리와 목표 범위 중간값의 격차 57bp가 줄며 중단기 국채 가격이 오를 여지가 있다. 30년물 금리는 이틀 연속 5.4%를 넘었다.",
       "confirm": "12월 근원 CPI가 전월비 0.3% 이상이면 재검토하고 30년물이 5.4%를 넘어 5거래일 머물면 장기채 전망을 낮춘다.",
       "since": "2026-12-10",
-      "days_held": 9,
+      "days_held": 10,
       "allowed_directions": [
         0,
         1
@@ -91,9 +406,11 @@
       "channel": "미국과 독일·일본의 2년물 금리차가 한 주간 모두 확대됐다. 미국의 인상 기대가 약해지면 달러 자산의 금리 우위도 줄어들 수 있다.",
       "confirm": "DXY 20일 -3% 이상 하락 또는 FedWatch 인하 확률 재등장 시 비우호, 1월 회의 50bp 인상 가능성이 선물에 나타나면 우호",
       "since": "2026-11-10",
-      "days_held": 31,
+      "days_held": 32,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "energy": {
@@ -102,9 +419,11 @@
       "channel": "WTI 근월물 프리미엄이 한 주 전과 한 달 전보다 커졌다. 중동 수송 차질이 길어져 실제 공급이 줄어드는지가 관건이다.",
       "confirm": "호르무즈 통항 차질 지속과 근월물 프리미엄 추가 확대 또는 운송 정상화",
       "since": "2026-08-17",
-      "days_held": 92,
+      "days_held": 93,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "metals": {
@@ -113,9 +432,11 @@
       "channel": "실질금리가 내려가면 금 보유의 기회비용이 줄어든다. 미국의 긴축 기대와 달러 강세가 이어지면 금 가격은 압박을 받는다.",
       "confirm": "10Y 실질금리(TIPS) 추가 하락 또는 금 20일 수익률 +15% 상회",
       "since": "2026-11-10",
-      "days_held": 31,
+      "days_held": 32,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "memory": {
@@ -124,7 +445,7 @@
       "channel": "마이크론의 내년 고대역폭 메모리 물량이 이미 다 팔렸다는 보도와 다음 분기 매출 전망은 매출 증가를 뒷받침한다. 다만 생산비 상승으로 매출총이익률 개선이 제한돼 단기 주가에는 부담이다.",
       "confirm": "메모리 계약가격 상승세 둔화나 마이크론 매출총이익률 하락 시 재검토",
       "since": "2026-08-17",
-      "days_held": 92,
+      "days_held": 93,
       "allowed_directions": [
         0,
         1
@@ -136,16 +457,18 @@
       "channel": "장기금리 상승은 데이터센터 건설 자금조달 부담을 높인다. 수출규제 강화가 광모듈 발주에 미칠 영향은 아직 불분명하다.",
       "confirm": "30년물 5.4% 상회 또는 대형 클라우드 사업자의 4분기 설비투자 전망과 공사 재개 여부",
       "since": "2026-08-17",
-      "days_held": 92,
+      "days_held": 93,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     }
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-22",
-    "collected_at": "2026-12-23T11:46:13+09:00",
+    "as_of": "2026-12-23",
+    "collected_at": "2026-12-24T06:53:28+09:00",
     "source": "macro_metrics.json + macro.json",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -179,5 +502,5 @@
       }
     }
   },
-  "collection_run": "51230844686-1"
+  "collection_run": "51446488737-1"
 }

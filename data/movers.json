@@ -1,37 +1,112 @@
 {
-  "report_date": "2026-12-22",
+  "report_date": "2026-12-23",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
-      "industry": "Industrial Machinery & Supplies & Components",
-      "direction": "down",
+      "industry": "Broadline Retail",
+      "direction": "up",
       "reasons": [
-        "지수 기여 하위"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Hubbell Incorporated (HUBB)",
-          "change_pct": -1.77,
-          "close": 432.31,
-          "value": 159768805.8
+          "name": "Amazon (AMZN)",
+          "change_pct": 1.34,
+          "close": 273.24,
+          "value": 6080449942.2
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "industry": "Semiconductors",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위",
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Micron Technology (MU)",
+          "change_pct": -3.62,
+          "close": 771.03,
+          "value": 17796577425.08
+        },
+        {
+          "name": "Advanced Micro Devices (AMD)",
+          "change_pct": -3.43,
+          "close": 487.62,
+          "value": 7335939526.9
+        },
+        {
+          "name": "Marvell Technology (MRVL)",
+          "change_pct": -5.9,
+          "close": 164.58,
+          "value": 1899535146.67
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Interactive Media & Services",
+      "direction": "up",
+      "reasons": [
+        "지수 기여 상위"
+      ],
+      "members": [
+        {
+          "name": "Meta Platforms (META)",
+          "change_pct": 1.07,
+          "close": 730.22,
+          "value": 5883199748.96
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "industry": "Electronic Components",
+      "direction": "down",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Coherent Corp. (COHR)",
+          "change_pct": -8.02,
+          "close": 261.73,
+          "value": 1602967022.67
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "Semiconductor Materials & Equipment",
+      "direction": "down",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "Lam Research (LRCX)",
+          "change_pct": -5.15,
+          "close": 181.28,
+          "value": 1581258659.11
         }
       ]
     }
   ],
   "collect": {
-    "status": "partial",
-    "as_of": "2026-12-22",
-    "collected_at": "2026-12-23T11:46:09+09:00",
+    "status": "ok",
+    "as_of": "2026-12-23",
+    "collected_at": "2026-12-24T06:53:24+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
-    "response": "missing: coverage:1/503",
-    "required_ok": false,
-    "missing": [
-      "coverage:1/503"
-    ],
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
     "empty": "has_data",
-    "checked": 1,
+    "checked": 503,
     "expected": 503
   }
 }

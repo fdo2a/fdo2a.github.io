@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-23 11:45 KST",
-  "report_date": "2026-12-22",
+  "generated": "2026-12-24 06:52 KST",
+  "report_date": "2026-12-23",
   "schema": 2,
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
   "book_state": "ok",
-  "growth_score": -0.015,
-  "inflation_score": 0.637,
-  "growth_diffusion": 0.611,
+  "growth_score": -0.104,
+  "inflation_score": 0.801,
+  "growth_diffusion": 0.5,
   "inflation_diffusion": 1.0,
   "axis_summary": {
     "Labor": {
@@ -47,12 +47,12 @@
     },
     "Activity": {
       "label_ko": "생산·활동",
-      "score": -0.401,
+      "score": -0.668,
       "direction": "악화",
-      "strength": "미미",
-      "breadth_ko": "아홉 중 넷만 악화, 둘은 보합, 셋은 반대",
-      "support": 4,
-      "improving": 5,
+      "strength": "완만",
+      "breadth_ko": "아홉 중 다섯이 악화, 둘은 보합, 둘은 반대",
+      "support": 5,
+      "improving": 3,
       "total": 9,
       "leaders": [
         {
@@ -111,11 +111,11 @@
     },
     "Inflation": {
       "label_ko": "물가",
-      "score": 0.637,
+      "score": 0.801,
       "direction": "재가속",
       "strength": "완만",
-      "breadth_ko": "여섯 중 셋이 재가속, 셋은 교착",
-      "support": 3,
+      "breadth_ko": "여섯 중 다섯이 재가속, 하나는 교착",
+      "support": 5,
       "improving": 6,
       "total": 6,
       "leaders": [
@@ -148,9 +148,9 @@
   },
   "axis_scores": {
     "Labor": 0.644,
-    "Activity": -0.401,
+    "Activity": -0.668,
     "Consumption": -0.287,
-    "Inflation": 0.637
+    "Inflation": 0.801
   },
   "indicators": [
     {
@@ -386,24 +386,24 @@
       "fred_id": "DGORDER",
       "transform": "mom_pct",
       "units": "%",
-      "direction": "개선",
-      "strength": "완만",
+      "direction": "보합",
+      "strength": "미미",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 0.793,
-      "signed_z": 0.793,
-      "actual": 0.24,
-      "previous": 2.02,
-      "ref_period": "2026-10-01",
+      "momentum_z": -0.185,
+      "signed_z": -0.185,
+      "actual": -1.64,
+      "previous": 0.07,
+      "ref_period": "2026-11-01",
       "vs_prev": "악화",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": -0.851,
-        "recent_avg": 0.799
+        "prior_avg": 0.531,
+        "recent_avg": 0.147
       },
-      "trend_cell_ko": "개선(완만) · 3개월 평균 -0.85% → +0.80%",
-      "is_new": false
+      "trend_cell_ko": "보합 · 3개월 평균 +0.53% → +0.15%",
+      "is_new": true
     },
     {
       "name": "New Home Sales",
@@ -414,24 +414,24 @@
       "fred_id": "HSN1F",
       "transform": "level",
       "units": "K",
-      "direction": "보합",
-      "strength": "미미",
+      "direction": "악화",
+      "strength": "뚜렷",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 0.235,
-      "signed_z": 0.235,
-      "actual": 701.0,
-      "previous": 614.0,
-      "ref_period": "2026-10-01",
-      "vs_prev": "개선",
+      "momentum_z": -1.198,
+      "signed_z": -1.198,
+      "actual": 562.0,
+      "previous": 632.0,
+      "ref_period": "2026-11-01",
+      "vs_prev": "악화",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 653.333,
-        "recent_avg": 665.0
+        "prior_avg": 663.0,
+        "recent_avg": 603.0
       },
-      "trend_cell_ko": "보합 · 3개월 평균 653K → 665K",
-      "is_new": false
+      "trend_cell_ko": "악화(뚜렷) · 3개월 평균 663K → 603K",
+      "is_new": true
     },
     {
       "name": "Existing Home Sales",
@@ -638,24 +638,24 @@
       "fred_id": "PCEPI",
       "transform": "yoy_pct",
       "units": "%",
-      "direction": "교착",
-      "strength": "미미",
+      "direction": "재가속",
+      "strength": "완만",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 0.191,
-      "signed_z": 0.191,
-      "actual": 3.84,
-      "previous": 3.67,
-      "ref_period": "2026-10-01",
-      "vs_prev": "상승",
+      "momentum_z": 0.646,
+      "signed_z": 0.646,
+      "actual": 3.75,
+      "previous": 3.9,
+      "ref_period": "2026-11-01",
+      "vs_prev": "하락",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 3.549,
-        "recent_avg": 3.656
+        "prior_avg": 3.431,
+        "recent_avg": 3.784
       },
-      "trend_cell_ko": "교착 · 3개월 평균 3.55% → 3.66%",
-      "is_new": false
+      "trend_cell_ko": "재가속(완만) · 3개월 평균 3.43% → 3.78%",
+      "is_new": true
     },
     {
       "name": "Core PCE YoY",
@@ -666,24 +666,24 @@
       "fred_id": "PCEPILFE",
       "transform": "yoy_pct",
       "units": "%",
-      "direction": "교착",
-      "strength": "미미",
+      "direction": "재가속",
+      "strength": "완만",
       "polarity": 1,
       "window": 3,
-      "momentum_z": 0.231,
-      "signed_z": 0.231,
-      "actual": 3.26,
-      "previous": 3.14,
-      "ref_period": "2026-10-01",
+      "momentum_z": 0.758,
+      "signed_z": 0.758,
+      "actual": 3.41,
+      "previous": 3.32,
+      "ref_period": "2026-11-01",
       "vs_prev": "상승",
       "trend": {
         "window": 3,
         "label_ko": "3개월 평균",
-        "prior_avg": 3.066,
-        "recent_avg": 3.15
+        "prior_avg": 3.032,
+        "recent_avg": 3.304
       },
-      "trend_cell_ko": "교착 · 3개월 평균 3.07% → 3.15%",
-      "is_new": false
+      "trend_cell_ko": "재가속(완만) · 3개월 평균 3.03% → 3.30%",
+      "is_new": true
     },
     {
       "name": "Michigan 1-Yr Inflation Exp",
@@ -854,11 +854,324 @@
       "is_new": false
     }
   ],
-  "new_releases": [],
+  "new_releases": [
+    "Durable Goods Orders MoM",
+    "New Home Sales",
+    "PCE Price Index YoY",
+    "Core PCE YoY"
+  ],
   "anatomy_releases": [],
   "introduced": [],
   "introduced_since": {},
-  "headline_releases": [],
+  "headline_releases": [
+    {
+      "key": "pce",
+      "label": "개인소비지출(PCE)",
+      "tier": 1,
+      "agency": "BEA",
+      "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index",
+      "role": "scored",
+      "primary": "Core PCE YoY",
+      "max_abs_z": 0.758,
+      "indicators": [
+        {
+          "name": "PCE Price Index YoY",
+          "axis": "Inflation",
+          "actual": 3.75,
+          "previous": 3.9,
+          "ref_period": "2026-11-01",
+          "momentum_z": 0.646,
+          "fred_id": "PCEPI",
+          "transform": "yoy_pct",
+          "units": "%"
+        },
+        {
+          "name": "Core PCE YoY",
+          "axis": "Inflation",
+          "actual": 3.41,
+          "previous": 3.32,
+          "ref_period": "2026-11-01",
+          "momentum_z": 0.758,
+          "fred_id": "PCEPILFE",
+          "transform": "yoy_pct",
+          "units": "%"
+        }
+      ],
+      "components": [],
+      "anatomy": {
+        "release_date": "2026-12-23",
+        "round": "no_registry",
+        "candidates": []
+      },
+      "anatomy_status": "text",
+      "anatomy_reason": "no_registry"
+    },
+    {
+      "key": "new-home-sales",
+      "label": "신규주택 판매",
+      "tier": 2,
+      "agency": "Census",
+      "url": "https://www.census.gov/construction/nrs/pdf/newressales.pdf",
+      "role": "scored",
+      "primary": "New Home Sales",
+      "max_abs_z": 1.198,
+      "indicators": [
+        {
+          "name": "New Home Sales",
+          "axis": "Activity",
+          "actual": 562.0,
+          "previous": 632.0,
+          "ref_period": "2026-11-01",
+          "momentum_z": -1.198,
+          "fred_id": "HSN1F",
+          "transform": "level",
+          "units": "K"
+        }
+      ],
+      "components": [
+        {
+          "label": "재고 개월 수",
+          "fred_id": "MSACSR",
+          "transform": "level",
+          "unit": "개월",
+          "aliases": [
+            "개월",
+            "재고 소진"
+          ],
+          "actual": 10.1,
+          "cite_values": [
+            10.1
+          ],
+          "cite_forms": [
+            [
+              10.1,
+              ""
+            ]
+          ],
+          "text_value": 10.1,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "판매가격 중위값",
+          "fred_id": "MSPNHSUS",
+          "transform": "level",
+          "unit": "달러",
+          "aliases": [
+            "중위",
+            "중간값"
+          ],
+          "actual": 411800,
+          "cite_values": [
+            411800
+          ],
+          "cite_forms": [
+            [
+              411800,
+              ""
+            ]
+          ],
+          "text_value": 411800.0,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "판매 대기 재고",
+          "fred_id": "HNFSEPUSSA",
+          "transform": "level",
+          "unit": "채",
+          "aliases": [
+            "판매 대기",
+            "매물",
+            "판매용 재고"
+          ],
+          "actual": 471000,
+          "cite_values": [
+            471000,
+            471,
+            47.1
+          ],
+          "cite_forms": [
+            [
+              471000,
+              ""
+            ],
+            [
+              471,
+              "천"
+            ],
+            [
+              47.1,
+              "만"
+            ]
+          ],
+          "text_value": 471000.0,
+          "ref_period": "2026-11-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-23",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "재고 개월 수",
+            "fred_id": "MSACSR",
+            "transform": "level",
+            "unit": "개월",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 10.1,
+            "text_ok": true,
+            "text_value": 10.1
+          },
+          {
+            "label": "판매가격 중위값",
+            "fred_id": "MSPNHSUS",
+            "transform": "level",
+            "unit": "달러",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 411800.0,
+            "text_ok": true,
+            "text_value": 411800.0
+          },
+          {
+            "label": "판매 대기 재고",
+            "fred_id": "HNFSEPUSSA",
+            "transform": "level",
+            "unit": "채",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 471.0,
+            "text_ok": true,
+            "text_value": 471000.0
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    },
+    {
+      "key": "durable-goods",
+      "label": "내구재 주문",
+      "tier": 2,
+      "agency": "Census",
+      "url": "https://www.census.gov/manufacturing/m3/adv/pdf/durgd.pdf",
+      "role": "scored",
+      "primary": "Durable Goods Orders MoM",
+      "max_abs_z": 0.185,
+      "indicators": [
+        {
+          "name": "Durable Goods Orders MoM",
+          "axis": "Activity",
+          "actual": -1.64,
+          "previous": 0.07,
+          "ref_period": "2026-11-01",
+          "momentum_z": -0.185,
+          "fred_id": "DGORDER",
+          "transform": "mom_pct",
+          "units": "%"
+        }
+      ],
+      "components": [
+        {
+          "label": "운송 제외",
+          "fred_id": "ADXTNO",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "운송 제외",
+            "수송 제외",
+            "운송장비 제외"
+          ],
+          "actual": -0.2,
+          "cite_values": [
+            -0.2
+          ],
+          "cite_forms": [
+            [
+              -0.2,
+              ""
+            ]
+          ],
+          "text_value": -0.2,
+          "ref_period": "2026-11-01"
+        },
+        {
+          "label": "국방 제외",
+          "fred_id": "ADXDNO",
+          "transform": "mom_pct",
+          "unit": "%",
+          "aliases": [
+            "국방 제외",
+            "방산 제외"
+          ],
+          "actual": -2.1,
+          "cite_values": [
+            -2.1
+          ],
+          "cite_forms": [
+            [
+              -2.1,
+              ""
+            ]
+          ],
+          "text_value": -2.1,
+          "ref_period": "2026-11-01"
+        }
+      ],
+      "anatomy": {
+        "release_date": "2026-12-23",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "운송 제외",
+            "fred_id": "ADXTNO",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -0.24331650981861408,
+            "text_ok": true,
+            "text_value": -0.2
+          },
+          {
+            "label": "국방 제외",
+            "fred_id": "ADXDNO",
+            "transform": "mom_pct",
+            "unit": "%",
+            "round_ok": true,
+            "reason": "ok",
+            "observation": "2026-11-01",
+            "changed": [
+              "current",
+              "previous"
+            ],
+            "fred_value": -2.125453763334373,
+            "text_ok": true,
+            "text_value": -2.1
+          }
+        ]
+      },
+      "anatomy_status": "complete",
+      "anatomy_reason": null
+    }
+  ],
   "last_seen": {
     "JOLTS Job Openings": [
       "2026-10-01",
@@ -893,12 +1206,12 @@
       -0.12
     ],
     "Durable Goods Orders MoM": [
-      "2026-10-01",
-      0.24
+      "2026-11-01",
+      -1.64
     ],
     "New Home Sales": [
-      "2026-10-01",
-      701.0
+      "2026-11-01",
+      562.0
     ],
     "Existing Home Sales": [
       "2026-11-01",
@@ -929,12 +1242,12 @@
       -0.13
     ],
     "PCE Price Index YoY": [
-      "2026-10-01",
-      3.84
+      "2026-11-01",
+      3.75
     ],
     "Core PCE YoY": [
-      "2026-10-01",
-      3.26
+      "2026-11-01",
+      3.41
     ],
     "Michigan 1-Yr Inflation Exp": [
       "2026-11-01",
@@ -971,8 +1284,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-22",
-    "collected_at": "2026-12-23T11:45:31+09:00",
+    "as_of": "2026-12-23",
+    "collected_at": "2026-12-24T06:52:37+09:00",
     "source": "FRED (macro_metrics)",
     "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
     "required_ok": false,

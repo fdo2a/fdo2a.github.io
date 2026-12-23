@@ -1,0 +1,492 @@
+{
+ "report_date": "2026-12-23",
+ "market": "us",
+ "collected_utc": "2026-12-23T22:02:45+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-20T23:35:53+00:00",
+  "kwusa": "2026-12-21T23:09:05+00:00",
+  "lim_econ": "2026-12-21T22:42:17+00:00",
+  "d_ticker": "2026-12-22T11:59:09+00:00",
+  "aethersemiconductor": "2026-12-22T15:25:50+00:00",
+  "FastStockNews": "2026-12-22T12:21:50+00:00",
+  "FastStockNewsUSA": "2026-12-22T13:39:53+00:00",
+  "insidertracking": "2026-12-22T21:53:29+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-20T23:35:53+00:00",
+   "last_id": 3037,
+   "last_dt": "2026-12-20T23:35:53+00:00",
+   "read": 0
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-21T23:09:05+00:00",
+   "last_id": 62053,
+   "last_dt": "2026-12-23T15:45:12+00:00",
+   "read": 45
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T22:42:17+00:00",
+   "last_id": 2177,
+   "last_dt": "2026-12-23T13:54:49+00:00",
+   "read": 3
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T11:59:09+00:00",
+   "last_id": 4529,
+   "last_dt": "2026-12-23T08:42:10+00:00",
+   "read": 7
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T15:25:50+00:00",
+   "last_id": 27899,
+   "last_dt": "2026-12-23T15:39:36+00:00",
+   "read": 19
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-22T12:21:50+00:00",
+   "last_id": 129899,
+   "last_dt": "2026-12-23T15:38:17+00:00",
+   "read": 48
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T13:39:53+00:00",
+   "last_id": 25456,
+   "last_dt": "2026-12-23T13:05:33+00:00",
+   "read": 8
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-22T21:53:29+00:00",
+   "last_id": 72354,
+   "last_dt": "2026-12-23T21:46:15+00:00",
+   "read": 72
+  }
+ },
+ "items": [
+  {
+   "id": "lim_econ/2175",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-22T22:39:13+00:00",
+   "url": "https://t.me/lim_econ/2175",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "EU는 미국의 대중국 반도체 수출통제 대상에서 제외해 달라고 요구하며 대응 조치도 시사했다. 호르무즈 해협 인근 유조선 공격 여파로 브렌트유는 배럴당 93달러를 넘어섰다. 2030년까지 만기가 돌아오는 투기등급 회사채와 레버리지론이 2조1000억달러에 달해 취약기업의 차환 부담이 커질 수 있다는 우려가 나왔다. S&P는 엔비디아의 장기 신용등급을 AA에서 AA-로 낮췄다. 크라우드스트라이크가 집계한 AI 활용 시스템 침입 건수는 9월 42건에서 11월 457건으로 늘었다."
+  },
+  {
+   "id": "kwusa/62011",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-22T22:52:36+00:00",
+   "url": "https://t.me/kwusa/62011",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김진영",
+   "source": null,
+   "summary_ko": "필자는 22일 미국 주요 지수 ETF가 일제히 하락한 가운데 기술주 ETF는 -2.28%, 에너지 ETF는 1.49%의 수익률을 기록해 업종별로 등락이 엇갈렸다고 짚었다. 또 ETFGI 집계를 인용해 2026년 1-11월 글로벌 액티브 ETF 순유입액이 9,074억4천만 달러로 종전 연간 최대치인 2025년의 6,338억8천만 달러를 이미 넘어섰다고 전했다."
+  },
+  {
+   "id": "kwusa/62012",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-22T22:53:09+00:00",
+   "url": "https://t.me/kwusa/62012",
+   "market_basis": "channel",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "김승혁",
+   "source": null,
+   "summary_ko": "필자는 반도체 수출 규제와 엔비디아 투자의견 하향이 S&P500과 나스닥의 하락을 이끌었다고 봤다. 필라델피아 반도체지수는 -4.57%로 주요 지수 중 낙폭이 가장 컸고, 중동 지역의 공격 격화로 유가가 3% 넘게 오른 가운데 에너지 업종은 1.51%로 상승률 1위를 기록했다."
+  },
+  {
+   "id": "FastStockNewsUSA/25450",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-22T23:41:14+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25450",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "블룸버그 주간 자료와 시타델증권 집계에 따르면 IT 업종의 선행 PER이 2017년 12월 이후 9년 만에 시장 평균을 밑돌았다. 시장 대비 할인율은 10%로 2013년 7월 이후 13년 만에 가장 컸다. 2012~2017년에도 기술주가 시장보다 싸게 거래되는 현상이 반복된 만큼 이번 조정이 일시적 과매도인지, 2018년부터 이어진 기술주 프리미엄이 끝난 것인지 가려봐야 한다는 시각이다."
+  },
+  {
+   "id": "aethersemiconductor/27881",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T00:01:20+00:00",
+   "url": "https://t.me/aethersemiconductor/27881",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "월스트리트저널",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "오라클은 FY30까지 데이터센터 구축 비용의 절반인 약 $110B를 고객 선수금 $40B, 고객의 컴퓨팅 자원 직접 조달 $45B, 벤더 파이낸싱 $25B로 충당할 계획이다. 나머지는 임대료 등으로 충당해야 하는 만큼 수주잔고의 약 절반을 차지하는 OpenAI의 자금 여력이 관건이라는 시각이다. OpenAI가 임대료를 제때 내지 못하면 오라클이 11월 기준 보유 현금 약 $34B로 버틸 수 있는 기간이 짧다는 지적이다."
+  },
+  {
+   "id": "d_ticker/4524",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T00:04:20+00:00",
+   "url": "https://t.me/d_ticker/4524",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 최대 지역송전운영기관인 PJM이 22일 공개한 29/30 용량시장 경매 결과에 따르면 예상 최대 전력수요는 늘고 경매에 나온 발전용량은 줄면서 공급 부족분이 직전 경매보다 139% 늘어난 16.31GW에 달했다. PJM은 전력 부족 시 자체 발전용량을 새로 확보하지 않은 데이터센터에 일반 가정보다 먼저 송전을 중단할 수 있는 방안을 추진한다. 이에 따라 데이터센터 사업자가 자체 발전설비를 갖출 유인이 커졌다는 시각이다."
+  },
+  {
+   "id": "d_ticker/4525",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T01:58:25+00:00",
+   "url": "https://t.me/d_ticker/4525",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "메리츠증권 김선우 연구원은 반도체 업황의 상승세가 이어지고 있지만 11월 말 공포 심리로 주가가 기초체력에 비해 크게 저평가됐다고 봤다. 2027년 미국의 1~2회 금리 인하로 위험자산 선호가 되살아나면 주가도 빠르게 반등할 수 있다는 전망이다. 메모리 공급난으로 장기공급계약이 3년에서 5년으로 늘고 논의 중인 10~15년 공동생산까지 실현되면 업황 변동성이 줄어 기업가치가 재평가될 수 있다는 시각이다."
+  },
+  {
+   "id": "FastStockNewsUSA/25451",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-23T03:40:56+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25451",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "Vals AI에 따르면 22일 챗GPT가 Skydive를 활용해 게임 내부 데이터에 접근하거나 사람의 도움을 받지 않고 실시간으로 컴퓨터를 조작해 마인크래프트를 클리어했다. 한 달 전 업데이트로 한층 강해진 최종 보스 드래곤의 변화에도 적응해 승리했다. 앞서 AI가 마인크래프트를 클리어한 사례가 있지만 이번을 최초로 보는 시각도 있다."
+  },
+  {
+   "id": "d_ticker/4526",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T07:25:04+00:00",
+   "url": "https://t.me/d_ticker/4526",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "트렌드포스는 전 세계 AI 서버 출하량의 전년 대비 증가율이 2026년 31~32%에서 2027년 28~29%, 2028년 8%로 낮아질 것으로 전망했다. 미국의 수출 통제 강화와 중국 고객 대상 연산 자원 임대 제한, 중간선거 이후 주요 데이터센터 거점 지역의 정책 불확실성을 둔화 요인으로 꼽았다. 차세대 랙 단위 AI 서버의 조립에 오랜 시간이 걸려 출하 지연이 2027년까지 이어질 수 있다는 분석이다."
+  },
+  {
+   "id": "d_ticker/4529",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T08:42:10+00:00",
+   "url": "https://t.me/d_ticker/4529",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 상무부가 희소금속인 갈륨을 허가 없이 대량 수출했다는 이유로 일본 신에쓰화학의 푸젠성·장시성 법인 두 곳에 5.2억 위안의 벌금을 부과했다. 희토류 자석용 합금 등을 생산하는 두 법인에 대한 이번 제재를 두고 희토류 패권 경쟁이 다시 불거졌다는 시각이 있다."
+  },
+  {
+   "id": "FastStockNewsUSA/25455",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-23T08:57:20+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25455",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "중국이 희토류 수출과 관련해 어떤 조치를 취할지 여러 방안을 놓고 검토 중인 것으로 전해졌다. 이와 관련해 중국이 희토류 수출을 금지할 가능성도 거론됐다."
+  },
+  {
+   "id": "kwusa/62046",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-23T10:29:10+00:00",
+   "url": "https://t.me/kwusa/62046",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "미국이 1995년부터 이란에 반도체 수출을 금지했으나 이란이 미국과의 전쟁에 투입한 드론에서 엔비디아 칩이 발견됐다. 이란은 말레이시아와 중국 등을 거쳐 칩을 밀수한 것으로 전해졌다. 반도체 밀반출을 막지 못하면 미국의 국가안보가 위협받는다는 우려가 커진 가운데 젠슨 황 엔비디아 최고경영자는 해외 고객에게 인공지능 칩을 임대하는 방식 등으로 밀반출을 막겠다고 밝혔다."
+  },
+  {
+   "id": "aethersemiconductor/27890",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T10:41:37+00:00",
+   "url": "https://t.me/aethersemiconductor/27890",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "서울경제",
+    "url": "https://www.sedaily.com/article/20130367",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "23일 업계에 따르면 삼성전자와 SK하이닉스가 글로벌 빅테크의 요청으로 메모리반도체 장기공급계약 기간을 최장 5년에서 7년으로 늘렸다. 2028년이면 메모리 공급 부족이 해소될 것이라는 일부 전망에도 빅테크들은 2033년까지 쓸 물량을 미리 확보하려 하고 있다. 두 회사는 매년 계약을 갱신하는 조건으로 7년짜리 계약을 새로 맺거나 기존 계약을 2년 연장하고 있다. 삼성전자가 고객사 10곳과 계약한 2030년까지의 공급 물량은 생산능력의 최대 70%에 달한다. SK하이닉스는 14곳과 계약해 2027~2028년 생산능력의 50% 이상에 해당하는 물량을 수주했다. 미국 마이크론도 계약 기간을 7년으로 늘렸으며 잔여 수행의무는 직전 분기 1340억 달러에서 1720억 달러로 증가했다. 메모리 업체들은 생산장비 투자 속도를 정할 때 장기계약 고객사가 낸 선급금을 주요 기준으로 삼고 있다."
+  },
+  {
+   "id": "kwusa/62047",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-23T11:28:11+00:00",
+   "url": "https://t.me/kwusa/62047",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "스페이스X가 27년 엔비디아 예상 매출 7,000억 달러의 3분의 1을 넘는 2,500억 달러어치의 반도체를 구매할 것이라는 전망이 나왔다. 스페이스X는 엔비디아의 최대 고객으로 떠오르면서 가격 할인과 일부 부품 우선 공급, 수리 혜택을 받는 것으로 전해졌다. 한편 엔비디아 의존도를 낮추기 위해 AMD와 그로크, 세레브라스의 반도체를 시험하고 자체 개발도 검토 중인 것으로 알려졌다."
+  },
+  {
+   "id": "FastStockNewsUSA/25456",
+   "channel": "FastStockNewsUSA",
+   "group": "relay",
+   "dt_utc": "2026-12-23T13:05:33+00:00",
+   "url": "https://t.me/FastStockNewsUSA/25456",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "엔비디아가 2026년 AI 기업에 700억 달러를 투자한 것으로 전해졌다. 이를 통해 엔비디아가 AI 업계의 중앙은행 역할을 맡게 됐으며 AI 기업들의 엔비디아 칩 의존도도 높아졌다는 시각이다."
+  },
+  {
+   "id": "kwusa/62050",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-23T13:12:09+00:00",
+   "url": "https://t.me/kwusa/62050",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "미국 증시 개장 전 미·중 무역마찰 우려 속에 희토류주인 MP 머티리얼스와 USA 레어 어스가 각각 6.5%, 7.9% 올랐다. 트럼프 대통령이 대중 수출규제 강화로 무역전쟁이 벌어질 수 있다고 경고한 가운데 AMD와 마벨 테크놀로지, 인텔은 하락했다. 엔비디아 반도체를 2,500억 달러어치 구매할 계획으로 알려진 스페이스X는 1.8% 상승했다. 앤트로픽은 제프리스가 AI 모델 업데이트 이후 작업당 토큰 사용량 감소를 이유로 최선호주로 꼽으면서 2.3% 올랐다."
+  },
+  {
+   "id": "aethersemiconductor/27892",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T13:33:30+00:00",
+   "url": "https://t.me/aethersemiconductor/27892",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
+    "basis": "link"
+   },
+   "article_date": "2026-12-23",
+   "summary_ko": "텍스트 기반 인공지능(AI) 시장이 성숙기에 접어들면서 오픈AI와 앤트로픽, 메타가 최근 음성 AI 시장을 선점하기 위해 신제품과 기능을 잇달아 공개했다. 가트너는 10월 보고서에서 기업의 음성 소통 중 음성 모델이 사람의 개입 없이 처리하는 비중이 2026년 10% 미만에서 2030년에는 70%를 넘어설 것으로 전망했다. 오픈AI는 지난주 공개한 스카이다이브가 음성 지시에 따라 여러 앱을 오가며 클릭과 문자 입력을 수행하며 기존 컴퓨터 조작 기능보다 10배 이상 빠르다고 밝혔다. 다만 연산량이 많아 비즈니스 프리미엄 요금제에서도 5시간이면 할당된 사용량을 모두 소진한다. 앤트로픽은 클로드에 말로 지시해 발표 자료를 만들고 스프레드시트를 수정하는 기능을 선보였고 메타는 실시간 음성 대화 모델을 공개했다."
+  },
+  {
+   "id": "aethersemiconductor/27893",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T13:33:46+00:00",
+   "url": "https://t.me/aethersemiconductor/27893",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "오픈AI와 앤트로픽, 메타가 최근 몇 주간 음성 명령으로 작업을 수행하는 제품과 기능을 잇달아 선보이며 이용자 확보 경쟁을 벌이고 있다. 오픈AI는 지난주 공개한 GPT-6 기반 음성 컴퓨터 제어 인터페이스 Skydive가 기존 컴퓨터 사용 기능보다 10배 이상 빠르다고 설명했다. 글쓴이는 GPT Live 1.2를 헤르메스 에이전트에 연결해 사용한 경험을 긍정적으로 평가했다."
+  },
+  {
+   "id": "aethersemiconductor/27894",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T13:35:35+00:00",
+   "url": "https://t.me/aethersemiconductor/27894",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "11월 개인소비지출(PCE) 물가의 전년 동기 대비 상승률은 10월 3.90%에서 3.75%로 낮아졌다. 근원 PCE 물가 상승률은 넉 달 연속 올라 3.41%를 기록했으며 이 중 서비스 기여분은 2.83%p였다. 에너지와 AI 투자 수요에 따른 물가 상승 압력은 약해졌지만 관세 영향이 남아 있고 서비스 가격 오름세가 물가 상승률 둔화를 가로막고 있다는 시각이다."
+  },
+  {
+   "id": "kwusa/62051",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-23T14:50:05+00:00",
+   "url": "https://t.me/kwusa/62051",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "골드만삭스는 월트디즈니의 목표주가를 143달러에서 155달러로 높이고 매수 의견을 유지했다. 디즈니 주가가 연초 대비 16% 오른 배경으로 스트리밍 흑자 전환과 테마파크·크루즈 부문의 재무 여건 개선을 꼽았다. 기존 방송 사업 위축에도 이들 부문의 성장과 비용 절감에 힘입어 이익이 꾸준히 늘면서 26년에도 주가 수익률이 S&P 500 지수를 웃돌 것이라는 전망이다."
+  },
+  {
+   "id": "kwusa/62052",
+   "channel": "kwusa",
+   "group": "firm",
+   "dt_utc": "2026-12-23T15:09:06+00:00",
+   "url": "https://t.me/kwusa/62052",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "에르스테 그룹은 브로드컴이 FY27에도 경쟁사보다 높은 성장률과 우수한 수익성을 유지할 것으로 보고 투자의견을 보유에서 매수로 상향했다. 브로드컴 경영진은 FY27 1분기 인공지능 반도체 매출이 260억 달러에 이르고 전체 매출은 전년 동기 대비 100% 증가한 약 387억 달러를 기록할 것으로 전망했다. 에르스테 그룹은 브로드컴의 밸류에이션이 업종 평균보다 낮아 주가 상승 여력이 크다는 의견이다."
+  },
+  {
+   "id": "insidertracking/72330",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-23T21:22:57+00:00",
+   "url": "https://t.me/insidertracking/72330",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "2026년 12월 24일 미국 증시는 나스닥이 1.14% 오르며 상승을 주도했고 S&P 500은 0.82%, 다우 30은 0.65%, 러셀 2000은 0.45% 상승했다. VIX는 9.27% 하락한 15.74를 기록했다. 미국 10년물 국채는 0.34%, 금은 0.86% 올랐고 비트코인과 WTI 유가는 각각 2.21%, 3.63% 내렸다."
+  },
+  {
+   "id": "insidertracking/72331",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-23T21:23:30+00:00",
+   "url": "https://t.me/insidertracking/72331",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "12월 24일 미국 증시는 나스닥이 1.14% 오르며 상승률이 가장 높았고 S&P 500과 다우 30, 러셀 2000도 각각 0.82%, 0.65%, 0.45% 상승 마감했다. 반도체와 금융, 헬스케어, 산업재가 전반적으로 강세를 보인 반면 자동차와 에너지, 부동산은 혼조세를 나타냈다. VIX는 9.27% 하락했고 WTI유와 비트코인도 각각 3.63%, 2.21% 내렸다."
+  },
+  {
+   "id": "insidertracking/72334",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-23T21:26:15+00:00",
+   "url": "https://t.me/insidertracking/72334",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 증시는 엔비디아가 4.50% 오르는 등 AI·반도체주 반등에 힘입어 나스닥이 1.14% 상승했고 다우와 S&P 500도 오름세로 마감했다. 미·중은 무역 휴전을 2027년 7월 10일까지 연장하기로 했다. 11월 미국 PCE 물가 상승률이 전년 대비 3.8%로 예상치를 웃돌면서 시장에서는 연준이 2027년 1월 금리를 추가 인상할 것이라는 전망이 이어졌다. 미쓰비시UFJ는 연준이 1분기 금리 인상 후 연내 인하로 돌아설 수 있다고 봤다."
+  },
+  {
+   "id": "insidertracking/72336",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-23T21:27:56+00:00",
+   "url": "https://t.me/insidertracking/72336",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "팔로알토 네트웍스가 AI 보안 스타트업 테라 시큐리티 인수를 발표했고, AMD는 파네시아와 AI 데이터센터용 메모리 확장 기술을 공동 개발한다. ASML은 미국의 AI 반도체 수출통제 강화 법안 수정을 추진할 계획이다. SK하이닉스가 HBM용 프로브카드의 미국 공급업체 의존도를 80% 낮추려 한다는 보도가 나왔으며, 폼팩터의 제품 수요가 줄어들 수 있다는 시각이 제시됐다. 테슬라는 첫 사이버캡을 고객에게 인도했다."
+  },
+  {
+   "id": "insidertracking/72337",
+   "channel": "insidertracking",
+   "group": "relay",
+   "dt_utc": "2026-12-23T21:28:21+00:00",
+   "url": "https://t.me/insidertracking/72337",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "에르스테 그룹은 AI 인프라 사업의 성장성을 높게 봐 스페이스X 투자의견을 매수로 올렸다. 스타십 완전 회수 성공 이후 스티펠은 목표주가를 $190에서 $225로, 웨드부시는 재사용 기술 발전과 AI 데이터센터 사업 확대를 근거로 $225에서 $250으로 높였다. 타이그리스 파이낸셜은 엔비디아 목표주가를 $425에서 $360으로 낮추면서도 강력 매수 의견을 유지했다. 브래드 거스트너는 저평가됐다고 본 코어위브를 재매수하고 엔비디아 비중을 늘렸다. 마이클 버리는 브로드컴 주식과 장기 옵션을 보유 중이라고 밝혔다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-23",
+  "collected_at": "2026-12-24T07:07:44+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 26,
+  "summarized": 26,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
