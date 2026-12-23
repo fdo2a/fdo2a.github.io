@@ -3,81 +3,46 @@
  "market": "kr",
  "span": "daily",
  "report_date": "2026-12-22",
- "status": "none",
- "reason": "schema_invalid",
+ "status": "error",
+ "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-22T11:32:53+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-23T14:06:26+00:00",
  "cutoff_at": "2026-12-22T20:00:00+09:00",
  "model": {
   "extract": "gpt-6.3-astra",
   "verify": "gpt-6.3-astra"
  },
  "prompt_version": "2026-12-21.1",
- "market_snapshot": {
-  "path": "kr/data/kr_market_data.json",
-  "commit": "65b6cf36311ffbe889dea78053dfda6183ab83d7",
-  "sha256": "9a9d6ea863c2d516844f52d98ed012647d12407a2052d2f2a80dcecb59a20b84",
-  "extra": {
-   "kr_econ.json": "9af208e433486450f2f6e0b2f4ea57a52cb60a014d7c16c39fe78f9dde4a3278",
-   "kr_flows.json": "0488dbda42ce697385dcb173c3e04ef222956629073911240740943e0977473a",
-   "kr_session.json": "58282c013e17720a7279eee095a2bcdc0369a3d6dfdd333065964a0cd2902b9d"
-  }
- },
+ "market_snapshot": null,
  "counts": {
-  "harvest": 598,
-  "candidates": 1,
+  "harvest": 17,
+  "candidates": 2,
   "articles": [
-   6
+   1,
+   2
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "discovery": "truncated",
   "hosts": {
-   "nocut": "ok",
-   "dailian": "ok",
-   "edaily": "ok",
-   "aju": "ok",
    "chosun": "ok",
-   "etnews": "ok"
+   "yna": "blocked:robots",
+   "fnnews": "ok",
+   "newsis": "ok"
   },
   "notes": [
-   "discover:598"
+   "discover:17"
   ],
   "source": "naver",
-  "source_switch": "",
-  "jev": {
-   "status": "ok",
-   "checked": 6,
-   "opposed": 0
-  },
-  "tokens": {
-   "in": 107291,
-   "out": 4353
-  },
-  "grounded": {
-   "claims": "2/2",
-   "pairs": "1/1",
-   "obs": "5/5"
-  },
-  "verified": {
-   "pairs": 1,
-   "claims": 2,
-   "obs": 5,
-   "strict_pairs": 1,
-   "same_statistic_dropped": 0,
-   "topic": true
-  }
+  "source_switch": ""
  },
  "event": {
-  "topic_ko": "외국인·한국인 부부의 18억3000만원 아파트 매수자금 대여자",
-  "query": "외국인 543건 적발",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "issues"
- ],
- "content_hash": "e3f8d347ebb08dd4"
+ "content_hash": "5b2b3e3049ae1217"
 }
