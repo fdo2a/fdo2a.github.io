@@ -189,7 +189,24 @@
     },
     "MU": {
       "cik": "0000723125",
-      "events": [],
+      "events": [
+        {
+          "rcept_no": "0001104659-26-140314",
+          "date": "2026-12-23",
+          "title": "DEFA14A",
+          "corp": "MICRON TECHNOLOGY INC",
+          "filer": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926140314/tm2632310d1_defa14a.htm",
+          "form": "DEFA14A",
+          "items": [],
+          "accepted_et": "2026-12-23 03:01:08 ET",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false,
+          "notable": false
+        }
+      ],
       "axes": [],
       "confirmed_count": 0,
       "notable_count": 0
