@@ -1,12 +1,68 @@
 {
  "section": "jp-weekly",
  "date": "2026-12-18",
- "request_id": "jp-weekly-2026-12-18-324d9b10859b",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-21T11:40:06Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "jp-weekly-2026-12-18-391e9278f0f5",
+ "draft_sha": "ba002c5b2d7db08f83eb17198b3d419c401e52f2",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 4,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 4,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 9,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "내구재 가격도 빨라지고 있다고 분석했다."
+  },
+  {
+   "kind": "번역투",
+   "quote": "환율이 안정되면 속도가 더 신중해질 수 있다."
+  },
+  {
+   "kind": "번역투",
+   "quote": "원금 손실 위험이 작은 개인향 국채"
+  }
+ ],
+ "recorded_at": "2026-12-23T13:51:49Z",
+ "facts_done": true,
+ "final_sha256": "ae101542d88123e9dbd87632baff442d121d4ae067758a50e9f57b50ae561567",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "두 신호를 일본 경기 둔화의 독립적인 증거로 보기 어렵다.",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "순매도가 귀환 쪽이다.",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "임대료가 그만큼 늘지 않으면",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
