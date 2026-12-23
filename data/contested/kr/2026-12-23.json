@@ -1,0 +1,361 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-23",
+ "status": "ok",
+ "reason": "",
+ "retryable": false,
+ "attempts": 1,
+ "collected_at": "2026-12-23T14:41:07+00:00",
+ "cutoff_at": "2026-12-23T20:00:00+09:00",
+ "model": {
+  "extract": "gpt-6.3-astra",
+  "verify": "gpt-6.3-astra"
+ },
+ "prompt_version": "2026-12-21.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "af3d2db94fed58398d5aefbb4001b08fa0677bb7",
+  "sha256": "87dc706f3df00e5add729f97b58465d481abfcaa8c4e47e5595e4a2a84fb75f9",
+  "extra": {
+   "kr_econ.json": "22638730073659798d5e420db08ae5197857b077057a6ae37526a382007c7078",
+   "kr_flows.json": "e4615b0c7c9dabe457d43325ba3d6c28509a19dcb75883ba3c53ca21428fd1ab",
+   "kr_session.json": "4bd9c7ab6197e0205106db4df1d6970075a233b3c18252a03aefc53e5491c84a"
+  }
+ },
+ "counts": {
+  "harvest": 480,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "kbs": "ok",
+   "joongang": "ok",
+   "segye": "ok",
+   "fnnews": "ok"
+  },
+  "notes": [
+   "discover:480"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "jev": {
+   "status": "ok",
+   "checked": 6,
+   "opposed": 0
+  },
+  "tokens": {
+   "in": 290615,
+   "out": 7843
+  },
+  "grounded": {
+   "claims": "2/2",
+   "pairs": "1/1",
+   "obs": "6/6"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 4,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[0]",
+    "edges[1]",
+    "memo[1]",
+    "structure",
+    "variables[1]",
+    "worry.moderate[0]"
+   ],
+   "outcome": "fixed",
+   "remaining": []
+  }
+ },
+ "event": {
+  "topic_ko": "한국은행의 금리 인상 효과 추정치와 수도권 아파트값 전망의 관계",
+  "query": "서울 하락 금리",
+  "trigger": [
+   "attention"
+  ]
+ },
+ "articles": [
+  {
+   "article_id": "a59c305e024",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8746593",
+   "title": "한은 “금리 인상, 시차 두고 주택 가격 하락 효과”",
+   "source": "KBS",
+   "wire": "",
+   "published_at": "2026-12-23T19:19:22+09:00",
+   "origin_group": "pub:kbs"
+  },
+  {
+   "article_id": "a7378315090",
+   "url": "https://joongang.co.kr/article/25490308",
+   "title": "“수도권 집값, 내년 하반기 6.5% 하락”…세 차례 금리 인상 효과 | 중앙일보",
+   "source": "중앙일보",
+   "wire": "",
+   "published_at": "2026-12-23T19:09:24+09:00",
+   "origin_group": "pub:joongang"
+  },
+  {
+   "article_id": "ae4b6ba8c90",
+   "url": "https://segye.com/newsView/20261223515072?OutUrl=naver",
+   "title": "한은 “금리 0.75%p 인상하면 1년 뒤 서울 아파트값 10.2% 하락 효과”",
+   "source": "세계일보",
+   "wire": "",
+   "published_at": "2026-12-23T19:00:00+09:00",
+   "origin_group": "pub:segye"
+  },
+  {
+   "article_id": "af185a58353",
+   "url": "https://fnnews.com/news/202612231816140884",
+   "title": "기준금리 0.75%p 인상하면 2년 뒤 서울 아파트값 11.3% 떨어진다",
+   "source": "파이낸셜뉴스",
+   "wire": "",
+   "published_at": "2026-12-23T11:00:00+09:00",
+   "origin_group": "pub:fnnews"
+  }
+ ],
+ "issues": [
+  {
+   "issue_id": "i1",
+   "issue_ko": "한국은행이 추정한 수도권 아파트값 6.5% 하락의 의미"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "c1",
+   "article_id": "a7378315090",
+   "issue_id": "i1",
+   "proposition_ko": "한국은행의 금리 인상 효과 추정에 따르면 내년 하반기 수도권 아파트값은 6.5% 하락한다.",
+   "modality": "forecast",
+   "speaker_role": "기타",
+   "speaker_name": "",
+   "evidence": {
+    "kind": "official_doc",
+    "origin": "한국은행 하반기 금융안정보고서",
+    "desc_ko": "한은은 기준금리 인상에 따른 수도권 아파트값 하락 효과를 1년 뒤 6.5%로 추정했다."
+   },
+   "market_obs": [],
+   "market_supported": false,
+   "credibility": "중간",
+   "credibility_reason_ko": "기사가 전한 공식 문서·발표(한국은행 하반기 금융안정보고서) · 원자료 미확인"
+  },
+  {
+   "claim_id": "c2",
+   "article_id": "ae4b6ba8c90",
+   "issue_id": "i1",
+   "proposition_ko": "한은은 수도권 아파트값 6.5% 하락 추정치가 실제 집값 전망을 뜻하지 않는다고 설명했다.",
+   "modality": "fact",
+   "speaker_role": "전문가",
+   "speaker_name": "한국은행",
+   "evidence": {
+    "kind": "official_doc",
+    "origin": "한국은행 2026년 하반기 금융안정보고서",
+    "desc_ko": "한은은 기준금리의 일괄 인상을 가정하고 주택공급 정책 등 다른 요인을 제외했다."
+   },
+   "market_obs": [],
+   "market_supported": false,
+   "credibility": "중간",
+   "credibility_reason_ko": "기사가 전한 공식 문서·발표(한국은행 2026년 하반기 금융안정보고서) · 원자료 미확인"
+  }
+ ],
+ "pairs": [
+  {
+   "pair_id": "p1",
+   "a": "c1",
+   "b": "c2",
+   "why_ko": "중앙일보는 6.5%를 내년 하반기 하락 전망으로 소개하고, 세계일보는 한은이 실제 집값 전망이라는 해석을 부인했다고 전한다."
+  }
+ ],
+ "observations": [
+  {
+   "obs_id": "o1",
+   "kind": "article",
+   "article_id": "af185a58353",
+   "indicator_ko": "기준금리",
+   "entity": "한국은행",
+   "value": "3.25",
+   "unit": "%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "obs_id": "o2",
+   "kind": "article",
+   "article_id": "ae4b6ba8c90",
+   "indicator_ko": "하반기 기준금리 인상 경로",
+   "entity": "한국은행",
+   "value": "7월·8월·11월 각각 0.25%p 인상",
+   "unit": "%p",
+   "as_of": "2026-12-23"
+  },
+  {
+   "obs_id": "o3",
+   "kind": "article",
+   "article_id": "a59c305e024",
+   "indicator_ko": "가계대출 증가 폭",
+   "entity": "국내 가계",
+   "value": "10월 이후 확대",
+   "unit": "방향",
+   "as_of": "2026-12-23"
+  },
+  {
+   "obs_id": "o4",
+   "kind": "article",
+   "article_id": "a59c305e024",
+   "indicator_ko": "주택가격 상승 기대",
+   "entity": "수도권",
+   "value": "높은 수준 유지",
+   "unit": "수준",
+   "as_of": "2026-12-23"
+  }
+ ],
+ "analysis": {
+  "structure": {
+   "text_ko": "한국은행이 하반기에 기준금리를 세 차례에 걸쳐 3.25%로 올린 상황에서 가계대출 증가와 높은 집값 상승 기대가 매입 수요를 지탱하면 금리 인상에 따른 수도권 아파트값 하락 압력은 약해질 수 있다.",
+   "support": [
+    "c2",
+    "o2",
+    "o3",
+    "o4",
+    "c1",
+    "o1"
+   ]
+  },
+  "variables": [
+   {
+    "var_id": "v1",
+    "name_ko": "기준금리 수준과 인상 시점",
+    "obs": [
+     "o1",
+     "o2"
+    ]
+   },
+   {
+    "var_id": "v2",
+    "name_ko": "하반기 기준금리 누적 인상 폭과 인상 후 금리 수준",
+    "obs": [
+     "o1",
+     "o2"
+    ]
+   },
+   {
+    "var_id": "v3",
+    "name_ko": "가계대출 증가세와 수도권 집값 상승 기대",
+    "obs": [
+     "o3",
+     "o4"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from_var": "v1",
+    "to_var": "v2",
+    "condition_ko": "한국은행이 7월·8월·11월에 기준금리를 각각 0.25%포인트 올렸다.",
+    "direction_ko": "하반기 누적 인상 폭은 0.75%포인트로 커졌고 기준일 현재 기준금리는 3.25%다.",
+    "support": [
+     "o1",
+     "o2"
+    ]
+   },
+   {
+    "from_var": "v2",
+    "to_var": "outcome",
+    "condition_ko": "한국은행이 기준금리를 한 번에 올린다고 가정하고 주택공급 정책 등 다른 요인을 제외한다.",
+    "direction_ko": "한국은행은 기준금리 인상이 1년 뒤 수도권 아파트값을 6.5% 낮추는 효과가 있다고 추정한다.",
+    "support": [
+     "c2",
+     "c1"
+    ]
+   },
+   {
+    "from_var": "v3",
+    "to_var": "outcome",
+    "condition_ko": "가격 상승을 기대하는 가계가 늘어난 대출을 주택 매입에 쓴다.",
+    "direction_ko": "매입 수요가 늘어 금리 인상에 따른 집값 하락 압력이 약해진다.",
+    "support": [
+     "c2",
+     "o3",
+     "o4"
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "text_ko": "투자자는 6.5%를 실제 가격 변동률과 비교하기 전에 한은이 제외한 주택공급 정책의 영향을 따로 확인한다.",
+    "support": [
+     "c1",
+     "c2"
+    ]
+   },
+   {
+    "text_ko": "투자자는 한은이 추정한 1년 뒤의 하락 효과를 해석할 때 일괄 인상 가정과 실제 7월·8월·11월의 세 차례 인상을 구분한다.",
+    "support": [
+     "o2",
+     "c1",
+     "c2"
+    ]
+   },
+   {
+    "text_ko": "투자자는 가계대출 증가 폭과 수도권 집값 상승 기대가 함께 낮아지는지를 매입 수요 약화의 판단 기준으로 삼는다.",
+    "support": [
+     "o3",
+     "o4"
+    ]
+   }
+  ],
+  "worry": {
+   "most": [
+    {
+     "text_ko": "투자자가 금리 인상 효과만으로 수도권 아파트값의 실제 하락 폭을 과대평가할 위험이 크다.",
+     "condition_ko": "가계대출 증가 폭이 확대되고 집값 상승 기대가 높은 상황에서 투자자가 다른 가격 결정 요인을 제외한 추정치를 그대로 적용한다.",
+     "support": [
+      "c1",
+      "c2",
+      "o3",
+      "o4"
+     ],
+     "counter_obs": []
+    }
+   ],
+   "moderate": [
+    {
+     "text_ko": "투자자가 금리 인상 효과가 수도권 아파트값에 나타나는 시점을 잘못 판단할 위험이 있다.",
+     "condition_ko": "투자자가 한은의 일괄 인상 가정을 실제 세 차례 인상에 그대로 적용해 마지막 인상일을 기준으로 1년을 계산한다.",
+     "support": [
+      "o2",
+      "c1",
+      "c2"
+     ],
+     "counter_obs": []
+    }
+   ],
+   "unlikely": [
+    {
+     "text_ko": "가계대출 위축과 집값 상승 기대의 급락이 맞물려 수도권 주택 매입 수요가 급감할 위험은 현재 낮다.",
+     "condition_ko": "이 상황이 나타나려면 가계대출 증가세와 가격 상승 기대가 함께 꺾여야 하는데, 현재 대출 증가 폭은 확대됐고 수도권 집값 상승 기대는 높은 수준을 유지한다.",
+     "support": [
+      "o3",
+      "o4"
+     ],
+     "counter_obs": [
+      "o3",
+      "o4"
+     ]
+    }
+   ]
+  }
+ },
+ "content_hash": "c84a704a35e91cba"
+}
