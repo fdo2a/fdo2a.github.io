@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-21",
+  "report_date": "2026-12-22",
   "macro_date": "2026-12-22",
   "horizon": "3-6개월",
   "scores": {
@@ -33,7 +33,7 @@
     "inflation_label": "재가속",
     "name": "비용압박",
     "since": "2026-11-10",
-    "days_held": 30,
+    "days_held": 31,
     "thesis": "성장 점수 -0.015로 보합이다. 고용 지표 개선을 생산·주택 부진과 소비 둔화가 상쇄했다. 가용 지표 기준 물가 점수는 +0.637로 재가속을 가리켜 비용압박 국면을 유지한다. 12월 소비자신뢰 하락과 연말 실질 소매 매출 증가는 수요에 대해 엇갈린 신호를 준다."
   },
   "regime_change_allowed": false,
@@ -68,7 +68,7 @@
       "channel": "12월 고용 사정에 대한 소비자 평가가 악화됐지만 연말 실질 소매 매출은 늘었다. 실질임금과 주택 거래가 줄어 내구재 매출 회복이 지연될 수 있다.",
       "confirm": "ISM 제조업 확장세 강화와 산업생산 반등 또는 10년물 4.5% 하회",
       "since": "2026-08-17",
-      "days_held": 91,
+      "days_held": 92,
       "allowed_directions": [
         0
       ]
@@ -79,7 +79,7 @@
       "channel": "상반기 동결 전망이 맞으면 6월물 내재금리와 목표 범위 중간값의 격차 57bp가 줄며 중단기 국채 가격이 오를 여지가 있다. 30년물 금리는 이틀 연속 5.4%를 넘었다.",
       "confirm": "12월 근원 CPI가 전월비 0.3% 이상이면 재검토하고 30년물이 5.4%를 넘어 5거래일 머물면 장기채 전망을 낮춘다.",
       "since": "2026-12-10",
-      "days_held": 8,
+      "days_held": 9,
       "allowed_directions": [
         0,
         1
@@ -91,7 +91,7 @@
       "channel": "미국과 독일·일본의 2년물 금리차가 한 주간 모두 확대됐다. 미국의 인상 기대가 약해지면 달러 자산의 금리 우위도 줄어들 수 있다.",
       "confirm": "DXY 20일 -3% 이상 하락 또는 FedWatch 인하 확률 재등장 시 비우호, 1월 회의 50bp 인상 가능성이 선물에 나타나면 우호",
       "since": "2026-11-10",
-      "days_held": 30,
+      "days_held": 31,
       "allowed_directions": [
         0
       ]
@@ -102,7 +102,7 @@
       "channel": "WTI 근월물 프리미엄이 한 주 전과 한 달 전보다 커졌다. 중동 수송 차질이 길어져 실제 공급이 줄어드는지가 관건이다.",
       "confirm": "호르무즈 통항 차질 지속과 근월물 프리미엄 추가 확대 또는 운송 정상화",
       "since": "2026-08-17",
-      "days_held": 91,
+      "days_held": 92,
       "allowed_directions": [
         0
       ]
@@ -113,7 +113,7 @@
       "channel": "실질금리가 내려가면 금 보유의 기회비용이 줄어든다. 미국의 긴축 기대와 달러 강세가 이어지면 금 가격은 압박을 받는다.",
       "confirm": "10Y 실질금리(TIPS) 추가 하락 또는 금 20일 수익률 +15% 상회",
       "since": "2026-11-10",
-      "days_held": 30,
+      "days_held": 31,
       "allowed_directions": [
         0
       ]
@@ -124,7 +124,7 @@
       "channel": "마이크론의 내년 고대역폭 메모리 물량이 이미 다 팔렸다는 보도와 다음 분기 매출 전망은 매출 증가를 뒷받침한다. 다만 생산비 상승으로 매출총이익률 개선이 제한돼 단기 주가에는 부담이다.",
       "confirm": "메모리 계약가격 상승세 둔화나 마이크론 매출총이익률 하락 시 재검토",
       "since": "2026-08-17",
-      "days_held": 91,
+      "days_held": 92,
       "allowed_directions": [
         0,
         1
@@ -136,7 +136,7 @@
       "channel": "장기금리 상승은 데이터센터 건설 자금조달 부담을 높인다. 수출규제 강화가 광모듈 발주에 미칠 영향은 아직 불분명하다.",
       "confirm": "30년물 5.4% 상회 또는 대형 클라우드 사업자의 4분기 설비투자 전망과 공사 재개 여부",
       "since": "2026-08-17",
-      "days_held": 91,
+      "days_held": 92,
       "allowed_directions": [
         0
       ]
@@ -144,8 +144,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-21",
-    "collected_at": "2026-12-23T09:49:36+09:00",
+    "as_of": "2026-12-22",
+    "collected_at": "2026-12-23T10:48:18+09:00",
     "source": "macro_metrics.json + macro.json",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -179,5 +179,5 @@
       }
     }
   },
-  "collection_run": "51211696324-1"
+  "collection_run": "51221546081-1"
 }
