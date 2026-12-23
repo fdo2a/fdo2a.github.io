@@ -1,0 +1,25 @@
+A. one-session changes 12/22 close -> 12/23 close (12/22 from commit 21c30ef; market_data pct is vs 12/21)
+  S&P 500: 7318.0698 (2026-12-22) -> 7378.4399 (2026-12-23) = +0.825%  [file pct +0.398%, file prev 7349.1602]
+  Nasdaq: 24745.9805 (2026-12-22) -> 25028.9629 (2026-12-23) = +1.144%  [file pct +0.047%, file prev 25017.2793]
+  Russell 2000: 2676.8665 (2026-12-22) -> 2688.7798 (2026-12-23) = +0.445%  [file pct -0.255%, file prev 2695.6599]
+  Technology: 164.7400 (2026-12-22) -> 166.8100 (2026-12-23) = +1.257%  [file pct -1.056%, file prev 168.5900]
+  Nvidia: 134.9300 (2026-12-22) -> 140.8100 (2026-12-23) = +4.358%  [file pct -0.445%, file prev 141.4400]
+  Micron: 773.9150 (2026-12-22) -> 771.0300 (2026-12-23) = -0.373%  [file pct -3.621%, file prev 800.0000]
+  Seagate: 588.9500 (2026-12-22) -> 606.1100 (2026-12-23) = +2.914%  [file pct -0.911%, file prev 611.6800]
+  Western Digital: 351.5000 (2026-12-22) -> 362.6200 (2026-12-23) = +3.164%  [file pct -1.045%, file prev 366.4500]
+  Marvell: 161.5300 (2026-12-22) -> 164.5800 (2026-12-23) = +1.888%  [file pct -5.901%, file prev 174.9000]
+  Coherent: 248.6300 (2026-12-22) -> 261.7300 (2026-12-23) = +5.269%  [file pct -8.016%, file prev 284.5400]
+  Lumentum: 632.8700 (2026-12-22) -> 643.9900 (2026-12-23) = +1.757%  [file pct -6.503%, file prev 688.7800]
+  GE Vernova: 799.2000 (2026-12-22) -> 814.7700 (2026-12-23) = +1.948%  [file pct -0.900%, file prev 822.1700]
+  Vertiv: 181.7100 (2026-12-22) -> 186.9700 (2026-12-23) = +2.895%  [file pct -4.157%, file prev 195.0800]
+  optics EW 1-session +2.971%, minus S&P +2.146%p, minus Nvidia -1.386%p
+  storage EW 1-session +3.039%, Micron minus storage -3.411%p
+B. optics interim 12/22 close -> 12/23 close (hypothesis us-2026-12-22-export-bill-optics-derisking; deadline 12/31 close)
+  EW +2.971% - S&P +0.825% = +2.146%p (criterion +/-10.13%p); vs Nvidia -1.386%p
+C. Micron interim 12/18 close -> 12/23 close (hypothesis us-2026-12-18-micron-margin-plateau-vs-positioning; deadline 12/24 close)
+  Micron 806.3700->771.0300 = -4.383%; S&P 7301.3301->7378.4399 = +1.056%; gap -5.439%p (criterion +/-7.27%p)
+  Seagate -1.216%, WDC -0.679%, EW -0.948%; Micron minus storage -3.435%p; |S&P cum| 1.056% (<5%)
+D. threshold for new hypothesis: mean |1-session Nvidia - S&P 500| over 60 sessions ending 2026-12-23
+  window 2026-09-30..2026-12-23 n=60 mean 2.743%p median 1.901%p
+  12/23 gap +3.533%p; 12/22 gap -4.180%p
+  sessions used (last 8): ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23']
