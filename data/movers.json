@@ -1,67 +1,10 @@
 {
-  "report_date": "2026-12-22",
+  "report_date": "2026-12-21",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
-      "industry": "Semiconductors",
-      "direction": "down",
-      "reasons": [
-        "지수 기여 하위",
-        "이상 등락"
-      ],
-      "members": [
-        {
-          "name": "Nvidia (NVDA)",
-          "change_pct": -4.6,
-          "close": 134.93,
-          "value": 26841309325.97
-        },
-        {
-          "name": "Broadcom (AVGO)",
-          "change_pct": -2.71,
-          "close": 388.94,
-          "value": 9407261501.73
-        },
-        {
-          "name": "Advanced Micro Devices (AMD)",
-          "change_pct": -5.8,
-          "close": 475.64,
-          "value": 11694085400.15
-        },
-        {
-          "name": "Marvell Technology (MRVL)",
-          "change_pct": -7.64,
-          "close": 161.53,
-          "value": 3908514404.95
-        },
-        {
-          "name": "Monolithic Power Systems (MPWR)",
-          "change_pct": -7.46,
-          "close": 1418.26,
-          "value": 1257891677.42
-        }
-      ]
-    },
-    {
-      "id": "g2",
-      "industry": "Broadline Retail",
-      "direction": "up",
-      "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "Amazon (AMZN)",
-          "change_pct": 1.19,
-          "close": 272.83,
-          "value": 9985636985.48
-        }
-      ]
-    },
-    {
-      "id": "g3",
       "industry": "Interactive Media & Services",
       "direction": "up",
       "reasons": [
@@ -69,62 +12,56 @@
       ],
       "members": [
         {
-          "name": "Meta Platforms (META)",
-          "change_pct": 1.32,
-          "close": 732.04,
-          "value": 8627816592.67
+          "name": "Alphabet Inc. (Class A) (GOOGL)",
+          "change_pct": 2.72,
+          "close": 290.16,
+          "value": 10977043098.54
+        },
+        {
+          "name": "Alphabet Inc. (Class C) (GOOG)",
+          "change_pct": 2.61,
+          "close": 285.87,
+          "value": 6795901632.92
         }
       ]
     },
     {
-      "id": "g4",
-      "industry": "Technology Hardware, Storage & Peripherals",
+      "id": "g2",
+      "industry": "Semiconductors",
       "direction": "down",
       "reasons": [
-        "이상 등락"
+        "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Sandisk (SNDK)",
-          "change_pct": -6.0,
-          "close": 86.34,
-          "value": 7129765309.13
+          "name": "Advanced Micro Devices (AMD)",
+          "change_pct": -1.54,
+          "close": 504.94,
+          "value": 10079864798.74
         }
       ]
     },
     {
-      "id": "g5",
+      "id": "g3",
       "industry": "Semiconductor Materials & Equipment",
       "direction": "down",
       "reasons": [
-        "이상 등락"
+        "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Lam Research (LRCX)",
-          "change_pct": -5.78,
-          "close": 180.08,
-          "value": 2099097138.94
-        },
-        {
           "name": "Applied Materials (AMAT)",
-          "change_pct": -5.6,
-          "close": 299.95,
-          "value": 2011410522.91
-        },
-        {
-          "name": "KLA Corporation (KLAC)",
-          "change_pct": -5.88,
-          "close": 138.4,
-          "value": 1348562440.13
+          "change_pct": -3.2,
+          "close": 317.75,
+          "value": 2208267175.0
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-22",
-    "collected_at": "2026-12-23T06:53:31+09:00",
+    "as_of": "2026-12-21",
+    "collected_at": "2026-12-23T09:49:31+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
