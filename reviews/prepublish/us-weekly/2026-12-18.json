@@ -1,0 +1,53 @@
+{
+ "section": "us-weekly",
+ "date": "2026-12-18",
+ "request_id": "us-weekly-2026-12-18-99b133e8da9d",
+ "draft_sha": "b32cc6dff462f11ec5fc795e1a6a273b60069bc3",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 6,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "17.4만 건 이하면 약화한다."
+  }
+ ],
+ "recorded_at": "2026-12-23T14:24:33Z",
+ "facts_done": true,
+ "final_sha256": "fcadae8597b4f197848296afa41a0f37310f34b1c31ff5fc1b1bcae3fe14e250",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "다른 공급사가 더 강해야 한다는 조건은 충족했다.",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "사전에 정한 기준에 따라 판단을 유보했다.",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

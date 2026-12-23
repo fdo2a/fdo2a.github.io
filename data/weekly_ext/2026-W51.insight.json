@@ -1,0 +1,650 @@
+{
+ "key": "2026-W51",
+ "start_date": "2026-12-14",
+ "end_date": "2026-12-18",
+ "z_flag": 2.0,
+ "lookback_weeks": 52,
+ "anomalies": [
+  {
+   "name": "Technology",
+   "label": "기술",
+   "group": "sectors",
+   "move": 7.82,
+   "unit": "%",
+   "vol": 4.05,
+   "z": 1.9,
+   "flagged": false
+  },
+  {
+   "name": "Nasdaq",
+   "label": "나스닥",
+   "group": "indices",
+   "move": 5.51,
+   "unit": "%",
+   "vol": 2.99,
+   "z": 1.8,
+   "flagged": false
+  },
+  {
+   "name": "S&P 500 Growth",
+   "label": "S&P 성장주",
+   "group": "indices",
+   "move": 5.02,
+   "unit": "%",
+   "vol": 3.01,
+   "z": 1.7,
+   "flagged": false
+  },
+  {
+   "name": "Natural Gas",
+   "label": "천연가스",
+   "group": "commodities",
+   "move": -10.83,
+   "unit": "%",
+   "vol": 6.87,
+   "z": -1.6,
+   "flagged": false
+  },
+  {
+   "name": "S&P 500",
+   "label": "S&P 500",
+   "group": "indices",
+   "move": 3.33,
+   "unit": "%",
+   "vol": 2.21,
+   "z": 1.5,
+   "flagged": false
+  },
+  {
+   "name": "EUR/USD",
+   "label": "유로·달러",
+   "group": "fx",
+   "move": -1.1,
+   "unit": "%",
+   "vol": 0.79,
+   "z": -1.4,
+   "flagged": false
+  },
+  {
+   "name": "DXY",
+   "label": "달러지수",
+   "group": "fx",
+   "move": 0.91,
+   "unit": "%",
+   "vol": 0.76,
+   "z": 1.2,
+   "flagged": false
+  },
+  {
+   "name": "Utilities",
+   "label": "유틸리티",
+   "group": "sectors",
+   "move": 2.77,
+   "unit": "%",
+   "vol": 2.49,
+   "z": 1.1,
+   "flagged": false
+  },
+  {
+   "name": "30Y",
+   "label": "30년물",
+   "group": "yields",
+   "move": 9.3,
+   "unit": "bp",
+   "vol": 8.5,
+   "z": 1.1,
+   "flagged": false
+  },
+  {
+   "name": "Communication Services",
+   "label": "커뮤니케이션",
+   "group": "sectors",
+   "move": 2.71,
+   "unit": "%",
+   "vol": 2.87,
+   "z": 0.9,
+   "flagged": false
+  },
+  {
+   "name": "10Y",
+   "label": "10년물",
+   "group": "yields",
+   "move": 8.8,
+   "unit": "bp",
+   "vol": 10.3,
+   "z": 0.9,
+   "flagged": false
+  },
+  {
+   "name": "Real Estate",
+   "label": "부동산",
+   "group": "sectors",
+   "move": 1.68,
+   "unit": "%",
+   "vol": 2.12,
+   "z": 0.8,
+   "flagged": false
+  },
+  {
+   "name": "USD/KRW",
+   "label": "원·달러",
+   "group": "fx",
+   "move": 1.26,
+   "unit": "%",
+   "vol": 1.51,
+   "z": 0.8,
+   "flagged": false
+  },
+  {
+   "name": "Brent",
+   "label": "브렌트",
+   "group": "commodities",
+   "move": 6.3,
+   "unit": "%",
+   "vol": 7.65,
+   "z": 0.8,
+   "flagged": false
+  },
+  {
+   "name": "Consumer Discretionary",
+   "label": "경기소비재",
+   "group": "sectors",
+   "move": 2.08,
+   "unit": "%",
+   "vol": 2.85,
+   "z": 0.7,
+   "flagged": false
+  },
+  {
+   "name": "5Y",
+   "label": "5년물",
+   "group": "yields",
+   "move": 7.8,
+   "unit": "bp",
+   "vol": 11.6,
+   "z": 0.7,
+   "flagged": false
+  },
+  {
+   "name": "Dow",
+   "label": "다우",
+   "group": "indices",
+   "move": 1.19,
+   "unit": "%",
+   "vol": 2.02,
+   "z": 0.6,
+   "flagged": false
+  },
+  {
+   "name": "Russell 2000",
+   "label": "러셀 2000",
+   "group": "indices",
+   "move": 1.55,
+   "unit": "%",
+   "vol": 2.57,
+   "z": 0.6,
+   "flagged": false
+  },
+  {
+   "name": "Industrials",
+   "label": "산업재",
+   "group": "sectors",
+   "move": 1.5,
+   "unit": "%",
+   "vol": 2.45,
+   "z": 0.6,
+   "flagged": false
+  },
+  {
+   "name": "Materials",
+   "label": "소재",
+   "group": "sectors",
+   "move": -1.81,
+   "unit": "%",
+   "vol": 2.84,
+   "z": -0.6,
+   "flagged": false
+  },
+  {
+   "name": "WTI",
+   "label": "WTI",
+   "group": "commodities",
+   "move": 5.08,
+   "unit": "%",
+   "vol": 8.44,
+   "z": 0.6,
+   "flagged": false
+  },
+  {
+   "name": "Gold",
+   "label": "금",
+   "group": "commodities",
+   "move": -2.08,
+   "unit": "%",
+   "vol": 3.68,
+   "z": -0.6,
+   "flagged": false
+  },
+  {
+   "name": "S&P 500 Value",
+   "label": "S&P 가치주",
+   "group": "indices",
+   "move": 0.9,
+   "unit": "%",
+   "vol": 1.7,
+   "z": 0.5,
+   "flagged": false
+  },
+  {
+   "name": "Energy",
+   "label": "에너지",
+   "group": "sectors",
+   "move": 2.09,
+   "unit": "%",
+   "vol": 3.96,
+   "z": 0.5,
+   "flagged": false
+  },
+  {
+   "name": "Financials",
+   "label": "금융",
+   "group": "sectors",
+   "move": 1.1,
+   "unit": "%",
+   "vol": 2.26,
+   "z": 0.5,
+   "flagged": false
+  },
+  {
+   "name": "2Y",
+   "label": "2년물",
+   "group": "yields",
+   "move": 5.4,
+   "unit": "bp",
+   "vol": 11.2,
+   "z": 0.5,
+   "flagged": false
+  },
+  {
+   "name": "Health Care",
+   "label": "헬스케어",
+   "group": "sectors",
+   "move": -0.79,
+   "unit": "%",
+   "vol": 2.45,
+   "z": -0.3,
+   "flagged": false
+  },
+  {
+   "name": "USD/JPY",
+   "label": "엔·달러",
+   "group": "fx",
+   "move": 0.29,
+   "unit": "%",
+   "vol": 1.03,
+   "z": 0.3,
+   "flagged": false
+  },
+  {
+   "name": "Consumer Staples",
+   "label": "필수소비재",
+   "group": "sectors",
+   "move": -0.16,
+   "unit": "%",
+   "vol": 2.04,
+   "z": -0.1,
+   "flagged": false
+  }
+ ],
+ "regime": {
+  "curve": "베어 스티프닝",
+  "d2y_bp": 5.4,
+  "d10y_bp": 8.8,
+  "d2s10s_bp": 3.4,
+  "corr": {
+   "now": 0.54,
+   "prev": 0.39,
+   "window": 20
+  },
+  "growth_minus_value": 4.11,
+  "nasdaq_minus_russell": 3.96,
+  "sector_best": {
+   "name": "기술",
+   "pct": 7.82
+  },
+  "sector_worst": {
+   "name": "소재",
+   "pct": -1.81
+  },
+  "sector_spread": 9.62,
+  "jgb2y_bp": 7.4,
+  "usjp_2y_spread_chg_bp": -2.0,
+  "dxy_pct": 0.9146,
+  "usdjpy_pct": 0.2931
+ },
+ "positioning": [
+  {
+   "code": "097741",
+   "label": "엔 선물",
+   "date": "2026-12-16",
+   "lev_net": -27749,
+   "lev_net_chg": -6865,
+   "pct_3y": 63,
+   "nc_net": 4824
+  },
+  {
+   "code": "042601",
+   "label": "미 2년물 선물",
+   "date": "2026-12-16",
+   "lev_net": -1257905,
+   "lev_net_chg": -82817,
+   "pct_3y": 95,
+   "nc_net": -1001271
+  },
+  {
+   "code": "043602",
+   "label": "미 10년물 선물",
+   "date": "2026-12-16",
+   "lev_net": -2539222,
+   "lev_net_chg": 43845,
+   "pct_3y": 3,
+   "nc_net": -673617
+  },
+  {
+   "code": "020601",
+   "label": "미 장기채 선물",
+   "date": "2026-12-16",
+   "lev_net": -140211,
+   "lev_net_chg": -4150,
+   "pct_3y": 97,
+   "nc_net": 4525
+  },
+  {
+   "code": "13874A",
+   "label": "S&P500 E-mini",
+   "date": "2026-12-16",
+   "lev_net": -176284,
+   "lev_net_chg": -17907,
+   "pct_3y": 99,
+   "nc_net": -46234
+  }
+ ],
+ "fed": {
+  "effr": 4.14,
+  "contracts": [
+   {
+    "month": "2027-01",
+    "implied": 4.165,
+    "bp_vs_effr": 2.5,
+    "chg_1w_bp": -0.0
+   },
+   {
+    "month": "2027-02",
+    "implied": 4.35,
+    "bp_vs_effr": 21.0,
+    "chg_1w_bp": 2.0
+   },
+   {
+    "month": "2027-03",
+    "implied": 4.435,
+    "bp_vs_effr": 29.5,
+    "chg_1w_bp": 3.0
+   },
+   {
+    "month": "2027-04",
+    "implied": 4.535,
+    "bp_vs_effr": 39.5,
+    "chg_1w_bp": 3.5
+   },
+   {
+    "month": "2027-05",
+    "implied": 4.61,
+    "bp_vs_effr": 47.0,
+    "chg_1w_bp": 2.5
+   },
+   {
+    "month": "2027-06",
+    "implied": 4.67,
+    "bp_vs_effr": 53.0,
+    "chg_1w_bp": 2.5
+   }
+  ],
+  "next_meeting": "2027-01-27",
+  "following_meeting": "2027-03-17"
+ },
+ "next_week": [
+  {
+   "date": "2026-12-22",
+   "time_kst": "2026-12-22 22:15",
+   "kind": "release",
+   "name_ko": "ADP 민간고용",
+   "watch": ""
+  },
+  {
+   "date": "2026-12-22",
+   "time_kst": "2026-12-23 00:00",
+   "kind": "release",
+   "name_ko": "컨퍼런스보드 소비자신뢰지수",
+   "watch": ""
+  },
+  {
+   "date": "2026-12-22",
+   "time_kst": "2026-12-23 03:00",
+   "kind": "auction",
+   "name_ko": "20-Year 국채 입찰 130억 달러",
+   "watch": "응찰배율과 간접 낙찰 비중"
+  },
+  {
+   "date": "2026-12-23",
+   "time_kst": "2026-12-23 22:30",
+   "kind": "release",
+   "name_ko": "내구재 주문",
+   "watch": "추세 확인"
+  },
+  {
+   "date": "2026-12-23",
+   "time_kst": "2026-12-23 22:30",
+   "kind": "release",
+   "name_ko": "GDP",
+   "watch": "컨센서스 대비 서프라이즈"
+  },
+  {
+   "date": "2026-12-23",
+   "time_kst": "2026-12-23 22:30",
+   "kind": "release",
+   "name_ko": "개인소비지출(PCE)",
+   "watch": "컨센서스 대비 서프라이즈"
+  },
+  {
+   "date": "2026-12-23",
+   "time_kst": "2026-12-24 00:00",
+   "kind": "release",
+   "name_ko": "신규주택 판매",
+   "watch": "추세 확인"
+  },
+  {
+   "date": "2026-12-23",
+   "time_kst": "2026-12-24 01:30",
+   "kind": "auction",
+   "name_ko": "2-Year 국채 입찰 280억 달러",
+   "watch": "응찰배율과 간접 낙찰 비중"
+  },
+  {
+   "date": "2026-12-23",
+   "time_kst": "2026-12-24 03:00",
+   "kind": "auction",
+   "name_ko": "5-Year 국채 입찰 240억 달러",
+   "watch": "응찰배율과 간접 낙찰 비중"
+  },
+  {
+   "date": "2026-12-24",
+   "time_kst": "2026-12-24 22:30",
+   "kind": "release",
+   "name_ko": "신규 실업수당 청구",
+   "watch": "추세 확인"
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-12-14",
+   "S&P 500": {
+    "level": 6984.58,
+    "chg": -1.15,
+    "unit": "%"
+   },
+   "10년물": {
+    "level": 4.849,
+    "chg": -4.4,
+    "unit": "bp"
+   },
+   "달러지수": {
+    "level": 105.912,
+    "chg": 0.38,
+    "unit": "%"
+   },
+   "WTI": {
+    "level": 77.41,
+    "chg": 0.52,
+    "unit": "%"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "S&P 500": {
+    "level": 6893.46,
+    "chg": -1.3,
+    "unit": "%"
+   },
+   "10년물": {
+    "level": 4.831,
+    "chg": -1.8,
+    "unit": "bp"
+   },
+   "달러지수": {
+    "level": 105.788,
+    "chg": -0.12,
+    "unit": "%"
+   },
+   "WTI": {
+    "level": 75.84,
+    "chg": -2.03,
+    "unit": "%"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "S&P 500": {
+    "level": 6974.08,
+    "chg": 1.17,
+    "unit": "%"
+   },
+   "10년물": {
+    "level": 4.889,
+    "chg": 5.8,
+    "unit": "bp"
+   },
+   "달러지수": {
+    "level": 106.588,
+    "chg": 0.76,
+    "unit": "%"
+   },
+   "WTI": {
+    "level": 78.88,
+    "chg": 4.01,
+    "unit": "%"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "S&P 500": {
+    "level": 7196.6,
+    "chg": 3.19,
+    "unit": "%"
+   },
+   "10년물": {
+    "level": 4.995,
+    "chg": 10.6,
+    "unit": "bp"
+   },
+   "달러지수": {
+    "level": 106.039,
+    "chg": -0.52,
+    "unit": "%"
+   },
+   "WTI": {
+    "level": 80.61,
+    "chg": 2.19,
+    "unit": "%"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "S&P 500": {
+    "level": 7301.33,
+    "chg": 1.46,
+    "unit": "%"
+   },
+   "10년물": {
+    "level": 4.981,
+    "chg": -1.4,
+    "unit": "bp"
+   },
+   "달러지수": {
+    "level": 106.474,
+    "chg": 0.41,
+    "unit": "%"
+   },
+   "WTI": {
+    "level": 80.92,
+    "chg": 0.38,
+    "unit": "%"
+   }
+  }
+ ],
+ "fetch_status": {},
+ "calendar_ambiguous": [],
+ "next_events": [
+  {
+   "date": "2026-12-22",
+   "name": "ADP 민간고용",
+   "watch": "민간 고용 증가세",
+   "stake": "고용 둔화와 가계 소득"
+  },
+  {
+   "date": "2026-12-22",
+   "name": "컨퍼런스보드 소비자신뢰지수",
+   "watch": "소비심리 반등 지속 여부",
+   "stake": "가계 수요 둔화 전망"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "내구재 주문",
+   "watch": "기업의 장비 주문",
+   "stake": "설비투자 회복 범위"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "GDP",
+   "watch": "소비와 설비투자 기여도 수정폭",
+   "stake": "내수의 성장 기여도"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "개인소비지출",
+   "watch": "실질 소비와 근원 PCE 물가",
+   "stake": "상반기 정책금리 동결 전망"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "신규주택 판매",
+   "watch": "착공 감소에 이은 판매 부진 여부",
+   "stake": "주택 수요의 금리 민감도"
+  },
+  {
+   "date": "2026-12-24",
+   "name": "신규 실업수당 청구",
+   "watch": "신규 청구 속보와 전주 수정치",
+   "stake": "온라인 접수 차질의 영향"
+  }
+ ]
+}

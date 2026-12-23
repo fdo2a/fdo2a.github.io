@@ -1,0 +1,55 @@
+{
+ "section": "kr-weekly",
+ "date": "2026-12-18",
+ "request_id": "kr-weekly-2026-12-18-b6a0157c2ece",
+ "draft_sha": "f7e8c87476eeb109b3b97bd2e66d410194a47808",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 0,
+ "style_excluded": 1,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-23T13:58:31Z",
+ "facts_done": true,
+ "final_sha256": "d89441b253c846e87b503656da79efba13175cb2571b85c3a86032d69275f002",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "용어",
+   "quote": "추세가 ‘교착’으로 분류돼",
+   "cannot_tell": "가",
+   "route": "style_path",
+   "placed": "protected"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "보도대로 중국 고객사들이 조건 변경을 요구했다면",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "두 판단 모두 실제 매매로 옮기지 않아",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
