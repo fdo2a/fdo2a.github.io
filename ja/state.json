@@ -229,13 +229,13 @@
     "japan/data/news/daily/2026-11-24.json": "b9b9711f03577656ae85c52578c17bca60a3471a",
     "list:japan/daily.json": "cc98454c03dfe66c"
    },
-   "reason": "확인 안 된 인명: 이케다 다카마사",
+   "reason": "확인 안 된 인명: 손정의",
    "renderer": "r4",
-   "rounds": 6,
+   "rounds": 7,
    "source_blob": "a05352005b0efa919a9ae2e4b3021d8b5c2a2a55",
    "status": "held",
    "text_hash": "e495e9a0662cfc22",
-   "updated": "2026-12-19T18:20:44+09:00"
+   "updated": "2026-12-24T00:23:36+09:00"
   },
   "japan/daily/2026-11-25.html": {
    "deps": {
@@ -1125,13 +1125,13 @@
     "link:posts/2026-11-30.html": "1",
     "list:news.json": "6d6cc938d11d8a06"
    },
-   "reason": "확인 안 된 인명: 마스",
+   "reason": "고정 번역 지적 1단위(#11)",
    "renderer": "r4",
-   "rounds": 3,
+   "rounds": 4,
    "source_blob": "362a24168f3f8a1446feacaf748ce7bcca3d058e",
    "status": "held",
    "text_hash": "1de1922cd3359052",
-   "updated": "2026-12-19T16:21:14+09:00"
+   "updated": "2026-12-24T00:23:36+09:00"
   },
   "news/2026-12-01.html": {
    "deps": {
