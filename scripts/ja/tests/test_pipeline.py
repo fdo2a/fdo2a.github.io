@@ -859,6 +859,7 @@ def test_boj_tie_only_in_localized_news_summary_still_counts(tmp_path):
 
 
 @pytest.mark.parametrize('path,affiliation,name,ja', [
+    ('japan/daily/2026-11-24.html', 'GCI자산운용의', '이케다 다카마사 포트폴리오매니저', '池田隆政ポートフォリオマネジャー'),
     ('news/2026-12-04.html', '미쓰비시UFJ모건스탠리 이스마트증권의', '야마다 츠토무 애널리스트', '山田勉アナリスト'),
     ('japan/daily/2026-12-04.html', '모건스탠리', '시라카와 애널리스트', '白川アナリスト'),
 ])
@@ -868,5 +869,5 @@ def test_confirmed_analysts_only_reach_the_approved_article_and_affiliation(path
     batch = [SimpleNamespace(ko=f'{affiliation} {name}는 말했다.')]
     assert P._Page._names(page, batch)['terms'][name] == ja
     assert name not in P._Page._names(page, [SimpleNamespace(ko=f'다른 회사의 {name}')])['terms']
-    page.path = path.replace('12-04', '12-05')
+    page.path = path.split('2026-')[0] + '2026-12-05.html'
     assert name not in P._Page._names(page, batch)['terms']
