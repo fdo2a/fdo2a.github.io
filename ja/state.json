@@ -1846,13 +1846,13 @@
     "link:posts/2026-12-21.html": "1",
     "list:news.json": "8747de2fdcb06ba8"
    },
-   "reason": "고정 번역 지적 1단위(#12)",
+   "reason": "",
    "renderer": "r4",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "38105a830b9bb5d22213fa62c7e80ceb41900924",
-   "status": "held",
+   "status": "published",
    "text_hash": "1e14e532819d46e2",
-   "updated": "2026-12-24T00:15:13+09:00"
+   "updated": "2026-12-24T00:34:42+09:00"
   },
   "news/2026-12-22.html": {
    "deps": {
@@ -1894,13 +1894,13 @@
     "link:posts/2026-12-22.html": "1",
     "list:news.json": "9b99d5499fbf5f8c"
    },
-   "reason": "확인 안 된 인명: 마스",
+   "reason": "",
    "renderer": "r4",
-   "rounds": 1,
+   "rounds": 2,
    "source_blob": "c745945fdbd996ca31c76da602a8781407b9cb84",
-   "status": "held",
+   "status": "published",
    "text_hash": "a32e2199af8b2a12",
-   "updated": "2026-12-24T00:15:13+09:00"
+   "updated": "2026-12-24T00:34:42+09:00"
   },
   "posts/2026-11-16.html": {
    "deps": {
