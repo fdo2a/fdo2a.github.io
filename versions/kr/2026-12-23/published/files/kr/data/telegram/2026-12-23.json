@@ -1,0 +1,351 @@
+{
+ "report_date": "2026-12-23",
+ "market": "kr",
+ "collected_utc": "2026-12-23T09:20:40+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-20T23:35:53+00:00",
+  "kwusa": "2026-12-21T23:09:05+00:00",
+  "lim_econ": "2026-12-21T22:42:17+00:00",
+  "d_ticker": "2026-12-21T22:59:23+00:00",
+  "aethersemiconductor": "2026-12-22T06:16:08+00:00",
+  "FastStockNews": "2026-12-22T09:32:35+00:00",
+  "FastStockNewsUSA": "2026-12-22T09:06:09+00:00",
+  "insidertracking": "2026-12-22T09:55:59+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-20T23:35:53+00:00",
+   "last_id": 3037,
+   "last_dt": "2026-12-20T23:35:53+00:00",
+   "read": 0
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-21T23:09:05+00:00",
+   "last_id": 62043,
+   "last_dt": "2026-12-23T09:14:08+00:00",
+   "read": 35
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T22:42:17+00:00",
+   "last_id": 2175,
+   "last_dt": "2026-12-22T22:39:13+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T22:59:23+00:00",
+   "last_id": 4529,
+   "last_dt": "2026-12-23T08:42:10+00:00",
+   "read": 10
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T06:16:08+00:00",
+   "last_id": 27887,
+   "last_dt": "2026-12-23T07:25:41+00:00",
+   "read": 17
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-22T09:32:35+00:00",
+   "last_id": 129897,
+   "last_dt": "2026-12-23T09:19:54+00:00",
+   "read": 47
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T09:06:09+00:00",
+   "last_id": 25455,
+   "last_dt": "2026-12-23T08:57:20+00:00",
+   "read": 10
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-22T09:55:59+00:00",
+   "last_id": 72311,
+   "last_dt": "2026-12-23T09:09:47+00:00",
+   "read": 73
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27871",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T10:52:04+00:00",
+   "url": "https://t.me/aethersemiconductor/27871",
+   "market_basis": "default",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합인포맥스",
+    "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450891",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "SK이노베이션이 배터리 분리막 자회사 SK아이이테크놀로지(SKIET)를 분사 약 8년 만에 다시 합병한다. SKIET 임시 주주총회에서 의결권을 행사한 주식의 94.5%가 합병안에 찬성했다. SKIET는 2019년 4월 SK이노베이션이 소재사업 부문을 물적분할해 세운 회사로 2021년 5월 유가증권시장에 상장했다. 세계 전기차 수요 둔화와 중국 업체들의 저가 공세로 분리막 사업의 수익성이 떨어져 재무구조 개선이 시급해졌다. 양사는 합병으로 금융비용을 줄이고 중복 업무를 통합하는 한편 분리막 생산과 공급의 효율을 높일 계획이다. SKIET 주주의 주식매수청구권 행사와 채권자 보호 절차를 거쳐 내년 2월 1일 합병하고 같은 달 19일 합병 신주를 상장할 예정이다."
+  },
+  {
+   "id": "aethersemiconductor/27872",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T10:52:30+00:00",
+   "url": "https://t.me/aethersemiconductor/27872",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "미국 의회가 국방수권법과 별도로 MATCH법 조항을 담은 2026년 수출통제 현대화법안을 가결해 대통령에게 송부했다. 법안은 아직 발효되지 않았다. JP모건은 이번 규제가 일본 반도체 장비업체에 악재지만 주당순이익에 미칠 약 15~30%의 영향은 이미 주가에 반영됐다고 봤다. 규제 시행 전 중국 고객사들이 주문을 앞당기면서 단기적으로 수주와 매출이 늘어날 수 있다는 전망도 내놨다."
+  },
+  {
+   "id": "d_ticker/4521",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:51:19+00:00",
+   "url": "https://t.me/d_ticker/4521",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "삼성전자와 브로드컴이 패널레벨패키징(PLP) 공동 개발에 나섰다. 양사가 지난 7월 체결한 2030년까지 2000억 달러 이상 규모의 업무협약이 첨단 패키징 분야에서 첫 결실을 맺었다. 브로드컴은 삼성전자 천안 5공장에서 차세대 AI 칩에 PLP를 적용하는 공정을 검증하고 있다. 삼성전자는 이 공장의 PLP 생산라인을 1개에서 2개로 늘리는 방안도 검토 중인 것으로 전해졌다."
+  },
+  {
+   "id": "aethersemiconductor/27878",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T13:48:31+00:00",
+   "url": "https://t.me/aethersemiconductor/27878",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "SK이노베이션 이사회가 SK인천석유화학 지분 50%를 비톨에 9,190억 원에 매각하는 안을 승인했다. 운영 성과 목표를 달성하면 추가 대금도 받는다. JP모간은 적자를 낸 SK인천석유화학이 모회사보다 높은 P/B 0.6배로 평가된 만큼 수익성이 더 좋은 나머지 정제 자산도 재평가될 여지가 있다고 봤다. 다만 원유 가격 하락에 따른 재고 손실 전망 등을 반영해 이익 추정치를 낮추고 목표주가를 15만 5,000원으로 내렸다."
+  },
+  {
+   "id": "lim_econ/2175",
+   "channel": "lim_econ",
+   "group": "firm",
+   "dt_utc": "2026-12-22T22:39:13+00:00",
+   "url": "https://t.me/lim_econ/2175",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "credit"
+   },
+   "summary_ko": "EU가 미국의 대중국 반도체 수출통제 법안에 대해 적용 면제를 요구했다. 호르무즈 해협 인근 유조선 공격이 격화하면서 브렌트유는 최근 5거래일간 12% 이상 올라 배럴당 93달러를 넘어섰다. 2030년까지 만기가 돌아오는 투기등급 회사채와 레버리지론이 2조1000억달러에 달해 취약기업의 차환 부담이 커질 수 있다는 분석이다. S&P는 엔비디아의 장기 신용등급을 AA에서 AA-로 낮추고 등급 전망을 부정적으로 제시했다. AI를 활용한 시스템 침입은 9월 42건에서 11월 457건으로 늘었다."
+  },
+  {
+   "id": "FastStockNews/129865",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-23T00:15:41+00:00",
+   "url": "https://t.me/FastStockNews/129865",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "트럼프가 중국으로의 인공지능 반도체 수출을 통제하는 법안에 대한 서명을 보류했다. 법안에 서명할지에 대해서는 상황을 좀 더 지켜보겠다는 입장을 밝혔다."
+  },
+  {
+   "id": "FastStockNews/129866",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-23T00:21:54+00:00",
+   "url": "https://t.me/FastStockNews/129866",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "인터엑스가 검사 정확도 99.95%의 AI 기판 검사 기술로 최종 고객사인 삼성전자와 SK하이닉스, 마이크론의 승인을 받았다는 소식이 주가 상승 배경으로 꼽혔다."
+  },
+  {
+   "id": "d_ticker/4525",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T01:58:25+00:00",
+   "url": "https://t.me/d_ticker/4525",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "메리츠증권은 11월 말 급락한 반도체주가 기업 실적과 기초체력에 비해 과도하게 저평가됐다고 봤다. 미국이 12월 금리 인상 이후 2027년 1~2회 금리를 내리면 위험자산 선호가 회복되며 주가가 빠르게 반등할 수 있다는 전망이다. 메모리 공급 부족으로 장기공급계약이 3년에서 5년으로 늘어나는 가운데 구매자가 전액 출자하는 합작법인을 통한 10~15년 공동생산까지 실현되면 업황 변동성이 줄고 반도체 기업의 가치가 재평가될 수 있다는 시각이다."
+  },
+  {
+   "id": "FastStockNews/129875",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-23T02:20:26+00:00",
+   "url": "https://t.me/FastStockNews/129875",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "지디넷코리아",
+    "url": "https://zdnet.co.kr/view/?no=20261223104426",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "와이즈앱 리테일이 한국인 스마트폰 이용자를 표본 조사한 결과, 12월 14~20일 AI 에이전트 앱 피클의 주간 이용자는 전주보다 103만1197명(62.5%) 늘어난 268만1964명으로 추정됐다. 피클의 주간 이용자는 11월 30일~12월 6일 117만2966명에서 3주 만에 약 2.29배로 늘었다. 메타가 12월 10일 국내에 출시한 뮤즈의 주간 이용자는 12월 14~20일 141만3142명으로 전주보다 64.3% 증가했다. 피클 이용자는 2주 연속 뮤즈의 약 1.9배를 유지했다. 같은 기간 에이닷올은 주간 이용자가 전주보다 188.3% 늘어난 114만428명으로 세 앱 중 가장 높은 증가율을 기록했다. 이에 따라 에이닷올 대비 피클의 이용자 수는 전주 4.17배에서 2.35배로 낮아졌다."
+  },
+  {
+   "id": "FastStockNews/129879",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-23T03:14:11+00:00",
+   "url": "https://t.me/FastStockNews/129879",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "플리토는 글로벌 IT기업에 AI 언어 모델 연구·개발용 데이터를 공급하는 계약을 체결했다고 공시했다. 계약 규모는 매출액의 27.25%에 해당하는 98억원이다. 계약 기간은 2026년 12월 22일부터 2027년 5월 11일까지이며 대금은 납품 완료 후 45일 이내에 받는다."
+  },
+  {
+   "id": "aethersemiconductor/27884",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T05:12:38+00:00",
+   "url": "https://t.me/aethersemiconductor/27884",
+   "market_basis": "default",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "조선비즈",
+    "url": "https://biz.chosun.com/industry/company/2026/12/23/FLGADRQTMRFZBDHDHULCQJUFSM/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+    "basis": "link"
+   },
+   "article_date": "2026-12-23",
+   "summary_ko": "정부가 인공지능·정보기술 기업이 자체적으로 축적한 데이터를 회계상 무형자산으로 인정하는 방안을 추진한다. 23일 정치권과 재계에 따르면 정부 고위 관계자는 최근 금융위원회와 소관 기관에 국제회계기준 개정 논의에서 데이터의 자산 인정 필요성을 적극 제기하라고 지시했다. 국제회계기준위원회는 지난달 19일 무형자산 인정 요건을 재검토하고 공시 기준을 개선하기로 했으나 데이터의 자산 인정 여부는 확정하지 않았다. 정부는 기업이 데이터를 자산으로 계상하면 장부상 자산과 자본이 늘고 부채비율이 낮아져 투자 유치에 도움이 될 것으로 기대한다. 다만 거래가격 등 객관적 지표가 부족해 기업이 데이터 가치를 부풀리면 투자자가 기업가치를 오판할 수 있는 만큼 평가 기준과 관리 체계를 마련하는 게 과제다."
+  },
+  {
+   "id": "FastStockNews/129889",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-23T06:40:31+00:00",
+   "url": "https://t.me/FastStockNews/129889",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "제룡전기가 미국 PSE&G에 약 2년간 배전 변압기를 공급하는 계약을 체결했다고 공시했다. 계약액은 614억원으로 매출액의 27.4%에 해당한다. 제룡전기가 관세를 부담하고 PSE&G는 분할 납품 때마다 납품일로부터 30일 이내에 대금을 지급한다."
+  },
+  {
+   "id": "d_ticker/4526",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T07:25:04+00:00",
+   "url": "https://t.me/d_ticker/4526",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "트렌드포스는 글로벌 AI 서버 출하량의 전년 대비 증가율이 2026년 31~32%에서 2027년 28~29%, 2028년 8%로 둔화할 것으로 전망했다. 미국의 수출 통제와 중국 고객 대상 연산 자원 임대 제한, 주요 데이터센터 거점의 주정부 지도부 교체에 따른 정책 불확실성을 둔화 요인으로 꼽았다. 차세대 랙 스케일 AI 서버의 조립에 오랜 시간이 걸려 출하 지연이 2027년까지 이어질 수 있다는 분석이다."
+  },
+  {
+   "id": "aethersemiconductor/27887",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T07:25:41+00:00",
+   "url": "https://t.me/aethersemiconductor/27887",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "트렌드포스는 글로벌 AI 서버 출하량의 전년 대비 증가율이 2026년 31~32%에서 2027년 28~29%, 2028년 8%로 둔화할 것으로 전망했다. 미국의 수출 통제 강화와 중국 고객 대상 컴퓨트 자원 임대 제한, 중간선거 이후 주요 데이터센터 거점의 정책 불확실성을 배경으로 꼽았다. 차세대 랙 스케일 AI 서버의 긴 조립 기간으로 공급 병목이 심해져 2027년까지 출하가 지연될 수 있다는 분석이다."
+  },
+  {
+   "id": "d_ticker/4528",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T08:10:47+00:00",
+   "url": "https://t.me/d_ticker/4528",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "서울경제",
+    "url": "https://www.sedaily.com/article/20130367",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "23일 반도체 업계에 따르면 삼성전자와 SK하이닉스는 2033년까지 메모리 물량을 미리 확보하려는 글로벌 빅테크의 요청에 따라 장기공급계약 기간을 최장 5년에서 7년으로 늘렸다. 두 회사는 매년 계약을 갱신하는 조건으로 7년짜리 계약을 새로 맺거나 기존 5년 계약을 2년 연장하고 있다. 삼성전자가 지난 10월 공개한 장기계약 고객사는 10곳으로, 2030년까지 수주한 물량은 생산능력의 최대 70%에 달한다. SK하이닉스는 고객사 14곳과 계약해 2027~2028년 생산능력의 50% 이상을 채웠다. 미국 마이크론도 18일 공시에서 잔여 계약 물량의 매출 인식 예상 기간을 최장 7년으로 늘렸으며 잔여 수행의무는 전 분기 1340억 달러에서 1720억 달러로 증가했다고 밝혔다. 메모리 업체들은 고객사가 낸 선급금을 주요 기준으로 삼아 생산장비 투자 속도를 조절하고 있다."
+  },
+  {
+   "id": "d_ticker/4529",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-23T08:42:10+00:00",
+   "url": "https://t.me/d_ticker/4529",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "중국 상무부가 갈륨을 허가 없이 대량 수출했다는 이유로 일본 신에쓰화학(4063)의 푸젠성·장시성 법인 두 곳에 5.2억 위안의 벌금을 부과했다. 두 법인 모두 희토류 자석용 합금 등을 생산한다는 점에서 이번 제재를 희토류 주도권 경쟁이 다시 불거진 사례로 보는 시각이 있다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-23",
+  "collected_at": "2026-12-23T18:24:57+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 16,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

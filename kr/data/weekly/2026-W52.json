@@ -1033,7 +1033,6 @@
       }
     },
     "2026-12-23": {
-      "flows": {},
       "industry": {
         "비철금속": 8.34,
         "무역회사와판매업체": 8.25,
@@ -1269,7 +1268,23 @@
         "자동차",
         "항공화물운송과물류",
         "카드"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-12-23": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
+    },
+    "2026-12-21": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
+    },
+    "2026-12-22": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
     }
   }
 }
