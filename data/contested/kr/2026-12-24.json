@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-24T11:00:40+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-24T11:39:06+00:00",
  "cutoff_at": "2026-12-24T20:00:00+09:00",
  "model": {
   "extract": "gpt-6.3-astra",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 586,
+  "harvest": 570,
   "candidates": 1,
   "articles": [
    6
@@ -33,20 +33,19 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
-   "seoul": "ok",
+   "kbs": "ok",
    "mt": "ok",
    "ytn": "short",
    "edaily": "ok",
-   "kbs": "short",
    "aju": "ok",
    "khan": "ok",
    "herald": "ok"
   },
   "notes": [
-   "discover:586"
+   "discover:570"
   ],
   "source": "naver",
   "source_switch": "",
@@ -56,14 +55,14 @@
    "opposed": 0
   },
   "tokens": {
-   "in": 126206,
-   "out": 2480
+   "in": 106846,
+   "out": 2461
   }
  },
  "event": {
-  "topic_ko": "제2차 공공기관 지방이전의 제주 배정과 후속 대책",
+  "topic_ko": "제2차 공공기관 지방이전의 지역별 배정과 후속 지원 대책",
   "query": "공공기관 이전 제주",
   "trigger": []
  },
- "content_hash": "7ad292c9656e542d"
+ "content_hash": "0d6399a2d1fc5314"
 }
