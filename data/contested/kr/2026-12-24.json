@@ -5,9 +5,9 @@
  "report_date": "2026-12-24",
  "status": "error",
  "reason": "fetch_incomplete",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-24T12:57:17+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-24T13:16:28+00:00",
  "cutoff_at": "2026-12-24T20:00:00+09:00",
  "model": {
   "extract": "gpt-6.3-astra",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 519,
+  "harvest": 511,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "discovery": "truncated",
   "hosts": {
    "kbs": "ok",
@@ -45,7 +45,7 @@
    "herald": "ok"
   },
   "notes": [
-   "discover:519"
+   "discover:511"
   ],
   "source": "naver",
   "source_switch": "",
@@ -55,14 +55,14 @@
    "opposed": 0
   },
   "tokens": {
-   "in": 126601,
-   "out": 2616
+   "in": 174458,
+   "out": 2644
   }
  },
  "event": {
-  "topic_ko": "제2차 공공기관 지방이전의 지역별 배정과 지역경제 파급 조건",
+  "topic_ko": "제2차 공공기관 지방이전의 지역별 배정과 후속 지원",
   "query": "공공기관 이전 제주",
   "trigger": []
  },
- "content_hash": "3d6fa7c8c1b4c953"
+ "content_hash": "0e4f9149049de438"
 }
