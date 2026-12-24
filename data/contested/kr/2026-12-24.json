@@ -6,8 +6,8 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-24T11:39:06+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-24T12:18:26+00:00",
  "cutoff_at": "2026-12-24T20:00:00+09:00",
  "model": {
   "extract": "gpt-6.3-astra",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 570,
+  "harvest": 546,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "discovery": "truncated",
   "hosts": {
    "kbs": "ok",
@@ -45,7 +45,7 @@
    "herald": "ok"
   },
   "notes": [
-   "discover:570"
+   "discover:546"
   ],
   "source": "naver",
   "source_switch": "",
@@ -55,14 +55,14 @@
    "opposed": 0
   },
   "tokens": {
-   "in": 106846,
-   "out": 2461
+   "in": 161603,
+   "out": 2411
   }
  },
  "event": {
-  "topic_ko": "제2차 공공기관 지방이전의 지역별 배정과 후속 지원 대책",
+  "topic_ko": "제2차 공공기관 지방이전의 지역별 배정과 후속 지원",
   "query": "공공기관 이전 제주",
   "trigger": []
  },
- "content_hash": "0d6399a2d1fc5314"
+ "content_hash": "5c7e8dfc71d6ed55"
 }
