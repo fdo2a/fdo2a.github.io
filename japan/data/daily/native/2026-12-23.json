@@ -1,0 +1,197 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-23",
+  "titles": {
+    "ja": {
+      "date": "2026-12-23",
+      "title": "日経平均続落、半導体装置株に売り　円は対ドルで小幅安",
+      "headline": "米下院による半導体輸出規制法案の可決を受け、東京市場でも半導体装置株が下落した。日経平均の下落寄与上位以外にも売りが広がった。国債は中期から超長期まで利回りが上昇した。"
+    },
+    "ko": {
+      "date": "2026-12-23",
+      "title": "닛케이지수 연일 하락, 반도체 장비주에 매도세…엔화는 달러 대비 소폭 약세",
+      "headline": "미 하원이 반도체 수출 규제 법안을 가결하면서 도쿄 시장에서도 반도체 장비주가 하락했다. 닛케이지수를 가장 많이 끌어내린 종목 외에도 매도세가 확산됐다. 일본 국채 금리는 중기물부터 초장기물까지 상승했다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/2f66bdbf7be54c7406b2a0c80511c90287fccf39",
+    "news_title": "日経平均は続落、半導体株安で　米中リスクへの警戒も",
+    "news_published": "2026-12-23T16:10:07+09:00",
+    "official_url": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
+    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+    "official_published": "2026-12-23",
+    "brokers": {
+      "broker_nomura_0": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0997/index.html",
+        "published": "2026-12-22T16:30:00+09:00",
+        "modified": "2026-12-22T16:30:00+09:00",
+        "sha256": "073b333cd1758044fe02df8d9084d7ae5f0373a99a91d2e848fb0dc1e0847367"
+      },
+      "broker_nomura_1": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/0996/index.html",
+        "published": "2026-12-21T18:00:00+09:00",
+        "modified": "2026-12-21T18:00:00+09:00",
+        "sha256": "c58f34a87f522e5cdc42030d7f1f4888443e896d0c86f609b72e620baabe5692"
+      },
+      "broker_daiwa_2": {
+        "firm": "daiwa",
+        "url": "https://www.daiwa.jp/market/report/weekly/",
+        "published": "2026-12-21",
+        "modified": "2026-12-21",
+        "sha256": "3600a56a1cf1c22c063b40156b20f3fb7e569a68db6ad4e15da2b1efd4d1394c"
+      },
+      "broker_dir_3": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026266.html",
+        "published": "2026-12-18",
+        "modified": "2026-12-18",
+        "sha256": "9f5260239b9ed287629ba9ff267e58934853c2859403135291b24a8d669a6f5c"
+      },
+      "broker_dir_4": {
+        "firm": "dir",
+        "url": "https://www.dir.co.jp/report/research/economics/japan/20261218_026264.html",
+        "published": "2026-12-18",
+        "modified": "2026-12-18",
+        "sha256": "5418afe27f8e8b32823ef29f5aa1d5293fdb48022e30a514da8e009b053f83ec"
+      },
+      "broker_rakuten_5": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54406",
+        "published": "2026-12-23T16:30:00+09:00",
+        "modified": "2026-12-23T16:30:00+09:00",
+        "sha256": "4cd2060f4e64f61a2128ec186327a17fbd95acd9bb8a7a7ba9a26858383cdc89"
+      },
+      "broker_rakuten_6": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54403",
+        "published": "2026-12-23T08:00:00+09:00",
+        "modified": "2026-12-23T08:00:00+09:00",
+        "sha256": "b923bf59fe5b4145152cbe4164c43bb65c719cc66b5274733e4616aea090b41b"
+      },
+      "broker_monex_7": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30769",
+        "published": "2026-12-23T16:27:00+09:00",
+        "modified": "2026-12-23T16:28:33+09:00",
+        "sha256": "364dbc58a7dbdb2eb3ebfe55574e040d1aa3ebd7511b72496f112a84a980e17e"
+      },
+      "broker_monex_8": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30766",
+        "published": "2026-12-23T14:00:00+09:00",
+        "modified": "2026-12-23T14:04:29+09:00",
+        "sha256": "7b31402254277a890deab9e9d540b4159508e4d43a9271f598700c9e81fd8ebf"
+      }
+    }
+  },
+  "news_body": "로이터에 따르면 미 하원이 반도체 수출 규제 법안을 가결하면서 전날 미국 시장에서는 AI 관련 투자 전망을 둘러싼 우려가 다시 커졌다. 반도체주에 매도세가 몰리면서 필라델피아 반도체지수가 하락했다. 중국 상무부는 성명에서 미국이 방침을 바꾸지 않으면 대응 조치를 취하겠다고 경고했다. 도쿄 시장에서도 미중 관계 악화를 우려하는 목소리가 나왔고 오후로 접어들면서 매도세가 강해졌다. 어드밴테스트와 도쿄일렉트론, 레이저테크가 하락한 반면 키옥시아홀딩스와 소프트뱅크그룹은 소폭 상승 마감했다. 유가 상승으로 에너지 관련주에 매수세가 유입됐고 자동차주도 견조했다. 미쓰비시UFJ e스마트증권의 가와이 수석 전략가는 로이터와의 인터뷰에서 미국 데이터센터 투자를 둘러싼 우려 등이 해소되기 전에는 AI 관련주를 적극적으로 매수하기 어렵다고 설명했다. 사이버보안과 콘텐츠 관련주 등 AI 이외의 분야에서 매수세가 몰리는 종목도 눈에 띈다고 지적했다. 니혼게이자이신문사의 일별 데이터로 확인한 닛케이지수 종가는 로이터가 보도한 종가와 일치했다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "bf1a3a4d47f959e675b91a4240b3de5619d212a5f5afb182001bf05c556d0923",
+      "html_sha256": "f5bd60b56594fab1db02a7fe3efdbb91ec696fdd43914e81c92f413b9085fe9c",
+      "units": [
+        "boj_idea_0",
+        "boj_intro_0",
+        "boj_invalidation_0",
+        "boj_quote_0_a",
+        "boj_quote_0_b",
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-23",
+      "snapshot_sha256": "d0e84a9f0f9a9364a0bbfae07ee8e8479ad534f9e965a519a5da4cff9e9570a7",
+      "sources_sha256": "383d2fe6c1532cbe9f58ce02a4b5000c89bca9f7a1c2dad31c63dd30c7d1804b",
+      "research_sha256": "ef5c608c799847158fdf0fa237c7f5c2007ded29bf0700c4a5f292cd950af73f",
+      "previous_sha256": "478106451533833a973228aa2fc7606a32677a6511898f0fca97acc37906a9ef",
+      "hypotheses": [],
+      "macro_sha256": "dc26ca0c6f28966518178697beea7502f993cd5ff3b6e56337e7d0794a7c45bc",
+      "boj_sha256": "648e91f6c60aecaf8d9c36e36310cf4e71b51505ac7cfe2d83302166b73bf1ca",
+      "input_commit": "062a1513944ce36b296e5b2091a434760a93cda5",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "36130afd414db063d11d1fa53677ba4e6214456abcc7d415763038e04cbd8463",
+      "schedule_run_id": "jpd-2026-12-23-1798090348-4737",
+      "script_commit": "062a1513944ce36b296e5b2091a434760a93cda5",
+      "research_ledger_sha256": "9a77730d8704b0651293ac7e205b1cf4a59e6415db522f64a3c109d7ed2bd129",
+      "verdict_sha256": "9ca5d47313ed1502cfe66f7175c59637319572aa1b8f72dd0b2dd418fb2ce62a",
+      "review_input_sha256": "7ffc1865bcc68886931c21e624a642726b8f75e0e069524edc28a19179a1bfb4"
+    },
+    "ko": {
+      "prose_sha256": "55476a57d99ed6a487043596d322c06de5472caeb2de20b8c465cea095a33dbb",
+      "html_sha256": "705c6a7a3169cb8354a07201a52c2df86abcc90b66569c7899424e116fd01fef",
+      "units": [
+        "boj_idea_0",
+        "boj_intro_0",
+        "boj_invalidation_0",
+        "boj_quote_0_a",
+        "boj_quote_0_b",
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-23",
+      "snapshot_sha256": "d0e84a9f0f9a9364a0bbfae07ee8e8479ad534f9e965a519a5da4cff9e9570a7",
+      "sources_sha256": "383d2fe6c1532cbe9f58ce02a4b5000c89bca9f7a1c2dad31c63dd30c7d1804b",
+      "research_sha256": "ef5c608c799847158fdf0fa237c7f5c2007ded29bf0700c4a5f292cd950af73f",
+      "previous_sha256": "478106451533833a973228aa2fc7606a32677a6511898f0fca97acc37906a9ef",
+      "hypotheses": [],
+      "macro_sha256": "dc26ca0c6f28966518178697beea7502f993cd5ff3b6e56337e7d0794a7c45bc",
+      "boj_sha256": "648e91f6c60aecaf8d9c36e36310cf4e71b51505ac7cfe2d83302166b73bf1ca",
+      "input_commit": "062a1513944ce36b296e5b2091a434760a93cda5",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "36130afd414db063d11d1fa53677ba4e6214456abcc7d415763038e04cbd8463",
+      "schedule_run_id": "jpd-2026-12-23-1798090348-4737",
+      "script_commit": "062a1513944ce36b296e5b2091a434760a93cda5",
+      "research_ledger_sha256": "9a77730d8704b0651293ac7e205b1cf4a59e6415db522f64a3c109d7ed2bd129",
+      "original_approval_sha256": "8cc4ce0e742178d6cc26fdd5b2d8b4cfc532c81ed5c637f0320267a5a36b23a8",
+      "verdict_sha256": "9ca5d47313ed1502cfe66f7175c59637319572aa1b8f72dd0b2dd418fb2ce62a",
+      "review_input_sha256": "b1e640f018c00bc0abab73a051811b378bc6c91bcbf40961577c826490351a0e"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}

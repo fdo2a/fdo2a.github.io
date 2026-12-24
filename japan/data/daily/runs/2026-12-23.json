@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-23-1798090348-4737",
+ "session": "2026-12-23",
+ "input_commit": "062a1513944ce36b296e5b2091a434760a93cda5",
+ "html_sha256": "705c6a7a3169cb8354a07201a52c2df86abcc90b66569c7899424e116fd01fef",
+ "snapshot_sha256": "fc3559e1d9f9936d04f5902feff71cf1d8e43d1dc6cb63d5bc82b14044e4e586",
+ "news_sha256": "a7ed9913b32b6d2d442da791047d585a9d8eb92d23069211aeb1ad806893737c",
+ "telegram_sha256": "12331c275fbc8158803a4470404f2ea1f1c9b991cebf2f4d2640103c49e3b6d7",
+ "stock_news_sha256": "99978db8d8467233875d2921569d3e43060832bc9fddabeb517b0dce016984d4",
+ "title": "닛케이지수 연일 하락, 반도체 장비주에 매도세…엔화는 달러 대비 소폭 약세",
+ "summary": "미 하원이 반도체 수출 규제 법안을 가결하면서 도쿄 시장에서도 반도체 장비주가 하락했다. 닛케이지수를 가장 많이 끌어내린 종목 외에도 매도세가 확산됐다. 일본 국채 금리는 중기물부터 초장기물까지 상승했다.",
+ "research_sha256": "9a77730d8704b0651293ac7e205b1cf4a59e6415db522f64a3c109d7ed2bd129",
+ "research_evidence": [
+  "fc3559e1d9f9936d04f5902feff71cf1d8e43d1dc6cb63d5bc82b14044e4e586"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "623422aa42024aec87e202d4f5cac5c111f654ec142ce81f1a3d1b1bc845c6e0",
+  "ja_sha256": "f5bd60b56594fab1db02a7fe3efdbb91ec696fdd43914e81c92f413b9085fe9c",
+  "news_sha256": "b5b1c14580d2eb865fab63cb08b7bbb8728dcd4c186c95ab9bad3d65ac08465a"
+ },
+ "finished_at": "2026-12-24T05:39:44.934135+00:00",
+ "published_at": "2026-12-24T06:04:41.209499+00:00"
+}

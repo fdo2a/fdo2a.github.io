@@ -1,0 +1,82 @@
+{
+ "report_date": "2026-12-23",
+ "market": "jp",
+ "collected_utc": "2026-12-23T10:46:40+00:00",
+ "window": {
+  "floor": "2026-12-22T16:30:00+09:00",
+  "ceiling": "2026-12-23T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27872",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T10:52:30+00:00",
+   "url": "https://t.me/aethersemiconductor/27872",
+   "market_basis": "country",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "미국 상·하원이 국방수권법과 별도로 MATCH법 조항을 담은 수출통제 현대화법안을 통과시켜 대통령에게 송부했다. 법안은 아직 발효되지 않았다. JP모건은 중국 매출 비중이 높은 일본 반도체 제조장비 업체들에 악재지만 주당순이익에 미칠 약 15~30%의 영향은 이미 주가에 반영됐다고 봤다. 유예기간에 중국 고객사들이 주문을 앞당기면서 단기적으로 수주와 매출이 늘어날 수 있다는 전망도 내놨다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27875",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:47:51+00:00",
+   "url": "https://t.me/aethersemiconductor/27875",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "엔비디아에 AI 반도체용 패키지 기판을 공급하는 일본 이비덴은 총 124억 달러 규모의 신규 공장 4곳을 가동해도 빨라야 2035년에 신규 고객의 주문을 받을 수 있다고 밝혔다. 2030년까지 이비덴의 생산능력은 현재의 2배, 수요는 3.5배로 늘어날 전망이다. 가와시마 코지 최고경영자는 경쟁사 생산능력까지 합쳐도 수요를 감당하기 어렵다고 내다봤으며 신규 고객이 기존 가격의 4배를 제시해도 기존 고객에게 우선 공급하겠다고 밝혔다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27876",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-22T11:59:58+00:00",
+   "url": "https://t.me/aethersemiconductor/27876",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "씨티",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "하모닉 드라이브 시스템즈의 카미조 CFO는 휴머노이드 로봇 양산에 근접한 고객사가 최소 3-4곳으로, 분기당 수억 엔 규모의 수주로 이어질 가능성이 높다고 봤다. 씨티는 다음 회계연도부터 꾸준한 실적 성장을 예상했다. 다만 피지컬 AI에 따른 수요 증가폭을 실적 추정치에 반영하기 어려운 상황에서 기대감으로 주가가 급등해 단기 조정 위험이 커졌다는 시각이다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 22,
+  "outside": 5,
+  "chatter": 2,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 12,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 3,
+  "summarized": 3,
+  "news_use": 3
+ },
+ "usable": true
+}
