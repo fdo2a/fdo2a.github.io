@@ -1,0 +1,80 @@
+{
+ "section": "us",
+ "date": "2026-12-23",
+ "request_id": "us-2026-12-23-534644e5d54a",
+ "draft_sha": "0e6cfb0cd2dbdfec5062c4b8755bab37933bb7a1",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 6,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 2,
+ "style_dropped": 0,
+ "facts_applied": 4,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": ""
+  }
+ ],
+ "recorded_at": "2026-12-24T06:45:27Z",
+ "facts_done": true,
+ "final_sha256": "a1744f99e7b2880e020dac3ebf5b9062cba114fe26c8fa0673ddd6257ccf2f74",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "22일 종가와 대조하면 11개 업종이 모두 올랐고",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "18~22일 마이크론 수익률은 -4.025%로",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "18일과 24일 종가 기준 마이크론의 지수 대비 수익률이",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "남부가 44만 채에서 34만 1천 채로 줄어",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "아직 확인되지 않았으며 한 곳이라도 공시하거나",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
