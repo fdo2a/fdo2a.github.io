@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-23",
  "status": "error",
- "reason": "model_extract_limit",
+ "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-24T07:02:45+00:00",
- "cutoff_at": "2026-12-24T07:02:45+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-24T08:13:32+00:00",
+ "cutoff_at": "2026-12-24T08:13:32+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -24,15 +24,20 @@
   "harvest": 170,
   "candidates": 1,
   "articles": [
-   4
+   5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
+  "tokens": {
+   "in": 215035,
+   "out": 2701
+  },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
+   "theguardian.com": "ok",
    "aljazeera.com": "ok",
    "bbc.co.uk": "ok"
   },
@@ -40,14 +45,14 @@
   "gdelt": "throttled",
   "jev": {
    "status": "ok",
-   "checked": 3,
+   "checked": 6,
    "opposed": 0
   }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "미중 무역 휴전 연장과 미국의 대중 AI 반도체 수출 통제",
+  "query": "trump china trade",
   "trigger": []
  },
- "content_hash": "a1afa2a3a0089b78"
+ "content_hash": "267490f76c15f278"
 }
