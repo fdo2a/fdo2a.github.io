@@ -1,14 +1,15 @@
 {
-  "as_of": "2026-12-23",
-  "collected_at": "2026-12-24T00:58:29+09:00",
+  "as_of": "2026-12-24",
+  "collected_at": "2026-12-25T00:54:02+09:00",
   "sessions": {
-    "kr": "2026-12-23",
-    "us": "2026-12-22"
+    "kr": "2026-12-24",
+    "us": "2026-12-23"
   },
   "complete": false,
   "missing": [],
   "stale": [
-    "MU 주가가 2026-12-21 것이다 — 기대 세션 2026-12-22"
+    "005930.KS 주가가 2026-12-23 것이다 — 기대 세션 2026-12-24",
+    "000660.KS 주가가 2026-12-23 것이다 — 기대 세션 2026-12-24"
   ],
   "tickers": {
     "005930.KS": {
@@ -16,10 +17,10 @@
       "currency": "KRW",
       "price": 180800.0,
       "price_date": "2026-12-23",
-      "observed_at": "2026-12-23T22:36:53+09:00",
+      "observed_at": "2026-12-25T00:54:02+09:00",
       "chg_20d_pct": 5.92,
       "pct_from_52w_high": -49.2,
-      "market_cap": 1177356433620992.0,
+      "market_cap": 1196241002168320.0,
       "eps_fy0": 47368.37,
       "eps_fy1": 75226.19,
       "eps_fy1_low": 53340.137,
@@ -54,10 +55,10 @@
       "currency": "KRW",
       "price": 1177000.0,
       "price_date": "2026-12-23",
-      "observed_at": "2026-12-23T22:36:53+09:00",
+      "observed_at": "2026-12-25T00:54:02+09:00",
       "chg_20d_pct": 16.48,
       "pct_from_52w_high": -58.89,
-      "market_cap": 829989008179200.0,
+      "market_cap": 830694188122112.0,
       "eps_fy0": 360669.8,
       "eps_fy1": 532591.1,
       "eps_fy1_low": 423236.0,
@@ -90,12 +91,12 @@
     "MU": {
       "name": "Micron",
       "currency": "USD",
-      "price": 800.0,
-      "price_date": "2026-12-21",
-      "observed_at": "2026-12-24T00:58:29+09:00",
-      "chg_20d_pct": 34.56,
-      "pct_from_52w_high": -34.06,
-      "market_cap": 861260742656.0,
+      "price": 771.03,
+      "price_date": "2026-12-23",
+      "observed_at": "2026-12-25T00:54:02+09:00",
+      "chg_20d_pct": 22.43,
+      "pct_from_52w_high": -36.45,
+      "market_cap": 874934829056.0,
       "eps_fy0": 180.21565,
       "eps_fy1": 205.7411,
       "eps_fy1_low": 128.49,
@@ -104,8 +105,8 @@
       "bvps": 122.35,
       "bvps_as_of": "2026-08-31",
       "bvps_source": "yfinance",
-      "pb": 6.54,
-      "pe_fy1": 3.89,
+      "pb": 6.3,
+      "pe_fy1": 3.75,
       "next_earnings_date": "2027-03-24",
       "fair_value": {
         "method": "blended",
@@ -117,12 +118,12 @@
         "band2": 783
       },
       "position": {
-        "vs_weighted_pct": -30.6,
-        "vs_base_pct": -17.3,
-        "upside_bull_pct": 161.5,
-        "downside_bear_pct": -55.1,
+        "vs_weighted_pct": -33.1,
+        "vs_base_pct": -20.3,
+        "upside_bull_pct": 171.3,
+        "downside_bear_pct": -53.4,
         "in_band1": true,
-        "in_band2": false
+        "in_band2": true
       }
     }
   }
