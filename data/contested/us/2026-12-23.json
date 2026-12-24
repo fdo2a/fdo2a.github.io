@@ -4,54 +4,49 @@
  "span": "daily",
  "report_date": "2026-12-23",
  "status": "error",
- "reason": "fetch_incomplete",
+ "reason": "gdelt_throttled",
  "retryable": true,
  "attempts": 4,
- "collected_at": "2026-12-24T09:46:41+00:00",
- "cutoff_at": "2026-12-24T09:46:41+00:00",
+ "collected_at": "2026-12-24T11:19:55+00:00",
+ "cutoff_at": "2026-12-24T11:19:55+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
   "verify": "gpt-6.3-astra"
  },
  "prompt_version": "2026-12-21.1",
- "market_snapshot": {
-  "path": "data/market_data.json",
-  "commit": "56ad74279e507e087aaad562889c822285e495a5",
-  "sha256": "64224bc8afef5a9fbdbb28be1bb5737326f349bede657784ce060783f678131e"
- },
+ "market_snapshot": null,
  "counts": {
-  "harvest": 169,
-  "candidates": 1,
+  "harvest": 167,
+  "candidates": 3,
   "articles": [
-   4
+   3,
+   3,
+   2
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 116449,
-   "out": 2576
+   "in": 13421,
+   "out": 82
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "aljazeera.com": "ok",
-   "bbc.co.uk": "ok"
+   "bbc.co.uk": "ok",
+   "theguardian.com": "ok"
   },
   "notes": [],
   "gdelt": "throttled",
-  "jev": {
-   "status": "ok",
-   "checked": 3,
-   "opposed": 0
-  }
+  "attempt_refunded": "discovery_throttled"
  },
  "event": {
-  "topic_ko": "미중 무역 휴전 연장과 첨단 AI 칩 수출 규제",
-  "query": "trump china chip",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "content_hash": "a344019272c6618f"
+ "content_hash": "6874afdc78ded299"
 }
