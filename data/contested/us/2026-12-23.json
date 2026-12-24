@@ -6,9 +6,9 @@
  "status": "error",
  "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-24T08:13:32+00:00",
- "cutoff_at": "2026-12-24T08:13:32+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-24T09:46:41+00:00",
+ "cutoff_at": "2026-12-24T09:46:41+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -21,23 +21,22 @@
   "sha256": "64224bc8afef5a9fbdbb28be1bb5737326f349bede657784ce060783f678131e"
  },
  "counts": {
-  "harvest": 170,
+  "harvest": 169,
   "candidates": 1,
   "articles": [
-   5
+   4
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 215035,
-   "out": 2701
+   "in": 116449,
+   "out": 2576
   },
   "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
-   "theguardian.com": "ok",
    "aljazeera.com": "ok",
    "bbc.co.uk": "ok"
   },
@@ -45,14 +44,14 @@
   "gdelt": "throttled",
   "jev": {
    "status": "ok",
-   "checked": 6,
+   "checked": 3,
    "opposed": 0
   }
  },
  "event": {
-  "topic_ko": "미중 무역 휴전 연장과 미국의 대중 AI 반도체 수출 통제",
-  "query": "trump china trade",
+  "topic_ko": "미중 무역 휴전 연장과 첨단 AI 칩 수출 규제",
+  "query": "trump china chip",
   "trigger": []
  },
- "content_hash": "267490f76c15f278"
+ "content_hash": "a344019272c6618f"
 }
