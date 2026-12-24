@@ -1,0 +1,81 @@
+{
+ "section": "us",
+ "date": "2026-12-24",
+ "request_id": "us-2026-12-24-957819895372",
+ "draft_sha": "f60346dc71c1499ed7b079ed2ec09b8480d89405",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 2,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 16,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "업종 비중을 직접 받지 않아"
+  }
+ ],
+ "recorded_at": "2026-12-24T23:50:31Z",
+ "facts_done": true,
+ "final_sha256": "8a4356ffb802617148be7be3a5d0fa06606af11585ec3ae3b21b49a5eb6daff4",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "이익 전망을 높일 여지는 작아진다",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "상대 약세와 기업별 차이 지지",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "용어",
+   "quote": "원인 평가를 유보할 5%에 못 미쳤다",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "만기 뒤 반등해 +7.27%p 이상 앞서면",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "계절조정 신규 청구가 19일 주보다 늘어",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "국채 변동성지수는 한 주간 5.11 하락했지만",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}

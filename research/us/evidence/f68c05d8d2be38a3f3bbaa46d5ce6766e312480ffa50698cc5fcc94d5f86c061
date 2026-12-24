@@ -1,0 +1,30 @@
+import json
+rows={r['report_date']:r for r in map(json.loads,open('data/history/market.jsonl'))}
+def px(d,g,n): return rows[d][g][n]
+def ret(g,n,a,b): return (px(b,g,n)/px(a,g,n)-1)*100
+print('dates check 12/24:', rows['2026-12-24'].get('dates',{}).get('memory'))
+# Micron 12/18 -> 12/24
+mu=ret('memory','Micron','2026-12-18','2026-12-24'); sp=ret('indices','S&P 500','2026-12-18','2026-12-24')
+stx=ret('memory','Seagate','2026-12-18','2026-12-24'); wdc=ret('memory','Western Digital','2026-12-18','2026-12-24')
+print('MU 12/18->12/24 %.3f%% (%.2f->%.2f)'%(mu,px('2026-12-18','memory','Micron'),px('2026-12-24','memory','Micron')))
+print('SPX %.3f%% (%.2f->%.2f)'%(sp,px('2026-12-18','indices','S&P 500'),px('2026-12-24','indices','S&P 500')))
+print('MU-SPX %.3f pp'%(mu-sp))
+print('STX %.3f%% (%.2f->%.2f) WDC %.3f%% (%.2f->%.2f) EW %.3f%%'%(stx,px('2026-12-18','memory','Seagate'),px('2026-12-24','memory','Seagate'),wdc,px('2026-12-18','memory','Western Digital'),px('2026-12-24','memory','Western Digital'),(stx+wdc)/2))
+print('MU - storage EW %.3f pp'%(mu-(stx+wdc)/2))
+# optics 12/22 (published start closes from 12/23 review) -> 12/24
+start={'Marvell':161.53,'Coherent':248.63,'Lumentum':632.87}; spx0=7318.07; nv0=134.93
+r=[(px('2026-12-24','ai_infra',k)/v-1)*100 for k,v in start.items()]
+ew=sum(r)/3; spr=(px('2026-12-24','indices','S&P 500')/spx0-1)*100; nvr=(px('2026-12-24','memory','Nvidia')/nv0-1)*100
+print('optics', [round(x,3) for x in r], 'EW %.3f%%  SPX %.3f%%  gap %.3f pp  NVDA %.3f%% gap %.3f pp'%(ew,spr,ew-spr,nvr,ew-nvr))
+print('history 12/22 optics', {k:px('2026-12-22','ai_infra',k) for k in start}, px('2026-12-22','memory','Nvidia'))
+# claims states
+adv={'CT':(4922,2931),'KS':(1734,1732),'ME':(1053,1104),'MD':(2231,2194),'MS':(0,1179),'MO':(2451,1639),'TX':(7937,7639)}
+tot=(218957,208440)
+a=sum(v[0] for v in adv.values()); p=sum(v[1] for v in adv.values())
+print('7 states adv %d prior %d chg %.1f%%'%(a,p,(a/p-1)*100))
+print('rest adv %d prior %d chg %.1f%%'%(tot[0]-a,tot[1]-p,((tot[0]-a)/(tot[1]-p)-1)*100))
+a6=a-0; p6=p-1179
+print('6 states ex MS adv %d prior %d chg %.1f%%'%(a6,p6,(a6/p6-1)*100))
+print('rest incl MS prior: chg %.1f%%'%(((tot[0]-a6)/(tot[1]-p6)-1)*100))
+print('CT chg %.1f%%  ex CT 6 (ex MS 5) %.1f%%'%((4922/2931-1)*100, ((a6-4922)/(p6-2931)-1)*100))
+print('SA claims 181000 vs thresholds 188000/174000')

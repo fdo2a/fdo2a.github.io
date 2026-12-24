@@ -1,0 +1,9 @@
+import re,statistics,sys
+t=open(sys.argv[1]).read()
+rows=re.findall(r'^(\w+ \d+, \d{4}) (\d+) (-?\d+) ',t,re.M)
+ch=[int(r[2]) for r in rows][-52:]
+print('weeks', rows[-52][0], '->', rows[-1][0])
+m=sum(abs(x) for x in ch)/52
+print('mean abs weekly SA change (thousands) %.3f, median %.1f'%(m, statistics.median([abs(x) for x in ch])))
+print('threshold width rounded to 1,000: %d'%(round(m)*1000))
+print('support >= %d, weaken <= %d (base 181,000)'%(181000+round(m)*1000,181000-round(m)*1000))
