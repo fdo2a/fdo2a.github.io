@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-23",
+  "report_date": "2026-12-24",
   "universe": "코스피 거래대금 상위 60 개별주(KRX 종가)",
   "threshold_pct": 5.0,
   "groups": [
@@ -13,88 +13,106 @@
       "members": [
         {
           "name": "삼성전자",
-          "change_pct": 1.06,
-          "close": 180800,
-          "value": 2846036
+          "change_pct": 1.6,
+          "close": 183700,
+          "value": 2096548
+        },
+        {
+          "name": "SK스퀘어",
+          "change_pct": 2.88,
+          "close": 714000,
+          "value": 199897
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "반도체와반도체장비",
+      "industry": "전기제품",
       "direction": "down",
       "reasons": [
         "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "SK하이닉스",
-          "change_pct": -0.42,
-          "close": 1177000,
-          "value": 1969938
+          "name": "LG에너지솔루션",
+          "change_pct": -3.15,
+          "close": 338500,
+          "value": 78347
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "기계",
-      "direction": "up",
+      "industry": "비철금속",
+      "direction": "down",
       "reasons": [
-        "지수 기여 상위",
+        "지수 기여 하위",
         "이상 등락"
       ],
       "members": [
         {
-          "name": "두산에너빌리티",
-          "change_pct": 7.71,
-          "close": 55900,
-          "value": 341329
+          "name": "고려아연",
+          "change_pct": -8.32,
+          "close": 981000,
+          "value": 26633
         }
       ]
     },
     {
       "id": "g4",
-      "industry": "전자장비와기기",
-      "direction": "down",
-      "reasons": [
-        "지수 기여 하위"
-      ],
-      "members": [
-        {
-          "name": "삼성전기",
-          "change_pct": -1.48,
-          "close": 929000,
-          "value": 415450
-        }
-      ]
-    },
-    {
-      "id": "g5",
-      "industry": "전기장비",
+      "industry": "IT서비스",
       "direction": "up",
       "reasons": [
         "이상 등락"
       ],
       "members": [
         {
-          "name": "LS에코에너지",
-          "change_pct": 29.8,
-          "close": 51400,
-          "value": 67276
+          "name": "LG씨엔에스",
+          "change_pct": 7.05,
+          "close": 104800,
+          "value": 271762
         },
         {
-          "name": "LS",
-          "change_pct": 5.62,
-          "close": 235000,
-          "value": 37953
+          "name": "삼성에스디에스",
+          "change_pct": 5.52,
+          "close": 306000,
+          "value": 215676
+        },
+        {
+          "name": "현대오토에버",
+          "change_pct": 9.17,
+          "close": 500000,
+          "value": 114240
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "industry": "전자장비와기기",
+      "direction": "up",
+      "reasons": [
+        "이상 등락"
+      ],
+      "members": [
+        {
+          "name": "비에이치",
+          "change_pct": 22.76,
+          "close": 19900,
+          "value": 121153
+        },
+        {
+          "name": "LG이노텍",
+          "change_pct": 7.42,
+          "close": 369000,
+          "value": 83620
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-23",
-    "collected_at": "2026-12-23T18:11:27+09:00",
+    "as_of": "2026-12-24",
+    "collected_at": "2026-12-24T18:10:39+09:00",
     "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
     "response": "ok",
     "required_ok": true,
