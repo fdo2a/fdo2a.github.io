@@ -1,0 +1,37 @@
+{
+  "report_date": "2026-12-24",
+  "events": [
+    {
+      "key": "bok-minutes-20261126",
+      "kind": "bok_minutes",
+      "kind_ko": "금통위 의사록",
+      "tier": 1,
+      "date": "2026-12-15",
+      "meeting_date": "2026-11-26",
+      "title": "금융통화위원회 의사록(2026년 제23차)(2026.11.26)",
+      "url": "https://www.bok.or.kr/portal/bbs/B0000245/view.do?nttId=11067845&menuNo=200789",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "role": "minutes",
+          "label": "금통위 의사록",
+          "url": "https://www.bok.or.kr/portal/cmmn/file/fileDown.do?menuNo=200789&atchFileId=477271d34fa3469a952725fd262bf6ae&fileSn=2",
+          "ok": true,
+          "note": "impersonate=chrome131",
+          "chars": 43646
+        }
+      ]
+    }
+  ],
+  "diff": null,
+  "collect": {
+    "status": "ok",
+    "as_of": "2026-12-24",
+    "collected_at": "2026-12-25T00:38:31+09:00",
+    "source": "bok.or.kr RSS·listYear",
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
+    "empty": "has_data"
+  }
+}
