@@ -3,50 +3,81 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-23",
- "status": "error",
- "reason": "gdelt_throttled",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-24T12:37:47+00:00",
- "cutoff_at": "2026-12-24T12:37:47+00:00",
+ "status": "none",
+ "reason": "schema_invalid",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-24T13:54:09+00:00",
+ "cutoff_at": "2026-12-24T13:54:09+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
   "verify": "gpt-6.3-astra"
  },
  "prompt_version": "2026-12-21.1",
- "market_snapshot": null,
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "56ad74279e507e087aaad562889c822285e495a5",
+  "sha256": "64224bc8afef5a9fbdbb28be1bb5737326f349bede657784ce060783f678131e"
+ },
  "counts": {
-  "harvest": 168,
-  "candidates": 3,
+  "harvest": 167,
+  "candidates": 1,
   "articles": [
-   3,
-   2,
-   2
+   5
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 6,
+  "runs": 7,
   "tokens": {
-   "in": 13443,
-   "out": 86
+   "in": 245531,
+   "out": 8552
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "bbc.co.uk": "ok",
+   "dw.com": "garbage",
    "aljazeera.com": "ok",
    "theguardian.com": "ok"
   },
   "notes": [],
-  "gdelt": "throttled",
-  "attempt_refunded": "discovery_throttled"
+  "gdelt": "ok",
+  "jev": {
+   "status": "ok",
+   "checked": 6,
+   "opposed": 0
+  },
+  "grounded": {
+   "claims": "4/4",
+   "pairs": "2/2",
+   "obs": "9/9"
+  },
+  "verified": {
+   "pairs": 2,
+   "claims": 4,
+   "obs": 9,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "edges[1]"
+   ],
+   "outcome": "fixed",
+   "remaining": []
+  }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "미국의 대중 AI 칩 수출 통제 강화와 엔비디아 관련 안보 의혹",
+  "query": "trump china chip",
   "trigger": []
  },
- "content_hash": "0f579c1b5cc7f441"
+ "problems": [
+  "claims",
+  "issues"
+ ],
+ "content_hash": "00657454576e7b14"
 }
