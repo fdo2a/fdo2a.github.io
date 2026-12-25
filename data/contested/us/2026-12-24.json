@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-24",
+ "status": "error",
+ "reason": "fetch_incomplete",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-25T03:55:08+00:00",
+ "cutoff_at": "2026-12-25T03:55:08+00:00",
+ "model": {
+  "pick": "gpt-6.3-astra",
+  "extract": "gpt-6.3-astra",
+  "verify": "gpt-6.3-astra"
+ },
+ "prompt_version": "2026-12-21.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "42f92f3a8b138923849ff62cc2c32a2e0aa671d4",
+  "sha256": "aa1bcac5febd1e727b57254ec5ab2b92669a2b75f941f016fbdf27e6bd8e3e5e"
+ },
+ "counts": {
+  "harvest": 156,
+  "candidates": 1,
+  "articles": [
+   4
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 184164,
+   "out": 2560
+  },
+  "discovery": "throttled",
+  "hosts": {
+   "cnbc.com": "ok",
+   "theguardian.com": "ok",
+   "bbc.co.uk": "ok"
+  },
+  "notes": [],
+  "gdelt": "throttled",
+  "jev": {
+   "status": "ok",
+   "checked": 3,
+   "opposed": 0
+  }
+ },
+ "event": {
+  "topic_ko": "미중 무역 휴전 연장과 미국의 첨단 AI 반도체 수출 규제",
+  "query": "china trump chip",
+  "trigger": []
+ },
+ "content_hash": "8daba71a6472a601"
+}
