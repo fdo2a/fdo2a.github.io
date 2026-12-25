@@ -56,18 +56,18 @@
       "note": "3년물이 기준금리보다 얼마나 위인가 — 정책 경로와 기간프리미엄이 섞여 있다",
       "bp": 20.6,
       "date": "2026-12-24",
-      "sessions": 539,
+      "sessions": 538,
       "change_bp": -0.7,
       "prev_date": "2026-12-23",
       "standing": {
-        "percentile": 47.1,
-        "sessions": 539,
+        "percentile": 47.0,
+        "sessions": 538,
         "window": "2년",
         "days": null,
         "share_pct": null,
         "side": "mid",
         "short": "한가운데쯤",
-        "text": "최근 2년(539거래일)의 한가운데쯤"
+        "text": "최근 2년(538거래일)의 한가운데쯤"
       }
     },
     "growth": {
@@ -77,18 +77,18 @@
       "note": "커브 기울기 — 장기 성장·물가 기대가 단기 정책 기대를 얼마나 웃도나",
       "bp": 18.6,
       "date": "2026-12-24",
-      "sessions": 539,
+      "sessions": 538,
       "change_bp": -1.1,
       "prev_date": "2026-12-23",
       "standing": {
-        "percentile": 12.8,
-        "sessions": 539,
+        "percentile": 12.6,
+        "sessions": 538,
         "window": "2년",
         "days": null,
         "share_pct": 13,
         "side": "low",
         "short": "좁은 쪽 13% 안",
-        "text": "최근 2년(539거래일) 가운데 좁은 쪽 13% 안"
+        "text": "최근 2년(538거래일) 가운데 좁은 쪽 13% 안"
       }
     },
     "credit": {
@@ -98,25 +98,25 @@
       "note": "같은 만기에서 신용 위험에 매겨진 값",
       "bp": 68.7,
       "date": "2026-12-24",
-      "sessions": 539,
+      "sessions": 538,
       "change_bp": 0.0,
       "prev_date": "2026-12-23",
       "standing": {
-        "percentile": 87.6,
-        "sessions": 539,
+        "percentile": 87.5,
+        "sessions": 538,
         "window": "2년",
         "days": null,
         "share_pct": 11,
         "side": "high",
         "short": "넓은 쪽 11% 안",
-        "text": "최근 2년(539거래일) 가운데 넓은 쪽 11% 안"
+        "text": "최근 2년(538거래일) 가운데 넓은 쪽 11% 안"
       }
     }
   },
   "collect": {
     "status": "ok",
     "as_of": "2026-12-24",
-    "collected_at": "2026-12-24T18:10:50+09:00",
+    "collected_at": "2026-12-26T00:33:15+09:00",
     "source": "ECOS (한국은행 경제통계시스템)",
     "response": "ok",
     "required_ok": true,

@@ -15,13 +15,13 @@
           "name": "삼성전자",
           "change_pct": 1.6,
           "close": 183700,
-          "value": 2096548
+          "value": 2153681
         },
         {
           "name": "SK스퀘어",
           "change_pct": 2.88,
           "close": 714000,
-          "value": 199897
+          "value": 201936
         }
       ]
     },
@@ -37,7 +37,7 @@
           "name": "LG에너지솔루션",
           "change_pct": -3.15,
           "close": 338500,
-          "value": 78347
+          "value": 79067
         }
       ]
     },
@@ -54,7 +54,7 @@
           "name": "고려아연",
           "change_pct": -8.32,
           "close": 981000,
-          "value": 26633
+          "value": 27770
         }
       ]
     },
@@ -70,19 +70,19 @@
           "name": "LG씨엔에스",
           "change_pct": 7.05,
           "close": 104800,
-          "value": 271762
+          "value": 279538
         },
         {
           "name": "삼성에스디에스",
           "change_pct": 5.52,
           "close": 306000,
-          "value": 215676
+          "value": 219018
         },
         {
           "name": "현대오토에버",
           "change_pct": 9.17,
           "close": 500000,
-          "value": 114240
+          "value": 115648
         }
       ]
     },
@@ -98,13 +98,13 @@
           "name": "비에이치",
           "change_pct": 22.76,
           "close": 19900,
-          "value": 121153
+          "value": 124940
         },
         {
           "name": "LG이노텍",
           "change_pct": 7.42,
           "close": 369000,
-          "value": 83620
+          "value": 85262
         }
       ]
     }
@@ -112,7 +112,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-24",
-    "collected_at": "2026-12-24T18:10:39+09:00",
+    "collected_at": "2026-12-26T00:33:05+09:00",
     "source": "Naver 거래대금 상위 + yfinance KRX 일봉",
     "response": "ok",
     "required_ok": true,

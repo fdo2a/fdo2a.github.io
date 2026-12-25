@@ -1,13 +1,13 @@
 {
   "report_date": "2026-12-24",
   "us_prev": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "rows": {
-      "S&P 500": 0.4,
-      "Nasdaq": 0.05,
-      "Dow": 0.62
+      "S&P 500": 0.71,
+      "Nasdaq": 0.63,
+      "Dow": 0.86
     },
-    "lag_sessions": 1
+    "lag_sessions": 0
   },
   "us_futures_during_kr": {
     "ES": {
@@ -56,13 +56,14 @@
   "collect": {
     "status": "partial",
     "as_of": "2026-12-24",
-    "collected_at": "2026-12-24T18:10:56+09:00",
+    "collected_at": "2026-12-26T00:33:20+09:00",
     "source": "yfinance + data/market_data.json",
-    "response": "missing: incomplete_window:ES, incomplete_window:NQ, peer:항셍",
+    "response": "missing: incomplete_window:ES, incomplete_window:NQ, us_prev:2026-12-24≠2026-12-23, peer:항셍",
     "required_ok": false,
     "missing": [
       "incomplete_window:ES",
       "incomplete_window:NQ",
+      "us_prev:2026-12-24≠2026-12-23",
       "peer:항셍"
     ],
     "empty": "has_data",
