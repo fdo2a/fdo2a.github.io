@@ -1,0 +1,67 @@
+{
+ "report_date": "2026-12-25",
+ "market": "jp",
+ "collected_utc": "2026-12-25T09:33:43+00:00",
+ "window": {
+  "floor": "2026-12-24T16:30:00+09:00",
+  "ceiling": "2026-12-25T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27911",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-25T00:58:33+00:00",
+   "url": "https://t.me/aethersemiconductor/27911",
+   "market_basis": "country",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "일본 정부가 25일 각의에서 의결한 2027년도 예산안의 일반회계 세출은 전년도 당초 예산보다 24% 늘어난 151조 6587억 엔으로 역대 최대다. 추경 의존도를 낮추기 위해 상시 사업비를 당초 예산에 반영했으며 사회보장비와 방위비, 국채비도 각각 역대 최대 규모로 편성했다. 정부는 법인세 등의 증가분이 식음료품 소비세 감세에 따른 세수 감소분을 웃돌 것으로 보고 전체 세수를 19.1% 늘어난 99조 7610억 엔으로 추산했다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27913",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-25T05:56:57+00:00",
+   "url": "https://t.me/aethersemiconductor/27913",
+   "market_basis": "country",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "article_date": null,
+   "source": null,
+   "summary_ko": "트럼프 대통령이 MATCH법을 포함한 2026년 수출통제현대화법안에 우려를 나타내면서도 서명 의사를 밝혔다. JP모건은 일본 반도체 제조장비 업체의 주당순이익에 미칠 약 15~30%의 영향이 주가에 대체로 반영됐다고 봤다. 규제 시행 전 중국 고객이 주문을 앞당기면서 수주와 매출이 일시적으로 늘었다가 시행 후 줄어들 수 있다는 시각이다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 16,
+  "outside": 9,
+  "chatter": 1,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 4,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 2,
+  "summarized": 2,
+  "news_use": 2
+ },
+ "usable": true
+}
