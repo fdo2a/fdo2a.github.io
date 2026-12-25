@@ -46,8 +46,8 @@
  },
  "notes": [],
  "today": false,
- "run_id": "51705001500-1",
- "generated": "2026-12-25 10:54 KST",
+ "run_id": "51711258468-1",
+ "generated": "2026-12-25 11:43 KST",
  "checked": {
   "h41": true,
   "qra": false
@@ -63,7 +63,7 @@
  "collect": {
   "status": "partial",
   "as_of": "2026-12-24",
-  "collected_at": "2026-12-25T10:54:08+09:00",
+  "collected_at": "2026-12-25T11:43:21+09:00",
   "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
   "response": "missing: h41:2026-12-24",
   "required_ok": false,
