@@ -3,12 +3,12 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-24",
- "status": "none",
- "reason": "topic_too_long",
+ "status": "error",
+ "reason": "fetch_incomplete",
  "retryable": true,
- "attempts": 3,
- "collected_at": "2026-12-25T06:19:26+00:00",
- "cutoff_at": "2026-12-25T06:19:26+00:00",
+ "attempts": 4,
+ "collected_at": "2026-12-25T06:40:55+00:00",
+ "cutoff_at": "2026-12-25T06:40:55+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -29,21 +29,20 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 3,
+  "runs": 4,
   "tokens": {
-   "in": 122559,
-   "out": 3023
+   "in": 188048,
+   "out": 3032
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
    "aljazeera.com": "ok",
-   "bbc.co.uk": "ok",
-   "dw.com": "garbage"
+   "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "ok",
+  "gdelt": "throttled",
   "jev": {
    "status": "ok",
    "checked": 6,
@@ -51,9 +50,9 @@
   }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "미중 무역 휴전 연장과 미국의 대중 AI 칩 수출통제 강화",
+  "query": "trump china trade",
   "trigger": []
  },
- "content_hash": "27a9528c00bb685b"
+ "content_hash": "26dcb932af7e0ea4"
 }
