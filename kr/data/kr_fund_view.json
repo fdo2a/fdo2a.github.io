@@ -2,7 +2,7 @@
   "schema_version": 1,
   "calculation_version": "2026-10-06",
   "report_date": "2026-12-24",
-  "generated_at": "2026-12-26 00:33 KST",
+  "generated_at": "2026-12-26 00:58 KST",
   "status": "ok",
   "missing": [],
   "source_dates": {
@@ -304,7 +304,7 @@
   "collect": {
     "status": "ok",
     "as_of": "2026-12-24",
-    "collected_at": "2026-12-26T00:33:20+09:00",
+    "collected_at": "2026-12-26T00:58:51+09:00",
     "source": "KR collector in-memory (fund view)",
     "response": "ok",
     "required_ok": true,
