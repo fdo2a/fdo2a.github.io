@@ -1,25 +1,22 @@
 {
   "as_of": "2026-12-24",
-  "collected_at": "2026-12-25T00:54:02+09:00",
+  "collected_at": "2026-12-25T16:15:55+09:00",
   "sessions": {
     "kr": "2026-12-24",
     "us": "2026-12-23"
   },
-  "complete": false,
+  "complete": true,
   "missing": [],
-  "stale": [
-    "005930.KS 주가가 2026-12-23 것이다 — 기대 세션 2026-12-24",
-    "000660.KS 주가가 2026-12-23 것이다 — 기대 세션 2026-12-24"
-  ],
+  "stale": [],
   "tickers": {
     "005930.KS": {
       "name": "삼성전자",
       "currency": "KRW",
-      "price": 180800.0,
-      "price_date": "2026-12-23",
-      "observed_at": "2026-12-25T00:54:02+09:00",
-      "chg_20d_pct": 5.92,
-      "pct_from_52w_high": -49.2,
+      "price": 183700.0,
+      "price_date": "2026-12-24",
+      "observed_at": "2026-12-25T16:15:55+09:00",
+      "chg_20d_pct": 7.24,
+      "pct_from_52w_high": -48.39,
       "market_cap": 1196241002168320.0,
       "eps_fy0": 47368.37,
       "eps_fy1": 75226.19,
@@ -29,8 +26,8 @@
       "bvps": 98030.17,
       "bvps_as_of": "2026-Q2",
       "bvps_source": "dart",
-      "pb": 1.84,
-      "pe_fy1": 2.4,
+      "pb": 1.87,
+      "pe_fy1": 2.44,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
@@ -42,10 +39,10 @@
         "band2": 272650
       },
       "position": {
-        "vs_weighted_pct": -54.9,
-        "vs_base_pct": -47.9,
-        "upside_bull_pct": 282.6,
-        "downside_bear_pct": -17.7,
+        "vs_weighted_pct": -54.2,
+        "vs_base_pct": -47.1,
+        "upside_bull_pct": 276.5,
+        "downside_bear_pct": -19.0,
         "in_band1": true,
         "in_band2": true
       }
@@ -53,11 +50,11 @@
     "000660.KS": {
       "name": "SK하이닉스",
       "currency": "KRW",
-      "price": 1177000.0,
-      "price_date": "2026-12-23",
-      "observed_at": "2026-12-25T00:54:02+09:00",
-      "chg_20d_pct": 16.48,
-      "pct_from_52w_high": -58.89,
+      "price": 1178000.0,
+      "price_date": "2026-12-24",
+      "observed_at": "2026-12-25T16:15:55+09:00",
+      "chg_20d_pct": 14.04,
+      "pct_from_52w_high": -58.85,
       "market_cap": 830694188122112.0,
       "eps_fy0": 360669.8,
       "eps_fy1": 532591.1,
@@ -67,7 +64,7 @@
       "bvps": 433817.66,
       "bvps_as_of": "2026-Q3",
       "bvps_source": "dart",
-      "pb": 2.71,
+      "pb": 2.72,
       "pe_fy1": 2.21,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
@@ -80,9 +77,9 @@
         "band2": 1687451
       },
       "position": {
-        "vs_weighted_pct": -52.6,
+        "vs_weighted_pct": -52.5,
         "vs_base_pct": -44.0,
-        "upside_bull_pct": 276.2,
+        "upside_bull_pct": 275.9,
         "downside_bear_pct": -29.8,
         "in_band1": true,
         "in_band2": true
@@ -93,10 +90,10 @@
       "currency": "USD",
       "price": 771.03,
       "price_date": "2026-12-23",
-      "observed_at": "2026-12-25T00:54:02+09:00",
+      "observed_at": "2026-12-25T16:15:55+09:00",
       "chg_20d_pct": 22.43,
       "pct_from_52w_high": -36.45,
-      "market_cap": 874934829056.0,
+      "market_cap": 859512700928.0,
       "eps_fy0": 180.21565,
       "eps_fy1": 205.7411,
       "eps_fy1_low": 128.49,
