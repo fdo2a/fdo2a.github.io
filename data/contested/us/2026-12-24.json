@@ -5,10 +5,10 @@
  "report_date": "2026-12-24",
  "status": "error",
  "reason": "fetch_incomplete",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2026-12-25T06:40:55+00:00",
- "cutoff_at": "2026-12-25T06:40:55+00:00",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2026-12-25T07:54:40+00:00",
+ "cutoff_at": "2026-12-25T07:54:40+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -21,7 +21,7 @@
   "sha256": "aa1bcac5febd1e727b57254ec5ab2b92669a2b75f941f016fbdf27e6bd8e3e5e"
  },
  "counts": {
-  "harvest": 153,
+  "harvest": 149,
   "candidates": 1,
   "articles": [
    5
@@ -29,10 +29,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 188048,
-   "out": 3032
+   "in": 127496,
+   "out": 2622
   },
   "discovery": "throttled",
   "hosts": {
@@ -50,9 +50,9 @@
   }
  },
  "event": {
-  "topic_ko": "미중 무역 휴전 연장과 미국의 대중 AI 칩 수출통제 강화",
-  "query": "trump china trade",
+  "topic_ko": "미중 무역 휴전 연장과 미국의 대중 AI 반도체 수출 규제",
+  "query": "trump china chip",
   "trigger": []
  },
- "content_hash": "26dcb932af7e0ea4"
+ "content_hash": "364b7f3caa2d908a"
 }
