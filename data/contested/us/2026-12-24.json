@@ -3,12 +3,12 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-24",
- "status": "error",
- "reason": "fetch_incomplete",
+ "status": "none",
+ "reason": "topic_too_long",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-25T05:06:57+00:00",
- "cutoff_at": "2026-12-25T05:06:57+00:00",
+ "attempts": 3,
+ "collected_at": "2026-12-25T06:19:26+00:00",
+ "cutoff_at": "2026-12-25T06:19:26+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -21,7 +21,7 @@
   "sha256": "aa1bcac5febd1e727b57254ec5ab2b92669a2b75f941f016fbdf27e6bd8e3e5e"
  },
  "counts": {
-  "harvest": 155,
+  "harvest": 153,
   "candidates": 1,
   "articles": [
    5
@@ -29,20 +29,21 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 141969,
-   "out": 2753
+   "in": 122559,
+   "out": 3023
   },
-  "discovery": "throttled",
+  "discovery": "ok",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
    "aljazeera.com": "ok",
-   "bbc.co.uk": "ok"
+   "bbc.co.uk": "ok",
+   "dw.com": "garbage"
   },
   "notes": [],
-  "gdelt": "throttled",
+  "gdelt": "ok",
   "jev": {
    "status": "ok",
    "checked": 6,
@@ -50,9 +51,9 @@
   }
  },
  "event": {
-  "topic_ko": "미중 무역 휴전 연장과 미국의 첨단 AI 칩 수출 규제",
-  "query": "trump china trade",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "content_hash": "ad5b1d6a1b075a6b"
+ "content_hash": "27a9528c00bb685b"
 }
