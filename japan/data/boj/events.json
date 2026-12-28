@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-25",
+  "report_date": "2026-12-28",
   "events": [
     {
       "key": "boj-minutes-20261030",
@@ -63,6 +63,27 @@
           "chars": 19375
         }
       ]
+    },
+    {
+      "key": "boj-opinions-20261218",
+      "kind": "boj_opinions",
+      "kind_ko": "결정회의 주요 의견",
+      "tier": 1,
+      "date": "2026-12-28",
+      "meeting_date": "2026-12-18",
+      "title": "결정회의 주요 의견",
+      "url": "https://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+      "first_seen": "2026-12-28",
+      "sources": [
+        {
+          "role": "opinions",
+          "label": "결정회의 주요 의견",
+          "url": "https://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+          "ok": true,
+          "note": "impersonate=chrome131",
+          "chars": 4050
+        }
+      ]
     }
   ],
   "diff": {
@@ -90,8 +111,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-25",
-    "collected_at": "2026-12-26T00:03:11+09:00",
+    "as_of": "2026-12-28",
+    "collected_at": "2026-12-28T19:43:45+09:00",
     "source": "boj.or.jp 결정회의 자료",
     "response": "ok",
     "required_ok": true,

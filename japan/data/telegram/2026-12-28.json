@@ -1,0 +1,88 @@
+{
+ "report_date": "2026-12-28",
+ "market": "jp",
+ "collected_utc": "2026-12-28T10:43:20+00:00",
+ "window": {
+  "floor": "2026-12-25T16:30:00+09:00",
+  "ceiling": "2026-12-28T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27915",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-25T08:31:19+00:00",
+   "url": "https://t.me/aethersemiconductor/27915",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable",
+   "news_use": false,
+   "news_skip": "no_summary"
+  },
+  {
+   "id": "aethersemiconductor/27918",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-26T07:13:25+00:00",
+   "url": "https://t.me/aethersemiconductor/27918",
+   "market_basis": "country",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "씨티",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable",
+   "news_use": false,
+   "news_skip": "no_summary"
+  },
+  {
+   "id": "aethersemiconductor/27942",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-28T02:40:47+00:00",
+   "url": "https://t.me/aethersemiconductor/27942",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable",
+   "news_use": false,
+   "news_skip": "no_summary"
+  }
+ ],
+ "stats": {
+  "read": 52,
+  "outside": 18,
+  "chatter": 10,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 21,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 3,
+  "summarized": 0,
+  "news_use": 0
+ },
+ "usable": false,
+ "unusable_why": [
+  "요약기 중단"
+ ]
+}
