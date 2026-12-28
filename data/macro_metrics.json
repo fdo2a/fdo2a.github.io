@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25 06:52 KST",
-  "report_date": "2026-12-24",
+  "generated": "2026-12-29 06:52 KST",
+  "report_date": "2026-12-28",
   "schema": 2,
   "trend_note_ko": "직전 대비는 Actual을 Previous와 비교한 것이고, 추세는 최근 3개월 평균을 그 앞 3개월 평균과 비교한 것입니다(주간 실업수당 청구는 4주 평균끼리). 추세의 세기는 그 지표가 평소 움직이는 폭에 견준 크기이고, 작은 변화는 보합으로 봅니다. 분기 지표인 GDP는 두 비교가 같은 숫자를 보므로 직전 대비만 싣습니다.",
   "book_state": "ok",
@@ -207,7 +207,7 @@
         "recent_avg": 184500.0
       },
       "trend_cell_ko": "개선(뚜렷) · 4주 평균 196K → 184K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Initial Claims 4-wk MA",
@@ -235,7 +235,7 @@
         "recent_avg": 189437.5
       },
       "trend_cell_ko": "개선(완만) · 4주 평균 196K → 189K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Continuing Jobless Claims",
@@ -263,7 +263,7 @@
         "recent_avg": 1672000.0
       },
       "trend_cell_ko": "개선(뚜렷) · 4주 평균 1,722K → 1,672K",
-      "is_new": true
+      "is_new": false
     },
     {
       "name": "Nonfarm Payrolls (chg)",
@@ -854,95 +854,11 @@
       "is_new": false
     }
   ],
-  "new_releases": [
-    "Initial Jobless Claims",
-    "Initial Claims 4-wk MA",
-    "Continuing Jobless Claims"
-  ],
+  "new_releases": [],
   "anatomy_releases": [],
   "introduced": [],
   "introduced_since": {},
-  "headline_releases": [
-    {
-      "key": "claims",
-      "label": "신규 실업수당 청구",
-      "tier": 2,
-      "agency": "DOL",
-      "url": "https://www.dol.gov/ui/data.pdf",
-      "role": "scored",
-      "primary": "Continuing Jobless Claims",
-      "max_abs_z": 2.033,
-      "indicators": [
-        {
-          "name": "Initial Jobless Claims",
-          "axis": "Labor",
-          "actual": 181000.0,
-          "previous": 181000.0,
-          "ref_period": "2026-12-19",
-          "momentum_z": -1.366,
-          "fred_id": "ICSA",
-          "transform": "level",
-          "units": ""
-        },
-        {
-          "name": "Initial Claims 4-wk MA",
-          "axis": "Labor",
-          "actual": 184500.0,
-          "previous": 187000.0,
-          "ref_period": "2026-12-19",
-          "momentum_z": -0.977,
-          "fred_id": "IC4WSA",
-          "transform": "level",
-          "units": ""
-        },
-        {
-          "name": "Continuing Jobless Claims",
-          "axis": "Labor",
-          "actual": 1652000.0,
-          "previous": 1671000.0,
-          "ref_period": "2026-12-12",
-          "momentum_z": -2.033,
-          "fred_id": "CCSA",
-          "transform": "level",
-          "units": ""
-        }
-      ],
-      "components": [],
-      "anatomy": {
-        "release_date": "2026-12-24",
-        "round": "ok",
-        "candidates": [
-          {
-            "label": "계절조정 전 청구",
-            "fred_id": "ICNSA",
-            "transform": "level",
-            "unit": "건",
-            "round_ok": true,
-            "reason": "not_in_text",
-            "observation": "2026-12-12",
-            "changed": [
-              "current"
-            ],
-            "fred_value": 208440.0,
-            "text_ok": false
-          },
-          {
-            "label": "보험 실업률",
-            "fred_id": "IURSA",
-            "transform": "level",
-            "unit": "%",
-            "round_ok": false,
-            "reason": "not_published_on_release_date",
-            "observation": "2026-12-05",
-            "since": "2026-12-17",
-            "text_ok": false
-          }
-        ]
-      },
-      "anatomy_status": "text",
-      "anatomy_reason": "components_short"
-    }
-  ],
+  "headline_releases": [],
   "last_seen": {
     "JOLTS Job Openings": [
       "2026-10-01",
@@ -1055,8 +971,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-24",
-    "collected_at": "2026-12-25T06:52:49+09:00",
+    "as_of": "2026-12-28",
+    "collected_at": "2026-12-29T06:52:52+09:00",
     "source": "FRED (macro_metrics)",
     "response": "missing: econ:no_value:CPI YoY, econ:no_value:Core CPI YoY",
     "required_ok": false,
