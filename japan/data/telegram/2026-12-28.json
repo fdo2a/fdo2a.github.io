@@ -1,7 +1,7 @@
 {
  "report_date": "2026-12-28",
  "market": "jp",
- "collected_utc": "2026-12-28T10:43:20+00:00",
+ "collected_utc": "2026-12-28T18:05:13+00:00",
  "window": {
   "floor": "2026-12-25T16:30:00+09:00",
   "ceiling": "2026-12-28T16:30:00+09:00"
@@ -9,7 +9,7 @@
  "channels": {
   "aethersemiconductor": {
    "status": "ok",
-   "pages": 3,
+   "pages": 4,
    "truncated": false,
    "reached": true
   }
@@ -68,8 +68,8 @@
   }
  ],
  "stats": {
-  "read": 52,
-  "outside": 18,
+  "read": 67,
+  "outside": 33,
   "chatter": 10,
   "stale": 0,
   "burst": 0,
