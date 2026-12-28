@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-24",
-  "collected_at": "2026-12-27T16:14:44+09:00",
+  "as_of": "2026-12-28",
+  "collected_at": "2026-12-28T16:30:52+09:00",
   "sessions": {
-    "kr": "2026-12-24",
-    "us": "2026-12-23"
+    "kr": "2026-12-28",
+    "us": "2026-12-24"
   },
   "complete": true,
   "missing": [],
@@ -12,12 +12,12 @@
     "005930.KS": {
       "name": "삼성전자",
       "currency": "KRW",
-      "price": 183700.0,
-      "price_date": "2026-12-24",
-      "observed_at": "2026-12-27T16:14:44+09:00",
-      "chg_20d_pct": 7.24,
-      "pct_from_52w_high": -48.39,
-      "market_cap": 1196241002168320.0,
+      "price": 178700.0,
+      "price_date": "2026-12-28",
+      "observed_at": "2026-12-28T16:30:52+09:00",
+      "chg_20d_pct": -0.22,
+      "pct_from_52w_high": -49.79,
+      "market_cap": 1163681391968256.0,
       "eps_fy0": 47368.37,
       "eps_fy1": 75226.19,
       "eps_fy1_low": 53340.137,
@@ -26,8 +26,8 @@
       "bvps": 98030.17,
       "bvps_as_of": "2026-Q2",
       "bvps_source": "dart",
-      "pb": 1.87,
-      "pe_fy1": 2.44,
+      "pb": 1.82,
+      "pe_fy1": 2.38,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
@@ -39,10 +39,10 @@
         "band2": 272650
       },
       "position": {
-        "vs_weighted_pct": -54.2,
-        "vs_base_pct": -47.1,
-        "upside_bull_pct": 276.5,
-        "downside_bear_pct": -19.0,
+        "vs_weighted_pct": -55.4,
+        "vs_base_pct": -48.5,
+        "upside_bull_pct": 287.1,
+        "downside_bear_pct": -16.7,
         "in_band1": true,
         "in_band2": true
       }
@@ -50,12 +50,12 @@
     "000660.KS": {
       "name": "SK하이닉스",
       "currency": "KRW",
-      "price": 1178000.0,
-      "price_date": "2026-12-24",
-      "observed_at": "2026-12-27T16:14:44+09:00",
-      "chg_20d_pct": 14.04,
-      "pct_from_52w_high": -58.85,
-      "market_cap": 830694188122112.0,
+      "price": 1134000.0,
+      "price_date": "2026-12-28",
+      "observed_at": "2026-12-28T16:30:52+09:00",
+      "chg_20d_pct": 2.16,
+      "pct_from_52w_high": -60.39,
+      "market_cap": 799666539069440.0,
       "eps_fy0": 360669.8,
       "eps_fy1": 532591.1,
       "eps_fy1_low": 423236.0,
@@ -64,8 +64,8 @@
       "bvps": 433817.66,
       "bvps_as_of": "2026-Q3",
       "bvps_source": "dart",
-      "pb": 2.72,
-      "pe_fy1": 2.21,
+      "pb": 2.61,
+      "pe_fy1": 2.13,
       "next_earnings_date": "2027-01-27",
       "fair_value": {
         "method": "blended",
@@ -77,10 +77,10 @@
         "band2": 1687451
       },
       "position": {
-        "vs_weighted_pct": -52.5,
-        "vs_base_pct": -44.0,
-        "upside_bull_pct": 275.9,
-        "downside_bear_pct": -29.8,
+        "vs_weighted_pct": -54.3,
+        "vs_base_pct": -46.1,
+        "upside_bull_pct": 290.5,
+        "downside_bear_pct": -27.1,
         "in_band1": true,
         "in_band2": true
       }
@@ -88,11 +88,11 @@
     "MU": {
       "name": "Micron",
       "currency": "USD",
-      "price": 771.03,
-      "price_date": "2026-12-23",
-      "observed_at": "2026-12-27T16:14:44+09:00",
-      "chg_20d_pct": 22.43,
-      "pct_from_52w_high": -36.45,
+      "price": 760.19,
+      "price_date": "2026-12-24",
+      "observed_at": "2026-12-28T16:30:52+09:00",
+      "chg_20d_pct": 26.43,
+      "pct_from_52w_high": -37.34,
       "market_cap": 859512700928.0,
       "eps_fy0": 180.21565,
       "eps_fy1": 205.7411,
@@ -102,8 +102,8 @@
       "bvps": 122.35,
       "bvps_as_of": "2026-08-31",
       "bvps_source": "yfinance",
-      "pb": 6.3,
-      "pe_fy1": 3.75,
+      "pb": 6.21,
+      "pe_fy1": 3.69,
       "next_earnings_date": "2027-03-24",
       "fair_value": {
         "method": "blended",
@@ -115,10 +115,10 @@
         "band2": 783
       },
       "position": {
-        "vs_weighted_pct": -33.1,
-        "vs_base_pct": -20.3,
-        "upside_bull_pct": 171.3,
-        "downside_bear_pct": -53.4,
+        "vs_weighted_pct": -34.0,
+        "vs_base_pct": -21.4,
+        "upside_bull_pct": 175.2,
+        "downside_bear_pct": -52.8,
         "in_band1": true,
         "in_band2": true
       }
