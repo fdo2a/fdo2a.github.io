@@ -1,0 +1,17 @@
+import json,statistics
+H='/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows=[json.loads(l) for l in open(H)]
+rows.sort(key=lambda r:r['report_date'])
+def px(r,g,n): return (r.get(g) or {}).get(n)
+N=8; diffs=[]
+for i in range(len(rows)-N):
+    a,b=rows[i],rows[i+N]
+    try:
+        t=((px(b,'memory','Micron')/px(a,'memory','Micron')-1)+(px(b,'ai_infra','Coherent')/px(a,'ai_infra','Coherent')-1))/2
+        p=px(b,'memory','Nvidia')/px(a,'memory','Nvidia')-1
+        diffs.append((b['report_date'],(t-p)*100))
+    except Exception: pass
+w=diffs[-60:]
+print("windows",len(w),"first end",w[0][0],"last end",w[-1][0])
+print("mean abs %.3f pp  median abs %.3f pp"%(statistics.mean(abs(x) for _,x in w),statistics.median(abs(x) for _,x in w)))
+r=rows[-1]; print("base 12/28:",r['report_date'],px(r,'memory','Micron'),px(r,'ai_infra','Coherent'),px(r,'memory','Nvidia'),px(r,'indices','S&P 500'))

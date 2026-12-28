@@ -1,0 +1,23 @@
+import json,sys
+H='/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows={json.loads(l)['report_date']:json.loads(l) for l in open(H)}
+def g(d,grp,n): return rows[d][grp][n]
+print("== optics interim (base = 12/22 published closes per ledger review)")
+base={'Marvell':161.53,'Coherent':248.63,'Lumentum':632.87}; spx0=7318.07; nv0=134.93
+D='2026-12-28'
+cur={n:g(D,'ai_infra',n) for n in base}; spx1=g(D,'indices','S&P 500'); nv1=g(D,'memory','Nvidia')
+for n in base: print(n, base[n], '->', round(cur[n],2), f"{(cur[n]/base[n]-1)*100:+.3f}%")
+ew=sum(cur[n]/base[n]-1 for n in base)/3*100
+spx=(spx1/spx0-1)*100; nv=(nv1/nv0-1)*100
+print(f"optics EW {ew:+.3f}%  S&P {spx0}->{spx1:.2f} {spx:+.3f}%  NVDA {nv0}->{nv1:.2f} {nv:+.3f}%")
+print(f"optics - S&P {ew-spx:+.3f}pp ; optics - NVDA {ew-nv:+.3f}pp ; |S&P cum| {abs(spx):.3f}% (<5 → mechanism eval allowed)")
+print("history-file 12/22 closes:", {n:round(g('2026-12-22','ai_infra',n),2) for n in base}, round(g('2026-12-22','indices','S&P 500'),2), round(g('2026-12-22','memory','Nvidia'),2))
+print("== 1-day 12/24->12/28")
+for grp,n in [('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum'),('memory','Nvidia'),('memory','Micron'),('indices','S&P 500')]:
+    a=g('2026-12-24',grp,n); b=g(D,grp,n); print(n, round(a,2),'->',round(b,2), f"{(b/a-1)*100:+.3f}%")
+print("== 30Y run above 5.4 (16:00 ET cut levels in history)")
+for d in sorted(rows)[-8:]: print(d, rows[d].get('yields',{}).get('30Y'))
+print("== Industrials staleness check")
+for d in sorted(rows)[-4:]: print(d, rows[d]['sectors']['Industrials'])
+print("== 2Y auction vs 16:00 cut: 4.864-4.854 =", round((4.864-4.854)*100,1),"bp ; 5Y 4.888-4.868 =", round((4.888-4.868)*100,1),"bp (different times: 11:30/13:00 vs 15:59 ET)")
+print("== ff_gap_m1 implied hike share of 25bp:", round(22.5/25*100,1),"%")
