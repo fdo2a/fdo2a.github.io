@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-24",
+  "report_date": "2026-12-28",
   "us_prev": {
     "as_of": "2026-12-24",
     "rows": {
@@ -7,66 +7,57 @@
       "Nasdaq": 0.63,
       "Dow": 0.86
     },
-    "lag_sessions": 0
+    "lag_sessions": 2
   },
   "us_futures_during_kr": {
     "ES": {
-      "pct": 0.1,
-      "bars": 10,
+      "pct": -0.03,
+      "bars": 14,
       "first_t": "09:00",
-      "last_t": "13:30"
+      "last_t": "15:30"
     },
     "NQ": {
-      "pct": -0.01,
-      "bars": 10,
+      "pct": -0.22,
+      "bars": 14,
       "first_t": "09:00",
-      "last_t": "13:30"
+      "last_t": "15:30"
     }
   },
   "asia_peers": {
     "rows": {
-      "닛케이": 0.7,
-      "상해종합": 0.14,
-      "대만가권": 2.06
+      "닛케이": -0.49,
+      "항셍": -1.38,
+      "상해종합": -0.11,
+      "대만가권": -0.45
     },
     "dates": {
-      "닛케이": "2026-12-24",
-      "상해종합": "2026-12-24",
-      "대만가권": "2026-12-24"
+      "닛케이": "2026-12-28",
+      "항셍": "2026-12-28",
+      "상해종합": "2026-12-28",
+      "대만가권": "2026-12-28"
     },
-    "avg_pct": 0.97,
-    "relative_pp": -0.53
+    "avg_pct": -0.61,
+    "relative_pp": -1.44
   },
-  "asia_peers_missing": {
-    "항셍": {
-      "reason": "naver_stamp_before_close",
-      "date": "2026-12-24",
-      "note_ko": "네이버 값의 시각이 그 지수의 종가 시각보다 이르다"
-    }
-  },
+  "asia_peers_missing": {},
   "usdkrw_intraday": {
-    "high": 1339.4,
-    "high_t": "12:30",
-    "low": 1333.08,
+    "high": 1338.8,
+    "high_t": "10:30",
+    "low": 1333.11,
     "low_t": "09:00",
-    "close": 1336.88,
+    "close": 1335.67,
     "last_t": "15:30",
     "bars": 14
   },
   "collect": {
-    "status": "partial",
-    "as_of": "2026-12-24",
-    "collected_at": "2026-12-26T00:33:20+09:00",
+    "status": "ok",
+    "as_of": "2026-12-28",
+    "collected_at": "2026-12-28T18:18:09+09:00",
     "source": "yfinance + data/market_data.json",
-    "response": "missing: incomplete_window:ES, incomplete_window:NQ, us_prev:2026-12-24≠2026-12-23, peer:항셍",
-    "required_ok": false,
-    "missing": [
-      "incomplete_window:ES",
-      "incomplete_window:NQ",
-      "us_prev:2026-12-24≠2026-12-23",
-      "peer:항셍"
-    ],
+    "response": "ok",
+    "required_ok": true,
+    "missing": [],
     "empty": "has_data",
-    "detail": "장중 창 완결 기준: 마지막 봉 15:00 KST 이후(정규장 15:30, 조기 마감·개장 지연 달력 없음 — 다른 마감 시각을 추정하지 않는다) — 미완결: ES 마지막 봉 13:30 < 15:00, NQ 마지막 봉 13:30 < 15:00"
+    "detail": "장중 창 완결 기준: 마지막 봉 15:00 KST 이후(정규장 15:30, 조기 마감·개장 지연 달력 없음 — 다른 마감 시각을 추정하지 않는다)"
   }
 }

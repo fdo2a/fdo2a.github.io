@@ -1,0 +1,344 @@
+{
+ "report_date": "2026-12-28",
+ "market": "kr",
+ "collected_utc": "2026-12-28T09:26:30+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-20T23:35:53+00:00",
+  "kwusa": "2026-12-23T23:01:27+00:00",
+  "lim_econ": "2026-12-23T22:39:37+00:00",
+  "d_ticker": "2026-12-23T08:42:10+00:00",
+  "aethersemiconductor": "2026-12-24T09:11:18+00:00",
+  "FastStockNews": "2026-12-24T07:43:57+00:00",
+  "FastStockNewsUSA": "2026-12-24T01:43:01+00:00",
+  "insidertracking": "2026-12-24T09:13:34+00:00"
+ },
+ "window_note": [
+  "hedgecat0301: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "kwusa: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "lim_econ: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "d_ticker: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "aethersemiconductor: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNews: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "FastStockNewsUSA: 직전 커서가 72시간보다 오래돼 72시간만 읽음",
+  "insidertracking: 직전 커서가 72시간보다 오래돼 72시간만 읽음"
+ ],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 3039,
+   "last_dt": "2026-12-27T22:37:12+00:00",
+   "read": 1
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 62085,
+   "last_dt": "2026-12-28T08:58:07+00:00",
+   "read": 29
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 2179,
+   "last_dt": "2026-12-27T22:39:15+00:00",
+   "read": 1
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 4546,
+   "last_dt": "2026-12-28T06:47:08+00:00",
+   "read": 16
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 27961,
+   "last_dt": "2026-12-28T08:49:39+00:00",
+   "read": 44
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 130019,
+   "last_dt": "2026-12-28T09:18:51+00:00",
+   "read": 51
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 25481,
+   "last_dt": "2026-12-28T07:17:26+00:00",
+   "read": 20
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 8,
+   "truncated": false,
+   "from_dt": "2026-12-25T09:26:30.408996+00:00",
+   "last_id": 72594,
+   "last_dt": "2026-12-28T09:08:42+00:00",
+   "read": 150
+  }
+ },
+ "items": [
+  {
+   "id": "FastStockNews/129966",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-25T10:57:23+00:00",
+   "url": "https://t.me/FastStockNews/129966",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-23",
+   "summary_ko": "실리콘밸리에서 범용 AI가 스타트업의 핵심 서비스를 대체하는 AI 셜로킹에 대한 우려가 커지고 있다. 과거 대형 플랫폼 기업이 외부 앱의 기능을 직접 개발해 자사 서비스에 도입했던 것과 달리 AI 기업은 특정 시장에 진출할 의도가 없어도 추론 능력 개선만으로 법률·회계 서비스를, 시각 정보 이해 능력 개선만으로 디자인·영상 분석 서비스를 위협할 수 있다는 시각이다."
+  },
+  {
+   "id": "d_ticker/4530",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-26T10:44:41+00:00",
+   "url": "https://t.me/d_ticker/4530",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "52주차 글로벌 증시 주간 상승률 집계에서 미국 재생에너지 기업 XPLR인프라스트럭처가 101% 올라 가장 높은 상승률을 기록했다. 미국에서는 스트래티지와 HP도 각각 11%, 10% 상승했다. 한국에서는 AP위성이 37%, 유럽에서는 BFF뱅크가 31%, 일본에서는 닛산자동차가 23% 오르며 각 시장에서 상승률 1위를 차지했다."
+  },
+  {
+   "id": "d_ticker/4532",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-26T10:46:07+00:00",
+   "url": "https://t.me/d_ticker/4532",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "52주차 미국 증시에서 XPLR인프라스트럭처(+101%)는 아레스 매니지먼트의 인프라 펀드가 직전 종가에 약 100%의 프리미엄을 얹어 인수하기로 하면서 급등했다. 일본 닛산자동차(+23%)는 도요타의 엔진 협력·출자 검토와 혼다의 자본 제휴 협상 재개 보도에 올랐다. 한국 AP위성(+37%)은 한국항공우주연구원과 광학위성 영상자료처리장치 개발 계약을 맺은 뒤 상한가를 기록했다."
+  },
+  {
+   "id": "d_ticker/4536",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-26T12:00:16+00:00",
+   "url": "https://t.me/d_ticker/4536",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "니혼게이자이",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_ko": "북대서양조약기구(NATO)가 일본에 방산 조달협정 체결을 제안해 일본 방위성과 외무성이 협상 개시 여부를 검토 중인 것으로 알려졌다. 협정이 성사되면 일본은 NATO 32개 회원국과 탄약 등을 공동 구매해 단가를 낮출 수 있고 위성 발사 거점을 공유하는 스타리프트 사업의 참여 요건도 갖추게 된다. 한국은 NATO와 조달협정을 협상 중이며 방산 장비 수리와 교체를 통해 미국·유럽 공급망에 지속적으로 참여하는 전략을 추진하고 있다."
+  },
+  {
+   "id": "FastStockNews/129969",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-26T13:22:53+00:00",
+   "url": "https://t.me/FastStockNews/129969",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "2007~2026년 매년 1월 수익률 상위 2개 업종은 2~6월에도 코스피보다 높은 수익률을 냈다는 분석이다. 2027년 1월 반도체주 중심의 증시 반등을 위해서는 미국 투자등급 기술기업의 신용스프레드가 하락세로 돌아서 반도체주 기피 심리가 누그러져야 한다는 시각이다. 연준의 기준금리 인상 우려가 완화되면서 17bp 수준으로 좁혀진 미국 장단기금리차가 다시 벌어지는 것도 중요하다는 의견이다."
+  },
+  {
+   "id": "d_ticker/4537",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-27T01:02:37+00:00",
+   "url": "https://t.me/d_ticker/4537",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "SK하이닉스가 8단 HBM4E 32GB 제품의 조기 양산을 발표했다. 1c 공정으로 만든 32Gb D램 칩 8개를 쌓고 12나노 베이스다이와 어드밴스드 MR-MUF 기술을 적용했다. 핀당 전송 속도는 16Gbps 이상이며 전력 효율은 HBM4보다 20% 이상 높아졌다."
+  },
+  {
+   "id": "aethersemiconductor/27928",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-27T04:00:14+00:00",
+   "url": "https://t.me/aethersemiconductor/27928",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "대만 PCB협회는 AI 인프라 투자 확대로 대만 PCB 업체의 국내외 생산액이 2026년 1조 2,269억 대만달러로 처음 1조 대만달러를 넘어설 것으로 전망했다. 2027년에는 차세대 AI 컴퓨팅 플랫폼 양산과 고부가 소재 공급 부족에 따른 판가 상승으로 생산액이 1조 5,715억 대만달러에 이를 것으로 내다봤다. 일부 제품의 가격 조정 주기가 연간에서 분기로 짧아지면서 판가 상승이 출하량 증가보다 생산액 성장에 더 크게 기여할 것이라는 시각이다."
+  },
+  {
+   "id": "FastStockNews/129972",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-27T04:48:08+00:00",
+   "url": "https://t.me/FastStockNews/129972",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "대만 PCB협회는 AI 인프라 투자 확대로 대만 PCB 업체의 국내외 생산액이 2026년 1조 2,269억 대만달러로 처음 1조 대만달러를 넘어설 것으로 전망했다. 2027년에는 차세대 AI 컴퓨팅 플랫폼 양산과 고부가 소재 공급 부족에 따른 판가 상승으로 생산액이 1조 5,715억 대만달러에 이를 것으로 내다봤다. 일부 제품의 가격 협상 주기가 연간에서 분기로 짧아지는 가운데 2027년에는 출하량 증가보다 판가 상승이 생산액 증가에 더 크게 기여할 것이라는 분석이다."
+  },
+  {
+   "id": "aethersemiconductor/27931",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-27T08:37:12+00:00",
+   "url": "https://t.me/aethersemiconductor/27931",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "천리바이 ADATA 회장은 유통 시장의 메모리 호가 약세를 연말 결산 영향으로 해석하며 제조사 가격은 여전히 견조하다고 밝혔다. AI 외에 저궤도 위성과 로봇 산업에서 늘어날 메모리 수요를 시장이 과소평가했을 수 있다는 시각이다. 제조사들이 2030년까지 장기 공급계약을 맺은 점을 근거로 DRAM 공급 부족도 2030년까지 이어질 것으로 전망했다. ADATA는 DDR5를 100단위 주문해도 50~60단위만 확보하고 있다."
+  },
+  {
+   "id": "FastStockNews/129973",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-27T09:22:38+00:00",
+   "url": "https://t.me/FastStockNews/129973",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "국내 개인투자자의 12월 미국 주식 순매수액은 현재까지 +17.3억달러로, 지금의 일평균 매수 추세가 이어지면 월간 순매수액은 +21.2억달러에 그쳐 3개월 만에 최저치를 기록할 전망이다. 6월부터 7개월 연속 순매수가 이어지고 있지만 미국 기술주의 변동성 확대와 원달러 환율 상승으로 저가 매수세가 다소 약해졌다는 분석이다."
+  },
+  {
+   "id": "aethersemiconductor/27932",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-27T13:05:28+00:00",
+   "url": "https://t.me/aethersemiconductor/27932",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "씨티는 퓨얼셀에너지의 매출과 매출총이익률 전망을 낮추고 영업비용 전망을 소폭 높여 목표주가를 19달러에서 7.50달러로 내렸다. 회사는 2028년 6월까지 생산능력을 500MW로 확대할 자금을 모두 확보했다고 밝혔다. 씨티는 잠재 사업이 늘고 있지만 수주한 사업이 확정 수주잔고에 반영된 사례가 적어 관망할 필요가 있다는 판단에 따라 중립 의견을 유지했다."
+  },
+  {
+   "id": "hedgecat0301/3039",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-27T22:37:12+00:00",
+   "url": "https://t.me/hedgecat0301/3039",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "지난주 코스피는 미국의 대중 반도체 수출 규제 악재에도 2주 연속 상승했다. 이번 주에는 규제 여파와 연말 수급이 맞물리며 코스피가 5,000~5,400pt 박스권에서 움직일 것이라는 전망이다. 하반기 증시 부진으로 대주주 양도세 회피성 매도 부담이 작아 반도체·증권·은행주를 중심으로 배당을 노린 매수세가 우세할 수 있다는 시각이다. 29일 이후에는 배당락과 연말 관망세로 개별 호재가 있는 중소형주에 매수세가 일시적으로 쏠릴 가능성도 제기됐다."
+  },
+  {
+   "id": "aethersemiconductor/27939",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-27T23:24:51+00:00",
+   "url": "https://t.me/aethersemiconductor/27939",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "서울경제",
+    "url": "https://m.sedaily.com/article/20131375?ref=naver",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "SK하이닉스가 27일 7세대 고대역폭메모리(HBM)인 HBM4E 8단 제품의 양산 개시를 발표하면서 삼성전자와 세계 최초 양산의 기준을 놓고 이견을 보였다. SK하이닉스는 엔비디아 등 고객사가 차세대 인공지능 가속기에서 성능을 검증할 수 있도록 실제 납품분과 같은 공정과 사양으로 대량생산을 시작한 만큼 최종 인증 전이라도 양산에 해당한다고 설명했다. 삼성전자는 엔비디아의 루빈 울트라 출시가 내년 하반기로 예정돼 있어 검증용 물량 생산과 주문에 따른 상업적 양산을 구분해야 한다는 입장이다. 업계에 따르면 삼성전자는 지난 10월 HBM4E 12단 제품으로 엔비디아의 품질 인증을 받았다. 인공지능 반도체 공급난으로 업계에서는 납기를 맞추기 위해 설계 변경 시 생산분을 폐기할 위험을 감수하고 최종 인증 전에 양산에 나서는 사례가 늘고 있다."
+  },
+  {
+   "id": "aethersemiconductor/27942",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-28T02:40:47+00:00",
+   "url": "https://t.me/aethersemiconductor/27942",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "JP모건은 일본은행의 12월 회의 주요 의견을 분석한 결과, 일본은행이 분기마다 금리를 올리는 기조를 유지하면서 엔저에 따른 물가 상승 위험을 인상 근거로 한층 강조하기 시작했다고 봤다. 금리 인상에 반대한 아사다·사토 위원은 인상 자체보다 속도에 신중했다는 해석이다. 다수 위원이 추가 인상을 지지한 반면 내각부는 중소기업과 주택담보대출을 받은 가계의 부담을 우려해 일본은행과 정권 간 시각차가 여전하다는 평가다."
+  },
+  {
+   "id": "FastStockNews/130011",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-28T05:58:03+00:00",
+   "url": "https://t.me/FastStockNews/130011",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261228092100054",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "삼성전자와 SK하이닉스가 2027년 1월 7일 호남권 반도체 첨단 국가산업단지 입주 협약을 체결할 예정인 것으로 알려졌다. 두 회사는 광주 군 공항 일대에 총 800조원을 투입해 메모리 반도체 생산공장을 각각 2기씩 건설할 계획이다. 협약을 통해 두 회사가 입주와 투자 의사를 공식화하고 정부와 지방자치단체가 부지·전력·용수 공급 방안을 구체화하면서 사업이 실행 단계에 들어간다. 정부는 지난 15일 국무회의에서 협력업체 입주 공간과 에너지 공급시설 등을 확보하기 위해 산단 면적을 250만평에서 438만평으로 75.2% 늘리기로 했다. 전남광주통합특별시는 군 공항 일대 63만평을 우선 조성할 계획이다. 2027년 상반기 설계와 인허가를 마치고 하반기 부지 공사에 착수해 2029년 첫 공장 준공과 2030년 6월 양산 개시를 목표로 한다."
+  },
+  {
+   "id": "d_ticker/4546",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-28T06:47:08+00:00",
+   "url": "https://t.me/d_ticker/4546",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "미국 특허상표청이 현지시간으로 지난 24일 삼성전자가 출원한 로봇손 관절 관련 특허를 공개했다. 여러 가닥의 금속선을 층마다 감는 방향을 바꿔 만든 회전축을 이용해 축이 휘어진 상태에서도 손가락 관절에 회전력을 전달하는 기술이다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-28",
+  "collected_at": "2026-12-28T18:30:17+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 16,
+  "summarized": 16,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
