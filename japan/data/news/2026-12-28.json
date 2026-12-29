@@ -61,7 +61,7 @@
       "category": "market",
       "feed": "bus_all",
       "body_chars": 1428,
-      "body_file": "10-market.txt",
+      "body_file": "04-market.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -73,7 +73,7 @@
       "category": "market",
       "feed": "bus_all",
       "body_chars": 734,
-      "body_file": "12-market.txt",
+      "body_file": "05-market.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -85,7 +85,7 @@
       "category": "market",
       "feed": "market",
       "body_chars": 932,
-      "body_file": "14-market.txt",
+      "body_file": "06-market.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -97,7 +97,7 @@
       "category": "industry",
       "feed": "bus_all",
       "body_chars": 867,
-      "body_file": "15-industry.txt",
+      "body_file": "07-industry.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -109,7 +109,7 @@
       "category": "industry",
       "feed": "bus_all",
       "body_chars": 335,
-      "body_file": "16-industry.txt",
+      "body_file": "08-industry.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -121,7 +121,7 @@
       "category": "industry",
       "feed": "bus_all",
       "body_chars": 312,
-      "body_file": "18-industry.txt",
+      "body_file": "09-industry.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -133,7 +133,7 @@
       "category": "global",
       "feed": "bus_all",
       "body_chars": 577,
-      "body_file": "21-global.txt",
+      "body_file": "10-global.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -145,7 +145,7 @@
       "category": "global",
       "feed": "bus_all",
       "body_chars": 1249,
-      "body_file": "23-global.txt",
+      "body_file": "11-global.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -157,7 +157,7 @@
       "category": "global",
       "feed": "bus_all",
       "body_chars": 746,
-      "body_file": "25-global.txt",
+      "body_file": "12-global.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -169,7 +169,7 @@
       "category": "insight",
       "official": true,
       "body_chars": 572,
-      "body_file": "27-insight.txt",
+      "body_file": "13-insight.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     },
     {
@@ -181,14 +181,14 @@
       "category": "insight",
       "official": true,
       "body_chars": 556,
-      "body_file": "28-insight.txt",
+      "body_file": "14-insight.txt",
       "summary_note": "인증 실패 CodexUnavailable"
     }
   ],
   "lists_covered": true,
   "lists_settled": true,
   "official_ok": true,
-  "attempts": 1,
+  "attempts": 2,
   "settled_why": null,
   "retry": []
 }
