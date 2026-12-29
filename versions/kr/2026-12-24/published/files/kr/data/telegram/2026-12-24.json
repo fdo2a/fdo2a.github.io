@@ -1,0 +1,264 @@
+{
+ "report_date": "2026-12-24",
+ "market": "kr",
+ "collected_utc": "2026-12-24T09:18:58+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-20T23:35:53+00:00",
+  "kwusa": "2026-12-23T09:14:08+00:00",
+  "lim_econ": "2026-12-22T22:39:13+00:00",
+  "d_ticker": "2026-12-23T08:42:10+00:00",
+  "aethersemiconductor": "2026-12-23T07:25:41+00:00",
+  "FastStockNews": "2026-12-23T09:19:54+00:00",
+  "FastStockNewsUSA": "2026-12-23T08:57:20+00:00",
+  "insidertracking": "2026-12-23T09:09:47+00:00"
+ },
+ "window_note": [
+  "hedgecat0301: 직전 커서가 72시간보다 오래돼 72시간만 읽음"
+ ],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-21T09:18:58.650868+00:00",
+   "last_id": 3037,
+   "last_dt": "2026-12-20T23:35:53+00:00",
+   "read": 0
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-23T09:14:08+00:00",
+   "last_id": 62056,
+   "last_dt": "2026-12-23T23:01:27+00:00",
+   "read": 13
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-22T22:39:13+00:00",
+   "last_id": 2178,
+   "last_dt": "2026-12-23T22:39:37+00:00",
+   "read": 3
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-23T08:42:10+00:00",
+   "last_id": 4529,
+   "last_dt": "2026-12-23T08:42:10+00:00",
+   "read": 0
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-23T07:25:41+00:00",
+   "last_id": 27907,
+   "last_dt": "2026-12-24T09:11:18+00:00",
+   "read": 20
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-23T09:19:54+00:00",
+   "last_id": 129962,
+   "last_dt": "2026-12-24T07:43:57+00:00",
+   "read": 64
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-23T08:57:20+00:00",
+   "last_id": 25458,
+   "last_dt": "2026-12-24T01:43:01+00:00",
+   "read": 3
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-23T09:09:47+00:00",
+   "last_id": 72384,
+   "last_dt": "2026-12-24T09:13:34+00:00",
+   "read": 70
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27890",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T10:41:37+00:00",
+   "url": "https://t.me/aethersemiconductor/27890",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "빅테크 기업들이 2033년까지 메모리칩 물량을 선점하기 위해 경쟁하면서 삼성전자와 SK하이닉스에 장기공급계약 기간을 늘려 달라고 요청한 것으로 전해졌다. 두 회사는 신규 계약을 7년으로 맺거나 기존 5년 계약을 2년 연장하고 있으며 마이크론도 7년 계약을 확인했다."
+  },
+  {
+   "id": "aethersemiconductor/27894",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-23T13:35:35+00:00",
+   "url": "https://t.me/aethersemiconductor/27894",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "11월 PCE 물가 상승률은 전년 동기 대비 3.75%로 10월 3.90%에서 둔화됐지만 근원 PCE 물가 상승률은 3.41%로 넉 달 연속 높아졌다. 서비스 물가의 근원 물가 상승 기여도는 2.83%p에 달했다. 에너지와 AI 투자 수요에 따른 물가 상승 압력은 약해졌으나 관세 영향이 남아 있고 서비스 물가 오름세가 인플레이션 둔화를 가로막고 있다는 시각이다."
+  },
+  {
+   "id": "FastStockNews/129925",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-24T00:33:56+00:00",
+   "url": "https://t.me/FastStockNews/129925",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "소프트웨어 개발·공급 업체 제논이 코스닥 시장에 상장했다. 제논은 AI 통합 플랫폼 제노스(GenOS)를 공급하고 AI 컨설팅 서비스도 제공한다."
+  },
+  {
+   "id": "FastStockNews/129927",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-24T00:41:04+00:00",
+   "url": "https://t.me/FastStockNews/129927",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "뉴스핌",
+    "url": "https://www.newspim.com/news/view/20261224000171",
+    "basis": "link"
+   },
+   "article_date": "2026-12-24",
+   "summary_ko": "금융보안원은 금융권의 인공지능(AI) 활용 확대와 보안 위협에 대응해 2027년 금융보안 수준진단 체계를 개편한다고 24일 밝혔다. 금융회사의 AI 활용 환경을 진단 대상에 넣고 AI를 악용한 사이버 공격에 대한 대응력과 클라우드·제로트러스트 환경에서의 보안 역량을 평가한다. 중소형 금융회사도 활용할 수 있도록 회사 규모와 특성에 따라 진단 기준을 세분화한다. 금융회사가 스스로 위험을 파악하고 취약점을 개선하도록 현장 지원과 자문·교육을 강화하고 중장기적으로 자체 진단 플랫폼을 구축할 계획이다. 금융보안원은 2025년 시범 진단을 거쳐 2026년 은행·카드·보험·증권 등으로 대상을 넓혔다. 참여사들은 진단 결과를 경영진에 보고하고 보안 투자 여부를 결정하거나 이듬해 보안계획을 세울 때 활용하고 있다."
+  },
+  {
+   "id": "aethersemiconductor/27901",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-24T01:22:54+00:00",
+   "url": "https://t.me/aethersemiconductor/27901",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "일론 머스크가 2026년 말까지 출시하겠다고 공언한 xAI의 AI 생성 게임은 시한이 임박했지만 아직 모습을 드러내지 않았다. 필자는 AI를 활용한 게임도 흥행할 수 있지만 대작 제작에 필요한 수년간의 창작 과정을 몇 달로 단축하기는 어렵다는 시각을 제시했다. 머스크가 게임 개발보다 AI에 대한 기대감을 부풀리는 데 더 관심이 있어 보인다고도 꼬집었다."
+  },
+  {
+   "id": "aethersemiconductor/27903",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-24T01:26:50+00:00",
+   "url": "https://t.me/aethersemiconductor/27903",
+   "market_basis": "default",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261224057300004",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "최태원 SK그룹 회장이 노소영 아트센터 나비 관장에게 지급해야 할 재산분할금이 파기환송심에서 9천440억원으로 정해졌다. 서울고등법원은 상급심이 앞선 판결을 깨고 돌려보낸 두 사람의 재산분할 소송을 다시 심리해 2026년 7월 24일 서울 서초구 법원에서 이같이 선고했다. 재판부가 최 회장에게 지급을 명한 금액은 1조원에 560억원 못 미치는 규모다. 최 회장과 노 관장은 선고를 28일 앞둔 같은 해 6월 26일 재산분할 소송 변론기일에 모두 출석했다. 기사에 실린 자료사진은 두 사람이 이날 변론에 참석하기 위해 법원을 찾은 모습을 담았다. 기사 송고 시각은 2026년 12월 24일 오전 10시 24분으로, 자료사진 설명에 기재된 파기환송심 선고일과는 5개월 차이가 난다."
+  },
+  {
+   "id": "FastStockNews/129939",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-24T01:59:45+00:00",
+   "url": "https://t.me/FastStockNews/129939",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "헤럴드경제",
+    "url": "https://biz.heraldcorp.com/article/10979506",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "정부가 미국이 요구한 송금일인 22일(미국 동부시간) 대미 투자 1호 사업인 가스복합화력발전소 건설비로 76억달러를 추가 송금했다. 9월 말 보낸 24억달러를 합치면 착공 전에 총사업비 223억달러의 44.8%인 100억달러(13조3800억원)를 지급했다. 일본의 미국 가스발전소 3곳에 대한 대출 한도는 총사업비의 21.9%로 실제 송금액은 이보다 적을 수 있다. 정부는 투자 약속을 이행해 과잉생산과 관련해 미국이 한국산 제품에 부과하는 관세율을 15%로 유지한다는 방침이다. 박정성 통상교섭본부장은 21일 제이미슨 그리어 미국 무역대표부 대표에게도 양국이 합의한 관세율 유지를 요청했다. 다만 미국은 한국의 쿠팡 제재가 미국 디지털 기업에 대한 차별을 금지한 한미 무역 합의에 어긋난다고 주장하고 있다."
+  },
+  {
+   "id": "FastStockNews/129944",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-24T02:53:06+00:00",
+   "url": "https://t.me/FastStockNews/129944",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_ko": "아이티센씨티에스는 국내 AI 인프라 기업과 데이터센터 상면 사용 확약서를 체결했다고 공시했다. 상면 제공 목표일은 2029년 3월 31일이며 최종 기한인 2029년 12월 31일을 넘기면 확약 유지 여부를 협의한다. 사용 기간은 시운전 3단계 완료 후 3개월이 지난 날부터 5년이다. 인허가와 준공, 전력 공급, 자금 조달 등 전제조건 충족 여부와 일정에 따라 사용 개시일과 확약 내용이 달라지거나 확약의 효력이 발생하지 않을 수 있다."
+  },
+  {
+   "id": "FastStockNews/129947",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-24T03:54:10+00:00",
+   "url": "https://t.me/FastStockNews/129947",
+   "market_basis": "channel",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "디일렉",
+    "url": "https://www.thelec.kr/news/articleView.html?idxno=67378&sicode=01",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_ko": "삼성전기가 반도체용 유리기판을 적용한 패키지 완제품으로 업계 최초로 대형 고객사의 신뢰성 평가를 통과했다. 대만 TSMC가 유리기판에 인공지능(AI) 반도체 칩과 수동부품을 실장하고 성능과 전기적 특성, 내구성을 시험했다. 삼성전기는 기존 유기기판 설계를 활용하되 기판의 중심층을 유리로 바꿨다. 유리는 열에 따른 변형이 적고 표면이 평탄해 대형 AI 반도체 기판에 미세 회로를 구현하기 좋지만 칩 실장 과정에서 기판이 휘거나 유리가 갈라지는 문제가 상용화의 걸림돌이었다. 삼성전기는 지난 8월 평가에서 탈락해 동우화인켐과 설립한 합작사 글라셈의 생산라인 구축을 미루고 양산 목표를 2027년 하반기에서 2028년으로 늦췄다. 대규모 공급에 앞서 추가 신뢰성 평가와 고객사의 적용 제품 및 기판 크기 결정이 남아 있다."
+  },
+  {
+   "id": "aethersemiconductor/27905",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-24T05:12:46+00:00",
+   "url": "https://t.me/aethersemiconductor/27905",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_ko": "우에다 가즈오 일본은행 총재는 경제·물가·금융 여건에 따라 기준금리를 올리겠다는 방침을 밝히고 인상 시기와 속도를 결정할 주요 변수로 AI 동향을 꼽았다. AI 수요 확대가 단기적으로 물가를 끌어올릴 수 있지만 중장기적으로는 생산성 향상으로 공급 여력이 커져 물가 상승세가 둔화할 수 있다고 봤다. 또 AI 투자에 걸맞은 수익이 나지 않으면 자산가격 변동과 함께 투자 조정 압력이 커질 수 있다고 지적했다."
+  }
+ ],
+ "collect": {
+  "status": "ok",
+  "as_of": "2026-12-24",
+  "collected_at": "2026-12-24T18:21:47+09:00",
+  "source": "t.me/s public channels",
+  "response": "ok",
+  "required_ok": true,
+  "missing": [],
+  "empty": "has_data"
+ },
+ "stats": {
+  "items": 10,
+  "summarized": 10,
+  "summary_failed": 0,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}

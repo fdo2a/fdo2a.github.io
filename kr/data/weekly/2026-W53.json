@@ -2,30 +2,41 @@
   "span": "weekly",
   "key": "2026-W53",
   "start_date": "2026-12-28",
-  "end_date": "2026-12-28",
-  "sessions": 1,
+  "end_date": "2026-12-29",
+  "sessions": 2,
   "complete": true,
   "missing": [
     "flows.KOSPI: 1일 잠정/결측",
     "flows.KOSDAQ: 1일 잠정/결측"
   ],
-  "flows": {},
-  "flows_sessions_by_market": {
-    "KOSPI": 0,
-    "KOSDAQ": 0
+  "flows": {
+    "KOSPI": {
+      "foreign": 5294,
+      "institution": 17233,
+      "individual": -21935
+    },
+    "KOSDAQ": {
+      "foreign": 1908,
+      "institution": 1818,
+      "individual": -3586
+    }
   },
-  "flows_sessions": 0,
+  "flows_sessions_by_market": {
+    "KOSPI": 1,
+    "KOSDAQ": 1
+  },
+  "flows_sessions": 1,
   "flows_note": "확정치만 합산",
   "industry": {
     "생명과학도구및서비스": {
-      "pct": 5.91,
-      "sessions": 1,
-      "rank": 1
+      "pct": 4.62,
+      "sessions": 2,
+      "rank": 5
     },
     "건강관리기술": {
-      "pct": 5.76,
-      "sessions": 1,
-      "rank": 2
+      "pct": 4.985,
+      "sessions": 2,
+      "rank": 4
     },
     "소프트웨어": {
       "pct": 5.38,
@@ -33,363 +44,472 @@
       "rank": 3
     },
     "제약": {
-      "pct": 2.61,
-      "sessions": 1,
-      "rank": 4
+      "pct": 2.035,
+      "sessions": 2,
+      "rank": 16
     },
     "손해보험": {
       "pct": 1.48,
       "sessions": 1,
-      "rank": 5
+      "rank": 21
     },
     "게임엔터테인먼트": {
-      "pct": 0.85,
-      "sessions": 1,
-      "rank": 6
+      "pct": 1.52,
+      "sessions": 2,
+      "rank": 20
     },
     "건강관리업체및서비스": {
-      "pct": 0.83,
-      "sessions": 1,
-      "rank": 7
+      "pct": 2.125,
+      "sessions": 2,
+      "rank": 15
     },
     "우주항공과국방": {
-      "pct": 0.59,
-      "sessions": 1,
-      "rank": 8
+      "pct": 3.99,
+      "sessions": 2,
+      "rank": 7
     },
     "식품과기본식료품소매": {
       "pct": 0.59,
       "sessions": 1,
-      "rank": 9
+      "rank": 34
     },
     "화학": {
-      "pct": 0.56,
-      "sessions": 1,
-      "rank": 10
+      "pct": 2.585,
+      "sessions": 2,
+      "rank": 14
     },
     "부동산": {
-      "pct": 0.33,
-      "sessions": 1,
-      "rank": 11
+      "pct": 0.275,
+      "sessions": 2,
+      "rank": 43
     },
     "건강관리장비와용품": {
-      "pct": 0.26,
-      "sessions": 1,
-      "rank": 12
+      "pct": 1.18,
+      "sessions": 2,
+      "rank": 27
     },
     "포장재": {
-      "pct": 0.21,
-      "sessions": 1,
-      "rank": 13
+      "pct": 0.145,
+      "sessions": 2,
+      "rank": 48
     },
     "비철금속": {
       "pct": 0.14,
       "sessions": 1,
-      "rank": 14
+      "rank": 49
     },
     "가정용품": {
-      "pct": 0.07,
-      "sessions": 1,
-      "rank": 15
+      "pct": 0.465,
+      "sessions": 2,
+      "rank": 37
     },
     "전기제품": {
-      "pct": 0.0,
-      "sessions": 1,
-      "rank": 16
+      "pct": 2.85,
+      "sessions": 2,
+      "rank": 12
     },
     "음료": {
       "pct": -0.02,
       "sessions": 1,
-      "rank": 17
+      "rank": 56
     },
     "담배": {
-      "pct": -0.06,
-      "sessions": 1,
-      "rank": 18
+      "pct": 0.125,
+      "sessions": 2,
+      "rank": 50
     },
     "식품": {
-      "pct": -0.08,
-      "sessions": 1,
-      "rank": 19
+      "pct": 0.5,
+      "sessions": 2,
+      "rank": 36
     },
     "출판": {
-      "pct": -0.08,
-      "sessions": 1,
-      "rank": 20
+      "pct": 0.03,
+      "sessions": 2,
+      "rank": 54
     },
     "무역회사와판매업체": {
-      "pct": -0.16,
-      "sessions": 1,
-      "rank": 21
+      "pct": 0.96,
+      "sessions": 2,
+      "rank": 30
     },
     "핸드셋": {
-      "pct": -0.19,
-      "sessions": 1,
-      "rank": 22
+      "pct": 0.89,
+      "sessions": 2,
+      "rank": 32
     },
     "가구": {
       "pct": -0.19,
       "sessions": 1,
-      "rank": 23
+      "rank": 59
     },
     "전문소매": {
-      "pct": -0.21,
-      "sessions": 1,
-      "rank": 24
+      "pct": 1.07,
+      "sessions": 2,
+      "rank": 28
     },
     "광고": {
       "pct": -0.28,
       "sessions": 1,
-      "rank": 25
+      "rank": 60
     },
     "에너지장비및서비스": {
-      "pct": -0.29,
-      "sessions": 1,
-      "rank": 26
+      "pct": 6.795,
+      "sessions": 2,
+      "rank": 1
     },
     "창업투자": {
-      "pct": -0.34,
-      "sessions": 1,
-      "rank": 27
+      "pct": 0.435,
+      "sessions": 2,
+      "rank": 39
     },
     "생물공학": {
-      "pct": -0.34,
-      "sessions": 1,
-      "rank": 28
+      "pct": 3.125,
+      "sessions": 2,
+      "rank": 11
     },
     "은행": {
-      "pct": -0.4,
-      "sessions": 1,
-      "rank": 29
+      "pct": 0.295,
+      "sessions": 2,
+      "rank": 41
     },
     "카드": {
-      "pct": -0.45,
-      "sessions": 1,
-      "rank": 30
+      "pct": -0.17,
+      "sessions": 2,
+      "rank": 58
     },
     "상업서비스와공급품": {
-      "pct": -0.47,
-      "sessions": 1,
-      "rank": 31
+      "pct": 0.01,
+      "sessions": 2,
+      "rank": 55
     },
     "다각화된통신서비스": {
-      "pct": -0.51,
-      "sessions": 1,
-      "rank": 32
+      "pct": -0.045,
+      "sessions": 2,
+      "rank": 57
     },
     "판매업체": {
-      "pct": -0.53,
-      "sessions": 1,
-      "rank": 33
+      "pct": 1.465,
+      "sessions": 2,
+      "rank": 22
     },
     "교육서비스": {
       "pct": -0.54,
       "sessions": 1,
-      "rank": 34
+      "rank": 66
     },
     "가정용기기와용품": {
       "pct": -0.58,
       "sessions": 1,
-      "rank": 35
+      "rank": 67
     },
     "복합유틸리티": {
       "pct": -0.58,
       "sessions": 1,
-      "rank": 36
+      "rank": 68
     },
     "건축제품": {
       "pct": -0.6,
       "sessions": 1,
-      "rank": 37
+      "rank": 70
     },
     "문구류": {
-      "pct": -0.63,
-      "sessions": 1,
-      "rank": 38
+      "pct": -0.315,
+      "sessions": 2,
+      "rank": 61
     },
     "운송인프라": {
       "pct": -0.69,
       "sessions": 1,
-      "rank": 39
+      "rank": 71
     },
     "전기유틸리티": {
-      "pct": -0.69,
-      "sessions": 1,
-      "rank": 40
+      "pct": 0.295,
+      "sessions": 2,
+      "rank": 42
     },
     "철강": {
-      "pct": -0.74,
-      "sessions": 1,
-      "rank": 41
+      "pct": 0.345,
+      "sessions": 2,
+      "rank": 40
     },
     "기타금융": {
       "pct": -0.79,
       "sessions": 1,
-      "rank": 42
+      "rank": 73
     },
     "방송과엔터테인먼트": {
-      "pct": -0.8,
-      "sessions": 1,
-      "rank": 43
+      "pct": 0.09,
+      "sessions": 2,
+      "rank": 51
     },
     "생명보험": {
-      "pct": -0.82,
-      "sessions": 1,
-      "rank": 44
+      "pct": -0.435,
+      "sessions": 2,
+      "rank": 64
     },
     "통신장비": {
-      "pct": -0.85,
-      "sessions": 1,
-      "rank": 45
+      "pct": 0.09,
+      "sessions": 2,
+      "rank": 52
     },
     "기타": {
-      "pct": -0.86,
-      "sessions": 1,
-      "rank": 46
+      "pct": 0.235,
+      "sessions": 2,
+      "rank": 44
     },
     "가스유틸리티": {
       "pct": -0.89,
       "sessions": 1,
-      "rank": 47
+      "rank": 74
     },
     "도로와철도운송": {
-      "pct": -0.96,
-      "sessions": 1,
-      "rank": 48
+      "pct": -0.32,
+      "sessions": 2,
+      "rank": 62
     },
     "백화점과일반상점": {
-      "pct": -1.0,
-      "sessions": 1,
-      "rank": 49
+      "pct": 0.2,
+      "sessions": 2,
+      "rank": 46
     },
     "섬유,의류,신발,호화품": {
       "pct": -1.02,
       "sessions": 1,
-      "rank": 50
+      "rank": 75
     },
     "레저용장비와제품": {
       "pct": -1.06,
       "sessions": 1,
-      "rank": 51
+      "rank": 76
     },
     "다각화된소비자서비스": {
       "pct": -1.14,
       "sessions": 1,
-      "rank": 52
+      "rank": 77
     },
     "디스플레이장비및부품": {
-      "pct": -1.28,
-      "sessions": 1,
-      "rank": 53
+      "pct": 0.57,
+      "sessions": 2,
+      "rank": 35
     },
     "해운사": {
-      "pct": -1.3,
-      "sessions": 1,
-      "rank": 54
+      "pct": -0.58,
+      "sessions": 2,
+      "rank": 69
     },
     "종이와목재": {
-      "pct": -1.32,
-      "sessions": 1,
-      "rank": 55
+      "pct": -0.525,
+      "sessions": 2,
+      "rank": 65
     },
     "컴퓨터와주변기기": {
-      "pct": -1.41,
-      "sessions": 1,
-      "rank": 56
+      "pct": -0.72,
+      "sessions": 2,
+      "rank": 72
     },
     "증권": {
-      "pct": -1.52,
-      "sessions": 1,
-      "rank": 57
+      "pct": 0.44,
+      "sessions": 2,
+      "rank": 38
     },
     "호텔,레스토랑,레저": {
-      "pct": -1.67,
-      "sessions": 1,
-      "rank": 58
+      "pct": -0.365,
+      "sessions": 2,
+      "rank": 63
     },
     "기계": {
-      "pct": -1.7,
-      "sessions": 1,
-      "rank": 59
+      "pct": 0.83,
+      "sessions": 2,
+      "rank": 33
     },
     "건축자재": {
       "pct": -1.84,
       "sessions": 1,
-      "rank": 60
+      "rank": 78
+    },
+    "전기장비": {
+      "pct": 6.05,
+      "sessions": 1,
+      "rank": 2
+    },
+    "인터넷과카탈로그소매": {
+      "pct": 4.29,
+      "sessions": 1,
+      "rank": 6
+    },
+    "건설": {
+      "pct": 3.72,
+      "sessions": 1,
+      "rank": 8
+    },
+    "조선": {
+      "pct": 3.35,
+      "sessions": 1,
+      "rank": 9
+    },
+    "석유와가스": {
+      "pct": 3.29,
+      "sessions": 1,
+      "rank": 10
+    },
+    "사무용전자제품": {
+      "pct": 2.74,
+      "sessions": 1,
+      "rank": 13
+    },
+    "양방향미디어와서비스": {
+      "pct": 1.89,
+      "sessions": 1,
+      "rank": 17
+    },
+    "자동차부품": {
+      "pct": 1.69,
+      "sessions": 1,
+      "rank": 18
+    },
+    "항공사": {
+      "pct": 1.6,
+      "sessions": 1,
+      "rank": 19
+    },
+    "디스플레이패널": {
+      "pct": 1.43,
+      "sessions": 1,
+      "rank": 23
+    },
+    "반도체와반도체장비": {
+      "pct": 1.42,
+      "sessions": 1,
+      "rank": 24
+    },
+    "전자장비와기기": {
+      "pct": 1.38,
+      "sessions": 1,
+      "rank": 25
+    },
+    "항공화물운송과물류": {
+      "pct": 1.31,
+      "sessions": 1,
+      "rank": 26
+    },
+    "자동차": {
+      "pct": 0.99,
+      "sessions": 1,
+      "rank": 29
+    },
+    "화장품": {
+      "pct": 0.91,
+      "sessions": 1,
+      "rank": 31
+    },
+    "무선통신서비스": {
+      "pct": 0.23,
+      "sessions": 1,
+      "rank": 45
+    },
+    "전자제품": {
+      "pct": 0.15,
+      "sessions": 1,
+      "rank": 47
+    },
+    "복합기업": {
+      "pct": 0.06,
+      "sessions": 1,
+      "rank": 53
     }
   },
-  "top_value_days": 1,
+  "top_value_days": 2,
   "top_value": [
     {
       "name": "삼성전자",
-      "value": 3243932,
-      "sessions": 1,
+      "value": 5779805,
+      "sessions": 2,
       "full": true
     },
     {
       "name": "SK하이닉스",
-      "value": 3045878,
-      "sessions": 1,
+      "value": 5531478,
+      "sessions": 2,
       "full": true
     },
     {
       "name": "삼성전자우",
-      "value": 812077,
-      "sessions": 1,
+      "value": 1546994,
+      "sessions": 2,
       "full": true
     },
     {
       "name": "삼성전기",
-      "value": 433456,
-      "sessions": 1,
+      "value": 853973,
+      "sessions": 2,
       "full": true
+    },
+    {
+      "name": "현대차",
+      "value": 472507,
+      "sessions": 2,
+      "full": true
+    },
+    {
+      "name": "LG씨엔에스",
+      "value": 450367,
+      "sessions": 2,
+      "full": true
+    },
+    {
+      "name": "반도체 테마 ETF",
+      "value": 1644041,
+      "sessions": 2,
+      "full": false,
+      "bundle": true
+    },
+    {
+      "name": "2차전지 테마 ETF",
+      "value": 249932,
+      "sessions": 1,
+      "full": false,
+      "bundle": true
     },
     {
       "name": "KODEX CD금리액티브(합성)",
       "value": 304171,
       "sessions": 1,
-      "full": true
-    },
-    {
-      "name": "현대차",
-      "value": 281176,
-      "sessions": 1,
-      "full": true
-    },
-    {
-      "name": "LG씨엔에스",
-      "value": 224119,
-      "sessions": 1,
-      "full": true
+      "full": false
     },
     {
       "name": "SK스퀘어",
       "value": 198454,
       "sessions": 1,
-      "full": true
+      "full": false
+    },
+    {
+      "name": "삼성SDI",
+      "value": 397437,
+      "sessions": 1,
+      "full": false
     },
     {
       "name": "셀트리온",
       "value": 166127,
       "sessions": 1,
-      "full": true
+      "full": false
     },
     {
-      "name": "반도체 테마 ETF",
-      "value": 807761,
+      "name": "한화솔루션",
+      "value": 332154,
       "sessions": 1,
-      "full": false,
-      "bundle": true
+      "full": false
     }
   ],
   "indices": {
     "KOSPI": {
-      "pct": -2.046,
-      "end": 5139.09
+      "pct": -0.1523,
+      "end": 5238.44
     },
     "KOSDAQ": {
-      "pct": 0.0638,
-      "end": 737.7
+      "pct": 3.3327,
+      "end": 761.8
     }
   },
   "daily": [
@@ -402,11 +522,20 @@
         "제약",
         "손해보험"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "leading_industries": [
+        "에너지장비및서비스",
+        "우주항공과국방",
+        "생물공학",
+        "전기장비",
+        "전기제품"
+      ]
     }
   ],
   "_sessions": {
     "2026-12-28": {
-      "flows": {},
       "industry": {
         "생명과학도구및서비스": 5.91,
         "건강관리기술": 5.76,
@@ -609,7 +738,6 @@
         "2026-12-23",
         "2026-12-24"
       ],
-      "flows_note": "잠정치 제외",
       "leading_all": [
         "생명과학도구및서비스",
         "건강관리기술",
@@ -625,6 +753,256 @@
         "포장재",
         "비철금속",
         "가정용품"
+      ],
+      "flows": {
+        "KOSPI": {
+          "foreign": 5294,
+          "institution": 17233,
+          "individual": -21935
+        },
+        "KOSDAQ": {
+          "foreign": 1908,
+          "institution": 1818,
+          "individual": -3586
+        }
+      }
+    },
+    "2026-12-29": {
+      "flows": {},
+      "industry": {
+        "에너지장비및서비스": 13.88,
+        "우주항공과국방": 7.39,
+        "생물공학": 6.59,
+        "전기장비": 6.05,
+        "전기제품": 5.7,
+        "화학": 4.61,
+        "인터넷과카탈로그소매": 4.29,
+        "건강관리기술": 4.21,
+        "건설": 3.72,
+        "판매업체": 3.46,
+        "건강관리업체및서비스": 3.42,
+        "기계": 3.36,
+        "조선": 3.35,
+        "생명과학도구및서비스": 3.33,
+        "석유와가스": 3.29,
+        "사무용전자제품": 2.74,
+        "디스플레이장비및부품": 2.42,
+        "증권": 2.4,
+        "전문소매": 2.35,
+        "게임엔터테인먼트": 2.19,
+        "건강관리장비와용품": 2.1,
+        "무역회사와판매업체": 2.08,
+        "핸드셋": 1.97,
+        "양방향미디어와서비스": 1.89,
+        "자동차부품": 1.69,
+        "항공사": 1.6,
+        "제약": 1.46,
+        "철강": 1.43,
+        "디스플레이패널": 1.43,
+        "반도체와반도체장비": 1.42,
+        "백화점과일반상점": 1.4,
+        "전자장비와기기": 1.38,
+        "기타": 1.33,
+        "항공화물운송과물류": 1.31,
+        "전기유틸리티": 1.28,
+        "창업투자": 1.21,
+        "식품": 1.08,
+        "통신장비": 1.03,
+        "자동차": 0.99,
+        "은행": 0.99,
+        "방송과엔터테인먼트": 0.98,
+        "호텔,레스토랑,레저": 0.94,
+        "화장품": 0.91,
+        "가정용품": 0.86,
+        "상업서비스와공급품": 0.49,
+        "다각화된통신서비스": 0.42,
+        "도로와철도운송": 0.32,
+        "담배": 0.31,
+        "종이와목재": 0.27,
+        "무선통신서비스": 0.23,
+        "부동산": 0.22,
+        "전자제품": 0.15,
+        "해운사": 0.14,
+        "출판": 0.14,
+        "카드": 0.11,
+        "포장재": 0.08,
+        "복합기업": 0.06,
+        "문구류": 0.0,
+        "컴퓨터와주변기기": -0.03,
+        "생명보험": -0.05
+      },
+      "top_value": {
+        "삼성전자": 2535873,
+        "SK하이닉스": 2485600,
+        "반도체 테마 ETF": 836280,
+        "삼성전자우": 734917,
+        "삼성전기": 420517,
+        "삼성SDI": 397437,
+        "한화솔루션": 332154,
+        "2차전지 테마 ETF": 249932,
+        "LG씨엔에스": 226248,
+        "현대차": 191331
+      },
+      "leading_industries": [
+        "에너지장비및서비스",
+        "우주항공과국방",
+        "생물공학",
+        "전기장비",
+        "전기제품"
+      ],
+      "extra_flows": {
+        "2026-12-28": {
+          "KOSPI": {
+            "foreign": 5294,
+            "institution": 17233,
+            "individual": -21935
+          },
+          "KOSDAQ": {
+            "foreign": 1908,
+            "institution": 1818,
+            "individual": -3586
+          }
+        },
+        "2026-12-24": {
+          "KOSPI": {
+            "foreign": -3987,
+            "institution": 15421,
+            "individual": -11889
+          },
+          "KOSDAQ": {
+            "foreign": 388,
+            "institution": -494,
+            "individual": 529
+          }
+        },
+        "2026-12-23": {
+          "KOSPI": {
+            "foreign": 206,
+            "institution": 9548,
+            "individual": -10021
+          },
+          "KOSDAQ": {
+            "foreign": -796,
+            "institution": -461,
+            "individual": 1149
+          }
+        },
+        "2026-12-22": {
+          "KOSPI": {
+            "foreign": -11294,
+            "institution": 61,
+            "individual": 10009
+          },
+          "KOSDAQ": {
+            "foreign": -1463,
+            "institution": -1492,
+            "individual": 3131
+          }
+        },
+        "2026-12-21": {
+          "KOSPI": {
+            "foreign": -4757,
+            "institution": 13015,
+            "individual": -8689
+          },
+          "KOSDAQ": {
+            "foreign": -1104,
+            "institution": 1287,
+            "individual": 155
+          }
+        },
+        "2026-12-18": {
+          "KOSPI": {
+            "foreign": -2675,
+            "institution": 4440,
+            "individual": -2451
+          },
+          "KOSDAQ": {
+            "foreign": 797,
+            "institution": 1035,
+            "individual": -1537
+          }
+        },
+        "2026-12-17": {
+          "KOSPI": {
+            "foreign": -4259,
+            "institution": 8578,
+            "individual": -4618
+          },
+          "KOSDAQ": {
+            "foreign": 373,
+            "institution": 901,
+            "individual": -1397
+          }
+        },
+        "2026-12-16": {
+          "KOSPI": {
+            "foreign": -9316,
+            "institution": 2146,
+            "individual": -2072
+          },
+          "KOSDAQ": {
+            "foreign": -3165,
+            "institution": -535,
+            "individual": 3616
+          }
+        },
+        "2026-12-15": {
+          "KOSPI": {
+            "foreign": -28033,
+            "institution": 2926,
+            "individual": 16974
+          },
+          "KOSDAQ": {
+            "foreign": -1450,
+            "institution": 1102,
+            "individual": 389
+          }
+        }
+      },
+      "extra_flow_dates": [
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28"
+      ],
+      "flows_note": "잠정치 제외",
+      "leading_all": [
+        "에너지장비및서비스",
+        "우주항공과국방",
+        "생물공학",
+        "전기장비",
+        "전기제품",
+        "인터넷과카탈로그소매",
+        "건강관리기술",
+        "건강관리업체및서비스",
+        "기계",
+        "조선",
+        "석유와가스",
+        "사무용전자제품",
+        "디스플레이장비및부품",
+        "증권",
+        "전문소매",
+        "핸드셋",
+        "제약",
+        "반도체와반도체장비",
+        "백화점과일반상점",
+        "전자장비와기기",
+        "전기유틸리티",
+        "은행",
+        "화장품",
+        "다각화된통신서비스",
+        "담배",
+        "종이와목재",
+        "무선통신서비스",
+        "전자제품",
+        "카드",
+        "복합기업"
       ]
     }
   }
