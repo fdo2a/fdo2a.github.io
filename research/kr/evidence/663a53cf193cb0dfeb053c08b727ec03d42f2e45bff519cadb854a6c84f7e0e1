@@ -1,0 +1,109 @@
+{
+ "report_date": "2026-12-24",
+ "source": "kr/data (collect-kr-data.yml run 51552099664, collected 2026-12-24T18:10:50+09:00)",
+ "indices": {
+  "KOSPI": {
+   "close": 5246.43,
+   "change_pct": 0.44
+  },
+  "KOSDAQ": {
+   "close": 737.23,
+   "change_pct": -0.45
+  }
+ },
+ "kospi_foreign_rows": [
+  {
+   "date": "2026-12-24",
+   "foreign": -4092,
+   "institution": 15420,
+   "individual": -11799
+  },
+  {
+   "date": "2026-12-23",
+   "foreign": 206,
+   "institution": 9548,
+   "individual": -10021
+  },
+  {
+   "date": "2026-12-22",
+   "foreign": -11294,
+   "institution": 61,
+   "individual": 10009
+  },
+  {
+   "date": "2026-12-21",
+   "foreign": -4757,
+   "institution": 13015,
+   "individual": -8689
+  },
+  {
+   "date": "2026-12-18",
+   "foreign": -2675,
+   "institution": 4440,
+   "individual": -2451
+  },
+  {
+   "date": "2026-12-17",
+   "foreign": -4259,
+   "institution": 8578,
+   "individual": -4618
+  },
+  {
+   "date": "2026-12-16",
+   "foreign": -9316,
+   "institution": 2146,
+   "individual": -2072
+  },
+  {
+   "date": "2026-12-15",
+   "foreign": -28033,
+   "institution": 2926,
+   "individual": 16974
+  },
+  {
+   "date": "2026-12-14",
+   "foreign": -9626,
+   "institution": 4125,
+   "individual": -3869
+  },
+  {
+   "date": "2026-12-11",
+   "foreign": -26647,
+   "institution": -5203,
+   "individual": 23093
+  }
+ ],
+ "kospi_flows_provisional": true,
+ "stock_moves": [
+  {
+   "name": "현대차",
+   "change_pct": 3.16,
+   "close": 326500,
+   "value": 416933
+  },
+  {
+   "name": "현대모비스",
+   "change_pct": 3.6,
+   "close": 460500,
+   "value": 168131
+  },
+  {
+   "name": "현대오토에버",
+   "change_pct": 9.17,
+   "close": 500000,
+   "value": 114240
+  },
+  {
+   "name": "기아",
+   "change_pct": 1.46,
+   "close": 111500,
+   "value": 95169
+  }
+ ],
+ "sector_etf_1d": {
+  "자동차": 1.7761,
+  "로봇": 3.1375,
+  "반도체": 0.434,
+  "소프트웨어": 2.3515
+ }
+}

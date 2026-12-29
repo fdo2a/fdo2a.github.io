@@ -2,11 +2,60 @@
  "section": "kr",
  "date": "2026-12-24",
  "request_id": "kr-2026-12-24-c528e18f9c15",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-24T09:44:56Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "draft_sha": "bff9bdd22a7a08f7064ecd2355b6dd8cdc3ac39d",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 5,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 2,
+ "style_dropped": 0,
+ "facts_applied": 15,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-29T00:23:27Z",
+ "facts_done": true,
+ "final_sha256": "ef7714570c2e02d7d3b429aac31bf7a72cf412e078947a7e6c3ad150dd686413",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "아시아 세션 유닛 관측",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "용어",
+   "quote": "미국 참조 지수",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
