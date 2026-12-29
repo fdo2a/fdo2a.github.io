@@ -1,0 +1,61 @@
+{
+ "section": "kr",
+ "date": "2026-12-28",
+ "request_id": "kr-2026-12-28-c8985bd3fa24",
+ "draft_sha": "e93e81387d5faf293c6d55c35b7c3c50374b6d9f",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 2,
+ "style_dropped": 0,
+ "facts_applied": 10,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-29T00:35:49Z",
+ "facts_done": true,
+ "final_sha256": "67f2eac0b99cfcec68f2ab183145fc9975644510a0d6b54759bb95f759628274",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "방향 뒷받침, 수정 합계 −22,507억원",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "용어",
+   "quote": "가르는 판단",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "반도체주 비중을 계속 줄이면서도 시장 전체 순매도액은 줄일 수 있다",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
