@@ -1,5 +1,5 @@
 {
-  "report_date": "2026-12-28",
+  "report_date": "2026-12-29",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
@@ -12,72 +12,57 @@
       ],
       "members": [
         {
-          "name": "Alphabet Inc. (Class C) (GOOG)",
-          "change_pct": -1.19,
-          "close": 285.76,
-          "value": 3627963933.9
+          "name": "Alphabet Inc. (Class A) (GOOGL)",
+          "change_pct": -1.59,
+          "close": 285.55,
+          "value": 6115327116.57
         },
         {
-          "name": "Alphabet Inc. (Class A) (GOOGL)",
-          "change_pct": -0.94,
-          "close": 290.16,
-          "value": 4796017269.89
+          "name": "Alphabet Inc. (Class C) (GOOG)",
+          "change_pct": -1.4,
+          "close": 281.75,
+          "value": 3728184465.25
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "Semiconductors",
+      "industry": "Communications Equipment",
       "direction": "up",
       "reasons": [
         "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Broadcom (AVGO)",
-          "change_pct": 1.44,
-          "close": 404.12,
-          "value": 5916567282.91
+          "name": "Cisco (CSCO)",
+          "change_pct": 2.08,
+          "close": 134.95,
+          "value": 2138442212.54
         }
       ]
     },
     {
       "id": "g3",
-      "industry": "Semiconductor Materials & Equipment",
+      "industry": "Biotechnology",
       "direction": "up",
       "reasons": [
-        "지수 기여 상위"
-      ],
-      "members": [
-        {
-          "name": "Lam Research (LRCX)",
-          "change_pct": 3.84,
-          "close": 185.93,
-          "value": 1746001440.49
-        }
-      ]
-    },
-    {
-      "id": "g4",
-      "industry": "Biotechnology",
-      "direction": "down",
-      "reasons": [
+        "지수 기여 상위",
         "이상 등락"
       ],
       "members": [
         {
           "name": "Moderna (MRNA)",
-          "change_pct": -6.39,
-          "close": 234.82,
-          "value": 2051359405.58
+          "change_pct": 6.89,
+          "close": 251.0,
+          "value": 2098811549.0
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-28",
-    "collected_at": "2026-12-29T06:53:41+09:00",
+    "as_of": "2026-12-29",
+    "collected_at": "2026-12-30T06:53:34+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,

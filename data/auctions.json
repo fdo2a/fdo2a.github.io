@@ -1,12 +1,48 @@
 {
-  "report_date": "2026-12-28",
-  "generated": "2026-12-29 06:58 KST",
+  "report_date": "2026-12-29",
+  "generated": "2026-12-30 06:58 KST",
   "source": "TreasuryDirect TA_WS",
   "ok": true,
   "error": null,
   "complete": true,
   "pending": [],
   "today": [
+    {
+      "date": "2026-12-29",
+      "key": "nominal-7y",
+      "kind": "nominal",
+      "years": 7,
+      "reopening": false,
+      "label_ko": "7년물",
+      "term": "7-Year",
+      "cusip": "91282CSE2",
+      "offering_amt": 44000000000.0,
+      "close_time_et": "01:00 PM",
+      "bid_to_cover": 2.3,
+      "indirect_pct": 50.5,
+      "direct_pct": 34.0,
+      "dealer_pct": 15.5,
+      "high_yield": 4.985,
+      "n_hist": 6,
+      "avg6": {
+        "bid_to_cover": 2.47,
+        "indirect_pct": 60.3,
+        "direct_pct": 28.3,
+        "dealer_pct": 11.4
+      },
+      "prev_offering_amt": 44000000000.0,
+      "prev_date": "2026-11-25",
+      "btc_vs_avg": -0.17,
+      "dealer_vs_avg_pp": 4.1,
+      "indirect_vs_avg_pp": -9.8,
+      "insufficient": false,
+      "demand_ko": "수요 약함",
+      "tail_bp": null,
+      "tail_status": "no_wi_source",
+      "yield_ref": null
+    }
+  ],
+  "recent": [
     {
       "date": "2026-12-28",
       "key": "nominal-2y",
@@ -41,9 +77,9 @@
       "tail_status": "no_wi_source",
       "yield_ref": {
         "tenor": "2Y",
-        "level": 4.854,
-        "bp": -0.2,
-        "date": "2026-12-28",
+        "level": 4.868,
+        "bp": 1.4,
+        "date": "2026-12-29",
         "source": "naver",
         "basis": "cut_1600_et",
         "stamp_et": "15:59"
@@ -83,16 +119,14 @@
       "tail_status": "no_wi_source",
       "yield_ref": {
         "tenor": "5Y",
-        "level": 4.868,
-        "bp": 0.4,
-        "date": "2026-12-28",
+        "level": 4.896,
+        "bp": 2.8,
+        "date": "2026-12-29",
         "source": "naver",
         "basis": "cut_1600_et",
         "stamp_et": "15:59"
       }
-    }
-  ],
-  "recent": [
+    },
     {
       "date": "2026-12-23",
       "key": "tips-5y",
@@ -197,16 +231,7 @@
       "yield_ref": null
     }
   ],
-  "next": [
-    {
-      "date": "2026-12-29",
-      "key": "nominal-7y",
-      "label_ko": "7년물",
-      "offering_amt": 44000000000.0,
-      "close_time_et": "01:00 PM",
-      "reopening": false
-    }
-  ],
+  "next": [],
   "rule": {
     "avg_n": 6,
     "min_hist": 3,
@@ -215,8 +240,8 @@
   },
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-28",
-    "collected_at": "2026-12-29T06:58:23+09:00",
+    "as_of": "2026-12-29",
+    "collected_at": "2026-12-30T06:58:33+09:00",
     "source": "TreasuryDirect TA_WS",
     "response": "ok",
     "required_ok": true,

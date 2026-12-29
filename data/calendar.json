@@ -1,29 +1,15 @@
 {
-  "report_date": "2026-12-28",
-  "generated": "2026-12-29 06:58 KST",
+  "report_date": "2026-12-29",
+  "generated": "2026-12-30 06:58 KST",
   "horizon_days": 10,
   "events": [
     {
-      "key": "auction-20261229-6-Week",
+      "key": "auction-20261230-17-Week",
       "kind": "auction",
-      "name_ko": "6-Week 국채 입찰 900억 달러",
-      "date": "2026-12-29",
+      "name_ko": "17-Week 국채 입찰 750억 달러",
+      "date": "2026-12-30",
       "time_et": "11:30",
-      "time_kst": "2026-12-30 01:30",
-      "status": "confirmed",
-      "source": "재무부 입찰 공고",
-      "assets": [
-        "금리"
-      ],
-      "watch": "응찰배율과 간접 낙찰 비중"
-    },
-    {
-      "key": "auction-20261229-7-Year",
-      "kind": "auction",
-      "name_ko": "7-Year 국채 입찰 440억 달러",
-      "date": "2026-12-29",
-      "time_et": "13:00",
-      "time_kst": "2026-12-30 03:00",
+      "time_kst": "2026-12-31 01:30",
       "status": "confirmed",
       "source": "재무부 입찰 공고",
       "assets": [
@@ -44,6 +30,34 @@
         "금리"
       ],
       "watch": "추세 확인"
+    },
+    {
+      "key": "auction-20261231-4-Week",
+      "kind": "auction",
+      "name_ko": "4-Week 국채 입찰 900억 달러",
+      "date": "2026-12-31",
+      "time_et": "10:00",
+      "time_kst": "2027-01-01 00:00",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
+    },
+    {
+      "key": "auction-20261231-8-Week",
+      "kind": "auction",
+      "name_ko": "8-Week 국채 입찰 950억 달러",
+      "date": "2026-12-31",
+      "time_et": "10:00",
+      "time_kst": "2027-01-01 00:00",
+      "status": "confirmed",
+      "source": "재무부 입찰 공고",
+      "assets": [
+        "금리"
+      ],
+      "watch": "응찰배율과 간접 낙찰 비중"
     },
     {
       "key": "release-ism_manufacturing-20270105",
@@ -70,6 +84,20 @@
       "watch": ""
     },
     {
+      "key": "release-claims-20270107",
+      "kind": "release",
+      "name_ko": "신규 실업수당 청구",
+      "date": "2027-01-07",
+      "time_et": "08:30",
+      "time_kst": "2027-01-07 22:30",
+      "status": "confirmed",
+      "source": "DOL 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
       "key": "release-ism_services-20270107",
       "kind": "release",
       "name_ko": "ISM 서비스업 PMI",
@@ -80,9 +108,41 @@
       "source": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
       "assets": [],
       "watch": ""
+    },
+    {
+      "key": "release-ny-fed-expectations-20270108",
+      "kind": "release",
+      "name_ko": "뉴욕 연은 소비자 기대인플레이션",
+      "date": "2027-01-08",
+      "time_et": "11:00",
+      "time_kst": "2027-01-09 01:00",
+      "status": "scheduled",
+      "source": "Alternative Markets.AI",
+      "assets": [],
+      "watch": ""
     }
   ],
   "recent_auctions": [
+    {
+      "date": "2026-12-29",
+      "term": "6-Week",
+      "type": "Bill",
+      "offering_amt": 90000000000.0,
+      "high_yield": 4.32,
+      "bid_to_cover": 2.84,
+      "indirect_pct": 67.6,
+      "dealer_pct": 30.3
+    },
+    {
+      "date": "2026-12-29",
+      "term": "7-Year",
+      "type": "Note",
+      "offering_amt": 44000000000.0,
+      "high_yield": 4.985,
+      "bid_to_cover": 2.3,
+      "indirect_pct": 50.5,
+      "dealer_pct": 15.5
+    },
     {
       "date": "2026-12-28",
       "term": "13-Week",
@@ -202,26 +262,6 @@
       "bid_to_cover": 3.25,
       "indirect_pct": 71.7,
       "dealer_pct": 24.3
-    },
-    {
-      "date": "2026-12-21",
-      "term": "13-Week",
-      "type": "Bill",
-      "offering_amt": 95000000000.0,
-      "high_yield": 4.454,
-      "bid_to_cover": 2.82,
-      "indirect_pct": 58.7,
-      "dealer_pct": 33.5
-    },
-    {
-      "date": "2026-12-21",
-      "term": "26-Week",
-      "type": "Bill",
-      "offering_amt": 82000000000.0,
-      "high_yield": 4.669,
-      "bid_to_cover": 2.69,
-      "indirect_pct": 52.9,
-      "dealer_pct": 36.9
     }
   ],
   "blackout": {
@@ -254,8 +294,8 @@
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-28",
-    "collected_at": "2026-12-29T06:58:23+09:00",
+    "as_of": "2026-12-29",
+    "collected_at": "2026-12-30T06:58:29+09:00",
     "source": "FRED release calendar + Census + TreasuryDirect TA_WS + fomc_dates.json",
     "response": "missing: unresolved:construction-spending, unresolved:factory-orders, unresolved:trade-balance",
     "required_ok": false,
@@ -306,6 +346,20 @@
       "watch": ""
     },
     {
+      "key": "release-claims-20270107",
+      "kind": "release",
+      "name_ko": "신규 실업수당 청구",
+      "date": "2027-01-07",
+      "time_et": "08:30",
+      "time_kst": "2027-01-07 22:30",
+      "status": "confirmed",
+      "source": "DOL 공표 일정(FRED)",
+      "assets": [
+        "금리"
+      ],
+      "watch": "추세 확인"
+    },
+    {
       "key": "release-ism_services-20270107",
       "kind": "release",
       "name_ko": "ISM 서비스업 PMI",
@@ -314,6 +368,18 @@
       "time_kst": "2027-01-08 00:00",
       "status": "confirmed",
       "source": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+      "assets": [],
+      "watch": ""
+    },
+    {
+      "key": "release-ny-fed-expectations-20270108",
+      "kind": "release",
+      "name_ko": "뉴욕 연은 소비자 기대인플레이션",
+      "date": "2027-01-08",
+      "time_et": "11:00",
+      "time_kst": "2027-01-09 01:00",
+      "status": "scheduled",
+      "source": "Alternative Markets.AI",
       "assets": [],
       "watch": ""
     }
