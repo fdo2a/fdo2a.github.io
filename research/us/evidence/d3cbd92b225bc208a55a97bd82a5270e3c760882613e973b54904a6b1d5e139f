@@ -1,0 +1,35 @@
+import json
+m=json.load(open('/home/user/ws/market_data.json'))
+g=lambda grp,k: m[grp][k]['last']
+p=lambda grp,k: m[grp][k]['pct']
+r=lambda a,b:(b/a-1)*100
+# H3 chip-law: start 12/28 published closes (prev_post / ledger observation)
+mu0,co0,nv0=746.26,252.00,141.85
+mu1,co1,nv1=g('memory','Micron'),g('ai_infra','Coherent'),g('memory','Nvidia')
+ew=(r(mu0,mu1)+r(co0,co1))/2; nvr=r(nv0,nv1)
+print(f"H3 12/28->12/29: MU {r(mu0,mu1):+.3f}% COHR {r(co0,co1):+.3f}% EW {ew:+.3f}% NVDA {nvr:+.3f}% diff {ew-nvr:+.3f}%p (band +-11.37)")
+spx0=7418.97; spx1=g('indices','S&P 500'); print(f"   S&P 500 12/28->12/29 {r(spx0,spx1):+.3f}%")
+# H1 optics: start 12/22 published closes
+s={'Marvell':161.53,'Coherent':248.63,'Lumentum':632.87}
+rets={k:r(v,g('ai_infra',k)) for k,v in s.items()}
+oew=sum(rets.values())/3; spr=r(7318.07,spx1); nvr2=r(134.93,nv1)
+print("H1 12/22->12/29:",{k:round(v,3) for k,v in rets.items()},f"EW {oew:+.3f}% SPX {spr:+.3f}% diff {oew-spr:+.3f}%p NVDA {nvr2:+.3f}% diff_vs_nvda {oew-nvr2:+.3f}%p (band +-10.13)")
+# Memory dispersion 12/29
+mu=p('memory','Micron'); disk=(p('memory','Seagate')+p('memory','Western Digital'))/2
+print(f"12/29 1d: MU {mu:+.3f}% disk EW {disk:+.3f}% MU-disk {mu-disk:+.3f}%p; Samsung {p('memory','Samsung Elec'):+.3f}% SKhynix {p('memory','SK hynix'):+.3f}%")
+y=m['yields']; print(f"2s10s {(y['10Y']['level']-y['2Y']['level'])*100:.1f}bp 5s30s {(y['30Y']['level']-y['5Y']['level'])*100:.1f}bp; 10Y d {y['10Y']['bp']:.1f}bp 2Y d {y['2Y']['bp']:.1f}bp curve chg {(y['10Y']['bp']-y['2Y']['bp']):.1f}bp")
+a=json.load(open('/home/user/ws/auctions.json'))['today'][0]
+print(f"7Y auction high {a['high_yield']} btc {a['bid_to_cover']} vs avg6 {a['avg6']['bid_to_cover']} indirect {a['indirect_pct']} vs {a['avg6']['indirect_pct']} dealer {a['dealer_pct']} vs {a['avg6']['dealer_pct']}")
+# Micron 1-day move vs its own recent abs daily moves (data/history/market.jsonl, last 60 sessions before 12/29)
+rows=[json.loads(l) for l in open('/home/user/fdo2a.github.io/data/history/market.jsonl')]
+rows=[x for x in rows if x['report_date']<'2026-12-29' and x['memory'].get('Micron')]
+c=[x['memory']['Micron'] for x in rows][-61:]
+ab=[abs(r(a,b)) for a,b in zip(c,c[1:])]
+print(f"MU mean abs daily move last {len(ab)} sessions {sum(ab)/len(ab):.3f}%; today multiple {abs(mu)/(sum(ab)/len(ab)):.2f}x; window {rows[-61]['report_date']}..{rows[-1]['report_date']}")
+# 2s10s 4-session change distribution (16:00 ET cut history, data/history/market.jsonl yields)
+ys=[(x['report_date'],x['yields']) for x in (json.loads(l) for l in open('/home/user/fdo2a.github.io/data/history/market.jsonl')) if isinstance(x.get('yields'),dict) and x['yields'].get('2Y') and x['yields'].get('10Y') and x['report_date']<='2026-12-29']
+sp=[(d,(y['10Y']-y['2Y'])*100) for d,y in ys]
+ch=[abs(b[1]-a[1]) for a,b in zip(sp,sp[4:])][-60:]
+import statistics as st
+print(f"2s10s 4-session |chg| last {len(ch)} windows ending {sp[-1][0]}: mean {st.mean(ch):.2f}bp median {st.median(ch):.2f}bp; series start {sp[0][0]}, n={len(sp)}")
+print("2s10s recent:",[(d,round(s,1)) for d,s in sp[-8:]])
