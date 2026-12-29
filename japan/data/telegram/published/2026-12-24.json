@@ -1,0 +1,50 @@
+{
+ "report_date": "2026-12-24",
+ "market": "jp",
+ "collected_utc": "2026-12-24T09:57:10+00:00",
+ "window": {
+  "floor": "2026-12-23T16:30:00+09:00",
+  "ceiling": "2026-12-24T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27905",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-24T05:12:46+00:00",
+   "url": "https://t.me/aethersemiconductor/27905",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": null,
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "우에다 가즈오 일본은행 총재는 경제·물가·금융 여건에 따라 기준금리를 올리되 인상 시기와 속도를 정할 때 AI 동향을 주요 변수로 고려한다고 밝혔다. AI 수요 확대는 단기적으로 물가를 끌어올리지만 중장기적으로는 AI 활용으로 생산성이 높아져 물가 상승세가 둔화할 수 있다는 시각이다. AI 투자에 걸맞은 수익이 나지 않으면 자산가격 변동을 동반한 투자 조정이 나타날 수 있다고도 봤다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 27,
+  "outside": 8,
+  "chatter": 3,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 15,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 1,
+  "summarized": 1,
+  "news_use": 1
+ },
+ "usable": true
+}

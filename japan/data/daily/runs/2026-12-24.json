@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-24-1798505995-28578",
+ "session": "2026-12-24",
+ "input_commit": "d6ceb5c56edf1a9986b27ade4aecea3aeffa5744",
+ "html_sha256": "083db76aacaf42238459f3d39d627f8ca40357a68705190ccd722074c832b6aa",
+ "snapshot_sha256": "e04b3ecc71b58ed2662f32862aeb9d73c532c339bb85082341f1440220d46f09",
+ "news_sha256": "f1914a1cbb69cc672039b5a08d7d355a3f8a8b7e061e6418d857570b7e95cef0",
+ "telegram_sha256": "631d3168bcd8e84025f25d84d77ba8fc7fbd573447058bb07b94469a1b6e6be5",
+ "stock_news_sha256": "e931162a562faf62acc0ba67401691076f846f882421b8399ac5bd4cf5dd43a5",
+ "title": "닛케이평균 반등, 반도체 장비주별 반등 폭에 차이…엔화는 달러 대비 하락",
+ "summary": "미국 증시 상승에 힘입어 도쿄 증시에서는 장 초반 AI·반도체 관련주에 매수세가 유입됐다. 닛케이평균은 상승을 주도한 종목들을 제외해도 올랐지만 어드밴테스트의 반등은 미미했다. 자동차·운송장비주는 하락 마감했다. 도쿄 시간으로 주식시장 마감 후 확인한 엔화 가치는 직전 거래일 같은 시각보다 달러 대비 소폭 하락했다.",
+ "research_sha256": "d29154d5b93e62d5dec8f4b6ad3d58443d14acc096e2b0c8a3ebce28875f01c8",
+ "research_evidence": [
+  "e04b3ecc71b58ed2662f32862aeb9d73c532c339bb85082341f1440220d46f09"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "0594bb2f9735a595f8b457fb0e66caf5e8848de50a21aeb2bd3923abe5d00b3e",
+  "ja_sha256": "d3ce566468973c047d29d3161041710f11149bad0ee009237ae69ca13aa26315",
+  "news_sha256": "97acd30d0d8247e5e7f58723cc047dc8d5c49505e92c4dfc36cc4b17b55b575e"
+ },
+ "finished_at": "2026-12-29T01:07:22.004374+00:00",
+ "published_at": "2026-12-29T01:07:29.381569+00:00"
+}
