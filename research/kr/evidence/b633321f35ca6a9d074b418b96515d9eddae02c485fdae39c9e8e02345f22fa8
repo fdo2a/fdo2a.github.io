@@ -1,0 +1,268 @@
+{
+ "source": "kr/data 2026-12-29 (collect-kr-data.yml run 52487864231, _collect_status stamped_at 2026-12-29T18:14:55+09:00)",
+ "indices": {
+  "KOSPI": {
+   "close": 5238.44,
+   "change_pct": 1.93
+  },
+  "KOSDAQ": {
+   "close": 761.8,
+   "change_pct": 3.27
+  }
+ },
+ "flows_provisional": {
+  "KOSPI": true,
+  "KOSDAQ": true
+ },
+ "flows_kospi": [
+  {
+   "date": "2026-12-29",
+   "individual": 5173,
+   "foreign": -4095,
+   "institution": -898
+  },
+  {
+   "date": "2026-12-28",
+   "individual": -21935,
+   "foreign": 5294,
+   "institution": 17233
+  },
+  {
+   "date": "2026-12-24",
+   "individual": -11889,
+   "foreign": -3987,
+   "institution": 15421
+  }
+ ],
+ "flows_kosdaq": [
+  {
+   "date": "2026-12-29",
+   "individual": -1909,
+   "foreign": 1732,
+   "institution": 451
+  },
+  {
+   "date": "2026-12-28",
+   "individual": -3586,
+   "foreign": 1908,
+   "institution": 1818
+  }
+ ],
+ "ohlc": {
+  "KOSPI": {
+   "open": 5181.18,
+   "high": 5239.77,
+   "low": 5172.13,
+   "prevClose": 5139.09
+  },
+  "KOSDAQ": {
+   "open": 741.53,
+   "high": 761.8,
+   "low": 741.34,
+   "prevClose": 737.7
+  }
+ },
+ "technical": {
+  "코스피": {
+   "close": 5238.44,
+   "ma": {
+    "ma20": 5220.91,
+    "ma60": 5444.65,
+    "ma120": 6110.32
+   }
+  },
+  "코스닥": {
+   "close": 761.8,
+   "ma": {
+    "ma20": 735.64,
+    "ma60": 737.47,
+    "ma120": 772.75
+   }
+  },
+  "SK하이닉스": {
+   "close": 1157000.0,
+   "ma": {
+    "ma20": 1217650.0,
+    "ma60": 1280016.67,
+    "ma120": 1512358.33
+   }
+  },
+  "삼성전자": {
+   "close": 181100.0,
+   "ma": {
+    "ma20": 183165.0,
+    "ma60": 203430.0,
+    "ma120": 231423.33
+   }
+  }
+ },
+ "stance_eval": {
+  "verdict": "무효화",
+  "level": 5220.04,
+  "side": "above",
+  "observed": 5238.44,
+  "note": "KOSPI 종가 5,238.44 가 5,220.04 를 웃돌아 무효화 조건이 발동했다"
+ },
+ "movers": [
+  {
+   "id": "g1",
+   "industry": "반도체와반도체장비",
+   "direction": "up",
+   "reasons": [
+    "지수 기여 상위"
+   ],
+   "members": [
+    {
+     "name": "SK하이닉스",
+     "change_pct": 2.03,
+     "close": 1157000,
+     "value": 2485600
+    },
+    {
+     "name": "삼성전자",
+     "change_pct": 1.34,
+     "close": 181100,
+     "value": 2535873
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "industry": "반도체와반도체장비",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위"
+   ],
+   "members": [
+    {
+     "name": "삼성전자우",
+     "change_pct": -1.63,
+     "close": 150600,
+     "value": 734917
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "industry": "복합기업",
+   "direction": "down",
+   "reasons": [
+    "지수 기여 하위"
+   ],
+   "members": [
+    {
+     "name": "삼성물산",
+     "change_pct": -1.43,
+     "close": 310000,
+     "value": 89036
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "industry": "에너지장비및서비스",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "한화솔루션",
+     "change_pct": 19.82,
+     "close": 27200,
+     "value": 332154
+    },
+    {
+     "name": "HD현대에너지솔루션",
+     "change_pct": 26.98,
+     "close": 109200,
+     "value": 121294
+    },
+    {
+     "name": "SK이터닉스",
+     "change_pct": 13.2,
+     "close": 37300,
+     "value": 63729
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "industry": "전기제품",
+   "direction": "up",
+   "reasons": [
+    "이상 등락"
+   ],
+   "members": [
+    {
+     "name": "삼성SDI",
+     "change_pct": 11.89,
+     "close": 470500,
+     "value": 397437
+    }
+   ]
+  }
+ ],
+ "sector_1d": {
+  "반도체": 1.3249,
+  "2차전지": 5.85,
+  "자동차": 1.1801,
+  "은행": 0.83,
+  "증권": 2.3948,
+  "철강소재": 2.2798,
+  "건설": 3.8462,
+  "헬스케어": 3.6792,
+  "소프트웨어": 0.6094,
+  "조선": 3.5714,
+  "방산": 5.5909,
+  "로봇": 1.078
+ },
+ "rates": {
+  "국고채 3년": {
+   "value": 3.511,
+   "bp": 4.1
+  },
+  "국고채 10년": {
+   "value": 3.688,
+   "bp": 6.1
+  },
+  "CD 91일": {
+   "value": 3.41,
+   "bp": -1.0
+  },
+  "회사채 AA- 3년": {
+   "value": 4.169,
+   "bp": 3.0
+  },
+  "한국은행 기준금리": {
+   "value": 3.25,
+   "bp": 25.0
+  }
+ },
+ "session": {
+  "us_prev": {
+   "as_of": "2026-12-28",
+   "rows": {
+    "S&P 500": -0.16,
+    "Nasdaq": -0.38,
+    "Dow": -0.11
+   },
+   "lag_sessions": 1
+  },
+  "usdkrw": {
+   "high": 1337.98,
+   "high_t": "09:00",
+   "low": 1328.28,
+   "low_t": "14:30",
+   "close": 1331.8,
+   "last_t": "15:30",
+   "bars": 14
+  },
+  "asia": {
+   "닛케이": 1.35,
+   "항셍": 0.5,
+   "상해종합": 0.25,
+   "대만가권": 2.39
+  }
+ }
+}
