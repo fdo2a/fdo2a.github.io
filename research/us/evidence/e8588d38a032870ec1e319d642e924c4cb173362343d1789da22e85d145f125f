@@ -1,0 +1,30 @@
+== optics interim (base = 12/22 published closes per ledger review)
+Marvell 161.53 -> 161.91 +0.235%
+Coherent 248.63 -> 252.0 +1.355%
+Lumentum 632.87 -> 633.54 +0.106%
+optics EW +0.566%  S&P 7318.07->7418.97 +1.379%  NVDA 134.93->141.85 +5.129%
+optics - S&P -0.813pp ; optics - NVDA -4.563pp ; |S&P cum| 1.379% (<5 → mechanism eval allowed)
+history-file 12/22 closes: {'Marvell': 174.9, 'Coherent': 284.54, 'Lumentum': 688.78} 7318.07 141.44
+== 1-day 12/24->12/28
+Marvell 160.61 -> 161.91 +0.809%
+Coherent 257.4 -> 252.0 -2.098%
+Lumentum 632.33 -> 633.54 +0.191%
+Nvidia 141.83 -> 141.85 +0.014%
+Micron 760.19 -> 746.26 -1.832%
+S&P 500 7430.93 -> 7418.97 -0.161%
+== 30Y run above 5.4 (16:00 ET cut levels in history)
+2026-12-16 5.291
+2026-12-17 5.379
+2026-12-18 5.371
+2026-12-21 5.404
+2026-12-22 5.413
+2026-12-23 5.415
+2026-12-24 5.434
+2026-12-28 5.435
+== Industrials staleness check
+2026-12-22 166.75
+2026-12-23 168.57000732421875
+2026-12-24 169.66000366210938
+2026-12-28 169.66000366210938
+== 2Y auction vs 16:00 cut: 4.864-4.854 = 1.0 bp ; 5Y 4.888-4.868 = 2.0 bp (different times: 11:30/13:00 vs 15:59 ET)
+== ff_gap_m1 implied hike share of 25bp: 90.0 %

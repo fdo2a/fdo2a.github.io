@@ -1,0 +1,73 @@
+{
+ "section": "us",
+ "date": "2026-12-28",
+ "request_id": "us-2026-12-28-214624a2bd51",
+ "draft_sha": "c97f8e05c7e6d2a6b8f6b327091031dc36c73f2a",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 7,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 17,
+ "facts_rejected": 6,
+ "style_applied": 0,
+ "style_rejected": 1,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "원인 설명까지 지지를 얻는다."
+  }
+ ],
+ "recorded_at": "2026-12-29T00:49:02Z",
+ "facts_done": true,
+ "final_sha256": "e4e220dd86856db175e2aab979e780f1fcea6831afc4c40a67e6c3eeca3db699",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "설비투자 전망과 실제 착공 일정이 함께 앞당겨지는지",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "마이크론의 매출 영향이나 코히런트의 조달 차질 공시도 확인할 근거다.",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "두 설명의 설득력이 달라진다.",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
