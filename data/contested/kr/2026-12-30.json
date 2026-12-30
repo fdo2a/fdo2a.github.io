@@ -4,10 +4,10 @@
  "span": "daily",
  "report_date": "2026-12-30",
  "status": "none",
- "reason": "verify_rejected",
+ "reason": "schema_invalid",
  "retryable": true,
- "attempts": 1,
- "collected_at": "2026-12-30T15:44:35+00:00",
+ "attempts": 2,
+ "collected_at": "2026-12-30T16:21:40+00:00",
  "cutoff_at": "2026-12-30T20:00:00+09:00",
  "model": {
   "extract": "gpt-6.3-astra",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 464,
+  "harvest": 455,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 1,
+  "runs": 2,
   "discovery": "truncated",
   "hosts": {
    "kbs": "ok",
@@ -47,7 +47,7 @@
    "yna": "blocked:robots"
   },
   "notes": [
-   "discover:464"
+   "discover:455"
   ],
   "source": "naver",
   "source_switch": "",
@@ -57,27 +57,30 @@
    "opposed": 0
   },
   "tokens": {
-   "in": 195589,
-   "out": 6336
+   "in": 166063,
+   "out": 4165
   },
   "grounded": {
    "claims": "2/2",
    "pairs": "1/1",
-   "obs": "9/9"
+   "obs": "8/8"
   },
   "verified": {
-   "pairs": 0,
-   "claims": 0,
-   "obs": 9,
+   "pairs": 1,
+   "claims": 2,
+   "obs": 8,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   }
  },
  "event": {
-  "topic_ko": "미국의 쿠바 공습 정당성과 추가 군사행동에 따른 시장 위험",
+  "topic_ko": "미국의 쿠바 공습 정당성 논란과 금융시장에 미치는 영향",
   "query": "트럼프 쿠바 기회",
   "trigger": []
  },
- "content_hash": "0bfe08ef2380885c"
+ "problems": [
+  "claims"
+ ],
+ "content_hash": "a0da784d5f814e7a"
 }
