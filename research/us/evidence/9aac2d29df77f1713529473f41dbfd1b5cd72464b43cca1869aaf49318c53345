@@ -1,0 +1,28 @@
+import json
+H='/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows=[json.loads(l) for l in open(H)]
+rows=[r for r in rows if r['memory'].get('Micron') and r['memory'].get('Seagate') and r['memory'].get('Western Digital')]
+d=[r['report_date'] for r in rows]
+mu=[r['memory']['Micron'] for r in rows]; stx=[r['memory']['Seagate'] for r in rows]; wdc=[r['memory']['Western Digital'] for r in rows]
+spx=[r['indices']['S&P 500'] for r in rows]
+# streak
+i=len(rows)-1; n=0
+while i>0 and mu[i]<mu[i-1]: n+=1; i-=1
+print('Micron down streak sessions:',n,'from close',d[i],mu[i],'to',d[-1],mu[-1],'cum %',round((mu[-1]/mu[i]-1)*100,3))
+def rr(a,i0,i1): return (a[i1]/a[i0]-1)*100
+i17=d.index('2026-12-17')
+print('12/17->12/30 MU',round(rr(mu,i17,len(d)-1),3),'STX',round(rr(stx,i17,len(d)-1),3),'WDC',round(rr(wdc,i17,len(d)-1),3),'SPX',round(rr(spx,i17,len(d)-1),3))
+i29=d.index('2026-12-29')
+print('12/29->12/30 MU',round(rr(mu,i29,len(d)-1),3),'STX',round(rr(stx,i29,len(d)-1),3),'WDC',round(rr(wdc,i29,len(d)-1),3))
+i28=d.index('2026-12-28')
+print('12/28->12/30 MU',round(rr(mu,i28,len(d)-1),3),'DISK EW',round((rr(stx,i28,len(d)-1)+rr(wdc,i28,len(d)-1))/2,3))
+# threshold: 6-session gap MU - EW(STX,WDC), 60 overlapping windows ending at last row
+k=6; gaps=[]
+for e in range(len(rows)-60,len(rows)):
+    s=e-k
+    g=rr(mu,s,e)-(rr(stx,s,e)+rr(wdc,s,e))/2
+    gaps.append((d[e],g))
+import statistics
+ab=[abs(g) for _,g in gaps]
+print('windows',len(gaps),'first end',gaps[0][0],'last end',gaps[-1][0],'mean abs',round(statistics.mean(ab),3),'median abs',round(statistics.median(ab),3))
+print('dup check: consecutive identical MU closes',sum(1 for j in range(1,len(mu)) if mu[j]==mu[j-1]))

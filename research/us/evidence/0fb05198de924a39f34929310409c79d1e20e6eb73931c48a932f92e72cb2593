@@ -1,0 +1,24 @@
+import json,sys
+H='/home/user/fdo2a.github.io/data/history/market.jsonl'
+rows={json.loads(l)['report_date']:json.loads(l) for l in open(H)}
+def g(d,path):
+    grp,k=path.split('/'); return rows[d][grp][k]
+pub22={'Marvell':161.53,'Coherent':248.63,'Lumentum':632.87,'S&P 500':7318.07,'Nvidia':134.93}  # 12/22 published closes (ledger review us-2026-12-28-review-optics-interim)
+e={'Marvell':g('2026-12-30','ai_infra/Marvell'),'Coherent':g('2026-12-30','ai_infra/Coherent'),'Lumentum':g('2026-12-30','ai_infra/Lumentum'),'S&P 500':g('2026-12-30','indices/S&P 500'),'Nvidia':g('2026-12-30','memory/Nvidia')}
+r={k:(e[k]/pub22[k]-1)*100 for k in pub22}
+opt=(r['Marvell']+r['Coherent']+r['Lumentum'])/3
+print('H1 optics 12/22pub->12/30:',{k:round(v,3) for k,v in r.items()},'EW',round(opt,3),'vsSPX',round(opt-r['S&P 500'],3),'vsNVDA',round(opt-r['Nvidia'],3))
+# H3 12/28 -> 12/30
+s={'Micron':g('2026-12-28','memory/Micron'),'Coherent':g('2026-12-28','ai_infra/Coherent'),'Nvidia':g('2026-12-28','memory/Nvidia'),'SPX':g('2026-12-28','indices/S&P 500')}
+t={'Micron':g('2026-12-30','memory/Micron'),'Coherent':g('2026-12-30','ai_infra/Coherent'),'Nvidia':g('2026-12-30','memory/Nvidia'),'SPX':g('2026-12-30','indices/S&P 500')}
+rr={k:(t[k]/s[k]-1)*100 for k in s}
+ew=(rr['Micron']+rr['Coherent'])/2
+print('H3 12/28->12/30 start',s,'end',t,{k:round(v,3) for k,v in rr.items()},'EW',round(ew,3),'EW-NVDA',round(ew-rr['Nvidia'],3))
+# 12/29 one-day
+for d0,d1 in (('2026-12-28','2026-12-29'),('2026-12-29','2026-12-30')):
+    out={}
+    for p in ('memory/Micron','memory/Nvidia','ai_infra/Coherent','ai_infra/Marvell','ai_infra/Lumentum','memory/Seagate','memory/Western Digital','indices/S&P 500','indices/Nasdaq'):
+        out[p]=round((g(d1,p)/g(d0,p)-1)*100,3)
+    print(d1,out)
+for d in ('2026-12-22','2026-12-23','2026-12-24','2026-12-28','2026-12-29','2026-12-30'):
+    print(d,'yields',rows[d]['yields'])
