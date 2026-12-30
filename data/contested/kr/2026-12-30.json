@@ -1,0 +1,83 @@
+{
+ "schema_version": 1,
+ "market": "kr",
+ "span": "daily",
+ "report_date": "2026-12-30",
+ "status": "none",
+ "reason": "verify_rejected",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2026-12-30T15:44:35+00:00",
+ "cutoff_at": "2026-12-30T20:00:00+09:00",
+ "model": {
+  "extract": "gpt-6.3-astra",
+  "verify": "gpt-6.3-astra"
+ },
+ "prompt_version": "2026-12-21.1",
+ "market_snapshot": {
+  "path": "kr/data/kr_market_data.json",
+  "commit": "ec315d86130c887c42ad5c544025e5a7fadbc09b",
+  "sha256": "327f0b09cea112ab4fa846ce60ac5ef130ca2a426500a30bbe7e0992a8312636",
+  "extra": {
+   "kr_econ.json": "a6e432ed133f00847b2443be0b818c1426f00957dfaea3b84c5463dfadaca1b8",
+   "kr_flows.json": "ed96d8db9db2129113992c18a4439fee04622c3d1c9406674d2a74ce141e3497",
+   "kr_session.json": "29faba7700b10b1ebbefb8d965a3b6df86993c59e93c1324da87c2d6c704b75c"
+  }
+ },
+ "counts": {
+  "harvest": 464,
+  "candidates": 1,
+  "articles": [
+   6
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "discovery": "truncated",
+  "hosts": {
+   "kbs": "ok",
+   "hankyung": "ok",
+   "seoul": "ok",
+   "news1": "short",
+   "donga": "short",
+   "ytn": "short",
+   "newsis": "ok",
+   "edaily": "ok",
+   "yna": "blocked:robots"
+  },
+  "notes": [
+   "discover:464"
+  ],
+  "source": "naver",
+  "source_switch": "",
+  "jev": {
+   "status": "ok",
+   "checked": 6,
+   "opposed": 0
+  },
+  "tokens": {
+   "in": 195589,
+   "out": 6336
+  },
+  "grounded": {
+   "claims": "2/2",
+   "pairs": "1/1",
+   "obs": "9/9"
+  },
+  "verified": {
+   "pairs": 0,
+   "claims": 0,
+   "obs": 9,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  }
+ },
+ "event": {
+  "topic_ko": "미국의 쿠바 공습 정당성과 추가 군사행동에 따른 시장 위험",
+  "query": "트럼프 쿠바 기회",
+  "trigger": []
+ },
+ "content_hash": "0bfe08ef2380885c"
+}
