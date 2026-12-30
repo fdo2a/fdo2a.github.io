@@ -3,57 +3,27 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-28",
- "status": "none",
- "reason": "topic_too_long",
- "retryable": true,
+ "status": "error",
+ "reason": "stale",
+ "retryable": false,
  "attempts": 2,
- "collected_at": "2026-12-29T01:03:41+00:00",
- "cutoff_at": "2026-12-29T01:03:41+00:00",
+ "collected_at": "2026-12-30T04:15:34+00:00",
+ "cutoff_at": "2026-12-30T04:15:34+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
   "verify": "gpt-6.3-astra"
  },
  "prompt_version": "2026-12-21.1",
- "market_snapshot": {
-  "path": "data/market_data.json",
-  "commit": "8292d73be295aedac234696ad1b64e39807e9bbd",
-  "sha256": "6603eb0e6d15a5274ebcf747f95addd19b84e823de1d4684a66736f58d32f016"
- },
- "counts": {
-  "harvest": 129,
-  "candidates": 2,
-  "articles": [
-   4,
-   3
-  ]
- },
+ "market_snapshot": null,
+ "counts": {},
  "diagnostics": {
-  "runner": "local",
-  "runs": 2,
-  "tokens": {
-   "in": 180012,
-   "out": 3957
-  },
-  "discovery": "throttled",
-  "hosts": {
-   "cnbc.com": "ok",
-   "aljazeera.com": "ok",
-   "theguardian.com": "ok",
-   "bbc.co.uk": "ok"
-  },
-  "notes": [],
-  "gdelt": "throttled",
-  "jev": {
-   "status": "ok",
-   "checked": 3,
-   "opposed": 0
-  }
+  "runner": "local"
  },
  "event": {
   "topic_ko": "",
   "query": "",
   "trigger": []
  },
- "content_hash": "c9a469b51f72f980"
+ "content_hash": "28783196a9b39d9c"
 }
