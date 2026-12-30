@@ -1,68 +1,77 @@
 {
-  "report_date": "2026-12-29",
+  "report_date": "2026-12-30",
   "universe": "S&P 500 중 달러 거래대금 상위 60",
   "threshold_pct": 5.0,
   "groups": [
     {
       "id": "g1",
-      "industry": "Interactive Media & Services",
+      "industry": "Semiconductors",
       "direction": "down",
       "reasons": [
         "지수 기여 하위"
       ],
       "members": [
         {
-          "name": "Alphabet Inc. (Class A) (GOOGL)",
-          "change_pct": -1.59,
-          "close": 285.55,
-          "value": 6115327116.57
-        },
-        {
-          "name": "Alphabet Inc. (Class C) (GOOG)",
-          "change_pct": -1.4,
-          "close": 281.75,
-          "value": 3728184465.25
+          "name": "Nvidia (NVDA)",
+          "change_pct": -2.46,
+          "close": 136.67,
+          "value": 21004817075.38
         }
       ]
     },
     {
       "id": "g2",
-      "industry": "Communications Equipment",
+      "industry": "Technology Hardware, Storage & Peripherals",
+      "direction": "down",
+      "reasons": [
+        "지수 기여 하위"
+      ],
+      "members": [
+        {
+          "name": "Apple Inc. (AAPL)",
+          "change_pct": -1.0,
+          "close": 339.98,
+          "value": 9230998886.44
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "industry": "Automobile Manufacturers",
       "direction": "up",
       "reasons": [
         "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Cisco (CSCO)",
-          "change_pct": 2.08,
-          "close": 134.95,
-          "value": 2138442212.54
+          "name": "Tesla, Inc. (TSLA)",
+          "change_pct": 0.86,
+          "close": 387.54,
+          "value": 7246751684.34
         }
       ]
     },
     {
-      "id": "g3",
-      "industry": "Biotechnology",
+      "id": "g4",
+      "industry": "Systems Software",
       "direction": "up",
       "reasons": [
-        "지수 기여 상위",
-        "이상 등락"
+        "지수 기여 상위"
       ],
       "members": [
         {
-          "name": "Moderna (MRNA)",
-          "change_pct": 6.89,
-          "close": 251.0,
-          "value": 2098811549.0
+          "name": "Palo Alto Networks (PANW)",
+          "change_pct": 3.0,
+          "close": 522.92,
+          "value": 3898043216.37
         }
       ]
     }
   ],
   "collect": {
     "status": "ok",
-    "as_of": "2026-12-29",
-    "collected_at": "2026-12-30T06:53:34+09:00",
+    "as_of": "2026-12-30",
+    "collected_at": "2026-12-31T06:53:21+09:00",
     "source": "Wikipedia S&P 500 constituents + yfinance",
     "response": "ok",
     "required_ok": true,
