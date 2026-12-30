@@ -1,0 +1,350 @@
+{
+ "report_date": "2026-12-30",
+ "market": "kr",
+ "collected_utc": "2026-12-30T15:55:22+00:00",
+ "window_from": {
+  "hedgecat0301": "2026-12-28T22:45:50+00:00",
+  "kwusa": "2026-12-28T22:29:53+00:00",
+  "lim_econ": "2026-12-28T22:39:40+00:00",
+  "d_ticker": "2026-12-29T14:28:45+00:00",
+  "aethersemiconductor": "2026-12-29T16:08:45+00:00",
+  "FastStockNews": "2026-12-29T13:43:15+00:00",
+  "FastStockNewsUSA": "2026-12-29T13:43:11+00:00",
+  "insidertracking": "2026-12-29T12:13:03+00:00"
+ },
+ "window_note": [],
+ "channels": {
+  "hedgecat0301": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-28T22:45:50+00:00",
+   "last_id": 3042,
+   "last_dt": "2026-12-29T22:45:59+00:00",
+   "read": 2
+  },
+  "kwusa": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-28T22:29:53+00:00",
+   "last_id": 62099,
+   "last_dt": "2026-12-30T09:01:13+00:00",
+   "read": 3
+  },
+  "lim_econ": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-28T22:39:40+00:00",
+   "last_id": 2182,
+   "last_dt": "2026-12-29T23:05:52+00:00",
+   "read": 2
+  },
+  "d_ticker": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-29T14:28:45+00:00",
+   "last_id": 4569,
+   "last_dt": "2026-12-30T15:16:08+00:00",
+   "read": 11
+  },
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-29T16:08:45+00:00",
+   "last_id": 28018,
+   "last_dt": "2026-12-30T15:48:57+00:00",
+   "read": 17
+  },
+  "FastStockNews": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-29T13:43:15+00:00",
+   "last_id": 130131,
+   "last_dt": "2026-12-30T10:17:59+00:00",
+   "read": 63
+  },
+  "FastStockNewsUSA": {
+   "status": "ok",
+   "pages": 1,
+   "truncated": false,
+   "from_dt": "2026-12-29T13:43:11+00:00",
+   "last_id": 25505,
+   "last_dt": "2026-12-30T15:44:18+00:00",
+   "read": 10
+  },
+  "insidertracking": {
+   "status": "ok",
+   "pages": 4,
+   "truncated": false,
+   "from_dt": "2026-12-29T12:13:03+00:00",
+   "last_id": 72778,
+   "last_dt": "2026-12-30T12:05:08+00:00",
+   "read": 73
+  }
+ },
+ "items": [
+  {
+   "id": "FastStockNews/130069",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-29T22:42:36+00:00",
+   "url": "https://t.me/FastStockNews/130069",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "FastStockNews/130070",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-29T22:42:54+00:00",
+   "url": "https://t.me/FastStockNews/130070",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "hedgecat0301/3041",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-29T22:45:56+00:00",
+   "url": "https://t.me/hedgecat0301/3041",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "hedgecat0301/3042",
+   "channel": "hedgecat0301",
+   "group": "firm",
+   "dt_utc": "2026-12-29T22:45:59+00:00",
+   "url": "https://t.me/hedgecat0301/3042",
+   "market_basis": "keyword",
+   "kind": "view",
+   "firm": "키움증권",
+   "analyst": "한지영",
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "FastStockNews/130088",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-30T00:51:32+00:00",
+   "url": "https://t.me/FastStockNews/130088",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "FastStockNews/130094",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-30T01:59:46+00:00",
+   "url": "https://t.me/FastStockNews/130094",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "d_ticker/4560",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-30T04:53:48+00:00",
+   "url": "https://t.me/d_ticker/4560",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "aethersemiconductor/28005",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-30T06:34:58+00:00",
+   "url": "https://t.me/aethersemiconductor/28005",
+   "market_basis": "keyword",
+   "kind": "report",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "연합뉴스",
+    "url": "https://www.yna.co.kr/view/AKR20261230132200008",
+    "basis": "link"
+   },
+   "article_date": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "FastStockNews/130120",
+   "channel": "FastStockNews",
+   "group": "relay",
+   "dt_utc": "2026-12-30T07:09:43+00:00",
+   "url": "https://t.me/FastStockNews/130120",
+   "market_basis": "channel",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-30",
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "d_ticker/4563",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-30T08:08:19+00:00",
+   "url": "https://t.me/d_ticker/4563",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "d_ticker/4564",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-30T08:10:02+00:00",
+   "url": "https://t.me/d_ticker/4564",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "aethersemiconductor/28010",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-30T08:44:29+00:00",
+   "url": "https://t.me/aethersemiconductor/28010",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "aethersemiconductor/28011",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-30T08:47:18+00:00",
+   "url": "https://t.me/aethersemiconductor/28011",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "aethersemiconductor/28012",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-30T08:48:33+00:00",
+   "url": "https://t.me/aethersemiconductor/28012",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": {
+    "name": "블룸버그",
+    "url": null,
+    "basis": "paywalled_link"
+   },
+   "article_date": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "aethersemiconductor/28016",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-30T13:52:03+00:00",
+   "url": "https://t.me/aethersemiconductor/28016",
+   "market_basis": "keyword",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "article_date": "2026-12-30",
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "d_ticker/4567",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-30T14:07:08+00:00",
+   "url": "https://t.me/d_ticker/4567",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  },
+  {
+   "id": "d_ticker/4568",
+   "channel": "d_ticker",
+   "group": "individual",
+   "dt_utc": "2026-12-30T15:02:37+00:00",
+   "url": "https://t.me/d_ticker/4568",
+   "market_basis": "default",
+   "kind": "opinion",
+   "firm": null,
+   "analyst": null,
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable"
+  }
+ ],
+ "collect": {
+  "status": "failed",
+  "as_of": "2026-12-30",
+  "collected_at": "2026-12-31T00:56:03+09:00",
+  "source": "t.me/s public channels",
+  "response": "글 17건 중 요약 0건",
+  "required_ok": false,
+  "missing": [
+   "summary:all"
+  ],
+  "empty": "unknown"
+ },
+ "stats": {
+  "items": 17,
+  "summarized": 0,
+  "summary_failed": 17,
+  "stale_dropped": 0,
+  "channels_failed": [],
+  "holes": []
+ }
+}
