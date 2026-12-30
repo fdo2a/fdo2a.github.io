@@ -4,66 +4,25 @@
  "span": "daily",
  "report_date": "2026-12-28",
  "status": "error",
- "reason": "fetch_incomplete",
- "retryable": true,
+ "reason": "stale",
+ "retryable": false,
  "attempts": 2,
- "collected_at": "2026-12-29T00:46:12+00:00",
- "cutoff_at": "2026-12-28T20:00:00+09:00",
+ "collected_at": "2026-12-30T03:59:49+00:00",
+ "cutoff_at": "2026-12-30T03:59:49+00:00",
  "model": {
   "extract": "gpt-6.3-astra",
   "verify": "gpt-6.3-astra"
  },
  "prompt_version": "2026-12-21.1",
- "market_snapshot": {
-  "path": "kr/data/kr_market_data.json",
-  "commit": "72db0a7141422d9d465769bd5e30b3dace1c9d27",
-  "sha256": "57ec6deca20e67e529e024d043573940a53aa45908b7efcf867249dd06c00601",
-  "extra": {
-   "kr_econ.json": "328ed223d10d94dd672c23a9fc3c7870da2f113e52bfe789de5bfa6390e3a7cc",
-   "kr_flows.json": "dfdcc753a6216daa466f692d2f115705d9a5b0d388358268b6670544c2f07d04",
-   "kr_session.json": "a96e112b309dcf9318e45a97978062ba3e0177a2ed86f198d9241ebad256c090"
-  }
- },
- "counts": {
-  "harvest": 154,
-  "candidates": 1,
-  "articles": [
-   6
-  ]
- },
+ "market_snapshot": null,
+ "counts": {},
  "diagnostics": {
-  "runner": "local",
-  "runs": 2,
-  "discovery": "truncated",
-  "hosts": {
-   "donga": "short",
-   "etnews": "ok",
-   "inews24": "ok",
-   "hankook": "ok",
-   "dailian": "ok",
-   "yna": "blocked:robots",
-   "newsis": "ok",
-   "etoday": "ok"
-  },
-  "notes": [
-   "discover:154"
-  ],
-  "source": "naver",
-  "source_switch": "",
-  "jev": {
-   "status": "ok",
-   "checked": 6,
-   "opposed": 0
-  },
-  "tokens": {
-   "in": 156757,
-   "out": 2136
-  }
+  "runner": "local"
  },
  "event": {
-  "topic_ko": "2027년 국내 주요 산업 전망과 업종별 경기 기대 격차",
-  "query": "맑음 흐림 내년",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "content_hash": "d34cb1378ea30b68"
+ "content_hash": "66757f61c7717193"
 }
