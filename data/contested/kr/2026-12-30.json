@@ -3,11 +3,11 @@
  "market": "kr",
  "span": "daily",
  "report_date": "2026-12-30",
- "status": "none",
- "reason": "schema_invalid",
- "retryable": true,
- "attempts": 2,
- "collected_at": "2026-12-30T16:21:40+00:00",
+ "status": "ok",
+ "reason": "",
+ "retryable": false,
+ "attempts": 3,
+ "collected_at": "2026-12-30T16:39:39+00:00",
  "cutoff_at": "2026-12-30T20:00:00+09:00",
  "model": {
   "extract": "gpt-6.3-astra",
@@ -25,7 +25,7 @@
   }
  },
  "counts": {
-  "harvest": 455,
+  "harvest": 458,
   "candidates": 1,
   "articles": [
    6
@@ -33,7 +33,7 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "discovery": "truncated",
   "hosts": {
    "kbs": "ok",
@@ -47,7 +47,7 @@
    "yna": "blocked:robots"
   },
   "notes": [
-   "discover:455"
+   "discover:458"
   ],
   "source": "naver",
   "source_switch": "",
@@ -57,30 +57,325 @@
    "opposed": 0
   },
   "tokens": {
-   "in": 166063,
-   "out": 4165
+   "in": 164138,
+   "out": 4194
   },
   "grounded": {
    "claims": "2/2",
    "pairs": "1/1",
-   "obs": "8/8"
+   "obs": "6/6"
   },
   "verified": {
    "pairs": 1,
    "claims": 2,
-   "obs": 8,
+   "obs": 6,
    "strict_pairs": 0,
    "same_statistic_dropped": 0,
    "topic": true
   }
  },
  "event": {
-  "topic_ko": "미국의 쿠바 공습 정당성 논란과 금융시장에 미치는 영향",
+  "topic_ko": "미국의 쿠바 공습 정당성과 추가 군사행동 위험",
   "query": "트럼프 쿠바 기회",
-  "trigger": []
+  "trigger": [
+   "attention"
+  ]
  },
- "problems": [
-  "claims"
+ "articles": [
+  {
+   "article_id": "a9bf33b5b40",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8752095",
+   "title": "트럼프, ‘쿠바 랠리’ 홍보…‘피맛 본 트럼프’ 폭주 우려",
+   "source": "KBS",
+   "wire": "",
+   "published_at": "2026-12-30T19:02:27+09:00",
+   "origin_group": "pub:kbs"
+  },
+  {
+   "article_id": "a15ff1834b2",
+   "url": "https://hankyung.com/article/2026123018221",
+   "title": "트럼프 \"쿠바 대표단과 매일 협상…美증시, 역사적 투자 기회\"",
+   "source": "한국경제",
+   "wire": "",
+   "published_at": "2026-12-30T17:27:26+09:00",
+   "origin_group": "pub:hankyung"
+  },
+  {
+   "article_id": "abc6dd349a8",
+   "url": "https://nownews.seoul.co.kr/news/newsView.php?id=20261230601020&wlog_tag3=naver",
+   "title": "주가 +15% 띄우려고 쿠바 공습?…트럼프 “지정학적 충격이 매수 기회” 훈수 [핫이슈]",
+   "source": "서울신문",
+   "wire": "",
+   "published_at": "2026-12-30T16:11:55+09:00",
+   "origin_group": "pub:seoul"
+  },
+  {
+   "article_id": "a17e6d75a18",
+   "url": "https://newsis.com/view/NISX20261230_0003928533",
+   "title": "[美 쿠바 공습]\"매수 기회?\"…트럼프, 주가 그래프 공유하며 투자 권유",
+   "source": "뉴시스",
+   "wire": "뉴시스",
+   "published_at": "2026-12-30T07:51:28+09:00",
+   "origin_group": "wire:뉴시스"
+  },
+  {
+   "article_id": "a23ef122bc4",
+   "url": "https://edaily.co.kr/News/Read?newsId=02227126645683768&mediaCodeNo=257",
+   "title": "“美증시 15% 오른다”…쿠바 때린 트럼프, ‘매수 기회’ 강조",
+   "source": "이데일리",
+   "wire": "",
+   "published_at": "2026-12-30T06:51:20+08:00",
+   "origin_group": "pub:edaily"
+  },
+  {
+   "article_id": "a4dd1db0aa0",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8751838",
+   "title": "트럼프,‘쿠바 랠리’ 홍보…‘피맛 본 트럼프’ 폭주 우려",
+   "source": "KBS",
+   "wire": "",
+   "published_at": "2026-12-30T12:08:09+09:00",
+   "origin_group": "pub:kbs"
+  }
  ],
- "content_hash": "a0da784d5f814e7a"
+ "issues": [
+  {
+   "issue_id": "i1",
+   "issue_ko": "미국의 쿠바 공습은 정당한 무력 행사인가"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "c1",
+   "article_id": "a15ff1834b2",
+   "issue_id": "i1",
+   "proposition_ko": "트럼프 대통령은 쿠바 무기의 유출과 해상 통행 위협 가능성을 고려하면 공습이 정당하다고 본다.",
+   "modality": "opinion",
+   "speaker_role": "정치",
+   "speaker_name": "도널드 트럼프",
+   "evidence": {
+    "kind": "none",
+    "origin": "",
+    "desc_ko": "트럼프 대통령은 무기 유출 가능성을 제기했으나 기사에는 이를 입증할 자료가 없다."
+   },
+   "market_obs": [],
+   "market_supported": false,
+   "credibility": "낮음",
+   "credibility_reason_ko": "근거 제시 없음"
+  },
+  {
+   "claim_id": "c2",
+   "article_id": "a17e6d75a18",
+   "issue_id": "i1",
+   "proposition_ko": "구테흐스 유엔 사무총장은 미국의 쿠바 공습이 국제법에 어긋난다고 본다.",
+   "modality": "opinion",
+   "speaker_role": "기타",
+   "speaker_name": "안토니우 구테흐스",
+   "evidence": {
+    "kind": "official_doc",
+    "origin": "유엔 헌장",
+    "desc_ko": "유엔 헌장은 국가 간 무력 사용을 원칙적으로 금지하고 예외를 제한한다."
+   },
+   "market_obs": [],
+   "market_supported": false,
+   "credibility": "중간",
+   "credibility_reason_ko": "기사가 전한 공식 문서·발표(유엔 헌장) · 원자료 미확인"
+  }
+ ],
+ "pairs": [
+  {
+   "pair_id": "p1",
+   "a": "c1",
+   "b": "c2",
+   "why_ko": "트럼프 대통령은 안보 위협을 들어 공습이 정당하다고 보고, 구테흐스 사무총장은 국제법 위반이라고 본다."
+  }
+ ],
+ "observations": [
+  {
+   "obs_id": "o1",
+   "kind": "article",
+   "article_id": "a15ff1834b2",
+   "indicator_ko": "추가 군사행동 제한 결의안 추진 단계",
+   "entity": "미국 민주당",
+   "value": "2027년 1월 5일 하원 표결 계획",
+   "unit": "",
+   "as_of": "2026-12-30"
+  },
+  {
+   "obs_id": "o2",
+   "kind": "article",
+   "article_id": "a9bf33b5b40",
+   "indicator_ko": "군사행동 예산 제한 추진 여부",
+   "entity": "미국 민주당",
+   "value": "전쟁 예산 중단 방안 제시",
+   "unit": "",
+   "as_of": "2026-12-30"
+  },
+  {
+   "obs_id": "o3",
+   "kind": "article",
+   "article_id": "a23ef122bc4",
+   "indicator_ko": "공습 이후 군사 보복 여부",
+   "entity": "쿠바",
+   "value": "군사 보복 없음",
+   "unit": "",
+   "as_of": "2026-12-29"
+  },
+  {
+   "obs_id": "o4",
+   "kind": "article",
+   "article_id": "abc6dd349a8",
+   "indicator_ko": "영공 폐쇄에 따른 업종별 주가 반응",
+   "entity": "미국 항공·여행주",
+   "value": "카리브해 영공 폐쇄 여파로 동반 약세",
+   "unit": "",
+   "as_of": "2026-12-29"
+  },
+  {
+   "obs_id": "o5",
+   "kind": "article",
+   "article_id": "a23ef122bc4",
+   "indicator_ko": "미국 증시의 추가 하락 요인",
+   "entity": "뉴욕증시",
+   "value": "미 국채금리 상승과 AI 투자 우려",
+   "unit": "",
+   "as_of": "2026-12-29"
+  },
+  {
+   "obs_id": "o6",
+   "kind": "article",
+   "article_id": "a4dd1db0aa0",
+   "indicator_ko": "쿠바 공습 반대 여론",
+   "entity": "미국인",
+   "value": "10명 중 6명 반대",
+   "unit": "",
+   "as_of": "2026-12-30"
+  }
+ ],
+ "analysis": {
+  "structure": {
+   "text_ko": "미국 의회가 공습의 정당성 논란을 계기로 대통령의 군사행동 권한과 예산을 제한하면 추가 공습의 여지가 줄고, 쿠바가 군사적으로 보복하면 확전 위험이 커진다.",
+   "support": [
+    "c1",
+    "c2",
+    "o1",
+    "o2",
+    "o3"
+   ]
+  },
+  "variables": [
+   {
+    "var_id": "v1",
+    "name_ko": "미국 의회의 추가 군사행동 제한 수준",
+    "obs": [
+     "o1",
+     "o2"
+    ]
+   },
+   {
+    "var_id": "v2",
+    "name_ko": "쿠바의 군사 대응 수준",
+    "obs": [
+     "o3"
+    ]
+   },
+   {
+    "var_id": "v3",
+    "name_ko": "카리브해 영공 통제에 따른 항공·여행주 부담",
+    "obs": [
+     "o4"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from_var": "v1",
+    "to_var": "outcome",
+    "condition_ko": "미국 의회가 대통령의 대쿠바 군사행동 권한이나 관련 예산을 실제로 제한한다.",
+    "direction_ko": "미국이 추가 공습을 단행할 여지가 줄어든다.",
+    "support": [
+     "o1",
+     "o2"
+    ]
+   },
+   {
+    "from_var": "v2",
+    "to_var": "outcome",
+    "condition_ko": "쿠바가 미국의 공습에 군사적으로 보복한다.",
+    "direction_ko": "양국의 무력 충돌이 확대될 위험이 커진다.",
+    "support": [
+     "o3"
+    ]
+   },
+   {
+    "from_var": "v2",
+    "to_var": "v3",
+    "condition_ko": "쿠바의 군사 대응으로 카리브해 영공 폐쇄가 길어진다.",
+    "direction_ko": "항공·여행주의 주가 하락 압력이 커진다.",
+    "support": [
+     "o3",
+     "o4"
+    ]
+   }
+  ],
+  "memo": [
+   {
+    "text_ko": "투자자는 미국 의회의 표결 일정과 결의안의 실제 발효 여부를 구분해 추가 공습 위험을 판단한다.",
+    "support": [
+     "o1",
+     "o2"
+    ]
+   },
+   {
+    "text_ko": "투자자는 쿠바의 군사 보복 여부와 카리브해 영공 통제 기간을 함께 확인해 항공·여행주의 부담을 평가한다.",
+    "support": [
+     "o3",
+     "o4"
+    ]
+   },
+   {
+    "text_ko": "투자자는 뉴욕증시 하락에서 공습의 영향을 가려낼 때 미 국채금리와 AI 투자 우려도 함께 살핀다.",
+    "support": [
+     "o4",
+     "o5"
+    ]
+   }
+  ],
+  "worry": {
+   "most": [
+    {
+     "text_ko": "항공·여행주는 영공 폐쇄가 길어질수록 주가 하락 압력을 받는다.",
+     "condition_ko": "카리브해 영공 폐쇄로 이미 항공·여행주가 동반 약세를 보인 상황에서 운항 제약이 이어진다.",
+     "support": [
+      "o4"
+     ],
+     "counter_obs": []
+    }
+   ],
+   "moderate": [
+    {
+     "text_ko": "투자자가 미국 내 공습 반대 여론만으로 추가 군사행동 위험을 낮게 평가할 우려가 있다.",
+     "condition_ko": "미국 의회가 결의안 표결을 추진하더라도 대통령의 권한이나 예산에 대한 제한이 발효되지 않는다.",
+     "support": [
+      "o1",
+      "o2",
+      "o6"
+     ],
+     "counter_obs": []
+    }
+   ],
+   "unlikely": [
+    {
+     "text_ko": "쿠바의 군사 보복을 계기로 양국이 연쇄적으로 무력을 행사한다.",
+     "condition_ko": "양국의 연쇄적인 무력 대응이 시작되려면 쿠바가 군사적으로 보복해야 하는데, 현재 쿠바는 보복에 나서지 않았다.",
+     "support": [
+      "o3"
+     ],
+     "counter_obs": [
+      "o3"
+     ]
+    }
+   ]
+  }
+ },
+ "content_hash": "fc6b02f42ad8ffdb"
 }
