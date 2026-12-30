@@ -1,7 +1,7 @@
 {
  "report_date": "2026-12-30",
  "market": "jp",
- "collected_utc": "2026-12-30T10:42:47+00:00",
+ "collected_utc": "2026-12-30T15:27:50+00:00",
  "window": {
   "floor": "2026-12-29T16:30:00+09:00",
   "ceiling": "2026-12-30T16:30:00+09:00"
@@ -51,8 +51,8 @@
   }
  ],
  "stats": {
-  "read": 36,
-  "outside": 17,
+  "read": 38,
+  "outside": 19,
   "chatter": 6,
   "stale": 0,
   "burst": 0,
