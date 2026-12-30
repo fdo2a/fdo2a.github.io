@@ -3,83 +3,49 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-30",
- "status": "none",
- "reason": "analysis_unverified",
+ "status": "error",
+ "reason": "gdelt_throttled",
  "retryable": true,
  "attempts": 1,
- "collected_at": "2026-12-30T23:25:29+00:00",
- "cutoff_at": "2026-12-30T23:25:29+00:00",
+ "collected_at": "2026-12-30T23:46:28+00:00",
+ "cutoff_at": "2026-12-30T23:46:28+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
   "verify": "gpt-6.3-astra"
  },
  "prompt_version": "2026-12-21.1",
- "market_snapshot": {
-  "path": "data/market_data.json",
-  "commit": "3b0d68c032eb18dc58b41d51284be98f4a34192f",
-  "sha256": "4ec044a206f1fc2d0a9800d6fe985d81e62d8180301f9d179b0be8ad7adc3eb3"
- },
+ "market_snapshot": null,
  "counts": {
   "harvest": 154,
-  "candidates": 1,
+  "candidates": 3,
   "articles": [
-   6
+   2,
+   2,
+   3
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 3,
   "tokens": {
-   "in": 268732,
-   "out": 11564
+   "in": 13663,
+   "out": 69
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
-   "aljazeera.com": "ok",
-   "arabnews.com": "ok",
-   "straitstimes.com": "ok"
+   "aljazeera.com": "short",
+   "theguardian.com": "ok"
   },
   "notes": [],
-  "gdelt": "ok",
-  "jev": {
-   "status": "ok",
-   "checked": 6,
-   "opposed": 0
-  },
-  "grounded": {
-   "claims": "10/10",
-   "pairs": "5/5",
-   "obs": "8/8"
-  },
-  "verified": {
-   "pairs": 4,
-   "claims": 8,
-   "obs": 8,
-   "strict_pairs": 3,
-   "same_statistic_dropped": 0,
-   "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[2]",
-    "memo[0]",
-    "structure"
-   ],
-   "outcome": "partial",
-   "remaining": [
-    "structure:unverified"
-   ]
-  }
+  "gdelt": "throttled",
+  "attempt_refunded": "discovery_throttled"
  },
  "event": {
-  "topic_ko": "미국의 쿠바 공습을 둘러싼 군사적 위협의 실체와 선제공격의 정당성",
-  "query": "cuba china strike",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "structure:unverified"
- ],
- "content_hash": "82c1e81678e3d528"
+ "content_hash": "72fa22fe934d4062"
 }
