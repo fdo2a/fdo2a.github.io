@@ -10,6 +10,30 @@
       "corp_code": "00126380",
       "events": [
         {
+          "rcept_no": "20261230001042",
+          "date": "2026-12-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "양걸",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230001042",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261230001039",
+          "date": "2026-12-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "삼성전자",
+          "filer": "이원진",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230001039",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
           "rcept_no": "20261229000121",
           "date": "2026-12-29",
           "title": "임원ㆍ주요주주특정증권등소유상황보고서",
@@ -27,13 +51,55 @@
     },
     "000660.KS": {
       "corp_code": "00164779",
-      "events": [],
+      "events": [
+        {
+          "rcept_no": "20261230801171",
+          "date": "2026-12-30",
+          "title": "유형자산취득결정",
+          "corp": "SK하이닉스",
+          "filer": "SK하이닉스",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230801171",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        },
+        {
+          "rcept_no": "20261230000787",
+          "date": "2026-12-30",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "corp": "SK하이닉스",
+          "filer": "김성한",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000787",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false
+        }
+      ],
       "axes": [],
       "confirmed_count": 0
     },
     "MU": {
       "cik": "0000723125",
-      "events": [],
+      "events": [
+        {
+          "rcept_no": "0001959173-26-009007",
+          "date": "2026-12-29",
+          "title": "144",
+          "corp": "MICRON TECHNOLOGY INC",
+          "filer": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000195917326009007/xsl144X01/primary_doc.xml",
+          "form": "144",
+          "items": [],
+          "accepted_et": "2026-12-29 10:54:56 ET",
+          "axis": null,
+          "kind": null,
+          "correction": false,
+          "confirmed": false,
+          "notable": false
+        }
+      ],
       "axes": [],
       "confirmed_count": 0,
       "notable_count": 0
