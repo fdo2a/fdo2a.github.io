@@ -1,0 +1,71 @@
+{
+ "report_date": "2026-12-30",
+ "market": "jp",
+ "collected_utc": "2026-12-30T10:42:47+00:00",
+ "window": {
+  "floor": "2026-12-29T16:30:00+09:00",
+  "ceiling": "2026-12-30T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 2,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27993",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-29T12:52:35+00:00",
+   "url": "https://t.me/aethersemiconductor/27993",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable",
+   "news_use": false,
+   "news_skip": "no_summary"
+  },
+  {
+   "id": "aethersemiconductor/27994",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-29T12:55:16+00:00",
+   "url": "https://t.me/aethersemiconductor/27994",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_note": "인증 실패 CodexUnavailable",
+   "news_use": false,
+   "news_skip": "no_summary"
+  }
+ ],
+ "stats": {
+  "read": 36,
+  "outside": 17,
+  "chatter": 6,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 11,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 2,
+  "summarized": 0,
+  "news_use": 0
+ },
+ "usable": false,
+ "unusable_why": [
+  "요약기 중단"
+ ]
+}
