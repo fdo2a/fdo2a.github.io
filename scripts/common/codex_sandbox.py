@@ -11,10 +11,10 @@ def permission_args(work, writable, *, cli=None, read=()):
     interpreter = Path(sys.executable).resolve().parent.parent
     if interpreter not in {Path.home(), Path("/"), Path("/usr")}:
         paths[str(interpreter)] = "read"
-    runtimes = [Path("/Library/Developer/CommandLineTools"),
-                Path("/Applications/Google Chrome.app"),
-                Path.home() / "Library/Caches/ms-playwright",
-                Path.home() / ".cache/ms-playwright"]
+    # Restricted macOS writers and reviewers leave browser checks to the publisher.
+    runtimes = [Path("/Library/Developer/CommandLineTools")]
+    if sys.platform != "darwin":
+        runtimes.append(Path.home() / ".cache/ms-playwright")
     paths.update({str(path.resolve()): "read" for path in runtimes if path.is_dir()})
     standalone = Path.home() / ".codex/packages/standalone/current/bin/codex"
     if standalone.is_file():

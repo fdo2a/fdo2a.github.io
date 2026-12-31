@@ -9,8 +9,6 @@ import pytest
 
 from scripts.common import post_shell as S
 
-sync_playwright = pytest.importorskip('playwright.sync_api').sync_playwright
-
 TREND = '개선(뚜렷) · 4주 평균 1,787K → 1,744K'
 
 
@@ -32,14 +30,6 @@ EIGHT = _table(['지표', 'Actual', 'Forecast', 'Previous', '발표일', '컨센
                  TREND]])
 FOUR = _table(['종목', '시장', '등락률', '기준일'],
               [['삼성전기', 'KOSPI', '+2.1%', '10월 1일']])
-
-
-@pytest.fixture(scope='module')
-def browser():
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        yield b
-        b.close()
 
 
 def _measure(browser, width, table):
@@ -71,8 +61,8 @@ def test_eight_column_trend_cell_is_readable(browser):
     assert m['cols'][-1] >= 13 * 14.5 - 1, m['cols']   # td[data-trend] min-width 13em
 
 
-def test_six_column_keeps_its_proportions(browser):
-    m = _measure(browser, 1280, SIX)
+def test_six_column_keeps_its_proportions(chromium_browser):
+    m = _measure(chromium_browser, 1280, SIX)
     shares = [w / m['table'] * 100 for w in m['cols']]
     # cell padding shifts each share by up to a point
     assert all(abs(s - t) <= 1.5 for s, t in zip(shares, [8, 17, 8, 9, 31, 27])), shares

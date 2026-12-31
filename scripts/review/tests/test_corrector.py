@@ -235,13 +235,15 @@ def test_uncommitted_tracked_change_names_the_file(setup):
     assert git(remote, 'rev-parse', 'main') == base
 
 
-@pytest.mark.parametrize('broken', ['missing', 'layout_unavailable'])
+@pytest.mark.parametrize('broken', ['missing', 'layout_unavailable', 'measurement_failed'])
 def test_unrunnable_gate_stops_before_claude(setup, tmp_path, broken):
     """게이트를 못 돌리는 환경이면 결과를 어차피 버린다 — 모델을 부르기 전에 멈춘다."""
     root, remote, item, exe = setup
     _counting(exe)
     if broken == 'missing':
         gate(root, 'scripts/check_style.py')
+    elif broken == 'measurement_failed':
+        gate(root, 'scripts/verify_post.py', 'raise SystemExit(2)')
     else:
         gate(root, 'scripts/verify_post.py', "print('Playwright가 없어 레이아웃 검사는 건너뛴다')")
     base = git(root, 'rev-parse', 'HEAD')

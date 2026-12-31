@@ -276,3 +276,25 @@ def netguard(request):
             del _violations[start:]
             return got
     return _G
+
+
+@pytest.fixture(scope='module')
+def browser_driver():
+    api = pytest.importorskip('playwright.sync_api')
+    with api.sync_playwright() as driver:
+        yield driver
+
+
+@pytest.fixture(scope='module')
+def browser(browser_driver):
+    from scripts.common.report_browser import report_browser
+    with report_browser(browser_driver) as instance:
+        yield instance
+
+
+@pytest.fixture(scope='module')
+def chromium_browser(browser_driver):
+    # These assertions measure Chromium's font metrics, CSS serialization or print layout.
+    from scripts.common.report_browser import report_browser
+    with report_browser(browser_driver, chromium_only=True) as instance:
+        yield instance

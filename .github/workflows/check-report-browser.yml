@@ -1,0 +1,24 @@
+name: Check report browser
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install report browsers
+        run: |
+          pip install playwright pytest
+          bash scripts/ci/install_report_browsers.sh
+      - name: Verify Obscura at 390 and 1280 pixels with Chromium fallback disabled
+        run: |
+          obscura --version
+          python3 -m pytest -v scripts/common/tests/test_report_browser.py

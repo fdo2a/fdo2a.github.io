@@ -12,16 +12,18 @@
 문장을 고치는 건 얼마든지 해도 되고, 숫자가 움직이면 걸린다. 일부러 문단을 지웠다면
 1)이 그 문단의 숫자를 나열해줄 테니 눈으로 확인하고 넘어가면 된다.
 
-종료 코드 0 = 이상 없음, 1 = 확인할 것이 있음.
+종료 코드 0 = 이상 없음, 1 = 확인할 것이 있음, 2 = 화면 측정 실패.
 """
 
 import argparse
 import os
+from pathlib import Path
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from common.report_browser import report_browser  # noqa: E402
 from us.post_check import markup_diff, report  # noqa: E402
 
 MOBILE, DESKTOP = 390, 1280
@@ -53,19 +55,19 @@ def layout_findings(path):
         && x.children.length === 0);
       return e ? e.textContent.trim().slice(0, 60) : '';
     }"""
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
+    with sync_playwright() as p, report_browser(p, local_files=True) as browser:
         for width in (MOBILE, DESKTOP):
             page = browser.new_page(viewport={'width': width, 'height': 900})
-            page.goto('file://' + os.path.abspath(path))
+            page.goto(Path(path).resolve().as_uri())
             page.wait_for_timeout(400)
-            actual = page.evaluate('document.documentElement.scrollWidth')
+            viewport, actual = page.evaluate('[innerWidth, document.documentElement.scrollWidth]')
+            if viewport != width or not actual or actual < width:
+                raise RuntimeError(f'{width}px 화면을 측정하지 못했습니다.')
             if actual > width:
                 where = page.evaluate(culprit)
                 findings.append(f'{width}px에서 페이지가 {actual}px로 밀린다'
                                 + (f' — 「{where}…」' if where else ''))
             page.close()
-        browser.close()
     return findings
 
 
@@ -95,7 +97,11 @@ def main():
     if before is not None:
         findings += markup_diff(before, after)
     if not args.skip_layout:
-        findings += layout_findings(args.html)
+        try:
+            findings += layout_findings(args.html)
+        except Exception as exc:
+            print(f'화면 측정 실패 — {exc}', file=sys.stderr)
+            return 2
 
     if not findings:
         print(f'이상 없음 — {args.html}')

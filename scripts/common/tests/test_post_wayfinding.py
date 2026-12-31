@@ -13,8 +13,6 @@ import pytest
 from scripts.common import post_shell as S
 from scripts.us import colorize, readability as R
 
-sync_playwright = pytest.importorskip('playwright.sync_api').sync_playwright
-
 MUTED, UP, DOWN = 'rgb(95, 107, 122)', 'rgb(0, 122, 69)', 'rgb(200, 40, 46)'
 BACKGROUNDS = ('#FFFFFF', '#F2F4F6', '#F9FAFB', '#E8F2FF', '#E8F8EE', '#FFE8E8')
 
@@ -76,14 +74,6 @@ def _published(market='us', date='2026-10-16'):
     return colorize.apply(R.enhance_html(out)) if market == 'us' else R.enhance_html(out)
 
 
-@pytest.fixture(scope='module')
-def browser():
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        yield b
-        b.close()
-
-
 def _open(browser, html, width, market='us', index=INDEX, news=NEWS):
     page = browser.new_page(viewport={'width': width, 'height': 800})
     base = 'https://fdo2a.github.io/' + ('kr/' if market == 'kr' else '')
@@ -134,8 +124,8 @@ def test_mobile_stance_labels_are_at_least_12px(browser):
     page.close()
 
 
-def test_colours_meet_contrast_including_registered_and_inline_blocks(browser):
-    page = _open(browser, _published('us'), 1280)
+def test_colours_meet_contrast_including_registered_and_inline_blocks(chromium_browser):
+    page = _open(chromium_browser, _published('us'), 1280)
     got = page.evaluate("""() => {
         const c = s => getComputedStyle(document.querySelector(s)).color;
         return {caption: c('.caption'), label: c('.reading-map-label'), up: c('td.sc-up'),
@@ -158,8 +148,8 @@ def test_reading_map_sticks_to_the_top(browser, width):
     page.close()
 
 
-def test_anchor_jump_clears_the_sticky_map(browser):
-    page = _open(browser, _published('us'), 390)
+def test_anchor_jump_clears_the_sticky_map(chromium_browser):
+    page = _open(chromium_browser, _published('us'), 390)
     page.evaluate("document.getElementById('s3').scrollIntoView()")
     page.wait_for_timeout(200)
     nav = page.evaluate("document.querySelector('nav.reading-map').getBoundingClientRect().bottom")
@@ -214,8 +204,8 @@ def test_footer_is_rendered_for_daily_markets(market, index):
     assert 'post-foot' in tail
 
 
-def test_print_hides_the_footer_and_unsticks_the_map(browser):
-    page = _open(browser, _published('us'), 1280)
+def test_print_hides_the_footer_and_unsticks_the_map(chromium_browser):
+    page = _open(chromium_browser, _published('us'), 1280)
     page.emulate_media(media='print')
     got = page.evaluate("""() => [getComputedStyle(document.querySelector('nav.post-foot')).display,
         getComputedStyle(document.querySelector('nav.reading-map')).position]""")
@@ -248,13 +238,13 @@ def test_footer_is_not_read_as_a_news_article():
     assert found == []
 
 
-def test_inline_overrides_ignore_background_and_border_colours(browser):
+def test_inline_overrides_ignore_background_and_border_colours(chromium_browser):
     body = BODY + ('<section><div class="card">'
                    '<p id="bg" style="background-color:#00a763;color:#191F28">배경</p>'
                    '<p id="bd" style="border-color:#e5342b;color:#191F28">테두리</p>'
                    '<p id="sp" style="font-size:12.5px; color:#8B95A1;">세미콜론 뒤</p>'
                    '</div></section>')
-    page = _open(browser, R.enhance_html(S.render('us', '2026-10-16', META, body)), 1280)
+    page = _open(chromium_browser, R.enhance_html(S.render('us', '2026-10-16', META, body)), 1280)
     got = page.evaluate("""() => ['bg', 'bd', 'sp'].map(i => getComputedStyle(document.getElementById(i)).color)""")
     assert got == ['rgb(25, 31, 40)', 'rgb(25, 31, 40)', MUTED]
     page.close()
@@ -281,7 +271,7 @@ def test_current_chip_is_scrolled_into_view_on_mobile(browser):
 
 
 @pytest.mark.parametrize('width', [390, 560, 561, 820, 1023, 1024, 1280])
-def test_asset_view_matches_body_spacing(browser, width):
+def test_asset_view_matches_body_spacing(chromium_browser, width):
     body = ('<h1>시장</h1><div class="card" data-asset-view><h3>전망</h3>'
             '<p>첫 문단</p><p>다음 문단</p><div class="mt-strip"></div>'
             '<p><strong>주식</strong> 전망</p><p>채권 전망</p><table></table>'
@@ -290,7 +280,7 @@ def test_asset_view_matches_body_spacing(browser, width):
             '<div class="fed-quote"><p class="fed-trans">인용</p><p class="caption">출처</p></div>'
             '<p id="split"><span>앞</span><br><br><span>뒤</span></p>')
     html = colorize.apply(R.enhance_html(S.render('us', '2026-12-15', META, body)))
-    page = _open(browser, html, width)
+    page = _open(chromium_browser, html, width)
     try:
         styles = page.locator('[data-asset-view] p, [data-asset-view] li').evaluate_all("""els =>
           els.map(el => {

@@ -166,17 +166,7 @@ def test_two_japanese_buttons_still_raise():
 
 
 # ── 브라우저 실측(390·1280) ────────────────────────────────────────────────
-sync_playwright = pytest.importorskip("playwright.sync_api").sync_playwright
-
 DAILY = [{"date": "2026-11-13", "title": "米国株式市況 — テスト", "headline": "見出し"}]
-
-
-@pytest.fixture(scope="module")
-def browser():
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        yield b
-        b.close()
 
 
 def _open(browser, rel, width, data):

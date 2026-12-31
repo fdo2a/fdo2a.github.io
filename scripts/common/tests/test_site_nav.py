@@ -94,18 +94,8 @@ def test_post_css_and_thesis_share_the_stack():
 
 
 # ── home tabs ──────────────────────────────────────────────────────────────
-sync_playwright = pytest.importorskip('playwright.sync_api').sync_playwright
-
 DAILY = [{'date': '2026-10-19', 'title': '일간 하나', 'headline': 'h'}]
 WEEKLY = [{'key': '2026-W42', 'title': '주간 하나', 'headline': 'h', 'end_date': '2026-10-16'}]
-
-
-@pytest.fixture(scope='module')
-def browser():
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        yield b
-        b.close()
 
 
 def _home(browser, query='', fail=(), hold=None):
@@ -207,8 +197,8 @@ def test_subnav_is_a_tablist_distinct_from_the_menubar(browser):
     page.close()
 
 
-def test_blocked_font_cdn_falls_back_without_breaking_layout(browser):
-    page, _, _ = _home(browser)
+def test_blocked_font_cdn_falls_back_without_breaking_layout(chromium_browser):
+    page, _, _ = _home(chromium_browser)
     assert page.evaluate('document.documentElement.scrollWidth') == 390
     family = page.evaluate("getComputedStyle(document.body).fontFamily")
     assert family.startswith('"Pretendard Variable"')

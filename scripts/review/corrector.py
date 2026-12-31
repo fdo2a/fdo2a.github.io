@@ -253,8 +253,8 @@ def _gates(root, clone, item, evidence, timeout, allowed=(), record=None, baseli
         code, result = _status([sys.executable, str(root / 'scripts' / name), *args],
                                clone, timeout)
         result = result.strip()
-        if name == 'verify_post.py' and 'Playwright가 없어' in result:
-            raise RuntimeError('required Playwright layout verification unavailable')
+        if name == 'verify_post.py' and ('Playwright가 없어' in result or code not in (0, 1)):
+            raise RuntimeError(f'required Playwright layout verification unavailable: {result[-600:]}')
         if code:
             if strict and code not in (0, 1):
                 # 새 글의 미완료(2)·도구 오류는 정정본도 원본도 검사하지 못한 것이다 — 통과로 두지 않는다

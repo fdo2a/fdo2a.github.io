@@ -44,6 +44,8 @@ those roles directly. Ignore model IDs, provider restrictions, remote tool names
 requirements to spawn a writer from the historical documents. They describe the replaced
 execution environment. Follow the evidence, content, assembly and machine-gate contracts.
 Carry out the in-scope authoring, assembly and checks up to the prepublication review.
+For layout checks use layout_findings in scripts/verify_post.py on the local HTML. It tries
+Obscura first on current snapshots. Keep the offline restrictions and all other checks.
 If there are factual or gate defects, correct them and rerun the affected checks.
 Write the HTML to trial/draft.html. Keep all trial outputs in trial/ and print the actual
 checks you ran with their exit codes. Stop if the supplied evidence cannot support the report.
