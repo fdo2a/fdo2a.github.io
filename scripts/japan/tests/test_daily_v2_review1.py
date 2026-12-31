@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import pytest
 
 from japan import daily_calendar as C
+from japan import daily_gate as G
 from japan import daily_render as R
 from japan.tests import jpx_fixture as F
 from japan.tests.test_daily_v2_gate import NEWS, _blocked, body, gate, page
@@ -233,3 +234,28 @@ def test_date_and_duration_do_not_license_each_other(monkeypatch, title, news, o
     monkeypatch.setitem(NEWS['items'][1], 'title', title)
     v = [m for m in gate(page({'news': f'<!--NEWS:g2|{news}-->'})) if '수집 필드에 없는 수치' in m]
     assert (v == []) is ok, v
+
+
+@pytest.mark.parametrize('sentence', [
+    '고유가나 엔화 약세로 물가 상승세가 가팔라지는 기간이 길어지면 6월에도 금리를 인상할 가능성이 있다고 본다.',
+    '일본 서비스 가격 상승세가 가팔라지고 무담보 익일물 콜금리도 상승세로 돌아설 때까지 기다린다.',
+])
+def test_price_steepening_is_not_a_yield_curve_claim(sentence):
+    assert G._banned(sentence) is None
+
+
+@pytest.mark.parametrize('sentence', [
+    '금리와 물가 상승세가 가팔라졌다.',
+    '물가 상승세가 가팔라지고 장기금리도 가팔라졌다.',
+    '물가 상승세와 국채 수익률 모두 가팔라졌다.',
+    '금리 상승세가 가팔라졌다.',
+    '물가 상승세가 가팔라지자 장단기 금리차가 벌어졌다.',
+    'JGB와 물가 상승세가 가팔라졌다.',
+    '10년 금리와 물가 상승세가 가팔라졌다.',
+    '스프레드와 물가 상승세가 가팔라지면서 금리를 올렸다.',
+    '채권과 물가 상승세가 가팔라지면서 금리를 올렸다.',
+    '물가 상승세가 가팔라지고 금리와 물가 상승세가 가팔라졌다.',
+    '물가 상승세는 더 가팔라지고 금리를 인상한다.',
+])
+def test_price_exception_does_not_hide_rate_claims(sentence):
+    assert G._banned(sentence) is not None

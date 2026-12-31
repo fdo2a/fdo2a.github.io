@@ -308,6 +308,7 @@ _CURVE_ANY = re.compile(r'곡선|커브|기울기|장단기|스티프|플래트|
 _MATURITY = r'(?<![\d,.])\d{1,2}\s*년(?!\s*(?:만|전|째|간|동안|대|도|치|이상|이내|후|뒤|새|래|연속))'
 _CURVE_SUBJ = re.compile(r'금리|국채|JGB|수익률|년물|' + _MATURITY)
 _CURVE_WORD = re.compile(r'가팔라|가파르|가파른|평탄|플랫(?!폼)|스프레드')
+_PRICE_STEEP = re.compile(r'(?P<subject>(?:물가|서비스\s+가격)\s*상승세가\s*)가팔라')
 _GAP = re.compile(r'금리차|격차')
 _GAP_SPAN = re.compile(_MATURITY + r'|\d+s\d+s')
 _SECTOR_COUNT = re.compile(r'\d+\s*개')
@@ -427,7 +428,14 @@ def _banned(sent, index_ok=False):
     """한 문장 → 위반 사유 또는 None."""
     if not index_ok and _IDX_WORDS.search(sent):
         return 'TOPIX·업종지수는 생성 문장이 말한다 — 작성자는 이름 없이 해석한다'
-    if _CURVE_ANY.search(sent) or (_CURVE_SUBJ.search(sent) and _CURVE_WORD.search(sent)) \
+    def price_steep(match):
+        before = sent[:match.start()]
+        if (_CURVE_SUBJ.search(before) or _CURVE_ANY.search(before) or _CURVE_WORD.search(before)
+                or _GAP.search(before) or '채권' in before):
+            return match.group()
+        return match['subject'] + '\u2060'
+    filtered = _PRICE_STEEP.sub(price_steep, sent)
+    if _CURVE_ANY.search(sent) or (_CURVE_SUBJ.search(sent) and _CURVE_WORD.search(filtered)) \
             or (_GAP.search(sent) and _GAP_SPAN.search(sent)):
         return '금리 곡선·스프레드는 생성 문장이 말한다 — 작성자가 쓰지 않는다'
     if '업종' in sent and _SECTOR_COUNT.search(sent):
