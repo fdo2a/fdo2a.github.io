@@ -1,12 +1,60 @@
 {
  "section": "kr-weekly",
  "date": "2026-12-25",
- "request_id": "kr-weekly-2026-12-25-532c0470cc9d",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-26T07:09:20Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "kr-weekly-2026-12-25-95bd240a63ee",
+ "draft_sha": "4c10bc7b7317b71d62f37cc5fdd04f27f65a2d20",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 1,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 6,
+ "style_applied": 0,
+ "style_rejected": 1,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "미국 성장 추세 전망은 지표 발표 직전 보합으로 봐"
+  }
+ ],
+ "recorded_at": "2026-12-31T11:58:55Z",
+ "facts_done": true,
+ "final_sha256": "2f54b897d3244fe18d887ed588b965b3eb382a06e83d774c68e98e10e8c1e2ed",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "삼성전자는 20일선에 근접했고 SK하이닉스는 강보합에 그쳤다",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "두 값 모두 17일 당시 잠정치를 포함해 정한 기준을 밑돌았다.",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "코스피는 28~30일, 삼성전자와 SK하이닉스는 29~30일",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
