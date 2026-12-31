@@ -12,6 +12,7 @@ from scripts import build_japan_daily as J
 from scripts.common import analytics, cb_gate, cb_quote, research_ledger
 from scripts.ja import assemble, extract, gate, glossary
 from scripts.japan import brokers as BR, daily_gate, daily_news_gate, daily_prices as PR, desk
+from japan import daily_movers as DM
 from scripts.japan.native_news import Invalid, digest, news_row as _news_row
 from scripts.us import news_expand, readability, style
 
@@ -296,19 +297,6 @@ class Boj:
         return "\n".join(blocks)
 
 
-def _movers(snapshot):
-    contrib = R.CB.is_on(snapshot)
-    for group in snapshot["movers"]["groups"]:
-        labels = []
-        for member in group["members"]:
-            label = f'{escape(member["name"])}({member["change_pct"]:+g}%)'
-            if contrib:
-                label += f'은 지수 기여 {member["contrib"]:+g}엔'
-            labels.append(label)
-        words = "확인된 재료는 없다." if contrib else "확인된 재료 없음."
-        yield f'<p data-mover="{group["id"]}">{", ".join(labels)}. {words}</p>'
-
-
 _FIXED_UNITS = {"개월": "カ月", "거래일": "営業日", "년": "年", "월": "月", "일": "日",
                 "주": "週", "엔": "円", "원": "ウォン", "배": "倍"}
 _UNIT = re.compile(r"(?<=\d)(" + "|".join(_FIXED_UNITS) + r")")
@@ -420,7 +408,7 @@ class Daily:
                 body += [f'<p data-hypothesis="{escape(hid)}">{p(f"hypothesis_{i}")}</p>'
                          for i, hid in enumerate(self.hypotheses)]
             elif key == "equity":
-                body += list(_movers(snapshot))
+                body += list(DM.native_paragraphs(snapshot))
             elif key == "news":
                 body = [f'<h3>산업·기업</h3><!--NEWS:{self.row["guid"]}|{p("news_head")}-->']
             elif key == "boj":

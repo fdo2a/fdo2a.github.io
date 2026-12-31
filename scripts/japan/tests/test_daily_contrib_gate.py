@@ -183,3 +183,38 @@ def test_contrib_figure_elsewhere_bound_by_data_ref_passes():
 def test_same_roundup_for_two_stocks_gets_two_guids():
     from japan import stock_news as SN
     assert SN.guid('/news/detail/x', '9984') != SN.guid('/news/detail/x', '4062')
+
+
+def test_generated_mover_with_opposite_sign_to_yield_is_not_unbound():
+    from japan.daily_movers import native_paragraphs
+    d = snap()
+    d['jgb']['5Y']['value'] = 2.169
+    d['movers']['groups'][1]['members'][0]['change_pct'] = -2.2
+    fixed = ''.join(native_paragraphs(d))
+    h = page(d, '<p>반등이 넓지 않았다.</p>' + fixed)
+    assert not [e for e in gate(h, d) if '핵심 값 2.2(jgb.5Y.value)' in e]
+    h = page(d, '<p>JGB 금리는 -2.2%다.</p>' + fixed)
+    assert any('핵심 값 2.2(jgb.5Y.value)' in e for e in gate(h, d))
+    tampered = fixed.replace('-2.2%', '-2.2% 추가로 금리는 2.2%')
+    h = page(d, '<p>반등이 넓지 않았다.</p>' + tampered)
+    assert any('핵심 값 2.2(jgb.5Y.value)' in e for e in gate(h, d))
+    forged = fixed.replace('<p data-mover="g2">', '<p data-mover="g2" data-cite="te1">')
+    h = page(d, '<p>반등이 넓지 않았다.</p>' + forged)
+    assert any('핵심 값 2.2(jgb.5Y.value)' in e for e in gate(h, d))
+    positive = snap()
+    positive['jgb']['5Y']['value'] = 4.73
+    h = page(positive, '<p>반등이 넓지 않았다.</p>' + ''.join(native_paragraphs(positive)))
+    assert not [e for e in gate(h, positive) if '핵심 값 4.73(jgb.5Y.value)' in e]
+
+
+def test_failed_native_mover_reconstruction_keeps_unbound_checks(monkeypatch):
+    from japan import daily_movers as DM
+    d = snap()
+    d['jgb']['5Y']['value'] = 2.169
+    d['movers']['groups'][1]['members'][0]['change_pct'] = -2.2
+    fixed = ''.join(DM.native_paragraphs(d))
+    h = page(d, '<p>반등이 넓지 않았다.</p>' + fixed)
+    def fail(_):
+        raise AttributeError('malformed mover')
+    monkeypatch.setattr(DM, 'native_paragraphs', fail)
+    assert any('핵심 값 2.2(jgb.5Y.value)' in e for e in gate(h, d))

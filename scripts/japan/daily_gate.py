@@ -30,6 +30,7 @@ from japan import daily_board as MB
 from japan import daily_contrib as CBN
 from japan import daily_facts as FX
 from japan import daily_index as IX
+from japan import daily_movers as DM
 from japan import daily_perf as PF
 from japan import daily_render as R
 from japan.gate import _jo_eok, _text_figures, title_source
@@ -955,7 +956,16 @@ def check(html, snap, session, filename=None, news=None, tg=None, pairs=None, bo
     allp = [inner for _, inner in paras + movers]
     has_b = v2 and B.has_b(snap)
     v += _check_refs(allp, snap, session, exact=has_b)
-    v += _check_unbound(allp, snap)
+    # The native publisher emits fixed mover paragraphs from this snapshot.
+    canonical_movers = set()
+    if mover_src:
+        try:
+            canonical_movers = set(DM.native_paragraphs(snap))
+        except (AttributeError, KeyError, OverflowError, TypeError, ValueError):
+            pass
+    unbound = [inner for _, inner in paras]
+    unbound += [inner for (_, inner), src in zip(movers, mover_src) if src not in canonical_movers]
+    v += _check_unbound(unbound, snap)
     rows = [r for r in (snap.get('jgb') or {}).values() if isinstance(r, dict)]
     jgb_today = bool(rows) and all(r.get('period') == session for r in rows)
     contrib_day = v2 and CBN.is_on(snap)

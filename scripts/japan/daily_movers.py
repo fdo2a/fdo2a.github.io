@@ -9,6 +9,8 @@
 표본·업종은 상수다. 업종은 TOPIX-17(NEXT FUNDS 1617-1633 과 같은 분류)의 한국어 이름.
 Pure — 네트워크 없음.
 """
+from html import escape
+
 from common import movers as CM
 
 THRESHOLD_PCT = CM.THRESHOLD_PCT
@@ -73,3 +75,17 @@ def build(session, rows, threshold=THRESHOLD_PCT, max_groups=CM.MAX_GROUPS):
             m.pop('value', None)
     return {'report_date': session, 'universe': UNIVERSE_NAME, 'threshold_pct': threshold,
             'groups': groups}
+
+
+def native_paragraphs(snapshot):
+    from japan import daily_contrib as CB
+    contrib = CB.is_on(snapshot)
+    for group in snapshot["movers"]["groups"]:
+        labels = []
+        for member in group["members"]:
+            label = f'{escape(member["name"])}({member["change_pct"]:+g}%)'
+            if contrib:
+                label += f'은 지수 기여 {member["contrib"]:+g}엔'
+            labels.append(label)
+        words = "확인된 재료는 없다." if contrib else "확인된 재료 없음."
+        yield f'<p data-mover="{group["id"]}">{", ".join(labels)}. {words}</p>'
