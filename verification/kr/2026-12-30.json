@@ -1,0 +1,1893 @@
+{
+ "code": {
+  "dirty": false,
+  "dirty_sha256": null,
+  "head": "9cf3bb51b92c278bd3a7f6f0ed390294fb277b6b",
+  "python": "3.13.18"
+ },
+ "created_at": {
+  "kst": "2026-12-31T18:23:09+09:00",
+  "utc": "2026-12-31T09:23:09+00:00"
+ },
+ "date": "2026-12-30",
+ "disabled": [
+  {
+   "name": "check_news",
+   "since": "2026-11-06",
+   "why": "KR 뉴스가 /kr/news/ 로 분리돼 마감브리프에는 뉴스 블록이 없다(KR_ORCHESTRATOR)"
+  },
+  {
+   "name": "check_contested",
+   "since": "2026-11-06",
+   "why": "쟁점 분석이 KR 뉴스 글로 옮겨 갔다(KR_ORCHESTRATOR)"
+  }
+ ],
+ "format": "prepub-record/1",
+ "gates": [
+  {
+   "argv": [],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "structure",
+   "name": "unconfirmed",
+   "note": null,
+   "output_sha256": null,
+   "reason": "",
+   "required": true,
+   "script_sha256": null,
+   "seconds": 0.0,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_session.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "kr"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [
+    "session gate: OK"
+   ],
+   "kind": "numbers",
+   "name": "check_session",
+   "note": null,
+   "output_sha256": "b48111753af34051b1878f227f883fe95706998e0b3dadd74250368fddf2aa45",
+   "reason": "",
+   "required": true,
+   "script_sha256": "fda357035a1ec614464521cb006200a2b229ef4798a0f1229db9ed7d71da99c6",
+   "seconds": 0.04,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_weight.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "kr"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [
+    "분량: 본문 5250자 · 뉴스 요약 0자 · 전체 5250자 (공백 제외)",
+    "경고: 시황군 1102자 < 판단군 2580자 — 중요한 분석이 몰린 날이 아니면 주요 자산의 움직임·큰 변동의 원인·자산 간 연결이 빠졌는지 점검한다(비율을 맞추려고 시황을 덧붙이지 않는다)",
+    "OK — 무게중심 게이트 통과 (발표일)"
+   ],
+   "kind": "structure",
+   "name": "check_weight",
+   "note": null,
+   "output_sha256": "b967aa11c4690d9440ff81ad761d85d5a93f7cd8ea51c88f3c73ab528e716258",
+   "reason": "",
+   "required": true,
+   "script_sha256": "b6dd71f130329cdf9dacdf7d5150c6dcbf9d1d083704e4d0616af3a220bea267",
+   "seconds": 0.06,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "warn",
+   "timed_out": false,
+   "warn_count": 1
+  },
+  {
+   "argv": [
+    "scripts/check_kr_stance.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--next",
+    "{stance_next}"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [
+    "§2·판단 원장 이상 없음 — <html>"
+   ],
+   "kind": "structure",
+   "name": "check_kr_stance",
+   "note": null,
+   "output_sha256": "355f07a10e1b6af80577b872ccae6dacb4bdd407a7e38393add3207b5499f119",
+   "reason": "",
+   "required": true,
+   "script_sha256": "fb8be98bf9b17ab7993018c8f0614258bcafc1e992f8e022a7cbbf1aabd1810f",
+   "seconds": 0.11,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_bok.py",
+    "--html",
+    "{html}",
+    "--date",
+    "{date}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [
+    "한국은행 금통위 이벤트 없음 — 칸 없이 발행 (OK)"
+   ],
+   "kind": "structure",
+   "name": "check_bok",
+   "note": null,
+   "output_sha256": "7985328ca809d33c408b35d36d437c3f1b24ad1d164ac23f05103c26d475bf13",
+   "reason": "",
+   "required": true,
+   "script_sha256": "438d174f9f1daced0d4633dce2748502cb9c244d31021885c17cac35190b0b09",
+   "seconds": 0.07,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_movers.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "kr"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [
+    "움직인 종목 이상 없음 — <html>"
+   ],
+   "kind": "numbers",
+   "name": "check_movers",
+   "note": null,
+   "output_sha256": "c8af96c5d0e01823d0c44d8581b66bc2304ea18da026f8b17d38d8cff09f3f37",
+   "reason": "",
+   "required": true,
+   "script_sha256": "3bb587c6d26bb4ecdbfb2ec7407513474d10b51d7ba13a65a6ef600f7049b522",
+   "seconds": 0.07,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_telegram.py",
+    "--html",
+    "{html}",
+    "--tg",
+    "{tg}",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [
+    "텔레그램 인용 이상 없음 — <html>"
+   ],
+   "kind": "structure",
+   "name": "check_telegram",
+   "note": null,
+   "output_sha256": "a2ad2ee80cb4d09c7a354f017c0908e4a3697368c4f17df1ab0f22d435d89127",
+   "reason": "",
+   "required": true,
+   "script_sha256": "d021abadb1a5efdd7133fad9a15568cee40be1d675d1336edbf304ca77ad5805",
+   "seconds": 0.17,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_fund.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "kr"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [
+    "펀드 섹션 이상 없음 — <html>"
+   ],
+   "kind": "structure",
+   "name": "check_fund",
+   "note": null,
+   "output_sha256": "ecec96abbc86b9ad81a9e94f8edd1e9e969c21beba631bb9b626e8e8e26968bf",
+   "reason": "",
+   "required": true,
+   "script_sha256": "61e0d1336497161684c1b7c81f3e81314f4e3239a51e9a8bf892eb4d2c17e4cd",
+   "seconds": 0.07,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_numbers.py",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--market",
+    "kr",
+    "--date",
+    "{date}"
+   ],
+   "ended": "2026-12-31T18:23:08+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_numbers",
+   "note": null,
+   "numbers": {
+    "delegated": 43,
+    "excluded": 6,
+    "prose_judged": 0,
+    "table_cells": 51,
+    "tokens_seen": 247,
+    "unverified": 147,
+    "unverified_by": {
+     "KR 문장": 73,
+     "KR 업종 멀티기간": 69,
+     "KR 표(지도 밖)": 5
+    }
+   },
+   "output_sha256": "eefc7ebc76816e3c1db3e3724587fd463e4e55b39df0b310ea6713c1054169ab",
+   "reason": "",
+   "required": true,
+   "script_sha256": "b3c40a2c664d647bb1756a4b00d830f1e0f126a4b6d6c787cb46a03d00b01472",
+   "seconds": 0.14,
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_number_sources.py",
+    "--market",
+    "kr",
+    "--date",
+    "{date}",
+    "--html",
+    "{html}",
+    "--datadir",
+    "{datadir}",
+    "--repo",
+    "{repo}"
+   ],
+   "ended": "2026-12-31T18:23:09+09:00",
+   "exit": 0,
+   "items": [],
+   "kind": "numbers",
+   "name": "check_number_sources",
+   "note": null,
+   "output_sha256": "c0f29b84a75ac91dda744d4f2352f4b652421933bcdd8b4460bd481745bf9552",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ec15c9daea30cde8fc846ad56029dd615b2d3a8f78bc45cfb0f9effa44aaaea",
+   "seconds": 0.6,
+   "sources": {
+    "counts": {
+     "article": 0,
+     "data": 91,
+     "excluded": 102,
+     "level": 0,
+     "table": 203,
+     "telegram": 0,
+     "total": 440,
+     "unknown": 44,
+     "web": 0
+    },
+    "declared": [
+     "28종",
+     "14종"
+    ],
+    "detail": {
+     "abs_refs": 17,
+     "article_common": 0,
+     "dv": 1,
+     "excluded_code": 100,
+     "excluded_enum": 2,
+     "invalid_refs": 0,
+     "lvl": 0,
+     "marker_empty": 0,
+     "stale_refs": 10,
+     "zone_contested": 0,
+     "zone_note": 0
+    },
+    "dv_list": [
+     "sum(kf:KOSPI.foreign,3)"
+    ],
+    "first_sha256": "9e3a315ab176e1f218f6f31af015153e23d8d81775a72b7d948b9f7ebfc34cab",
+    "history": {
+     "ambiguous": 2,
+     "first_unknown": 44,
+     "fixed": 0,
+     "gone": 3,
+     "gone_printed": [
+      "3거래일",
+      "2년",
+      "91일"
+     ],
+     "still": 39
+    },
+    "history_why": "",
+    "runs": {
+     "article": 0,
+     "data": 93,
+     "excluded": 134,
+     "level": 0,
+     "table": 243,
+     "telegram": 0,
+     "total": 514,
+     "unknown": 44,
+     "web": 0
+    },
+    "unknown": [
+     {
+      "text": "2% — 아시아 주요 지수가 모두 오른 날 삼성전자와 SK하이닉스가 ·대 후반 내려 코스피를 끌어내렸다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4 — 메모리 가격 상승 둔화 전망을 주가가 다시 반영한 것인지, 폐장일의 연말 매매였는지는 새해 1월 ·~6일 두",
+      "why": "표식 없음"
+     },
+     {
+      "text": "28 — ·~30일 외국인은 코스피를 · 순매도했고(30일은 당일 잠정), 하루 · 이상 순매도한 날은 없었다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1조원 — ·~30일 외국인은 코스피를 · 순매도했고(30일은 당일 잠정), 하루 · 이상 순매도한 날은 없었다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "29 — 코스피 기관이 28일 대규모 순매수 뒤 ·~30일 · 연속 순매도한 점도 이 설명과 어긋나지 않아, 오늘 자",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2거래일 — 코스피 기관이 28일 대규모 순매수 뒤 ·~30일 · 연속 순매도한 점도 이 설명과 어긋나지 않아, 오늘 자",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4 — 1월 ·~6일 삼성전자와 SK하이닉스 각각의 누적 등락률이 코스피 누적 등락률보다 낮으면 메모리 가격 전망",
+      "why": "표식 없음"
+     },
+     {
+      "text": "−2.76% — 새로 세움, 삼성전자 ··SK하이닉스 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "−2.85% — 새로 세움, 삼성전자 ··SK하이닉스 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4 — 1월 ·~6일 두 종목 각각 누적 등락률이 코스피보다 낮음",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "28 — 12월 ·~30일 코스피 외국인 순매수(억원) 합계는 · − · − · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5,294 — 12월 ·~30일 코스피 외국인 순매수(억원) 합계는 · − · − · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4,162 — 12월 ·~30일 코스피 외국인 순매수(억원) 합계는 · − · − · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2,397 — 12월 ·~30일 코스피 외국인 순매수(억원) 합계는 · − · − · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "−1,265 — 12월 ·~30일 코스피 외국인 순매수(억원) 합계는 · − · − · = ·다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2거래일 — 28일 ·을 순매수했던 기관이 · 연속 판 것이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "4거래일 — 외국인은 ·을 순매수해 24일부터 · 연속 샀고(전일 ·), 기관도 ·을 순매수했다(당일 잠정). 개인은 ·",
+      "why": "표식 없음"
+     },
+     {
+      "text": "1 — 삼성전자와 SK하이닉스의 거래대금은 각각 ·, ·으로 ···였고, 반도체 테마 ETF ·을 합친 거래대금은",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2위 — 삼성전자와 SK하이닉스의 거래대금은 각각 ·, ·으로 ···였고, 반도체 테마 ETF ·을 합친 거래대금은",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2 — ·차전지 테마 ETF는 · 합산 ·으로 ·에 올랐고, 같은 날 ·차전지 대표 ETF 주가는 · 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "6위 — ·차전지 테마 ETF는 · 합산 ·으로 ·에 올랐고, 같은 날 ·차전지 대표 ETF 주가는 · 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2 — ·차전지 테마 ETF는 · 합산 ·으로 ·에 올랐고, 같은 날 ·차전지 대표 ETF 주가는 · 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2 — 기간을 넓히면 반도체와 ·차전지의 차이가 이날 하루에 그치지 않는다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2 — ·차전지 대표 ETF는 같은 한 달 동안 · 올랐다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "60개 — 업종별 등락률과 상승 종목 수는 네이버 기준이고 등락률 상위 · 업종만 받는다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2년 — 10년물과 3년물의 금리차는 ·로 좁아져 최근 ·(·) 가운데 이보다 좁았던 날이 ·뿐이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "538거래일 — 10년물과 3년물의 금리차는 ·로 좁아져 최근 ·(·) 가운데 이보다 좁았던 날이 ·뿐이다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "53일 — 10년물과 3년물의 금리차는 ·로 좁아져 최근 ·(·) 가운데 이보다 좁았던 날이 ·뿐이다.",
+      "why": "칸 없음"
+     },
+     {
+      "text": "2년 — 최근 ·의 한가운데쯤으로, 회사채 시장 전체로는 신용 부담이 커진 흔적이 없다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "2년 — 국고채 3년물은 11월 기준금리 ·보다 · 높고, 이 격차도 최근 ·의 한가운데쯤이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "3년 — 국고채 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "10년 — 국고채 ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "91일 — CD ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "3년 — 회사채 AA- ·",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "1 — 출처: 한국은행 ECOS, 서울경제·뉴스·(12월 30일, 원/달러)",
+      "why": "표식 없음"
+     },
+     {
+      "text": "91일 — 환헤지를 하지 않은 해외주식의 원화 환산액은 주가 변화를 빼고 환율 효과만 보면 오전 고점 때보다 줄었고,",
+      "why": "표식 없음"
+     },
+     {
+      "text": "5,215.57 초 — 코스피가 12월 30일 20일선 ·과",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4 — 1월 ·~6일",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "4 — 1월 ·~8일",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "text": "3개월 — · 일봉, ····· 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20 — · 일봉, ····· 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "60 — · 일봉, ····· 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "120일 — · 일봉, ····· 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "why": "표식 없음"
+     },
+     {
+      "text": "20거래일 — 코스닥은 볼린저밴드 상단(·)을 넘어 마감해 · 고점 부근에 올라섰다.",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_all": [
+     {
+      "n": "2%",
+      "s": "아시아 주요 지수가 모두 오른 날 삼성전자와 SK하이닉스가 2%대 후반 내려 코스피를 끌어내렸다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4",
+      "s": "메모리 가격 상승 둔화 전망을 주가가 다시 반영한 것인지, 폐장일의 연말 매매였는지는 새해 1월 4~6일 두 종목이 코스피보다 약한지로 확인한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "28",
+      "s": "28~30일 외국인은 코스피를 1,265억원 순매도했고(30일은 당일 잠정), 하루 1조원 이상 순매도한 날은 없었다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1조원",
+      "s": "28~30일 외국인은 코스피를 1,265억원 순매도했고(30일은 당일 잠정), 하루 1조원 이상 순매도한 날은 없었다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "29",
+      "s": "코스피 기관이 28일 대규모 순매수 뒤 29~30일 2거래일 연속 순매도한 점도 이 설명과 어긋나지 않아, 오늘 자료로는 연말 매매 설명을 배제할 근거가 없다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2거래일",
+      "s": "코스피 기관이 28일 대규모 순매수 뒤 29~30일 2거래일 연속 순매도한 점도 이 설명과 어긋나지 않아, 오늘 자료로는 연말 매매 설명을 배제할 근거가 없다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4",
+      "s": "1월 4~6일 삼성전자와 SK하이닉스 각각의 누적 등락률이 코스피 누적 등락률보다 낮으면 메모리 가격 전망 재평가라는 해석을 뒷받침한다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "−2.76%",
+      "s": "새로 세움, 삼성전자 −2.76%·SK하이닉스 −2.85%",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "−2.85%",
+      "s": "새로 세움, 삼성전자 −2.76%·SK하이닉스 −2.85%",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4",
+      "s": "1월 4~6일 두 종목 각각 누적 등락률이 코스피보다 낮음",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "28",
+      "s": "12월 28~30일 코스피 외국인 순매수(억원) 합계는 5,294 − 4,162 − 2,397 = −1,265다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5,294",
+      "s": "12월 28~30일 코스피 외국인 순매수(억원) 합계는 5,294 − 4,162 − 2,397 = −1,265다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4,162",
+      "s": "12월 28~30일 코스피 외국인 순매수(억원) 합계는 5,294 − 4,162 − 2,397 = −1,265다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2,397",
+      "s": "12월 28~30일 코스피 외국인 순매수(억원) 합계는 5,294 − 4,162 − 2,397 = −1,265다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "−1,265",
+      "s": "12월 28~30일 코스피 외국인 순매수(억원) 합계는 5,294 − 4,162 − 2,397 = −1,265다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2거래일",
+      "s": "28일 1조7,233억원을 순매수했던 기관이 2거래일 연속 판 것이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "4거래일",
+      "s": "외국인은 726억원을 순매수해 24일부터 4거래일 연속 샀고(전일 1,676억원), 기관도 2,138억원을 순매수했다(당일 잠정). 개인은 3,082억원을 순매도했다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "1",
+      "s": "삼성전자와 SK하이닉스의 거래대금은 각각 1.90조원, 1.69조원으로 1·2위였고, 반도체 테마 ETF 28종을 합친 거래대금은 0.72조원이었다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2위",
+      "s": "삼성전자와 SK하이닉스의 거래대금은 각각 1.90조원, 1.69조원으로 1·2위였고, 반도체 테마 ETF 28종을 합친 거래대금은 0.72조원이었다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2",
+      "s": "2차전지 테마 ETF는 14종 합산 0.34조원으로 6위에 올랐고, 같은 날 2차전지 대표 ETF 주가는 4.08% 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "6위",
+      "s": "2차전지 테마 ETF는 14종 합산 0.34조원으로 6위에 올랐고, 같은 날 2차전지 대표 ETF 주가는 4.08% 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2",
+      "s": "2차전지 테마 ETF는 14종 합산 0.34조원으로 6위에 올랐고, 같은 날 2차전지 대표 ETF 주가는 4.08% 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2",
+      "s": "기간을 넓히면 반도체와 2차전지의 차이가 이날 하루에 그치지 않는다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2",
+      "s": "2차전지 대표 ETF는 같은 한 달 동안 10.78% 올랐다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "60개",
+      "s": "업종별 등락률과 상승 종목 수는 네이버 기준이고 등락률 상위 60개 업종만 받는다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2년",
+      "s": "10년물과 3년물의 금리차는 17.0bp로 좁아져 최근 2년(538거래일) 가운데 이보다 좁았던 날이 53일뿐이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "538거래일",
+      "s": "10년물과 3년물의 금리차는 17.0bp로 좁아져 최근 2년(538거래일) 가운데 이보다 좁았던 날이 53일뿐이다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "53일",
+      "s": "10년물과 3년물의 금리차는 17.0bp로 좁아져 최근 2년(538거래일) 가운데 이보다 좁았던 날이 53일뿐이다.",
+      "t": 0,
+      "w": "body",
+      "why": "칸 없음"
+     },
+     {
+      "n": "2년",
+      "s": "최근 2년의 한가운데쯤으로, 회사채 시장 전체로는 신용 부담이 커진 흔적이 없다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "2년",
+      "s": "국고채 3년물은 11월 기준금리 3.25%보다 26.1bp 높고, 이 격차도 최근 2년의 한가운데쯤이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "3년",
+      "s": "국고채 3년",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "10년",
+      "s": "국고채 10년",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "91일",
+      "s": "CD 91일",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "3년",
+      "s": "회사채 AA- 3년",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "1",
+      "s": "출처: 한국은행 ECOS, 서울경제·뉴스1(12월 30일, 원/달러)",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "91일",
+      "s": "환헤지를 하지 않은 해외주식의 원화 환산액은 주가 변화를 빼고 환율 효과만 보면 오전 고점 때보다 줄었고, 원화 대기 자금의 참고 금리인 CD 91일물은 전 거래일과 같았다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "5,215.57 초",
+      "s": "코스피가 12월 30일 20일선 5,215.57 초과",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4",
+      "s": "1월 4~6일",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "4",
+      "s": "1월 4~8일",
+      "t": 1,
+      "w": "body",
+      "why": "코드 블록(표식 없음)"
+     },
+     {
+      "n": "3개월",
+      "s": "3개월 일봉, 20·60·120일 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20",
+      "s": "3개월 일봉, 20·60·120일 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "60",
+      "s": "3개월 일봉, 20·60·120일 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "120일",
+      "s": "3개월 일봉, 20·60·120일 이동평균선, 볼린저밴드와 일목균형표 구름대. 녹색은 상승, 적색은 하락이다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     },
+     {
+      "n": "20거래일",
+      "s": "코스닥은 볼린저밴드 상단(773)을 넘어 마감해 20거래일 고점 부근에 올라섰다.",
+      "t": 0,
+      "w": "body",
+      "why": "표식 없음"
+     }
+    ],
+    "unknown_by": {
+     "칸 없음": 2,
+     "코드 블록(표식 없음)": 10,
+     "표식 없음": 32
+    },
+    "unknown_total": 44,
+    "web_by": {}
+   },
+   "started": "2026-12-31T18:23:08+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_research.py",
+    "check",
+    "--span",
+    "daily",
+    "--html",
+    "{html}",
+    "--root",
+    "research/kr",
+    "--market",
+    "kr",
+    "--date",
+    "{date}",
+    "--cycle",
+    "{cycle}"
+   ],
+   "ended": "2026-12-31T18:23:09+09:00",
+   "exit": 0,
+   "items": [
+    "RESEARCH_OK"
+   ],
+   "kind": "structure",
+   "name": "check_research",
+   "note": null,
+   "output_sha256": "b07ae556f94f4f1cfa887f6909d5974d37234606485396e81f20c0f23646bbde",
+   "reason": "",
+   "required": true,
+   "script_sha256": "519b2794b4a1e759e13a2d7b0ed1e55bb68117d2b42d0e53c6c67928e8ae0a1f",
+   "seconds": 0.09,
+   "started": "2026-12-31T18:23:09+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_style.py",
+    "{html}"
+   ],
+   "ended": "2026-12-31T18:23:09+09:00",
+   "exit": 0,
+   "items": [
+    "말투 이상 없음 — <html>"
+   ],
+   "kind": "format",
+   "name": "check_style",
+   "note": null,
+   "output_sha256": "0d1e494746e8ba0738aa39595474b2214aa067d5c32d8576b018ff7f8bd03da7",
+   "reason": "",
+   "required": true,
+   "script_sha256": "4ffd7ef01b1b78a44d60afab21a10479758e3b54404214f30baf75077484a4a9",
+   "seconds": 0.07,
+   "started": "2026-12-31T18:23:09+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  },
+  {
+   "argv": [
+    "scripts/check_readability.py",
+    "--strict",
+    "--no-inline-images",
+    "{html}"
+   ],
+   "ended": "2026-12-31T18:23:09+09:00",
+   "exit": 0,
+   "items": [
+    "== <html>",
+    "문장 126 · 중앙 50자 · P90 84자 · 120자 초과 2문장 · 수치 중앙 0개/P90 3개 · 문단 P90 332자",
+    "note 산문 소수점 5,160.62 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 5,177.80 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 5,215.57 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 5,220.04 — 호가가 아니면 반올림을 생각해 본다",
+    "note 산문 소수점 5,238.44 — 호가가 아니면 반올림을 생각해 본다",
+    "info 129자 문장 · 30일 장중·마감 보도는 트렌드포스가 내년 초부터 D램 가격 상승세가 둔화할 것으로 전망하면서 간밤 마이크론이 약세를 보인 점, 미국 장기 금리 부담, 새해 초 …",
+    "info 121자 문장 · 보도와 마찬가지로 우리도 이 약세의 배경을 메모리 가격 전망에서 찾지만, 대만 가권지수와 나스닥 100 선물만으로는 비메모리 반도체가 어떻게 움직였는지 알 수 없…",
+    "기준 — 세는 대상: 본문 <p> 가운데 20자 넘는 문단의 문장. 표·차트, 그리고 caption·sub·muted·footer-note·source(s)·note·disclaimer·fed-trans·cb-trans 클래스 문단은 세지 않는다.",
+    "수치: 숫자 토큰(%·bp·원·억원·조원·달러·엔·건·배 단위 포함). 연도·날짜·시각, 「20일선·10년물·30분봉」 같은 기간 표기, 한 자리 수는 빼고 센다.",
+    "note(문체 참고): 문장당 수치 6개 초과, 산문의 과잉 정밀(원 단위 소수·백만 이상 값의 소수)·천 단위+소수, 헤드라인 80자 초과·수치 4개 초과.",
+    "note 는 발행을 막지 않는다(--strict 도 세지 않는다) — 다시 읽어 보고, 자연스러우면 그대로 둔다.",
+    "FAIL 은 조판이 깨지는 구조 문제뿐이다: 섹션 경계를 넘는 div, 인라인 이미지(--no-inline-images), 조판 미적용."
+   ],
+   "kind": "structure",
+   "name": "check_readability",
+   "note": null,
+   "output_sha256": "2bde2aa24895db48b7fc6cf842c0b783c74c50ff2e2df03582a6943e826213f4",
+   "reason": "",
+   "required": true,
+   "script_sha256": "2a3dbeb2e5e018c7879a70567adc7ebbff4a71f0a078f2bb477df9a1fb07b007",
+   "seconds": 0.06,
+   "started": "2026-12-31T18:23:09+09:00",
+   "status": "pass",
+   "timed_out": false,
+   "warn_count": 0
+  }
+ ],
+ "generator": {
+  "prepub_gates.json": "cd0d1e7b42ff0c56d6f73c592b9883e9761fd4484a785d142c9625c086ee5ffc",
+  "record.py": "21baea5002c5e9892700606cef57083e3de823279ce559b04216cf5f5cc94d49",
+  "run_gates.py": "00494d921b1be51ea5edf3e32b9e05a664ebc7ef1fa4dde5a794aaa8132666a8"
+ },
+ "inputs": {
+  "capped": false,
+  "count": 176,
+  "files": [
+   {
+    "path": "<datadir>/_collect_status.json",
+    "ref": "repo:kr/data/_collect_status.json",
+    "sha256": "70248d526fd1c180717e1e8ffffb3ad76a0e6bdcd30a12ab2c8f8aa3a3227559"
+   },
+   {
+    "path": "<datadir>/kr_charts_manifest.json",
+    "ref": "repo:kr/data/kr_charts_manifest.json",
+    "sha256": "5196cbf9f6b7e5ce4f1cfb4ff420cda65946073ca7d14f2bd5d9c42bc15027b4"
+   },
+   {
+    "path": "<datadir>/kr_econ.json",
+    "ref": "repo:kr/data/kr_econ.json",
+    "sha256": "a6e432ed133f00847b2443be0b818c1426f00957dfaea3b84c5463dfadaca1b8"
+   },
+   {
+    "path": "<datadir>/kr_flows.json",
+    "ref": "repo:kr/data/kr_flows.json",
+    "sha256": "ed96d8db9db2129113992c18a4439fee04622c3d1c9406674d2a74ce141e3497"
+   },
+   {
+    "path": "<datadir>/kr_flows_intraday.json",
+    "ref": "repo:kr/data/kr_flows_intraday.json",
+    "sha256": "ab8fe6f69bc1d33a5335d5ac29321c1da3fa26d73f65e3b41f4959f4fd6ca2b8"
+   },
+   {
+    "path": "<datadir>/kr_fund_view.html",
+    "ref": "repo:kr/data/kr_fund_view.html",
+    "sha256": "7a98015fd564df604cab2c8e671a534adca96b2ff02cb0d6bc0007fe62ab1721"
+   },
+   {
+    "path": "<datadir>/kr_fund_view.json",
+    "ref": "repo:kr/data/kr_fund_view.json",
+    "sha256": "89d1917ec75eb39534691674ac0646565de50b084e9730761ff742486ee08942"
+   },
+   {
+    "path": "<datadir>/kr_index_etf.json",
+    "ref": "repo:kr/data/kr_index_etf.json",
+    "sha256": "af9305cf76612d72a97c2caf66e02cccbd1d1f69f3296f532f0fa7fc7ef8b3a2"
+   },
+   {
+    "path": "<datadir>/kr_industry.json",
+    "ref": "repo:kr/data/kr_industry.json",
+    "sha256": "61c12bc156a1c7afb1b32d2daa215532d8cba83dac923c4e0e804324e1354e87"
+   },
+   {
+    "path": "<datadir>/kr_intraday.json",
+    "ref": "repo:kr/data/kr_intraday.json",
+    "sha256": "e08f2ffb8ae7a2f314669e91fa54c16b19a6596390e087831bd77d10f5bab6b1"
+   },
+   {
+    "path": "<datadir>/kr_market_data.json",
+    "ref": "repo:kr/data/kr_market_data.json",
+    "sha256": "327f0b09cea112ab4fa846ce60ac5ef130ca2a426500a30bbe7e0992a8312636"
+   },
+   {
+    "path": "<datadir>/kr_movers.json",
+    "ref": "repo:kr/data/kr_movers.json",
+    "sha256": "d46c7cf72f2aba0705ece58cb682efce8dc8e9e4d0e5236754dd50cf1c0946c0"
+   },
+   {
+    "path": "<datadir>/kr_program.json",
+    "ref": "repo:kr/data/kr_program.json",
+    "sha256": "f4e9ba2fe1eacef0815dd13217fc82f6f03f965f6cc7e8d468032230b3617b40"
+   },
+   {
+    "path": "<datadir>/kr_sector.html",
+    "ref": "repo:kr/data/kr_sector.html",
+    "sha256": "19e3823087b3381955a1055e06dc5683c843ef8c9beb964c7ff9bf2f69891a66"
+   },
+   {
+    "path": "<datadir>/kr_sector.json",
+    "ref": "repo:kr/data/kr_sector.json",
+    "sha256": "4aeff40095ba9c38a17e1b86da26356bcd9e130d46ca782567cba2bb6ede9155"
+   },
+   {
+    "path": "<datadir>/kr_session.json",
+    "ref": "repo:kr/data/kr_session.json",
+    "sha256": "29faba7700b10b1ebbefb8d965a3b6df86993c59e93c1324da87c2d6c704b75c"
+   },
+   {
+    "path": "<datadir>/kr_stance.json",
+    "ref": "repo:kr/data/kr_stance.json",
+    "sha256": "da24c93ae8ad583f561100d69f9a4391f2eb6361f958caf48d486ef8594df815"
+   },
+   {
+    "path": "<datadir>/kr_stance_eval.json",
+    "ref": "repo:kr/data/kr_stance_eval.json",
+    "sha256": "fa5c62e1c514d6df81a67d675783230667ae1b08f4564f223af6c24622076fed"
+   },
+   {
+    "path": "<datadir>/kr_stock_moves.json",
+    "ref": "repo:kr/data/kr_stock_moves.json",
+    "sha256": "e02949551d8b12e599674f333040fa09898c1f5cf78690c94e8b4500b9a2cde8"
+   },
+   {
+    "path": "<datadir>/kr_technical.json",
+    "ref": "repo:kr/data/kr_technical.json",
+    "sha256": "6e04a6e72bd4affaa64b11cf463ffd270a2ba2f6c8f47470e4b2424e183059c3"
+   },
+   {
+    "path": "<datadir>/kr_theme.json",
+    "ref": "repo:kr/data/kr_theme.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   {
+    "path": "<datadir>/kr_top_value.json",
+    "ref": "repo:kr/data/kr_top_value.json",
+    "sha256": "8fb95b40b06782f68e4fee880556f791f81ca752e7a291857ce851d7b7b46d50"
+   },
+   {
+    "path": "<datadir>/bok/bok-decision-20261022.txt",
+    "ref": "repo:kr/data/bok/bok-decision-20261022.txt",
+    "sha256": "2b3ac3b85d9057a6d08744dcd108db9d8871149f1e9f9c4906d60e63b333fcd9"
+   },
+   {
+    "path": "<datadir>/bok/bok-decision-20261126.txt",
+    "ref": "repo:kr/data/bok/bok-decision-20261126.txt",
+    "sha256": "57f3fabe605d904b7bae0cb60d57eae4bbb97e4cc86bee1ca6fb289b642f0224"
+   },
+   {
+    "path": "<datadir>/bok/bok-minutes-20261126.txt",
+    "ref": "repo:kr/data/bok/bok-minutes-20261126.txt",
+    "sha256": "f0908805943eaaff88658acceb205b8fe5ae5a7704f724b9bde617fd672b1c4e"
+   },
+   {
+    "path": "<datadir>/bok/bok-presser-20261126.txt",
+    "ref": "repo:kr/data/bok/bok-presser-20261126.txt",
+    "sha256": "f4a06b366f9b94441b46137651e8764196b05c7da64056dbf552bbeb772e69e6"
+   },
+   {
+    "path": "<datadir>/bok/events.json",
+    "ref": "repo:kr/data/bok/events.json",
+    "sha256": "4d4cf409ef15241767199fc4d0e03021b2434e5c78eff6bd726143e5143a9f06"
+   },
+   {
+    "path": "<datadir>/bok/schedule.json",
+    "ref": "repo:kr/data/bok/schedule.json",
+    "sha256": "c7edaae2fa85f0eb47d4d2d644c9926aa106924677b91e9a6a58328635e531f2"
+   },
+   {
+    "path": "<datadir>/bok/seen.json",
+    "ref": "repo:kr/data/bok/seen.json",
+    "sha256": "ab142a4e5a3507fc0066d603f268442615fdb243f30e6728ce02685804ad58bb"
+   },
+   {
+    "path": "<datadir>/bok/statements.json",
+    "ref": "repo:kr/data/bok/statements.json",
+    "sha256": "b22a028dc331e72ff037bfbb55e64f101bd205f5a0c980ec1a4cd9ad24a26b04"
+   },
+   {
+    "path": "<datadir>/history/kr_market.jsonl",
+    "ref": "repo:kr/data/history/kr_market.jsonl",
+    "sha256": "c10a4b83bddee890a9bf1fe5891bcd9991966f8c386480d357143f3817ac07e3"
+   },
+   {
+    "path": "<datadir>/news/2026-09-23.json",
+    "ref": "repo:kr/data/news/2026-09-23.json",
+    "sha256": "8f72450df5e20fa1e7d5ce2a88de232f899d601d0cf60c143ca4ae87b74b6899"
+   },
+   {
+    "path": "<datadir>/news/2026-09-28.json",
+    "ref": "repo:kr/data/news/2026-09-28.json",
+    "sha256": "81708755319628ba04f035d749e060887a5dd716ca9e6a41ae47c3ce9b61542a"
+   },
+   {
+    "path": "<datadir>/news/2026-09-29.json",
+    "ref": "repo:kr/data/news/2026-09-29.json",
+    "sha256": "4d435c5a468a056d3bdbe82eb672efda6b53d8d3e476fb32b4fa9a1d689f76be"
+   },
+   {
+    "path": "<datadir>/news/2026-09-30.json",
+    "ref": "repo:kr/data/news/2026-09-30.json",
+    "sha256": "9c85d7719043511683e1dd37c39f215effbf05fad942a3e01fec83065bd774b8"
+   },
+   {
+    "path": "<datadir>/news/2026-10-01.json",
+    "ref": "repo:kr/data/news/2026-10-01.json",
+    "sha256": "4699bc0797e2712e4a6162e0cd00332d148dd2d3dd854d076671586ecb1b0ab3"
+   },
+   {
+    "path": "<datadir>/news/2026-10-02.json",
+    "ref": "repo:kr/data/news/2026-10-02.json",
+    "sha256": "569433220ef1352a1b29fd79cc455fe292279301e049b191c9323f4b3e466fc6"
+   },
+   {
+    "path": "<datadir>/news/2026-10-06.json",
+    "ref": "repo:kr/data/news/2026-10-06.json",
+    "sha256": "58846176f3a0ff2179812a7c73a004ba531fde9749c5c497587ea64d68a14c52"
+   },
+   {
+    "path": "<datadir>/news/2026-10-07.json",
+    "ref": "repo:kr/data/news/2026-10-07.json",
+    "sha256": "463efa9bde1bd27fa188b2b48f0267271424781eda64d09f163a94d5a361de9c"
+   },
+   {
+    "path": "<datadir>/news/2026-10-08.json",
+    "ref": "repo:kr/data/news/2026-10-08.json",
+    "sha256": "a8230b2eeb94d6bed9fc5f389abd660cd384d848859e78173db14f5474cc9303"
+   },
+   {
+    "path": "<datadir>/news/2026-10-12.json",
+    "ref": "repo:kr/data/news/2026-10-12.json",
+    "sha256": "cd86abc7028c9a8c6777d578f65af9b68470ca02f455ecfe8a421d008559397f"
+   },
+   {
+    "path": "<datadir>/news/2026-10-13.json",
+    "ref": "repo:kr/data/news/2026-10-13.json",
+    "sha256": "518efbc5e067fe323cc0cf4d1d0152fad684cb297cb1342108dd0ea5a821175e"
+   },
+   {
+    "path": "<datadir>/news/2026-10-14.json",
+    "ref": "repo:kr/data/news/2026-10-14.json",
+    "sha256": "20e03efe0ad82f6d08cc3acb4b6f747237552ba5b876e4361f6dfac492750057"
+   },
+   {
+    "path": "<datadir>/news/2026-10-15.json",
+    "ref": "repo:kr/data/news/2026-10-15.json",
+    "sha256": "de37f33bb229599bcb0f1759bc750eaa915589287cc625e0137815841e6e49a4"
+   },
+   {
+    "path": "<datadir>/news/2026-10-16.json",
+    "ref": "repo:kr/data/news/2026-10-16.json",
+    "sha256": "c50d58ecbe5d3b9e0cb4034baa1898672a2e0d758ab92f2ff7f72e1950f12b6d"
+   },
+   {
+    "path": "<datadir>/news/2026-10-19.json",
+    "ref": "repo:kr/data/news/2026-10-19.json",
+    "sha256": "ab791f25b41c27232f70253abae51e49e981ab97a1a1c1c1038ce14ac27a050b"
+   },
+   {
+    "path": "<datadir>/news/2026-10-20.json",
+    "ref": "repo:kr/data/news/2026-10-20.json",
+    "sha256": "95b7575e4f92893e7c7cb8d6720bc8aad002950808d08ad21b05e84c60b5bbf6"
+   },
+   {
+    "path": "<datadir>/news/2026-10-21.json",
+    "ref": "repo:kr/data/news/2026-10-21.json",
+    "sha256": "ee24ba1908ec27c7eeeb6810fa7f61469f14771cbcde2a8fbec29d597162d928"
+   },
+   {
+    "path": "<datadir>/news/2026-10-22.json",
+    "ref": "repo:kr/data/news/2026-10-22.json",
+    "sha256": "5481f5f525da3b3b2eae378a47483379a8a340d6e97590b7644ddf4c6e5f14ba"
+   },
+   {
+    "path": "<datadir>/news/2026-10-23.json",
+    "ref": "repo:kr/data/news/2026-10-23.json",
+    "sha256": "d651ffa26df22039baa954bcf7d9adeaca3f0aca04102e669cda5f6ff1d98926"
+   },
+   {
+    "path": "<datadir>/news/2026-10-26.json",
+    "ref": "repo:kr/data/news/2026-10-26.json",
+    "sha256": "35924d9977177a9b60af35fb2d92952a547c16d50fbd90aa0fec52eb426739d7"
+   },
+   {
+    "path": "<datadir>/news/2026-10-27.json",
+    "ref": "repo:kr/data/news/2026-10-27.json",
+    "sha256": "e8c96ff2aa0b7878105a7d0eb22a430621d9d48b9cd45108b74b798dd1162bdb"
+   },
+   {
+    "path": "<datadir>/news/2026-10-28.json",
+    "ref": "repo:kr/data/news/2026-10-28.json",
+    "sha256": "fff3de93dbb45d3712afc872497e7a89c10207da1fce135d5dafb98dca5208fa"
+   },
+   {
+    "path": "<datadir>/news/2026-10-29.json",
+    "ref": "repo:kr/data/news/2026-10-29.json",
+    "sha256": "ea99deb6dd33687a8f641255c71549310e88835f524ec85e6afde0ea78e5f1cf"
+   },
+   {
+    "path": "<datadir>/news/2026-10-30.json",
+    "ref": "repo:kr/data/news/2026-10-30.json",
+    "sha256": "91bec997933a2c39942126b3d13c7f316317e25686b6ae272c92a3e38d13afb5"
+   },
+   {
+    "path": "<datadir>/news/2026-11-02.json",
+    "ref": "repo:kr/data/news/2026-11-02.json",
+    "sha256": "1c083b0a4df3542db9be798d8be8eab342c27c5f754977b5d49823c78216a7d0"
+   },
+   {
+    "path": "<datadir>/news/2026-11-03.json",
+    "ref": "repo:kr/data/news/2026-11-03.json",
+    "sha256": "8a225b07a57daf0fd9094710c7301d8e003a97f76825ec4a65328b12c0c21621"
+   },
+   {
+    "path": "<datadir>/news/2026-11-04.json",
+    "ref": "repo:kr/data/news/2026-11-04.json",
+    "sha256": "5719fc96e4ad44178883c815e735d51ee1752ac9b8ddda4ad2f910227a908344"
+   },
+   {
+    "path": "<datadir>/news/2026-11-05.json",
+    "ref": "repo:kr/data/news/2026-11-05.json",
+    "sha256": "1b53f5c9d88acbd37f327fc1d943d9960562ad81dbe9fc6fef24db4e2134a982"
+   },
+   {
+    "path": "<datadir>/news/2026-11-06.json",
+    "ref": "repo:kr/data/news/2026-11-06.json",
+    "sha256": "374a3ff26e4562e657e4adb5f465798d934a2f77ce4060922c2d86d61bdf2810"
+   },
+   {
+    "path": "<datadir>/news/2026-11-09.json",
+    "ref": "repo:kr/data/news/2026-11-09.json",
+    "sha256": "16e987a5e66aedeb85e36744f7bdfa07d79e142a97bbe120bf9a5768ad706d0c"
+   },
+   {
+    "path": "<datadir>/news/2026-11-10.json",
+    "ref": "repo:kr/data/news/2026-11-10.json",
+    "sha256": "221dddb0c2200051ecd461ee86cd36167ae8c3963c90ad02125e37b2be9131a6"
+   },
+   {
+    "path": "<datadir>/news/2026-11-11.json",
+    "ref": "repo:kr/data/news/2026-11-11.json",
+    "sha256": "e7b404fb4ca67731fdf6858b357e5b42bedea08b72d266a1abfe32101bec6d0b"
+   },
+   {
+    "path": "<datadir>/news/2026-11-12.json",
+    "ref": "repo:kr/data/news/2026-11-12.json",
+    "sha256": "771245359cf443a4de64fbee65808d559ca63bb959125f7c930c4a11de8c1b16"
+   },
+   {
+    "path": "<datadir>/news/2026-11-13.json",
+    "ref": "repo:kr/data/news/2026-11-13.json",
+    "sha256": "48c16ec0493c172b5f9380fa361aa9393b883f960586b3e06a9e5e8fc42d2da4"
+   },
+   {
+    "path": "<datadir>/news/2026-11-16.json",
+    "ref": "repo:kr/data/news/2026-11-16.json",
+    "sha256": "7466507b739138288485b931abac80a79f399eb4f68b794aec9f3f38b39700b2"
+   },
+   {
+    "path": "<datadir>/news/2026-11-17.json",
+    "ref": "repo:kr/data/news/2026-11-17.json",
+    "sha256": "1c02f52bd0484f9ad43276490b2c91b9f596dfb8bbe8dd56d07432de6a32bf7d"
+   },
+   {
+    "path": "<datadir>/news/2026-11-18.json",
+    "ref": "repo:kr/data/news/2026-11-18.json",
+    "sha256": "9ddd4cd3b29238cf7daf66608ff842422ff105fb232d23d19b5ff93e751e33ea"
+   },
+   {
+    "path": "<datadir>/news/2026-11-19.json",
+    "ref": "repo:kr/data/news/2026-11-19.json",
+    "sha256": "edda01c66d8bb2fc26bb53b13c027485192db1f5e852e10f7ad752b670ae71c1"
+   },
+   {
+    "path": "<datadir>/news/2026-11-20.json",
+    "ref": "repo:kr/data/news/2026-11-20.json",
+    "sha256": "9a53c70151519401af6c5c7cb8daf409fc0e4a42e0ae4d5cdaf511597eeba7c4"
+   },
+   {
+    "path": "<datadir>/news/2026-11-23.json",
+    "ref": "repo:kr/data/news/2026-11-23.json",
+    "sha256": "306378d73d5fd45e94c206dde8bb50ff1e327092271de664404ca0daca638a3e"
+   },
+   {
+    "path": "<datadir>/news/2026-11-24.json",
+    "ref": "repo:kr/data/news/2026-11-24.json",
+    "sha256": "7485aa97ced2c7165543b036872e3b0b9ec4ddb94d23a6444c134fa957601a5e"
+   },
+   {
+    "path": "<datadir>/news/2026-11-25.json",
+    "ref": "repo:kr/data/news/2026-11-25.json",
+    "sha256": "1abfb97503ca4a01fbd2f340d040a545e103b2d707a3643ba0c029b25974aa25"
+   },
+   {
+    "path": "<datadir>/news/2026-11-26.json",
+    "ref": "repo:kr/data/news/2026-11-26.json",
+    "sha256": "037124b6a9902ffa654d55ba10ec056babc8e22e6967cc0e5299527ea8d5f5a8"
+   },
+   {
+    "path": "<datadir>/news/2026-11-27.json",
+    "ref": "repo:kr/data/news/2026-11-27.json",
+    "sha256": "a180cf2cd66db5b7c3f3726ba07e6dcbf284f356988dbe8ddc46805788677b2f"
+   },
+   {
+    "path": "<datadir>/news/2026-11-30.json",
+    "ref": "repo:kr/data/news/2026-11-30.json",
+    "sha256": "f7552b905624193bb80f0c0257f638071aaf27269bfce6285f1175a5f61b3844"
+   },
+   {
+    "path": "<datadir>/news/2026-12-01.json",
+    "ref": "repo:kr/data/news/2026-12-01.json",
+    "sha256": "609e1d762fc4b94110893a86d894f4f3a69a17158107863e91a115118b001e6f"
+   },
+   {
+    "path": "<datadir>/news/2026-12-02.json",
+    "ref": "repo:kr/data/news/2026-12-02.json",
+    "sha256": "bf50964ae946f8ad8df57949df4e05b7d74b3a5b7732b4e58a138c0b4cef204a"
+   },
+   {
+    "path": "<datadir>/news/2026-12-03.json",
+    "ref": "repo:kr/data/news/2026-12-03.json",
+    "sha256": "097e51a4580dd246663e29c7e673b1cfb3fac92e8668cd78aab54c7ea62ce79a"
+   },
+   {
+    "path": "<datadir>/news/2026-12-04.json",
+    "ref": "repo:kr/data/news/2026-12-04.json",
+    "sha256": "315c5ce76a44b6c35dc7046733b5f0d4dee9a53c7e34d402322d6a0cc81d8932"
+   },
+   {
+    "path": "<datadir>/news/2026-12-07.json",
+    "ref": "repo:kr/data/news/2026-12-07.json",
+    "sha256": "a916ce1a32696d39f00bfae20fb76bd28cdd55437c16d7f2b71671641e512ca0"
+   },
+   {
+    "path": "<datadir>/news/2026-12-08.json",
+    "ref": "repo:kr/data/news/2026-12-08.json",
+    "sha256": "43418a6d42fd56f2875d32bd404a135b16c0f66b0a74a466031cb812ca5c5dbc"
+   },
+   {
+    "path": "<datadir>/news/2026-12-09.json",
+    "ref": "repo:kr/data/news/2026-12-09.json",
+    "sha256": "3185b791e5242f0a103d594cffbc307794677bbb087e10bf6165b6dbaaaeb2a3"
+   },
+   {
+    "path": "<datadir>/news/2026-12-10.json",
+    "ref": "repo:kr/data/news/2026-12-10.json",
+    "sha256": "cee22bf41cf9a6a62a2c4683d60bb743a16f6ab4581d839593627eb3077ba208"
+   },
+   {
+    "path": "<datadir>/news/2026-12-11.json",
+    "ref": "repo:kr/data/news/2026-12-11.json",
+    "sha256": "71cf5d462e3a26f507fcd6371272b4e55ca2e3ca2f2c09b492ecfb9d1fd95563"
+   },
+   {
+    "path": "<datadir>/news/2026-12-14.json",
+    "ref": "repo:kr/data/news/2026-12-14.json",
+    "sha256": "1a030b1820bec9eed816e2dab1c48fa24cf7b1a6cfc6b3cea7049fe5171d22d6"
+   },
+   {
+    "path": "<datadir>/news/2026-12-15.json",
+    "ref": "repo:kr/data/news/2026-12-15.json",
+    "sha256": "5cb3ea25e0954772b0acef9d4dc47b350557ec433840077ea128eeaed63b118d"
+   },
+   {
+    "path": "<datadir>/news/2026-12-16.json",
+    "ref": "repo:kr/data/news/2026-12-16.json",
+    "sha256": "f1ea7c04b6123c59f41721aa6692fe1a6d2aedfe690899325e532bc24fb0b228"
+   },
+   {
+    "path": "<datadir>/news/2026-12-17.json",
+    "ref": "repo:kr/data/news/2026-12-17.json",
+    "sha256": "904a1da09925fd618a595d8daed768bcd17053b3286c51981a2129fb79c2da12"
+   },
+   {
+    "path": "<datadir>/news/2026-12-18.json",
+    "ref": "repo:kr/data/news/2026-12-18.json",
+    "sha256": "9bf374700e922b66ead16090371a766ddb6d9daf89656730803ae8c9991a154c"
+   },
+   {
+    "path": "<datadir>/news/2026-12-21.json",
+    "ref": "repo:kr/data/news/2026-12-21.json",
+    "sha256": "48122332a3da483b964f41fd9d96ab68c4877f18c6f1ed4faf64e9703802728c"
+   },
+   {
+    "path": "<datadir>/news/2026-12-22.json",
+    "ref": "repo:kr/data/news/2026-12-22.json",
+    "sha256": "34850b2058eb250b816123335b1a5887a2665530bf61efc93b0dc490b8ad734c"
+   },
+   {
+    "path": "<datadir>/news/2026-12-23.json",
+    "ref": "repo:kr/data/news/2026-12-23.json",
+    "sha256": "36f23837a5011dd1457a6814d61639ee8e4346e04b2b761b633c674b4b5a8ca5"
+   },
+   {
+    "path": "<datadir>/news/2026-12-24.json",
+    "ref": "repo:kr/data/news/2026-12-24.json",
+    "sha256": "0a75066acdc1b84f7d8f8ea210c3120a81dfc3d04484a10557bcbdd2e849a642"
+   },
+   {
+    "path": "<datadir>/news/2026-12-28.json",
+    "ref": "repo:kr/data/news/2026-12-28.json",
+    "sha256": "7dd0c7fae17c1b25ac96b7909ed3460cdf1f489734ee9b20c441e1cb09a53167"
+   },
+   {
+    "path": "<datadir>/news/2026-12-29.json",
+    "ref": "repo:kr/data/news/2026-12-29.json",
+    "sha256": "b19d0c903a7a03829176b47b158006236e19ca298a208cf95c0e0eb436364099"
+   },
+   {
+    "path": "<datadir>/news/2026-12-30.json",
+    "ref": "repo:kr/data/news/2026-12-30.json",
+    "sha256": "6696409eb7489f38a4fd46465a0032190e845e2b0a3a5b0ec93545e996dfe4b6"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-02.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-02.json",
+    "sha256": "07ca0431eca43e0163410a554a1c6dc90a0ccd2325f9850a71d6d11b41bcfe60"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-03.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-03.json",
+    "sha256": "fa10165425250e089b928f485ec26e8b9c4533f1b9e6088af4ac7a4c2256582c"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-04.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-04.json",
+    "sha256": "9c30c0fa253dbcfda88e600843c260c833a8abc4432aeb37e2f1ab3d0648694d"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-07.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-07.json",
+    "sha256": "8d9772298c1c3d00007cd99bbde1d22c56fb3a648bfa2e355b6f31771bc3952f"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-08.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-08.json",
+    "sha256": "d56de79f2e96dcecee1eff2fd6990937b51208c0abf125735cd8411098370828"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-09.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-09.json",
+    "sha256": "b90600a834ca6a70f91f9d6244e7f3b33e925a9713ec3e81e97c97a24c7c9189"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-10.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-10.json",
+    "sha256": "fd65e9c44619c8c03bf2863437319d37980f959060a28283d2cbc3d80f777f80"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-11.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-11.json",
+    "sha256": "9abb497b54410a6b61aeb9aadb2ce3d3fd4332c107b2a0610a2523fa6c5d58e7"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-14.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-14.json",
+    "sha256": "d98b24692e36adcc3656dbb53653cea31a5fbdab3558e77221971f2b0569cb83"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-15.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-15.json",
+    "sha256": "dd980130198ba45b92770a68073d1204a42b5eca08b51d1425c102a249b2e219"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-16.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-16.json",
+    "sha256": "a05f440e0dffc166708a3ebb36bfaa1b0f6775e91488fed4dd94c038a1824461"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-17.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-17.json",
+    "sha256": "ce0b2bdf6afb1940b9f258f587cae4f4160ec7ba59cb75cf295eb89e376f1f16"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-18.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-18.json",
+    "sha256": "35a1609d07cb30e9bb5e995478a5550bea8e75b6b16c7dea6c98aecaaf3b8acd"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-21.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-21.json",
+    "sha256": "a3161b4883cfea9e6181103395e07c5a3435534063e5382860623f4bb4935078"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-22.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-22.json",
+    "sha256": "06326cc217d13b5ebf5d3239568ff86a15d84a175a6ec4d3fe1214947eb77e10"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-23.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-23.json",
+    "sha256": "91f582936905f7a6c2331a4fdfbcc8f05b74687035d91ae68e8ce0ca7129e1cb"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-24.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-24.json",
+    "sha256": "043eb5720731526cfff822a254d44ae59cd15d6db9b6216607165f5179e29fa7"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-28.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-28.json",
+    "sha256": "04109f801cfa5338252cc675f2b567b1c2bd441759165108da84ebefc1c1f24c"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-29.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-29.json",
+    "sha256": "c6e1c4227005cc1ff4c6ad638a1dd399998583f75902abf0cf905c9a2a4b6b58"
+   },
+   {
+    "path": "<datadir>/news/numbers/2026-12-30.json",
+    "ref": "repo:kr/data/news/numbers/2026-12-30.json",
+    "sha256": "3a54a79fe78cfad51af16af6dc096b2079a757be6771558c0d24b1f8345bd008"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-06.json",
+    "ref": "repo:kr/data/telegram/2026-11-06.json",
+    "sha256": "753967fec8dc81c2441f47cf12e6aaa8bb73f19b184420e8b732d6de978eea33"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-09.json",
+    "ref": "repo:kr/data/telegram/2026-11-09.json",
+    "sha256": "5a58ecd942416a155f7d3c2271b872fdfb18130ea6d7d969661bee80618bc71a"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-10.json",
+    "ref": "repo:kr/data/telegram/2026-11-10.json",
+    "sha256": "0f8c2d321bf15e8a748659ce4f517c5e1ef89836c9648e33bb881f34bc909a50"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-11.json",
+    "ref": "repo:kr/data/telegram/2026-11-11.json",
+    "sha256": "aca0b95a1900dca576e5ed61ba2b81665367b38c5977f6167e0804b13d54c340"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-12.json",
+    "ref": "repo:kr/data/telegram/2026-11-12.json",
+    "sha256": "13a7c5b1930021a6fbd72f90751bd7ec2a9a323b4d8d5cf9f6b1a2849488e6ea"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-13.json",
+    "ref": "repo:kr/data/telegram/2026-11-13.json",
+    "sha256": "14cc94929d884021f23884d63ddea78f500d4d11d34a97342cc1d8667b75de9d"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-16.json",
+    "ref": "repo:kr/data/telegram/2026-11-16.json",
+    "sha256": "cc60613d30d571730610fe44528e644dc210cccd922b8cf9a3e300ce46eca41d"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-17.json",
+    "ref": "repo:kr/data/telegram/2026-11-17.json",
+    "sha256": "0cbd3a4624c8f3c4ea8dc166cab0f4fd3fd6caca5d7c0a3815b4bb7bb1611029"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-18.json",
+    "ref": "repo:kr/data/telegram/2026-11-18.json",
+    "sha256": "3f3bcbe0ca45b1be135bf11879edb8e62f01ffe285a7e1bd040592ca4f15f2ec"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-19.json",
+    "ref": "repo:kr/data/telegram/2026-11-19.json",
+    "sha256": "3f1c111a2d4c495992d6635901dc361599c5cb48db428dfa5ed91ad435aebba3"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-20.json",
+    "ref": "repo:kr/data/telegram/2026-11-20.json",
+    "sha256": "5252de81b5556f5438825f31b5cc63ea907e46bef8ebb97fc13b408fcc17bafe"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-23.json",
+    "ref": "repo:kr/data/telegram/2026-11-23.json",
+    "sha256": "16482374ade96cc810df33657cbd86d473696f1516523293aa0bccec85b2231a"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-24.json",
+    "ref": "repo:kr/data/telegram/2026-11-24.json",
+    "sha256": "8b937b70e53848da6fe507bbca7797313269d0be6dbf35c1bf7d19abb3a6308c"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-25.json",
+    "ref": "repo:kr/data/telegram/2026-11-25.json",
+    "sha256": "41245230bf689c31c6b2e8a8b001f8d0b2c8961bbd6d07b9c3c0d191bb0574c2"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-26.json",
+    "ref": "repo:kr/data/telegram/2026-11-26.json",
+    "sha256": "6fe4c58dbcf2ffc77d9252caaf4d461f72dd614b7fec38a968a22bced6d568a9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-27.json",
+    "ref": "repo:kr/data/telegram/2026-11-27.json",
+    "sha256": "dd9b0ec6491bf154af409988ff9f4d883f1b265598e3574ac9c569b41b0d5ba0"
+   },
+   {
+    "path": "<datadir>/telegram/2026-11-30.json",
+    "ref": "repo:kr/data/telegram/2026-11-30.json",
+    "sha256": "29cdf486dc5339bf92249f70a663e71d29ab4f10a70ff922bf3a3be130b055c3"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-01.json",
+    "ref": "repo:kr/data/telegram/2026-12-01.json",
+    "sha256": "c0f0f27c5f0eb13935f54b5fa3d8738d95fc113ce9296d3d61dbfec607a1dd97"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-02.json",
+    "ref": "repo:kr/data/telegram/2026-12-02.json",
+    "sha256": "c265527c61198483a9bda01b62238db1b084b16412166877b41d0bb2475d3948"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-03.json",
+    "ref": "repo:kr/data/telegram/2026-12-03.json",
+    "sha256": "552b50cf96b06084d22455f74a1f14e2aa943e4d463dad77e955c778b01c65ef"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-04.json",
+    "ref": "repo:kr/data/telegram/2026-12-04.json",
+    "sha256": "fca7f655d3ada2ec5e5165af910636711c54f8dad25d9aaf9cf91dc164f1fc1b"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-07.json",
+    "ref": "repo:kr/data/telegram/2026-12-07.json",
+    "sha256": "d0ad4358a79f29d3e27f3d06dbb9786d1488934c0f9f2f5224355ea965d8ae4a"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-08.json",
+    "ref": "repo:kr/data/telegram/2026-12-08.json",
+    "sha256": "586faa75763803a1843ccb88af2de7317832f1de21192f735f9195e637fa61a4"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-09.json",
+    "ref": "repo:kr/data/telegram/2026-12-09.json",
+    "sha256": "978ffba0203d36af8eab516ad02471032dfc995b8b1ea194cda1e4999aee2fe4"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-10.json",
+    "ref": "repo:kr/data/telegram/2026-12-10.json",
+    "sha256": "331131b686a40d034ac3ff9d8760ebf80da85728be737f5990fa19e2bab54c27"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-11.json",
+    "ref": "repo:kr/data/telegram/2026-12-11.json",
+    "sha256": "6443cd5d7ec41d0e553222efab5cc1d045eedba66181886e95366fb68cab87c9"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-14.json",
+    "ref": "repo:kr/data/telegram/2026-12-14.json",
+    "sha256": "4339de59f5f897b7fb2a41dfda35b97da2732bfaa5e4f1e5f689946fcf01310c"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-15.json",
+    "ref": "repo:kr/data/telegram/2026-12-15.json",
+    "sha256": "3d67984aa750929af4c412116c7c79236802d55529da593c3773e442a1663ad4"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-16.json",
+    "ref": "repo:kr/data/telegram/2026-12-16.json",
+    "sha256": "118052b252d3b65b7341da49fd91e98d47704aba8577f0049afeb7ba038e845b"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-17.json",
+    "ref": "repo:kr/data/telegram/2026-12-17.json",
+    "sha256": "4f10dddb1ed4974126dbb7452bb1a5de24e7c2cb2e72bdb639e3e6d76ad20c30"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-18.json",
+    "ref": "repo:kr/data/telegram/2026-12-18.json",
+    "sha256": "8d204d94ee497886bb192ca105454298cd388e3cef0fb64ba5ca22c673ce1db3"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-21.json",
+    "ref": "repo:kr/data/telegram/2026-12-21.json",
+    "sha256": "dd40b1478af066b938cf862c888c437f502fb7e2d6f31c4cbc7cef9b3ad131e6"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-22.json",
+    "ref": "repo:kr/data/telegram/2026-12-22.json",
+    "sha256": "c37dd0d8e88048065495c508f00d8afd7a96409854940eda411626565a248713"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-23.json",
+    "ref": "repo:kr/data/telegram/2026-12-23.json",
+    "sha256": "6e0c19c8deebb607320b73f4c4ce79fe0140a7243326f07af965af7529dc2d81"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-24.json",
+    "ref": "repo:kr/data/telegram/2026-12-24.json",
+    "sha256": "36f929bd431785be2732423e08c8a9f5927481f857ce82762b95b9a8ad663f0c"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-28.json",
+    "ref": "repo:kr/data/telegram/2026-12-28.json",
+    "sha256": "a055d0e4f879864613c5cceff73334b613a9b507c9e5cacaf8cb8af8720f25d2"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-29.json",
+    "ref": "repo:kr/data/telegram/2026-12-29.json",
+    "sha256": "561277d625e43b1840042b7550e9e6ed8ae6518dc06a37aa8758561506848b33"
+   },
+   {
+    "path": "<datadir>/telegram/2026-12-30.json",
+    "ref": "repo:kr/data/telegram/2026-12-30.json",
+    "sha256": "dc7b1163bbc146a92741fbcf030c9a5e9dfddf26d7e2dda3a18b371af6fe25e0"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W36.json",
+    "ref": "repo:kr/data/weekly/2026-W36.json",
+    "sha256": "5469d2562d3f155d4ba07648b8c78918f1b40d0b489e72bad3a32acfa73cdf7c"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W37.json",
+    "ref": "repo:kr/data/weekly/2026-W37.json",
+    "sha256": "28413910d7c247eecdb6ee4fbe6368c4c8090a04ccc108ea0092b32d8bce9c32"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W38.json",
+    "ref": "repo:kr/data/weekly/2026-W38.json",
+    "sha256": "7310027486d5cd6cd8f6ca70c7b57a0f95605da41c625e342bb39a5532288f22"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W39.json",
+    "ref": "repo:kr/data/weekly/2026-W39.json",
+    "sha256": "2a8010077101c7e7d5aaf313db1d727d69462c9c76c61b242c63cc7b594fac85"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W40.json",
+    "ref": "repo:kr/data/weekly/2026-W40.json",
+    "sha256": "352debe99586768d3c38a135fd221926aef207c42cab1a21228a6df7f3380be8"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W41.json",
+    "ref": "repo:kr/data/weekly/2026-W41.json",
+    "sha256": "aabde9086c754da739195b02e0c090577cc765b8a1d2cccf8a19bf8a7bc99143"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W42.json",
+    "ref": "repo:kr/data/weekly/2026-W42.json",
+    "sha256": "57599d0f3c98ae64a7aecaeb99449c97cdee949722abac6499177f6a17409c36"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W43.json",
+    "ref": "repo:kr/data/weekly/2026-W43.json",
+    "sha256": "a9c44182878fb864a426861512367d5d538da27b0b684d45cc83f9fe1fd18736"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W44.json",
+    "ref": "repo:kr/data/weekly/2026-W44.json",
+    "sha256": "700187ea48268bfc81b13f9642082870010e7c99a20ff742cc740be3960b654e"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W45.json",
+    "ref": "repo:kr/data/weekly/2026-W45.json",
+    "sha256": "a2508cfb240e0f72edc14492e8283333e0f6dbc7849b8010e95637cf5cbe3d89"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W46.json",
+    "ref": "repo:kr/data/weekly/2026-W46.json",
+    "sha256": "9b2053f564bd294c68e1094cb9e72c7c59d5a14c1944017d670b5a5230765e82"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W47.json",
+    "ref": "repo:kr/data/weekly/2026-W47.json",
+    "sha256": "28033665a42c3d66aae96dbc71b201e0c998a8386adf2552f1e32b5d7feb96a5"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W48.json",
+    "ref": "repo:kr/data/weekly/2026-W48.json",
+    "sha256": "de8766a5401d774672134564c506b475429601fc23ccea0fabff3c5764d30ad8"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W49.json",
+    "ref": "repo:kr/data/weekly/2026-W49.json",
+    "sha256": "445de516f240aaedcc730c222c5754be63aed46109b7baedbd5c7029392b636a"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W50.json",
+    "ref": "repo:kr/data/weekly/2026-W50.json",
+    "sha256": "8dadbe854129c70a7d8b9b072139a63f0c4c7c2a1ea81d077264b4cf957d6d58"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W51.json",
+    "ref": "repo:kr/data/weekly/2026-W51.json",
+    "sha256": "73d395aa328d26a00f6d6599e01231e50d6d6a8e7913414cf0425c01c894311d"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W52.json",
+    "ref": "repo:kr/data/weekly/2026-W52.json",
+    "sha256": "8aa7b7d54fee98eb45fea5eeb707dde5ad78f91ffb3b33b6113eb249116f9972"
+   },
+   {
+    "path": "<datadir>/weekly/2026-W53.json",
+    "ref": "repo:kr/data/weekly/2026-W53.json",
+    "sha256": "d220e6ce26c10a3ced892b6dc20b880148e60f925c727acc2f1b94d0f7e002ed"
+   },
+   {
+    "path": "<tg>/kr_telegram.json",
+    "ref": "repo:kr/data/telegram/2026-12-30.json",
+    "sha256": "dc7b1163bbc146a92741fbcf030c9a5e9dfddf26d7e2dda3a18b371af6fe25e0"
+   },
+   {
+    "path": "<stance_next>/kr_stance_next.json",
+    "ref": "repo:kr/data/kr_stance.json",
+    "sha256": "da24c93ae8ad583f561100d69f9a4391f2eb6361f958caf48d486ef8594df815"
+   },
+   {
+    "path": "<news_contested>/2026-12-30.json",
+    "ref": "repo:data/contested/kr/2026-12-30.json",
+    "sha256": "2e88aeb8678ad89ce8c8c861be9da91f1e26fbe5774887ff1906e7dab0110efd"
+   }
+  ],
+  "incomplete": false,
+  "unreadable": 0
+ },
+ "manual": "수기 대조(문장 수치 표본 등)는 자동 기록 대상이 아니다 — 이 기록에 들어 있지 않다",
+ "market": "kr",
+ "post": {
+  "blob": "fec375facc8c8e65591fe1e9b40f0c9295521ba0",
+  "path": "kr/posts/2026-12-30.html",
+  "sha256": "3f8a7f7749edf71dc1de2d6af0afe89eac6dc90ff9c12c6990f70ad768b5cff5"
+ },
+ "preservation": {
+  "note": "같은 바이트가 이 커밋의 레포 경로에 있으면 repo:<경로>, 로컬 origin/main 추적 이력의 앞 커밋에 있으면 git:<커밋>:<경로> 로 참조한다(복원 가능성 — 그 파일을 원본으로 썼다는 증거는 아니다). workspace-only 는 해시만 남는다 — 원본은 보관하지 않았다",
+  "workspace_only": 0,
+  "workspace_only_files": []
+ },
+ "repo_inputs": {
+  "digest": "9116f6737d99e5ef8b9a9d991205f6e730d3db0146146cdc092b724e48f352b8",
+  "files": 1205,
+  "paths": [
+   "scripts",
+   "config",
+   "research/kr"
+  ]
+ },
+ "summary": {
+  "blocking": [],
+  "integrity": [],
+  "not_run": [],
+  "note_format": [],
+  "note_numbers": [],
+  "publish_ok": true,
+  "status": "pass_with_warnings",
+  "verified": true,
+  "warned": [
+   "check_weight"
+  ]
+ }
+}

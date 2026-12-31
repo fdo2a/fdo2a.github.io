@@ -1,0 +1,80 @@
+{
+ "section": "kr",
+ "date": "2026-12-30",
+ "request_id": "kr-2026-12-30-6b79ebdd83f7",
+ "draft_sha": "adb6e3ce8b391b3a05728346282191ee4e5fcb33",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 6,
+ "style_candidates": 2,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 24,
+ "facts_rejected": 1,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "폐장일의 얇은 거래"
+  }
+ ],
+ "recorded_at": "2026-12-31T09:23:08Z",
+ "facts_done": true,
+ "final_sha256": "3f8a7f7749edf71dc1de2d6af0afe89eac6dc90ff9c12c6990f70ad768b5cff5",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "금리 충격보다는 한국 메모리 업체의 이익 전망을",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "한국장 시간대 위치는",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "전력망은 전기제품 업종이 올랐지만",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "연말 매매 설명을 배제할 근거가 없다",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
