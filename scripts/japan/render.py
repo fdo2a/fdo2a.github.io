@@ -111,7 +111,8 @@ def _t_yen(d):
         rows.append(['엔·달러', _c(c['usdjpy']['pct_1w'], '%'), _c(c['usdjpy']['pct_4w'], '%')])
         rows.append(['미·일 2년 금리차', _c(c['usjp2y']['chg_1w_bp'], 'bp', 1, invert=True),
                      _c(c['usjp2y']['chg_4w_bp'], 'bp', 1, invert=True)])
-    t = _table(['', '1주', '4주'], rows, '금리차가 좁혀지는데 엔·달러가 오르면 금리 밖의 힘이 환율을 움직인 것이다.')
+    caption = '엔·달러 상승은 엔화 약세를 뜻한다. 미·일 2년 금리차는 미국 금리에서 일본 금리를 뺀 값이다.'
+    t = _table(['', '1주', '4주'], rows, caption)
     if p:
         rows2 = [['레버리지 펀드 순포지션', _cv(p['lev_net'], _int(p['lev_net'])), _c(p.get('lev_net_chg'), '', 0),
                   _c(p.get('lev_net_chg_4w'), '', 0), str(p['pct_3y'])]]

@@ -137,3 +137,11 @@ def test_cftc_one_observation_has_no_invented_comparisons():
     p = C.yen_positioning(_snap(), '2026-09-08')
     html = R._t_yen(dict(core={}, positioning=p))
     assert '2026-09-08' in html and 'None' not in html and '화요일' not in html
+
+
+def test_yen_caption_explains_quotes_without_attributing_fx_moves():
+    from japan import render as R
+    core = dict(usdjpy=dict(pct_1w=1, pct_4w=2), usjp2y=dict(chg_1w_bp=-1, chg_4w_bp=-2))
+    html = R._t_yen(dict(core=core))
+    assert '금리 밖의 힘' not in html
+    assert '엔화 약세' in html and '미국 금리에서 일본 금리' in html
