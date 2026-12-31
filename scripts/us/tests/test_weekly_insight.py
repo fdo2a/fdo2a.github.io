@@ -381,3 +381,19 @@ def test_fed_weekly_change_requires_actual_comparison_dates():
     snap['fedfunds'][0]['week_ago_date'] = '2026-12-24'
     with pytest.raises(ValueError):
         I.fed_path(snap, '2026-12-24', [])
+
+
+def test_correlation_label_uses_common_observation_intervals_for_new_reports():
+    d = {'regime': {'corr': {'now': 0.53, 'prev': 0.45, 'window': 20}}}
+    old = I._t_regime(dict(d, key='2026-W51'))
+    new = I._t_regime(dict(d, key='2026-W52'))
+    assert '일간 수익률' in old
+    assert '공통 관측일 사이 변화' in new and '20개 구간' in new
+    assert '일간 수익률' not in new
+
+
+def test_us_japan_spread_row_identifies_change_in_new_reports():
+    d = {'regime': {'usjp_2y_spread_chg_bp': 1.9, 'jgb2y_bp': 7.4}}
+    assert '미·일 2년 금리차 변화' in I._t_regime(dict(d, key='2026-W52'))
+    assert 'JGB 2년 변화' in I._t_regime(dict(d, key='2026-W52'))
+    assert '미·일 2년 금리차 변화' not in I._t_regime(dict(d, key='2026-W51'))

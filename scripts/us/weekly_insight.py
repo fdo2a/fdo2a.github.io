@@ -172,7 +172,7 @@ def _corr(xs, ys):
 
 
 def stock_bond_corr(snap, end):
-    """S&P 500 일간 수익률 vs 10년물 일간 변화(bp). 최근 20일과 그 앞 20일."""
+    """공통 관측일 사이 S&P 500 수익률과 10년물 금리 변화(bp)의 상관. 각 20개 구간."""
     spx = {d: v for d, v in ((snap.get('prices') or {}).get('S&P 500') or {}).get('daily') or []}
     ten = {d: v for d, v in (snap.get('fred') or {}).get('DGS10') or []}
     days = sorted(d for d in spx if d in ten and d <= end)
@@ -486,8 +486,12 @@ def _t_regime(d):
     c = r.get('corr') or {}
     if c.get('now') is not None:
         prev = f" (직전 {c['window']}일 {c['prev']:+.2f})" if c.get('prev') is not None else ''
-        rows.append(['주가·금리 상관', f"{c['now']:+.2f}",
-                     f"대형주 지수 일간 수익률과 미 국채 장기물 일간 변화, 최근 {c['window']}일{prev}"])
+        if d.get('key', '') >= '2026-W52':
+            prev = f" (직전 {c['window']}개 구간 {c['prev']:+.2f})" if c.get('prev') is not None else ''
+            label = f"주가와 10년물 금리의 공통 관측일 사이 변화, 최근 {c['window']}개 구간{prev}"
+        else:
+            label = f"대형주 지수 일간 수익률과 미 국채 장기물 일간 변화, 최근 {c['window']}일{prev}"
+        rows.append(['주가·금리 상관', f"{c['now']:+.2f}", label])
     if r.get('growth_minus_value') is not None:
         basis = '대형주 스타일 지수' if _legacy_labels(d) else '성장주 ETF(IVW)와 가치주 ETF(IVE)'
         rows.append(['성장주 − 가치주', _c(r['growth_minus_value'], '%p'), basis])
@@ -501,8 +505,9 @@ def _t_regime(d):
                      f"{_e(r['sector_worst']['name'])} {_c(r['sector_worst']['pct'], '%')}"])
     if r.get('usjp_2y_spread_chg_bp') is not None:
         fx = '엔·달러' if _legacy_labels(d) else '달러·엔'
-        rows.append(['미·일 2년 금리차', _c(r['usjp_2y_spread_chg_bp'], 'bp', 1, invert=True),
-                     f"JGB 2년 {_c(r['jgb2y_bp'], 'bp', 1, invert=True)} · {fx} {_c(r.get('usdjpy_pct'), '%')}"])
+        jgb_label = 'JGB 2년 변화' if d.get('key', '') >= '2026-W52' else 'JGB 2년'
+        rows.append(['미·일 2년 금리차 변화' if d.get('key', '') >= '2026-W52' else '미·일 2년 금리차', _c(r['usjp_2y_spread_chg_bp'], 'bp', 1, invert=True),
+                     f"{jgb_label} {_c(r['jgb2y_bp'], 'bp', 1, invert=True)} · {fx} {_c(r.get('usdjpy_pct'), '%')}"])
     # 「일본 2년물」이라 쓰면 기간 게이트가 「2년물」을 미 국채로 읽고 값이 다르다며 막는다.
     return _table(['관계', '이번 주', '구성'], rows)
 
