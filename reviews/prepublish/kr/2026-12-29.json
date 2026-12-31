@@ -1,0 +1,48 @@
+{
+ "section": "kr",
+ "date": "2026-12-29",
+ "request_id": "kr-2026-12-29-2ce1fabc9ceb",
+ "draft_sha": "685766b50dff60aad74a9570b723b517c715315c",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 0,
+ "style_candidates": 0,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 2,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2026-12-31T11:56:11Z",
+ "facts_done": true,
+ "final_sha256": "2508b896987499570a04e4ffa475bf79cf7541b611c408a1d32d36db0f6955fa",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "문장 구조",
+   "quote": "전날 매도 압력을 다시 평가할 기준으로 정한",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "종가가 이 선을 밑돌면 코스피가 29일 기준",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
