@@ -1,0 +1,154 @@
+{
+  "코스피": {
+    "as_of": "2026-12-30",
+    "close": 5177.8,
+    "ma": {
+      "ma20": 5215.57,
+      "ma60": 5414.22,
+      "ma120": 6086.38
+    },
+    "ma_alignment": "역배열",
+    "disparity": {
+      "vs_ma20": -0.72,
+      "vs_ma60": -4.37,
+      "vs_ma120": -14.93
+    },
+    "bollinger": {
+      "upper": 5448.25,
+      "mid": 5215.57,
+      "lower": 4982.89,
+      "pct_b": 0.419,
+      "bandwidth": 0.0892
+    },
+    "ichimoku": {
+      "tenkan": 5208.01,
+      "kijun": 5177.55,
+      "senkou_a": 5194.54,
+      "senkou_b": 5879.16,
+      "cloud_top": 5879.16,
+      "cloud_bottom": 5194.54,
+      "price_vs_cloud": "below"
+    },
+    "chikou_above_price_26ago": true,
+    "swing": {
+      "high_20": 5682.55,
+      "low_20": 4862.12,
+      "high_60": 7044.67,
+      "low_60": 4586.8
+    }
+  },
+  "코스닥": {
+    "as_of": "2026-12-30",
+    "close": 779.11,
+    "ma": {
+      "ma20": 738.01,
+      "ma60": 735.57,
+      "ma120": 772.18
+    },
+    "ma_alignment": "혼조",
+    "disparity": {
+      "vs_ma20": 5.57,
+      "vs_ma60": 5.92,
+      "vs_ma120": 0.9
+    },
+    "bollinger": {
+      "upper": 772.95,
+      "mid": 738.01,
+      "lower": 703.08,
+      "pct_b": 1.088,
+      "bandwidth": 0.0947
+    },
+    "ichimoku": {
+      "tenkan": 752.34,
+      "kijun": 710.15,
+      "senkou_a": 693.05,
+      "senkou_b": 770.23,
+      "cloud_top": 770.23,
+      "cloud_bottom": 693.05,
+      "price_vs_cloud": "above"
+    },
+    "chikou_above_price_26ago": true,
+    "swing": {
+      "high_20": 779.21,
+      "low_20": 690.22,
+      "high_60": 921.73,
+      "low_60": 618.74
+    }
+  },
+  "SK하이닉스": {
+    "as_of": "2026-12-30",
+    "close": 1124000.0,
+    "ma": {
+      "ma20": 1210850.0,
+      "ma60": 1268066.67,
+      "ma120": 1502200.0
+    },
+    "ma_alignment": "역배열",
+    "disparity": {
+      "vs_ma20": -7.17,
+      "vs_ma60": -11.36,
+      "vs_ma120": -25.18
+    },
+    "bollinger": {
+      "upper": 1320084.2,
+      "mid": 1210850.0,
+      "lower": 1101615.8,
+      "pct_b": 0.102,
+      "bandwidth": 0.1804
+    },
+    "ichimoku": {
+      "tenkan": 1188000.0,
+      "kijun": 1226500.0,
+      "senkou_a": 1248000.0,
+      "senkou_b": 1489500.0,
+      "cloud_top": 1489500.0,
+      "cloud_bottom": 1248000.0,
+      "price_vs_cloud": "below"
+    },
+    "chikou_above_price_26ago": true,
+    "swing": {
+      "high_20": 1431000.0,
+      "low_20": 1101000.0,
+      "high_60": 1837000.0,
+      "low_60": 1022000.0
+    }
+  },
+  "삼성전자": {
+    "as_of": "2026-12-30",
+    "close": 176100.0,
+    "ma": {
+      "ma20": 182310.0,
+      "ma60": 201765.0,
+      "ma120": 230240.83
+    },
+    "ma_alignment": "역배열",
+    "disparity": {
+      "vs_ma20": -3.41,
+      "vs_ma60": -12.72,
+      "vs_ma120": -23.51
+    },
+    "bollinger": {
+      "upper": 196424.94,
+      "mid": 182310.0,
+      "lower": 168195.06,
+      "pct_b": 0.28,
+      "bandwidth": 0.1548
+    },
+    "ichimoku": {
+      "tenkan": 181150.0,
+      "kijun": 188600.0,
+      "senkou_a": 202000.0,
+      "senkou_b": 228500.0,
+      "cloud_top": 228500.0,
+      "cloud_bottom": 202000.0,
+      "price_vs_cloud": "below"
+    },
+    "chikou_above_price_26ago": false,
+    "swing": {
+      "high_20": 210500.0,
+      "low_20": 166700.0,
+      "high_60": 279500.0,
+      "low_60": 166700.0
+    }
+  }
+}

@@ -1037,7 +1037,6 @@
       }
     },
     "2026-12-30": {
-      "flows": {},
       "industry": {
         "방송과엔터테인먼트": 6.07,
         "소프트웨어": 5.42,
@@ -1272,7 +1271,23 @@
         "부동산",
         "디스플레이패널",
         "운송인프라"
-      ]
+      ],
+      "flows": {}
+    }
+  },
+  "_provenance": {
+    "2026-12-30": {
+      "industry": "published",
+      "top_value": "published",
+      "flows": "published_or_remote"
+    },
+    "2026-12-28": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
+    },
+    "2026-12-29": {
+      "flows.KOSPI": "next_session_observed",
+      "flows.KOSDAQ": "next_session_observed"
     }
   }
 }
