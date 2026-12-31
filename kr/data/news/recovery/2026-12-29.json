@@ -1,0 +1,92 @@
+{
+  "format": "kr-news-recovery/1",
+  "session": "2026-12-29",
+  "original_brief_commit": "73bbbb6c1f494e193b2c5fa8a821975d5914ab8a",
+  "recovered_at": "2026-12-31T11:58:23.589531+00:00",
+  "original_data_sha256": "b19d0c903a7a03829176b47b158006236e19ca298a208cf95c0e0eb436364099",
+  "recovered_data_sha256": "cbd8cdf99680946fe08dfa941db69215ba46f913ed9af4d7ba884584f61a034b",
+  "source_limitation": "원 발행 당시 기사 본문 전체 해시는 저장되지 않아 당시 판과 바이트 일치를 증명할 수 없다. 현재 원문의 저장된 발췌와 글자 수를 대조하고 수치 검사 및 독립 원문 검토를 통과한 항목만 사용했다.",
+  "articles": [
+    {
+      "guid": "011-0004697703",
+      "sha256": "fb688cf5539162583a07f22d3fdc45fcc07be54cb0872fee76d1e380acbc6ecd",
+      "url": "https://n.news.naver.com/mnews/article/011/0004697703",
+      "published": "2026-12-29T17:50:16+09:00",
+      "original_body_chars": 710,
+      "original_excerpt_sha256": "ee5da3eabf33217673ec6c2d2e774e8cd88f3cb8c06179b149e95f7a1abf70f2"
+    },
+    {
+      "guid": "469-0000974330",
+      "sha256": "d340c327de66e8da6961fd102c9ff51f1cec137ebf9939f206ae825c631fdb88",
+      "url": "https://n.news.naver.com/mnews/article/469/0000974330",
+      "published": "2026-12-29T17:52:11+09:00",
+      "original_body_chars": 835,
+      "original_excerpt_sha256": "f31c476af54f0db1cf0485619de36e4622112b55bd89373e36c7b4f2d0c14a18"
+    },
+    {
+      "guid": "018-0006432304",
+      "sha256": "019053a485b158ba889528f12564e0e30ab7d7f873df33337c74bb91447bf9fa",
+      "url": "https://n.news.naver.com/mnews/article/018/0006432304",
+      "published": "2026-12-29T15:13:08+09:00",
+      "original_body_chars": 2852,
+      "original_excerpt_sha256": "215e9ee2f423d0ed5c99dd6cc08846db51f547ef3674ad2af7762a49dea1f2a6"
+    },
+    {
+      "guid": "023-0004018116",
+      "sha256": "9848096fc21a735ad4864e483f3c41b04e7c186b7c3bd1a8b31c8d29808d022d",
+      "url": "https://n.news.naver.com/mnews/article/023/0004018116",
+      "published": "2026-12-29T13:38:10+09:00",
+      "original_body_chars": 2419,
+      "original_excerpt_sha256": "30f5871a4ecb83b4db51e8b5a1e1340396358bd8b049cdcf580fb2a91bf58e3f"
+    },
+    {
+      "guid": "003-0014411476",
+      "sha256": "b031eb1f208d211c8ea3d63ac95383511e035a415f0e33e8dd3722c15317451e",
+      "url": "https://n.news.naver.com/mnews/article/003/0014411476",
+      "published": "2026-12-29T09:49:50+09:00",
+      "original_body_chars": 1598,
+      "original_excerpt_sha256": "5eda8b1e3c40894ee699d8d9864b1bffdf80573dab94ddcd5befd9e325d1d8d5"
+    },
+    {
+      "guid": "243-0000107695",
+      "sha256": "d29638cf9be0587326e34d245347b5407fcd459bfd701728cffd83855897c4b2",
+      "url": "https://n.news.naver.com/mnews/article/243/0000107695",
+      "published": "2026-12-29T09:42:14+09:00",
+      "original_body_chars": 1305,
+      "original_excerpt_sha256": "f7235127c9ce49eecc08ae248d780b5d0a472fc497f6df7671afea7ca2cf67e6"
+    },
+    {
+      "guid": "003-0014411144",
+      "sha256": "5df4c6ecfcd01307e5e60071c0a1cd1bc97ec2794f201d060696357ea1251c30",
+      "url": "https://n.news.naver.com/mnews/article/003/0014411144",
+      "published": "2026-12-29T07:00:00+09:00",
+      "original_body_chars": 1770,
+      "original_excerpt_sha256": "59989bb50a3fe20531c0aafab30dd57526bce67dc62827e6f66a2ec46d3e25fd"
+    },
+    {
+      "guid": "015-0005370925",
+      "sha256": "aa115c942a9c2aa6ccc966dc327b5477c091277f97f5b941869e178d4de10df1",
+      "url": "https://n.news.naver.com/mnews/article/015/0005370925",
+      "published": "2026-12-29T14:54:15+09:00",
+      "original_body_chars": 1563,
+      "original_excerpt_sha256": "fca2ced73d0e73fa95f06ae61aae8fbd6e8c1e3202f3e314fa828ea491cfd237"
+    },
+    {
+      "guid": "011-0004697728",
+      "sha256": "05814ff83de544492ec07c2e0381207b436c30b53911fab23c6da22b8feddf06",
+      "url": "https://n.news.naver.com/mnews/article/011/0004697728",
+      "published": "2026-12-29T18:07:17+09:00",
+      "original_body_chars": 1058,
+      "original_excerpt_sha256": "c7c4188026b55858e71ab9dd2b3d81beb619e60e8cb2eddd4568f56ae3f2efb8"
+    },
+    {
+      "guid": "011-0004697684",
+      "sha256": "737b0a0cf4a5d4ac7dbbafb8ce792400c7c614bf62317a8e0f100e0deaaa4bc1",
+      "url": "https://n.news.naver.com/mnews/article/011/0004697684",
+      "published": "2026-12-29T17:36:17+09:00",
+      "original_body_chars": 1326,
+      "original_excerpt_sha256": "e322052560b074672aeb14835da0654d87db63b75326af1eb93b024a33b7dfa5"
+    }
+  ],
+  "body_sha256_basis": "Refetched article body, UTF-8, stripped of leading/trailing whitespace; no headline metadata."
+}
