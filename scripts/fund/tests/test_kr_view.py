@@ -128,3 +128,35 @@ def test_missing_fx_high_low_still_renders():
     s['usdkrw_intraday']['high'] = None
     a = kr_view.html(build(session=s))
     assert '원/달러 1,350.78원' in a
+
+
+def test_breadth_display_avoids_double_rounding_for_recovered_and_new_days():
+    sample = build()
+    sample['observations'][0]['breadth'] = 0.895
+    for day in ('2026-12-29', '2026-12-31', '2027-01-04'):
+        sample['report_date'] = day
+        block = kr_view.html(sample)
+        assert '미국 참조 유닛' in block
+        assert '89.5%' in block
+    for day in ('2026-12-28', '2026-12-30'):
+        sample['report_date'] = day
+        block = kr_view.html(sample)
+        assert '미국 참조 지수' in block
+        assert '90%' in block
+
+
+def test_breadth_new_format_keeps_missing_and_half():
+    sample = build()
+    sample['report_date'] = '2027-01-04'
+    sample['observations'][0]['breadth'] = 0.5
+    sample['observations'][1]['breadth'] = None
+    block = kr_view.html(sample)
+    assert '50.0%' in block and '<td>–</td>' in block
+
+
+def test_legacy_rounding_is_preserved_for_published_days():
+    sample = build()
+    sample['observations'][0]['breadth'] = 0.885
+    for day in ('2026-12-28', '2026-12-30'):
+        sample['report_date'] = day
+        assert '88%' in kr_view.html(sample)

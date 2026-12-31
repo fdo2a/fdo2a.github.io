@@ -170,15 +170,18 @@ def html(data):
             + '<div class="fk-note">원/달러는 야후 30분봉의 한국장 시간대 마지막 관측으로 서울 외환시장 '
             '공식 종가가 아니다. 금리는 현금 운용의 참고 금리이며 RP·MMF·단기채 ETF의 실제 수익률이 '
             '아니다.</div></div>') if lines else ''
+    # Keep the already-published 12/30 block byte-identical on recheck.
+    fixed_format = data['report_date'] >= '2026-12-29' and data['report_date'] != '2026-12-30'
     obs = data.get('observations') or []
     table = ''
     if obs:
         rows = ''.join(
             f'<tr><td>{escape(o["unit_name"])}</td><td>{KIND_KO[o["kind"]]}</td>'
             f'<td>{escape(o["name"])}</td>{_pct(o["change_pct"])}'
-            f'<td>{"–" if o.get("breadth") is None else format(o["breadth"] * 100, ".0f") + "%"}</td>'
+            f'<td>{"–" if o.get("breadth") is None else format(o["breadth"] * 100, ".1f" if fixed_format else ".0f") + "%"}</td>'
             f'<td>{_md(o.get("date"))}</td></tr>' for o in obs)
-        table = ('<div class="tbl-scroll"><table><thead><tr><th>미국 참조 지수</th><th>구분</th>'
+        ref_title = '미국 참조 유닛' if fixed_format else '미국 참조 지수'
+        table = (f'<div class="tbl-scroll"><table><thead><tr><th>{ref_title}</th><th>구분</th>'
                  '<th>관측</th><th>등락률</th><th>업종 내 상승 비율</th><th>기준일</th></tr></thead>'
                  f'<tbody>{rows}</tbody></table></div>'
                  '<div class="fk-note">미국 개장 전 관련 업종 관측이다. 한국 업종·종목이 미국 지수를 '
