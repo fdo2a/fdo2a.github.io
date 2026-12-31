@@ -1931,7 +1931,8 @@
    "id": "e19ac6c78304fe9192f4bb718c855757",
    "key": "kr-news:2026-12-30",
    "kind": "missing",
-   "status": "pending",
+   "sent": "2027-01-01T01:56:28.228177+09:00",
+   "status": "sent",
    "text": "[한국 뉴스 요약 실패] 2026-12-30 · 확인 필요\n일부 기사 요약이 인증 오류로 누락됐어요. 수집 상태와 구독 로그인을 확인하세요.",
    "tries": 0
   }
@@ -2020,8 +2021,8 @@
    "sig": "recovery_needed|person"
   }
  },
- "last_ok": "2027-01-01T01:16:51.084964+09:00",
- "last_seen": "db50a9434bcc43115dd7e4c5ac74d371c58bd505",
+ "last_ok": "2027-01-01T01:56:28.228177+09:00",
+ "last_seen": "e586e66babc644d2ca046bece188de2f6f0ccf7e",
  "posts": {
   "kr/posts/2026-11-09.html": {
    "first_seen": "d4d49cbce7898ba40ab343215acccd3d4c061e7d",
