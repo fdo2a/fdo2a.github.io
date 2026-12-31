@@ -403,10 +403,14 @@ def test_us_news_refresh_during_review(tmp_path, monkeypatch):
     pin = commit("data/market_data.json", "prices")
     first = commit(news, "first")
     base = commit(news, "retry")
+    for file in ("events", "disclosures", "watch"):
+        base = commit(f"thesis/data/{file}.json", "refresh")
     req = dict(REQ, pin=pin)
     assert d.compatible(req, first) and d.compatible(req, base)
     assert not d.compatible(dict(req, pin=base), first)
-    for name in ("data/market_data.json", "data/contested/us/2026-12-15.json",
+    commit("data/market_data.json", "temporary change")
+    assert not d.compatible(req, commit("data/market_data.json", "prices"))
+    for name in ("thesis/data/other.json", "data/market_data.json", "data/contested/us/2026-12-15.json",
                  "japan/data/news.json", "scripts/check_news.py", f"posts/{KEY}.html"):
         git("checkout", "-q", "--detach", base)
         assert not d.compatible(req, commit(name, "other"))
