@@ -4,7 +4,7 @@
   "original_brief_commit": "1c8a226d9969d553a82c0752279efed1bd4b760f",
   "recovered_at": "2026-12-31T11:21:26.628275+00:00",
   "original_data_sha256": "6696409eb7489f38a4fd46465a0032190e845e2b0a3a5b0ec93545e996dfe4b6",
-  "recovered_data_sha256": "524a9e2a276c4344ef67e1b5c7fe834cb2f1d000012a3e0ef1fb60d42bb9dc77",
+  "recovered_data_sha256": "1a17bd434b4c8879d505d3d3871bd0461b50d17b4f5fc2af31007bf7691bc494",
   "source_limitation": "원 발행 당시 기사 본문 전체 해시는 저장되지 않아 당시 판과 바이트 일치를 증명할 수 없다. 현재 원문의 저장된 발췌와 글자 수를 대조하고 수치 검사 및 독립 원문 검토를 통과한 항목만 사용했다.",
   "articles": [
     {
@@ -30,22 +30,6 @@
       "published": "2026-12-30T13:00:16+09:00",
       "original_body_chars": 3164,
       "original_excerpt_sha256": "2cbc467c309dc9cb56566bf9454f1977d82d3ae06c3d7521eeb712caebcb3f5f"
-    },
-    {
-      "guid": "011-0004698085",
-      "sha256": "b64eb5a6031286f59ebfea9b5fcfb0e3b68bda3131bdf489a84cbcc9f787a68f",
-      "url": "https://n.news.naver.com/mnews/article/011/0004698085",
-      "published": "2026-12-30T16:38:13+09:00",
-      "original_body_chars": 1334,
-      "original_excerpt_sha256": "a41baa60def69c6147fd58298c3faded25761e7e5c67c4665d5fc875552d25da"
-    },
-    {
-      "guid": "421-0009373202",
-      "sha256": "da9987550f91cb632e4f8dc98acf74e0f07bf0281e2102b1971134ea5ae7f2e8",
-      "url": "https://n.news.naver.com/mnews/article/421/0009373202",
-      "published": "2026-12-30T16:21:42+09:00",
-      "original_body_chars": 1005,
-      "original_excerpt_sha256": "6ad62e1ce6d47e93564b06c1fe42fb6b24e830e8f7285e448bb07c0647dc304e"
     },
     {
       "guid": "014-0005626659",
@@ -80,5 +64,9 @@
       "original_excerpt_sha256": "f44e9a88baaad5e6e9ca8e7d7f2213e76367ccb384954f01ffef0da91ef63489"
     }
   ],
-  "body_sha256_basis": "Refetched article body, UTF-8, stripped of leading/trailing whitespace; no headline metadata."
+  "body_sha256_basis": "Refetched article body, UTF-8, stripped of leading/trailing whitespace; no headline metadata.",
+  "excluded_after_editorial_review": [
+    "011-0004698085",
+    "421-0009373202"
+  ]
 }
