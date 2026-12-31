@@ -1,0 +1,56 @@
+{
+  "format": "kr-news-recovery/1",
+  "session": "2026-12-30",
+  "original_brief_commit": "1c8a226d9969d553a82c0752279efed1bd4b760f",
+  "recovered_at": "2026-12-31T11:21:26.628275+00:00",
+  "original_data_sha256": "6696409eb7489f38a4fd46465a0032190e845e2b0a3a5b0ec93545e996dfe4b6",
+  "recovered_data_sha256": "524a9e2a276c4344ef67e1b5c7fe834cb2f1d000012a3e0ef1fb60d42bb9dc77",
+  "source_limitation": "원 발행 당시 기사 본문 전체 해시는 저장되지 않아 당시 판과 바이트 일치를 증명할 수 없다. 현재 원문의 저장된 발췌와 글자 수를 대조하고 수치 검사 및 독립 원문 검토를 통과한 항목만 사용했다.",
+  "articles": [
+    {
+      "guid": "654-0000219901",
+      "body": "bodies/002.txt",
+      "sha256": "f20bc9f26b599b0653ad782d025076aeb475ef0d5f28758b9be73edae417f406"
+    },
+    {
+      "guid": "003-0014415796",
+      "body": "bodies/003.txt",
+      "sha256": "61441c800fff51de58b2325a88b686b4969a55dc906f03da2a326ed89249b21a"
+    },
+    {
+      "guid": "293-0000095604",
+      "body": "bodies/005.txt",
+      "sha256": "b33bd891300ec368d074376d23a9e1406db2164e6d4ea68bdb9407f5acd573d1"
+    },
+    {
+      "guid": "011-0004698085",
+      "body": "bodies/006.txt",
+      "sha256": "b64eb5a6031286f59ebfea9b5fcfb0e3b68bda3131bdf489a84cbcc9f787a68f"
+    },
+    {
+      "guid": "421-0009373202",
+      "body": "bodies/007.txt",
+      "sha256": "da9987550f91cb632e4f8dc98acf74e0f07bf0281e2102b1971134ea5ae7f2e8"
+    },
+    {
+      "guid": "014-0005626659",
+      "body": "bodies/008.txt",
+      "sha256": "438b80b81986b257845e7e9c6fe98358fddbd86cb3b9faefd792516bef583e66"
+    },
+    {
+      "guid": "015-0005371542",
+      "body": "bodies/009.txt",
+      "sha256": "6af1ccb2c745892cb8ba8fecbd1044e1726c3814b1db4f9684600bd49fc7c388"
+    },
+    {
+      "guid": "003-0014415698",
+      "body": "bodies/011.txt",
+      "sha256": "d4f51849d1370e22f4bc343b2550456c29ff99e025500450a8865902b6bda5fb"
+    },
+    {
+      "guid": "138-0002253791",
+      "body": "bodies/015.txt",
+      "sha256": "e0a46774280bbe50ed3865ddb8b29ac3336e381f73ac606f0f021191e8305552"
+    }
+  ]
+}
