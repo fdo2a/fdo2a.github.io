@@ -23,6 +23,10 @@ on:
     # 예약 실행은 2~5시간 늦게 올 수 있다 — 시각을 옮겨도 해결되지 않는다.
     - cron: '37 */3 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Collect KR market data']
+    branches: [main]
+    types: [completed]
 
 # 상태 브랜치 push 만. 비밀값(secrets.*)을 쓰지 않는다 — 이 파일은 AI 가 고칠 수 있는 자리다.
 permissions:

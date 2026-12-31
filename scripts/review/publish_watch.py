@@ -603,6 +603,31 @@ def _late_or_ok(st, root, tip, market, s, path, dl, now, emit=None):
     return 'late'
 
 
+def kr_news_auth_failure(st, root, tip, now):
+    """현재 수집판의 요약 인증 실패를 날짜당 한 번만 알린다."""
+    try:
+        market = json.loads(V._git(root, 'show', f'{tip}:kr/data/kr_market_data.json'))
+        day = market['report_date']
+        age = (now.astimezone(KST).date() - date.fromisoformat(day)).days
+        if not 0 <= age <= 3:
+            return
+        doc = json.loads(V._git(root, 'show', f'{tip}:kr/data/news/{day}.json'))
+        if doc.get('report_date') != day or not isinstance(doc.get('items'), list):
+            return
+        failed = any(isinstance(item, dict) and item.get('body_chars') and not item.get('summary_ko')
+                     and isinstance(item.get('summary_note'), str)
+                     and item['summary_note'].startswith('인증 실패 ') for item in doc['items'])
+        if failed:
+            paths = {f'kr/news/{day}.html', f'kr/data/news/recovery/{day}-reference.json'}
+            restored = V._git(root, 'ls-tree', '-r', '--name-only', tip, '--', *sorted(paths))
+            if paths <= set(restored.decode('utf-8').splitlines()):
+                return
+            add_event(st, 'missing', f'kr-news:{day}',
+                      f'[한국 뉴스 요약 실패] {day} · 확인 필요\n일부 기사 요약이 인증 오류로 누락됐어요. 수집 상태와 구독 로그인을 확인하세요.', now)
+    except (V.GitError, OSError, ValueError, TypeError, KeyError, AttributeError):
+        return
+
+
 def step(st, root, now, fetched, ref=REF, who=V.MAC):
     """사건을 pending 으로 쌓는다. 조회·읽기에 실패하면 기준점을 옮기지 않는다.
 
@@ -651,6 +676,7 @@ def step(st, root, now, fetched, ref=REF, who=V.MAC):
         rextra = f'{reset}|{now.date().isoformat()}'
         rid = add_event(st, 'reset', 'sys:reset', '', now, extra=rextra)      # 본문은 아래에서 채운다 — id 도 그때 다시
     st['baseline'] = False
+    kr_news_auth_failure(st, root, tip, now)
 
     # 미발행·해소 먼저 — 「해소」가 그 글의 발행 알림보다 앞에 오게
     for market, hol in cals.items():
@@ -1176,6 +1202,9 @@ def _key_label(key):
     """사건 key → 사람이 읽는 이름. 알려진 모양(글 경로·세션·sys)만 — 나머지는 고정 문구(codex 재검토 4회 #3)."""
     if V.target_of(key):
         return _short(key)
+    m = re.fullmatch(r'kr-news:(\d{4}-\d{2}-\d{2})', str(key))
+    if m and _real_date(m.group(1)):
+        return f'KR 뉴스 {int(m.group(1)[5:7])}/{m.group(1)[8:]} 요약'
     m = _SESSION_KEY.fullmatch(str(key))
     if m:
         return f'{_label(m.group(1), m.group(2))} 세션'
