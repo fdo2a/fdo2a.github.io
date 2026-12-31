@@ -177,3 +177,4 @@ def test_a_jp_weekly_bundle_ships_this_week_and_last_week_when_published(tmp_pat
     assert set(shipped(tmp_path, man)) == {f'japan/data/{KEY}.json', f'japan/data/{KEY}.news.json',
                                            f'japan/data/{PK}.json', f'japan/posts/{PK}.html'}
     assert 'lev_net_chg_4w' in text
+    assert 'prev_date' in text and 'four_back_date' in text and '화요일 기준' not in text

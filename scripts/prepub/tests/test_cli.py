@@ -492,3 +492,10 @@ def test_japan_weekly_claude_record_requires_unchanged_codex_draft(tmp_path, mon
     assert cli.main(args) == 0
     row = json.loads((tmp_path / 'repo/reviews/prepublish/jp-weekly/2026-12-11.json').read_text())
     assert (row['author'], row['reviewer']) == ('codex', 'codex')
+    manual = args + ['--jp-weekly-claude-author']
+    stamp('a' * 64)
+    assert cli.main(manual) == cli.FALLBACK
+    stamp(hashlib.sha256(article.read_bytes()).hexdigest())
+    assert cli.main(manual) == 0
+    row = json.loads((tmp_path / 'repo/reviews/prepublish/jp-weekly/2026-12-11.json').read_text())
+    assert (row['author'], row['reviewer']) == ('claude', 'codex')

@@ -792,6 +792,10 @@ def cmd_record(a):
             print('prepub: fallback wrong review model')
             return FALLBACK
         rec.update(reviewer='codex', review_model=status['review_model'])
+    jp_claude = getattr(a, "jp_weekly_claude_author", False)
+    if jp_claude and (a.section != "jp-weekly" or status.get("reviewer") != "codex"):
+        print("prepub: fallback wrong Japan weekly author or reviewer")
+        return FALLBACK
     daily_author = getattr(a, "us_codex_author", False)
     if daily_author and (a.section != "us" or status.get("reviewer") != "codex"):
         print("prepub: fallback wrong daily author or reviewer")
@@ -804,7 +808,7 @@ def cmd_record(a):
         if final != status.get("source_html_sha256"):
             print("prepub: fallback facts_unmarked — 독립 검토 후 원고가 바뀌었다")
             return FALLBACK
-        rec["author"] = "codex"
+        rec["author"] = "claude" if jp_claude else "codex"
     if isinstance(split, dict) and 'clarity' in split:
         # 덧붙이는 칸이다 — 만들다 무슨 일이 나도 지금 형식의 기록으로 내린다. 발행을 막거나 되돌리는 값이 아니다.
         try:
@@ -868,6 +872,7 @@ def main(argv=None):
     p = sub.add_parser('record')
     p.add_argument('--us-codex-author', action='store_true')
     p.add_argument('--regular-codex-author', action='store_true')
+    p.add_argument('--jp-weekly-claude-author', action='store_true')
     p.add_argument('--dir', required=True)
     p.add_argument('--html', required=True, help='실제로 올릴 파일(posts/[DATE].html) — 판정을 마친 판과 같아야 한다')
     p.add_argument('--section', required=True, choices=SECTIONS)

@@ -118,6 +118,8 @@ PushNotification `[일본 주간 막힘] <KEY> · <reason> · 다음: …`.
 python3 scripts/prepub_review.py record --dir "$JPW_DIR" --html japan/posts/<KEY>.html --section jp-weekly --date "$WD"
 ```
 
+기존 작성 경로에서 Claude가 원고를 작성했다면 위 `record` 명령에만 `--jp-weekly-claude-author`를 붙인다. 검토 후 원고를 수정했다면 새 판으로 독립 검토를 마친 뒤 기록한다.
+
 정기 Codex 작성 경로는 여기서 STEP 2 「정기 발행」 3번으로 돌아간다. 기존 작성 경로에서는 `japan/posts.json` 맨 앞에 `{key, title, headline, start_date, end_date}` 를 넣는다. 진단·뉴스 파일·`reviews/prepublish/jp-weekly/$WD.json` 과 함께 **한 커밋**으로(스냅샷은 Actions 가 커밋했다 — 넣지 않는다) `bash scripts/ci/push_with_retry.sh`. PushNotification 으로 URL 을 보낸다.
 
 ## 늦은 글 — 재시도 루틴의 `LATE <KEY>` (2026-12-03)
