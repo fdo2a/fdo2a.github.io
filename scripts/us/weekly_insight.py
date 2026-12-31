@@ -96,6 +96,7 @@ def _baseline(rows, before, bp=False):
 
 def anomalies(agg, snap):
     """그 주 움직임 ÷ 직전 52주 주간 변동성. |z| 내림차순."""
+    from us.period import precise_pct
     out = []
     start = agg['start_date']
     for group in _PRICE_GROUPS:
@@ -107,7 +108,7 @@ def anomalies(agg, snap):
             sd = _stdev(ch) if len(ch) >= MIN_WEEKS else None
             if not sd:
                 continue
-            out.append(_anom(name, group, row['pct'], '%', sd))
+            out.append(_anom(name, group, precise_pct(row, agg.get('key')), '%', sd))
     for tenor, sid in _FRED_YIELD.items():
         row = (agg.get('yields') or {}).get(tenor)
         rows = (snap.get('fred') or {}).get(sid) or []
@@ -193,6 +194,7 @@ def _jgb2y_change(snap, start, end):
 
 
 def regime(agg, snap):
+    from us.period import precise_pct
     y = agg.get('yields') or {}
     d2 = (y.get('2Y') or {}).get('chg_bp')
     d10 = (y.get('10Y') or {}).get('chg_bp')
@@ -200,7 +202,8 @@ def regime(agg, snap):
     fx = agg.get('fx') or {}
 
     def pct(g, n):
-        return (g.get(n) or {}).get('pct')
+        row = g.get(n) or {}
+        return precise_pct(row, agg.get('key'))
 
     out = {'curve': curve_regime(d2, d10) if d2 is not None and d10 is not None else None,
            'd2y_bp': d2, 'd10y_bp': d10,
@@ -211,7 +214,7 @@ def regime(agg, snap):
     out['growth_minus_value'] = round(g - v, 2) if g is not None and v is not None else None
     n, r = pct(idx, 'Nasdaq'), pct(idx, 'Russell 2000')
     out['nasdaq_minus_russell'] = round(n - r, 2) if n is not None and r is not None else None
-    sec = [(k, s['pct']) for k, s in (agg.get('sectors') or {}).items()
+    sec = [(k, precise_pct(s, agg.get('key'))) for k, s in (agg.get('sectors') or {}).items()
            if isinstance(s, dict) and s.get('pct') is not None]
     if sec:
         best, worst = max(sec, key=lambda t: t[1]), min(sec, key=lambda t: t[1])
@@ -252,8 +255,8 @@ def positioning(snap, end):
 
 
 def fed_path(snap, end, meetings):
-    effr = [v for d, v in (snap.get('fred') or {}).get('EFFR') or [] if d <= end]
-    base = effr[-1] if effr else None
+    effr = [(d, v) for d, v in (snap.get('fred') or {}).get('EFFR') or [] if d <= end]
+    base = effr[-1][1] if effr else None
     month = end[:7]
     contracts = []
     for c in snap.get('fedfunds') or []:
@@ -261,13 +264,27 @@ def fed_path(snap, end, meetings):
             continue
         row = {'month': c['month'], 'implied': round(c['implied'], 3),
                'bp_vs_effr': round((c['implied'] - base) * 100, 1)}
-        if c.get('week_ago') is not None:
+        dated = end >= '2026-12-21'
+        if dated:
+            for field in ('date', 'week_ago_date'):
+                value = c.get(field)
+                if value:
+                    if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+                        raise ValueError('Invalid Fed futures observation date')
+                    row[field] = value
+            if row.get('date', end) > end or (row.get('week_ago_date') and row.get('date') and
+                                               row['week_ago_date'] >= row['date']):
+                raise ValueError('Invalid Fed futures comparison dates')
+        if c.get('week_ago') is not None and (not dated or row.get('date') and row.get('week_ago_date')):
             row['chg_1w_bp'] = round((c['implied'] - (100 - c['week_ago'])) * 100, 1)
         contracts.append(row)
     nxt = [m for m in sorted(meetings) if m > end]
-    return {'effr': base, 'contracts': contracts,
-            'next_meeting': nxt[0] if nxt else None,
-            'following_meeting': nxt[1] if len(nxt) > 1 else None}
+    result = {'effr': base, 'contracts': contracts,
+              'next_meeting': nxt[0] if nxt else None,
+              'following_meeting': nxt[1] if len(nxt) > 1 else None}
+    if end >= '2026-12-21' and effr:
+        result['effr_date'] = effr[-1][0]
+    return result
 
 
 _BILL = re.compile(r'\d+-Week')
@@ -508,13 +525,18 @@ def _t_positioning(d):
 
 def _t_fed(d):
     f = d['fed']
+    dated = (d.get('key') or '') >= '2026-W52' and any(c.get('date') or c.get('week_ago_date') for c in f['contracts'])
     rows = [[_e(c['month']), f"{c['implied']:.3f}%", _c(c['bp_vs_effr'], 'bp', 1, invert=True),
-             _c(c.get('chg_1w_bp'), 'bp', 1, invert=True)] for c in f['contracts']]
+             _c(c.get('chg_1w_bp'), 'bp', 1, invert=True)] +
+            ([_e(c.get('date') or '—'), _e(c.get('week_ago_date') or '—')] if dated else [])
+            for c in f['contracts']]
     cap = f"실효 연방기금금리 {f['effr']:.2f}% 대비. 선물 가격에서 역산한 월평균 금리다" \
         if f.get('effr') is not None else '실효 연방기금금리를 받지 못했다'
+    if dated and f.get('effr_date'):
+        cap += f" (실효금리 기준일 {_e(f['effr_date'])})"
     if f.get('next_meeting'):
         cap += f" — 다음 FOMC {f['next_meeting']}."
-    return _table(['월물', '내재 금리', '실효금리 대비', '1주 변화'], rows, cap)
+    return _table(['월물', '내재 금리', '실효금리 대비', '1주 변화'] + (['기준일', '비교일'] if dated else []), rows, cap)
 
 
 def _t_next(d):
@@ -533,6 +555,7 @@ _PERF_GROUPS = (('주식 지수', 'indices'), ('섹터', 'sectors'), ('환율', 
 
 
 def _perf_rows(agg, g):
+    from us.period import precise_pct
     items = [(k, v) for k, v in (agg.get(g) or {}).items()
              if isinstance(v, dict) and v.get('pct') is not None]
     if g == 'sectors':
@@ -540,7 +563,7 @@ def _perf_rows(agg, g):
     labels = LABEL if _legacy_labels(agg) else {**LABEL, 'USD/JPY': '달러·엔', 'S&P 500 Growth': 'S&P 성장주 ETF(IVW)', 'S&P 500 Value': 'S&P 가치주 ETF(IVE)'}
     return [[_e(labels.get(k, k)),
              f"{v['end']:,.2f}" if isinstance(v.get('end'), (int, float)) else '—',
-             _c(v['pct'], '%')] for k, v in items]
+             _c(precise_pct(v, agg.get('key')), '%')] for k, v in items]
 
 
 def _t_performance(agg):

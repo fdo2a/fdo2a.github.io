@@ -497,3 +497,11 @@ def test_e_skips_a_contract_month_future(tmp_root):
     """W40 「브렌트 12월물도 … 4.4% 올랐다」 — 만기월물이라 원장 브렌트(+4.92%)로 칸을 만들 수 없다. E 가 요구하지 않는다."""
     e = viols(result(tmp_root, 40, on=True), '칸 없는 날짜 하루 등락')
     assert not [v for v in e if '4.4%' in v]
+
+
+def test_w52_price_slot_uses_same_precise_return_as_table(tmp_path):
+    agg = {'key': '2026-W52', 'complete': True, 'end_date': '2026-12-24',
+           'indices': {'S&P 500': {'start': 7301.330078125,
+                                  'end': 7430.93017578125, 'pct': 1.775}}}
+    fact = WF.Book(str(tmp_path), '2026-W52', agg=agg).resolve('wa:indices.S&P 500.pct')
+    assert round(fact.value, 2) == 1.78

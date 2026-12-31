@@ -341,3 +341,43 @@ def test_weekly_relationship_and_sector_labels_match_the_instruments():
         assert '달러·엔' in table and '엔·달러' not in table
     assert '대형 기술주 대 소형주' not in I._t_regime(d)
     assert '섹터 ETF' in I._t_performance(a)
+
+
+def test_performance_table_rounds_from_closes_without_double_rounding():
+    agg = {'key': '2026-W52', 'indices': {'S&P 500': {'start': 7301.330078125, 'end': 7430.93017578125, 'pct': 1.775}}}
+    [[_, _, change]] = I._perf_rows(agg, 'indices')
+    assert '+1.78%' in change
+
+
+def test_fed_table_identifies_observation_and_comparison_dates():
+    snap = {'fred': {'EFFR': [['2026-12-23', 4.14]]},
+            'fedfunds': [{'month': '2027-06', 'implied': 4.7, 'week_ago': 95.37,
+                          'date': '2026-12-23', 'week_ago_date': '2026-12-16'}]}
+    fed = I.fed_path(snap, '2026-12-24', [])
+    html = I._t_fed({'key': '2026-W52', 'fed': fed})
+    assert '2026-12-23' in html and '2026-12-16' in html
+    assert '기준일' in html and '비교일' in html
+
+
+def test_pre_w52_table_and_fed_layout_are_unchanged():
+    agg = {'key': '2026-W51', 'indices': {'S&P 500': {
+        'start': 7301.330078125, 'end': 7430.93017578125, 'pct': 1.775}}}
+    assert '+1.77%' in I._perf_rows(agg, 'indices')[0][-1]
+    fed = {'effr': 4.14, 'effr_date': '2026-12-23', 'contracts': [
+        {'month': '2027-06', 'implied': 4.7, 'bp_vs_effr': 56.0, 'chg_1w_bp': 7,
+         'date': '2026-12-23', 'week_ago_date': '2026-12-16'}]}
+    html = I._t_fed({'key': '2026-W51', 'fed': fed})
+    assert '<th>기준일</th>' not in html and '2026-12-23' not in html
+
+
+def test_fed_weekly_change_requires_actual_comparison_dates():
+    snap = {'fred': {'EFFR': [['2026-12-23', 4.14]]},
+            'fedfunds': [{'month': '2027-06', 'implied': 4.7, 'week_ago': 95.37,
+                          'date': '2026-12-23'}]}
+    fed = I.fed_path(snap, '2026-12-24', [])
+    assert 'chg_1w_bp' not in fed['contracts'][0]
+    html = I._t_fed({'key': '2026-W52', 'fed': fed})
+    assert '2026-12-23' in html and '—' in html
+    snap['fedfunds'][0]['week_ago_date'] = '2026-12-24'
+    with pytest.raises(ValueError):
+        I.fed_path(snap, '2026-12-24', [])

@@ -261,3 +261,13 @@ def test_replaying_a_past_period_uses_the_basis_of_its_own_end():
     ]
     closes, _ = series_from(rows, as_of='2026-10-09')
     assert closes['commodities']['WTI'][0] == ('2026-10-09', 91.66)
+
+
+def test_precise_pct_falls_back_when_inputs_are_missing_or_inconsistent():
+    from us.period import precise_pct
+    row = {'start': 7301.330078125, 'end': 7430.93017578125, 'pct': 1.775}
+    assert round(precise_pct(row, '2026-W52'), 2) == 1.78
+    assert precise_pct(row, '2026-W51') == row['pct']
+    assert precise_pct({'end': 10, 'pct': 3}, '2026-W52') == 3
+    assert precise_pct({'start': 100, 'end': 105, 'pct': 1}, '2026-W52') == 1
+    assert precise_pct({'start': 0, 'end': 5, 'pct': 1}, '2026-W52') == 1

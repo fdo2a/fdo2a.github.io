@@ -8,6 +8,7 @@
 """
 
 from datetime import date
+import math
 
 GROUPS = ('indices', 'sectors', 'fx', 'commodities', 'memory', 'ai_infra')
 BASKETS = ('memory', 'ai_infra')
@@ -111,6 +112,19 @@ def series_from(rows, as_of=None):
                 continue
             yields_hist.setdefault(tenor, []).append((d, float(v)))
     return closes, yields_hist
+
+
+
+def precise_pct(row, key):
+    """Use full close precision for new reports when it agrees with the saved return."""
+    stored = row.get('pct')
+    start, end = row.get('start'), row.get('end')
+    if (not isinstance(key, str) or key < '2026-W52' or
+            any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                for v in (start, end, stored)) or start == 0):
+        return stored
+    raw = (end / start - 1) * 100
+    return raw if math.isfinite(raw) and round(raw, 4) == stored else stored
 
 
 def _bounds(closes, key, span):

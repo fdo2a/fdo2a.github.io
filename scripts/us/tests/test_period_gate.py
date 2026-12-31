@@ -289,3 +289,30 @@ def test_ledger_summary_numbers_are_scoped_to_verified_fragment():
     assert check(html.replace('검토 대상 17건', '검토 대상 18건'), AGG, SC, RECAP, 'weekly', research_summary=s)
     assert check(html.replace('</main>', '<p>금은 17% 올랐다.</p></main>'), AGG, SC, RECAP, 'weekly', research_summary=s)
     assert check(html, AGG, SC, RECAP, 'weekly')
+
+
+def test_provenance_accepts_endpoint_precision_for_the_correct_asset():
+    from us.period_gate import _check_provenance
+    agg = {'key': '2026-W52', 'indices': {'S&P 500': {'start': 7301.330078125, 'end': 7430.93017578125, 'pct': 1.775},
+                       'Nasdaq': {'start': 100, 'end': 105, 'pct': 5.0}}}
+    assert not _check_provenance('S&P 500은 1.78% 올랐다.', agg)
+    assert _check_provenance('Nasdaq은 1.78% 올랐다.', agg)
+
+
+def test_provenance_rejects_double_rounded_two_decimal_return():
+    from us.period_gate import _check_provenance
+    agg = {'key': '2026-W52', 'indices': {'S&P 500': {'start': 7301.330078125,
+            'end': 7430.93017578125, 'pct': 1.775}}}
+    assert _check_provenance('S&P 500은 1.77% 올랐다.', agg)
+    assert not _check_provenance('S&P 500은 1.78% 올랐다.', agg)
+    agg['key'] = '2026-W51'
+    assert not _check_provenance('S&P 500은 1.77% 올랐다.', agg)
+
+
+def test_double_rounding_check_keeps_valid_coarse_rounding_and_longer_names():
+    from us.period_gate import _check_provenance
+    agg = {'key': '2026-W52', 'indices': {
+        'S&P 500': {'start': 100, 'end': 101.80504, 'pct': 1.805},
+        'S&P 500 Value': {'start': 100, 'end': 101.8, 'pct': 1.8}}}
+    assert not _check_provenance('S&P 500은 1.8% 올랐다.', agg)
+    assert not _check_provenance('S&P 500 Value는 1.80% 올랐다.', agg)

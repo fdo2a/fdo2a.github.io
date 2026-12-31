@@ -329,7 +329,8 @@ def _direction(agg, g, asset):
 
 def _move_text(agg, g, asset):
     row = agg[g][asset]
-    return f'{row["chg_bp"]:+.1f}bp' if g == 'yields' else f'{row["pct"]:+.2f}%'
+    from us.period import precise_pct
+    return f'{row["chg_bp"]:+.1f}bp' if g == 'yields' else f'{precise_pct(row, agg.get("key")):+.2f}%'
 
 
 def _label(asset):

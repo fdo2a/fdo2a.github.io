@@ -177,13 +177,17 @@ def _check_provenance(text, agg):
             else:
                 if row.get('pct') is None:
                     continue
-                own['%'] |= _round_variants(abs(row['pct']))
+                from us.period import precise_pct
+                own['%'] |= _round_variants(abs(precise_pct(row, (agg or {}).get('key'))))
                 for k in ('start', 'end'):
                     val = row.get(k)
                     if isinstance(val, (int, float)):
                         own['level'] |= _round_variants(abs(val))
             for m in re.finditer('|'.join(re.escape(a) for a in _aliases(group, name)),
                                  text):
+                if any(other != name and other.startswith(name) and text.startswith(other, m.start())
+                       for other in (agg.get(group) or {}) if isinstance(other, str)):
+                    continue
                 # 마침표는 소수점이기도 하다 — 뒤에 공백·끝이 올 때만 절 경계로 본다.
                 window = re.split(r'[,·。]|\.(?=\s|$)',
                                   text[m.end():m.end() + _NEAR])[0]
@@ -198,6 +202,13 @@ def _check_provenance(text, agg):
                 unit = {'%': '%', '%p': '%', 'bp': 'bp'}.get(hit.group(2), 'level')
                 # 괄호가 없으면 & 가 먼저 묶여 검사가 통째로 무력해진다.
                 mine = _round_variants(raw)
+                if group != 'yields' and unit == '%' and row.get('pct') is not None:
+                    old, exact = abs(float(row['pct'])), abs(float(precise_pct(row, (agg or {}).get('key'))))
+                    shown = hit.group(1).replace(',', '').lstrip('-')
+                    if (re.fullmatch(r'\d+\.\d{2}', shown) and round(old, 2) != round(exact, 2)
+                            and raw == round(old, 2)):
+                        v.append(f'「{name}」 등락률을 중간값에서 이중 반올림했다: {hit.group(0).strip()}')
+                        break
                 if mine & own[unit]:
                     continue
                 if group == 'yields':
@@ -328,6 +339,11 @@ def check(html, agg, scorecard, recap, span, research_summary=None, insight=None
                  '총정리 전에 원본을 확인할 것')
 
     allowed = _numbers(agg) | _numbers(scorecard or {})
+    from us.period import precise_pct
+    for group in ('indices', 'sectors', 'fx', 'commodities', 'memory', 'ai_infra'):
+        for row in ((agg or {}).get(group) or {}).values():
+            if isinstance(row, dict) and row.get('pct') is not None:
+                _add(allowed, precise_pct(row, (agg or {}).get('key')))
     # US 주간 인사이트: 코드가 계산한 진단(z·상관·포지션·선물 내재금리)도 인용 소스다.
     # 진단 파일은 스냅샷과 집계에서 결정론적으로 나오고, 작성자가 손대지 않는다.
     if insight is not None:

@@ -118,6 +118,8 @@ class Book:
         if len(k) == 3 and k[0] in PRICE:
             g, asset, f = k
             if f == 'pct':
+                from us.period import precise_pct
+                leaf = precise_pct(parents[-1], self.key)
                 return self._fact(leaf, F.PCT, True, 'wa', ('wa', g, f), asset, f)
             if f in ('start', 'end'):
                 return self._fact(leaf, level_units(g, asset), False, 'wa', ('wa', g, f), asset, f)
