@@ -1,12 +1,71 @@
 {
  "section": "jp-weekly",
  "date": "2026-12-25",
- "request_id": "jp-weekly-2026-12-25-df59491c05b0",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-31T11:49:54Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "jp-weekly-2026-12-25-7c7c4d59b166",
+ "draft_sha": "64276a4d9320c01a46299914c6d95b057cb71909",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 3,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 3,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "추가 인상을 가격에 넣는 움직임"
+  },
+  {
+   "kind": "번역투",
+   "quote": "6.2% 상승을 어느 재료에 귀속할지도 가리지 못한다"
+  }
+ ],
+ "recorded_at": "2026-12-31T12:00:15Z",
+ "facts_done": true,
+ "final_sha256": "42a509ec90af5d963c4a8e2e200f304aa799e7c62fa937cc468c82104a0d37a4",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "claude",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "2026년에는 실질임금이 늘어도 실질 소비지출이 줄었다",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "서비스 물가 둔화는 확인되지 않았다",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "금리 시점을 바꿀 만한",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "미 단기금리가 내려가면 이 해석은 약해진다",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
