@@ -232,6 +232,7 @@ def candidate(request, files):
         with TemporaryDirectory() as tmp:
             tree = Path(tmp)
             unpack(ROOT, pin, tree)
+            weekly.restore_close(ROOT, pin, tree, kind, key)
             weekly.verify(tree, kind, key, proof["as_of"], proof, html)
             if kind == "jp-weekly":
                 # The public diag command starts its calendar on Friday. Use the

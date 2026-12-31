@@ -143,6 +143,49 @@ def japan_upcoming(events, as_of):
     return result
 
 
+def restore_close(source, pin, work, kind, key):
+    """Mirror late_workspace.pin in the disposable archive, never the Git checkout."""
+    if kind != "us-weekly":
+        return
+    from scripts.ci import late_workspace as late
+    work = work.resolve()
+    data = work / "data"
+    market = data / "market_data.json"
+    agg = data / "weekly" / f"{key}.json"
+    if any(p.resolve() != p for p in (market, agg)) or (work / ".git").exists():
+        raise ValueError("Expected an isolated weekly archive")
+    end = json.loads(agg.read_bytes())["end_date"]
+    if date.fromisoformat(json.loads(market.read_bytes())["report_date"]) <= date.fromisoformat(end):
+        return
+
+    def git(*args, binary=False):
+        try:
+            return subprocess.run(["git", *args], cwd=source, capture_output=True, text=not binary,
+                                  check=True, timeout=120)
+        except subprocess.SubprocessError as exc:
+            raise ValueError("Cannot read weekly collection history") from exc
+
+    try:
+        commit = late.find_commit(end, ref=pin, git=git)
+    except late.LookupFailed as exc:
+        raise ValueError("Weekly history unavailable") from exc
+    if not commit:
+        raise ValueError("Missing complete week-end collection")
+    tree = git("ls-tree", "-z", commit, "--", "data/").stdout
+    for row in tree.split("\0"):
+        if not row:
+            continue
+        meta, name = row.split("\t", 1)
+        mode, typ, oid = meta.split()
+        path = work / name
+        if typ != "blob" or path.parent != data or late.DATED.search(path.name):
+            continue
+        if mode not in ("100644", "100755") or path.is_symlink():
+            raise ValueError("Linked week-end input")
+        if path.is_file():
+            path.write_bytes(git("cat-file", "blob", oid, binary=True).stdout)
+
+
 def prepare(work, kind, key, as_of):
     agg = validate(work, kind, key, as_of)
     if kind == "jp-weekly":

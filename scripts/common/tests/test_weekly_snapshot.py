@@ -95,6 +95,8 @@ def test_independent_assembly_must_match(monkeypatch, tmp_path, change):
 
 def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
     from scripts.ci import codex_report_replay as R, report_handoff as H
+    restored = []
+    monkeypatch.setattr(W, "restore_close", lambda *args: restored.append(args[1]))
     monkeypatch.setattr(W, "us_sources", lambda *args: "unique test source guide")
     pin = "1"*40
     monkeypatch.setattr(R, "git", lambda root, *args: STAMP if args[0] == "show" else pin)
@@ -128,6 +130,7 @@ def test_revise_and_receive_both_us_assemblies(tmp_path, monkeypatch):
              (("draft.html", 1), ("draft.html", 2), ("review.json", 2), ("review.json", 1))]
     args = (tmp_path, "us-weekly", KEY, pin, pin, proof, *(f.read_bytes() for f in files))
     assert H.verify_weekly_trial(*args) == b"corrected"
+    assert restored == [pin]*6
     original = proof["guide_sha256"]
     proof["guide_sha256"] = "substituted"
     with pytest.raises(H.Hold):
@@ -307,3 +310,39 @@ def test_diagnostic_needs_both_new_outputs(tmp_path, monkeypatch, missing):
     monkeypatch.setattr(W, "run", run)
     with pytest.raises(ValueError, match="fresh weekly output"):
         W.prepare(tmp_path, "jp-weekly", KEY, "2026-12-15T00:00:00+09:00")
+
+
+def test_late_us_week_uses_complete_close_from_pinned_history_only(tmp_path):
+    import subprocess
+    from scripts.ci.codex_report_replay import unpack
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=test", "-c", "user.email=t@example.org",
+                                        *args], cwd=tmp_path, text=True).strip()
+    def commit(day):
+        write(tmp_path/"data/market_data.json", dict(report_date=day, complete=True))
+        write(tmp_path/"data/macro_lens.json", dict(report_date=day))
+        write(tmp_path/"data/2026-12-11.json", day)
+        git("add", "data")
+        git("commit", "-qm", day)
+        return git("rev-parse", "HEAD")
+    git("init", "-q")
+    fixture(tmp_path)
+    close = commit("2026-12-11")
+    pin = commit("2026-12-14")
+    commit("2026-12-15")
+    tree = tmp_path/"work"
+    tree.mkdir()
+    unpack(tmp_path, pin, tree)
+    def restore(ref):
+        W.restore_close(tmp_path, ref, tree, "us-weekly", KEY)
+    with pytest.raises(ValueError):
+        restore(git("commit-tree", git("rev-parse", pin+"^{tree}"), "-m", "isolated"))
+    restore(pin)
+    assert (tree/"data/macro_lens.json").read_text() == git("show", close+":data/macro_lens.json")
+    assert json.loads((tree/"data/market_data.json").read_bytes())["report_date"] == "2026-12-11"
+    assert json.loads((tree/"data/2026-12-11.json").read_bytes()) == "2026-12-14"
+    assert not git("status", "--porcelain", "--", "data")
+    (tree/"data/market_data.json").unlink()
+    (tree/"data/market_data.json").symlink_to(tmp_path/"data/market_data.json")
+    with pytest.raises(ValueError):
+        restore(pin)
