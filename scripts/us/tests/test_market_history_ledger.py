@@ -73,3 +73,98 @@ def test_main_fails_on_structurally_broken_ledger_before_network(tmp_path, monke
     with pytest.raises(SystemExit) as e:
         cmd.main()
     assert e.value.code == 3
+
+
+def test_published_report_does_not_replace_market_history(tmp_path, capsys):
+    h = tmp_path / 'history'
+    h.mkdir()
+    posts = tmp_path / 'posts'
+    posts.mkdir()
+    (posts / '2026-12-22.html').write_text('published')
+    p = h / 'market.jsonl'
+    old = {'report_date': '2026-12-22', 'indices': {'S&P 500': 100},
+           'dates': {'indices': {'S&P 500': '2026-12-22'}}}
+    p.write_text(json.dumps(old) + '\n')
+    cmd.market_history(str(h), {'report_date': '2026-12-22', 'indices': {
+        'S&P 500': {'last': 99, 'date': '2026-12-22'}}}, {}, True, posts_dir=posts)
+    assert json.loads(p.read_text()) == old
+    assert '::warning::' in capsys.readouterr().out
+
+
+def test_regressed_observation_does_not_replace_same_day_row(tmp_path, capsys):
+    h = tmp_path / 'history'
+    h.mkdir()
+    p = h / 'market.jsonl'
+    old = {'report_date': '2026-12-22', 'indices': {'S&P 500': 100},
+           'dates': {'indices': {'S&P 500': '2026-12-22'}}, 'yields': {'10Y': 4.2}}
+    p.write_text(json.dumps(old) + '\n')
+    stale = {'report_date': '2026-12-22', 'indices': {'S&P 500': {'last': 90, 'date': '2026-12-21'}},
+             'yields': {'10Y': {'level': 4.2}}}
+    cmd.market_history(str(h), stale, {}, True, posts_dir=tmp_path / 'posts')
+    assert json.loads(p.read_text()) == old
+    assert '::warning::' in capsys.readouterr().out
+
+
+def test_missing_yields_does_not_replace_existing_yields(tmp_path, capsys):
+    h = tmp_path / 'history'
+    h.mkdir()
+    p = h / 'market.jsonl'
+    old = {'report_date': '2026-12-22', 'yields': {'10Y': 4.2}}
+    p.write_text(json.dumps(old) + '\n')
+    cmd.market_history(str(h), {'report_date': '2026-12-22', 'yields': {}}, {}, True,
+                       posts_dir=tmp_path / 'posts')
+    assert json.loads(p.read_text()) == old
+    assert '::warning::' in capsys.readouterr().out
+
+
+def test_unpublished_newer_observation_replaces_previous_row(tmp_path):
+    h = tmp_path / 'history'
+    h.mkdir()
+    p = h / 'market.jsonl'
+    old = {'report_date': '2026-12-22', 'indices': {'S&P 500': 90},
+           'dates': {'indices': {'S&P 500': '2026-12-21'}}}
+    p.write_text(json.dumps(old) + '\n')
+    fresh = {'report_date': '2026-12-22', 'indices': {'S&P 500': {'last': 100, 'date': '2026-12-22'}}}
+    cmd.market_history(str(h), fresh, {}, True, posts_dir=tmp_path / 'posts')
+    row = json.loads(p.read_text())
+    assert row['indices']['S&P 500'] == 100
+    assert row['dates']['indices']['S&P 500'] == '2026-12-22'
+
+
+def test_published_row_still_backfills_yield_cut(tmp_path):
+    h = tmp_path / 'history'
+    h.mkdir()
+    posts = tmp_path / 'posts'
+    posts.mkdir()
+    (posts / '2026-12-22.html').write_text('published')
+    p = h / 'market.jsonl'
+    p.write_text(json.dumps({'report_date': '2026-12-22', 'yields': {'10Y': 4.2}}) + '\n')
+    ledger = {'2026-12-22': {'tenors': {t: {'value': 4.8} for t in ('2Y','5Y','10Y','30Y')}}}
+    cmd.market_history(str(h), {'report_date': '2026-12-22', 'yields': {}}, ledger, True, posts_dir=posts)
+    row = json.loads(p.read_text())
+    assert row['yields']['10Y'] == 4.2
+    assert row['cut_1600']['yields']['10Y'] == 4.8
+
+
+def test_published_report_with_missing_row_warns_without_inserting(tmp_path, capsys):
+    h = tmp_path / 'history'
+    h.mkdir()
+    posts = tmp_path / 'posts'
+    posts.mkdir()
+    (posts / '2026-12-22.html').write_text('published')
+    cmd.market_history(str(h), {'report_date': '2026-12-22', 'indices': {
+        'S&P 500': {'last': 99, 'date': '2026-12-22'}}}, {}, True, posts_dir=posts)
+    assert not (h / 'market.jsonl').exists()
+    assert '::warning::' in capsys.readouterr().out
+
+
+def test_missing_asset_does_not_erase_existing_price(tmp_path, capsys):
+    h = tmp_path / 'history'
+    h.mkdir()
+    p = h / 'market.jsonl'
+    old = {'report_date': '2026-12-22', 'commodities': {'WTI': 80.0, 'Gold': 2000.0}}
+    p.write_text(json.dumps(old) + '\n')
+    data = {'report_date': '2026-12-22', 'commodities': {'Gold': {'last': 2000, 'date': '2026-12-22'}}}
+    cmd.market_history(str(h), data, {}, True, posts_dir=tmp_path / 'posts')
+    assert json.loads(p.read_text()) == old
+    assert 'price names missing' in capsys.readouterr().out

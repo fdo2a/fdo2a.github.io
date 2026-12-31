@@ -9,7 +9,7 @@ Schema is identical to the inline scripts in .claude/agents/brief-data-collector
 plus top-level report_date / complete / missing / source fields used by the
 orchestrator's completeness gate.
 """
-import argparse, datetime, json, os, ssl, sys, time, urllib.request, warnings
+import argparse, datetime, json, os, re, ssl, sys, time, urllib.request, warnings
 
 warnings.filterwarnings('ignore')
 
@@ -1541,19 +1541,40 @@ def close_check_step(hdir, data, bars, repo='.'):
         print(f'::warning::이력 종가 비교를 돌리지 못했다: {str(e)[:160]}')
 
 
-def market_history(hdir, data, ledger, ledger_ok, bond_closed=(), equity_closed=()):
+def market_history(hdir, data, ledger, ledger_ok, bond_closed=(), equity_closed=(), posts_dir=None):
     """시세 이력(`history/market.jsonl`) 한 행 + 국채 16:00 컷 소급.
 
     국채 원장이 깨진 회차(`ledger_ok` 거짓)는 이력을 건드리지 않는다 — 국채가 빈 행으로 이미 있는 그날 행을
     덮거나(--force 재수집), 임시로 다시 채운 CNBC 값으로 옛 행을 소급하면 주간 집계가 바뀐다(codex 구현 검토 4회).
+    발행된 날, 관측일 후퇴, 기존 가격·금리의 누락은 기존 행을 보존하고 경고한다.
     """
-    from us.history import append_jsonl, backfill_yield_cut, market_record
+    from us.history import MARKET_GROUPS, append_jsonl, backfill_yield_cut, market_record, read_jsonl
     path = os.path.join(hdir, 'market.jsonl')
     if not ledger_ok:
         print('history: market.jsonl untouched (yields ledger corrupt)', file=sys.stderr)
         return
-    if append_jsonl(path, market_record(data), upsert=True):
-        print(f"history: appended {data.get('report_date')} to market.jsonl")
+    row = market_record(data)
+    day = row.get('report_date')
+    previous = next((r for r in read_jsonl(path) if r.get('report_date') == day), None)
+    published = (posts_dir is not None and isinstance(day, str) and
+                 re.fullmatch(r'\d{4}-\d{2}-\d{2}', day) and
+                 os.path.isfile(os.path.join(posts_dir, day + '.html')))
+    regressed = previous and any(
+        isinstance(old, str) and isinstance(new, str) and new < old
+        for group, names in (previous.get('dates') or {}).items()
+        for name, old in names.items()
+        if (new := ((row.get('dates') or {}).get(group) or {}).get(name)) is not None
+    )
+    lost_yields = previous and not set(previous.get('yields') or {}) <= set(row.get('yields') or {})
+    lost_prices = previous and any(
+        not set(previous.get(group) or {}) <= set(row.get(group) or {}) for group in MARKET_GROUPS
+    )
+    reason = ('published' if published else 'observation regressed' if regressed else
+              'price names missing' if lost_prices else 'yields missing' if lost_yields else '')
+    if reason:
+        print(f'::warning::history: retained {day} ({reason})')
+    elif append_jsonl(path, row, upsert=True):
+        print(f"history: appended {day} to market.jsonl")
     nb = backfill_yield_cut(path, ledger, bond_closed=bond_closed, equity_closed=equity_closed)
     if nb:
         print(f"history: 16:00 ET yields cut back-filled on {nb} older rows")
@@ -1956,7 +1977,8 @@ def main():
         # 어제 저장한 종가 ↔ 오늘 받은 같은 날짜 일봉(알림만 — 막지 않는다). 오늘 행을 쓰기 전에 본다
         close_check_step(hdir, data, daily_bars)
         # 시세 원장이 먼저다 — 기간 집계가 이 행을 읽는다.
-        market_history(hdir, data, ledger, ledger_ok, bond_closed, equity_closed)
+        market_history(hdir, data, ledger, ledger_ok, bond_closed, equity_closed,
+                       posts_dir=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'posts'))
         for name, fn, out in (('macro.json', macro_record, 'macro.jsonl'),):
             src = os.path.join(args.outdir, name)
             if not os.path.exists(src):

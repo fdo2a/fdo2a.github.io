@@ -131,8 +131,8 @@ def append_jsonl(path, record, key='report_date', upsert=False):
     """Returns True if written, False if a row with the same key already existed.
 
     `upsert=True` 면 같은 키의 행을 **덮어쓴다**. 시세 원장이 그 경우다 — 수집
-    워크플로가 하루 두 번 돌고 발행본은 마지막 실행의 스냅샷으로 나가므로, 선착순으로
-    두면 원장이 첫 실행 값을 들고 발행본과 갈린다(2026-08-30 codex 검토).
+    워크플로가 하루 두 번 돌므로 발행 전에는 최신 스냅샷을 받아야 한다. 수집기의
+    market_history가 발행 이후 또는 관측일 후퇴·값 누락일 때는 갱신을 막는다.
     판단 이력(stance·macro)은 선착순 그대로다 — 그날 책은 하나뿐이다.
     """
     val = record.get(key)
