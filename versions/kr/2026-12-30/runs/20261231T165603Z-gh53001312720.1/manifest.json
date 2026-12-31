@@ -1,0 +1,380 @@
+{
+  "market": "kr",
+  "trade_date": "2026-12-30",
+  "run_id": "20261231T165603Z-gh53001312720.1",
+  "mode": "enforce",
+  "collected_at_utc": "2026-12-31T16:56:03+00:00",
+  "collected_at_kst": "2027-01-01T01:56:03+09:00",
+  "trigger": "schedule",
+  "published_on_remote": true,
+  "publish_commit": "1c8a226d9969d553a82c0752279efed1bd4b760f",
+  "frozen": true,
+  "would_freeze": false,
+  "changes": [
+    {
+      "status": "M",
+      "path": "kr/data/_collect_status.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/bok/events.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_econ.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_flows.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_fund_view.html"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_fund_view.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_industry.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_market_data.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_movers.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_session.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_stance_eval.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_stock_moves.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/kr_top_value.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/news/2026-12-30.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/news/numbers/2026-12-30.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/telegram/2026-12-30.json"
+    },
+    {
+      "status": "M",
+      "path": "kr/data/weekly/2026-W53.json"
+    }
+  ],
+  "files": {
+    "kr/assets/kr_charts_2026-12-30.png": "b064982e20053368e323e6b22a6512512a2cab488c29cfc062e293f4bf474c6c",
+    "kr/data/_collect_status.json": "7babb825f5497827b62aa8dcf5d6da985dad307c5bce42d0c7633afd7c608fb3",
+    "kr/data/history/kr_market.jsonl": "c10a4b83bddee890a9bf1fe5891bcd9991966f8c386480d357143f3817ac07e3",
+    "kr/data/kr_charts_manifest.json": "5196cbf9f6b7e5ce4f1cfb4ff420cda65946073ca7d14f2bd5d9c42bc15027b4",
+    "kr/data/kr_econ.json": "d93abee4face612ec25de94d381796246c6f1c65c95102405345cb4fabca7415",
+    "kr/data/kr_flows.json": "7c4182b6ca9c6a488b6e62aa93e7e7dfec3a01bf401dd22bfb8a1656fa755cb9",
+    "kr/data/kr_flows_intraday.json": "ab8fe6f69bc1d33a5335d5ac29321c1da3fa26d73f65e3b41f4959f4fd6ca2b8",
+    "kr/data/kr_fund_view.html": "1dc5da50420c57aabc23a3b9968061bed56a73e9d4a7901efc00d346ef7405ba",
+    "kr/data/kr_fund_view.json": "0fd198578c7c92a32e243dc4024c991c6b077477d9b0dede7b9be86cb4e3832f",
+    "kr/data/kr_index_etf.json": "af9305cf76612d72a97c2caf66e02cccbd1d1f69f3296f532f0fa7fc7ef8b3a2",
+    "kr/data/kr_industry.json": "7d4e40b6162e6a21443e924f213ddb0bb187f12d0aa6d4245cde85b0a5780939",
+    "kr/data/kr_intraday.json": "e08f2ffb8ae7a2f314669e91fa54c16b19a6596390e087831bd77d10f5bab6b1",
+    "kr/data/kr_market_data.json": "65d1a07880617e116f74640e8b373c99719a4d17e51ce4db3078776dfafea10f",
+    "kr/data/kr_movers.json": "07ee4fca0f7f6e8e1f906a38308c0f367726b462a091e004fc55856807f859a0",
+    "kr/data/kr_program.json": "f4e9ba2fe1eacef0815dd13217fc82f6f03f965f6cc7e8d468032230b3617b40",
+    "kr/data/kr_sector.html": "19e3823087b3381955a1055e06dc5683c843ef8c9beb964c7ff9bf2f69891a66",
+    "kr/data/kr_sector.json": "4aeff40095ba9c38a17e1b86da26356bcd9e130d46ca782567cba2bb6ede9155",
+    "kr/data/kr_session.json": "03fbdc89dffd835d3a6de0d4048fc89700417e1913f8003a1fce6523d516af4d",
+    "kr/data/kr_stance.json": "da24c93ae8ad583f561100d69f9a4391f2eb6361f958caf48d486ef8594df815",
+    "kr/data/kr_stance_eval.json": "b1dc9e949a49b9ccc38adc216c9ce59a41c485b4234af3d68b17161950287102",
+    "kr/data/kr_stock_moves.json": "63bfdd7c6af3ab4718062fccd8b9677ce9ff037fe2e0dde13bda6f84ebeba7e4",
+    "kr/data/kr_technical.json": "6e04a6e72bd4affaa64b11cf463ffd270a2ba2f6c8f47470e4b2424e183059c3",
+    "kr/data/kr_theme.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "kr/data/kr_top_value.json": "b92e113970cfda366013b3e80481522c8056a60f1115f03f78218668ad98a0e0",
+    "kr/data/news/2026-12-30.json": "c2b77e9518660e8784be3223e3b54387f50b645ab65b71bd98f3ea0fbdab7269",
+    "kr/data/news/numbers/2026-12-30.json": "e4cc8b7d9de88f6be38cbf235ffec13358efe21b020cbaf51d84963392cd92db",
+    "kr/data/telegram/2026-12-30.json": "55cd7367ca37a0f5275ea3b752e306d9244f8dff24d3ce2e0dab17d8cf10993b",
+    "kr/data/weekly/2026-W53.json": "697834282d82735ef36b4841eddc9be07a58855a7abfd7e6a8ef7dffc7d081cc"
+  },
+  "field_status": {
+    "asia_peers.닛케이": "ok",
+    "asia_peers.항셍": "ok",
+    "asia_peers.상해종합": "ok",
+    "asia_peers.대만가권": "ok",
+    "technical.코스피": "ok",
+    "technical.코스닥": "ok",
+    "technical.SK하이닉스": "ok",
+    "technical.삼성전자": "ok",
+    "stock_moves": "n=59 after_midnight",
+    "index_pct.KOSPI": "ok",
+    "index_pct.KOSDAQ": "ok",
+    "index_pct.mode": "warn/ok",
+    "flows.KOSPI": "ok",
+    "flows.KOSDAQ": "ok",
+    "top_value": "rows=2504/dash=305/bad=0"
+  },
+  "diff_vs_published": {
+    "kr/data/_collect_status.json": {
+      "class": "changed",
+      "keys_changed": [
+        "files",
+        "run",
+        "run_id",
+        "stamped_at"
+      ]
+    },
+    "kr/data/kr_econ.json": {
+      "class": "changed",
+      "keys_changed": [
+        "collect",
+        "expectations",
+        "series"
+      ]
+    },
+    "kr/data/kr_flows.json": {
+      "class": "changed",
+      "keys_changed": [
+        "KOSDAQ",
+        "KOSPI",
+        "collect"
+      ]
+    },
+    "kr/data/kr_fund_view.html": {
+      "class": "changed"
+    },
+    "kr/data/kr_fund_view.json": {
+      "class": "changed",
+      "keys_changed": [
+        "cash_rates",
+        "collect",
+        "generated_at",
+        "observations",
+        "source_dates",
+        "us_futures"
+      ]
+    },
+    "kr/data/kr_industry.json": {
+      "class": "changed",
+      "rows_changed": 61,
+      "rows_total": 60,
+      "examples": [
+        "IT서비스",
+        "가구",
+        "가정용기기와용품",
+        "가정용품",
+        "건강관리기술",
+        "건강관리업체및서비스",
+        "건강관리장비와용품",
+        "건축자재",
+        "건축제품",
+        "게임엔터테인먼트",
+        "광고",
+        "교육서비스",
+        "기계",
+        "기타금융",
+        "다각화된소비자서비스",
+        "도로와철도운송",
+        "디스플레이장비및부품",
+        "디스플레이패널",
+        "레저용장비와제품",
+        "무선통신서비스"
+      ]
+    },
+    "kr/data/kr_market_data.json": {
+      "class": "changed",
+      "keys_changed": [
+        "checks",
+        "collect"
+      ]
+    },
+    "kr/data/kr_movers.json": {
+      "class": "changed",
+      "keys_changed": [
+        "collect",
+        "groups"
+      ]
+    },
+    "kr/data/kr_session.json": {
+      "class": "changed",
+      "keys_changed": [
+        "collect",
+        "us_futures_during_kr",
+        "us_prev"
+      ]
+    },
+    "kr/data/kr_stance_eval.json": {
+      "class": "changed",
+      "keys_changed": [
+        "collect",
+        "level",
+        "note",
+        "prior_date",
+        "prior_thesis"
+      ]
+    },
+    "kr/data/kr_stock_moves.json": {
+      "class": "changed",
+      "rows_changed": 60,
+      "rows_total": 58,
+      "examples": [
+        "HD현대에너지솔루션",
+        "HD현대일렉트릭",
+        "HD현대중공업",
+        "HMM",
+        "KB금융",
+        "LG씨엔에스",
+        "LG에너지솔루션",
+        "LG이노텍",
+        "LG전자",
+        "LG화학",
+        "LIG디펜스앤에어로스페이스",
+        "LS ELECTRIC",
+        "LS에코에너지",
+        "NAVER",
+        "OCI홀딩스",
+        "POSCO홀딩스",
+        "SK",
+        "SK스퀘어",
+        "SK이노베이션",
+        "SK이터닉스"
+      ]
+    },
+    "kr/data/kr_top_value.json": {
+      "class": "changed",
+      "rows_changed": 8,
+      "rows_total": 10,
+      "examples": [
+        "LG씨엔에스",
+        "SK스퀘어",
+        "SK하이닉스",
+        "삼성SDI",
+        "삼성에스디에스",
+        "삼성전기",
+        "삼성전자",
+        "삼성전자우"
+      ]
+    },
+    "kr/data/news/2026-12-30.json": {
+      "class": "changed",
+      "keys_changed": [
+        "dropped",
+        "harvested",
+        "items",
+        "notes",
+        "region_filter"
+      ]
+    },
+    "kr/data/news/numbers/2026-12-30.json": {
+      "class": "changed",
+      "keys_changed": [
+        "items"
+      ]
+    },
+    "kr/data/telegram/2026-12-30.json": {
+      "class": "changed",
+      "keys_changed": [
+        "channels",
+        "collect",
+        "collected_utc",
+        "items",
+        "stats"
+      ]
+    },
+    "kr/data/weekly/2026-W53.json": {
+      "class": "changed",
+      "keys_changed": [
+        "_sessions",
+        "daily",
+        "industry",
+        "top_value"
+      ]
+    }
+  },
+  "checks": {
+    "index_pct": {
+      "mode": "warn",
+      "config_status": "ok",
+      "KOSPI": {
+        "status": "ok",
+        "naver_pct": -1.16,
+        "derived_pct": -1.1576,
+        "prev_close": 5238.44,
+        "prev_source": "basic",
+        "integ_prev": 5238.44,
+        "matched": true,
+        "cross_note": false
+      },
+      "KOSDAQ": {
+        "status": "ok",
+        "naver_pct": 2.27,
+        "derived_pct": 2.2722,
+        "prev_close": 761.8,
+        "prev_source": "basic",
+        "integ_prev": 761.8,
+        "matched": true,
+        "cross_note": false
+      }
+    },
+    "flows": {
+      "KOSPI": {
+        "state": "ok",
+        "faults": []
+      },
+      "KOSDAQ": {
+        "state": "ok",
+        "faults": []
+      }
+    },
+    "top_value": {
+      "rows": 2504,
+      "dash": 305,
+      "bad": 0,
+      "dash_top100": 0,
+      "positive_rows": 10
+    }
+  },
+  "stored": {
+    "kr/data/_collect_status.json": "copied",
+    "kr/data/history/kr_market.jsonl": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_charts_manifest.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_econ.json": "copied",
+    "kr/data/kr_flows.json": "copied",
+    "kr/data/kr_flows_intraday.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_fund_view.html": "copied",
+    "kr/data/kr_fund_view.json": "copied",
+    "kr/data/kr_index_etf.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_industry.json": "copied",
+    "kr/data/kr_intraday.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_market_data.json": "copied",
+    "kr/data/kr_movers.json": "copied",
+    "kr/data/kr_program.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_sector.html": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_sector.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_session.json": "copied",
+    "kr/data/kr_stance.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_stance_eval.json": "copied",
+    "kr/data/kr_stock_moves.json": "copied",
+    "kr/data/kr_technical.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_theme.json": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb",
+    "kr/data/kr_top_value.json": "copied",
+    "kr/data/news/2026-12-30.json": "copied",
+    "kr/data/news/numbers/2026-12-30.json": "copied",
+    "kr/data/telegram/2026-12-30.json": "copied",
+    "kr/data/weekly/2026-W53.json": "copied",
+    "kr/assets/kr_charts_2026-12-30.png": "remote@e362ad0e14534c3d7034e0f12a5449f52b25dbdb"
+  }
+}
