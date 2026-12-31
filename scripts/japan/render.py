@@ -19,6 +19,7 @@ NEWS_TITLE = '이번 주 뉴스'
 PLACEHOLDERS = {'core': ('core',), 'curve': ('curve',), 'yen': ('yen',), 'flows': ('flows',),
                 'equity': ('equity',), 'scenario': ('signals',), 'next': ('next',)}
 BRAND = 'Japan Market Weekly'
+YEN_CAPTION_FROM = '2026-W52'
 
 _SEC = re.compile(r'<section\b[^>]*\bdata-section="([a-z]+)"[^>]*>(.*?)</section>', re.S)
 _H2 = re.compile(r'<h2\b[^>]*>(.*?)</h2>', re.S)
@@ -112,6 +113,9 @@ def _t_yen(d):
         rows.append(['미·일 2년 금리차', _c(c['usjp2y']['chg_1w_bp'], 'bp', 1, invert=True),
                      _c(c['usjp2y']['chg_4w_bp'], 'bp', 1, invert=True)])
     caption = '엔·달러 상승은 엔화 약세를 뜻한다. 미·일 2년 금리차는 미국 금리에서 일본 금리를 뺀 값이다.'
+    # Reproduce the archived table bytes when replaying earlier issues.
+    if d.get('key', YEN_CAPTION_FROM) < YEN_CAPTION_FROM:
+        caption = '금리차가 좁혀지는데 엔·달러가 오르면 금리 밖의 힘이 환율을 움직인 것이다.'
     t = _table(['', '1주', '4주'], rows, caption)
     if p:
         rows2 = [['레버리지 펀드 순포지션', _cv(p['lev_net'], _int(p['lev_net'])), _c(p.get('lev_net_chg'), '', 0),

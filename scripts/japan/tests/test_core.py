@@ -143,5 +143,8 @@ def test_yen_caption_explains_quotes_without_attributing_fx_moves():
     from japan import render as R
     core = dict(usdjpy=dict(pct_1w=1, pct_4w=2), usjp2y=dict(chg_1w_bp=-1, chg_4w_bp=-2))
     html = R._t_yen(dict(core=core))
+    assert '금리 밖의 힘' in R._t_yen(dict(core=core, key='2026-W51'))
+    for key in ('2026-W52', '2027-W01'):
+        assert R._t_yen(dict(core=core, key=key)) == html
     assert '금리 밖의 힘' not in html
     assert '엔화 약세' in html and '미국 금리에서 일본 금리' in html
