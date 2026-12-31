@@ -448,3 +448,60 @@ def test_correction_keeps_original_collection_when_only_thesis_changed(monkeypat
     with pytest.raises(Hold, match="checked original"):
         d.start(tmp_path/"candidate", KEY, "cycle", None, tmp_path, tmp_path,
                 retry=tmp_path if retry else None, failed=failed)
+
+
+def test_kr_publication_during_us_review(tmp_path, monkeypatch):
+    from scripts.us.archives import merge_sitemap
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(wire, "ROOT", tmp_path)
+    monkeypatch.setattr(d, "ROOT", tmp_path)
+    def commit(files):
+        for name, data in files.items():
+            path = tmp_path / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(data if isinstance(data, str) else json.dumps(data))
+        wire.git("add", ".")
+        wire.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "test")
+        return wire.git("rev-parse", "HEAD")
+
+    wire.git("init", "-q")
+    old = merge_sitemap("", ["https://fdo2a.github.io/posts/old.html"], KEY)
+    req = dict(REQ, pin=commit({"sitemap.xml": old}))
+    post = f"kr/posts/{KEY}.html"
+    url = "https://fdo2a.github.io/" + post
+    digest = sha256(b"approved").hexdigest()
+    files = {post: "approved", "kr/posts.json": [dict(date=KEY)],
+             f"reviews/prepublish/kr/{KEY}.json": dict(section="kr", date=KEY, state="reviewed",
+                                                       facts_done=True, final_sha256=digest),
+             f"verification/kr/{KEY}.json": dict(market="kr", date=KEY, post=dict(path=post, sha256=digest),
+                                                 summary=dict(verified=True, publish_ok=True)),
+             "sitemap.xml": merge_sitemap(old, [url], KEY)}
+    for extra in ({"sitemap.xml": old}, {"sitemap.xml": merge_sitemap(old, [url, "extra"], KEY)},
+                  {"sitemap.xml": files["sitemap.xml"].replace("old", "edit")}, {post: "changed"},
+                  {"data/market_data.json": "price"}, {"thesis/data/watch.json": "mixed"}):
+        wire.git("checkout", "-q", "--detach", req["pin"])
+        assert not d.compatible(req, commit(files | extra))
+    wire.git("checkout", "-q", "--detach", req["pin"])
+    base = commit(files)
+    assert d.compatible(req, base)
+    assert d.compatible(req, commit({"thesis/data/watch.json": "refresh"}))
+    assert not d.compatible(req, commit({post: "revised"}))
+    wire.git("checkout", "-q", "--detach", base)
+    news = f"kr/news/{KEY}.html"
+    second = commit({news: "approved", "kr/news.json": [dict(date=KEY)],
+                     f"reviews/prepublish/kr-news/{KEY}.json": dict(section="kr-news", date=KEY,
+                         state="reviewed", facts_done=True, final_sha256=digest),
+                     "sitemap.xml": merge_sitemap(files["sitemap.xml"], ["https://fdo2a.github.io/" + news], KEY)})
+    assert d.compatible(req, second)
+    tree = wire.git("rev-parse", second+"^{tree}")
+    merge = wire.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                     "commit-tree", tree, "-p", base, "-p", second, "-m", "merge")
+    assert not d.compatible(req, merge)
+    assert not d.compatible(dict(req, pin="0"*40), base)
+    wire.git("checkout", "-q", "--detach", req["pin"])
+    (tmp_path / "sitemap.xml").write_text("staged US sitemap")
+    wire.git("add", "sitemap.xml")
+    with pytest.raises(Hold):
+        d.regular.fast_forward(req["pin"], req["pin"], base)
+    assert wire.git("show", ":sitemap.xml") == "staged US sitemap"

@@ -12,7 +12,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.ci import regular_delivery as regular, report_handoff as H, us_daily_snapshot as daily, weekly_delivery as wire
+from scripts.ci import report_recovery, regular_delivery as regular, report_handoff as H, us_daily_snapshot as daily, weekly_delivery as wire
 from scripts.ci.codex_report_replay import report_path, unpack
 from scripts.ci.news_snapshot import _git
 from scripts.ci.report_handoff import Hold
@@ -118,22 +118,44 @@ def confirm(day, expected, read):
         raise Hold("Missing US approval or verification record")
 
 
+def kr_publication(parent, commit, paths):
+    posts = [p for p in paths if re.fullmatch(r"kr/(?:posts|news)/[0-9-]+[.]html", p)]
+    if len(posts) != 1 or "sitemap.xml" not in paths:
+        return False
+    post = posts[0]
+    day = Path(post).stem
+    kind = "kr-news" if post.startswith("kr/news/") else "kr"
+    if report_recovery.inspect("kr-" + day, commit) != [kind]:
+        return False
+    before = _git(ROOT, "show", parent + ":sitemap.xml")
+    after = _git(ROOT, "show", commit + ":sitemap.xml")
+    prefix = b"  <url><loc>https://fdo2a.github.io/" + post.encode() + b"</loc><lastmod>"
+    entry = re.search(re.escape(prefix) + rb"[0-9]{4}-[0-9]{2}-[0-9]{2}</lastmod></url>\n", after)
+    return bool(entry and post.encode() not in before and after.replace(entry[0], b"", 1) == before)
+
+
 def compatible(req, remote):
-    """Only independent news and thesis collection may advance during US review."""
-    pin = req["pin"]
-    if remote == pin:
+    """Check every intervening commit, including changes later reverted."""
+    parent = req["pin"]
+    if parent == remote:
         return True
-    paths = [f"data/contested/us/{req['key']}.json", "thesis/data/disclosures.json",
-             "thesis/data/events.json", "thesis/data/watch.json"]
-    changed = wire.git("diff", "--no-renames", "--name-only", pin, remote).splitlines()
-    if not changed or not set(changed).issubset(paths):
+    independent = {f"data/contested/us/{req['key']}.json", "thesis/data/disclosures.json",
+                   "thesis/data/events.json", "thesis/data/watch.json"}
+    try:
+        for row in wire.git("rev-list", "--reverse", "--parents", f"{parent}..{remote}").splitlines():
+            commit, *parents = row.split()
+            if parents != [parent]:
+                return False
+            changes = wire.git("diff", "--no-renames", "--raw", parent, commit).splitlines()
+            if not changes or any(not line.startswith((":100644 100644 ", ":000000 100644 ")) for line in changes):
+                return False
+            paths = {line.partition("\t")[2] for line in changes}
+            if not paths <= independent and not kr_publication(parent, commit, paths):
+                return False
+            parent = commit
+        return parent == remote and bool(wire.git("diff", "--name-only", req["pin"], remote))
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, IndexError, AttributeError):
         return False
-    if not regular.linear_changes(pin, remote, [":(exclude,literal)" + path for path in paths]):
-        return False
-    changes = wire.git("log", "--format=", "--no-renames", "--raw", f"{pin}..{remote}", "--", *paths)
-    return bool(changes) and all(row.startswith((":100644 100644 ", ":000000 100644 "))
-                                 and row.partition("\t")[2] in paths
-                                 for row in changes.splitlines() if row)
 
 
 def current(req):
