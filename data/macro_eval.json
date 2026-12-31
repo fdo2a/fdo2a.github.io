@@ -1,9 +1,9 @@
 {
-  "report_date": "2026-12-30",
-  "macro_date": "2026-12-28",
+  "report_date": "2026-12-31",
+  "macro_date": "2026-12-30",
   "horizon": "3-6개월",
   "scores": {
-    "growth_score": -0.059,
+    "growth_score": -0.031,
     "inflation_score": 0.801,
     "growth_diffusion": 0.5,
     "inflation_diffusion": 1.0
@@ -13,8 +13,92 @@
     "inflation": 1,
     "name": "비용압박"
   },
-  "new_releases": [],
-  "headline_releases": [],
+  "new_releases": [
+    "Initial Jobless Claims",
+    "Initial Claims 4-wk MA",
+    "Continuing Jobless Claims"
+  ],
+  "headline_releases": [
+    {
+      "key": "claims",
+      "label": "신규 실업수당 청구",
+      "tier": 2,
+      "agency": "DOL",
+      "url": "https://www.dol.gov/ui/data.pdf",
+      "role": "scored",
+      "primary": "Continuing Jobless Claims",
+      "max_abs_z": 2.873,
+      "indicators": [
+        {
+          "name": "Initial Jobless Claims",
+          "axis": "Labor",
+          "actual": 188000.0,
+          "previous": 182000.0,
+          "ref_period": "2026-12-26",
+          "momentum_z": -0.879,
+          "fred_id": "ICSA",
+          "transform": "level",
+          "units": ""
+        },
+        {
+          "name": "Initial Claims 4-wk MA",
+          "axis": "Labor",
+          "actual": 186250.0,
+          "previous": 184500.0,
+          "ref_period": "2026-12-26",
+          "momentum_z": -1.218,
+          "fred_id": "IC4WSA",
+          "transform": "level",
+          "units": ""
+        },
+        {
+          "name": "Continuing Jobless Claims",
+          "axis": "Labor",
+          "actual": 1637000.0,
+          "previous": 1638000.0,
+          "ref_period": "2026-12-19",
+          "momentum_z": -2.873,
+          "fred_id": "CCSA",
+          "transform": "level",
+          "units": ""
+        }
+      ],
+      "components": [],
+      "anatomy": {
+        "release_date": "2026-12-31",
+        "round": "ok",
+        "candidates": [
+          {
+            "label": "계절조정 전 청구",
+            "fred_id": "ICNSA",
+            "transform": "level",
+            "unit": "건",
+            "round_ok": true,
+            "reason": "not_in_text",
+            "observation": "2026-12-19",
+            "changed": [
+              "current"
+            ],
+            "fred_value": 219959.0,
+            "text_ok": false
+          },
+          {
+            "label": "보험 실업률",
+            "fred_id": "IURSA",
+            "transform": "level",
+            "unit": "%",
+            "round_ok": false,
+            "reason": "not_published_on_release_date",
+            "observation": "2026-12-12",
+            "since": "2026-12-24",
+            "text_ok": false
+          }
+        ]
+      },
+      "anatomy_status": "text",
+      "anatomy_reason": "components_short"
+    }
+  ],
   "anatomy_gaps": [],
   "stale": false,
   "abbreviated": true,
@@ -33,11 +117,11 @@
     "inflation_label": "재가속",
     "name": "비용압박",
     "since": "2026-11-10",
-    "days_held": 37,
+    "days_held": 38,
     "thesis": "고용 개선과 주택·생산 부진이 엇갈려 성장 점수는 -0.059로 보합이다. 가용 지표 기준 물가 점수는 +0.801로 재가속을 가리킨다. 실업보험 접수 차질로 청구 감소가 고용 강도를 과장했을 수 있어 비용압박 국면을 유지한다."
   },
   "regime_change_allowed": false,
-  "regime_block": "no_new_release",
+  "regime_block": "scores_agree",
   "allowed_regimes": [
     [
       0,
@@ -47,19 +131,19 @@
   "policy": {
     "stance": "향후 6개월 동결을 기본 전망으로 유지하되 확신은 낮다.",
     "timing": "12월 9일 25bp 인상으로 4.00~4.25%. 2027년 1월 27일과 3월 17일을 포함해 6월까지 동결이 기본 전망이다. 12월 연준 전망 중간값 4.6%는 2027년 말 기준이며 인상 시점을 특정하지 않는다.",
-    "prob_status": "unverified",
-    "prob_note": "12월 24일 CNBC가 인용한 CME FedWatch의 1월 27일 25bp 인상 확률은 약 85%였다. 금요일 오전으로만 기재한 별도 보도는 관측일이 불분명하며 28일 CME 마감 확률은 확인하지 못했다.",
-    "thesis": "가용 지표 기준 높은 서비스 물가와 낮은 실업률은 추가 인상 쪽 근거다. 연준이 강조한 소비와 설비투자의 견조함보다 실질임금 감소와 주택 거래 위축, 고용 증가세 둔화가 상반기 수요에 미칠 영향을 더 크게 본다. 1월 회의 직후 내재금리는 4.35%, 6월물은 4.70%로 동결 전망보다 57.5bp 높다.",
+    "prob_note": "12월 30일 CNBC 보도에서 인용한 CME FedWatch의 2027년 1월 26~27일 25bp 인상 확률이다. 정확한 관측 시각과 마감 확률은 직접 확인하지 못했다.",
+    "thesis": "가용 지표 기준 서비스 물가와 낮은 실업률, 느슨한 금융 여건은 추가 인상 근거다. 12월 의사록에서 드러난 총수요 우려보다 고용 증가 둔화와 실질임금 감소, 주택 거래 위축이 상반기 수요를 제약할 가능성을 더 크게 본다. 1월 회의 직후 선물 내재금리는 4.35%, 6월물 월평균은 4.695%로 동결 전망보다 57bp 높다.",
     "falsifier": "12월 10일에 정한 전망 변경 기준을 유지한다. 12월 근원 CPI 전월비가 0.3% 이상이면 6개월 전망을 25bp 인상으로, 0.4% 이상이면 50bp 인상으로 바꾼다.",
     "outlook": {
       "horizon": "6개월",
       "direction": "동결",
       "change_bp": 0,
       "basis": "가용 지표 기준 11월 근원 PCE 3개월 연율 3.71%는 목표 2%를 웃돌고 실업률 4.0%는 연준 장기 전망 4.2%보다 낮으며 실질 정책금리 0.83%도 중립 추정치 1.40%에 못 미치지만, 신규 고용 둔화와 실질임금 감소, 주택 거래 위축이 소비와 서비스 가격 상승을 제약할 것으로 봐 6개월 동결을 예상한다.",
-      "vs_market_bp": -58
+      "vs_market_bp": -57
     },
-    "change_allowed": false,
-    "change_block": "no_new_release"
+    "prob_pct": 85,
+    "change_allowed": true,
+    "change_block": null
   },
   "transmission": {
     "equities": {
@@ -68,42 +152,50 @@
       "channel": "11월 실질 소비가 반등했지만 신규주택 판매와 항공기 제외 비국방 자본재 주문이 줄었다. 내구재와 설비업체의 매출 회복이 지연될 수 있다.",
       "confirm": "ISM 제조업 확장세 강화와 산업생산 반등 또는 10년물 4.5% 하회",
       "since": "2026-08-17",
-      "days_held": 98,
+      "days_held": 99,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "bonds": {
       "direction": 0,
       "label": "중립",
-      "channel": "30년물 금리가 12월 21일부터 28일까지 5거래일 연속 5.4%를 웃돌아 장기채 전망을 낮추고 듀레이션 전반은 중립으로 바꿨다. 6월물에 반영된 57.5bp 인상 기대가 약해지면 중단기 국채 가격은 오를 여지가 있다.",
+      "channel": "30년물 금리가 5.4%를 계속 웃돌고 29일 7년물 입찰에서 딜러 비중이 평균을 웃돌아 28일에 낮춘 장기채 전망을 유지한다. 6월물에 반영된 57bp의 인상 기대가 약해지면 중단기 국채 가격은 오를 여지가 있다.",
       "confirm": "12월 근원 CPI 전월비 0.3% 이상이면 중단기물 전망 재검토. 30년물 5.4% 하회와 장기 기대인플레이션 하락이 겹치면 장기채 전망 하향을 재검토한다.",
       "since": "2026-12-28",
-      "days_held": 3,
+      "days_held": 4,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "fx": {
       "direction": 0,
       "label": "중립",
-      "channel": "미국의 2년물 금리가 일본보다 295.5bp 높다. 연준 인상 기대가 약해지면 달러의 금리 우위도 줄 수 있다.",
+      "channel": "미국과 일본의 2년물 금리차는 291.9bp로 한 주 동안 5.9bp 축소됐다. 연준 인상 기대가 약해져 미국 금리가 일본 금리보다 더 내리면 달러의 금리 우위도 줄어들 수 있다.",
       "confirm": "DXY 20일 -3% 이상 하락 또는 FedWatch 인하 확률 재등장 시 비우호, 1월 회의 50bp 인상 가능성이 선물에 나타나면 우호",
       "since": "2026-11-10",
-      "days_held": 37,
+      "days_held": 38,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "energy": {
       "direction": 0,
       "label": "중립",
-      "channel": "WTI 근월물 프리미엄은 한 주 새 0.40달러 줄었다. 이란과의 대화 가능성과 유조선 피격에 따른 공급 위험이 공존한다.",
+      "channel": "WTI 근월물 프리미엄은 한 주 새 1.66달러 줄었다. 미국 원유 재고 증가 추정과 중동 공급 차질 위험이 엇갈린다.",
       "confirm": "호르무즈 통항 차질 지속과 근월물 프리미엄 추가 확대 또는 운송 정상화",
       "since": "2026-08-17",
-      "days_held": 98,
+      "days_held": 99,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "metals": {
@@ -112,9 +204,11 @@
       "channel": "높은 실질금리는 금 보유의 기회비용을 높인다. 금 내재변동성은 전 거래일보다 높아졌지만 헤지 수요의 방향은 알 수 없다.",
       "confirm": "10Y 실질금리(TIPS) 추가 하락 또는 금 20일 수익률 +15% 상회",
       "since": "2026-11-10",
-      "days_held": 37,
+      "days_held": 38,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     },
     "memory": {
@@ -123,7 +217,7 @@
       "channel": "장기 계약과 중국 업체의 증설 제약 가능성이 메모리 가격을 뒷받침한다. 중국의 대응과 현물가격 약세가 위험이다.",
       "confirm": "메모리 계약가격 상승세 둔화나 마이크론 매출총이익률 하락 시 재검토",
       "since": "2026-08-17",
-      "days_held": 98,
+      "days_held": 99,
       "allowed_directions": [
         0,
         1
@@ -132,19 +226,21 @@
     "ai_infra": {
       "direction": 0,
       "label": "중립",
-      "channel": "30년물 금리가 5.4%를 웃돌아 데이터센터 건설 자금의 조달 비용이 높아질 수 있다. 실제 차입 조건의 변화는 확인하지 못했다. 광통신주가 엔비디아보다 부진했지만 소재 수출 제한이나 고객사의 주문 축소는 확인하지 못했다.",
+      "channel": "30년물 금리가 5.4%를 웃돌아 장기 차입에 의존하는 데이터센터 사업의 비용이 높아질 수 있다. 실제 차입 조건 악화나 광통신 주문 감소는 확인하지 못했다.",
       "confirm": "30년물 5.4% 상회 또는 대형 클라우드 사업자의 4분기 설비투자 전망과 공사 재개 여부",
       "since": "2026-08-17",
-      "days_held": 98,
+      "days_held": 99,
       "allowed_directions": [
-        0
+        -1,
+        0,
+        1
       ]
     }
   },
   "collect": {
     "status": "partial",
-    "as_of": "2026-12-30",
-    "collected_at": "2026-12-31T06:53:24+09:00",
+    "as_of": "2026-12-31",
+    "collected_at": "2027-01-01T06:54:20+09:00",
     "source": "macro_metrics.json + macro.json",
     "response": "missing: metrics:econ:no_value:CPI YoY, metrics:econ:no_value:Core CPI YoY",
     "required_ok": false,
@@ -178,5 +274,5 @@
       }
     }
   },
-  "collection_run": "52847187780-1"
+  "collection_run": "53043985410-1"
 }

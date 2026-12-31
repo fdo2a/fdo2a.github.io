@@ -20,3 +20,4 @@
 {"report_date": "2026-12-28", "checked": 36, "skipped": {}, "mismatches": [], "unreadable": [], "compared_row": "2026-12-24"}
 {"report_date": "2026-12-29", "checked": 35, "skipped": {"배당·분할": 1}, "mismatches": [], "unreadable": [], "compared_row": "2026-12-28"}
 {"report_date": "2026-12-30", "checked": 36, "skipped": {}, "mismatches": [], "unreadable": [], "compared_row": "2026-12-29"}
+{"report_date": "2026-12-31", "checked": 36, "skipped": {}, "mismatches": [{"group": "indices", "asset": "Russell 2000", "date": "2026-12-30", "stored": 2645.174560546875, "fresh": 2645.179931640625, "posts": [{"post": "posts/2026-12-30.html", "ref": "md:indices.Russell2000.pct|abs", "text": "1.53%", "kind": "이 종가로 계산"}]}], "unreadable": [], "compared_row": "2026-12-30"}
