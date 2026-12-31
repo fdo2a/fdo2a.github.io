@@ -7,8 +7,8 @@
  "reason": "gdelt_throttled",
  "retryable": true,
  "attempts": 1,
- "collected_at": "2026-12-31T00:50:20+00:00",
- "cutoff_at": "2026-12-31T00:50:20+00:00",
+ "collected_at": "2026-12-31T01:54:04+00:00",
+ "cutoff_at": "2026-12-31T01:54:04+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -17,7 +17,7 @@
  "prompt_version": "2026-12-21.1",
  "market_snapshot": null,
  "counts": {
-  "harvest": 155,
+  "harvest": 158,
   "candidates": 3,
   "articles": [
    2,
@@ -27,10 +27,10 @@
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 13373,
-   "out": 78
+   "in": 13726,
+   "out": 154
   },
   "discovery": "throttled",
   "hosts": {
@@ -47,5 +47,5 @@
   "query": "",
   "trigger": []
  },
- "content_hash": "82db946fb2ac7dc6"
+ "content_hash": "df1e1fd8dc0e3eb7"
 }
