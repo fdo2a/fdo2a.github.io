@@ -4,11 +4,12 @@
  "prev_session": "2026-12-29",
  "cut": "16:30",
  "scheduled_at": "schedule",
- "ran_at": "2026-12-30T15:26:16.689668+00:00",
+ "ran_at": "2026-12-31T15:36:34.195460+00:00",
  "complete": true,
  "fetch_status": {
   "nikkei_csv": "ok",
   "nikkei": "ok",
+  "contrib_refill": "chart 로 다시 받음: 4061, 7453 (받은 것 2개)",
   "contrib": "ok",
   "topix": "ok",
   "sectors": "ok",
