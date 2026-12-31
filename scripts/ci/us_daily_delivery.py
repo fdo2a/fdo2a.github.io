@@ -367,7 +367,10 @@ def research_notes(tree, day, original, parent):
 
 
 def start(folder, day, cycle, notes, parent=None, review=None, *, retry=None, failed=False):
-    pin = wire.git("rev-parse", "HEAD")
+    pin = (json.loads((parent / "request.json").read_bytes())["pin"] if parent
+           else wire.git("rev-parse", "HEAD"))
+    if not re.fullmatch("[0-9a-f]{40}", pin):
+        raise Hold("Invalid collection pin")
     req = dict(pin=pin, kind="us", key=day, delivery=secrets.token_hex(16),
                lock="us-" + day, workflow=wire.worker_version(expected=WORKER_FILES))
     current(req)

@@ -434,3 +434,17 @@ def test_us_news_refresh_during_review(tmp_path, monkeypatch):
     d.check_publication(req, {}, base, "committed")
     with pytest.raises(Hold):
         d.check_publication(req, {}, first, "committed")
+
+
+@pytest.mark.parametrize("retry,failed", [(False,False),(True,False),(True,True)])
+def test_correction_keeps_original_collection_when_only_thesis_changed(monkeypatch, tmp_path, retry, failed):
+    (tmp_path / "request.json").write_text(json.dumps(REQ))
+    monkeypatch.setattr(wire, "git", lambda *args: "d"*40)
+    monkeypatch.setattr(wire, "worker_version", lambda **kw: "b"*40)
+    def check(req):
+        assert req["pin"] == REQ["pin"]
+        raise Hold("checked original")
+    monkeypatch.setattr(d, "current", check)
+    with pytest.raises(Hold, match="checked original"):
+        d.start(tmp_path/"candidate", KEY, "cycle", None, tmp_path, tmp_path,
+                retry=tmp_path if retry else None, failed=failed)
