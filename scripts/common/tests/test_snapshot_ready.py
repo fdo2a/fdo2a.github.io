@@ -78,3 +78,34 @@ def test_observations_after_the_end_date_do_not_hide_a_missing_friday():
 
 def test_last_tokyo_day_walks_back_over_jpx_holidays():
     assert sr.last_tokyo_day('2026-09-23', ('2026-09-21', '2026-09-22', '2026-09-23')).isoformat() == '2026-09-18'
+
+
+def test_us_holiday_keeps_friday_required_for_japan():
+    key, thu, fri = '2026-W52', '2026-12-24', '2026-12-25'
+    s = snap(key=key, end=thu, jgb_last=fri, nikkei_last=fri)
+    cal = {'us': {'dates': [fri], 'valid_through': fri}, 'jp': {'dates': [], 'valid_through': fri}}
+    assert sr.verdict('japan', s, key, fri, calendar=cal)[0] == 'READY'
+    assert sr.verdict('us', s, key, thu)[0] == 'READY'
+    assert sr.verdict('us', s, key, fri)[0] == 'STALE'
+    assert sr.verdict('japan', s, key, thu)[0] == 'STALE'
+    assert sr.verdict('japan', dict(s, end_date='2026-12-23'), key, fri)[0] == 'STALE'
+    assert sr.verdict('japan', dict(s, key='2026-W51'), key, fri)[0] == 'STALE'
+    assert sr.verdict('japan', dict(s, end_date=fri), key, fri)[0] == 'READY'
+    for field in ('jgb', 'prices'):
+        missing = snap(key=key, end=thu, jgb_last=thu, nikkei_last=thu)
+        missing[field] = s[field]
+        assert sr.verdict('japan', missing, key, fri, calendar=cal)[0] == 'STALE'
+    assert sr.verdict('japan', snap(end='2026-10-01'), '2026-W40', '2026-10-02')[0] == 'STALE'
+
+
+def test_split_close_needs_valid_calendars_and_real_observations():
+    key, thu, fri = '2026-W52', '2026-12-24', '2026-12-25'
+    s = snap(key=key, end=thu, jgb_last=thu, nikkei_last=thu)
+    cal = {m: {'dates': [fri], 'valid_through': fri} for m in ('us', 'jp')}
+    assert sr.verdict('japan', s, key, fri, calendar=cal)[0] == 'READY'
+    for market in cal:
+        expired = {**cal, market: dict(cal[market], valid_through=thu)}
+        assert sr.verdict('japan', s, key, fri, calendar=expired)[0] == 'STALE'
+        assert sr.verdict('japan', s, key, fri, calendar={market: cal[market]})[0] == 'STALE'
+    s['prices']['Nikkei 225']['daily'] = [[fri, None], ['2026-12-28', 1.0]]
+    assert sr.verdict('japan', s, key, fri, calendar=cal)[0] == 'STALE'

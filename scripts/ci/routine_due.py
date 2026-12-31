@@ -10,7 +10,7 @@
     python3 scripts/ci/routine_due.py japan-key        # 일본 주간 키·그 주 금요일·MOF 게시일 (STEP 0)
     python3 scripts/ci/routine_due.py week-key         # 달력상 이번 주 키 (주간 STEP 0 이 맞대 본다)
     python3 scripts/ci/routine_due.py week-friday KEY  # 그 주 ISO 금요일 — 주간 발행 전 검토의 날짜 칸(2026-12-03)
-    python3 scripts/ci/routine_due.py week-end         # 달력상 그 주 마지막 US 거래일 (주간 스냅샷 기본 종료일)
+    python3 scripts/ci/routine_due.py week-end [KEY]   # 지정한 주의 미국 마감일. 생략하면 최근 마감일
     python3 scripts/ci/routine_due.py weekly-ready KEY # 주간 STEP 1 — DONE|READY <남은 시장>|WAIT|ERROR (잠금을 보지 않는다)
 
 본 루틴이 5시간 한도로 죽으면 다시 띄울 장치가 없었다(9/25 US 뉴스·산업 브리프). 재시도
@@ -365,7 +365,7 @@ def _snapshot_ready(market, key, end):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import snapshot_ready
     return snapshot_ready.verdict(market, _show_json(f'data/weekly_ext/{key}.json'), key, end,
-                                  jp_holidays=_holidays('jp') if market == 'japan' else None)
+                                  calendar=(_show_json('data/market_holidays.json') or {}) if market == 'japan' else None)
 
 
 def weekly_late_notready(key, missing, now, cal, aggs):
@@ -547,7 +547,21 @@ def main(argv=None):
         print(lock_name(args[1], datetime.now(timezone.utc), holidays=_holidays(market)))
         return 0
     if args[0] == 'week-end':
-        # 주간 스냅샷 워크플로의 기본 종료일 — 달력상 그 주 마지막 US 거래일.
+        if len(args) > 1:
+            if len(args) != 2 or not valid_key(args[1]):
+                return 2
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import snapshot_ready
+            calendar = _show_json('data/market_holidays.json')
+            end = snapshot_ready.us_close(args[1], calendar)
+            if not end:
+                print('미국 휴장 달력 범위 밖', file=sys.stderr)
+                return 1
+            if end > us_session(datetime.now(timezone.utc), calendar['us']['dates']):
+                print('지정한 주의 미국 마지막 거래가 끝나지 않음', file=sys.stderr)
+                return 1
+            print(end)
+            return 0
         print(us_session(datetime.now(timezone.utc), _holidays('us')))
         return 0
     if args[0] == 'japan-key':

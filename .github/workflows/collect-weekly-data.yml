@@ -53,7 +53,7 @@ jobs:
       - name: Install deps
         run: pip install --quiet yfinance pandas requests certifi pytest
       - name: Run unit tests
-        run: python -m pytest scripts/common/tests/test_weekly_sources.py scripts/common/tests/test_snapshot_ready.py scripts/japan/tests -q
+        run: python -m pytest scripts/common/tests/test_weekly_sources.py scripts/common/tests/test_snapshot_ready.py scripts/common/tests/test_routine_due_weekly_late.py scripts/japan/tests -q
       - name: Resolve key and end
         id: when
         env:
@@ -62,8 +62,12 @@ jobs:
         run: |
           # 입력은 환경 변수로만 받고 모양을 검사한다 — 셸 본문에 표현식을 바로 끼우면 명령 치환이 된다.
           KEY="${IN_KEY:-$(python scripts/ci/routine_due.py week-key)}"
-          END="${IN_END:-$(python scripts/ci/routine_due.py week-end)}"
           [[ "$KEY" =~ ^[0-9]{4}-W[0-9]{2}$ ]] || { echo "bad key: $KEY"; exit 1; }
+          if [[ -n "$IN_KEY" && -z "$IN_END" ]]; then
+            END=$(python scripts/ci/routine_due.py week-end "$KEY")
+          else
+            END="${IN_END:-$(python scripts/ci/routine_due.py week-end)}"
+          fi
           [[ "$END" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "bad end: $END"; exit 1; }
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
           echo "end=$END" >> "$GITHUB_OUTPUT"
@@ -79,10 +83,11 @@ jobs:
           KEY: ${{ steps.when.outputs.key }}
           END: ${{ steps.when.outputs.end }}
         run: |
-          for m in us japan; do
-            printf '%s: ' "$m"
-            python scripts/ci/snapshot_ready.py "$m" --key "$KEY" --end "$END" || true
-          done
+          FRIDAY=$(python scripts/ci/routine_due.py week-friday "$KEY")
+          printf 'us: '
+          python scripts/ci/snapshot_ready.py us --key "$KEY" --end "$END" || true
+          printf 'japan: '
+          python scripts/ci/snapshot_ready.py japan --key "$KEY" --end "$FRIDAY" || true
       - name: Commit snapshot
         if: ${{ !inputs.dry_run }}
         env:

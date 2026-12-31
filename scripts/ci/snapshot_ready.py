@@ -8,9 +8,7 @@
 yfinance 없음). 그래서 스냅샷은 `collect-weekly-data.yml`(Actions)만 받고, 루틴은 이 판정이
 STALE 일 때 그 워크플로를 띄운다.
 
-- 키·종료일이 다르면 STALE.
-- 그 시장이 쓰는 소스만 본다 — US 는 일본 전용 소스의 실패를, 일본은 US 전용 소스의 실패를
-  무시한다(일본 판별은 `japan.core._japan_source` 그대로).
+- 공용 파일의 종료일은 미국 최종 거래일이다. 일본은 해당 주 금요일까지의 실제 관측을 확인한다.
 - US 는 **모든** 소스가 ok 여야 한다 — US 진단은 실패 소스를 전부 게이트로 넘긴다(일본 전용 포함).
 - 일본은 일본이 쓰는 소스만(`japan.core._japan_source`) 보고, **종료일 이하의 마지막 도쿄 거래일**
   자료(JGB 10년·닛케이)가 있어야 한다. 토요일 새벽 스냅샷은 금요일분이 비어 있다(2026-09-26 실측).
@@ -26,19 +24,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from japan.core import _japan_source  # noqa: E402
+from japan.core import _japan_source, us_calendar, us_week_end, week_bounds  # noqa: E402
 
 TOKYO_SERIES = (('JGB 10년', lambda s: [r['date'] for r in s.get('jgb') or [] if r.get('10Y') is not None]),
-                ('닛케이', lambda s: [d for d, _ in ((s.get('prices') or {}).get('Nikkei 225') or {})
-                                      .get('daily') or []]))
+                ('닛케이', lambda s: [d for d, value in ((s.get('prices') or {}).get('Nikkei 225') or {})
+                                      .get('daily') or [] if value is not None]))
 
 
-def _jp_holidays():
+def _calendar():
     try:
-        cal = json.loads((ROOT / 'data' / 'market_holidays.json').read_text(encoding='utf-8'))
+        return json.loads((ROOT / 'data' / 'market_holidays.json').read_text(encoding='utf-8'))
     except (OSError, ValueError):
-        return ()
-    return tuple((cal.get('jp') or {}).get('dates') or ())
+        return {}
+
+
+def us_close(key, calendar):
+    end = us_week_end(key, us_calendar(calendar))
+    if not end or end < week_bounds(key)[0]:
+        return None
+    try:
+        start = date.fromisoformat(calendar['us'].get('valid_from', end))
+    except (TypeError, ValueError):
+        return None
+    return end if start <= date.fromisoformat(end) else None
 
 
 def last_tokyo_day(end, holidays=()):
@@ -48,10 +56,27 @@ def last_tokyo_day(end, holidays=()):
     return d
 
 
-def verdict(market, snap, key, end, jp_holidays=None):
+def verdict(market, snap, key, end, jp_holidays=None, *, calendar=None):
     if not snap:
         return 'STALE', '스냅샷 없음'
-    if snap.get('key') != key or snap.get('end_date') != end:
+    ends = [end]
+    if market == 'japan':
+        calendar = _calendar() if calendar is None else calendar
+        try:
+            _, friday = week_bounds(key)
+            jp = calendar['jp']
+            if end != friday or date.fromisoformat(jp['valid_through']) < date.fromisoformat(friday):
+                return 'STALE', '일본 주간 금요일 또는 달력 적용 기간 불일치'
+            if not isinstance(jp['dates'], list):
+                return 'STALE', '일본 휴장일 목록 오류'
+        except (KeyError, TypeError, ValueError):
+            return 'STALE', '일본 주간 키 또는 달력 오류'
+        us_end = us_close(key, calendar)
+        if us_end:
+            ends.append(us_end)
+        if jp_holidays is None:
+            jp_holidays = jp['dates']
+    if snap.get('key') != key or snap.get('end_date') not in ends:
         return 'STALE', f'키·종료일 불일치 ({snap.get("key")} {snap.get("end_date")})'
     status = snap.get('fetch_status') or {}
     mine = _japan_source if market == 'japan' else (lambda s: True)
@@ -59,11 +84,10 @@ def verdict(market, snap, key, end, jp_holidays=None):
     if bad:
         return 'STALE', '실패 소스: ' + ', '.join(bad)
     if market == 'japan':
-        want = last_tokyo_day(end, _jp_holidays() if jp_holidays is None else jp_holidays)
+        want = last_tokyo_day(end, jp_holidays)
         for label, dates in TOKYO_SERIES:
-            last = max((d for d in dates(snap) if d <= end), default=None)
-            if last is None or date.fromisoformat(last) < want:
-                return 'STALE', f'{label} 마지막 관측 {last} < 도쿄 마지막 거래일 {want.isoformat()}'
+            if want.isoformat() not in dates(snap):
+                return 'STALE', f'{label} 도쿄 마지막 거래일 {want.isoformat()} 관측 없음'
     return 'READY', ''
 
 

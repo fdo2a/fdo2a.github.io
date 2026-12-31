@@ -146,3 +146,25 @@ def test_week_friday_command(capsys):
     assert rd.main(['week-friday', '2026-W48']) == 0
     assert capsys.readouterr().out.strip() == '2026-11-27'
     assert rd.main(['week-friday', '2026-11-27']) == 2
+
+
+def test_japan_late_and_recollection_use_the_requested_week(monkeypatch, capsys):
+    key, thu, fri = '2026-W52', '2026-12-24', '2026-12-25'
+    cal = {m: {'dates': [fri], 'valid_through': fri} for m in ('us', 'jp')}
+    files = {'data/market_holidays.json': cal,
+             f'data/weekly_ext/{key}.json': {'key': key, 'end_date': thu, 'jgb': [{'date': thu, '10Y': 2}],
+                                             'prices': {'Nikkei 225': {'daily': [[thu, 1]]}}}}
+    monkeypatch.setattr(rd, '_show_json', lambda path, ref='origin/main': files[path])
+    assert rd._snapshot_ready('japan', key, fri)[0] == 'READY'
+    monkeypatch.setattr(rd, 'us_session', lambda now, days: '2026-12-23')
+    assert rd.main(['week-end', key]) != 0
+    monkeypatch.setattr(rd, 'us_session', lambda now, days: '2026-12-30')
+    assert rd.main(['week-end', key]) == 0
+    assert capsys.readouterr().out.strip() == thu
+    cal['us']['valid_from'] = fri
+    assert rd._snapshot_ready('japan', key, fri)[0] == 'STALE'
+    assert rd.main(['week-end', key]) != 0
+    del cal['us']['valid_from']
+    cal['us']['valid_through'] = thu
+    assert rd._snapshot_ready('japan', key, fri)[0] == 'STALE'
+    assert rd.main(['week-end', key]) != 0
