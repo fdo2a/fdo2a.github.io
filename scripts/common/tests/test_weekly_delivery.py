@@ -261,3 +261,31 @@ def test_unapproved_runner_change_stops_before_dispatch(monkeypatch, path):
     monkeypatch.setattr(D, 'api', lambda url: commit if url == 'commits/main' else tree)
     with pytest.raises(Hold, match='Unrecognized private workflow'):
         D.worker_version()
+
+
+@pytest.mark.parametrize("issue", ["changed", "link", "wrong_digest", None])
+def test_resume_recovers_only_untouched_weekly_files(tmp_path, monkeypatch, issue):
+    root, tree = tmp_path/"checkout", tmp_path/"verified"
+    monkeypatch.setattr(D, "ROOT", root)
+    monkeypatch.setattr(D.ns, "_git", lambda *args: b"before")
+    inputs = {}
+    for name in ("recap_us.json", "data/period_scorecard.json", "data/history/period_scorecard.jsonl"):
+        for directory, content in ((root, b"before"), (tree, b"after")):
+            (directory/name).parent.mkdir(parents=True, exist_ok=True)
+            (directory/name).write_bytes(content)
+        inputs[name] = sha256(b"after").hexdigest()
+    if issue == "changed":
+        (root/name).write_bytes(b"appended")
+    if issue == "link":
+        (root/name).unlink()
+        (root/name).symlink_to(root/"recap_us.json")
+    if issue == "wrong_digest":
+        inputs[name] = "0"*64
+    if issue:
+        with pytest.raises(Hold):
+            D.restore_weekly_inputs(tree, "a"*40, inputs)
+        assert (root/"recap_us.json").read_bytes() == b"before"
+    else:
+        D.restore_weekly_inputs(tree, "a"*40, inputs)
+        D.restore_weekly_inputs(tree, "a"*40, inputs)
+        assert all((root/f).read_bytes() == b"after" for f in inputs)

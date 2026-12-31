@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import secrets
@@ -214,7 +215,31 @@ def japan_index(key, title, rows):
     return (json.dumps([item, *rows], ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def candidate(request, files):
+def restore_weekly_inputs(tree, pin, inputs):
+    """A detached retry starts in a fresh clone, without the generated recap and scores."""
+    pending = {}
+    for name in ("recap_us.json", "data/period_scorecard.json", "data/history/period_scorecard.jsonl"):
+        path = ROOT / name
+        data = (tree / name).read_bytes()
+        if (sha256(data).hexdigest() != inputs[name] or path.resolve() != path
+                or not path.is_file() or path.stat().st_nlink != 1):
+            raise Hold("Unsafe weekly workspace")
+        current = path.read_bytes()
+        if current == data:
+            continue
+        if current != ns._git(ROOT, "show", f"{pin}:{name}"):
+            raise Hold("Weekly workspace changed")
+        pending[path] = (current, data)
+    for path, (current, data) in pending.items():
+        with TemporaryDirectory(dir=path.parent) as folder:
+            staged = Path(folder) / "input"
+            staged.write_bytes(data)
+            if path.resolve() != path or path.stat().st_nlink != 1 or path.read_bytes() != current:
+                raise Hold("Weekly workspace changed")
+            staged.replace(path)
+
+
+def candidate(request, files, resume=False):
     pin, kind, key = (request[name] for name in ("pin", "kind", "key"))
     proof = json.loads(files["replay.json"])
     n = proof["attempt"]
@@ -245,6 +270,11 @@ def candidate(request, files):
                 diag = f"data/weekly_ext/{key}.insight.json"
                 outputs["insight.json"] = (tree / diag).read_bytes()
                 inputs[diag] = sha256(outputs["insight.json"]).hexdigest()
+                if resume:
+                    current(request)
+                    if time.time() >= request["deadline"]:
+                        raise Hold("Late weekly result")
+                    restore_weekly_inputs(tree, pin, inputs)
     return outputs, inputs
 
 
@@ -306,7 +336,9 @@ def finish(folder, kind, key, action):
         job = lookup(req)
         if job and job["status"] == "completed":
             worker_version(req["workflow"])
-            outputs, inputs = candidate(req, receive(job, req))
+            resume = (kind == "us-weekly" and action == "finish" and os.getenv("REPORT_RETRY_DETACH") == "1"
+                      and bool(os.getenv("REPORT_RETRY_CHANNEL")))
+            outputs, inputs = candidate(req, receive(job, req), resume)
             confirm_bytes(req, outputs, inputs, action)
             current(req)
             if time.time() >= deadline:
