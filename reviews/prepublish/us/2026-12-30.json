@@ -1,0 +1,77 @@
+{
+ "section": "us",
+ "date": "2026-12-30",
+ "request_id": "us-2026-12-30-4b13b001fdb4",
+ "draft_sha": "529efb805a777c4662334468b194ca5eef6fbc3a",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 3,
+ "style_candidates": 2,
+ "style_excluded": 0,
+ "style_unplaced": 1,
+ "style_dropped": 0,
+ "facts_applied": 8,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 2,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": "브렌트유가 WTI보다 비싼 폭은"
+  },
+  {
+   "kind": "번역투",
+   "quote": "두 비교에 모두 들어가지만"
+  }
+ ],
+ "recorded_at": "2026-12-31T10:33:03Z",
+ "facts_done": true,
+ "final_sha256": "eb29fc7c5875254d19333edba7b1c2450f8d11603032d99f4821ce791bc7f327",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "접속 제한 주의 미조정 청구 증가율이 나머지를 웃돌아야 원인도 지지한다",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "장기 기대인플레이션도 하락하면 전망 하향을 재검토한다",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "같은 폭 이상 높으면 약해진다",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "자금조달 문제로 공사 재개가 늦어지면",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
