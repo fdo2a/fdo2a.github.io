@@ -289,3 +289,47 @@ def test_resume_recovers_only_untouched_weekly_files(tmp_path, monkeypatch, issu
         D.restore_weekly_inputs(tree, "a"*40, inputs)
         D.restore_weekly_inputs(tree, "a"*40, inputs)
         assert all((root/f).read_bytes() == b"after" for f in inputs)
+
+
+@pytest.mark.parametrize('market', ['kr','us'])
+def test_only_verified_daily_commits_may_intervene_in_japan_weekly(tmp_path, monkeypatch, market):
+    from scripts.ci import us_daily_delivery as us
+    from scripts.us.archives import merge_sitemap
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(D, 'ROOT', tmp_path)
+    monkeypatch.setattr(us, 'ROOT', tmp_path)
+    def commit(files):
+        for path, data in files.items():
+            path = tmp_path / path
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(data if isinstance(data,str) else json.dumps(data))
+        D.git('add', '.')
+        D.git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','test')
+        return D.git('rev-parse','HEAD')
+    D.git('init','-q')
+    day='2026-12-30'
+    folder='kr/posts' if market=='kr' else 'posts'
+    post=f'{folder}/{day}.html'
+    other = 'posts' if market == 'kr' else 'kr/posts'
+    old=merge_sitemap('', [f'https://fdo2a.github.io/{other}/{day}.html'], day)
+    pin=commit({'sitemap.xml':old})
+    digest=sha256(b'approved').hexdigest()
+    files={post:'approved',folder+'.json':[dict(date=day)],
+           f'reviews/prepublish/{market}/{day}.json':dict(section=market,date=day,state='reviewed',facts_done=True,final_sha256=digest),
+           f'verification/{market}/{day}.json':dict(market=market,date=day,post=dict(path=post,sha256=digest),
+                                                 summary=dict(verified=True,publish_ok=True)),
+           'sitemap.xml':merge_sitemap(old,['https://fdo2a.github.io/'+post],day)}
+    latest=commit(files)
+    assert D.japan_compatible(pin, latest)
+    assert us.compatible(dict(pin=pin,key=day),latest) == (market=='kr')
+    monkeypatch.setattr(D,'renew',lambda *args:None)
+    monkeypatch.setattr(D,'remote_head',lambda:latest)
+    req=dict(request(),pin=pin,kind='jp-weekly')
+    D.current(req, latest)
+    with pytest.raises(Hold):
+        D.current(req)
+    with pytest.raises(Hold):
+        D.current(dict(req,kind='us-weekly'),latest)
+    for name in ('scripts/check_japan.py','japan/data/calendar.json','thesis/data/watch.json',post,'sitemap.xml'):
+        D.git('checkout','-q','--detach',pin)
+        assert not D.japan_compatible(pin,commit(files|{name:'changed'}))

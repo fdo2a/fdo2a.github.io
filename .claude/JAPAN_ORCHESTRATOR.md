@@ -47,6 +47,8 @@ STEP 1을 마치면 `config/weekly_roles.json`의 `jp-weekly`를 읽는다. 정�
 
    요청마다 `start`는 한 번만 실행한다. 응답이 끊겼어도 요청 파일이 있으면 같은 폴더에서 `finish`만 실행한다. 종료 코드 11이면 같은 명령으로 이어간다. 12이면 잠금을 잃었으므로 즉시 멈춘다. 그 밖의 오류는 발행을 멈추고 이유를 알린다. 잠금이 남아 있으면 STEP 0에 따라 해제한다. 다른 모델이나 직접 작성으로 대체하지 않는다.
 
+   격리된 재개 작업이 원래 요청보다 최신 커밋에서 시작하면 실행기와 수신기가 중간 이력을 각각 대조한다. 검토 기록을 갖춘 미국·한국 일간 또는 뉴스 한 편씩의 발행과 해당 사이트맵 주소 추가만 허용한다. 원자료와 원고는 최초 요청에서 재검증한다. 최신 작업 사본의 입력도 승인본과 일치해야 하며, 새 주간 발행 커밋의 부모가 현재 원격과 다르면 중단한다.
+
 2. `$N/diagnostic.json`을 `japan/data/<KEY>.json`에 복사한다. 이 파일은 기준 시각에 이미 지난 일정을 제외하고 앞으로 14일의 일정을 담는다. 승인받은 `$N/draft.html`을 `japan_<KEY>.html`로 복사한다. 기존 작성과 조립을 건너뛰고 STEP 3의 검사를 모두 실행한 뒤 `cmp "$N/draft.html" "japan_${KEY}.html"`로 대조한다. 실패하면 발행하지 않는다. STEP 3.5의 `submit`에는 반드시 `--reviewer codex`를 추가한다. 추가 검토에서 수정이 필요하면 STEP 3.5의 `recovery_needed`로 보류한다. 승인 후 원고는 고치지 않는다. 근거를 확인해 기각한 지적만 있다면 반영 수는 0, 기각 수는 실제 건수로 기록한다.
 
 3. STEP 4의 잠금 갱신, 원격 중복 확인, 원고 이동과 검토 기록까지 마친다. 목록은 `$N/posts.json`을 `japan/posts.json`에 복사한다. 원고·목록·진단·뉴스·검토 기록 다섯 파일만 스테이징하고 커밋 전 `python3 -m scripts.ci.weekly_delivery staged jp-weekly "$KEY" "$N"`으로 검증한다. 한 번 커밋한 뒤 `python3 -m scripts.ci.weekly_delivery committed jp-weekly "$KEY" "$N"`을 실행한다. 두 검사 모두 통과한 경우에만 `git push origin HEAD:main`을 한 번 실행한다. 검증에 실패하면 발행을 중단한다. 이 경로에서는 재조립, 자동 rebase, 강제 푸시를 하지 않는다.

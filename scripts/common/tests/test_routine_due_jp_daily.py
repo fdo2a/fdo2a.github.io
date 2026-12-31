@@ -99,3 +99,43 @@ def test_main_jp_daily_passes_the_lock_flag(monkeypatch, capsys):
     monkeypatch.setattr(rd, 'datetime', type('D', (), {'now': staticmethod(lambda tz=None: utc(2026, 10, 26, 13, 0))}))
     assert rd.main(['jp_daily']) == 0
     assert capsys.readouterr().out.startswith('HOLD 2026-10-26 발행 전 검사로 세움') and seen == ['jpd-2026-10-26']
+
+
+def test_jp_late_gap_uses_first_missing_pair_and_rechecks_lock(monkeypatch):
+    now = utc(2026, 12, 31, 0, 15)
+    hol = ('2026-12-31',)
+    seen = []
+    files = {'japan/daily/2026-12-24.html', 'ja/japan/daily/2026-12-24.html'}
+    data = {'schema': 2, 'session': '2026-12-25', 'complete': True, 'jgb_recollect': False,
+            'report_date': '2026-12-25', 'prev_session': '2026-12-24'}
+    monkeypatch.setattr(rd, '_show_json', lambda p: data)
+    monkeypatch.setattr(rd, '_lock_state', lambda name, t: seen.append(name) or (None, None))
+    def check():
+        return rd.jp_backlog(now, hol, files, ('SKIP', 'today'))
+    assert check()[0] == 'LATE' and check()[1].startswith('2026-12-25 ')
+    assert seen[-1] == 'jpd-2026-12-25'
+    assert rd.jp_backlog(now, hol, files, ('BUSY', 'now')) == ('BUSY', 'now')
+    assert rd.jp_backlog(utc(2026, 12, 31, 5, 0), hol, files, ('SKIP', 'today'))[0] == 'SKIP'
+    for p in ['ja/japan/daily/2026-12-25.html', 'japan/daily/2026-12-30.html',
+              'reviews/prepublish/jp/2026-12-25.json', 'japan/data/daily/native/2026-12-25.json']:
+        files.add(p)
+        assert check()[0] != 'LATE'
+        files.remove(p)
+    for name, bad in [('session', '2026-12-30'), ('report_date', ''), ('complete', False),
+                      ('prev_session', '2026-12-23'), ('jgb_recollect', True), ('schema', 1)]:
+        old, data[name] = data[name], bad
+        assert check()[0] != 'LATE'
+        data[name] = old
+    monkeypatch.setattr(rd, '_lock_state', lambda *args: (500, 'held'))
+    assert check()[0] == 'HOLD'
+    monkeypatch.setattr(rd, '_lock_state', lambda *args: (1, None))
+    assert check()[0] == 'BUSY'
+
+
+def test_late_jp_session_key_and_predecessor(capsys, monkeypatch):
+    monkeypatch.setattr(rd, '_holidays', lambda m: ('2026-12-25',))
+    assert rd.main(['lock-name','jp_daily','--session','2026-12-28']) == 0
+    assert capsys.readouterr().out.strip() == 'jpd-2026-12-28'
+    assert rd.main(['jp-session','--session','2026-12-28']) == 0
+    assert capsys.readouterr().out.strip() == '2026-12-28 2026-12-24'
+    assert rd.main(['jp-session','--session','2026-12-33']) == 2

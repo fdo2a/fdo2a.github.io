@@ -118,28 +118,31 @@ def confirm(day, expected, read):
         raise Hold("Missing US approval or verification record")
 
 
-def kr_publication(parent, commit, paths):
-    posts = [p for p in paths if re.fullmatch(r"kr/(?:posts|news)/[0-9-]+[.]html", p)]
+def daily_publication(parent, commit, paths, *, japan_weekly):
+    posts = [p for p in paths if re.fullmatch(r"(?:kr/)?(?:posts|news)/[0-9-]+[.]html", p)]
     if len(posts) != 1 or "sitemap.xml" not in paths:
         return False
     post = posts[0]
     day = Path(post).stem
-    kind = "kr-news" if post.startswith("kr/news/") else "kr"
-    if report_recovery.inspect("kr-" + day, commit) != [kind]:
+    market = "kr" if post.startswith("kr/") else "us"
+    if market == "us" and not japan_weekly:
+        return False
+    kind = market + ("-news" if Path(post).parent.name == "news" else "")
+    if report_recovery.inspect(market + "-" + day, commit) != [kind]:
         return False
     before = _git(ROOT, "show", parent + ":sitemap.xml")
     after = _git(ROOT, "show", commit + ":sitemap.xml")
     prefix = b"  <url><loc>https://fdo2a.github.io/" + post.encode() + b"</loc><lastmod>"
     entry = re.search(re.escape(prefix) + rb"[0-9]{4}-[0-9]{2}-[0-9]{2}</lastmod></url>\n", after)
-    return bool(entry and post.encode() not in before and after.replace(entry[0], b"", 1) == before)
+    return bool(entry and prefix not in before and after.replace(entry[0], b"", 1) == before)
 
 
-def compatible(req, remote):
+def compatible(req, remote, *, japan_weekly=False):
     """Check every intervening commit, including changes later reverted."""
     parent = req["pin"]
     if parent == remote:
         return True
-    independent = {f"data/contested/us/{req['key']}.json", "thesis/data/disclosures.json",
+    independent = set() if japan_weekly else {f"data/contested/us/{req['key']}.json", "thesis/data/disclosures.json",
                    "thesis/data/events.json", "thesis/data/watch.json"}
     try:
         for row in wire.git("rev-list", "--reverse", "--parents", f"{parent}..{remote}").splitlines():
@@ -150,7 +153,7 @@ def compatible(req, remote):
             if not changes or any(not line.startswith((":100644 100644 ", ":000000 100644 ")) for line in changes):
                 return False
             paths = {line.partition("\t")[2] for line in changes}
-            if not paths <= independent and not kr_publication(parent, commit, paths):
+            if not paths <= independent and not daily_publication(parent, commit, paths, japan_weekly=japan_weekly):
                 return False
             parent = commit
         return parent == remote and bool(wire.git("diff", "--name-only", req["pin"], remote))

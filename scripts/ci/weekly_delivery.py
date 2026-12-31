@@ -183,10 +183,23 @@ def remote_head():
     return git("rev-parse", "origin/main")
 
 
-def current(request):
+def japan_compatible(pin, remote):
+    from scripts.ci import us_daily_delivery
+    return us_daily_delivery.compatible({"pin": pin}, remote, japan_weekly=True)
+
+
+def publication_base(request, parent):
+    pin = request["pin"]
+    if parent != pin and (request["kind"] != "jp-weekly" or not japan_compatible(pin, parent)):
+        raise Hold("Unexpected publication base")
+    return parent
+
+
+def current(request, parent=None):
     kind, key, pin = (request[k] for k in ("kind", "key", "pin"))
     renew(key, kind)
-    if remote_head() != pin or git("ls-tree", "--name-only", pin, "--", report_path(kind, key)):
+    base = publication_base(request, parent or pin)
+    if remote_head() != base or git("ls-tree", "--name-only", base, "--", report_path(kind, key)):
         raise Hold("Remote changed or post already exists")
 
 
@@ -292,9 +305,7 @@ def confirm_bytes(request, outputs, inputs, action):
     if action == "finish":
         return
     ref = "" if action == "staged" else "HEAD"
-    pin = request["pin"]
-    if git("rev-parse", "HEAD" if not ref else "HEAD^") != pin:
-        raise Hold("Unexpected publication base")
+    parent = publication_base(request, git("rev-parse", "HEAD" if not ref else "HEAD^"))
     for name, digest in inputs.items():
         if sha256(ns._git(ROOT, "show", f"{ref}:{name}")).hexdigest() != digest:
             raise Hold("Mismatched staged evidence")
@@ -303,14 +314,14 @@ def confirm_bytes(request, outputs, inputs, action):
     record_path = f"reviews/prepublish/{kind}/{day}.json"
     record = json.loads(ns._git(ROOT, "show", f"{ref}:{record_path}"))
     if kind == "jp-weekly":
-        if action == "committed" and git("show", "-s", "--format=%P", "HEAD") != pin:
+        if action == "committed" and git("show", "-s", "--format=%P", "HEAD") != parent:
             raise Hold("Japan weekly publication must have exactly one parent")
         if ns._git(ROOT, "show", f"{ref}:japan/posts.json") != outputs["posts.json"]:
             raise Hold("Japan weekly index changed")
         evidence = {f"japan/data/{key}.json", f"japan/data/{key}.news.json"}
         expected = {report_path(kind, key), "japan/posts.json", record_path, *evidence}
         target = "--cached" if action == "staged" else "HEAD"
-        diff = git("diff", "--raw", "--no-renames", pin, target, "--")
+        diff = git("diff", "--raw", "--no-renames", parent, target, "--")
         modes = {path: meta.split()[1] for meta, path in
                  (line.split("\t", 1) for line in diff.splitlines())}
         if not evidence.issubset(inputs) or modes != dict.fromkeys(expected, "100644"):
@@ -328,7 +339,8 @@ def finish(folder, kind, key, action):
     if (req["key"] != key or req["kind"] != kind or not all(
             re.fullmatch("[0-9a-f]{40}", req[k]) for k in ("pin", "workflow"))):
         raise Hold("Changed weekly request")
-    current(req)
+    parent = git("rev-parse", "HEAD^" if action == "committed" else "HEAD") if kind == "jp-weekly" else req["pin"]
+    current(req, parent)
     # A later byte check may follow the other market and the independent review.
     deadline = req["deadline"] if action == "finish" else req["deadline"] + 7200
     end = min(time.time() + 360, deadline)
@@ -340,7 +352,7 @@ def finish(folder, kind, key, action):
                       and bool(os.getenv("REPORT_RETRY_CHANNEL")))
             outputs, inputs = candidate(req, receive(job, req), resume)
             confirm_bytes(req, outputs, inputs, action)
-            current(req)
+            current(req, parent)
             if time.time() >= deadline:
                 raise Hold("Late weekly result")
             for name, data in outputs.items():

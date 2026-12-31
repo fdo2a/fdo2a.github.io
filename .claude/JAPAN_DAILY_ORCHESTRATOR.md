@@ -4,13 +4,22 @@
 
 ## STEP 0 — 세션 고정, 판정, 잠금 (다른 파일을 읽기 전에)
 
+**외부 실행기가 판정과 잠금 획득을 끝낸 경우** — 새 요청과 재개 요청 모두 아래 첫 세 명령으로 현재 날짜를 다시 판정하지 않는다. 실행기가 지정한 `jpd-YYYY-MM-DD`의 날짜를 S로 고정한다. `python3 scripts/ci/routine_due.py jp-session --session "$S"`로 직전 거래일을 확인하고, 격리된 사본에서도 동일한 KEY의 로컬 잠금을 획득한다. 지정일이 이미 지난 경우 아래 아침 보충 발행 규칙을 따른다. 재개할 때는 원래의 입력과 승인 기록, 최초 실행의 기한을 유지한다.
+
 ```bash
-python3 scripts/ci/routine_due.py jp_daily      # DONE | BUSY | DUE <이유>
+python3 scripts/ci/routine_due.py jp_daily      # DONE | BUSY | DUE | LATE | HOLD | SKIP <이유>
 read -r S P < <(python3 scripts/ci/routine_due.py jp-session)   # 세션, 직전 세션
 KEY=$(bash scripts/ci/run_lock.sh key jp_daily)                 # jpd-<S>
 ```
 
-`DONE`·`BUSY`·`SKIP`·`HOLD` 면 그 한 줄만 보고하고 끝낸다(`SKIP` = 오늘 발행할 세션이 아니다 — 휴장일·주말, 보충 발행 없음. `HOLD` = 발행 전 검토(STEP 3.5)가 이 세션을 세워 두었다 — 사람이 `unhold` 하거나 고친 코드 push 가 풀기 전에는 쓰지 않는다, 2026-12-03).
+`DONE`·`BUSY`·`SKIP`·`HOLD` 면 그 한 줄만 보고하고 끝낸다(`SKIP` = 지금 처리할 정규 또는 보충 세션이 없다. `HOLD` = 발행 전 검토(STEP 3.5)가 이 세션을 세워 두었다 — 사람이 `unhold` 하거나 고친 코드 push 가 풀기 전에는 쓰지 않는다, 2026-12-03).
+
+**아침 보충 발행** — 08:19 KST에 최근 5거래일의 누락을 다시 확인한다. `LATE <D>`로 받은 경우에만 그 날짜를 `D_LATE`로 정하고 앞에서 정한 S·P·KEY 대신 다음 값을 사용한다. 외부 실행기가 이미 고정한 날짜 또는 잠금과 다르면 중단한다. 한국 마감 대기와 STEP 1의 재수집은 건너뛴다. 그 날짜의 확정 후보와 뉴스를 STEP 1의 4부터 고정하고 검사를 모두 거친다. 이후 거래일의 자료를 섞거나 소급해서 가설을 등록하지 않는다. 새로 쓰는 가설은 0개로 한다.
+
+```bash
+read -r S P < <(python3 scripts/ci/routine_due.py jp-session --session "$D_LATE")
+KEY=$(bash scripts/ci/run_lock.sh key jp_daily --session "$S")
+```
 
 **KR 브리프가 올라온 뒤에 시작한다**(사용자 지시 2026-10-27 — 본 회차는 18:20 KST 에 깨어 기다린다). `DUE` 면 잠금 전에 `bash scripts/ci/wait_for_kr.sh` (Bash timeout 600000) — exit 0(`DONE` — KR 발행 완료, 한국 휴장일도 즉시 `DONE`. 또는 `HOLD` — KR 발행 전 검토가 KR 글을 세웠다, 풀릴 때까지 오지 않으니 기다리지 않는다)이면 진행, exit 2 면 같은 명령을 다시. **최대 8번(약 72분)** 까지 기다리고, 그래도 KR 이 없으면 기다리지 않고 진행한다(일본 일간을 KR 실패에 묶지 않는다). 세션 날 20:20 KST 이후에 시작한 회차(재시도 — Actions 재시도 관문은 그 시각부터 쏜다, `scripts/ci/retry_gate.py not_before`. 루틴 자체 05:30 KST 안전망도 여기에 든다)는 기다리지 않는다. 기다린 뒤에는 `routine_due.py jp_daily` 를 한 번 더 — 그사이 다른 런이 발행했으면 `DONE` 으로 끝난다.
 

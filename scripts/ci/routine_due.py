@@ -5,7 +5,7 @@
                                        # us 는 LATE <D> 미발행: … 도 (현재 세션이 DONE·HOLD 일 때 지난 5거래일의 빠진 글, 2026-11-27)
                                        # weekly·japan 은 LATE <KEY> 미발행: … 도 (현재 키가 DUE·BUSY 가 아닐 때 지난 2주, 2026-12-03)
     python3 scripts/ci/routine_due.py lock-name us|kr|jp_daily  # 루틴 잠금 이름 (run_lock.sh key 가 부른다)
-    python3 scripts/ci/routine_due.py lock-name us --session D  # 늦은 글 — 세션을 정한 런의 잠금 이름
+    python3 scripts/ci/routine_due.py lock-name us|jp_daily --session D  # 늦은 글 — 세션을 정한 런의 잠금 이름
     python3 scripts/ci/routine_due.py jp-session       # 일본 일간 세션·직전 세션 (잠금 전에 고정)
     python3 scripts/ci/routine_due.py japan-key        # 일본 주간 키·그 주 금요일·MOF 게시일 (STEP 0)
     python3 scripts/ci/routine_due.py week-key         # 달력상 이번 주 키 (주간 STEP 0 이 맞대 본다)
@@ -131,7 +131,7 @@ def lock_name(kind, now, key=None, holidays=(), session=None):
 
     **이름은 거래 세션이다.** 달력 날짜로 지으면 추석 사흘 동안 같은 9/23 세션을 처리하는
     런들이 서로 다른 잠금을 잡아 겹쳐 쓸 수 있다(구현 재검토 #1). `session` = 늦은 글처럼 세션을 이미
-    정한 런(`run_lock.sh key us --session <D>`) — US 만.
+    정한 런(`run_lock.sh key us|jp_daily --session <D>`).
     """
     if kind == 'us':
         return f'us-{session or us_session(now, holidays)}'
@@ -140,7 +140,7 @@ def lock_name(kind, now, key=None, holidays=(), session=None):
     if kind == 'japan':
         return f'japan-{key}'
     if kind == 'jp_daily':
-        return f'jpd-{jp_session(now, holidays)}'
+        return f'jpd-{session or jp_session(now, holidays)}'
     return f'weekly-{key}'
 
 
@@ -219,8 +219,37 @@ def jp_daily_want(d):
     return (f'japan/daily/{d}.html',)
 
 
+def jp_backlog(now, holidays, files, current):
+    """Retry the first gap after a published pair, before the next Tokyo close."""
+    if current[0] != 'SKIP' or not JP_LATE_HOURS <= now.astimezone(TOKYO).hour < 13:
+        return current
+    day = jp_session(now, holidays)
+    for _ in range(LATE_SESSIONS):
+        post = f'japan/daily/{day}.html'
+        if any(p in files for p in (post, 'ja/' + post, f'reviews/prepublish/jp/{day}.json',
+                                     f'japan/data/daily/native/{day}.json')):
+            return current
+        prev = jp_prev_session(day, holidays)
+        earlier = f'japan/daily/{prev}.html'
+        if earlier in files and 'ja/' + earlier in files:
+            break
+        day = prev
+    else:
+        return current
+    candidate = _show_json(f'japan/data/daily/candidate/{day}.json')
+    news = _show_json(f'japan/data/news/daily/{day}.json')
+    if not (isinstance(candidate, dict) and candidate.get('schema') == 2
+            and candidate.get('complete') is True and candidate.get('jgb_recollect') is False
+            and candidate.get('session') == day and candidate.get('prev_session') == prev
+            and isinstance(news, dict) and news.get('complete') is True and news.get('report_date') == day):
+        return current
+    age, flag = _lock_state(lock_name('jp_daily', now, session=day), now)
+    word, why = _daily(day, files, age, STALE_MIN['jp_daily'], jp_daily_want, flag)
+    return ('LATE' if word == 'DUE' else word), why
+
+
 def decide_jp_daily(now, files, lock_age, holidays=(), flag=None):
-    """보충 발행은 없다 — 기대 세션이 오늘(JST, 06시 전이면 어제)이 아니면 SKIP(codex 구현 검토 #11).
+    """정기 경로는 기대 세션이 오늘(JST, 06시 전이면 어제)이 아니면 SKIP(codex 구현 검토 #11).
     휴장일·주말 저녁에 직전 미발행 세션을 DUE 로 돌려주면 루틴이 지난 세션을 발행한다.
     `flag` = 잠금 표시 — 2026-12-03 일본 발행 전 검토부터 세운 세션(held)은 HOLD(일본 설계 v1.5 §2.7-1). 일본은 판정·수정
     표시를 달지 않는다(§2.2) — 표시는 늘 held 이거나 없다."""
@@ -537,11 +566,11 @@ def main(argv=None):
             return 2
         if len(args) > 2:
             # 늦은 글 — 세션을 이미 정한 런(`LATE <D>`). 잠금은 그 세션 이름으로 잡는다.
-            if args[1] != 'us' or len(args) != 4 or args[2] != '--session' or not _day(args[3]) \
+            if args[1] not in ('us', 'jp_daily') or len(args) != 4 or args[2] != '--session' or not _day(args[3]) \
                     or _day(args[3]).isoformat() != args[3]:
-                print('usage: routine_due.py lock-name us --session YYYY-MM-DD', file=sys.stderr)
+                print('usage: routine_due.py lock-name us|jp_daily --session YYYY-MM-DD', file=sys.stderr)
                 return 2
-            print(lock_name('us', None, session=args[3]))
+            print(lock_name(args[1], None, session=args[3]))
             return 0
         market = 'jp' if args[1] == 'jp_daily' else args[1]
         print(lock_name(args[1], datetime.now(timezone.utc), holidays=_holidays(market)))
@@ -572,7 +601,12 @@ def main(argv=None):
     if args[0] == 'jp-session':
         # 일본 일간 STEP 0 — 잠금 전에 세션과 직전 세션을 고정한다(codex 설계 검토 #11).
         hol = _holidays('jp')
-        s = jp_session(datetime.now(timezone.utc), hol)
+        if len(args) == 1:
+            s = jp_session(datetime.now(timezone.utc), hol)
+        elif len(args) == 3 and args[1] == '--session' and _day(args[2]) and _day(args[2]).isoformat() == args[2]:
+            s = args[2]
+        else:
+            return 2
         print(s, jp_prev_session(s, hol))
         return 0
     if args[0] == 'kr-news-input':
@@ -672,7 +706,10 @@ def main(argv=None):
     elif kind == 'jp_daily':
         hol = _holidays('jp')
         age, flag = _lock_state(lock_name('jp_daily', now, holidays=hol), now)
-        verdict = decide_jp_daily(now, _files('japan/daily'), age, hol, flag)
+        files = _files('japan/daily', 'ja/japan/daily', 'reviews/prepublish/jp', 'japan/data/daily/native')
+        verdict = decide_jp_daily(now, files, age, hol, flag)
+        if verdict[0] == 'SKIP' and not (age is not None and age < STALE_MIN[kind] or flag):
+            verdict = jp_backlog(now, hol, files, verdict)
     elif kind == 'japan':
         key, hol = japan_key(now), _holidays('jp')
         files, today = _files('japan/posts'), now.astimezone(SEOUL).date()
