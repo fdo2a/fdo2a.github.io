@@ -244,3 +244,20 @@ def test_japan_staged_and_committed_trees(tmp_path, monkeypatch, defect):
         else:
             with pytest.raises(Hold):
                 D.confirm_bytes(req, out, inputs, phase)
+
+
+@pytest.mark.network
+def test_current_runner_matches_approved_files():
+    """Run with --run-network after changing the author or review workflows."""
+    assert D.worker_version()
+
+
+@pytest.mark.parametrize('path', sorted(D.WORKER_FILES))
+def test_unapproved_runner_change_stops_before_dispatch(monkeypatch, path):
+    blobs = dict(D.WORKER_FILES)
+    blobs[path] = '0'*40
+    commit = {'commit': {'tree': {'sha': 'a'*40}}, 'sha': 'b'*40}
+    tree = {'tree': [dict(type='blob', path=k, sha=v) for k, v in blobs.items()], 'truncated': False}
+    monkeypatch.setattr(D, 'api', lambda url: commit if url == 'commits/main' else tree)
+    with pytest.raises(Hold, match='Unrecognized private workflow'):
+        D.worker_version()
