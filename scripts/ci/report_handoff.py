@@ -223,6 +223,7 @@ def verify_weekly_trial(source, kind, key, pin, harness, proof, first, draft, re
             with tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 unpack(source, pin, work)
+                weekly.restore_close(source, pin, work, kind, key)
                 weekly.verify(work, kind, key, as_of, receipt, html)
     except (KeyError, TypeError, ValueError, OSError) as exc:
         raise Hold("Could not reconstruct weekly evidence") from exc

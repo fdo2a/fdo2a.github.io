@@ -19,7 +19,7 @@ from scripts.ci.report_handoff import Hold
 from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
-AUTHOR = "76530cb1ea09878d0c56100b26cead8967babe29"
+AUTHOR = "0cb8dde23dffe408afbda028a4ea80c13132987e"
 WORKER_FILES = wire.WORKER_FILES
 LOCK_KEY = Path(os.environ.get("TMPDIR", "/tmp") if os.getenv("REPORT_RETRY_CHANNEL") else "/tmp") / "us-lock-key"
 CONFIG = ROOT / "config/us_daily_roles.json"
@@ -119,13 +119,21 @@ def confirm(day, expected, read):
 
 
 def compatible(req, remote):
-    """The same-day contested file belongs to the news post, never the US brief."""
+    """Only independent news and thesis collection may advance during US review."""
     pin = req["pin"]
     if remote == pin:
         return True
-    path = f"data/contested/us/{req['key']}.json"
-    return (wire.git("diff", "--no-renames", "--name-only", pin, remote) == path
-            and regular.linear_changes(pin, remote, [":(exclude,literal)" + path]))
+    paths = [f"data/contested/us/{req['key']}.json", "thesis/data/disclosures.json",
+             "thesis/data/events.json", "thesis/data/watch.json"]
+    changed = wire.git("diff", "--no-renames", "--name-only", pin, remote).splitlines()
+    if not changed or not set(changed).issubset(paths):
+        return False
+    if not regular.linear_changes(pin, remote, [":(exclude,literal)" + path for path in paths]):
+        return False
+    changes = wire.git("log", "--format=", "--no-renames", "--raw", f"{pin}..{remote}", "--", *paths)
+    return bool(changes) and all(row.startswith((":100644 100644 ", ":000000 100644 "))
+                                 and row.partition("\t")[2] in paths
+                                 for row in changes.splitlines() if row)
 
 
 def current(req):

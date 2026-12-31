@@ -528,6 +528,7 @@ def private_review(source, base, kind, key, original, draft, work, output, timeo
         if daily.writer_files(dest, key, info["cycle"], draft, market=kind) != files:
             raise ValueError("Changed daily decision")
     elif week is not None:
+        weekly.restore_close(source, base, work, kind, key)
         frozen = weekly.verify(work, kind, key, as_of, week, draft)
     elif manifest is None:
         hide_publication(work, kind, key)
@@ -832,6 +833,7 @@ def replay(source, kind, key, ref, output, timeout, attempts, *, historical_news
                 as_of = info["as_of"]
                 proof.update(mode="private_kr_daily_preflight" if kind == "kr" else daily.MODE, published=False, inputs=info)
             elif weekly_preflight:
+                weekly.restore_close(source, base, work, kind, key)
                 proof.update(mode=weekly.MODE, published=False, as_of=as_of,
                              inputs=weekly.prepare(work, kind, key, as_of))
             elif manifest is None:

@@ -175,6 +175,7 @@ def test_weekly_revision_rechecks_initial_relay(tmp_path, monkeypatch, code):
     proof["first_attempt"]["review_sha256"] = sha256(prior).hexdigest()
     monkeypatch.setattr(replay, "git", lambda *args: "cutoff")
     monkeypatch.setattr(replay, "unpack", lambda *args: None)
+    monkeypatch.setattr(weekly, "restore_close", lambda *args: None)
     monkeypatch.setattr(weekly, "verify", lambda *args: None)
     args = tmp_path, proof["kind"], proof["key"], "a"*40, "b"*40, proof, first, draft, review, prior
     if type(code) is int and code == 1:
