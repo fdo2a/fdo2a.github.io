@@ -19,7 +19,7 @@ from scripts.ci.report_handoff import Hold
 from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
-AUTHOR = "76530cb1ea09878d0c56100b26cead8967babe29"
+AUTHOR = "0cb8dde23dffe408afbda028a4ea80c13132987e"
 WORKER_FILES = wire.WORKER_FILES
 LOCK_KEY = Path(os.environ.get("TMPDIR", "/tmp") if os.getenv("REPORT_RETRY_CHANNEL") else "/tmp") / "us-lock-key"
 CONFIG = ROOT / "config/us_daily_roles.json"

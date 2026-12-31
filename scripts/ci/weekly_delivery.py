@@ -24,11 +24,11 @@ from scripts.prepub import submit
 
 ROOT = Path(__file__).resolve().parents[2]
 FLOW = "codex-report-replay.yml"
-REPORT_AUTHOR = "76530cb1ea09878d0c56100b26cead8967babe29"
-AUTHOR = "76530cb1ea09878d0c56100b26cead8967babe29"
-JAPAN_AUTHOR = "76530cb1ea09878d0c56100b26cead8967babe29"
+REPORT_AUTHOR = "0cb8dde23dffe408afbda028a4ea80c13132987e"
+AUTHOR = "0cb8dde23dffe408afbda028a4ea80c13132987e"
+JAPAN_AUTHOR = "0cb8dde23dffe408afbda028a4ea80c13132987e"
 WORKER_FILES = {
-    ".github/workflows/codex-report-replay.yml": "9920a87cc3b4287a569e6a4a478e33ccb60c1ba0",
+    ".github/workflows/codex-report-replay.yml": "18df7acde60c217d47443d34c34ebfc36c1b134a",
     "bin/weekly_delivery.py": "86618793cb5bf07192d2f8e6bc9be8dd0434281a",
     ".github/workflows/review.yml": "7e47f79013eb41676349d677c10b746c26735e20",
     "bin/assemble.py": "5cc97e4543f8d2dd72946df7cd16998810d84e78",
@@ -60,9 +60,9 @@ def author_for(kind):
     if kind == "kr-weekly":
         return AUTHOR
     if kind == "us-weekly":
-        return "76530cb1ea09878d0c56100b26cead8967babe29"
+        return "0cb8dde23dffe408afbda028a4ea80c13132987e"
     if kind == "kr-news":
-        return "76530cb1ea09878d0c56100b26cead8967babe29"
+        return "0cb8dde23dffe408afbda028a4ea80c13132987e"
     if kind in ("kr", "us-news"):
         return REPORT_AUTHOR
     raise Hold("No regular author for this kind")
