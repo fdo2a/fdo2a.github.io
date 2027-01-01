@@ -273,6 +273,30 @@ def test_source_change_under_brake_gets_notice_then_clears(env):
     assert "data-ja-notice" not in remote_show(env, "ja/" + PATH) and "159.90" in remote_show(env, "ja/" + PATH)
 
 
+def test_unlimited_weekly_budget_still_meters_and_honors_daily_limit(env):
+    obj = {"enabled": True, "start": "2026-11-01", "windows_kst": [[0, 24]],
+           "weekly_token_budget": "unlimited"}
+    c = R.parse_config(obj)
+    assert c.enabled and c.weekly_token_budget is None
+    R.add_budget(env["cache"], NOW, c, {"in": 6_020_813})
+    assert R.budget_left(env["cache"], NOW, c) is None
+    assert R.budget_left(env["cache"], NOW, cfg(weekly_token_budget=2_500_000)) == 0
+    stopped, _ = run(env, ft=no_call, fr=no_call, c=R.parse_config(dict(obj, max_review_calls_per_day=0)))
+    assert stopped.pages[PATH] == "deferred" and "주간 토큰 예산" not in stopped.brakes
+    rep, _ = run(env, c=c)
+    assert rep.pages == {PATH: "published"} and "주간 토큰 예산" not in rep.brakes
+    assert R.budget_used(env["cache"], NOW, c) == 6_020_828
+    assert R.review_calls(env["cache"], NOW) > 0
+
+
+def test_unlimited_requires_explicit_weekly_setting():
+    assert R.parse_config({"enabled": True}).weekly_token_budget == 2_500_000
+    assert R.parse_config({"enabled": True, "weekly_token_budget": 0}).weekly_token_budget == 0
+    for value in (None, False, True, -1, 1.5, "2500000", "Unlimited", " unlimited"):
+        assert not R.parse_config({"enabled": True, "weekly_token_budget": value}).enabled
+    assert not R.parse_config({"enabled": True, "max_review_calls_per_day": "unlimited"}).enabled
+
+
 def test_weekly_budget_brake(env):
     commit(env["work"], {"japan/daily/2026-11-12.html": HTML.replace("2026-11-13", "2026-11-12"),
                          "japan/data/news/2026-11-12.json": json.dumps(NEWS, ensure_ascii=False)})

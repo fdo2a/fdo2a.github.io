@@ -98,7 +98,7 @@ class Cfg:
     enabled: bool = False
     start: date | None = None
     max_pages_per_tick: int = 2
-    weekly_token_budget: int = 2_500_000
+    weekly_token_budget: int | None = 2_500_000
     max_review_calls_per_day: int = 16    # Codex 검토+판정, KST 날짜
     windows_kst: tuple = ((10, 15), (23, 29))
     week_reset: tuple = (5, 9)       # (요일 월=0, 시) KST
@@ -129,6 +129,9 @@ def parse_config(obj) -> Cfg:
         for k, lo, hi in (("max_pages_per_tick", 0, 50), ("weekly_token_budget", 0, 10**9),
                           ("max_review_calls_per_day", 0, 10_000)):
             if k in obj:
+                if k == "weekly_token_budget" and obj[k] == "unlimited":
+                    c.weekly_token_budget = None
+                    continue
                 if not _int(obj[k], lo, hi):
                     raise ValueError(k)
                 setattr(c, k, obj[k])
@@ -296,6 +299,11 @@ def _loc(x) -> Local:
 def budget_used(cache, now, cfg) -> int:
     b = _loc(cache).get("budget.json")
     return b["tokens"] if b.get("week") == week_start(now, cfg.week_reset).isoformat() else 0
+
+
+def budget_left(cache, now, cfg) -> int | None:
+    used = budget_used(cache, now, cfg)  # Validate the counter even without a cap.
+    return None if cfg.weekly_token_budget is None else max(0, cfg.weekly_token_budget - used)
 
 
 def add_budget(cache, now, cfg, tokens) -> int:
@@ -728,7 +736,7 @@ class _Meter:
         """자식 프로세스 하나마다(`translate.ON_CALL`). 띄우기 전에 상한을 보고, 끝나면 바로 적는다."""
         t = self.t
         if phase == "before":
-            if budget_used(t.loc, t.now, t.cfg) >= t.cfg.weekly_token_budget:
+            if budget_left(t.loc, t.now, t.cfg) == 0:
                 raise T.CapReached("budget", "주간 토큰 예산")
             n = review_calls(t.loc, t.now)
             if kind == "review" and n >= t.cfg.max_review_calls_per_day:
@@ -820,7 +828,7 @@ class _Tick:
         out, loc, now, cfg = [], self.loc, self.now, self.cfg
         if not in_window(now, cfg.windows_kst):
             out.append("시각대 밖")
-        if budget_used(loc, now, cfg) >= cfg.weekly_token_budget:
+        if budget_left(loc, now, cfg) == 0:
             out.append("주간 토큰 예산")
         own = _parse_ts(loc.get("limit.json").get("until"))
         if own and own > now:
@@ -1116,8 +1124,8 @@ class _Tick:
     def build(self, path, model, meter=None):
         try:
             if model:
-                used = budget_used(self.loc, self.now, self.cfg)
-                cfg = dataclasses.replace(RUN_CFG, token_cap=max(0, self.cfg.weekly_token_budget - used))
+                remaining = budget_left(self.loc, self.now, self.cfg)
+                cfg = dataclasses.replace(RUN_CFG, token_cap=remaining)
                 tr, rv = meter.translate(self.translate), meter.review(self.review)
             else:
                 cfg, tr, rv = RUN_CFG, _no_model, _no_model
@@ -1169,7 +1177,7 @@ class _Tick:
             self.crashed(path, inp, e, inp.source_blob, model=True)
         if not was_live and self.live(path):
             self.made_live.add(path)
-        if budget_used(self.loc, self.now, self.cfg) >= self.cfg.weekly_token_budget:
+        if budget_left(self.loc, self.now, self.cfg) == 0:
             self.add_brake("주간 토큰 예산")
         n = review_calls(self.loc, self.now)
         if n >= self.cfg.max_review_calls_per_day:
