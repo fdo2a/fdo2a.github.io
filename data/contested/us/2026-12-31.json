@@ -4,11 +4,11 @@
  "span": "daily",
  "report_date": "2026-12-31",
  "status": "none",
- "reason": "schema_invalid",
+ "reason": "topic_too_long",
  "retryable": true,
- "attempts": 2,
- "collected_at": "2027-01-01T07:24:27+00:00",
- "cutoff_at": "2027-01-01T07:24:27+00:00",
+ "attempts": 4,
+ "collected_at": "2027-01-01T08:49:31+00:00",
+ "cutoff_at": "2027-01-01T08:49:31+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -21,69 +21,39 @@
   "sha256": "2f39936c1f493c1f57f0df7c1fbe7f13bf56381292d04a0c14c73d3fb8b4e4fa"
  },
  "counts": {
-  "harvest": 157,
-  "candidates": 1,
+  "harvest": 155,
+  "candidates": 2,
   "articles": [
-   6
+   2,
+   4
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 2,
+  "runs": 4,
   "tokens": {
-   "in": 284744,
-   "out": 6700
+   "in": 141916,
+   "out": 3400
   },
-  "discovery": "ok",
+  "discovery": "throttled",
   "hosts": {
    "cnbc.com": "ok",
    "theguardian.com": "ok",
    "aljazeera.com": "ok",
-   "dw.com": "ok",
-   "cbc.ca": "ok"
+   "bbc.co.uk": "ok"
   },
   "notes": [],
-  "gdelt": "ok",
+  "gdelt": "throttled",
   "jev": {
    "status": "ok",
-   "checked": 6,
+   "checked": 3,
    "opposed": 0
-  },
-  "grounded": {
-   "claims": "2/2",
-   "pairs": "1/1",
-   "obs": "7/7"
-  },
-  "verified": {
-   "pairs": 1,
-   "claims": 2,
-   "obs": 6,
-   "strict_pairs": 0,
-   "same_statistic_dropped": 0,
-   "topic": true
-  },
-  "repair": {
-   "paths": [
-    "edges[1]",
-    "memo[1]",
-    "variables[1]",
-    "worry.moderate[0]",
-    "worry.most[0]",
-    "worry.unlikely[0]"
-   ],
-   "outcome": "fixed",
-   "remaining": []
   }
  },
  "event": {
-  "topic_ko": "미국의 이란 재공격 임박 여부와 호르무즈 해협의 원유 공급 위험",
-  "query": "iran trump strikes",
+  "topic_ko": "",
+  "query": "",
   "trigger": []
  },
- "problems": [
-  "claims",
-  "issues",
-  "variables"
- ],
- "content_hash": "7846030ca6916475"
+ "content_hash": "fd830c2fa58a67f8"
 }
