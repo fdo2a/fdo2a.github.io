@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-28-1798790166-19412",
+ "session": "2026-12-28",
+ "input_commit": "979baaf43258de9b235bc0adb2c36d8b5f75750b",
+ "html_sha256": "a0349e032facfb1c1dff3ada42d4504a9a262ecf2a8c9ce46a1f9a7797b06a02",
+ "snapshot_sha256": "eac89dad617a28deba79b10adea4c4728f8d12426c9cec048a5caf9e58e459c3",
+ "news_sha256": "20d963896ae9886f45f6b85a69da3c59b8c8b910da237eaef1cdc9322f30c95f",
+ "telegram_sha256": null,
+ "stock_news_sha256": "0f1ddc97b81dc36892ddeaeef17d3dd90e399d7829c486feb9c77bb7ac459f22",
+ "title": "닛케이지수 연속 하락, 구성 종목 과반은 상승…엔화는 달러 대비 약세",
+ "summary": "닛케이지수 하락은 소프트뱅크그룹 등 주력 3개 종목에 집중됐다. 반도체 검사장비 업체 어드밴테스트가 하락세를 이어간 반면 기계주는 상승했다. 국채 시장에서는 단기물과 중기물 금리가 내리고 초장기물 금리가 올랐다.",
+ "research_sha256": "b9e48d0cd9e0307e2d424974979641e8a7579d00ef8838bcb5ff3c9f0230dd8c",
+ "research_evidence": [
+  "993e99f99513496a91bd0650a61714bd95d5fd3bfb213db975ec0ba630b127c6"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "a915fdb7db0f9a57f6c9ec77f022973029c06fe5998da7706c1ae53c9302b694",
+  "ja_sha256": "52cb40aa01b6112bfb1143b6b306a11e54c7f0ad47a858d96ccf871fb1fea7a4",
+  "news_sha256": "e95fd2d95551a2b06fed0957ea5f2a63ea72612f3a02151b421386b9fd94dbda"
+ },
+ "finished_at": "2027-01-01T08:00:01.561117+00:00",
+ "published_at": "2027-01-01T08:00:05.526811+00:00"
+}
