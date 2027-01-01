@@ -127,10 +127,10 @@
  },
  "notes": [],
  "today": true,
- "run_id": "53043985410-1",
- "generated": "2027-01-01 07:07 KST",
+ "run_id": "53070645104-1",
+ "generated": "2027-01-01 10:41 KST",
  "checked": {
-  "h41": true,
+  "h41": false,
   "qra": false
  },
  "schedule": {
@@ -144,7 +144,7 @@
  "collect": {
   "status": "ok",
   "as_of": "2026-12-31",
-  "collected_at": "2027-01-01T07:07:29+09:00",
+  "collected_at": "2027-01-01T10:41:36+09:00",
   "source": "federalreserve.gov H.4.1 + home.treasury.gov QRA",
   "response": "ok",
   "required_ok": true,
