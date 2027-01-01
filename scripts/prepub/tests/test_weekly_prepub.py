@@ -178,3 +178,55 @@ def test_a_jp_weekly_bundle_ships_this_week_and_last_week_when_published(tmp_pat
                                            f'japan/data/{PK}.json', f'japan/posts/{PK}.html'}
     assert 'lev_net_chg_4w' in text
     assert 'prev_date' in text and 'four_back_date' in text and '화요일 기준' not in text
+
+
+def test_us_weekly_separates_supplemental_evidence(tmp_path, monkeypatch):
+    repo = us_repo(tmp_path, prev=False)
+    extra = {f'weekly/{PK}.html': '목표', f'data/weekly_ext/{KEY}.json': '{"generated":"2026-11-27"}',
+             'posts/2026-11-30.html': '월', 'posts/2026-12-04.html': '금'}
+    write(repo, {**extra, 'posts/2026-12-05.html': '토', 'posts/2026-12-07.html': '다다음 주'})
+    commit(repo)
+    man, text = build(tmp_path, repo, 'us-weekly')
+    files = shipped(tmp_path, man)
+    for rel, data in extra.items():
+        assert files[rel] == data.encode()
+    assert 'posts/2026-12-05.html' not in files and 'posts/2026-12-07.html' not in files
+    after = next(line for line in text.splitlines() if '사후 확인 전용' in line)
+    assert 'posts/2026-11-30.html, posts/2026-12-04.html' in after
+    assert '2026-11-23' not in after and '그 주 일간 발행본' in text
+    assert f'data/weekly/{PK}.json' not in text
+    monkeypatch.setattr(bundle, 'EVIDENCE_MAX', len(files) - 1)
+    with pytest.raises(bundle.BundleError, match='근거 파일'):
+        build(tmp_path, repo, 'us-weekly')
+
+
+@pytest.mark.parametrize('rel', [f'weekly/{PK}.html', f'data/weekly_ext/{KEY}.json', 'posts/2026-11-30.html'])
+def test_us_weekly_extra_evidence_must_match_head(tmp_path, rel):
+    repo = us_repo(tmp_path)
+    write(repo, {rel: 'published'})
+    commit(repo)
+    write(repo, {rel: 'changed'})
+    with pytest.raises(bundle.BundleError, match='HEAD'):
+        build(tmp_path, repo, 'us-weekly')
+
+
+def test_full_us_week_and_five_followups_fit_runner_limit(tmp_path):
+    import datetime as dt
+    repo = us_repo(tmp_path)
+    days = [dt.date(2026, 11, 23) + dt.timedelta(days=i) for i in range(12)]
+    write(repo, {f'data/weekly/{KEY}.json': AGG.replace('11-27', '11-29'),
+                 f'data/weekly_ext/{KEY}.json': '{}', f'weekly/{PK}.html': '목표',
+                 'data/history/close_check.jsonl': '{}',
+                 **{f'posts/{day}.html': str(day) for day in days}})
+    commit(repo)
+    man, _ = build(tmp_path, repo, 'us-weekly')
+    assert len(man['evidence']) == bundle.EVIDENCE_MAX == 24
+
+
+def test_kr_weekly_does_not_get_us_supplements(tmp_path):
+    repo = kr_repo(tmp_path)
+    write(repo, {'kr/posts/2026-11-30.html': '월', f'weekly/{PK}.html': '미국',
+                 f'data/weekly_ext/{KEY}.json': '{}'})
+    commit(repo)
+    man, text = build(tmp_path, repo, 'kr-weekly')
+    assert '사후 확인 전용' not in text and 'kr/posts/2026-11-30.html' not in shipped(tmp_path, man)

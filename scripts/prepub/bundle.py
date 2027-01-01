@@ -52,7 +52,8 @@ WEEKLY_EVIDENCE = {
                   ('data/weekly/{key}.json', 'head'), ('data/history/market.jsonl', 'head'),
                   ('data/history/macro.jsonl', 'head'), ('data/history/releases.jsonl', 'head'),
                   ('data/history/close_check.jsonl', 'opt'), ('data/weekly/{pk}.json', 'prev'),
-                  ('posts/{day}.html', 'days')),
+                  ('posts/{day}.html', 'days'), ('data/weekly_ext/{key}.json', 'opt'),
+                  ('weekly/{pk}.html', 'opt')),
     'kr-weekly': (('recap_kr.json', 'ws'), ('kr/data/weekly/{key}.json', 'ws'), ('data/period_scorecard.json', 'ws'),
                   ('kr/data/kr_flows.json', 'ws'), ('kr/data/history/kr_market.jsonl', 'head'),
                   ('data/history/macro.jsonl', 'head'), ('kr/data/weekly/{pk}.json', 'prev'),
@@ -544,6 +545,8 @@ EVIDENCE_DESC = {
     'japan/data/{pk}.json': '지난주 진단',
     'japan/posts/{pk}.html': '지난주 글',
     'posts/{day}.html': '그 주 US 일간 발행본',
+    'weekly/{pk}.html': '직전 주에 제시한 판단과 조건의 원문',
+    'data/weekly_ext/{key}.json': '주간 외부 원자료와 수집 시각(generated)',
     'kr/posts/{day}.html': '그 주 KR 일간 발행본',
 }
 
@@ -583,6 +586,10 @@ def weekly_evidence(root, section, date):
         except (KeyError, TypeError, ValueError) as exc:
             raise BundleError(f'{agg_rel} 의 start_date·end_date 를 읽지 못했다') from exc
         days = tuple((start + dt.timedelta(days=i)).isoformat() for i in range((end - start).days + 1))
+    if section == 'us-weekly':
+        # Late US weeklies can include a dated follow-up on the next week’s sessions.
+        friday = dt.date.fromisoformat(date)
+        days += tuple((friday + dt.timedelta(days=i)).isoformat() for i in range(3, 8))
     out, prev = [], False
     for tmpl, how in WEEKLY_EVIDENCE[section]:
         rels = [tmpl.format(day=d) for d in days] if how == 'days' else [tmpl.format(key=key, pk=pk)]
@@ -614,15 +621,22 @@ def _evidence_lines(section, files, key, pk):
     tmpls = {}
     for tmpl, _ in WEEKLY_EVIDENCE[section]:
         tmpls[tmpl.format(key=key, pk=pk, day='{day}')] = EVIDENCE_DESC[tmpl]
-    lines, days = [], []
+    lines, days, later = [], [], []
     for rel, _ in files:
         if re.fullmatch(r'(?:kr/)?posts/\d{4}-\d{2}-\d{2}\.html', rel):
-            days.append(rel)
+            if section == 'us-weekly' and week_key(rel[6:-5]) != key:
+                later.append(rel)
+            else:
+                days.append(rel)
             continue
         lines.append(f'- `{rel}` — {tmpls[rel]}.\n')
     if days:
         folder = days[0].rsplit('/', 1)[0]
         lines.append(f'- `{folder}/` 의 {len(days)}편({", ".join(d.rsplit("/", 1)[1][:-5] for d in days)}) — 그 주 일간 발행본 원문.\n')
+    if later:
+        lines.append(f'- 사후 확인 전용 — 다음 주 일간 발행본 {", ".join(later)}. '
+                     '원고에 후속 점검 시점이 명시된 경우에만 그 시점까지 확인할 수 있었던 사실을 대조한다. '
+                     '해당 주의 실적이나 당시 전망의 근거로 쓰지 않는다.\n')
     return ''.join(lines)
 
 
