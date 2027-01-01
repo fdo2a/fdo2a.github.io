@@ -369,3 +369,16 @@ def test_yen_particle_preserves_unrelated_references():
     from scripts.jp_native_daily import korean_endings
     raw = {'yen': '{{usd}}로, {{usd}}로는 {{usd}}로 마감했다. {{usd}}으로, {{nikkei}}로.'}
     assert korean_endings(raw) == {'yen': '{{usd}}으로, {{usd}}으로는 {{usd}}으로 마감했다. {{usd}}으로, {{nikkei}}로.'}
+
+
+def test_rebound_ratio_and_padded_share_count_are_consistent_across_languages():
+    from scripts import jp_native_daily as flow
+    assert '직전 거래일 낙폭의 …를 만회했다' not in flow.TRANSLATE
+    for prompt in (flow.TRANSLATE, flow.REVIEW):
+        assert '이날 상승 폭은 직전 거래일 낙폭의' in prompt
+        assert "100%を超える場合" in prompt and "当日騰落率とは区別" in prompt
+    for prompt in (flow.AUTHOR, flow.REVIEW):
+        assert '億と万の間' in prompt
+    N.check_translation({'news_body': '17億758万株'}, {'news_body': '17억 758만 주'})
+    with pytest.raises(N.Invalid, match='number'):
+        N.check_translation({'news_body': '17億0758万株'}, {'news_body': '17억 758만 주'})
