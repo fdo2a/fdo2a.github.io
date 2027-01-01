@@ -3,12 +3,12 @@
  "market": "us",
  "span": "daily",
  "report_date": "2026-12-31",
- "status": "none",
- "reason": "topic_too_long",
- "retryable": true,
- "attempts": 4,
- "collected_at": "2027-01-01T08:49:31+00:00",
- "cutoff_at": "2027-01-01T08:49:31+00:00",
+ "status": "error",
+ "reason": "fetch_incomplete",
+ "retryable": false,
+ "attempts": 5,
+ "collected_at": "2027-01-01T09:55:02+00:00",
+ "cutoff_at": "2027-01-01T09:55:02+00:00",
  "model": {
   "pick": "gpt-6.3-astra",
   "extract": "gpt-6.3-astra",
@@ -21,19 +21,18 @@
   "sha256": "2f39936c1f493c1f57f0df7c1fbe7f13bf56381292d04a0c14c73d3fb8b4e4fa"
  },
  "counts": {
-  "harvest": 155,
-  "candidates": 2,
+  "harvest": 154,
+  "candidates": 1,
   "articles": [
-   2,
    4
   ]
  },
  "diagnostics": {
   "runner": "local",
-  "runs": 4,
+  "runs": 5,
   "tokens": {
-   "in": 141916,
-   "out": 3400
+   "in": 162541,
+   "out": 3987
   },
   "discovery": "throttled",
   "hosts": {
@@ -46,14 +45,27 @@
   "gdelt": "throttled",
   "jev": {
    "status": "ok",
-   "checked": 3,
+   "checked": 6,
    "opposed": 0
+  },
+  "grounded": {
+   "claims": "2/2",
+   "pairs": "1/1",
+   "obs": "6/6"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 6,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
   }
  },
  "event": {
-  "topic_ko": "",
-  "query": "",
+  "topic_ko": "미국의 캐나다산 자동차 관세 인상과 정당성 논쟁",
+  "query": "trump canada tariffs",
   "trigger": []
  },
- "content_hash": "fd830c2fa58a67f8"
+ "content_hash": "64ed6897080d53e7"
 }
