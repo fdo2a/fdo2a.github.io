@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "market": "us",
+ "span": "daily",
+ "report_date": "2026-12-31",
+ "status": "none",
+ "reason": "analysis_unverified",
+ "retryable": true,
+ "attempts": 1,
+ "collected_at": "2027-01-01T06:18:02+00:00",
+ "cutoff_at": "2027-01-01T06:18:02+00:00",
+ "model": {
+  "pick": "gpt-6.3-astra",
+  "extract": "gpt-6.3-astra",
+  "verify": "gpt-6.3-astra"
+ },
+ "prompt_version": "2026-12-21.1",
+ "market_snapshot": {
+  "path": "data/market_data.json",
+  "commit": "2ed2b990b01d4d6a632485f305b276fd368f1cd9",
+  "sha256": "2f39936c1f493c1f57f0df7c1fbe7f13bf56381292d04a0c14c73d3fb8b4e4fa"
+ },
+ "counts": {
+  "harvest": 156,
+  "candidates": 1,
+  "articles": [
+   3
+  ]
+ },
+ "diagnostics": {
+  "runner": "local",
+  "runs": 1,
+  "tokens": {
+   "in": 131143,
+   "out": 4114
+  },
+  "discovery": "throttled",
+  "hosts": {
+   "cnbc.com": "ok",
+   "theguardian.com": "ok",
+   "aljazeera.com": "short"
+  },
+  "notes": [],
+  "gdelt": "throttled",
+  "jev": {
+   "status": "ok",
+   "checked": 3,
+   "opposed": 0
+  },
+  "grounded": {
+   "claims": "2/2",
+   "pairs": "1/1",
+   "obs": "8/8"
+  },
+  "verified": {
+   "pairs": 1,
+   "claims": 2,
+   "obs": 8,
+   "strict_pairs": 0,
+   "same_statistic_dropped": 0,
+   "topic": true
+  },
+  "repair": {
+   "paths": [
+    "worry.most[0]"
+   ],
+   "outcome": "skipped_threshold",
+   "remaining": [
+    "worry.most[0]:unverified"
+   ]
+  }
+ },
+ "event": {
+  "topic_ko": "미국의 이란 재공격 임박 여부와 호르무즈 해협의 원유 공급 위험",
+  "query": "iran trump strikes",
+  "trigger": []
+ },
+ "problems": [
+  "worry.most[0]:unverified"
+ ],
+ "content_hash": "d65ba5bfbebab36a"
+}
