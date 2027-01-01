@@ -343,3 +343,12 @@ def test_korean_findings_survive_multiple_original_restarts(monkeypatch, tmp_pat
     assert seen[2]['prior_korean_review'] == [
         {'finding': {'edition': 'ko', 'field': 'yen', 'problem': 'first'}, 'source': '円'},
         {'finding': {'edition': 'ko', 'field': 'yen', 'problem': 'second'}, 'source': '円高'}]
+
+
+def test_korean_index_groups_use_same_wording_rules_in_translation_and_review():
+    from scripts import jp_native_daily as flow
+    for prompt in (flow.TRANSLATE, flow.REVIEW):
+        assert '「지수 기여」「기여도」を使わず' in prompt
+        assert '銘柄群ごと' in prompt and '集計対象、符号、単位' in prompt
+        assert '합계는 …였다' in prompt and '下落の動詞を重ねない' in prompt
+        assert '自動生成の個別銘柄欄' in prompt
