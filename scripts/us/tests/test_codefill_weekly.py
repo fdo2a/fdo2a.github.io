@@ -505,3 +505,17 @@ def test_w52_price_slot_uses_same_precise_return_as_table(tmp_path):
                                   'end': 7430.93017578125, 'pct': 1.775}}}
     fact = WF.Book(str(tmp_path), '2026-W52', agg=agg).resolve('wa:indices.S&P 500.pct')
     assert round(fact.value, 2) == 1.78
+
+
+def test_daily_rate_caption_identifies_yield_observation_time():
+    from us import weekly_insight as WI
+    import json
+    agg = json.loads(show(PUB[46], 'data/weekly/2026-W46.json'))
+    ins = json.loads(show(PUB[46], 'data/weekly_ext/2026-W46.insight.json'))
+    old = WI._t_daily(ins, agg)
+    assert '그날 발행본에 실린 종가 기준' in old
+    new = WI._t_daily(ins, dict(agg, key='2026-W52', yields_basis='cut_1600_et'))
+    assert '미 동부시간 16시 무렵' in new and '조기 폐장일' in new
+    assert '<th>관측값</th>' in new
+    assert '그날 발행본에 실린 종가 기준' in WI._t_daily(ins, dict(agg, key=None))
+    assert '<th>관측값</th>' in WI._t_daily(ins, dict(agg, key='2026-W52'))

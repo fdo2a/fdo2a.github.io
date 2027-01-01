@@ -630,6 +630,7 @@ def _t_daily(diag, agg=None):
     """일별 기록 — 자산군마다 표 하나."""
     out = []
     raw = _daily_raw(agg)
+    dated_yields = isinstance(agg, dict) and isinstance(agg.get('key'), str) and agg['key'] >= '2026-W52'
     groups = (('주식', 'S&P 500'), ('채권', '10년물'), ('환율', '달러지수'), ('원자재', 'WTI'))
     for klass, label in groups:
         unit = next(u for _, lab, u in _DAILY_SERIES if lab == label)
@@ -647,8 +648,14 @@ def _t_daily(diag, agg=None):
                 chg += f' ({int(m)}월 {int(d)}일 대비)'
             rows.append([_e(r['date']), lvl, chg])
         if rows:
-            out.append(f'<h3>{klass} — {_e(label)}</h3>' + _table(['날짜', '종가', '전일 대비'], rows))
-    return ''.join(out) + '<p class="caption">그날 발행본에 실린 종가 기준.</p>'
+            heading = '관측값' if dated_yields and klass == '채권' else '종가'
+            out.append(f'<h3>{klass} — {_e(label)}</h3>' + _table(['날짜', heading, '전일 대비'], rows))
+    caption = '그날 발행본에 실린 종가 기준.'
+    if dated_yields:
+        caption = '주가·환율·원자재는 발행본의 종가, 미 국채금리는 발행본의 관측값이다. 관측 시각은 발행본을 확인한다.'
+        if agg.get('yields_basis') == 'cut_1600_et':
+            caption = '주가·환율·원자재는 발행본의 종가, 미 국채금리는 미 동부시간 16시 무렵 관측치다. 조기 폐장일은 그날 발행본의 관측 시각을 따른다.'
+    return ''.join(out) + f'<p class="caption">{caption}</p>'
 
 
 def render_tables(diag, agg):
