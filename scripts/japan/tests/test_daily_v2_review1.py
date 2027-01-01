@@ -238,6 +238,8 @@ def test_date_and_duration_do_not_license_each_other(monkeypatch, title, news, o
 
 @pytest.mark.parametrize('sentence', [
     '고유가나 엔화 약세로 물가 상승세가 가팔라지는 기간이 길어지면 6월에도 금리를 인상할 가능성이 있다고 본다.',
+    '물가 오름세가 3월까지만 가팔라질 것으로 보고 일본은행의 마지막 금리 인상 시점도 그달로 예상한다.',
+    '물가 오름세가 예상보다 오래 가팔라지면 6월에도 금리를 인상할 가능성이 있다고 본다.',
     '일본 서비스 가격 상승세가 가팔라지고 무담보 익일물 콜금리도 상승세로 돌아설 때까지 기다린다.',
 ])
 def test_price_steepening_is_not_a_yield_curve_claim(sentence):
@@ -246,6 +248,8 @@ def test_price_steepening_is_not_a_yield_curve_claim(sentence):
 
 @pytest.mark.parametrize('sentence', [
     '금리와 물가 상승세가 가팔라졌다.',
+    '금리와 물가 오름세가 3월까지만 가팔라졌다.',
+    '물가 오름세가 가팔라지고 금리 곡선도 가팔라졌다.',
     '물가 상승세가 가팔라지고 장기금리도 가팔라졌다.',
     '물가 상승세와 국채 수익률 모두 가팔라졌다.',
     '금리 상승세가 가팔라졌다.',
