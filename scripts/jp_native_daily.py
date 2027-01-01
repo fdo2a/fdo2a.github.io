@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DISPLAY_RULES = """為替表は東京時間の観測値と前営業日の同時刻を比較する。表にある16:30 JSTは本文に重ねない。
 為替の欠測を示す注記があるときは時刻や値を補わない。macro_board は公表時期と方向、対象の確認に使う。
 表にしかない数値は本文に転記せず、修正時にも転記を求めない。
+日経平均の節目を韓国語版の終値と比べるとき、終値はポイント表示になる。指数の節目と分かるように
+判断の基準となる節目の値は残し、通貨を付けずに指数の水準として示す。
 株式の場中値は bar_end の時刻、国債は観測日を確認する。異なる時点を同時点として扱わない。
 証券会社などの引用キーは comment、comment_*、today、today_* のうち存在する段落だけで使う。
 金融政策の見通しも、各社の根拠と条件をこの範囲で比較する。macro は筆者の判断に限り、他の欄に引用を移さない。
@@ -163,6 +165,8 @@ REVIEW = KO_BREADTH + "\n" + DISPLAY_RULES + "\n" + RESEARCH_SCOPE + "\n" + """r
 問題がない場合は [] とする。各指摘には field、problem、evidence を書く。説明のための記事の転載はしない。
 各指摘の edition は ja または ko とする。日本語原稿自体に根拠のない断定・欠落があるなら、韓国語が
 忠実に訳していても edition=ja とする。日本語は正しく、訳の意味または文体だけに欠陥があるなら edition=ko。
+日経平均の節目と終値で単位が混在する場合、通貨を訳文だけで変えず、原稿の修正が必要なら edition=ja とする。
+韓国語の市場本文では TOPIX の名称は自動挿入される。表の比較対象がどの指数か分かる記述を求め、名称の重複は求めない。
 desk があれば、戦略の根拠、前回の判断と今回の条件、場中の時系列と報道の裏付けを段落間でも照合する。
 5分足の終値と公式終値、指数の構成銘柄と市場全体の区別を確認する。補足の大引け記事がなければ
 場中の因果の断定を指摘する。OMIT は省略した段落で検証対象のキーに含める。文字数だけで不合格にしない。
@@ -266,7 +270,8 @@ def rendered_fx(page):
 def korean_endings(prose):
     """Use the consonant ending after 종목 and 엔 before Korean review."""
     ending = re.compile(r"(\{\{(?:advances|declines|unchanged|usd)\}\})였")
-    return {key: ending.sub(r"\g<1>이었", text) for key, text in prose.items()}
+    yen = re.compile(r"(\{\{usd\}\})로(?=(?:는|도|만|부터|서)?\b)")
+    return {key: yen.sub(r"\g<1>으로", ending.sub(r"\g<1>이었", text)) for key, text in prose.items()}
 
 
 def repeated_unbound(errors):

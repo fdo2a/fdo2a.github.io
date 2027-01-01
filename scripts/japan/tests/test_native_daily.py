@@ -352,3 +352,20 @@ def test_korean_index_groups_use_same_wording_rules_in_translation_and_review():
         assert '銘柄群ごと' in prompt and '集計対象、符号、単位' in prompt
         assert '합계는 …였다' in prompt and '下落の動詞を重ねない' in prompt
         assert '自動生成の個別銘柄欄' in prompt
+
+
+def test_index_unit_conflict_must_return_to_japanese_author():
+    from scripts import jp_native_daily as flow
+    for prompt in (flow.AUTHOR, flow.REVIEW):
+        assert '日経平均の節目' in prompt and '韓国語版の終値' in prompt
+    assert '通貨を訳文だけで変えず' in flow.REVIEW
+    assert '表の比較対象' in flow.REVIEW
+    N.check_translation({'comment_strategy': '6万の大台'}, {'comment_strategy': '6만 포인트 선'})
+    with pytest.raises(N.Invalid, match='currency'):
+        N.check_translation({'comment_strategy': '6万円の大台'}, {'comment_strategy': '6만 포인트 선'})
+
+
+def test_yen_particle_preserves_unrelated_references():
+    from scripts.jp_native_daily import korean_endings
+    raw = {'yen': '{{usd}}로, {{usd}}로는 {{usd}}로 마감했다. {{usd}}으로, {{nikkei}}로.'}
+    assert korean_endings(raw) == {'yen': '{{usd}}으로, {{usd}}으로는 {{usd}}으로 마감했다. {{usd}}으로, {{nikkei}}로.'}
