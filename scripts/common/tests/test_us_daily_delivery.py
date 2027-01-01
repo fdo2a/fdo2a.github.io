@@ -217,6 +217,44 @@ def test_recovery_needs_confirmed_failed_revision(problem,monkeypatch):
             d.failed_revision(req)
 
 
+def test_guide_recovers_dated_sources_across_empty_and_late_cycles(tmp_path, monkeypatch):
+    evidence = tmp_path / "research/us/evidence"
+    evidence.mkdir(parents=True)
+    (evidence.parent / "ledger.jsonl").touch()
+    rows = []
+
+    def add(day, **sources):
+        items = []
+        for kind, body in sources.items():
+            name = d.digest(body)
+            (evidence / name).write_bytes(body)
+            items.append(dict(id=kind, sha256=name, snapshot="evidence/" + name))
+        rows.append(dict(type="cycle", market="us", report_date=f"2026-12-{day:02}", sources=items))
+
+    add(1, bea=b"outside", web_search=b"old")
+    for day in range(2, 8):
+        add(day)
+    add(9, web_session=b"superseded")
+    add(9, web_search=b"newer")
+    add(8, web_search=b"earlier")
+    add(8)
+    add(11)
+    add(10, bea=b"release")
+    add(10)
+    monkeypatch.setattr(d.daily.research_ledger, "read_records", lambda root: rows)
+    text = d.source_guide(tmp_path, KEY)
+    assert "release" in text and "2026-12-10" in text
+    assert "earlier" in text and "newer" in text and "superseded" not in text
+    add(11, bea=b"x" * 32001, web_search=b"\xff")
+    text = d.source_guide(tmp_path, KEY)
+    assert "newer" in text and "earlier" not in text and "release" not in text
+    assert "xxxx" not in text
+    rows[:] = [r for r in rows if r["report_date"] < "2026-12-08"]
+    for day in range(8, 12):
+        add(day)
+    assert not d.source_guide(tmp_path, KEY)
+
+
 def test_guide_carries_only_prior_two_sessions_and_checks_digest(tmp_path, monkeypatch):
     rows = []
     evidence = tmp_path/"research/us/evidence"
