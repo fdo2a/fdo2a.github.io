@@ -1,0 +1,66 @@
+{
+ "report_date": "2026-12-30",
+ "market": "jp",
+ "collected_utc": "2026-12-31T15:38:44+00:00",
+ "window": {
+  "floor": "2026-12-29T16:30:00+09:00",
+  "ceiling": "2026-12-30T16:30:00+09:00"
+ },
+ "channels": {
+  "aethersemiconductor": {
+   "status": "ok",
+   "pages": 3,
+   "truncated": false,
+   "reached": true
+  }
+ },
+ "items": [
+  {
+   "id": "aethersemiconductor/27993",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-29T12:52:35+00:00",
+   "url": "https://t.me/aethersemiconductor/27993",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "JP모건은 어드반테스트에 대한 비중확대 의견을 유지했으나 업종 전반의 밸류에이션 조정을 반영해 목표주가를 51,000엔에서 47,000엔으로 낮췄다. ASIC과 CPU 수요 확대, SoC 테스터 평균판매가격 상승과 생산능력 확충 가속화로 이익 성장이 빨라질 것으로 보고 FY2025-28 영업이익 연평균 성장률 전망치를 47%에서 54%로 높였다.",
+   "news_use": true
+  },
+  {
+   "id": "aethersemiconductor/27994",
+   "channel": "aethersemiconductor",
+   "group": "individual",
+   "dt_utc": "2026-12-29T12:55:16+00:00",
+   "url": "https://t.me/aethersemiconductor/27994",
+   "market_basis": "keyword",
+   "firm": null,
+   "analyst": null,
+   "relay_firm": "JP모건",
+   "note_date": null,
+   "kind": "opinion",
+   "source": null,
+   "summary_ko": "JP모건은 AI 관련 수요가 견조하다는 판단에 디스코의 FY2026~FY2028 영업이익 추정치를 모두 높였다. 다만 업종 전반의 밸류에이션 조정에 따라 적용 배수를 낮춰 2027년 12월 기준 목표주가를 63,000엔에서 51,000엔으로 내리고 투자의견은 중립으로 유지했다. 1~3월 이후에는 HBM 수요 회복과 광반도체 사업 확대로 성장세가 빨라질 것으로 내다봤다.",
+   "news_use": true
+  }
+ ],
+ "stats": {
+  "read": 56,
+  "outside": 37,
+  "chatter": 6,
+  "stale": 0,
+  "burst": 0,
+  "not_japan": 11,
+  "dup": 0,
+  "valve_dropped": 0,
+  "stale_dropped": 0,
+  "items": 2,
+  "summarized": 2,
+  "news_use": 2
+ },
+ "usable": true
+}

@@ -1,0 +1,173 @@
+{
+  "owner": "jp-native",
+  "session": "2026-12-30",
+  "titles": {
+    "ja": {
+      "date": "2026-12-30",
+      "title": "大納会の日経平均は続伸、トヨタが上昇し東京エレクトロンは下落",
+      "headline": "日経平均は前場に上昇に転じ、年間の上げ幅は過去最大となった。自動車株が買われる一方、機械株は下落した。円は対ドルで上昇し、国債は10年債と超長期債で値動きが分かれた。"
+    },
+    "ko": {
+      "date": "2026-12-30",
+      "title": "폐장일 닛케이지수 연속 상승, 도요타 오르고 도쿄일렉트론 하락",
+      "headline": "닛케이지수는 오전장에 상승세로 돌아섰고 연간 상승 폭은 역대 최대를 기록했다. 자동차주가 오른 반면 기계주는 하락했다. 엔화는 달러 대비 강세를 보였고 국채는 10년물과 초장기물의 가격 흐름이 엇갈렸다."
+    }
+  },
+  "sources": {
+    "news_url": "https://finance.yahoo.co.jp/news/detail/37cb9826ef22c4bedfc0347b1be0ad4ddcb9ad55",
+    "news_title": "日経平均は小幅続伸、主力株高い　26年は21％超上昇",
+    "news_published": "2026-12-30T16:18:51+09:00",
+    "official_url": "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv",
+    "official_title": "日本経済新聞社 日経平均株価 日次データ（CSV）",
+    "official_published": "2026-12-30",
+    "brokers": {
+      "broker_nomura_0": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/1007/index.html",
+        "published": "2026-12-30T13:00:00+09:00",
+        "modified": "2026-12-30T13:00:00+09:00",
+        "sha256": "6b037237c388741da39c490ac1b50e978d5877479ff980af858dc5e72808f522"
+      },
+      "broker_nomura_1": {
+        "firm": "nomura",
+        "url": "https://www.nomura.co.jp/wealthstyle/article/1001/index.html",
+        "published": "2026-12-28T11:00:00+09:00",
+        "modified": "2026-12-28T11:00:00+09:00",
+        "sha256": "a3ad8f09ccccc6265316c274b6dbd5c7cd12edd29c94d27f4e32e72b742d7adf"
+      },
+      "broker_daiwa_2": {
+        "firm": "daiwa",
+        "url": "https://www.daiwa.jp/market/report/weekly/",
+        "published": "2026-12-28",
+        "modified": "2026-12-28",
+        "sha256": "2370cc3deef4e778652b9cb6e256a6b767dd6f5ff6241994c6368eff77428260"
+      },
+      "broker_rakuten_3": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54473",
+        "published": "2026-12-29T16:30:00+09:00",
+        "modified": "2026-12-29T16:30:00+09:00",
+        "sha256": "fd7dd1f299e8bb963da9415a49ab6804932acf744dc9a7571cb0e593300bb9e4"
+      },
+      "broker_rakuten_4": {
+        "firm": "rakuten",
+        "url": "https://media.rakuten-sec.net/articles/-/54399",
+        "published": "2026-12-29T11:00:00+09:00",
+        "modified": "2026-12-29T11:00:00+09:00",
+        "sha256": "306daf704b02e49c219ad89fbf0ecdbacb48006ce84d48cf8db5de74f26e45ee"
+      },
+      "broker_monex_5": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30812",
+        "published": "2026-12-30T12:30:00+09:00",
+        "modified": "2026-12-30T12:33:53+09:00",
+        "sha256": "f95aba1b2bb39a324db8b2e818451c1bab434dffa84507e6b7622a2c4dfe6481"
+      },
+      "broker_monex_6": {
+        "firm": "monex",
+        "url": "https://media.monex.co.jp/articles/-/30805",
+        "published": "2026-12-29T17:10:00+09:00",
+        "modified": "2026-12-29T17:12:04+09:00",
+        "sha256": "9bb5e72c407ed1333bb2a32582cefa83fbde735e2117c634b94af17b3dcddd8d"
+      }
+    }
+  },
+  "news_body": "로이터에 따르면 2026년 닛케이지수는 연간 21% 넘게 올랐고 상승 폭은 1만 720엔을 넘어 역대 최대를 기록했다. 올해 마지막 거래일에는 전날 미국 증시 하락 여파로 AI·반도체 관련주에 매물이 나온 반면 저평가주를 중심으로 매수세가 유입됐다. 닛케이지수는 오전장에 상승세로 돌아섰다. 오후장에도 견조한 흐름을 이어갔지만 상승 폭을 더 키우지 못했고 장 막판에는 등락을 거듭했다. 로이터는 직전 거래일 거래분부터 사실상 새해 장세가 시작되면서 소액투자 비과세제도(NISA)의 새해 투자 한도를 활용한 개인투자자의 매수가 활발해졌다는 시장 관계자들의 견해를 전했다. 마쓰이증권의 구보타 도모이치로 수석 시장 애널리스트는 연말연시 휴장일이 예년보다 적어 포지션을 줄이는 움직임도 제한적이라고 봤다. 도요타자동차는 2% 넘게 올랐고 일본제철, NTT, NEC, 히타치제작소, 닛폰유센 등이 연중 최고가를 경신했다. 도쿄증권거래소 프라임시장에서는 상승 종목과 하락 종목 수가 거의 비슷했고 거래대금은 6조 130억 2600만 엔이었다. 로이터가 전한 도쿄증권거래소 거래량은 19억 4667만 주였다. 니혼게이자이신문사의 일별 자료에서 확인한 닛케이지수 종가는 로이터 보도와 일치했다.",
+  "approvals": {
+    "ja": {
+      "prose_sha256": "3b621cf7f6558a92d9c86254e3c64efcd143838f8115c0976de3beb9b8083df6",
+      "html_sha256": "7bb2d4f9701afa3688d5e51dbb1fc55a8ad7f0d4bfdb87273c8ef48a0aa9d8e4",
+      "units": [
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-30",
+      "snapshot_sha256": "94242f2e45651aa64ff66a77f7b8cbcdd67070343b38d62dfd85ac38e024287d",
+      "sources_sha256": "6dc9e958ff611ff3d06013206e621be56e0750b87b645f6cfc14d429aa6f09b5",
+      "research_sha256": "180ee0be750013d66e4fc6c56a1cd4c75f1c74d46eb10923b5e2c3c35f55d088",
+      "previous_sha256": "52303dd99611f43d382b6be91ce275b05274c11bf421aa59f353448e3aae3a5e",
+      "hypotheses": [],
+      "macro_sha256": "7536289ffa525109c036639f8be297a1fa9e70e402dc5fb393ee2db6062d1580",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "13202e311a74e83594db68bbb3e4bf7e7cd329f0",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "d2da41ae1e0a58192bea18ee3e7bd476602680fd4a9c8d3d86c49114c42b0a1f",
+      "schedule_run_id": "jpd-2026-12-30-1798803148-13344",
+      "script_commit": "13202e311a74e83594db68bbb3e4bf7e7cd329f0",
+      "research_ledger_sha256": "69073456851918b83951262382a80629b362e8b8a967fa641bde2f979d899b6a",
+      "verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3",
+      "review_input_sha256": "541e1447ea99226ee8522711e2216fe54638c0d962f550c8d566a256676ccc65"
+    },
+    "ko": {
+      "prose_sha256": "b17d1da1e565b3b7811f7df08ec0a21bbe90893a12d6dc7adc219578ee4517e2",
+      "html_sha256": "cb527ebab263baa0a16f5c36e3f4cf84fa42f37d1f7667d1b4a2f0ec131b3269",
+      "units": [
+        "bonds",
+        "comment",
+        "comment_alternative",
+        "comment_check",
+        "comment_evidence",
+        "comment_mechanism",
+        "comment_other",
+        "comment_review",
+        "comment_strategy",
+        "equity",
+        "headline",
+        "lead",
+        "macro",
+        "news_body",
+        "news_head",
+        "next",
+        "summary",
+        "title",
+        "today",
+        "today_breadth",
+        "today_cross",
+        "today_turn",
+        "yen"
+      ],
+      "session": "2026-12-30",
+      "snapshot_sha256": "94242f2e45651aa64ff66a77f7b8cbcdd67070343b38d62dfd85ac38e024287d",
+      "sources_sha256": "6dc9e958ff611ff3d06013206e621be56e0750b87b645f6cfc14d429aa6f09b5",
+      "research_sha256": "180ee0be750013d66e4fc6c56a1cd4c75f1c74d46eb10923b5e2c3c35f55d088",
+      "previous_sha256": "52303dd99611f43d382b6be91ce275b05274c11bf421aa59f353448e3aae3a5e",
+      "hypotheses": [],
+      "macro_sha256": "7536289ffa525109c036639f8be297a1fa9e70e402dc5fb393ee2db6062d1580",
+      "boj_sha256": "d475ad43ea5e8fa3de0131527fa66047b24354cfa61e7c504af7c04806780d33",
+      "input_commit": "13202e311a74e83594db68bbb3e4bf7e7cd329f0",
+      "corrects": null,
+      "prior_approvals_sha256": null,
+      "source_meta_sha256": "d2da41ae1e0a58192bea18ee3e7bd476602680fd4a9c8d3d86c49114c42b0a1f",
+      "schedule_run_id": "jpd-2026-12-30-1798803148-13344",
+      "script_commit": "13202e311a74e83594db68bbb3e4bf7e7cd329f0",
+      "research_ledger_sha256": "69073456851918b83951262382a80629b362e8b8a967fa641bde2f979d899b6a",
+      "original_approval_sha256": "d478b63c61e08aa6a063985da896696a508695b5fd292f0f2e79d26a020a7204",
+      "verdict_sha256": "6327241e65cbc1279b8edb2edfc7842e62a729cfe6096a8d58d8b75f423d37d3",
+      "review_input_sha256": "09237273003ac31c6efd0ac1c9cec011c6f9c5c1264e97a2168e0875f4d6e81d"
+    }
+  },
+  "corrects": null,
+  "version": 1
+}

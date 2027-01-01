@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-30-1798803148-13344",
+ "session": "2026-12-30",
+ "input_commit": "13202e311a74e83594db68bbb3e4bf7e7cd329f0",
+ "html_sha256": "cb527ebab263baa0a16f5c36e3f4cf84fa42f37d1f7667d1b4a2f0ec131b3269",
+ "snapshot_sha256": "21d4a75895254254bcd94c05772f409a71cfb0d3c5a5365dcfc8c1ec995379e1",
+ "news_sha256": "dab31b233092c407dca360e1d7b09821e20fab7cde0a96970ee319e4b4db3ae8",
+ "telegram_sha256": "4d87a7eb91d15d766e103a3fe1d9bab188464f3a955d1a0d441786a29bbb9e74",
+ "stock_news_sha256": "3ae7680d3a07f2b3077df236f19c7c89d6a94ef03b001199d06c6aca10cf87af",
+ "title": "폐장일 닛케이지수 연속 상승, 도요타 오르고 도쿄일렉트론 하락",
+ "summary": "닛케이지수는 오전장에 상승세로 돌아섰고 연간 상승 폭은 역대 최대를 기록했다. 자동차주가 오른 반면 기계주는 하락했다. 엔화는 달러 대비 강세를 보였고 국채는 10년물과 초장기물의 가격 흐름이 엇갈렸다.",
+ "research_sha256": "69073456851918b83951262382a80629b362e8b8a967fa641bde2f979d899b6a",
+ "research_evidence": [
+  "43944be1acbfbc19ad067dceb388fe45c6f49b88f82be3238c46d30b4e9fbfcb"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "d5017ea12a693f7997972e39fb02f396ac463621e5638a2590a3fca6afd086e2",
+  "ja_sha256": "7bb2d4f9701afa3688d5e51dbb1fc55a8ad7f0d4bfdb87273c8ef48a0aa9d8e4",
+  "news_sha256": "8881f0b9e17f61d9e99d9cc9d4099ebb5ae93ac58e923885e6317e2ce13671a9"
+ },
+ "finished_at": "2027-01-01T11:36:42.378625+00:00",
+ "published_at": "2027-01-01T11:36:46.904724+00:00"
+}
