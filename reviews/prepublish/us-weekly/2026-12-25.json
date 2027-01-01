@@ -1,0 +1,69 @@
+{
+ "section": "us-weekly",
+ "date": "2026-12-25",
+ "request_id": "us-weekly-2026-12-25-7a2806d515a0",
+ "draft_sha": "5c0d306154aac4237555bc276e8ff138dbd10c6f",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 2,
+ "style_candidates": 2,
+ "style_excluded": 0,
+ "style_unplaced": 0,
+ "style_dropped": 0,
+ "facts_applied": 0,
+ "facts_rejected": 5,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [],
+ "recorded_at": "2027-01-01T06:59:58Z",
+ "facts_done": true,
+ "final_sha256": "881d73e87388f5e930b5f6e2b216afb7fda4a5aa33018a8163e674882a336429",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "author": "codex",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "이틀간의 주가 흐름을 보고 매도세가 일시적이었다는 해석에",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "성장 판단은 발표 직전 보합이었다.",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "용어",
+   "quote": "방향 판정을 받아 점수 집계에 포함된 종목군",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "candidate"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "지수 대비 초과수익률로 평가하는 반등 전망과 매도 원인은 판단 유보",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "매도 원인은 지수·엔비디아 대비 수익률과 각사의 공시 여부를",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
+}
