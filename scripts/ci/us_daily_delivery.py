@@ -38,6 +38,28 @@ def unpack_result(raw, checksum, request):
     return files
 
 
+def prior_hypotheses(pin, day, delta):
+    """The supplemental reviewer has the daily delta but not the pinned ledger."""
+    today = map(json.loads, delta.splitlines())
+    ids = {r["hypothesis_id"] for r in today if r["type"] == "review"
+           and r["market"] == "us" and r["report_date"] == day}
+    if not ids:
+        return ""
+    text = ("\n이전 가설 원문은 당시 판단과 평가 조건의 근거다. 당일 사실이나 가격은 해당 원자료로 확인한다. "
+            "과거 가격 사본이 없으면 재계산 차이의 원인을 단정하지 않는다.\n")
+    try:
+        ledger = _git(ROOT, "show", f"{pin}:{daily.LEDGER}")
+        for line in ledger.splitlines():
+            row = json.loads(line)
+            if (row["type"] == "hypothesis" and row["market"] == "us" and row["id"] in ids
+                    and row["report_date"] < day and len(text.encode()) + len(line) <= 64000):
+                text += line.decode() + "\n"
+                ids.remove(row["id"])
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        return text + "이전 가설 원문을 읽지 못해 생략했다.\n"
+    return text + ("누락되거나 분량을 초과한 가설은 생략했다.\n" if ids else "")
+
+
 def candidate(req, files, raw):
     """Re-read the collected data and all research rather than trusting author files."""
     day, pin = req["key"], req["pin"]
@@ -89,7 +111,8 @@ def candidate(req, files, raw):
             raise Hold("Inconsistent original submission or uncorrected draft")
         outputs["first.html"] = original
     outputs["review-notes.md"] = (packet["notes"] + "\n\nSTEP 1 research ledger (source material):\n"
-                                  + packet["delta"] + "\nCodex proposed macro book (review target):\n"
+                                  + packet["delta"] + prior_hypotheses(pin, day, packet["delta"])
+                                  + "\nCodex proposed macro book (review target):\n"
                                   + proof["writer"]["macro_next.json"]).encode()
     outputs.update({name: text.encode() for name, text in proof["writer"].items()})
     expected = {report_path("us", day): digest(draft), "data/macro.json": digest(outputs["macro_next.json"]),

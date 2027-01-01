@@ -543,3 +543,20 @@ def test_kr_publication_during_us_review(tmp_path, monkeypatch):
     with pytest.raises(Hold):
         d.regular.fast_forward(req["pin"], req["pin"], base)
     assert wire.git("show", ":sitemap.xml") == "staged US sitemap"
+
+
+def test_review_receives_only_referenced_prior_us_hypotheses(monkeypatch):
+    rows = [dict(type="hypothesis", id="prior", market="us", report_date="2026-12-10",
+                 test_start_at="original time")]
+    rows += [dict(rows[0], id="other"), dict(rows[0], id="foreign", market="kr"),
+             dict(rows[0], id="today", report_date=KEY), dict(rows[0], id="huge", title="a"*70000)]
+    def read(root, command, spec):
+        assert command == "show" and spec == REQ["pin"] + ":research/us/ledger.jsonl"
+        return b"\n".join(json.dumps(row).encode() for row in rows)
+    monkeypatch.setattr(d, "_git", read)
+    delta = "\n".join(json.dumps(dict(type="review", hypothesis_id=i, market="us", report_date=KEY))
+                      for i in ("prior", "foreign", "today", "huge"))
+    notes = d.prior_hypotheses(REQ["pin"], KEY, delta)
+    assert "original time" in notes and "생략" in notes
+    assert all(word not in notes for word in ("other", "foreign", "today", "huge"))
+    assert not d.prior_hypotheses(REQ["pin"], KEY, '{"type":"cycle"}')
