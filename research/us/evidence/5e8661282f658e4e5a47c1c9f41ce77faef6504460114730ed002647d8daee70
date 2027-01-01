@@ -1,0 +1,23 @@
+import re,sys
+t=open(sys.argv[1]).read()
+sec=t.split('Advance State Claims - Not Seasonally Adjusted')[1].split('US Total')[0]
+lines=[l.strip() for l in sec.splitlines() if l.strip()]
+data={}
+i=0
+while i<len(lines):
+    l=lines[i]
+    if re.match(r'^[A-Za-z][A-Za-z .]*\**$',l) and i+1<len(lines) and re.match(r'^[\d,]+ [\d,]+ -?[\d,]+$',lines[i+1]):
+        a,p,_=lines[i+1].split(); data[l.rstrip('*')]=(int(a.replace(',','')),int(p.replace(',','')))
+        i+=2
+    else: i+=1
+tot=(225717,219959)
+assert sum(v[0] for v in data.values())==tot[0], sum(v[0] for v in data.values())
+assert sum(v[1] for v in data.values())==tot[1]
+R=['Connecticut','Kansas','Maine','Maryland','Mississippi','Missouri','Texas']
+for name,sel in [('7 states',R),('6 states ex MS',[s for s in R if s!='Mississippi']),('6 states ex TX',[s for s in R if s!='Texas'])]:
+    a=sum(data[s][0] for s in sel); p=sum(data[s][1] for s in sel)
+    ra=tot[0]-a; rp=tot[1]-p
+    print(name,'restricted',p,'->',a,f'{(a/p-1)*100:.1f}%','| rest',rp,'->',ra,f'{(ra/rp-1)*100:.1f}%')
+for s in R: print(s,data[s])
+top=sorted(data.items(),key=lambda kv:kv[1][0]-kv[1][1])
+print('largest up',[(k,v[0]-v[1]) for k,v in top[-5:]]); print('largest down',[(k,v[0]-v[1]) for k,v in top[:5]])

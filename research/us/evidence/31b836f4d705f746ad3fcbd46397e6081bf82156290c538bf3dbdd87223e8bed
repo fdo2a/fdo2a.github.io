@@ -1,0 +1,16 @@
+import json,sys
+rows={}
+for l in open(sys.argv[1]):
+    r=json.loads(l); rows[r['report_date']]=r
+def px(d,g,n): return rows[d][g][n]
+def ret(a,b,g,n): return (px(b,g,n)/px(a,g,n)-1)*100
+for d in ('2026-12-22','2026-12-28','2026-12-30','2026-12-31'):
+    print(d,{n:px(d,g,n) for g,n in [('ai_infra','Marvell'),('ai_infra','Coherent'),('ai_infra','Lumentum'),('memory','Micron'),('memory','Nvidia'),('indices','S&P 500')]})
+# optics 12-22 -> 12-31
+o=[ret('2026-12-22','2026-12-31','ai_infra',n) for n in ('Marvell','Coherent','Lumentum')]
+ew=sum(o)/3; sp=ret('2026-12-22','2026-12-31','indices','S&P 500'); nv=ret('2026-12-22','2026-12-31','memory','Nvidia')
+print('optics 12/22->12/31 each',[round(x,3) for x in o],'EW',round(ew,3),'SPX',round(sp,3),'NVDA',round(nv,3),'gap vs SPX',round(ew-sp,3),'gap vs NVDA',round(ew-nv,3))
+# retaliation 12-28 -> 12-31
+m=ret('2026-12-28','2026-12-31','memory','Micron'); c=ret('2026-12-28','2026-12-31','ai_infra','Coherent')
+nv2=ret('2026-12-28','2026-12-31','memory','Nvidia'); sp2=ret('2026-12-28','2026-12-31','indices','S&P 500')
+print('retal 12/28->12/31 MU',round(m,3),'COHR',round(c,3),'EW',round((m+c)/2,3),'NVDA',round(nv2,3),'gap',round((m+c)/2-nv2,3),'SPX',round(sp2,3))

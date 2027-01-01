@@ -1,0 +1,47 @@
+# Web search result summaries — US session 2026-12-31 (observed 2026-12-31 ~22:00-22:15 UTC)
+
+Search-engine result summaries only. Originals were not opened: WebFetch to cnbc.com failed (host not resolvable in this session).
+Each line: outlet, URL, what the summary said.
+
+## Iran / oil
+- UPI https://www.upi.com/Top_News/US/2026/12/31/oil-prices-iran-trump/9041798746658 — oil +6% as Trump weighs renewed strikes on Iran.
+- Al Jazeera https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran — NYT reported late Wednesday (12/30) that Trump is "seriously weighing a return to major military strikes in Iran"; no final decision; he pulled back several times this year; senior officials met Wednesday at Mar-a-Lago; officials divided. Brent +4.5% above $88 (intraday timing).
+- Yahoo/IBTimes https://www.yahoo.com/news/politics/articles/trump-weighing-resuming-strikes-against-124306686.html ; invezz https://invezz.com/news/2026/12/31/oil-prices-jump-6-after-report-says-trump-seriously-weighing-fresh-iran-strikes/ ; CNBC https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html (oil biggest annual gain in 5 years).
+- CNBC (collector summary, data/news/2026-12-31.json) https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html — 10Y +14bp+ to 5.20%, first year-end above 5.1% since 2000; Pentagon declined comment; WTI 80.87 (+5.9%), Brent 90.33 (+7%) [CNBC settlement figures, differ from the canonical 16:00 ET cut]; 2Y 4.983%, 30Y 5.581%; thin holiday trading.
+
+## Equity session
+- Motley Fool https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/ — indexes fell on oil surge and copper tariffs; airlines sold off (United -4.2%, American -3.7%); AI/chip names fell (CoreWeave -4.2%, Micron -2.6%, Bloom Energy -2.3%); Freeport +12.55%, Southern Copper +4.53%.
+- Fool midday https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-midday-dec-31-markets-slide-as-headwinds-mount-copper-stocks-gain/
+- invezz https://invezz.com/news/2026/12/31/dow-jones-opens-232-pts-lower-as-oil-surges-in-final-session-of-2026/ — Dow opened 232 pts lower.
+- Benzinga https://www.benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026 — S&P 500 slides 1% as copper soars, oil jumps; airlines and AI-related names fell.
+- cmg-plus/AP "Closing Bell" https://www.cmg-plus.com/2026/12/31/20344/ — S&P 500 2026 gain about 6.1%, weakest since 2022.
+- mlq.ai https://mlq.ai/news/sp-500-ends-2026-up-61-after-a-four-day-slide-as-oil-jumps-6/ — four-day slide.
+- stocktitan https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026 — S&P 500 fourth monthly decline in a row.
+
+## Copper tariff / Freeport (g3)
+- Benzinga https://www.benzinga.com/markets/commodities/26/12/64523458/... — proclamation: 15% tariff on refined copper and unwrought alloys from 2027-01-01, 30% from 2028-01-01; FCX ~+14%, SCCO ~+10% overnight per Benzinga Pro.
+- TipRanks https://www.tipranks.com/news/freeport-mcmoran-stock-fcx-soars-on-trumps-15-tariff-on-refined-copper-imports ; JKN https://news.jkn.co.kr/editions/english/post/1217358 (FCX nearly +13%).
+- stockanalysis https://stockanalysis.com/news/us-tariff-refined-copper-imports/ — FCX produces ~70% of US refined copper (FCX 10-K); FCX and Rio Tinto own the only two US primary smelters.
+- ING THINK https://think.ing.com/articles/us-copper-tariffs-deepen-global-supply-divide/ (collector summary) — LME copper up to +9%; COMEX stocks >800kt (~65% of three-exchange stocks); 2027 LME forecast kept at $13,100/t avg.
+
+## Jobless claims (12/26 week, released 12/31 08:30 ET)
+- qz https://qz.com/us-jobless-claims-188000-christmas-week-cyberattacks-123126 ; Bloomberg https://www.bloomberg.com/news/articles/2026-12-31/us-initial-jobless-claims-muted-at-188-000-in-christmas-week ("below economist forecasts"); Al Jazeera https://www.aljazeera.com/economy/2026/12/31/us-unemployment-claims-rise-slightly-as-states-recover-from-system-breaches ; news4jax/AP https://www.news4jax.com/business/2026/12/31/unemployment-benefit-applications-rise-slightly-yet-remain-near-historic-lows/ ; mlq.ai https://mlq.ai/news/us-jobless-claims-rise-6000-to-188000-in-christmas-week/
+  — consensus about 190,000 (Reuters poll, per summary); DOL and OIG criminal investigation since Dec 11 into attacks on at least 17 states; some states stopped or curtailed accepting/processing filings; economists expect claims to rise as states clear backlogs. Claims below 200,000 since mid-November.
+
+## Rates / Fed pricing
+- SIFMA https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-new-years-day-holiday-2026 — recommended 2:00 p.m. ET early close on 2026-12-31, full close 2027-01-01.
+- Yahoo/Reuters https://finance.yahoo.com/markets/currencies/articles/u-10-yield-heads-1st-143707282.html — 10Y heads for first year-end above 5% since 2001 (date of the item within the last week; time not identified).
+- longbridge https://longbridge.com/en/news/310079084 ; futunn https://news.futunn.com/en/post/1008590874/... ; kalkine https://kalkine.com/news/economic-news/why-do-traders-now-see-an-89-chance-of-a-january-fed-hike ; deriv https://tradersview.deriv.com/trending-news/markets-await-fed-minutes-following-weekly-gains-across-major-us-equity-indexes — before/around the 12/30 minutes: CME FedWatch ~85% (others 83%-89%) for a 25bp hike at the Jan 26-27 meeting; ~64% for another hike in March. None of these is time-stamped on 12/31.
+- ActionForex https://www.actionforex.com/action-insight/market-overview/665504-oil-jolt-revives-inflation-risks-lifts-yields-as-dollar-closes-a-strong-year/ — oil jolt revives inflation risk, lifts yields.
+- FXStreet https://www.fxstreet.com/news/gold-gains-on-final-trading-day-of-2026-but-hawkish-fed-limits-upside-202612311034 — gold gains on final day, hawkish Fed limits upside; gold worst year since 2013.
+
+## Chip export law / China
+- qz (Bloomberg, citing advisers) https://qz.com/china-retaliation-us-chip-curbs-advisers-123026 — China likely to start with modest retaliatory moves once new US chip restrictions kick in during January.
+- The Inference https://theinference.org/article/china-plans-warning-shots-first-as-us-chip-curbs-become-law-on-january-2 — says law takes effect January 2 (other reports: January 1). Date conflict unresolved.
+- Reuters via Investing.com https://www.investing.com/news/stock-market-news/exclusivechina-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-5102036 — Beijing weighs broader rare-earth curbs; Reuters could not determine whether any measure would be implemented.
+- No announced Chinese measure found as of 12/31. No Marvell/Coherent/Lumentum revenue-impact disclosure or guidance cut tied to the bill found (Marvell 425 filings on the Lumentum deal only; FTC second request 12/21; Rosenblatt 55-60% deal-close odds).
+
+## Not found
+- Same-day specific causes for Nvidia (-1.33%), Apple (-0.78%), Tesla (+0.63%) on 12/31: no sourced company news; outlets describe AI/chip names falling with the market.
+- Micron 12/31 company news: none found.
+- CME FedWatch reading time-stamped 12/31 before/after the NYT report: not found.

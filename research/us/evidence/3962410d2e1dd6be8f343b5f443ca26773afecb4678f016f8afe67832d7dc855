@@ -1,0 +1,18 @@
+# Threshold: mean absolute 4-session change (bp) of the 2Y Treasury 16:00 ET cut,
+# over the 60 overlapping windows ending at the last 60 sessions through 2026-12-31.
+import json,sys,statistics
+rows=[json.loads(l) for l in open(sys.argv[1])]
+s=[(r['report_date'],r['yields']['2Y'],r['commodities']['WTI']) for r in rows
+   if isinstance(r.get('basis'),dict) and r['basis'].get('yields')=='cut_1600_et' and r.get('yields',{}).get('2Y') is not None]
+print('rows with cut_1600_et 2Y:',len(s),'from',s[0][0],'to',s[-1][0])
+N=4
+ch=[(s[i][0],(s[i][1]-s[i-N][1])*100) for i in range(N,len(s))]
+w=ch[-60:]
+a=[abs(x) for _,x in w]
+print('windows',len(w),'end dates',w[0][0],'..',w[-1][0])
+print('mean abs 4-session 2Y change bp',round(statistics.mean(a),3),'median',round(statistics.median(a),3))
+# WTI same
+chw=[(s[i][0],(s[i][2]/s[i-N][2]-1)*100) for i in range(N,len(s))][-60:]
+print('mean abs 4-session WTI change %',round(statistics.mean(abs(x) for _,x in chw),3))
+d={x[0]:x for x in s}
+print('12/30',d['2026-12-30'],'12/31',d['2026-12-31'],'2Y chg bp',round((d['2026-12-31'][1]-d['2026-12-30'][1])*100,1),'WTI chg %',round((d['2026-12-31'][2]/d['2026-12-30'][2]-1)*100,3))

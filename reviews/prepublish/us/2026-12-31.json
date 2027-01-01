@@ -1,12 +1,94 @@
 {
  "section": "us",
  "date": "2026-12-31",
- "request_id": "us-2026-12-31-38e54184a169",
- "state": "recovery_needed",
- "reason": "받아들인 수정을 반영하지 못해 세움",
- "hold": true,
- "recorded_at": "2026-12-31T23:30:10Z",
- "attempt": 0,
- "last_counted": null,
- "next": "person"
+ "request_id": "us-2026-12-31-e3aad39a4abf",
+ "draft_sha": "fdfcfc76a04fbaf3a30da234793286a86d143f18",
+ "state": "reviewed",
+ "reason": "",
+ "auth_saved": null,
+ "accuracy_findings": 4,
+ "style_candidates": 0,
+ "style_excluded": 1,
+ "style_unplaced": 2,
+ "style_dropped": 0,
+ "facts_applied": 7,
+ "facts_rejected": 0,
+ "style_applied": 0,
+ "style_rejected": 0,
+ "skeleton_rejected": 0,
+ "checker_rejected": 0,
+ "style_findings": [
+  {
+   "kind": "번역투",
+   "quote": ""
+  }
+ ],
+ "recorded_at": "2027-01-01T06:00:02Z",
+ "facts_done": true,
+ "final_sha256": "b184a6fff20232cf978d5da070d0b88090d42a903e7c0eea05beec01e005203d",
+ "reviewer": "codex",
+ "review_model": "gpt-6.3-astra",
+ "clarity": [
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "논리·사실관계 의심",
+   "quote": "",
+   "cannot_tell": "",
+   "route": "accuracy",
+   "placed": ""
+  },
+  {
+   "kind": "용어",
+   "quote": "방향 지지, 원인 유보",
+   "cannot_tell": "나",
+   "route": "style_path",
+   "placed": "not_located"
+  },
+  {
+   "kind": "용어",
+   "quote": "물가 축은 8개 지표 중 6개로 산출했다",
+   "cannot_tell": "다",
+   "route": "style_path",
+   "placed": "protected"
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "174,000건 이하면 반등 전망이 약해지고",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "두 주식 비교 모두 각 기산일이나 종료일의",
+   "cannot_tell": "나",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "문장 구조",
+   "quote": "최근 252거래일 지수·업종 수익률로 추정한",
+   "cannot_tell": "가",
+   "route": "record_only",
+   "placed": ""
+  },
+  {
+   "kind": "지시 대상 불명확",
+   "quote": "4분기 설비투자 전망과 공사 재개 여부",
+   "cannot_tell": "다",
+   "route": "record_only",
+   "placed": ""
+  }
+ ],
+ "clarity_meta": {
+  "marker": true,
+  "lines_skipped": 0,
+  "over_cap": 0
+ }
 }
