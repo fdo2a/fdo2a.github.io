@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-25-1798784794-8490",
+ "session": "2026-12-25",
+ "input_commit": "38fc98e776906475c4eb8c1252c2207739263ee0",
+ "html_sha256": "6caf79a87e8b6c5f0c5a2b7bce7dab0162b80d66c071b4857a05593131d55bb2",
+ "snapshot_sha256": "2a1f77784cbaf88b1330718f67dbfda15dc14bf346b1748a499d06fd7202afe2",
+ "news_sha256": "9906f66b2be6defe82726d3159c048bf3ed84b55c5e302967fb25d8d3b773e04",
+ "telegram_sha256": "1bb9f79be82999dd4079b5b39c5c0ce8261fd5db714fe9c5dc7e4b5c0126c69c",
+ "stock_news_sha256": "f34c8ba258dc26d8d3fb4a00aed69b467de997bdd9cf909536dc9ad60b12f591",
+ "title": "닛케이평균 반락, 반도체주에 매도세…한산한 거래 속 저평가주에 매수세",
+ "summary": "닛케이평균은 어드밴테스트 등의 주가 하락 여파로 반락했다. 도쿄증권거래소 프라임시장 거래대금은 올해 최저치를 기록했다. 엔화는 달러 대비 소폭 올랐다. 도쿄도 구 지역에서 신선식품을 제외한 소비자물가 상승률이 높아졌지만 일본은행은 다음 회의에서 정책금리를 동결할 것으로 본다.",
+ "research_sha256": "f81be1ee89b5a46166be37b8ed53903bcc0e701cf3d1f86e3770ada1f82b9a86",
+ "research_evidence": [
+  "2a1f77784cbaf88b1330718f67dbfda15dc14bf346b1748a499d06fd7202afe2"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "857fa8e798ecff34b2c122f557e83f451d523dbed072ff5658b3c5cde8606175",
+  "ja_sha256": "63dd2aabdd7714ae08cb293245fbb0610b49f7245736258771e28d0e4827e67d",
+  "news_sha256": "f2748f7ff7d11bc3a2e36039ae6231dc3a1174e3eac26bc4154d4a5c6a4c52ce"
+ },
+ "finished_at": "2027-01-01T06:30:06.183720+00:00",
+ "published_at": "2027-01-01T06:30:10.061493+00:00"
+}
