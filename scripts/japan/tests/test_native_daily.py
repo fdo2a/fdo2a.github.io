@@ -294,3 +294,52 @@ def test_editorial_pair_requires_both_fresh_reviews_and_falls_back(monkeypatch, 
     pair = flow.json.loads((tmp_path / 'pair.json').read_bytes())
     for lang in ('ja', 'ko'):
         assert pair['approvals'][lang]['html_sha256'] == N.digest((tmp_path / f'{lang}.html').read_text())
+
+
+def test_pair_review_retains_korean_finding_when_original_restarts(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from scripts import jp_native_daily as flow
+    seed = {'ja': {'yen': '円', 'macro': '景気'}, 'ko': {'yen': '엔', 'macro': '경기'}}
+    payloads, prompts, review_payloads = {}, {}, []
+    def codex(label, prompt, payload, keys):
+        payloads[label] = payload.copy()
+        prompts[label] = prompt
+        return {'yen': '円高', 'macro': '景気'} if 'author' in label else {'yen': '엔화 강세', 'macro': '경기'}
+    def review(label, payload):
+        review_payloads.append(payload.copy())
+        if label == 'review-pair-1':
+            return {'reviewed': ['yen', 'macro'], 'findings': [
+                {'edition': 'ja', 'field': 'yen', 'problem': 'original issue'},
+                {'edition': 'ko', 'field': 'yen', 'problem': 'stale after revision'},
+                {'edition': 'ko', 'field': 'macro', 'problem': 'translation issue'},
+                {'edition': 'ko', 'field': 'removed', 'problem': 'old field'},
+            ]}
+        return {'reviewed': ['yen', 'macro'], 'findings': []}
+    daily = SimpleNamespace(packet={}, keys=['yen', 'macro'], expanded=False, central_bank=SimpleNamespace(events=[]),
+                            render=lambda prose, *a, **kw: prose['yen'] + prose['macro'], chrome=lambda fn: 'fixed',
+                            binding=lambda a: {}, session='2026-12-21', check_ko=lambda html, prose: None)
+    monkeypatch.setattr(flow, 'review_evidence', lambda d: {})
+    monkeypatch.setattr(flow.native_handoff, 'metadata', lambda packet: {})
+    flow.build(daily, tmp_path, SimpleNamespace(codex=codex, review=review), 'test', paired_draft=seed)
+    assert payloads['recheck-1-translate-1']['prior_korean_review'] == [
+        {'edition': 'ko', 'field': 'macro', 'problem': 'translation issue'}]
+    assert 'prior_korean_review' not in payloads['recheck-1-author-1']
+    assert all('prior_korean_review' not in row for row in review_payloads)
+    assert '新たに承認された日本語原稿と根拠' in prompts['recheck-1-translate-1']
+
+
+def test_korean_findings_survive_multiple_original_restarts(monkeypatch, tmp_path):
+    from scripts import jp_native_daily as flow
+    seen = []
+    def build_once(*args):
+        feedback = args[-3]
+        seen.append(feedback)
+        if len(seen) == 1:
+            raise flow.OriginalNeedsRevision({'yen': '円'}, [{'edition': 'ja'}], [{'edition': 'ko', 'field': 'yen', 'problem': 'first'}])
+        if len(seen) == 2:
+            raise flow.OriginalNeedsRevision({'yen': '円高'}, [{'edition': 'ja'}], [{'edition': 'ko', 'field': 'yen', 'problem': 'second'}])
+    monkeypatch.setattr(flow, 'build_once', build_once)
+    flow.build(None, tmp_path, None, 'test')
+    assert seen[2]['prior_korean_review'] == [
+        {'finding': {'edition': 'ko', 'field': 'yen', 'problem': 'first'}, 'source': '円'},
+        {'finding': {'edition': 'ko', 'field': 'yen', 'problem': 'second'}, 'source': '円高'}]
