@@ -1,0 +1,50 @@
+{
+ "run_id": "jpd-2026-12-29-1798793550-973",
+ "session": "2026-12-29",
+ "input_commit": "c192a623957492ed9ad6f9d163e097df660f3cb6",
+ "html_sha256": "cc81b8d7d47d26dc464ad2a87063adba11f0d5a2c3d5b778de94d61101dfa593",
+ "snapshot_sha256": "c87ab0cf962a85ed8aeb33b7fb221a9b2d5bfd8fa62994a3d97d90aae5ef6d86",
+ "news_sha256": "60247c313f9186d7da8021e1b5f9296050a88c00a035ac745106ec572528b683",
+ "telegram_sha256": "d34f3ae00addec95f8b5c9b2babdc5e6fe65e8698cce2a0f1e442cdc9cfbc48a",
+ "stock_news_sha256": "d2c75830423fc9856f660a972d7b2d9d29e5039bef62d96483e21fb0c6a4fe1a",
+ "title": "닛케이지수 반등, 주요 반도체 장비주 2개 종목 전날 낙폭 만회",
+ "summary": "연말을 맞아 매도 주문이 적은 가운데 반도체 관련주를 중심으로 재매수세가 확산됐다. 닛케이지수는 장중 고점에서 마감했다. 지수를 가장 많이 끌어올린 상위 3개 종목을 제외한 나머지 종목이 지수를 끌어올린 폭이 전체 상승폭의 절반을 넘었다. 일본 국채는 장기물과 초장기물 위주로 매물이 나왔고 엔화는 달러 대비 소폭 하락했다.",
+ "research_sha256": "ed738d49e7d566d51a7cb9712306dc0c54e6dc430d48570a76d0eb43635afb2b",
+ "research_evidence": [
+  "698b95f5e46dfa1feafaaab004d1000741304859cf6959616b046dfe19a3c7a0"
+ ],
+ "gates": [
+  {
+   "name": "apply_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_japan_daily",
+   "exit": 0
+  },
+  {
+   "name": "check_news",
+   "exit": 0
+  },
+  {
+   "name": "check_readability",
+   "exit": 0
+  },
+  {
+   "name": "check_style",
+   "exit": 0
+  },
+  {
+   "name": "check_ja_readability",
+   "exit": 0
+  }
+ ],
+ "verdict": "pass",
+ "native": {
+  "pair_sha256": "85d2756512823388eccfa4bc773d94287180f952b1486039ec2728424150639e",
+  "ja_sha256": "871c71fdf6cfa6404a302571deccf0c021e67398644d7a0b0e94ec05b7c4692f",
+  "news_sha256": "e86724744cae9331b281b100fb4ba2c203d39709c70f45268f39f4788727152f"
+ },
+ "finished_at": "2027-01-01T08:55:47.620229+00:00",
+ "published_at": "2027-01-01T08:55:51.525390+00:00"
+}
