@@ -1,7 +1,15 @@
 {
-  "collected_at": "2027-01-01T16:11:40+09:00",
-  "since": "2026-12-31T16:13:09+09:00",
-  "items": [],
+  "collected_at": "2027-01-02T16:15:17+09:00",
+  "since": "2027-01-01T16:11:40+09:00",
+  "items": [
+    {
+      "ticker": "000660.KS",
+      "source": "SK hynix Newsroom · Press",
+      "title": "CEO’s 2027 New Year Message",
+      "url": "https://news.skhynix.com/en/2027-new-year-message/",
+      "published": "2027-01-01T23:29:47+00:00"
+    }
+  ],
   "missing": [
     "Samsung Newsroom · Semiconductors: HTTPError: HTTP Error 403: Forbidden",
     "Samsung Newsroom · Corporate: HTTPError: HTTP Error 403: Forbidden"
