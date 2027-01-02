@@ -75,8 +75,9 @@
       "category": "policy",
       "feed": "bus_all",
       "body_chars": 748,
-      "body_file": "06-policy.txt",
-      "summary_note": "ModelError"
+      "body_file": "01-policy.txt",
+      "summary_ko": "트럼프 미국 대통령이 12월 31일 캐나다산 승용차에 대한 추가 관세율을 25%에서 35%로 인상하는 포고문에 서명했다고 백악관이 밝혔다. 캐나다산 주요 자동차 부품에도 35%의 종가관세를 부과한다. 다만 미국·멕시코·캐나다 협정에 따른 특혜 요건을 충족하는 승용차와 주요 부품은 전체 가격에서 미국산 부분의 가치를 뺀 금액에만 관세를 매긴다. 인상된 관세율은 미국 상무부가 연방 관보에 세부 내용을 게재한 뒤 7일 이내에 발효된다. 카니 캐나다 총리는 이번 조치가 미국의 협정상 의무를 정면으로 위반한다고 반발했다. 캐나다 공장에서 생산한 인기 스포츠유틸리티차량을 미국에 수출하는 도요타와 혼다가 가장 큰 영향을 받을 것으로 보인다. 캐나다에서 엔진 등 수십억 달러어치의 부품을 수입하는 미국 완성차 및 부품 업체도 타격을 입을 전망이다.",
+      "summary_model": "gpt-6.3-astra"
     },
     {
       "guid": "b8bcc3120764c92ea1dc664f74a7256a15c40e2b",
@@ -134,7 +135,7 @@
   "lists_covered": true,
   "lists_settled": true,
   "official_ok": true,
-  "attempts": 1,
+  "attempts": 2,
   "settled_why": null,
   "retry": []
 }
